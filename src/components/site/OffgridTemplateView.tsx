@@ -162,6 +162,7 @@ function OffgridLandingPreview({
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(2);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
 
   void onToggleTheme;
@@ -658,9 +659,9 @@ function OffgridLandingPreview({
                   }
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2.5 @sm:gap-4">
                     {/* Left Card: Product Focus */}
-                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[14px] bg-[#202024] @md:rounded-[16px]">
+                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#202024] @md:rounded-[16px]">
                       <img
                         src={currentCollection.leftImage}
                         alt={currentCollection.leftAlt}
@@ -670,18 +671,18 @@ function OffgridLandingPreview({
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
                       />
-                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
-                        <span className="text-[13px] font-medium tracking-[-0.02em] text-white @md:text-[15px]">
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-2.5 @sm:p-4">
+                        <span className="truncate text-[11px] font-medium tracking-[-0.02em] text-white @sm:text-[13px] @md:text-[15px]">
                           {currentCollection.featuredTitle}
                         </span>
-                        <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs">
-                          <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
+                        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs @sm:size-7">
+                          <ArrowUpRight className="size-3 @sm:size-3.5" strokeWidth={1.8} />
                         </span>
                       </div>
                     </div>
 
                     {/* Right Card: Styled Collab Look */}
-                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[14px] bg-[#18181b] @md:rounded-[16px]">
+                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#18181b] @md:rounded-[16px]">
                       <img
                         src={currentCollection.rightImage}
                         alt={currentCollection.rightAlt}
@@ -693,7 +694,7 @@ function OffgridLandingPreview({
                       />
                       <div
                         className={cn(
-                          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 px-4 text-center text-[9.5px] tracking-[0.22em] text-white uppercase @md:text-[10.5px]",
+                          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 px-2 text-center text-[8px] tracking-[0.18em] text-white uppercase @sm:px-4 @sm:text-[9.5px] @sm:tracking-[0.22em] @md:text-[10.5px]",
                           geistMono.className,
                         )}
                       >
@@ -705,11 +706,11 @@ function OffgridLandingPreview({
                   </div>
 
                   {/* Bottom Caption Row */}
-                  <div className="mt-4 grid grid-cols-1 items-start gap-3 @sm:grid-cols-12 @sm:gap-4">
-                    <p className="text-[10.5px] leading-[1.35] font-semibold italic tracking-[-0.01em] @sm:col-span-4 @md:text-[11px]">
+                  <div className="mt-3 grid grid-cols-12 items-start gap-2.5 @sm:mt-4 @sm:gap-4">
+                    <p className="col-span-5 text-[9.5px] leading-[1.35] font-semibold italic tracking-[-0.01em] @sm:col-span-4 @sm:text-[10.5px] @md:text-[11px]">
                       {currentCollection.quote}
                     </p>
-                    <p className="text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @sm:col-span-8 @md:text-[11px]">
+                    <p className="col-span-7 text-[9.5px] leading-[1.45] tracking-[-0.01em] opacity-75 @sm:col-span-8 @sm:text-[10.5px] @sm:leading-[1.5] @md:text-[11px]">
                       {currentCollection.description}
                     </p>
                   </div>
@@ -725,18 +726,18 @@ function OffgridLandingPreview({
         id="offgrid-collective"
         className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
       >
-        <div className="mx-auto w-full max-w-[1440px]">
+        <div className="mx-auto w-full min-w-0 max-w-[1440px]">
           {/* Header Row */}
-          <div className="grid grid-cols-1 items-end gap-5 @lg:grid-cols-12 @lg:gap-6">
-            <div className="@lg:col-span-6">
-              <h2 className="text-[1.55rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.95rem] @md:text-[2.3rem] @4xl:text-[2.75rem]">
+          <div className="grid grid-cols-1 items-end gap-5 @md:grid-cols-12 @md:gap-6">
+            <div className="@md:col-span-5 @lg:col-span-6">
+              <h2 className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.75rem]">
                 Find your style —
                 <br />
                 find your frequency.
               </h2>
             </div>
 
-            <div className="@lg:col-span-4">
+            <div className="@md:col-span-5 @lg:col-span-4">
               <p
                 className={cn(
                   "text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10px]",
@@ -752,7 +753,7 @@ function OffgridLandingPreview({
               </p>
             </div>
 
-            <div className="@lg:col-span-2 @lg:flex @lg:justify-end">
+            <div className="@md:col-span-2 @md:flex @md:justify-end">
               <a
                 href="#offgrid-collections"
                 className={cn(
@@ -789,16 +790,49 @@ function OffgridLandingPreview({
               const ratio = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
               setCollectiveProgress(0.18 + ratio * 0.82);
             }}
-            className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] @md:mt-8 [&::-webkit-scrollbar]:hidden"
+            onMouseDown={(e) => {
+              const el = collectiveTrackRef.current;
+              if (!el) return;
+              dragStateRef.current = {
+                isDown: true,
+                startX: e.pageX - el.offsetLeft,
+                scrollLeft: el.scrollLeft,
+              };
+            }}
+            onMouseLeave={() => {
+              dragStateRef.current.isDown = false;
+            }}
+            onMouseUp={() => {
+              dragStateRef.current.isDown = false;
+            }}
+            onMouseMove={(e) => {
+              const el = collectiveTrackRef.current;
+              if (!el || !dragStateRef.current.isDown) return;
+              e.preventDefault();
+              const x = e.pageX - el.offsetLeft;
+              const walk = x - dragStateRef.current.startX;
+              el.scrollLeft = dragStateRef.current.scrollLeft - walk;
+            }}
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              flexWrap: "nowrap",
+              overflowX: "auto",
+              scrollbarWidth: "none",
+              scrollBehavior: "auto",
+            }}
+            className="mt-6 flex cursor-grab flex-row flex-nowrap gap-3 pb-2 select-none active:cursor-grabbing @sm:gap-4 @md:mt-8"
           >
             {OFFGRID_COLLECTIVE_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="group relative aspect-[4/4.7] w-[78%] shrink-0 snap-start overflow-hidden rounded-[14px] bg-[#d4d2ce] @sm:w-[46%] @md:rounded-[18px] @lg:w-[31.5%]"
+                style={{ flex: "0 0 auto" }}
+                className="group relative aspect-[4/4.7] w-[47%] shrink-0 grow-0 overflow-hidden rounded-[12px] bg-[#d4d2ce] @sm:w-[46%] @md:w-[31.5%] @md:rounded-[18px]"
               >
                 <img
                   src={card.image}
                   alt={card.alt}
+                  draggable={false}
                   className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 {card.title && (
