@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import {
   TemplatePage,
@@ -14,10 +22,10 @@ const OFFGRID_HERO_IMAGE =
   "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85";
 
 const OFFGRID_MANIFESTO_PORTRAIT =
-  "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85";
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797228814/1-1797228813070.avif";
 
 const OFFGRID_MANIFESTO_LANDSCAPE =
-  "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=85";
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797228814/2-1797228813064.avif";
 
 interface OffgridCollectionItem {
   id: string;
@@ -221,9 +229,107 @@ function OffgridLandingPreview({
   const [promoPaused, setPromoPaused] = useState(false);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
+  const manifestoRef = useRef<HTMLElement>(null);
+  const manifestoPortraitRef = useRef<HTMLDivElement>(null);
+  const manifestoPortraitInView = useInView(manifestoPortraitRef, {
+    once: false,
+    amount: 0.2,
+  });
+  const manifestoBottomRef = useRef<HTMLDivElement>(null);
+  const manifestoBottomInView = useInView(manifestoBottomRef, {
+    once: false,
+    amount: 0.25,
+  });
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
   const currentStory = OFFGRID_STORIES[activeStoryIdx];
+
+  const manifestoScrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+  const smoothManifestoScroll = useSpring(manifestoScrollProgress, {
+    stiffness: 65,
+    damping: 24,
+    mass: 0.75,
+  });
+  const manifestoCardY = useTransform(smoothManifestoScroll, [0, 1], [-200, 0]);
+  const manifestoLine1Clip = useTransform(
+    smoothManifestoScroll,
+    [0.08, 0.42],
+    ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+  const manifestoLine2Clip = useTransform(
+    smoothManifestoScroll,
+    [0.35, 0.7],
+    ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+  const manifestoLine3Clip = useTransform(
+    smoothManifestoScroll,
+    [0.62, 0.96],
+    ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      manifestoScrollProgress.set(1);
+      return;
+    }
+
+    const el = manifestoRef.current;
+    if (!el) return;
+
+    let scrollParent: HTMLElement | Window = window;
+    let current: HTMLElement | null = el.parentElement;
+    while (current) {
+      const style = window.getComputedStyle(current);
+      if (
+        style.overflowY === "auto" ||
+        style.overflowY === "scroll" ||
+        style.overflowY === "overlay"
+      ) {
+        scrollParent = current;
+        break;
+      }
+      current = current.parentElement;
+    }
+
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      const vh =
+        scrollParent instanceof Window
+          ? window.innerHeight
+          : scrollParent.clientHeight;
+      const rect = el.getBoundingClientRect();
+      const parentTop =
+        scrollParent instanceof Window
+          ? 0
+          : scrollParent.getBoundingClientRect().top;
+      const relTop = rect.top - parentTop;
+      const raw = (vh * 0.48 - relTop) / (vh * 0.42);
+      manifestoScrollProgress.set(Math.min(1, Math.max(0, raw)));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    scrollParent.addEventListener("scroll", onScroll, { passive: true });
+    if (scrollParent !== window) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", onScroll);
+      if (scrollParent !== window) {
+        window.removeEventListener("scroll", onScroll);
+      }
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [prefersReducedMotion, manifestoScrollProgress]);
 
   useEffect(() => {
     if (prefersReducedMotion || promoPaused) return;
@@ -593,6 +699,7 @@ function OffgridLandingPreview({
 
       {/* Brand Manifesto Section */}
       <section
+        ref={manifestoRef}
         id="offgrid-manifesto"
         className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
       >
@@ -600,23 +707,46 @@ function OffgridLandingPreview({
           {/* Top Eyebrow Row */}
           <div
             className={cn(
-              "flex items-center justify-between gap-4 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10.5px]",
+              "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
               geistMono.className,
             )}
           >
-            <span>DON&apos;T CHASE TRENDS.</span>
-            <span>MAKE YOUR OWN.</span>
+            <span className="shrink-0">DON&apos;T CHASE TRENDS.</span>
+            <motion.span
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { width: 36 }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: false, amount: 0.5 }}
+              transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+              className={cn(
+                "h-[1px] min-w-[36px] shrink",
+                isDark ? "bg-white/15" : "bg-black/12",
+              )}
+            />
+            <span className="shrink-0">MAKE YOUR OWN.</span>
           </div>
 
           {/* Main 2-Column Editorial Grid */}
           <div className="mt-4 grid grid-cols-1 gap-6 @md:mt-6 @lg:grid-cols-12 @lg:items-stretch @lg:gap-8">
             {/* Left Column: Tall Portrait Card */}
-            <div className="@lg:col-span-4">
-              <div className="group relative aspect-[4/4.9] h-full w-full overflow-hidden rounded-[14px] bg-[#c7bdb1] @md:rounded-[18px]">
+            <div
+              ref={manifestoPortraitRef}
+              className="relative z-20 @lg:col-span-4"
+            >
+              <motion.div
+                initial={prefersReducedMotion ? false : { y: 90, opacity: 0 }}
+                animate={
+                  prefersReducedMotion || manifestoPortraitInView
+                    ? { y: 0, opacity: 1 }
+                    : { y: 90, opacity: 0 }
+                }
+                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative aspect-[4/4.9] h-full w-full overflow-hidden rounded-[14px] bg-[#c7bdb1] will-change-transform @md:rounded-[18px]"
+              >
                 <img
                   src={OFFGRID_MANIFESTO_PORTRAIT}
                   alt="OFFGRID Initial '26 editorial portrait"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-top"
                 />
                 <div
                   aria-hidden="true"
@@ -635,31 +765,117 @@ function OffgridLandingPreview({
                     <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
                   </a>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Column: Indented Statement + Split Bottom Row */}
             <div className="flex flex-col justify-between gap-8 @lg:col-span-8">
-              <h2 className="text-[1.4rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:text-[2.1rem] @md:[text-indent:28%] @4xl:text-[2.55rem]">
-                Built for people who live without waiting for permission —{" "}
-                <span className="font-normal italic">
-                  who dress to express, not impress.
-                </span>
+              <h2 className="text-[1.4rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:text-[2.1rem] @4xl:text-[2.55rem]">
+                {[
+                  {
+                    key: "m-line-1",
+                    text: "Built for people who live",
+                    clip: manifestoLine1Clip,
+                    className: "@md:ml-[28%]",
+                  },
+                  {
+                    key: "m-line-2",
+                    text: "without waiting for permission —",
+                    clip: manifestoLine2Clip,
+                    className: "",
+                  },
+                  {
+                    key: "m-line-3",
+                    text: "who dress to express, not impress.",
+                    clip: manifestoLine3Clip,
+                    className: "font-normal italic",
+                  },
+                ].map((line) => (
+                  <span
+                    key={line.key}
+                    className={cn("relative block w-fit", line.className)}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "block",
+                        isDark ? "text-white/20" : "text-[#111111]/20",
+                      )}
+                    >
+                      {line.text}
+                    </span>
+                    <motion.span
+                      style={
+                        prefersReducedMotion
+                          ? undefined
+                          : { clipPath: line.clip }
+                      }
+                      className={cn(
+                        "absolute inset-0 block",
+                        isDark ? "text-white" : "text-[#111111]",
+                      )}
+                    >
+                      {line.text}
+                    </motion.span>
+                  </span>
+                ))}
               </h2>
 
               <div className="grid grid-cols-1 items-end gap-6 @sm:grid-cols-12">
                 {/* Editorial Copy + Pill CTA */}
-                <div className="@sm:col-span-6">
-                  <p className="text-[11px] font-semibold italic tracking-[-0.01em] @md:text-[12px]">
+                <div className="relative z-10 @sm:col-span-6">
+                  <motion.p
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -110 }
+                    }
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.05,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="text-[12.5px] font-semibold italic tracking-[-0.01em] @md:text-[14px]"
+                  >
                     Not lost — just moving differently.
+                  </motion.p>
+                  <p className="mt-3 max-w-[330px] text-[12.5px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[13.5px]">
+                    {[
+                      "From street corners, underground shows, unfinished",
+                      "art, and stories written in the dark. Our fashion",
+                      "designed for those who stand between chaos and",
+                      "creativity — and choose both.",
+                    ].map((line, idx) => (
+                      <motion.span
+                        key={line}
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0, x: -110 }
+                        }
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: false, amount: 0.25 }}
+                        transition={{
+                          duration: 0.65,
+                          delay: 0.14 + idx * 0.09,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="block"
+                      >
+                        {line}
+                      </motion.span>
+                    ))}
                   </p>
-                  <p className="mt-3 max-w-[300px] text-[11px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[11.5px]">
-                    From street corners, underground shows, unfinished art, and
-                    stories written in the dark. Our fashion designed for those
-                    who stand between chaos and creativity — and choose both.
-                  </p>
-                  <a
+                  <motion.a
                     href="#offgrid-hero"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -110 }
+                    }
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.5,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className={cn(
                       "group mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-medium tracking-[-0.01em] transition-colors @md:px-5 @md:py-2.5",
                       isDark
@@ -672,16 +888,21 @@ function OffgridLandingPreview({
                       className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.9}
                     />
-                  </a>
+                  </motion.a>
                 </div>
 
                 {/* Landscape Dark Feature Card */}
-                <div className="@sm:col-span-6">
+                <motion.div
+                  style={
+                    prefersReducedMotion ? undefined : { y: manifestoCardY }
+                  }
+                  className="relative z-20 will-change-transform @sm:col-span-6"
+                >
                   <div className="group relative aspect-[16/10.5] w-full overflow-hidden rounded-[14px] bg-[#141416] @md:rounded-[16px]">
                     <img
                       src={OFFGRID_MANIFESTO_LANDSCAPE}
                       alt="OFFGRID x Studio capsule showcase"
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover object-center"
                     />
                     <div
                       aria-hidden="true"
@@ -696,26 +917,66 @@ function OffgridLandingPreview({
                       OFFGRID X STUDIO
                     </span>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>
 
           {/* Bottom Giant Manifesto Headline Row */}
-          <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pt-2 @md:mt-10">
-            <span className="text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[0.95] font-medium tracking-[-0.04em]">
-              We are
+          <div
+            ref={manifestoBottomRef}
+            className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2 @md:mt-10"
+          >
+            <span className="inline-block overflow-hidden pb-1.5">
+              <motion.span
+                initial={prefersReducedMotion ? false : { y: "115%", opacity: 0 }}
+                animate={
+                  prefersReducedMotion || manifestoBottomInView
+                    ? { y: "0%", opacity: 1 }
+                    : { y: "115%", opacity: 0 }
+                }
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[1.08] font-medium tracking-[-0.04em]"
+              >
+                We are
+              </motion.span>
             </span>
-            <span
+            <motion.span
+              initial={prefersReducedMotion ? false : { scale: 0.4, opacity: 0 }}
+              animate={
+                prefersReducedMotion || manifestoBottomInView
+                  ? { scale: 1, opacity: 1 }
+                  : { scale: 0.4, opacity: 0 }
+              }
+              transition={{
+                duration: 0.85,
+                delay: 0.12,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
-                "text-[8.5px] tracking-[0.14em] uppercase opacity-65 @md:text-[10px]",
+                "inline-block origin-center -translate-y-1 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
                 geistMono.className,
               )}
             >
-              [BRAND MANIFESTO]
-            </span>
-            <span className="text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[0.95] font-medium tracking-[-0.04em]">
-              Offgrid Youth.
+              (BRAND MANIFESTO)
+            </motion.span>
+            <span className="inline-block overflow-hidden pb-1.5">
+              <motion.span
+                initial={prefersReducedMotion ? false : { y: "115%", opacity: 0 }}
+                animate={
+                  prefersReducedMotion || manifestoBottomInView
+                    ? { y: "0%", opacity: 1 }
+                    : { y: "115%", opacity: 0 }
+                }
+                transition={{
+                  duration: 0.75,
+                  delay: 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[1.08] font-medium tracking-[-0.04em]"
+              >
+                Offgrid Youth.
+              </motion.span>
             </span>
           </div>
         </div>
