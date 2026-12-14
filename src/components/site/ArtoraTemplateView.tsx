@@ -3706,6 +3706,63 @@ export function ArtoraTemplateView() {
           },
         ],
       }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$40",
+            description:
+              "The complete Artora creative agency template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 15 & React 19 source code",
+              "Swiss-grid header, editorial hero & 3-card showcase strip",
+              "Interactive ThemeColorPicker CTA & trusted brands bar",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $40",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$80",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your agency in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              lib/site.ts
+            </code>{" "}
+            and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              content/
+            </code>
+            . The README walks through the rest.
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
+      }}
     />
   );
 }
