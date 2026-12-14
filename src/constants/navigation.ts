@@ -667,6 +667,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Pricing Section",
         slug: "pricing",
+        keywords: ["pricing", "plans", "price cards", "pricing table", "pricing slider", "quote builder", "comparison", "typographic", "dot pattern", "scale", "plans pro", "seats", "billing"],
       },
       { label: "Product Details", slug: "product-details" },
       {
