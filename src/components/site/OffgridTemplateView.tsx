@@ -240,6 +240,12 @@ function OffgridLandingPreview({
   const [promoPaused, setPromoPaused] = useState(false);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
+  const collectiveCardsInView = useInView(collectiveTrackRef, {
+    once: false,
+    amount: 0.15,
+  });
+  const collectiveTrackBarRef = useRef<HTMLDivElement>(null);
+  const isScrubbingBarRef = useRef(false);
   const manifestoRef = useRef<HTMLElement>(null);
   const collectionsRef = useRef<HTMLElement>(null);
   const manifestoPortraitRef = useRef<HTMLDivElement>(null);
@@ -261,6 +267,11 @@ function OffgridLandingPreview({
   const collectionsCardsInView = useInView(collectionsCardsRef, {
     once: false,
     amount: 0.2,
+  });
+  const collectiveHeadingRef = useRef<HTMLHeadingElement>(null);
+  const collectiveHeadingInView = useInView(collectiveHeadingRef, {
+    once: false,
+    amount: 0.3,
   });
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
@@ -1428,32 +1439,106 @@ function OffgridLandingPreview({
           {/* Header Row */}
           <div className="grid grid-cols-1 items-end gap-5 @md:grid-cols-12 @md:gap-6">
             <div className="@md:col-span-5 @lg:col-span-6">
-              <h2 className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.75rem]">
-                Find your style —
-                <br />
-                find your frequency.
+              <h2
+                ref={collectiveHeadingRef}
+                className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.75rem]"
+              >
+                {["Find your style —", "find your frequency."].map(
+                  (line, idx) => (
+                    <motion.span
+                      key={line}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, x: -180 }
+                      }
+                      animate={
+                        prefersReducedMotion || collectiveHeadingInView
+                          ? { opacity: 1, x: 0 }
+                          : { opacity: 0, x: -180 }
+                      }
+                      transition={{
+                        duration: 0.75,
+                        delay: idx * 0.14,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ),
+                )}
               </h2>
             </div>
 
             <div className="@md:col-span-5 @lg:col-span-4">
               <p
                 className={cn(
-                  "text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10px]",
+                  "overflow-hidden pb-0.5 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
                   geistMono.className,
                 )}
               >
-                (YOUTH COLLECTIVE)
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { y: "115%", opacity: 0 }
+                  }
+                  animate={
+                    prefersReducedMotion || collectiveHeadingInView
+                      ? { y: "0%", opacity: 1 }
+                      : { y: "115%", opacity: 0 }
+                  }
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block"
+                >
+                  (YOUTH COLLECTIVE)
+                </motion.span>
               </p>
               <p className="mt-2.5 max-w-[310px] text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @md:text-[11.5px]">
-                Musicians, skaters, designers, photographers, dreamers, and
-                rebels. Don&apos;t be an NPC, let&apos;s become the part of the
-                youth story.
+                {[
+                  "Musicians, skaters, designers, photographers, dreamers,",
+                  "and rebels. Don't be an NPC, let's become the part of the",
+                  "youth story.",
+                ].map((line, idx) => (
+                  <span key={line} className="block overflow-hidden pb-0.5">
+                    <motion.span
+                      initial={
+                        prefersReducedMotion ? false : { y: "115%", opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion || collectiveHeadingInView
+                          ? { y: "0%", opacity: 1 }
+                          : { y: "115%", opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.65,
+                        delay: 0.14 + idx * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  </span>
+                ))}
               </p>
             </div>
 
             <div className="@md:col-span-2 @md:flex @md:justify-end">
-              <a
+              <motion.a
                 href="#offgrid-collections"
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 180 }}
+                animate={
+                  prefersReducedMotion || collectiveHeadingInView
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: 180 }
+                }
+                transition={{
+                  duration: 0.75,
+                  delay: 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={cn(
                   "group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
                   isDark
@@ -1466,15 +1551,19 @@ function OffgridLandingPreview({
                   className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.8}
                 />
-              </a>
+              </motion.a>
             </div>
           </div>
 
           {/* Hairline Divider */}
-          <div
+          <motion.div
+            initial={prefersReducedMotion ? false : { width: "18%" }}
+            whileInView={{ width: "100%" }}
+            viewport={{ once: false, amount: 0.4 }}
+            transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "mt-6 border-t @md:mt-8",
-              isDark ? "border-white/12" : "border-black/12",
+              isDark ? "border-white/[0.08]" : "border-black/[0.06]",
             )}
           />
 
@@ -1482,6 +1571,7 @@ function OffgridLandingPreview({
           <div
             ref={collectiveTrackRef}
             onScroll={(e) => {
+              if (isScrubbingBarRef.current) return;
               const el = e.currentTarget;
               const maxScroll = el.scrollWidth - el.clientWidth;
               if (maxScroll <= 0) return;
@@ -1521,11 +1611,22 @@ function OffgridLandingPreview({
             }}
             className="mt-6 flex cursor-grab flex-row flex-nowrap gap-3 pb-2 select-none active:cursor-grabbing @sm:gap-4 @md:mt-8"
           >
-            {OFFGRID_COLLECTIVE_CARDS.map((card) => (
-              <div
+            {OFFGRID_COLLECTIVE_CARDS.map((card, idx) => (
+              <motion.div
                 key={card.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 80 }}
+                animate={
+                  prefersReducedMotion || collectiveCardsInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 80 }
+                }
+                transition={{
+                  duration: 0.75,
+                  delay: idx * 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 style={{ flex: "0 0 auto" }}
-                className="group relative aspect-[4/4.7] w-[47%] shrink-0 grow-0 overflow-hidden rounded-[12px] bg-[#d4d2ce] @sm:w-[46%] @md:w-[31.5%] @md:rounded-[18px]"
+                className="group relative aspect-[4/4.7] w-[47%] shrink-0 grow-0 overflow-hidden rounded-[12px] bg-[#d4d2ce] will-change-transform @sm:w-[46%] @md:w-[31.5%] @md:rounded-[18px]"
               >
                 <img
                   src={card.image}
@@ -1553,31 +1654,79 @@ function OffgridLandingPreview({
                     </div>
                   </>
                 )}
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Bottom Progress Bar + Tagline */}
           <div className="mt-5 flex items-center justify-between gap-6 @md:mt-7">
             <div
-              className={cn(
-                "relative h-[1.5px] flex-1",
-                isDark ? "bg-white/15" : "bg-black/15",
-              )}
+              ref={collectiveTrackBarRef}
+              role="slider"
+              aria-label="Scroll lookbook carousel"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(collectiveProgress * 100)}
+              tabIndex={0}
+              onPointerDown={(e) => {
+                const bar = collectiveTrackBarRef.current;
+                const track = collectiveTrackRef.current;
+                if (!bar || !track) return;
+                isScrubbingBarRef.current = true;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                const rect = bar.getBoundingClientRect();
+                const cursorRatio = Math.min(
+                  1,
+                  Math.max(0.18, (e.clientX - rect.left) / rect.width),
+                );
+                const scrollRatio = (cursorRatio - 0.18) / 0.82;
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                track.scrollLeft = scrollRatio * maxScroll;
+                setCollectiveProgress(cursorRatio);
+              }}
+              onPointerMove={(e) => {
+                if (!isScrubbingBarRef.current) return;
+                const bar = collectiveTrackBarRef.current;
+                const track = collectiveTrackRef.current;
+                if (!bar || !track) return;
+                const rect = bar.getBoundingClientRect();
+                const cursorRatio = Math.min(
+                  1,
+                  Math.max(0.18, (e.clientX - rect.left) / rect.width),
+                );
+                const scrollRatio = (cursorRatio - 0.18) / 0.82;
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                track.scrollLeft = scrollRatio * maxScroll;
+                setCollectiveProgress(cursorRatio);
+              }}
+              onPointerUp={() => {
+                isScrubbingBarRef.current = false;
+              }}
+              onPointerCancel={() => {
+                isScrubbingBarRef.current = false;
+              }}
+              className="group relative flex flex-1 cursor-grab touch-none items-center py-3 -my-3 select-none active:cursor-grabbing"
             >
               <div
-                style={{ width: `${Math.round(collectiveProgress * 100)}%` }}
                 className={cn(
-                  "relative h-full transition-[width] duration-150",
-                  isDark ? "bg-white" : "bg-[#111111]",
+                  "relative h-[1px] w-full",
+                  isDark ? "bg-white/[0.08]" : "bg-black/[0.06]",
                 )}
               >
-                <span
+                <div
+                  style={{ width: `${Math.round(collectiveProgress * 100)}%` }}
                   className={cn(
-                    "absolute top-1/2 right-0 size-2 -translate-y-1/2 rounded-full",
+                    "relative h-full",
                     isDark ? "bg-white" : "bg-[#111111]",
                   )}
-                />
+                >
+                  <span
+                    className={cn(
+                      "absolute top-1/2 right-0 size-2.5 -translate-y-1/2 rounded-full transition-transform group-hover:scale-125",
+                      isDark ? "bg-white" : "bg-[#111111]",
+                    )}
+                  />
+                </div>
               </div>
             </div>
 
