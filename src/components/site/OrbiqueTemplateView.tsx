@@ -426,7 +426,7 @@ function OrbiqueHeroPreview({
             <div className="max-w-[560px]">
               <h1
                 className={cn(
-                  "overflow-hidden text-[30px] @sm:text-[32px] @2xl:text-[30px] @4xl:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
+                  "overflow-x-hidden pb-[0.12em] text-[30px] @sm:text-[32px] @2xl:text-[30px] @4xl:text-[46px] font-medium leading-[1.12] tracking-[-0.03em] text-white",
                   plusJakartaSans.className,
                 )}
               >
@@ -483,9 +483,9 @@ function OrbiqueHeroPreview({
                       delay: prefersReducedMotion ? 0 : 0.34 + idx * 0.1,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="block"
+                    className="inline @4xl:block"
                   >
-                    {line}
+                    {line}{" "}
                   </motion.span>
                 ))}
               </p>
@@ -1054,8 +1054,10 @@ function OrbiqueScrollRevealHeading({
               ease: [0.22, 1, 0.36, 1],
             }}
             className={cn(
-              "block",
-              indentFirstLine && lineIdx === 0 && "indent-10 @md:indent-16",
+              "inline @4xl:block",
+              indentFirstLine &&
+                lineIdx === 0 &&
+                "pl-10 @md:pl-16 @4xl:pl-0 @4xl:indent-16",
             )}
           >
             {lineWords.map((word, wIdx) => {
@@ -1076,6 +1078,7 @@ function OrbiqueScrollRevealHeading({
                 </React.Fragment>
               );
             })}
+            {lineIdx < lines.length - 1 ? " " : ""}
           </motion.span>
         );
       })}
@@ -1106,17 +1109,17 @@ function OrbiqueAboutSection() {
     const updateProgress = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const startY = vh * 0.96;
-      const endY = vh * 0.36;
+      const startY = vh * 1.48;
+      const endY = vh * 0.94;
       const raw = (startY - rect.top) / Math.max(startY - endY, 1);
       const clamped = Math.min(1, Math.max(0, raw));
       cardsScrollProgress.set(clamped);
 
       const nextArrived: [boolean, boolean, boolean, boolean] = [
-        clamped >= 0.34,
-        clamped >= 0.54,
+        clamped >= 0.95,
+        clamped >= 0.88,
+        clamped >= 0.81,
         clamped >= 0.74,
-        clamped >= 0.94,
       ];
       setArrivedCards((prev) =>
         prev[0] === nextArrived[0] &&
@@ -1153,17 +1156,17 @@ function OrbiqueAboutSection() {
     };
   }, [cardsScrollProgress, prefersReducedMotion]);
 
-  const card1X = useTransform(cardsScrollProgress, [0, 0.36], ["-45vw", "0vw"]);
-  const card1Opacity = useTransform(cardsScrollProgress, [0, 0.12, 0.36], [0, 1, 1]);
+  const card4X = useTransform(cardsScrollProgress, [0, 0.76], ["-45vw", "0vw"]);
+  const card4Opacity = useTransform(cardsScrollProgress, [0, 0.14, 0.76], [0, 1, 1]);
 
-  const card2X = useTransform(cardsScrollProgress, [0.18, 0.56], ["-45vw", "0vw"]);
-  const card2Opacity = useTransform(cardsScrollProgress, [0.18, 0.3, 0.56], [0, 1, 1]);
+  const card3X = useTransform(cardsScrollProgress, [0.07, 0.83], ["-45vw", "0vw"]);
+  const card3Opacity = useTransform(cardsScrollProgress, [0.07, 0.21, 0.83], [0, 1, 1]);
 
-  const card3X = useTransform(cardsScrollProgress, [0.38, 0.76], ["-45vw", "0vw"]);
-  const card3Opacity = useTransform(cardsScrollProgress, [0.38, 0.5, 0.76], [0, 1, 1]);
+  const card2X = useTransform(cardsScrollProgress, [0.14, 0.9], ["-45vw", "0vw"]);
+  const card2Opacity = useTransform(cardsScrollProgress, [0.14, 0.28, 0.9], [0, 1, 1]);
 
-  const card4X = useTransform(cardsScrollProgress, [0.58, 0.96], ["-45vw", "0vw"]);
-  const card4Opacity = useTransform(cardsScrollProgress, [0.58, 0.7, 0.96], [0, 1, 1]);
+  const card1X = useTransform(cardsScrollProgress, [0.21, 0.97], ["-45vw", "0vw"]);
+  const card1Opacity = useTransform(cardsScrollProgress, [0.21, 0.35, 0.97], [0, 1, 1]);
 
   return (
     <section
@@ -1218,9 +1221,9 @@ function OrbiqueAboutSection() {
                     delay: prefersReducedMotion ? 0 : 0.08 + idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="block"
+                  className="inline @4xl:block"
                 >
-                  {line}
+                  {line}{idx < 3 ? " " : ""}
                 </motion.span>
               ))}
             </p>
@@ -1245,9 +1248,9 @@ function OrbiqueAboutSection() {
                     delay: prefersReducedMotion ? 0 : 0.4 + idx * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="block"
+                  className="inline @4xl:block"
                 >
-                  {line}
+                  {line}{idx < 3 ? " " : ""}
                 </motion.span>
               ))}
             </p>
@@ -1265,9 +1268,9 @@ function OrbiqueAboutSection() {
           style={
             prefersReducedMotion ? undefined : { x: card1X, opacity: card1Opacity }
           }
-          className="flex min-h-[260px] @2xl:min-h-[215px] @4xl:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @2xl:p-3.5 @4xl:p-6"
+          className="flex min-h-[260px] @2xl:min-h-[205px] @4xl:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @2xl:p-3.5 @4xl:p-6"
         >
-          <div className="-mx-5 @md:-mx-6 overflow-hidden">
+          <div className="-mx-5 @2xl:-mx-3.5 @4xl:-mx-6 overflow-hidden">
             <div className="orbique-marquee-track-card-rtl flex w-max items-center">
               {[0, 1].map((copyIdx) => (
                 <div
@@ -1278,7 +1281,7 @@ function OrbiqueAboutSection() {
                   {ORBIQUE_ABOUT_GALLERY.map((item) => (
                     <div
                       key={`${copyIdx}-${item.src}`}
-                      className="w-[88px] shrink-0 aspect-[1.15/1] overflow-hidden bg-[#e5e5e7]"
+                      className="w-[88px] @2xl:w-[70px] @4xl:w-[88px] shrink-0 aspect-[1.15/1] overflow-hidden bg-[#e5e5e7]"
                     >
                       <img
                         src={item.src}
@@ -1292,16 +1295,16 @@ function OrbiqueAboutSection() {
             </div>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 @2xl:mt-5 @4xl:mt-8">
             <div
               className={cn(
-                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
+                "text-[34px] @2xl:text-[25px] @4xl:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
                 plusJakartaSans.className,
               )}
             >
               <OrbiqueCountUp target={140} suffix="+" trigger={arrivedCards[0]} />
             </div>
-            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-[#71717a]">
+            <p className="mt-3 @2xl:mt-2 @4xl:mt-3 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.45] text-[#71717a]">
               Launches shipped across
               <br />
               identity, web, and product.
@@ -1328,7 +1331,7 @@ function OrbiqueAboutSection() {
           />
 
           {/* Top Staggered Brand Logos (Infinite RTL + LTR Marquees) */}
-          <div className="relative z-10 -mx-5 @md:-mx-6 space-y-3 pt-1 overflow-hidden">
+          <div className="relative z-10 -mx-5 @2xl:-mx-3.5 @4xl:-mx-6 space-y-3 @2xl:space-y-2 @4xl:space-y-3 pt-1 overflow-hidden">
             <div className="orbique-marquee-track-card-rtl flex w-max items-center">
               {[0, 1].map((copyIdx) => (
                 <div
@@ -1339,7 +1342,7 @@ function OrbiqueAboutSection() {
                   {ORBIQUE_TRUSTED_BRANDS.slice(3, 6).map((brand) => (
                     <div
                       key={`row1-${copyIdx}-${brand.id}`}
-                      className="shrink-0 scale-[0.72] origin-left"
+                      className="shrink-0 scale-[0.72] @2xl:scale-[0.62] @4xl:scale-[0.72] origin-left"
                     >
                       {brand.render()}
                     </div>
@@ -1357,7 +1360,7 @@ function OrbiqueAboutSection() {
                   {ORBIQUE_TRUSTED_BRANDS.slice(0, 4).map((brand) => (
                     <div
                       key={`row2-${copyIdx}-${brand.id}`}
-                      className="shrink-0 scale-[0.72] origin-left"
+                      className="shrink-0 scale-[0.72] @2xl:scale-[0.62] @4xl:scale-[0.72] origin-left"
                     >
                       {brand.render()}
                     </div>
@@ -1367,16 +1370,16 @@ function OrbiqueAboutSection() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-8">
+          <div className="relative z-10 mt-8 @2xl:mt-5 @4xl:mt-8">
             <div
               className={cn(
-                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-white",
+                "text-[34px] @2xl:text-[25px] @4xl:text-[38px] font-medium leading-none tracking-[-0.03em] text-white",
                 plusJakartaSans.className,
               )}
             >
               <OrbiqueCountUp target={50} suffix="+" trigger={arrivedCards[1]} />
             </div>
-            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-white/60">
+            <p className="mt-3 @2xl:mt-2 @4xl:mt-3 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.45] text-white/60">
               Digital brands crafted
               <br />
               from concept to release.
@@ -1402,7 +1405,7 @@ function OrbiqueAboutSection() {
                   {ORBIQUE_ABOUT_PORTRAITS.map((person) => (
                     <div
                       key={`${copyIdx}-${person.src}`}
-                      className="w-[64px] shrink-0 aspect-[0.88/1] overflow-hidden bg-[#e4e4e7]"
+                      className="w-[64px] @2xl:w-[54px] @4xl:w-[64px] shrink-0 aspect-[0.88/1] overflow-hidden bg-[#e4e4e7]"
                     >
                       <img
                         src={person.src}
@@ -1416,7 +1419,7 @@ function OrbiqueAboutSection() {
             </div>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 @2xl:mt-5 @4xl:mt-8">
             <div
               className={cn(
                 "text-[34px] @2xl:text-[25px] @4xl:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
@@ -1425,7 +1428,7 @@ function OrbiqueAboutSection() {
             >
               <OrbiqueCountUp target={99} suffix="%" trigger={arrivedCards[2]} />
             </div>
-            <p className="mt-3 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.45] text-[#71717a]">
+            <p className="mt-3 @2xl:mt-2 @4xl:mt-3 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.45] text-[#71717a]">
               Partner retention across
               <br />
               multi-quarter retainers.
@@ -1452,7 +1455,7 @@ function OrbiqueAboutSection() {
           />
 
           {/* Top Laurel Award Badges (Infinite RTL Marquee) */}
-          <div className="relative z-10 -mx-5 @md:-mx-6 overflow-hidden pt-1">
+          <div className="relative z-10 -mx-5 @2xl:-mx-3.5 @4xl:-mx-6 overflow-hidden pt-1">
             <div className="orbique-marquee-track-card-rtl flex w-max items-center">
               {[0, 1].map((copyIdx) => (
                 <div
@@ -1463,7 +1466,7 @@ function OrbiqueAboutSection() {
                   {ORBIQUE_AWARD_BADGES.map((badge) => (
                     <div
                       key={`${copyIdx}-${badge.title}`}
-                      className="relative flex h-16 w-[86px] shrink-0 flex-col items-center justify-center text-center text-white/80"
+                      className="relative flex h-16 w-[86px] @2xl:h-12 @2xl:w-[70px] @4xl:h-16 @4xl:w-[86px] shrink-0 flex-col items-center justify-center text-center text-white/80"
                     >
                       <svg
                         viewBox="0 0 80 64"
@@ -1492,16 +1495,16 @@ function OrbiqueAboutSection() {
             </div>
           </div>
 
-          <div className="relative z-10 mt-8">
+          <div className="relative z-10 mt-8 @2xl:mt-5 @4xl:mt-8">
             <div
               className={cn(
-                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-white",
+                "text-[34px] @2xl:text-[25px] @4xl:text-[38px] font-medium leading-none tracking-[-0.03em] text-white",
                 plusJakartaSans.className,
               )}
             >
               <OrbiqueCountUp target={20} suffix="M+" trigger={arrivedCards[3]} />
             </div>
-            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-white/60">
+            <p className="mt-3 @2xl:mt-2 @4xl:mt-3 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.45] text-white/60">
               Organic views driven
               <br />
               across client campaigns.
@@ -2244,7 +2247,7 @@ function OrbiqueTestimonialsSection() {
                   duration: prefersReducedMotion ? 0 : 0.22,
                 }}
                 className={cn(
-                  "text-[19px] @sm:text-[22px] @md:text-[25px] font-medium leading-[1.32] tracking-[-0.02em] text-[#0b0b0e]",
+                  "text-[18px] @sm:text-[20px] @2xl:text-[18px] @4xl:text-[25px] font-medium leading-[1.32] tracking-[-0.02em] text-[#0b0b0e]",
                   plusJakartaSans.className,
                 )}
               >
@@ -2264,9 +2267,9 @@ function OrbiqueTestimonialsSection() {
                         delay: prefersReducedMotion ? 0 : 0.1 + lineIdx * 0.12,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="block"
+                      className="inline @4xl:block"
                     >
-                      {line}
+                      {line}{" "}
                     </motion.span>
                   ),
                 )}
@@ -2306,7 +2309,7 @@ function OrbiqueTestimonialsSection() {
 
         {/* Right Portrait Image */}
         <div className="@2xl:col-span-5 flex @2xl:justify-end">
-          <div className="relative w-full max-w-[300px] @2xl:max-w-[260px] @4xl:max-w-[320px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
+          <div className="relative w-full max-w-none @2xl:max-w-[210px] @4xl:max-w-[280px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
             <AnimatePresence mode="wait">
               <motion.img
                 key={`img-${current.id}`}
