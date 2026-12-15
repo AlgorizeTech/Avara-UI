@@ -13,96 +13,42 @@ A testimonials section in five layouts, from a marquee to a stacked carousel.
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/reviews.json
+npx shadcn@latest add https://avaraui.com/r/reviews-logo-carousel.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/reviews
+npx shadcn@latest add @avara-ui/reviews-logo-carousel
 ```
 
-## Interactive Testimonial Switcher
+### Interactive Brand Logo Carousel
 
-- Spotlight Switcher & Video Lightbox `variant="interactive-testimonial-switcher"` renders an active spotlight card with bottom-aligned thumbnail swapper, dynamic quote updates, and video playback badge.
-
-```tsx
-import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
-
-export default function TestimonialSwitcherDemo() {
-  return (
-    <ReviewsBlock
-      variant="interactive-testimonial-switcher"
-      title="Voices of Our Happy Partners"
-      subtitle="Our clients come to us for reliability and stay with us for results. Here's what they have to say about their experience working with our dedicated developers and delivery teams."
-    />
-  );
-}
-```
-
-## Testimonial Loom Pro (Envelope Carousel)
-
-- 4-Stage Envelope Choreography `variant="testimonial-loom"` opens the 3D top envelope flap, extracts the ruled testimonial letter card upward out of the pocket, and settles it onto the front of the envelope with a rubber postmark and mini-envelope thumbnail selector.
+- Render `ReviewsLogoCarousel` with `reviews`; each review's `logo` and `company` make its tab.
 
 ```tsx
-import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
-
-export default function TestimonialLoomDemo() {
-  return <ReviewsBlock variant="testimonial-loom" />;
-}
-```
-
-## UpDown Vertical Marquee
-
-- Features `up-down-vertical-marquee=UpDown Vertical Marquee` renders 4 infinite vertical marquee columns scrolling up and down with hover pause.
-
-```tsx
-import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
-
-export default function VerticalMarqueeDemo() {
-  return <ReviewsBlock variant="up-down-vertical-marquee" />;
-}
-```
-
-## 3D Stacked Cards Carousel with Rolling Motion & Arrows
-
-- Features `stacked-carousel=3D Stacked Carousel` renders 3 stacked portrait cards with smooth rolling rotation motion and arrow navigation.
-
-```tsx
-import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
-
-export default function StackedCarouselDemo() {
-  return <ReviewsBlock variant="stacked-carousel" />;
-}
-```
-
-## Interactive Brand Logo Carousel
-
-- Features `logo-carousel=Logo Carousel` renders interactive company logo tabs with split testimonial quote card and author portrait.
-
-```tsx
-import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
+import { ReviewsLogoCarousel } from "@/components/custom/blocks/ReviewsLogoCarouselBlock";
 
 export default function LogoCarouselDemo() {
-  return <ReviewsBlock variant="logo-carousel" />;
+  return <ReviewsLogoCarousel />;
 }
 ```
 
 ## About Shadcn Review Section
 
-**What it is.** A review and testimonial section with five layouts chosen by `variant`: `interactive-testimonial-switcher`, `testimonial-loom`, `stacked-carousel`, `logo-carousel` and `up-down-vertical-marquee`. Pass `reviews` as `ReviewItem[]` with a name, role, avatar, rating and quote; set `title` and `subtitle` for the heading.
+**What it is.** A review and testimonial section in five components, one per layout: `ReviewsSwitcher`, `ReviewsLoom`, `ReviewsMarquee`, `ReviewsStacked` and `ReviewsLogoCarousel`. Pass `reviews` as `ReviewItem[]` with a name, role, avatar, rating and quote; set `title` and `subtitle` for the heading.
 
 **How it is built.** Plain React and CSS with theme tokens, `lucide-react` icons and the library's Star Rating, and no animation library. The carousels use CSS transitions and the optional `autoSlide` timer; the marquee moves four columns, two up and two down, and pauses on hover.
 
-**When to use it.** Use it for social proof near the end of a landing page. Pick the marquee for a lively wall of short quotes, `stacked-carousel` or `logo-carousel` for a few longer quotes, and `interactive-testimonial-switcher` when some reviews are videos.
+**When to use it.** Use it for social proof near the end of a landing page. Pick the marquee for a lively wall of short quotes, the stacked or logo carousel for a few longer quotes, and the switcher when some reviews are videos.
 
 ## For AI agents
 
 **When to use**
 
 - Client testimonials and social proof on a landing page or agency site
-- A wall of short reviews (`up-down-vertical-marquee`) or a few featured quotes with portraits or logos
+- A wall of short reviews (`ReviewsMarquee`) or a few featured quotes with portraits or logos
 
 **When not to use**
 
@@ -111,9 +57,10 @@ export default function LogoCarouselDemo() {
 
 **Agent notes**
 
-- Import `{ ReviewsBlock }` from `@/components/custom/blocks/ReviewsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Five registry items, one per layout: ask the user which one they want, then install only that item. Import it from its own file: `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each from `@/components/custom/blocks/<Name>Block`.
+- `ReviewsBlock` with `variant` still works and forwards to these, but it makes `reviews` install all five. Do not use it in new code.
 - `reviews` takes `ReviewItem[]`. Without it the block shows built-in sample reviews, so replace them.
-- `autoSlide` and `autoSlideInterval` control the carousels; `marqueeSpeed` the marquee.
+- `autoSlide` is read by `ReviewsStacked` and `ReviewsLoom`, `autoSlideInterval` by `ReviewsStacked`, and `marqueeSpeed` by `ReviewsMarquee`, `ReviewsLogoCarousel` and `ReviewsLoom`. `ReviewsSwitcher` has none of them.
 
 **Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -123,7 +70,7 @@ All 5 options as live previews: https://avaraui.com/view/reviews
 
 **Gotchas:**
 
-- All five are looks of the one `reviews` item: install it once and set `variant` from the index.
+- Each look is its own item with its own component (`ReviewsSwitcher`, `ReviewsLoom`, `ReviewsMarquee`, `ReviewsStacked`, `ReviewsLogoCarousel`, each in `<Name>Block`): install only the one the user picks. The old `reviews` item and its `variant` prop still work but install all five.
 
 ### The 5 variants
 
@@ -132,47 +79,42 @@ All 5 options as live previews: https://avaraui.com/view/reviews
    - Best for: spotlight video or high-profile client testimonials that visitors click to explore
    - Avoid if: you have text-only reviews without photos
    - Traits: spotlight card, thumbnail row, dynamic quote switcher, play modal
-   - Install: `npx shadcn@latest add @avara-ui/reviews`
-   - Set these props: `{"variant":"interactive-testimonial-switcher"}`
+   - Install: `npx shadcn@latest add @avara-ui/reviews-switcher`
    - Docs: https://avaraui.com/docs/nextjs/reviews#interactive-testimonial-switcher
 2. **Testimonial loom (envelope carousel)** (`testimonial-loom`): A 3D envelope opens, a ruled testimonial letter slides out and settles on the front with a postmark.
    - Live: https://avaraui.com/view/reviews/testimonial-loom
    - Best for: a few strong, personal testimonials that deserve a moment each
    - Avoid if: you have many short reviews to show at once
    - Traits: 3D envelope flap, letter card, rubber postmark, carousel
-   - Install: `npx shadcn@latest add @avara-ui/reviews`
-   - Set these props: `{"variant":"testimonial-loom"}`
+   - Install: `npx shadcn@latest add @avara-ui/reviews-loom`
    - Docs: https://avaraui.com/docs/nextjs/reviews#testimonial-loom-pro-envelope-carousel
 3. **3D stacked cards carousel** (`stacked-carousel`): Three stacked portrait cards that roll into place with arrow navigation.
    - Live: https://avaraui.com/view/reviews/stacked-carousel
    - Best for: testimonials that come with a portrait of the person
    - Avoid if: you have no portraits or photos of reviewers
    - Traits: 3 stacked portrait cards, rolling rotation, arrow navigation
-   - Install: `npx shadcn@latest add @avara-ui/reviews`
-   - Set these props: `{"variant":"stacked-carousel"}`
+   - Install: `npx shadcn@latest add @avara-ui/reviews-stacked`
    - Docs: https://avaraui.com/docs/nextjs/reviews#3d-stacked-cards-carousel-with-rolling-motion-arrows
 4. **Interactive brand logo carousel** (`logo-carousel`): Company logo tabs that switch a split testimonial quote card with the author's portrait.
    - Live: https://avaraui.com/view/reviews/logo-carousel
    - Best for: B2B proof: quotes from named companies, led by their logos
    - Avoid if: your reviewers are individuals with no company logos
    - Traits: company logo tabs, split quote card, author portrait
-   - Install: `npx shadcn@latest add @avara-ui/reviews`
-   - Set these props: `{"variant":"logo-carousel"}`
+   - Install: `npx shadcn@latest add @avara-ui/reviews-logo-carousel`
    - Docs: https://avaraui.com/docs/nextjs/reviews#interactive-brand-logo-carousel
 5. **Up-down vertical marquee** (`up-down-marquee`): Four infinite vertical columns of reviews scrolling up and down, pausing on hover.
    - Live: https://avaraui.com/view/reviews/up-down-marquee
    - Best for: a wall of many short reviews that shows volume
    - Avoid if: you have only a few reviews; you want visitors to read each one at their own pace
    - Traits: 4 infinite columns, alternating directions, pauses on hover
-   - Install: `npx shadcn@latest add @avara-ui/reviews`
-   - Set these props: `{"variant":"up-down-vertical-marquee"}`
+   - Install: `npx shadcn@latest add @avara-ui/reviews-marquee`
    - Docs: https://avaraui.com/docs/nextjs/reviews#updown-vertical-marquee
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"interactive-testimonial-switcher" \| "testimonial-loom" \| "up-down-vertical-marquee" \| "stacked-carousel" \| "logo-carousel"` | `"up-down-vertical-marquee"` | Determines the visual review layout style (interactive spotlight switcher with video badge, 4-stage interactive envelope loom, infinite up/down vertical marquee, 3D stacked cards, or brand logo carousel). |
+| `variant` | `ReviewsVariant` | `"up-down-vertical-marquee"` | Only on the deprecated `ReviewsBlock`, which renders the matching component below. The five components have no `variant`. |
 | `title` | `string` | `"Loved by Teams Worldwide"` | Main headline text rendered at the top of the reviews section. |
 | `subtitle` | `string` | `"See what founders, designers, and engineers are saying..."` | Supporting paragraph description displayed below the title. |
 | `reviews` | `ReviewItem[]` | `DEFAULT_REVIEWS` | Array of review objects with `id`, `name`, `role`, `avatar`, `rating`, and `content`. |
@@ -188,7 +130,7 @@ All 5 options as live previews: https://avaraui.com/view/reviews
 
 ## Which review layout should I pick?
 
-Use `up-down-vertical-marquee` for many short quotes, `stacked-carousel` for three portrait cards, `logo-carousel` for quotes tied to company logos, and `interactive-testimonial-switcher` or `testimonial-loom` for a featured quote with a thumbnail switcher. All are the one `reviews` item.
+Use `ReviewsMarquee` for many short quotes, `ReviewsStacked` for three portrait cards, `ReviewsLogoCarousel` for quotes tied to company logos, and `ReviewsSwitcher` or `ReviewsLoom` for a featured quote with a thumbnail switcher. Each is its own item, so install only the one you use.
 
 ## How do I use my own reviews?
 
@@ -196,7 +138,7 @@ Pass `reviews` as an array of `ReviewItem`. Each has a name, role, avatar, ratin
 
 ## Can the carousels move on their own?
 
-Yes. Set `autoSlide` and optionally `autoSlideInterval` in milliseconds. The arrow buttons always work.
+Yes. Set `autoSlide` (`ReviewsStacked`, `ReviewsLoom`) and optionally `autoSlideInterval` in milliseconds (`ReviewsStacked`). The arrow buttons always work.
 
 ## Can I use it without Next.js?
 

@@ -13,61 +13,32 @@ An animated FAQ section with an expandable question accordion, in two layouts.
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/faq-section.json
+npx shadcn@latest add https://avaraui.com/r/faq-two-column.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/faq-section
+npx shadcn@latest add @avara-ui/faq-two-column
 ```
 
-## 1. Homepage FAQ Section
-
-The complete homepage FAQ section. Features a centered header, ambient background glows, an architectural nature photography canvas that morphs dynamically with each open question, and an accessible accordion list.
-
-- Pass `eyebrow="Common Queries"` to customize the pill badge text displayed above the title.
-- Set `title="Frequently Asked Questions"` for the primary section headline.
-- Provide `description="..."` to customize the section summary paragraph beneath the title.
-
-```tsx
-import { FAQSection } from "@/components/custom/blocks/FAQSectionBlock";
-
-export default function FAQExample() {
-  return (
-    <div className="w-full">
-      <FAQSection
-        eyebrow="Common Queries"
-        title="Frequently Asked Questions"
-        description="Everything you need to know about using Docs UI, component integration, licensing, and custom styling."
-        showGlows
-        className="py-10 md:py-16 border-0"
-      />
-    </div>
-  );
-}
-```
-
-## 2. Two-Column Support FAQ
+### 2. Two-Column Support FAQ
 
 A two-column section: sticky heading and a support team contact card on the left, the expandable questions accordion on the right.
 
-- Set `variant="two-column"` to switch to a sticky two-column layout with support team contact card.
+- Use `TwoColumnFAQSection` for a sticky two-column layout with a support team contact card.
 - `title="Questions people ask..."` for the sticky left-hand headline.
 - `description` short introductory summary beneath the headline.
 
 ```tsx
-import { FAQSection } from "@/components/custom/blocks/FAQSectionBlock";
+import { TwoColumnFAQSection } from "@/components/custom/blocks/FAQTwoColumnBlock";
 
 export default function TwoColumnFAQExample() {
   return (
-    <FAQSection
-      variant="two-column"
-      eyebrow="Common Queries"
+    <TwoColumnFAQSection
       title="Questions people ask before they install."
       description="Short answers on licensing, theming and where the components run. If yours isn't here, we read every message."
-      showGlows
       className="border-0 shadow-none bg-transparent px-2 sm:px-6"
     />
   );
@@ -76,18 +47,18 @@ export default function TwoColumnFAQExample() {
 
 ## About Shadcn FAQ Section
 
-**What it is.** A full FAQ section for a landing page, in two layouts of one component. The default `canvas` layout pairs a centred header with a photography canvas that resizes and crossfades to match the open question. The `two-column` layout puts a sticky headline and a support team card beside the question list.
+**What it is.** A full FAQ section for a landing page, in two layouts that install separately. The `canvas` layout (`faq-section`) pairs a centred header with a photography canvas that resizes and crossfades to match the open question. The two-column layout (`faq-two-column`) puts a sticky headline and a support team card beside the question list.
 
 **How it is built.** Plain React and CSS transitions with theme tokens, plus `lucide-react` icons, and no animation library. Each question is a button with `aria-expanded`. Questions come from the `items` prop and fall back to a built-in set.
 
-**When to use it.** Use `canvas` on a marketing page where the FAQ should feel part of the design and you have photos for each answer. Use `two-column` for a support or help page with many questions and a person to contact.
+**When to use it.** Use `faq-section` on a marketing page where the FAQ should feel part of the design and you have photos for each answer. Use `faq-two-column` for a support or help page with many questions and a person to contact.
 
 ## For AI agents
 
 **When to use**
 
-- A landing-page FAQ with a header and an expandable question list (`canvas`)
-- A support or help page with many questions and a contact card (`two-column`)
+- A landing-page FAQ with a header and an expandable question list (`faq-section`)
+- A support or help page with many questions and a contact card (`faq-two-column`)
 
 **When not to use**
 
@@ -96,8 +67,9 @@ export default function TwoColumnFAQExample() {
 
 **Agent notes**
 
-- Import `{ FAQSection, type FAQItem }` from `@/components/custom/blocks/FAQSectionBlock`. It is one registry item; pick the layout with `variant`.
-- Ask the user which layout they want before installing. `canvas` needs a photo for every item in `items`; `two-column` takes `supportTeam` and `supportEmail`.
+- Two registry items. `faq-section`: import `{ FAQSection, type FAQItem }` from `@/components/custom/blocks/FAQSectionBlock`. `faq-two-column`: import `{ TwoColumnFAQSection }` from `@/components/custom/blocks/FAQTwoColumnBlock`.
+- Ask the user which layout they want, then install only that item. The canvas needs a photo for every item in `items`; the two-column takes text-only items plus `supportTeam` and `supportEmail`.
+- `FAQSection variant="two-column"` still works but is deprecated: use `TwoColumnFAQSection`.
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -107,7 +79,7 @@ All 2 options as live previews: https://avaraui.com/view/faq-section
 
 **Gotchas:**
 
-- Both are layouts of the one `faq-section` item: install it once and set `variant` from the index (the homepage layout needs none).
+- Each layout is its own item: install `faq-section` for the homepage layout or `faq-two-column` for the support layout, never both. `variant="two-column"` on `faq-section` is a deprecated forward to `faq-two-column`.
 
 ### The 2 variants
 
@@ -123,8 +95,7 @@ All 2 options as live previews: https://avaraui.com/view/faq-section
    - Best for: a support or help page with many questions and a person to contact
    - Avoid if: you have only a few questions; you have no support contact to show
    - Traits: sticky headline column, support contact card, accordion
-   - Install: `npx shadcn@latest add @avara-ui/faq-section`
-   - Set these props: `{"variant":"two-column"}`
+   - Install: `npx shadcn@latest add @avara-ui/faq-two-column`
    - Docs: https://avaraui.com/docs/nextjs/faq-section#2-two-column-support-faq
 
 ## Props Reference
@@ -133,7 +104,7 @@ All 2 options as live previews: https://avaraui.com/view/faq-section
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"canvas" \| "two-column"` | `"canvas"` | Layout presentation: `"canvas"` displays the centered nature canvas layout; `"two-column"` displays the sticky heading &amp; support card layout. |
+| `variant` | `"canvas" \| "two-column"` | `"canvas"` | Deprecated. `"canvas"` is the nature canvas layout. `"two-column"` forwards to `TwoColumnFAQSection`, which is its own item now. |
 | `eyebrow` | `string` | `"Common Queries"` | The pill badge text displayed above the title with a sparkles icon. Pass empty string or null to omit. |
 | `title` | `string` | `"Frequently Asked Questions"` | The primary headline string rendered in editorial serif styling. |
 | `description` | `string` | `"Everything you need to know..."` | The subtitle paragraph explaining the section context. |
@@ -158,6 +129,16 @@ All 2 options as live previews: https://avaraui.com/view/faq-section
 | `maxWidth` | `number` | Target canvas maximum width in pixels for dynamic morphing transitions. |
 | `clipCut` | `string` | Chamfer corner cut size (e.g. `"2.5rem"`) for the polygon clip-path. |
 
+### TwoColumnFAQSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `TwoColumnFAQItem[]` | built-in questions | Text-only questions: `id`, `question`, `answer` and an optional `category`. No photo fields. |
+| `supportTeam` | `{ name: string; src: string }[]` | three sample people | Avatars in the contact card. Pass an empty array to hide the card. |
+| `supportEmail` | `string` | `"hello@example.com"` | Address the contact link opens. |
+| `title`, `description` | `string` | sample copy | The sticky headline and the text under it. |
+| `defaultActiveId`, `id`, `className` | `string` |  | The question open on first render, the section id, and extra classes for the root. |
+
 ## Works with other components
 
 - Use [Accordion](https://avaraui.com/docs/reactjs/accordion) when you only need the disclosure list, without the header and canvas.
@@ -166,15 +147,15 @@ All 2 options as live previews: https://avaraui.com/view/faq-section
 
 ## Which FAQ layout should I use?
 
-Use `canvas` (the default) when each answer has a photo to show, and `two-column` when you want a sticky headline and a support card beside a long list. Both come from the one `faq-section` item.
+Install `faq-section` when each answer has a photo to show, and `faq-two-column` when you want a sticky headline and a support card beside a long list. Install only the one you use.
 
 ## How do I use my own questions?
 
-Pass `items` as an array of `FAQItem`. The type is exported from the block. Without it the section shows its built-in questions.
+Pass `items` as an array of `FAQItem` (with photo fields) to `FAQSection`, or `TwoColumnFAQItem` (text only) to `TwoColumnFAQSection`. Both types are exported from their block. Without `items` each shows its built-in questions.
 
 ## How do I show the support team in the two-column layout?
 
-Pass `supportTeam` as `{ name, src }` entries for the avatars and `supportEmail` for the contact address.
+On `TwoColumnFAQSection`, pass `supportTeam` as `{ name, src }` entries for the avatars and `supportEmail` for the contact address.
 
 ## Can I use it without Next.js?
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type React from "react";
+import type { RefObject } from "react";
 import gsap from "gsap";
 import { prefersReducedMotion } from "@/lib/animate";
 import {
@@ -24,7 +25,7 @@ const MAX_CELLS = 4200;
 const HOLD = 0.3;
 const FADE = 0.45;
 
-function PixelLayer({ root, columns }: LayerProps & { columns: number }) {
+function PixelLayer({ root, content, columns }: LayerProps & { content: RefObject<HTMLDivElement | null>; columns: number }) {
   const grid = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,10 +53,24 @@ function PixelLayer({ root, columns }: LayerProps & { columns: number }) {
       g.style.gridAutoRows = `${size}px`;
       cells = Array.from({ length: cols * rows }, () => {
         const cell = document.createElement("span");
-        cell.className = "bg-primary opacity-0";
+        cell.className = "relative block overflow-hidden bg-primary opacity-0";
         g.appendChild(cell);
         return cell;
       });
+    };
+
+    // A struck cell paints its own copy of the content in the on-primary colour, shifted so it
+    // lines up with the original, so text stays readable inside the pixel. Built on first strike.
+    const inkCell = (cell: HTMLElement, c: number, r: number) => {
+      const src = content.current;
+      if (!src || cell.firstChild) return;
+      const ink = document.createElement("div");
+      ink.setAttribute("aria-hidden", "true");
+      ink.className =
+        "pointer-events-none absolute flex items-center justify-center text-primary-foreground [container-type:inline-size] [&_*]:!text-primary-foreground";
+      ink.style.cssText = `width:${host.offsetWidth}px;height:${host.offsetHeight}px;left:${-c * size}px;top:${-r * size}px`;
+      for (const node of Array.from(src.childNodes)) ink.appendChild(node.cloneNode(true));
+      cell.appendChild(ink);
     };
 
     // Only the cell under the pointer lights: it snaps to full colour, holds, then
@@ -64,6 +79,7 @@ function PixelLayer({ root, columns }: LayerProps & { columns: number }) {
       const c = Math.floor(px / size);
       const r = Math.floor(py / size);
       if (r < 0 || c < 0 || r >= rows || c >= cols) return;
+      inkCell(cells[r * cols + c], c, r);
       gsap.fromTo(
         cells[r * cols + c],
         { opacity: 1, filter: "blur(0px)" },
@@ -105,7 +121,7 @@ function PixelLayer({ root, columns }: LayerProps & { columns: number }) {
     };
   }, [root, columns]);
 
-  return <div ref={grid} aria-hidden className="pointer-events-none absolute inset-0 z-0 grid content-start" />;
+  return <div ref={grid} aria-hidden className="pointer-events-none absolute inset-0 z-20 grid content-start" />;
 }
 
 function DefaultContent() {
@@ -127,11 +143,14 @@ export function PixelTrailCursor({
   ...props
 }: PixelTrailCursorProps) {
   const root = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
 
   return (
     <CursorStage ref={root} containerQuery className={className} {...props}>
-      <PixelLayer root={root} columns={columns} />
-      {children ?? <DefaultContent />}
+      <PixelLayer root={root} content={content} columns={columns} />
+      <div ref={content} className="contents">
+        {children ?? <DefaultContent />}
+      </div>
       <ArrowLayer root={root} />
     </CursorStage>
   );

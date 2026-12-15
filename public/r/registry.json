@@ -1422,6 +1422,11 @@
           "path": "src/components/custom/ui/button-variants.ts",
           "type": "registry:component",
           "target": "components/custom/ui/button-variants.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."

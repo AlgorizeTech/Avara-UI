@@ -114,7 +114,7 @@ npx shadcn@latest add https://avaraui.com/r/ai-chat-motion.json
 
 ### Compact
 
-- Set `variant="compact"` for no history sidebar. While nothing has been said it is a hero — `heroTitle` over the prompt bar, no header, no messages. The first message you send swaps it for the conversation view, and **New chat** in that view brings the hero back.
+- Set `size="compact"` for no history sidebar. While nothing has been said it is a hero — `heroTitle` over the prompt bar, no header, no messages. The first message you send swaps it for the conversation view, and **New chat** in that view brings the hero back.
 - `heroTitle` and `heroSubtitle` set the copy above the bar. Seed `initialMessages` instead and it opens on the conversation directly.
 - `showSidebar=false` does the same to any other variant, so a `glass` panel can open on its hero too.
 
@@ -128,7 +128,7 @@ export default function CompactAssistant() {
         {/* No sidebar and nothing said yet: just the title and the prompt bar, like a hero.
             The first message swaps it for the conversation view. */}
         <AIChat
-          variant="compact"
+          size="compact"
           defaultModelId="lumen-flash"
           chatHistory={[]}
           initialMessages={[]}
@@ -335,7 +335,7 @@ All 5 options as live previews: https://avaraui.com/view/ai-chat
    - Avoid if: users need to browse past conversations
    - Traits: no sidebar, hero prompt before the first message, `heroTitle` and `heroSubtitle` copy
    - Install: `npx shadcn@latest add @avara-ui/ai-chat`
-   - Set these props: `{"variant":"compact"}`
+   - Set these props: `{"size":"compact"}`
    - Docs: https://avaraui.com/docs/nextjs/ai-chat#compact
 4. **Glass** (`glass`): Translucent panels with backdrop blur; the accent can be tinted to hold up against your backdrop.
    - Live: https://avaraui.com/view/ai-chat/glass
@@ -360,8 +360,9 @@ All 5 options as live previews: https://avaraui.com/view/ai-chat
 | --- | --- | --- | --- |
 | `chatHistory` | `ChatThread[]` | `[]` | Array of objects containing `id`, `title`, and string `date` group ("Today", etc) for the sidebar. |
 | `initialMessages` | `Message[]` | `[]` | Array of initial message objects (`id`, `role`, `content`, `time`) to populate the active chat window. Optional `attachments`, `model` and `effort` render file chips in the bubble and a model tag on the timestamp. |
-| `variant` | `"default" \| "minimal" \| "glass" \| "compact" \| "liquid-glass"` | `"default"` | Applies overarching structural and aesthetic layout styling. `"compact"` is the default shell without the history sidebar, and `"liquid-glass"` delivers high-refraction specular liquid glass physics. |
-| `showSidebar` | `boolean` | `variant !== "compact"` | Renders the thread history beside the conversation. Pass `false` to remove it from any variant; an empty thread then shows the hero, and a `New chat` button appears in the conversation header. |
+| `variant` | `"default" \| "minimal" \| "glass" \| "liquid-glass"` | `"default"` | Applies overarching structural and aesthetic layout styling, and `"liquid-glass"` delivers high-refraction specular liquid glass physics. `"compact"` still works but is deprecated: use `size="compact"`. |
+| `size` | `"default" \| "compact"` | `"default"` | `"compact"` drops the history sidebar and shows a hero prompt until the first message. |
+| `showSidebar` | `boolean` | `size !== "compact"` | Renders the thread history beside the conversation. Pass `false` to remove it from any variant; an empty thread then shows the hero, and a `New chat` button appears in the conversation header. |
 | `heroTitle` | `string` | `"What can I help you with?"` | Title above the prompt bar in the hero state (sidebar-less, nothing said yet). |
 | `heroSubtitle` | `string` | — | Optional line under the hero title. |
 | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies global color themes to the active states, buttons, gradients, and send icons. `"primary"` follows your theme tokens; a hex string (e.g. `"#8b5cf6"`) is injected as CSS variables. Unrecognised names fall back to `"primary"`. |

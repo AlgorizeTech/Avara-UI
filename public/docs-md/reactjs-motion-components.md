@@ -27,7 +27,7 @@ different animation library.
 
 **Cards & Stacks**
 
-- [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of… (Motion build available)
+- [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons and optional looping, plus a three-card looping fan… (Motion build available)
 - [Draggable Card List](https://avaraui.com/docs-md/nextjs-draggable-card-list.md): A list of rows or cards you reorder by dragging, with spring dragging and a keyboard-friendly grip. (Motion build available)
 - [Folder](https://avaraui.com/docs-md/nextjs-folder.md): A tactile folder (`Folder`, `SkeletonCard`) with a 3D frosted-glass pocket, OKLCH color-derived shades, and fanned card previews on hover, tap, or… (Motion build available)
 - [Kanban Board](https://avaraui.com/docs-md/nextjs-kanban-board.md): A React Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. (Motion build available)

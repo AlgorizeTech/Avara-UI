@@ -8,169 +8,184 @@ url: https://avaraui.com/docs/nextjs/action-buttons
 
 Animated action buttons: slide to confirm, hold to delete, star, add to cart, waitlist and payment.
 
-## Installation
-
-Add the component by URL — no setup needed:
+<ExampleShowcase minHeight={260}
+headingLevel={2}
+name="action-buttons"
+colorControl
+columns={1}
+installation={<>Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/action-buttons.json
+npx shadcn@latest add https://avaraui.com/r/interactive-button.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/action-buttons
+npx shadcn@latest add @avara-ui/interactive-button
 ```
 
 Or the Motion build (same props, same file — install one):
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/action-buttons-motion.json
+npx shadcn@latest add https://avaraui.com/r/interactive-button-motion.json
+```Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/hold-to-confirm.json
 ```
 
-## Slide to Deploy
+Or register the @avara-ui registry once per project and add it by name:
 
-Draggable slide-to-confirm track with a clipped ink sweep, non-overshoot spring return, tap nudge, and `Deploying` → `Deployed` feedback.
-
-- Slide to Confirm `SlideToConfirm=threshold, resetAfter` draggable slider thumb with ink clip-path reveal, tap nudge, and `Deploying` → `Deployed` feedback.
-
-```tsx
-import { SlideToConfirm } from "@/components/custom/blocks/ActionButtons";
-
-export default function Demo() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-      <SlideToConfirm
-        action={() => new Promise((r) => setTimeout(r, 1200))}
-        resetAfter={2000}
-      />
-    </div>
-  );
-}
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/hold-to-confirm
 ```
 
-## Star & Upvote
+Or the Motion build (same props, same file — install one):
 
-Split counter buttons with a spring icon twirl, gold star or upvote triangle fill, and carry-animated odometer digits.
+```bash
+npx shadcn@latest add https://avaraui.com/r/hold-to-confirm-motion.json
+```</>}
+examples={[
+{
+title: "Download & Delete",
+description: "A download button with a live progress sweep, beside a press-and-hold delete with a hinged trash lid and linear fill.",
+propNotes: [
+{ lead: "Interactive Download", prop: "InteractiveButton", value: "action(progress)", effect: "sweeps horizontal progress fill with live percentage or indeterminate creep." },
+{ lead: "Hold to Confirm", prop: "HoldToConfirm", value: "holdDuration", effect: "lifts trash lid `-34deg` and fills background over hold duration; shows `Keep holding` on early tap." },
+],
+props: { group: "download-delete" },
+usage: usageDownload,
+code: extractMotionCode("src/components/custom/blocks/InteractiveButtonBlock.tsx"),
+},
+]}
+/>
 
-- Star & Upvote `StarButton=icon="star" | "upvote"` toggles pressed state with spring icon twirl and carry-animated odometer digits.
+<ExampleShowcase minHeight={260}
+headingLevel={2}
+name="action-buttons"
+colorControl
+columns={1}
+installation={<>Add the component by URL — no setup needed:
 
-```tsx
-import { StarButton } from "@/components/custom/blocks/ActionButtons";
-
-export default function Demo() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-      <StarButton count={1299} />
-      <StarButton icon="upvote" count={128} />
-    </div>
-  );
-}
+```bash
+npx shadcn@latest add https://avaraui.com/r/split-button.json
 ```
 
-## Download & Delete
+Or register the @avara-ui registry once per project and add it by name:
 
-A download button with a live progress sweep, beside a press-and-hold delete with a hinged trash lid and linear fill.
-
-- Interactive Download `InteractiveButton=action(progress)` sweeps horizontal progress fill with live percentage or indeterminate creep.
-- Hold to Confirm `HoldToConfirm=holdDuration` lifts trash lid `-34deg` and fills background over hold duration; shows `Keep holding` on early tap.
-
-```tsx
-import { InteractiveButton, HoldToConfirm } from "@/components/custom/blocks/ActionButtons";
-
-export default function Demo() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-      <InteractiveButton
-        action={async (progress) => {
-          for (let p = 0; p <= 100; p += 10) {
-            progress(p / 100);
-            await new Promise((r) => setTimeout(r, 160));
-          }
-        }}
-      >
-        Download
-      </InteractiveButton>
-
-      <HoldToConfirm
-        action={() => new Promise((r) => setTimeout(r, 900))}
-        resetAfter={2000}
-      />
-    </div>
-  );
-}
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/split-button
 ```
 
-## Join Waitlist
+Or the Motion build (same props, same file — install one):
 
-A button that expands into an inline email form and rolls the returned queue position with an odometer.
+```bash
+npx shadcn@latest add https://avaraui.com/r/split-button-motion.json
+```Add the component by URL — no setup needed:
 
-- Waitlist Button `WaitlistButton=action(email)` expands smoothly into an inline email form and rolls queue position with an odometer.
-
-```tsx
-import { WaitlistButton } from "@/components/custom/blocks/ActionButtons";
-
-export default function Demo() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-      <WaitlistButton
-        action={async () => {
-          await new Promise((r) => setTimeout(r, 1000));
-          return { position: 42 };
-        }}
-      />
-    </div>
-  );
-}
+```bash
+npx shadcn@latest add https://avaraui.com/r/add-to-cart-button.json
 ```
 
-## Deploy & Cart
+Or register the @avara-ui registry once per project and add it by name:
 
-A split deploy button with an animated mode menu, and an add-to-cart button that drops a parcel into the basket and becomes a quantity stepper.
-
-- Split Button `SplitButton=options, onAction` primary action button paired with an animated dropdown menu for switching modes.
-- Add to Cart `AddToCart=price, max` drops a parcel into the dipping basket and morphs into a rolling quantity stepper.
-
-```tsx
-import { SplitButton, AddToCart } from "@/components/custom/blocks/ActionButtons";
-
-export default function Demo() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-      <SplitButton onAction={() => new Promise((r) => setTimeout(r, 1100))} />
-
-      <AddToCart price="$48.00" max={9} />
-    </div>
-  );
-}
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/add-to-cart-button
 ```
 
-## Save Changes & Pay
+Or the Motion build (same props, same file — install one):
 
-An async save button with a delayed spinner and checkmark, and a checkout button that moves through processing to paid.
+```bash
+npx shadcn@latest add https://avaraui.com/r/add-to-cart-button-motion.json
+```</>}
+examples={[
+{
+title: "Deploy & Cart",
+description: "A split deploy button with an animated mode menu, and an add-to-cart button that drops a parcel into the basket and becomes a quantity stepper.",
+propNotes: [
+{ lead: "Split Button", prop: "SplitButton", value: "options, onAction", effect: "primary action button paired with an animated dropdown menu for switching modes." },
+{ lead: "Add to Cart", prop: "AddToCart", value: "price, max", effect: "drops a parcel into the dipping basket and morphs into a rolling quantity stepper." },
+],
+props: { group: "deploy-cart" },
+usage: usageDeploy,
+code: extractMotionCode("src/components/custom/blocks/SplitButtonBlock.tsx"),
+},
+]}
+/>
 
-- Async Button `AsyncButton=action()` delays spinner by `loadingDelay` (200ms) and morphs to checkmark on resolve.
-- Payment Button `PaymentButton=amount, action` transitions through idle → processing → paid (or shakes on failed).
+<ExampleShowcase minHeight={260}
+headingLevel={2}
+name="action-buttons"
+colorControl
+columns={1}
+installation={<>Add the component by URL — no setup needed:
 
-```tsx
-import { AsyncButton, PaymentButton } from "@/components/custom/blocks/ActionButtons";
+```bash
+npx shadcn@latest add https://avaraui.com/r/async-button.json
+```
 
-export default function Demo() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
-      <AsyncButton action={() => new Promise((r) => setTimeout(r, 1200))}>
-        Save changes
-      </AsyncButton>
+Or register the @avara-ui registry once per project and add it by name:
 
-      <PaymentButton
-        amount="$49.00"
-        action={() => new Promise((r) => setTimeout(r, 1200))}
-        resetAfter={2200}
-      />
-    </div>
-  );
-}
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/async-button
+```
+
+Or the Motion build (same props, same file — install one):
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/async-button-motion.json
+```Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/payment-button.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/payment-button
+```
+
+Or the Motion build (same props, same file — install one):
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/payment-button-motion.json
+```</>}
+examples={[
+{
+title: "Save Changes & Pay",
+description: "An async save button with a delayed spinner and checkmark, and a checkout button that moves through processing to paid.",
+propNotes: [
+{ lead: "Async Button", prop: "AsyncButton", value: "action()", effect: "delays spinner by `loadingDelay` (200ms) and morphs to checkmark on resolve." },
+{ lead: "Payment Button", prop: "PaymentButton", value: "amount, action", effect: "transitions through idle → processing → paid (or shakes on failed)." },
+],
+props: { group: "save-pay" },
+usage: usageSave,
+code: extractMotionCode("src/components/custom/blocks/AsyncButtonBlock.tsx"),
+},
+]}
+/>
+
+## Installation
+
+Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/liquid-fill-button.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/liquid-fill-button
 ```
 
 ## Liquid Fill
@@ -210,9 +225,9 @@ export default function Demo() {
 
 ## About Action Buttons
 
-**What it is.** Ten stateful buttons for the moments a plain button can't carry: confirming a risky action, saving, paying, joining a waitlist, adding to a cart. They are named exports of one file. Each runs the promise you pass as `action` and moves through idle, pending, done and failed states on its own.
+**What it is.** Ten stateful buttons for the moments a plain button can't carry: confirming a risky action, saving, paying, joining a waitlist, adding to a cart. Each is its own install, so you take only the one you use. Each runs the promise you pass as `action` and moves through idle, pending, done and failed states on its own.
 
-**How it is built.** CSS handles the fixed-value motion and GSAP handles the pointer, drag and physics effects. A Motion build ships the same file on Motion instead. Colours come from your theme tokens, and the animation reads `prefers-reduced-motion`.
+**How it is built.** CSS handles the fixed-value motion and GSAP handles the pointer, drag and physics effects. A Motion build of each ships on Motion instead. Colours come from your theme tokens, and the animation reads `prefers-reduced-motion`.
 
 **When to use it.** Reach for these when an action takes time, can fail or can't be undone. For a button that only navigates, a plain shadcn button is enough.
 
@@ -231,10 +246,107 @@ export default function Demo() {
 
 **Agent notes**
 
-- Import the named exports from `@/components/custom/blocks/ActionButtons`; there is no default export.
+- Ask which button the user wants, then install only that item: `async-button`, `waitlist-button`, `hold-to-confirm`, `star-button`, `follow-button`, `split-button`, `add-to-cart-button`, `payment-button`, `interactive-button` or `slide-to-confirm`. The old `action-buttons` item still works but installs all ten.
+- Import from the item's file, for example `import { SlideToConfirm } from "@/components/custom/blocks/SlideToConfirmBlock"`; there is no default export. The files are `AsyncButtonBlock`, `WaitlistButtonBlock`, `HoldToConfirmBlock`, `StarButtonBlock`, `FollowButtonBlock`, `SplitButtonBlock`, `AddToCartButtonBlock` (exports `AddToCart`), `PaymentButtonBlock`, `InteractiveButtonBlock` and `SlideToConfirmBlock`.
 - `action` must return a promise. On the confirm, hold, waitlist and payment buttons a rejected promise shows the failed state, so don't swallow errors inside it.
 - `SlideToConfirm`, `HoldToConfirm` and `PaymentButton` stay on their done state until you set `resetAfter` (milliseconds). `AsyncButton` and `InteractiveButton` use `successDuration` instead.
-- Install the GSAP build (`action-buttons`) or the Motion build (`action-buttons-motion`), not both.
+- Install the GSAP build (for example `slide-to-confirm`) or its Motion build (`slide-to-confirm-motion`), not both.
+
+**Ask before you pick.** This page has 11 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 11 options as live previews: https://avaraui.com/view/action-buttons
+
+**When to use it.** Stateful buttons for the moments a plain button cannot carry: confirming a risky action, saving, paying, joining a waitlist, following, adding to a cart.
+
+**When to use something else:**
+
+- [Button](https://avaraui.com/docs/nextjs/button): for a plain submit or link with no pending and done states.
+
+**Gotchas:**
+
+- Each button is its own item: install only the one the user picks. The old `action-buttons` item still works but installs all ten.
+- `action` must return a promise. A rejected promise shows the failed state on the confirm, hold, waitlist and payment buttons, so do not swallow errors inside it.
+- `slide-to-confirm`, `hold-to-confirm` and `payment-button` stay on their done state until `resetAfter` (ms) is set.
+
+### The 11 variants
+
+1. **Slide to confirm** (`slide-to-confirm`): A draggable track: drag the thumb past 90% to run a risky action, with pending, done and error labels.
+   - Live: https://avaraui.com/view/action-buttons/slide-to-confirm
+   - Best for: a deploy, publish or send that must not trigger by accident
+   - Avoid if: the action is harmless and one tap is enough
+   - Traits: drag gesture, keyboard accessible, pending, done and error labels
+   - Install: `npx shadcn@latest add @avara-ui/slide-to-confirm`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#slide-to-deploy
+2. **Hold to confirm** (`hold-to-confirm`): A press-and-hold button with a hinged trash lid and a linear fill; releasing early asks to keep holding.
+   - Live: https://avaraui.com/view/action-buttons/hold-to-confirm
+   - Best for: a delete or reset that should take a deliberate, sustained press
+   - Avoid if: the confirmation needs a written explanation, which a dialog shows better
+   - Traits: press and hold, fill progress, destructive
+   - Install: `npx shadcn@latest add @avara-ui/hold-to-confirm`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#hold-to-confirm
+3. **Async button** (`async-button`): A button that runs an async call: a spinner after a short delay, then a checkmark, then back to idle.
+   - Live: https://avaraui.com/view/action-buttons/async-button
+   - Best for: save, submit and refresh buttons
+   - Avoid if: you need progress shown, or the confirm-before-you-act feel
+   - Traits: spinner delay, checkmark, any async action
+   - Install: `npx shadcn@latest add @avara-ui/async-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#save-changes-pay
+4. **Payment button** (`payment-button`): A checkout button that moves idle, processing, paid, and shakes into a failed state if the payment is rejected.
+   - Live: https://avaraui.com/view/action-buttons/payment-button
+   - Best for: a pay or purchase action that shows the amount
+   - Avoid if: the action is not a payment, since the copy is about paying
+   - Traits: amount shown, processing and paid states, failed shake
+   - Install: `npx shadcn@latest add @avara-ui/payment-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#payment-button
+5. **Interactive button** (`interactive-button`): A download-style button with a live percentage sweep, or an indeterminate creep when no progress is reported.
+   - Live: https://avaraui.com/view/action-buttons/interactive-button
+   - Best for: a download, export or upload that can report progress
+   - Avoid if: the action has no duration worth showing
+   - Traits: progress fill, live percentage, success state
+   - Install: `npx shadcn@latest add @avara-ui/interactive-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#download-delete
+6. **Waitlist button** (`waitlist-button`): A button that grows into an inline email form and rolls the returned queue position in an odometer.
+   - Live: https://avaraui.com/view/action-buttons/waitlist-button
+   - Best for: joining a waitlist or newsletter without opening a modal
+   - Avoid if: you need more than one field
+   - Traits: inline email form, queue position odometer, validation
+   - Install: `npx shadcn@latest add @avara-ui/waitlist-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#join-waitlist
+7. **Star button** (`star-button`): A split counter button with a spring star or upvote icon and an odometer count, or a live GitHub star count.
+   - Live: https://avaraui.com/view/action-buttons/star-button
+   - Best for: stars, likes and upvotes, including a repo star count
+   - Avoid if: you need a plain on and off toggle with no count
+   - Traits: counter, star or upvote icon, GitHub repo count
+   - Install: `npx shadcn@latest add @avara-ui/star-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#star-upvote
+8. **Follow button** (`follow-button`): A follow button whose icon morphs between follow and following, with an Unfollow label on hover.
+   - Live: https://avaraui.com/view/action-buttons/follow-button
+   - Best for: profile cards and people lists
+   - Avoid if: the toggle is not about following a person or page
+   - Traits: icon morph, hover unfollow, controlled or uncontrolled
+   - Install: `npx shadcn@latest add @avara-ui/follow-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#follow-button
+9. **Split button** (`split-button`): A primary action joined to an animated menu of modes, such as deploy targets.
+   - Live: https://avaraui.com/view/action-buttons/split-button
+   - Best for: one action with a few modes, like deploy to preview or production
+   - Avoid if: there is only one mode
+   - Traits: primary action plus menu, option descriptions and icons, promise-aware
+   - Install: `npx shadcn@latest add @avara-ui/split-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#deploy-cart
+10. **Add to cart button** (`add-to-cart-button`): An add-to-cart button that drops a parcel into a basket, then becomes a rolling quantity stepper.
+   - Live: https://avaraui.com/view/action-buttons/add-to-cart-button
+   - Best for: product cards and listings
+   - Avoid if: you only need a link to the product page
+   - Traits: basket animation, quantity stepper, price on the button
+   - Install: `npx shadcn@latest add @avara-ui/add-to-cart-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#add-to-cart
+11. **Liquid fill button** (`liquid-fill-button`): Success and delete buttons that hold a spinner, then pour liquid into the button with a drawn check.
+   - Live: https://avaraui.com/view/action-buttons/liquid-fill-button
+   - Best for: a save or delete that should end with a satisfying confirmation
+   - Avoid if: you want the plain spinner and checkmark (use the async button)
+   - Traits: liquid pour, success and destructive tones, own item
+   - Install: `npx shadcn@latest add @avara-ui/liquid-fill-button`
+   - Docs: https://avaraui.com/docs/nextjs/action-buttons#liquid-fill
 
 ## Props Reference
 
@@ -392,7 +504,7 @@ Yes. Pass an async `action` and the button shows its own pending, done and faile
 
 ## Should I use the GSAP or the Motion build?
 
-Either one. Both have the same props, the same file and the same install path, so pick the library your project already ships. GSAP is the default (`action-buttons`) and `action-buttons-motion` is the Motion twin. Install one, not both.
+Either one. Both have the same props, the same file and the same install path, so pick the library your project already ships. GSAP is the default (for example `slide-to-confirm`) and `slide-to-confirm-motion` is its Motion twin. Install one, not both.
 
 ## Are the buttons accessible?
 

@@ -273,32 +273,6 @@ export default function SalesCalendar() {
 
 <ExampleShowcase
   headingLevel={2}
-  name="calendar-picker"
-  columns={1}
-  colorControl={false}
-  installation={<Installation name="calendar-picker" usage="below" />}
-  examples={[
-    {
-      title: "Calendar picker",
-      ground: "stone",
-      description: "A plain date grid for forms, popovers and cards.",
-      propNotes: [
-        {
-          lead: "Pass",
-          prop: "mode",
-          value: '"single"',
-          effect: "with `selected` and `onSelect`; `\"range\"` and `\"multiple\"` work too, as in react-day-picker.",
-        },
-      ],
-      props: {},
-      usage: usagePicker,
-      code: extractCode("src/components/custom/blocks/CalendarPickerBlock.tsx"),
-    },
-  ]}
-/>
-
-<ExampleShowcase
-  headingLevel={2}
   name="cash-calendar"
   columns={1}
   installation={<Installation name="cash-calendar" usage="below" />}
@@ -326,6 +300,33 @@ export default function SalesCalendar() {
       props: {},
       usage: usageCash,
       code: extractCode("src/components/custom/blocks/CashCalendar.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  headingLevel={2}
+  name="calendar-picker"
+  columns={1}
+  colorControl={false}
+  installation={<Installation name="calendar-picker" usage="below" />}
+  examples={[
+    {
+      title: "Calendar picker",
+      ground: "stone",
+      minHeight: 380,
+      description: "A plain date grid for forms, popovers and cards.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "mode",
+          value: '"single"',
+          effect: "with `selected` and `onSelect`; `\"range\"` and `\"multiple\"` work too, as in react-day-picker.",
+        },
+      ],
+      props: {},
+      usage: usagePicker,
+      code: extractCode("src/components/custom/blocks/CalendarPickerBlock.tsx"),
     },
   ]}
 />

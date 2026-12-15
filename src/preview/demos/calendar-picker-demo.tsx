@@ -12,7 +12,6 @@ export default function CalendarPickerDemo() {
         mode="single"
         selected={date}
         onSelect={setDate}
-        className="rounded-xl border"
       />
     </div>
   );
