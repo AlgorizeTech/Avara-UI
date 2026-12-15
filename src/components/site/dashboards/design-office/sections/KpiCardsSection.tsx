@@ -1,0 +1,122 @@
+"use client";
+
+import React from "react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Headphones,
+  ListChecks,
+  Tag,
+  Users,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import data from "../data.json";
+
+const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  tag: Tag,
+  list: ListChecks,
+  users: Users,
+  headphones: Headphones,
+};
+
+function formatScaledValue(raw: string, multiplier: number) {
+  if (multiplier === 1) return raw;
+  const hasDollar = raw.startsWith("$");
+  const hasDotThousands = /^\$?\d{1,3},\d{3}\.\d{3}$/.test(raw);
+  const numeric = Number(raw.replace(/[^0-9]/g, ""));
+  if (!Number.isFinite(numeric) || numeric === 0) return raw;
+  const scaled = Math.round(numeric * multiplier);
+  if (hasDotThousands) {
+    const str = String(scaled).padStart(4, "0");
+    const head = str.slice(0, -3).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const tail = str.slice(-3);
+    return `${hasDollar ? "$" : ""}${head}.${tail}`;
+  }
+  return `${hasDollar ? "$" : ""}${scaled.toLocaleString("en-US")}`;
+}
+
+export function KpiCardsSection({
+  periodMultiplier = 1,
+  searchQuery = "",
+}: {
+  periodMultiplier?: number;
+  searchQuery?: string;
+}) {
+  const query = searchQuery.trim().toLowerCase();
+  const visibleKpis = query
+    ? data.kpis.filter(
+        (k) =>
+          k.title.toLowerCase().includes(query) ||
+          k.note.toLowerCase().includes(query),
+      )
+    : data.kpis;
+  const items = visibleKpis.length > 0 ? visibleKpis : data.kpis;
+
+  return (
+    <section
+      aria-label="Key metrics"
+      className="grid grid-cols-1 gap-3 @sm:grid-cols-2 @4xl:grid-cols-4"
+    >
+      {items.map((kpi) => {
+        const Icon = KPI_ICON_MAP[kpi.icon] ?? Tag;
+        const isUp = kpi.trend === "up";
+        const displayValue = formatScaledValue(kpi.value, periodMultiplier);
+        return (
+          <article
+            key={kpi.id}
+            className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+          >
+            {/* Outer Header Strip */}
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
+              <Icon className="size-3 text-[#52525b]" />
+              <span>{kpi.title}</span>
+            </div>
+
+            {/* Inner White Card */}
+            <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              {/* Metric Value + Arrow */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-1.5">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                    {displayValue}
+                  </span>
+                  {"inlineBadge" in kpi && kpi.inlineBadge && (
+                    <span className="rounded-md bg-[#e9f9ef] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#16a34a]">
+                      {kpi.inlineBadge}
+                    </span>
+                  )}
+                  {"unit" in kpi && kpi.unit && (
+                    <span className="text-[11px] font-normal text-[#71717a]">
+                      {kpi.unit}
+                    </span>
+                  )}
+                </div>
+                <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+              </div>
+
+              {/* Footer Delta Row */}
+              <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
+                    isUp
+                      ? "bg-[#e9f9ef] text-[#16a34a]"
+                      : "bg-[#feecec] text-[#ef4444]",
+                  )}
+                >
+                  {isUp ? (
+                    <ArrowUpRight className="size-2.5" />
+                  ) : (
+                    <ArrowDownRight className="size-2.5" />
+                  )}
+                  <span>{kpi.delta}</span>
+                </span>
+                <span className="text-[#71717a]">{kpi.note}</span>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
+}

@@ -1,0 +1,129 @@
+"use client";
+
+import React, { useState } from "react";
+import { inter, plusJakartaSans } from "@/assets/fonts";
+import { cn } from "@/lib/utils";
+import {
+  TemplatePage,
+  type TemplatePreviewTab,
+} from "@/components/site/TemplatePage";
+import data from "./data.json";
+import { SidebarSection } from "./sections/SidebarSection";
+import { TopbarSection } from "./sections/TopbarSection";
+import { KpiCardsSection } from "./sections/KpiCardsSection";
+import { ChannelPerformanceSection } from "./sections/ChannelPerformanceSection";
+import { AverageSalesSection } from "./sections/AverageSalesSection";
+import { RecentActivitySection } from "./sections/RecentActivitySection";
+import { TopProductsSection } from "./sections/TopProductsSection";
+import { TotalVisitorSection } from "./sections/TotalVisitorSection";
+
+function DesignOfficeDashboardPreview() {
+  const [activeNav, setActiveNav] = useState("dashboard");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedPeriod, setSelectedPeriod] = useState(
+    data.topbar.periods[1]?.id ?? "30d",
+  );
+  const [selectedChannel, setSelectedChannel] = useState(
+    data.topbar.channelFilters[0] ?? "All Channels",
+  );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const periodMultiplier =
+    data.topbar.periods.find((p) => p.id === selectedPeriod)?.multiplier ?? 1;
+
+  return (
+    <div
+      className={cn(
+        "@container relative flex h-[min(820px,84dvh)] min-h-[560px] w-full overflow-hidden bg-[#f8f9fb] text-[#111827] antialiased",
+        inter.className,
+      )}
+    >
+      {/* Left Navigation Sidebar */}
+      <SidebarSection
+        activeNav={activeNav}
+        onSelectNav={setActiveNav}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
+
+      {/* Main Content Area */}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#f8f9fb]">
+        <TopbarSection
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          selectedPeriod={selectedPeriod}
+          onPeriodChange={setSelectedPeriod}
+          selectedChannel={selectedChannel}
+          onChannelChange={setSelectedChannel}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        />
+
+        <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5">
+          {/* 4-Column KPI Summary Row */}
+          <KpiCardsSection
+            periodMultiplier={periodMultiplier}
+            searchQuery={searchQuery}
+          />
+
+          {/* Lower Asymmetric Grid */}
+          <div className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12">
+            {/* Left Column: Channel Performance + Recent Activity */}
+            <div className="flex flex-col gap-3.5 @3xl:col-span-4">
+              <ChannelPerformanceSection selectedChannel={selectedChannel} />
+              <RecentActivitySection searchQuery={searchQuery} />
+            </div>
+
+            {/* Right Column: Average Sales + Top 3 Product / Total Visitor */}
+            <div className="flex flex-col gap-3.5 @3xl:col-span-8">
+              <AverageSalesSection />
+              <div className="grid grid-cols-1 gap-3.5 @xl:grid-cols-2">
+                <TopProductsSection />
+                <TotalVisitorSection />
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+const DESIGN_OFFICE_PAGES: TemplatePreviewTab[] = [
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    path: "/",
+    render: () => <DesignOfficeDashboardPreview />,
+  },
+];
+
+export function DesignOfficeDashboardView() {
+  return (
+    <TemplatePage
+      category={data.meta.category}
+      tier="Free"
+      isNew
+      title={data.meta.title}
+      description={data.meta.description}
+      demoDomain={data.meta.demoDomain}
+      defaultPrimaryColor="#18181b"
+      defaultFont={{
+        className: cn(inter.className, plusJakartaSans.className),
+        fontFamily: inter.style.fontFamily,
+        headingFontFamily: plusJakartaSans.style.fontFamily,
+      }}
+      pages={DESIGN_OFFICE_PAGES}
+      whatYouGet={{
+        description: data.meta.whatYouGetDescription,
+        techStack: [
+          { name: "Next.js", version: "16", iconKey: "nextjs" },
+          { name: "React", version: "19", iconKey: "react" },
+          { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
+          { name: "TypeScript", version: "5", iconKey: "typescript" },
+          { name: "MDX", version: "3", iconKey: "mdx" },
+        ],
+        features: data.meta.features,
+      }}
+    />
+  );
+}

@@ -1,0 +1,288 @@
+{
+  "meta": {
+    "category": "Marketing & Sales Dashboard",
+    "tier": "Free",
+    "title": "Design Office",
+    "description": "A clean, modular marketing and sales analytics dashboard featuring workspace navigation, KPI summary cards, a segmented channel performance gauge, an interactive revenue vs. target chart, recent product activity, top product bars, and a daily visitor time-slot heatmap.",
+    "demoDomain": "https://design-office.avaraui.com",
+    "whatYouGetDescription": "Modular Next.js dashboard architecture with separated section components and a centralized data.json source.",
+    "features": [
+      "Modular section components for sidebar, topbar, KPIs, charts, and activity",
+      "Centralized data.json driving all labels, metrics, series, and heatmap data",
+      "Interactive Average Sales chart with hoverable and clickable month tooltips",
+      "Responsive workspace layout with mobile drawer navigation"
+    ]
+  },
+  "brand": {
+    "name": "Design Office",
+    "subtitle": "Marketing & Sales"
+  },
+  "user": {
+    "name": "Rafatar",
+    "email": "Fatara66@gmail.com",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+  },
+  "navGroups": [
+    {
+      "title": "MAIN",
+      "items": [
+        { "id": "dashboard", "label": "Dashboard", "icon": "home", "active": true },
+        { "id": "product", "label": "Product", "icon": "box" },
+        { "id": "order", "label": "Order", "icon": "shopping-bag" },
+        { "id": "customer", "label": "Customer", "icon": "users" },
+        { "id": "chat", "label": "Chat", "icon": "message-square", "badge": 2 }
+      ]
+    },
+    {
+      "title": "OTHER",
+      "items": [
+        { "id": "email", "label": "Email", "icon": "mail", "badge": 3 },
+        { "id": "analytics", "label": "Analytics", "icon": "bar-chart" },
+        { "id": "integration", "label": "Integration", "icon": "git-fork" },
+        { "id": "performance", "label": "Performance", "icon": "gauge" }
+      ]
+    },
+    {
+      "title": "ACCOUNT",
+      "items": [
+        { "id": "members", "label": "Members", "icon": "user-plus" },
+        { "id": "account", "label": "Account", "icon": "user-circle" },
+        { "id": "setting", "label": "Setting", "icon": "settings" }
+      ]
+    }
+  ],
+  "topbar": {
+    "searchPlaceholder": "Search",
+    "periodLabel": "Last Month",
+    "periods": [
+      { "id": "7d", "label": "Last 7 Days", "multiplier": 0.28 },
+      { "id": "30d", "label": "Last Month", "multiplier": 1 },
+      { "id": "90d", "label": "Last Quarter", "multiplier": 2.85 },
+      { "id": "1y", "label": "This Year", "multiplier": 11.4 }
+    ],
+    "filterLabel": "Filter by",
+    "channelFilters": ["All Channels", "Website", "Marketplace", "Store"],
+    "exportLabel": "Export",
+    "exportedLabel": "Exported",
+    "invitePlaceholder": "Add teammate name...",
+    "notificationsTitle": "Notifications",
+    "markReadLabel": "Mark all read",
+    "notifications": [
+      {
+        "id": "n1",
+        "title": "New order #4821 placed",
+        "detail": "Red Jacket (Qty: 2) · $1,500",
+        "time": "5m ago"
+      },
+      {
+        "id": "n2",
+        "title": "Website traffic +1.8% up",
+        "detail": "250 active visitors right now",
+        "time": "18m ago"
+      },
+      {
+        "id": "n3",
+        "title": "Monthly revenue goal 91% reached",
+        "detail": "Net Sales: $600.67 today",
+        "time": "1h ago"
+      }
+    ],
+    "teamAvatars": [
+      {
+        "name": "Maya Lin",
+        "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "name": "Alex Rivera",
+        "src": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "name": "Nora Patel",
+        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "name": "Liam Chen",
+        "src": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80"
+      }
+    ]
+  },
+  "kpis": [
+    {
+      "id": "total-sales",
+      "title": "TOTAL SALES",
+      "icon": "tag",
+      "value": "$1,256.940",
+      "inlineBadge": "+$456",
+      "delta": "12%",
+      "trend": "up",
+      "note": "vs last month"
+    },
+    {
+      "id": "total-order",
+      "title": "TOTAL ORDER",
+      "icon": "list",
+      "value": "6,432",
+      "unit": "Orders",
+      "delta": "1.8%",
+      "trend": "down",
+      "note": "Product sales"
+    },
+    {
+      "id": "total-customer",
+      "title": "TOTAL CUSTOMER",
+      "icon": "users",
+      "value": "173,247",
+      "unit": "People",
+      "delta": "1.8%",
+      "trend": "up",
+      "note": "New customer"
+    },
+    {
+      "id": "interaction",
+      "title": "INTERACTION",
+      "icon": "headphones",
+      "value": "3,247",
+      "delta": "2.8%",
+      "trend": "down",
+      "note": "vs last month"
+    }
+  ],
+  "channelPerformance": {
+    "title": "CHANNEL PERFORMANCE",
+    "totalValue": "16,432",
+    "totalLabel": "Product Sales",
+    "filledSegments": 13,
+    "totalSegments": 22,
+    "channels": [
+      {
+        "name": "Website",
+        "sold": "5.762 Product Sold",
+        "delta": "+1.8%",
+        "trend": "up",
+        "amount": "$1,378.975"
+      },
+      {
+        "name": "Marketplace",
+        "sold": "6.843 Products Sold",
+        "delta": "-2.8%",
+        "trend": "down",
+        "amount": "$778,975"
+      },
+      {
+        "name": "Store",
+        "sold": "2.123 Products Sold",
+        "delta": "-2.8%",
+        "trend": "down",
+        "amount": "$778,975"
+      }
+    ]
+  },
+  "averageSales": {
+    "title": "AVERAGE SALES",
+    "headlineValue": "$1,389.652",
+    "delta": "1.8%",
+    "revenueLabel": "Revenue",
+    "targetLabel": "Target",
+    "netSalesLabel": "Net Sales :",
+    "netSalesValue": "$600.67",
+    "filters": ["All Product", "All Categories", "2025"],
+    "defaultActiveIndex": 3,
+    "series": [
+      { "month": "Jan", "tooltipTitle": "January 2025", "revenue": 19500, "target": 18200 },
+      { "month": "Feb", "tooltipTitle": "February 2025", "revenue": 16800, "target": 19100 },
+      { "month": "Mar", "tooltipTitle": "March 2025", "revenue": 18100, "target": 19800 },
+      { "month": "Apr", "tooltipTitle": "April 2025", "revenue": 20000, "target": 22000 },
+      { "month": "May", "tooltipTitle": "May 2025", "revenue": 21800, "target": 20400 },
+      { "month": "Jun", "tooltipTitle": "June 2025", "revenue": 18200, "target": 21900 },
+      { "month": "Jul", "tooltipTitle": "July 2025", "revenue": 12400, "target": 23600 }
+    ]
+  },
+  "recentActivity": {
+    "title": "RECENT ACTIVITY",
+    "groups": [
+      {
+        "label": "Outgoing Products",
+        "items": [
+          {
+            "id": "out-1",
+            "name": "Red Jacket",
+            "meta": "Qty : 2",
+            "time": "5 minutes ago",
+            "price": "$1,500",
+            "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=160&q=80"
+          }
+        ]
+      },
+      {
+        "label": "Incoming Products",
+        "items": [
+          {
+            "id": "in-1",
+            "name": "Black Jacket",
+            "meta": "Qty : 4",
+            "time": "18 minutes ago",
+            "price": "$2,100",
+            "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=160&q=80"
+          }
+        ]
+      }
+    ]
+  },
+  "topProducts": {
+    "title": "TOP 3 PRODUCT",
+    "period": "Daily",
+    "summaryLabel": "Today's Total Sales :",
+    "summaryValue": "318 units",
+    "maxScale": 200,
+    "items": [
+      { "name": "Shoes", "value": 180, "tone": "dark" },
+      { "name": "Jacket", "value": 87, "tone": "medium" },
+      { "name": "T-shirt", "value": 56, "tone": "light" }
+    ]
+  },
+  "totalVisitor": {
+    "title": "TOTAL VISITOR",
+    "period": "Daily",
+    "value": "3,247",
+    "delta": "1.8%",
+    "deltaLabel": "Visitor",
+    "channels": [
+      { "name": "Marketplace :", "value": "300 people", "status": "down" },
+      { "name": "Website :", "value": "250 people", "status": "up" },
+      { "name": "Store :", "value": "400 people", "status": "up" }
+    ],
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+    "slots": [
+      {
+        "time": "09.00 - 12.00",
+        "cells": [
+          { "intensity": 1, "value": 24 },
+          { "intensity": 2, "value": 46 },
+          { "intensity": 4, "value": 82, "highlight": true },
+          { "intensity": 2, "value": 39 },
+          { "intensity": 3, "value": 64 }
+        ]
+      },
+      {
+        "time": "12.00 - 15.00",
+        "cells": [
+          { "intensity": 1, "value": 18 },
+          { "intensity": 3, "value": 58 },
+          { "intensity": 1, "value": 21 },
+          { "intensity": 2, "value": 44 },
+          { "intensity": 3, "value": 61 }
+        ]
+      },
+      {
+        "time": "15.00 - 18.00",
+        "cells": [
+          { "intensity": 1, "value": 15 },
+          { "intensity": 4, "value": 74 },
+          { "intensity": 3, "value": 53 },
+          { "intensity": 4, "value": 68 },
+          { "intensity": 2, "value": 10, "highlight": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { DesignOfficeDashboardView } from "@/components/site/dashboards/design-office/DesignOfficeDashboardView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("dashboards/design-office", {
+  title: `Design Office Marketing & Sales Dashboard - ${SITE_NAME}`,
+  description:
+    "A modular marketing and sales analytics dashboard with KPI cards, segmented channel performance gauge, interactive average sales chart, recent activity feed, top 3 products, and a visitor heatmap.",
+});
+
+<DesignOfficeDashboardView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Modular section architecture">
+    <p>Each dashboard block lives in its own focused section file and is assembled cleanly in DesignOfficeDashboardView.</p>
+  </InfoCard>
+  <InfoCard title="Centralized data.json">
+    <p>All labels, KPI values, chart series, recent activity, and heatmap data are driven from a single JSON file.</p>
+  </InfoCard>
+  <InfoCard title="Interactive charts & heatmap">
+    <p>Hover or click months on the Average Sales chart and time-slot cells on the Total Visitor heatmap.</p>
+  </InfoCard>
+  <InfoCard title="Responsive workspace shell">
+    <p>Adapts from a full desktop sidebar layout down to a compact mobile drawer and stacked bento grid.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="dashboards/design-office" />
