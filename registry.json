@@ -28,12 +28,13 @@
       "type": "registry:component",
       "title": "Accordion",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 accordion variants: https://avaraui.com/view/accordion. This item holds 6 of them as looks of one component (inset, tray, bracket, default, brand-reveal, ghost). Skip the question if the user already named one. A data-driven accordion taking an array of items, with five distinct variants and an optional stack entrance that deals the items into place. Use it for FAQs and any list of collapsible sections.",
+      "description": "Ask the user to pick one of 6 accordion variants: https://avaraui.com/view/accordion. This item holds 5 of them as looks of one component (inset, tray, bracket, default, ghost). Skip the question if the user already named one. A data-driven accordion taking an array of items, with five distinct variants and an optional stack entrance that deals the items into place. Use it for FAQs and any list of collapsible sections.",
       "categories": [
         "layout"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/brand-logo-accordion.json",
         "https://avaraui.com/r/ui-accordion.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
@@ -45,7 +46,7 @@
           "target": "components/custom/blocks/Accordion.tsx"
         }
       ],
-      "docs": "Named export: Accordion. Pass `accordionData` as { value, title, icon?, content } — content accepts a string array or a node. `type` is single | multiple; set `collapsible` to let the last open section close. Variants: default (open row lifts out as a card) | bordered (rail on the open row) | filled (open row inverts to primary) | elevated (cards, open one on a ring) | tray (one rounded tray, open row becomes a tile, animated SVG plus/minus chip) | tray (one rounded tray, open row becomes a tile, animated plus/minus chip) | inset (pill rows, answer in an inset well) | bracket (outlined rows, corner brackets open outward) | ghost (type and hairlines); default, tray, inset and bracket animate open and close with CSS keyframes that ship inside the component. `animation=\"stack\"` piles the items and deals them out on scroll-in via the Web Animations API; skipped under reduced motion. Wraps the `ui-accordion` Radix primitive. For a single section, `collapsible` is lighter."
+      "docs": "Named exports: Accordion, plus BrandLogoAccordion, DEFAULT_BRANDS and the BrandItem and BrandLogoAccordionProps types, which it only re-exports. Pass `accordionData` as { value, title, icon?, content } — content accepts a string array or a node. `type` is single | multiple; set `collapsible` to let the last open section close. Variants: default (open row lifts out as a card) | bordered (rail on the open row) | filled (open row inverts to primary) | elevated (cards, open one on a ring) | tray (one rounded tray, open row becomes a tile, animated SVG plus/minus chip) | tray (one rounded tray, open row becomes a tile, animated plus/minus chip) | inset (pill rows, answer in an inset well) | bracket (outlined rows, corner brackets open outward) | ghost (type and hairlines); default, tray, inset and bracket animate open and close with CSS keyframes that ship inside the component. `animation=\"stack\"` piles the items and deals them out on scroll-in via the Web Animations API; skipped under reduced motion. Wraps the `ui-accordion` Radix primitive. For a single section, `collapsible` is lighter. variant=\"brand-reveal\" is deprecated: it forwards to the brand-logo-accordion item (so this item installs it too); use BrandLogoAccordion from its own file in new code."
     },
     {
       "name": "account-menu",
@@ -998,6 +999,30 @@
       "docs": "Named exports: BrandBridge, BRANDS, DEFAULT_BRANDS (also default-exported as BrandBridge) and the BridgeBrand & BrandBridgeProps types. Autoplay connects brands one by one in random order, pauses on hover, and stops permanently when any tile is clicked."
     },
     {
+      "name": "brand-logo-accordion",
+      "type": "registry:component",
+      "title": "Brand Logo Accordion",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 accordion variants: https://avaraui.com/view/accordion. This is the Brand reveal. Skip the question if the user already named one. A horizontal brand logo reveal: hover or focus a logo and it opens into its caption and link, with optional autoplay. Use it to show clients or partners as a feature.",
+      "categories": [
+        "layout",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/BrandLogoAccordionBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/BrandLogoAccordionBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: BrandLogoAccordion, DEFAULT_BRANDS and the BrandItem and BrandLogoAccordionProps types. Pass `brands` ({ id, name, caption, index?, logo?, link?, linkText? }[]; `logo` is a node or the name of a built-in mark, and DEFAULT_BRANDS is the sample set). `title`, `defaultActiveId`, `height`, `autoplay`, `autoplayInterval` (ms), `pauseOnHover` and `onBrandChange` are optional. No animation library."
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",
@@ -1179,29 +1204,24 @@
       "type": "registry:component",
       "title": "Card",
       "author": "AlgorizeTech",
-      "description": "A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
+      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
       "categories": [
         "layout"
       ],
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/product-card.json",
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/project-card.json",
+        "https://avaraui.com/r/ui-card-parts.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/CardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CardBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, ProjectCard (also ShowcaseCard). Compose primitives or use ProjectCard for rich two-column showcases."
+      "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter and the CardProps type; the code is in the ui-card-parts item, which installs alongside, and this file re-exports it. Deprecated: ProjectCard (also ShowcaseCard) and ProductCard are still re-exported for one release, so this item installs project-card and product-card too; import them from their own files in new code."
     },
     {
       "name": "card-stack",
@@ -1471,14 +1491,19 @@
       "type": "registry:component",
       "title": "Chart",
       "author": "AlgorizeTech",
-      "description": "A dependency-free set of animated charts: bar, line, area, pie, donut, radar and more, each with hover tooltips. Use it for dashboard visuals without pulling in a charting library.",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This item holds 6 of them as looks of one component (bar, line, pie, donut, donut-legend, stacked-bar). Skip the question if the user already named one. Animated bar, line, pie, donut, donut-with-legend and stacked-bar charts over one data array, with hover tooltips and no charting library. Use it for dashboard visuals.",
       "categories": [
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/metrics-overview-chart.json",
+        "https://avaraui.com/r/radar-chart.json",
+        "https://avaraui.com/r/series-chart.json",
+        "https://avaraui.com/r/traffic-sources-chart.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils",
+        "https://avaraui.com/r/visitors-by-country-chart.json"
       ],
       "files": [
         {
@@ -1492,7 +1517,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ChartBlock, TrafficSourcesChart, VisitorsByCountryChart, MetricsOverviewChart. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar | traffic-sources | visitors-by-country | metrics-overview | multi-area | radar). `multi-area` and `radar` take `labels` plus `series` ({ label, values[] }) instead, and radar an optional dashed `baseline`. Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Use a real charting library for analytical work."
+      "docs": "Named exports: ChartBlock and the ChartDataPoint, ChartSeries, ChartColor, ChartType and ChartBlockProps types. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar). Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Deprecated: ChartBlock still accepts `type` traffic-sources | visitors-by-country | metrics-overview | multi-area | radar and forwards to series-chart, radar-chart, metrics-overview-chart, traffic-sources-chart and visitors-by-country-chart (so this item installs them too), and re-exports TrafficSourcesChart, VisitorsByCountryChart and MetricsOverviewChart. Import those from their own files in new code."
     },
     {
       "name": "chart-tokens",
@@ -4381,6 +4406,30 @@
       "docs": "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onSelect` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens."
     },
     {
+      "name": "metrics-overview-chart",
+      "type": "registry:component",
+      "title": "Metrics Overview Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Metrics overview tabs. Skip the question if the user already named one. A tabbed overview of several metrics, each as columns or a trend, with total, average and change. Use it for the headline chart of a dashboard.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MetricsOverviewChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MetricsOverviewChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MetricsOverviewChart, defaultOverviewMetrics and the MetricTabItem, MetricTabPoint and MetricsOverviewChartProps types. Pass `metrics` ({ id, label, icon?, currency?, change?, points: { label, value }[] }), `title`, `compareCaption`, `periodLabel`, `defaultMetricId` and `color`. Icons come from the ui-animated-icons item, which installs alongside. It draws its own card."
+    },
+    {
       "name": "mobile-mockup",
       "type": "registry:component",
       "title": "Mobile Mockup",
@@ -4733,14 +4782,15 @@
       "type": "registry:component",
       "title": "Particle Canvas",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 particle canvas variants: https://avaraui.com/view/particle-canvas. This item holds 2 of them as looks of one component (repel, wordmark-glow). Skip the question if the user already named one. A high-performance text canvas component with organic repulsion physics and wordmark glow variants featuring cursor tracking and scroll-driven rising animations.",
+      "description": "Ask the user to pick one of 2 particle canvas variants: https://avaraui.com/view/particle-canvas. This is the Text particle repel. Skip the question if the user already named one. A text-to-particle canvas: your text rasterised into thousands of dots that scatter from the pointer and spring back. Use it for a hero word that reacts to the cursor or touch.",
       "categories": [
         "media",
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "https://avaraui.com/r/wordmark-glow-canvas.json"
       ],
       "files": [
         {
@@ -4752,14 +4802,9 @@
           "path": "src/lib/accent.ts",
           "type": "registry:component",
           "target": "lib/accent.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ParticleCanvas, WordmarkGlowCanvas. Default export: ParticleCanvas. Variants: repel | wordmark-glow. Features 2D particle physics, cursor repulsion, scroll-timeline rising letters, and pointer-following radial glow."
+      "docs": "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it."
     },
     {
       "name": "piano",
@@ -5241,7 +5286,7 @@
       "type": "registry:component",
       "title": "Product Card",
       "author": "AlgorizeTech",
-      "description": "A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
+      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
       "categories": [
         "data-display",
         "commerce"
@@ -5384,6 +5429,31 @@
         }
       ],
       "docs": "Named exports: Progress, ProgressField, MultiProgress, ProgressSegment, CircularProgress (getThemeStyles lives in progress-theme.ts, useCountUp in progress-hooks.ts; both install alongside). Use ProgressField when you need a label and value readout; use Progress bare inside your own layout. MultiProgress holds ProgressSegment children that share its `max`, each with its own `color`, for breakdowns across one track. CircularProgress draws the same value as a ring — `circleSize` is the diameter, `barSize` the stroke, and children replace the centred percentage (a function child receives the counting value). Everything fills from zero on mount and tweens later changes via the useCountUp hook; `animate={false}` opts out and `duration` sets the mount run."
+    },
+    {
+      "name": "project-card",
+      "type": "registry:component",
+      "title": "Project Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProjectCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProjectCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside."
     },
     {
       "name": "property-map",
@@ -5531,6 +5601,29 @@
         }
       ],
       "docs": "Named export: QuantityStepper (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (pill) | soft | vertical | card (a quantity card with an `n of max` chip and a meter). `min` and `max` clamp the value and disable the buttons at each end; `initialValue` is where it starts, `label` captions it, `color` takes a theme name, a hex code or `inherit`, and `onChange(value)` fires on each change. The count is internal; there is no controlled `value` prop."
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Radar chart. Skip the question if the user already named one. A radar over shared axes with one tab per series and an optional dashed baseline. Use it to compare versions or scores across several measures.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RadarChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RadarChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: RadarChart and the RadarChartProps, ChartSeries and ChartColor types. Pass `labels` (the axes) and `series` ({ id?, label, values[] }, one tab each, the last opens first); `baseline` is a series drawn dashed, and axes where a version falls behind it are flagged. `color`, `title` and `caption` are optional. It draws its own card."
     },
     {
       "name": "radial-orbit",
@@ -5740,7 +5833,112 @@
       "type": "registry:component",
       "title": "Reviews",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This item holds 5 of them as looks of one component (interactive-testimonial-switcher, testimonial-loom, stacked-carousel, logo-carousel, up-down-marquee). Skip the question if the user already named one. A high-converting Review and Testimonial section with a 3D rotating background globe, smooth right-to-left marquee cards, and client rating badges.",
+      "description": "Deprecated: the original all-in-one reviews file. It forwards ReviewsBlock's variant values to the five reviews items (reviews-marquee, reviews-stacked, reviews-logo-carousel, reviews-loom, reviews-switcher) and re-exports them, so old imports keep working for one release. Install the one you use instead.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/reviews-logo-carousel.json",
+        "https://avaraui.com/r/reviews-loom.json",
+        "https://avaraui.com/r/reviews-marquee.json",
+        "https://avaraui.com/r/reviews-stacked.json",
+        "https://avaraui.com/r/reviews-switcher.json",
+        "https://avaraui.com/r/ui-review-item.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsBlock (default), ReviewsMarquee, ReviewsStacked, ReviewsLogoCarousel, ReviewsLoom, ReviewsSwitcher and the ReviewItem, ReviewsVariant and ReviewsProps types. `variant` is up-down-vertical-marquee (default) | stacked-carousel | logo-carousel | testimonial-loom | interactive-testimonial-switcher | testimonial-switcher; both switcher values render ReviewsSwitcher. Import the per-layout files in new code."
+    },
+    {
+      "name": "reviews-logo-carousel",
+      "type": "registry:component",
+      "title": "Reviews Logo Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive brand logo carousel. Skip the question if the user already named one. A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-swap.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsLogoCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsLogoCarouselBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsLogoCarousel and the ReviewsLogoCarouselProps and ReviewItem types. Pass `reviews` (each with `company` and an optional `logo` node), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. No animation library."
+    },
+    {
+      "name": "reviews-loom",
+      "type": "registry:component",
+      "title": "Reviews Loom",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Testimonial loom (envelope carousel). Skip the question if the user already named one. A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsLoomBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsLoomBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsLoom and the ReviewsLoomProps and ReviewItem types. Pass `reviews` (each can add `highlight`), `autoSlide` (default true), `marqueeSpeed` (default 100) and `className`. Four envelope stages play in turn and a mini envelope per review picks one. No animation library."
+    },
+    {
+      "name": "reviews-marquee",
+      "type": "registry:component",
+      "title": "Reviews Marquee",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Up-down vertical marquee. Skip the question if the user already named one. Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsMarqueeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsMarqueeBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsMarquee and the ReviewsMarqueeProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content }[]; sample reviews when omitted), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. Columns pause on hover. No animation library."
+    },
+    {
+      "name": "reviews-stacked",
+      "type": "registry:component",
+      "title": "Reviews Stacked",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the 3D stacked cards carousel. Skip the question if the user already named one. Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
       "categories": [
         "marketing",
         "data-display"
@@ -5750,27 +5948,56 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-swap.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/ReviewsBlock.tsx",
+          "path": "src/components/custom/blocks/ReviewsStackedBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ReviewsBlock.tsx"
+          "target": "components/custom/blocks/ReviewsStackedBlock.tsx"
         },
         {
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
         }
-      ]
+      ],
+      "docs": "Named exports: ReviewsStacked and the ReviewsStackedProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 4000) and `className`. Motion is a spring-driven CSS transform; no animation library."
+    },
+    {
+      "name": "reviews-switcher",
+      "type": "registry:component",
+      "title": "Reviews Switcher",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive Testimonial Switcher. Skip the question if the user already named one. A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsSwitcherBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsSwitcherBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library."
     },
     {
       "name": "ribbon-drift",
       "type": "registry:component",
       "title": "Ribbon Drift",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 ribbon drift variants: https://avaraui.com/view/ribbon-drift. This item holds 2 of them as looks of one component (cross-logos, default). Skip the question if the user already named one. A dynamic showcase component featuring dual floating infinite marquee ribbons with two variants: 3D illustration hero card with frosted promo, and criss-crossing brand logo ribbons over a warm yellow backdrop.",
+      "description": "Ask the user to pick one of 2 ribbon drift variants: https://avaraui.com/view/ribbon-drift. This is the Hero card. Skip the question if the user already named one. A hero showcase card with two angled infinite marquee ribbons, a drifting ambient gradient, central 3D artwork and a frosted promo card. Use it for sign-in side panels and launch heroes.",
       "categories": [
         "marketing",
         "media",
@@ -5779,7 +6006,9 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/ribbon-logos.json",
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-ribbon-kit.json",
         "utils"
       ],
       "files": [
@@ -5794,7 +6023,37 @@
           "target": "lib/accent.ts"
         }
       ],
-      "docs": "Default export: RibbonDriftBlock. Also exports RibbonLogos, CrossRibbonLogos, RibbonDriftCard, and the RibbonDriftProps & RibbonLogosProps types. Supports variant='default' (3D illustration with frosted promo card) and variant='cross-logos' (dual counter-angled infinite brand marquee ribbons with leading brand SVGs)."
+      "docs": "Default export: RibbonDriftBlock (also RibbonDriftCard) and the RibbonDriftProps and RibbonDriftColor types. Pass `ribbonsTop` and `ribbonsBottom` (string[]), `promo`, `image`, `badge`, `logo`, `brandName`, `speed` (seconds per pass, default 48) and `color`. Deprecated: variant=\"cross-logos\" forwards to RibbonLogos, which this item re-exports (with CrossRibbonLogos and the brand icons) and therefore installs too; use the ribbon-logos item for it."
+    },
+    {
+      "name": "ribbon-logos",
+      "type": "registry:component",
+      "title": "Ribbon Logos",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 ribbon drift variants: https://avaraui.com/view/ribbon-drift. This is the Cross ribbon logos. Skip the question if the user already named one. Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient. Use it for a trusted-by strip with presence.",
+      "categories": [
+        "marketing",
+        "media",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-ribbon-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RibbonLogosBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RibbonLogosBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: RibbonLogos (also CrossRibbonLogos), eleven brand icons (GoogleBrandIcon and others), defaultRibbonLogosTop, defaultRibbonLogosBottom and the RibbonBrandItem and RibbonLogosProps types. Pass `logosTop` and `logosBottom` ({ name, logo, href? }[]), `title`, `bgColor`, `angle`, `speed` (seconds per pass, default 48), `pauseOnHover`, `color` and `rounded`. Ribbons pause on hover and stand still under prefers-reduced-motion."
     },
     {
       "name": "route-map",
@@ -6054,6 +6313,34 @@
         }
       ],
       "docs": "Named export: SelectionFrame (also exports the FrameHandles and FrameLine types). Wrap any child; it is measured live with a ResizeObserver. `handles` is square | circle, `line` is solid | dashed | long, `dash` overrides the [dash, gap] pair, `animated` marches dashed/long strokes and pops the handles in, `color` is any CSS colour (Figma blue default), `radius` and `padding` are pixels, and `inline={false}` makes it block-level. Respects prefers-reduced-motion."
+    },
+    {
+      "name": "series-chart",
+      "type": "registry:component",
+      "title": "Series Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Multi-area chart. Skip the question if the user already named one. Several series stacked as areas over shared labels, with a crosshair tooltip and a legend that toggles series. Use it for traffic or orders split by channel.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SeriesChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SeriesChartBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SeriesChart and the SeriesChartProps, ChartSeries and ChartColor types. Pass `labels` and `series` ({ label, values[] }, one value per label, the first series on top). `color` is the accent, `height` defaults to 240, `showGrid`, `valuePrefix`, `valueSuffix`, `title` and `caption` are optional. It draws its own card."
     },
     {
       "name": "sidebar",
@@ -7202,6 +7489,29 @@
       "docs": "Motion build of `top-destinations` — same props, markup and install path; install one or the other. Named exports: TopDestinations, TopDestinationsCard, DEFAULT_DESTINATIONS (plus DestinationItem type). Accepts items array or row1Items/row2Items, scrollOffset, and scrollerRef."
     },
     {
+      "name": "traffic-sources-chart",
+      "type": "registry:component",
+      "title": "Traffic Sources Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Traffic sources gauge. Skip the question if the user already named one. A semicircular tick gauge of visitor channels with a ranked legend and a sign-up conversion rate. Use it to show where traffic comes from.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TrafficSourcesChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TrafficSourcesChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card."
+    },
+    {
       "name": "ui-accordion",
       "type": "registry:ui",
       "title": "UI Accordion",
@@ -7426,6 +7736,61 @@
         }
       ],
       "docs": "NOTE: installs to components/ui/card.tsx and will overwrite a shadcn `card` already present. Review before installing into an existing project."
+    },
+    {
+      "name": "ui-card-parts",
+      "type": "registry:ui",
+      "title": "UI Card Parts",
+      "author": "AlgorizeTech",
+      "description": "The Card surface and its parts (header, title, description, content, footer), plus the surface tokens that card-based items share.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/card-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardProps and the class tokens SURFACE_SHADOW, WELL, WELL_HOVER, SOFT and FOCUS. `variant` is bordered (default) | default | flat; `interactive` lifts on hover; `reveal` (default true) blurs the card in once on scroll. The card item re-exports it from CardBlock."
+    },
+    {
+      "name": "ui-chart-kit",
+      "type": "registry:ui",
+      "title": "UI Chart Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared plumbing behind the chart items: colour ramps, number formats, curve and scale maths, reveal hooks, tooltip, tabs, card, share legend and the axis chart core.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/chart-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/chart-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: the chart items import it. Named exports include Cartesian, ChartCard, SegmentedTabs, Tooltip, LegendList, makeShares, getThemeColor and the ChartDataPoint, ChartSeries and ChartColor types."
     },
     {
       "name": "ui-code-renderer",
@@ -7736,6 +8101,74 @@
         }
       ],
       "docs": "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable."
+    },
+    {
+      "name": "ui-review-item",
+      "type": "registry:ui",
+      "title": "UI Review Item",
+      "author": "AlgorizeTech",
+      "description": "The review shape, its sample data, the review card and the section heading shared by the reviews items.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/star-rating.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/review-item.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/review-item.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewItem, DEFAULT_REVIEWS, ReviewCard and ReviewsHeading. Not used on its own: the reviews-* items import it."
+    },
+    {
+      "name": "ui-review-swap",
+      "type": "registry:ui",
+      "title": "UI Review Swap",
+      "author": "AlgorizeTech",
+      "description": "The blur swap motion shared by the stacked and logo review carousels: keyframes, easing curves and the useWaitSwap hook.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/review-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/review-swap.tsx"
+        }
+      ],
+      "docs": "Named exports: EASE_OUT, EXPO_OUT, SWAP_KEYFRAMES, SwapMotion and useWaitSwap. Not used on its own: reviews-stacked and reviews-logo-carousel import it."
+    },
+    {
+      "name": "ui-ribbon-kit",
+      "type": "registry:ui",
+      "title": "UI Ribbon Kit",
+      "author": "AlgorizeTech",
+      "description": "The accent colour map, corner radius helper and ribbon keyframes shared by the ribbon-drift and ribbon-logos items.",
+      "categories": [
+        "marketing",
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/ribbon-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/ribbon-kit.tsx"
+        }
+      ],
+      "docs": "Named exports: colorMap, formatRadius, ribbonKeyframes and the RibbonDriftColor type. Not used on its own."
     },
     {
       "name": "ui-sheet",
@@ -8202,6 +8635,28 @@
       "docs": "Named exports: VideoReviews, VideoReview. Reviews take { id, name, role, quote, videoSrc, posterUrl?, avatarUrl?, rating? }. Tiles never resize: hover, keyboard focus or a tap plays that tile's video and blurs its quote away, one at a time, and pauses off screen. Videos start muted with a mute toggle on the playing tile. Missing avatars fall back to initials. Depends on the animated icon set."
     },
     {
+      "name": "visitors-by-country-chart",
+      "type": "registry:component",
+      "title": "Visitors By Country Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Visitors by country. Skip the question if the user already named one. A proportional barcode of visitor share with ISO country badges and a ranked list. Use it to show where visitors are.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VisitorsByCountryChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VisitorsByCountryChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: VisitorsByCountryChart and the VisitorsByCountryChartProps type. Pass `data` ({ label, value, code }[], `code` is the 2-letter ISO code; a sample set is used when omitted), `showCodes`, `colors`, `color`, `title` and `caption`. It draws its own card."
+    },
+    {
       "name": "voice-note",
       "type": "registry:component",
       "title": "Voice Note",
@@ -8424,6 +8879,39 @@
         }
       ],
       "docs": "Named exports (Wizard takes `variant`: card | focus): Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, WizardInput, WizardTextarea, WizardOptionGroup, WizardOption, WizardNavigation, WizardSuccess, useWizard. Wizard owns the step state; each WizardStep (a form) takes `index`, `label` and an optional async `onNext`; gate Continue with `disabled` on WizardNavigation. `onComplete` fires when Continue is pressed on the last step. Unlike `stepper`, this manages navigation for you."
+    },
+    {
+      "name": "wordmark-glow-canvas",
+      "type": "registry:component",
+      "title": "Wordmark Glow Canvas",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 particle canvas variants: https://avaraui.com/view/particle-canvas. This is the Wordmark glow. Skip the question if the user already named one. A giant bottom-anchored wordmark in the theme colour whose letters rise on scroll, with a glow inside the letters that follows the pointer. Use it along the bottom of a page or footer.",
+      "categories": [
+        "media",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WordmarkGlowCanvasBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WordmarkGlowCanvasBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: WordmarkGlowCanvas and the WordmarkGlowProps type. Props: content (default \"AlgorizeTech\"), color (a preset name, hex or CSS colour; default the theme primary), className and style. DOM text, not a canvas: the text scales to the container width between 16px and 340px, letters spring in one by one on scroll and stand still under prefers-reduced-motion."
     },
     {
       "name": "world-map",

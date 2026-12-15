@@ -94,6 +94,8 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader
 - `tabs`: 4 variants. All live: https://avaraui.com/view/tabs
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion
+- `card`: 14 variants. All live: https://avaraui.com/view/card
+- `chart`: 11 variants. All live: https://avaraui.com/view/chart
 - `gallery`: 5 variants. All live: https://avaraui.com/view/gallery
 - `image-compare`: 2 variants. All live: https://avaraui.com/view/image-compare
 - `toast`: 2 variants. All live: https://avaraui.com/view/toast

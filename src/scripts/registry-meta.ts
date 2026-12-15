@@ -281,7 +281,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
     categories: ["layout"],
-    docs: "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, ProjectCard (also ShowcaseCard). Compose primitives or use ProjectCard for rich two-column showcases.",
+    docs: "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter and the CardProps type; the code is in the ui-card-parts item, which installs alongside, and this file re-exports it. Deprecated: ProjectCard (also ShowcaseCard) and ProductCard are still re-exported for one release, so this item installs project-card and product-card too; import them from their own files in new code.",
   },
   tooltip: {
     description:
@@ -325,6 +325,18 @@ export const META: Record<string, ItemMeta> = {
       "A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
     categories: ["data-display", "commerce"],
     docs: "Supports variant=('standard' | 'compact' | 'horizontal'), title, price, colors, badge, rating, onAddToCart, onBuyNow, and onQuickView.",
+  },
+  "ui-card-parts": {
+    description:
+      "The Card surface and its parts (header, title, description, content, footer), plus the surface tokens that card-based items share.",
+    categories: ["layout"],
+    docs: "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardProps and the class tokens SURFACE_SHADOW, WELL, WELL_HOVER, SOFT and FOCUS. `variant` is bordered (default) | default | flat; `interactive` lifts on hover; `reveal` (default true) blurs the card in once on scroll. The card item re-exports it from CardBlock.",
+  },
+  "project-card": {
+    description:
+      "A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside.",
   },
   "date-range-picker": {
     description:
@@ -554,7 +566,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A data-driven accordion taking an array of items, with five distinct variants and an optional stack entrance that deals the items into place. Use it for FAQs and any list of collapsible sections.",
     categories: ["layout"],
-    docs: "Named export: Accordion. Pass `accordionData` as { value, title, icon?, content } — content accepts a string array or a node. `type` is single | multiple; set `collapsible` to let the last open section close. Variants: default (open row lifts out as a card) | bordered (rail on the open row) | filled (open row inverts to primary) | elevated (cards, open one on a ring) | tray (one rounded tray, open row becomes a tile, animated SVG plus/minus chip) | tray (one rounded tray, open row becomes a tile, animated plus/minus chip) | inset (pill rows, answer in an inset well) | bracket (outlined rows, corner brackets open outward) | ghost (type and hairlines); default, tray, inset and bracket animate open and close with CSS keyframes that ship inside the component. `animation=\"stack\"` piles the items and deals them out on scroll-in via the Web Animations API; skipped under reduced motion. Wraps the `ui-accordion` Radix primitive. For a single section, `collapsible` is lighter.",
+    docs: "Named exports: Accordion, plus BrandLogoAccordion, DEFAULT_BRANDS and the BrandItem and BrandLogoAccordionProps types, which it only re-exports. Pass `accordionData` as { value, title, icon?, content } — content accepts a string array or a node. `type` is single | multiple; set `collapsible` to let the last open section close. Variants: default (open row lifts out as a card) | bordered (rail on the open row) | filled (open row inverts to primary) | elevated (cards, open one on a ring) | tray (one rounded tray, open row becomes a tile, animated SVG plus/minus chip) | tray (one rounded tray, open row becomes a tile, animated plus/minus chip) | inset (pill rows, answer in an inset well) | bracket (outlined rows, corner brackets open outward) | ghost (type and hairlines); default, tray, inset and bracket animate open and close with CSS keyframes that ship inside the component. `animation=\"stack\"` piles the items and deals them out on scroll-in via the Web Animations API; skipped under reduced motion. Wraps the `ui-accordion` Radix primitive. For a single section, `collapsible` is lighter. variant=\"brand-reveal\" is deprecated: it forwards to the brand-logo-accordion item (so this item installs it too); use BrandLogoAccordion from its own file in new code.",
+  },
+  "brand-logo-accordion": {
+    description:
+      "A horizontal brand logo reveal: hover or focus a logo and it opens into its caption and link, with optional autoplay. Use it to show clients or partners as a feature.",
+    categories: ["layout", "marketing"],
+    docs: "Named exports: BrandLogoAccordion, DEFAULT_BRANDS and the BrandItem and BrandLogoAccordionProps types. Pass `brands` ({ id, name, caption, index?, logo?, link?, linkText? }[]; `logo` is a node or the name of a built-in mark, and DEFAULT_BRANDS is the sample set). `title`, `defaultActiveId`, `height`, `autoplay`, `autoplayInterval` (ms), `pauseOnHover` and `onBrandChange` are optional. No animation library.",
   },
   "breadcrumb-flow": {
     description:
@@ -716,9 +734,45 @@ export const META: Record<string, ItemMeta> = {
   },
   chart: {
     description:
-      "A dependency-free set of animated charts: bar, line, area, pie, donut, radar and more, each with hover tooltips. Use it for dashboard visuals without pulling in a charting library.",
+      "Animated bar, line, pie, donut, donut-with-legend and stacked-bar charts over one data array, with hover tooltips and no charting library. Use it for dashboard visuals.",
     categories: ["data-display"],
-    docs: "Named exports: ChartBlock, TrafficSourcesChart, VisitorsByCountryChart, MetricsOverviewChart. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar | traffic-sources | visitors-by-country | metrics-overview | multi-area | radar). `multi-area` and `radar` take `labels` plus `series` ({ label, values[] }) instead, and radar an optional dashed `baseline`. Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Use a real charting library for analytical work.",
+    docs: "Named exports: ChartBlock and the ChartDataPoint, ChartSeries, ChartColor, ChartType and ChartBlockProps types. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar). Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Deprecated: ChartBlock still accepts `type` traffic-sources | visitors-by-country | metrics-overview | multi-area | radar and forwards to series-chart, radar-chart, metrics-overview-chart, traffic-sources-chart and visitors-by-country-chart (so this item installs them too), and re-exports TrafficSourcesChart, VisitorsByCountryChart and MetricsOverviewChart. Import those from their own files in new code.",
+  },
+  "series-chart": {
+    description:
+      "Several series stacked as areas over shared labels, with a crosshair tooltip and a legend that toggles series. Use it for traffic or orders split by channel.",
+    categories: ["data-display"],
+    docs: "Named exports: SeriesChart and the SeriesChartProps, ChartSeries and ChartColor types. Pass `labels` and `series` ({ label, values[] }, one value per label, the first series on top). `color` is the accent, `height` defaults to 240, `showGrid`, `valuePrefix`, `valueSuffix`, `title` and `caption` are optional. It draws its own card.",
+  },
+  "radar-chart": {
+    description:
+      "A radar over shared axes with one tab per series and an optional dashed baseline. Use it to compare versions or scores across several measures.",
+    categories: ["data-display"],
+    docs: "Named exports: RadarChart and the RadarChartProps, ChartSeries and ChartColor types. Pass `labels` (the axes) and `series` ({ id?, label, values[] }, one tab each, the last opens first); `baseline` is a series drawn dashed, and axes where a version falls behind it are flagged. `color`, `title` and `caption` are optional. It draws its own card.",
+  },
+  "metrics-overview-chart": {
+    description:
+      "A tabbed overview of several metrics, each as columns or a trend, with total, average and change. Use it for the headline chart of a dashboard.",
+    categories: ["data-display"],
+    docs: "Named exports: MetricsOverviewChart, defaultOverviewMetrics and the MetricTabItem, MetricTabPoint and MetricsOverviewChartProps types. Pass `metrics` ({ id, label, icon?, currency?, change?, points: { label, value }[] }), `title`, `compareCaption`, `periodLabel`, `defaultMetricId` and `color`. Icons come from the ui-animated-icons item, which installs alongside. It draws its own card.",
+  },
+  "traffic-sources-chart": {
+    description:
+      "A semicircular tick gauge of visitor channels with a ranked legend and a sign-up conversion rate. Use it to show where traffic comes from.",
+    categories: ["data-display"],
+    docs: "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card.",
+  },
+  "visitors-by-country-chart": {
+    description:
+      "A proportional barcode of visitor share with ISO country badges and a ranked list. Use it to show where visitors are.",
+    categories: ["data-display"],
+    docs: "Named exports: VisitorsByCountryChart and the VisitorsByCountryChartProps type. Pass `data` ({ label, value, code }[], `code` is the 2-letter ISO code; a sample set is used when omitted), `showCodes`, `colors`, `color`, `title` and `caption`. It draws its own card.",
+  },
+  "ui-chart-kit": {
+    description:
+      "The shared plumbing behind the chart items: colour ramps, number formats, curve and scale maths, reveal hooks, tooltip, tabs, card, share legend and the axis chart core.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the chart items import it. Named exports include Cartesian, ChartCard, SegmentedTabs, Tooltip, LegendList, makeShares, getThemeColor and the ChartDataPoint, ChartSeries and ChartColor types.",
   },
   timeline: {
     description:
@@ -1483,9 +1537,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "ribbon-drift": {
     description:
-      "A dynamic showcase component featuring dual floating infinite marquee ribbons with two variants: 3D illustration hero card with frosted promo, and criss-crossing brand logo ribbons over a warm yellow backdrop.",
+      "A hero showcase card with two angled infinite marquee ribbons, a drifting ambient gradient, central 3D artwork and a frosted promo card. Use it for sign-in side panels and launch heroes.",
     categories: ["marketing", "media", "data-display"],
-    docs: "Default export: RibbonDriftBlock. Also exports RibbonLogos, CrossRibbonLogos, RibbonDriftCard, and the RibbonDriftProps & RibbonLogosProps types. Supports variant='default' (3D illustration with frosted promo card) and variant='cross-logos' (dual counter-angled infinite brand marquee ribbons with leading brand SVGs).",
+    docs: "Default export: RibbonDriftBlock (also RibbonDriftCard) and the RibbonDriftProps and RibbonDriftColor types. Pass `ribbonsTop` and `ribbonsBottom` (string[]), `promo`, `image`, `badge`, `logo`, `brandName`, `speed` (seconds per pass, default 48) and `color`. Deprecated: variant=\"cross-logos\" forwards to RibbonLogos, which this item re-exports (with CrossRibbonLogos and the brand icons) and therefore installs too; use the ribbon-logos item for it.",
+  },
+  "ribbon-logos": {
+    description:
+      "Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient. Use it for a trusted-by strip with presence.",
+    categories: ["marketing", "media", "data-display"],
+    docs: "Named exports: RibbonLogos (also CrossRibbonLogos), eleven brand icons (GoogleBrandIcon and others), defaultRibbonLogosTop, defaultRibbonLogosBottom and the RibbonBrandItem and RibbonLogosProps types. Pass `logosTop` and `logosBottom` ({ name, logo, href? }[]), `title`, `bgColor`, `angle`, `speed` (seconds per pass, default 48), `pauseOnHover`, `color` and `rounded`. Ribbons pause on hover and stand still under prefers-reduced-motion.",
+  },
+  "ui-ribbon-kit": {
+    description:
+      "The accent colour map, corner radius helper and ribbon keyframes shared by the ribbon-drift and ribbon-logos items.",
+    categories: ["marketing", "media"],
+    docs: "Named exports: colorMap, formatRadius, ribbonKeyframes and the RibbonDriftColor type. Not used on its own.",
   },
   "brand-bridge": {
     description:
@@ -1755,14 +1821,63 @@ export const META: Record<string, ItemMeta> = {
   },
   reviews: {
     description:
-      "A high-converting Review and Testimonial section with a 3D rotating background globe, smooth right-to-left marquee cards, and client rating badges.",
+      "Deprecated: the original all-in-one reviews file. It forwards ReviewsBlock's variant values to the five reviews items (reviews-marquee, reviews-stacked, reviews-logo-carousel, reviews-loom, reviews-switcher) and re-exports them, so old imports keep working for one release. Install the one you use instead.",
     categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsBlock (default), ReviewsMarquee, ReviewsStacked, ReviewsLogoCarousel, ReviewsLoom, ReviewsSwitcher and the ReviewItem, ReviewsVariant and ReviewsProps types. `variant` is up-down-vertical-marquee (default) | stacked-carousel | logo-carousel | testimonial-loom | interactive-testimonial-switcher | testimonial-switcher; both switcher values render ReviewsSwitcher. Import the per-layout files in new code.",
+  },
+  "reviews-marquee": {
+    description:
+      "Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsMarquee and the ReviewsMarqueeProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content }[]; sample reviews when omitted), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. Columns pause on hover. No animation library.",
+  },
+  "reviews-stacked": {
+    description:
+      "Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsStacked and the ReviewsStackedProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 4000) and `className`. Motion is a spring-driven CSS transform; no animation library.",
+  },
+  "reviews-logo-carousel": {
+    description:
+      "A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsLogoCarousel and the ReviewsLogoCarouselProps and ReviewItem types. Pass `reviews` (each with `company` and an optional `logo` node), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. No animation library.",
+  },
+  "reviews-loom": {
+    description:
+      "A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsLoom and the ReviewsLoomProps and ReviewItem types. Pass `reviews` (each can add `highlight`), `autoSlide` (default true), `marqueeSpeed` (default 100) and `className`. Four envelope stages play in turn and a mini envelope per review picks one. No animation library.",
+  },
+  "reviews-switcher": {
+    description:
+      "A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library.",
+  },
+  "ui-review-item": {
+    description:
+      "The review shape, its sample data, the review card and the section heading shared by the reviews items.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewItem, DEFAULT_REVIEWS, ReviewCard and ReviewsHeading. Not used on its own: the reviews-* items import it.",
+  },
+  "ui-review-swap": {
+    description:
+      "The blur swap motion shared by the stacked and logo review carousels: keyframes, easing curves and the useWaitSwap hook.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: EASE_OUT, EXPO_OUT, SWAP_KEYFRAMES, SwapMotion and useWaitSwap. Not used on its own: reviews-stacked and reviews-logo-carousel import it.",
   },
   "particle-canvas": {
     description:
-      "A high-performance text canvas component with organic repulsion physics and wordmark glow variants featuring cursor tracking and scroll-driven rising animations.",
+      "A text-to-particle canvas: your text rasterised into thousands of dots that scatter from the pointer and spring back. Use it for a hero word that reacts to the cursor or touch.",
     categories: ["media", "data-display"],
-    docs: "Named exports: ParticleCanvas, WordmarkGlowCanvas. Default export: ParticleCanvas. Variants: repel | wordmark-glow. Features 2D particle physics, cursor repulsion, scroll-timeline rising letters, and pointer-following radial glow.",
+    docs: "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it.",
+  },
+  "wordmark-glow-canvas": {
+    description:
+      "A giant bottom-anchored wordmark in the theme colour whose letters rise on scroll, with a glow inside the letters that follows the pointer. Use it along the bottom of a page or footer.",
+    categories: ["media", "data-display"],
+    docs: "Named exports: WordmarkGlowCanvas and the WordmarkGlowProps type. Props: content (default \"AlgorizeTech\"), color (a preset name, hex or CSS colour; default the theme primary), className and style. DOM text, not a canvas: the text scales to the container width between 16px and 340px, letters spring in one by one on scroll and stand still under prefers-reduced-motion.",
   },
   "split-flap": {
     title: "Split-Flap Display",

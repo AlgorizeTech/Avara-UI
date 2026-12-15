@@ -3,7 +3,7 @@
   "name": "product-card",
   "title": "Product Card",
   "author": "AlgorizeTech",
-  "description": "A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
+  "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

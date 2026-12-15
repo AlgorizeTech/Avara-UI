@@ -4,8 +4,8 @@
     "tray": "Accordion — Tray",
     "bracket-frame": "Accordion — Bracket frame",
     "lift-card": "Accordion — Lift card",
-    "brand-reveal": "Accordion — Brand reveal",
-    "multiple-open": "Accordion — Multiple open"
+    "multiple-open": "Accordion — Multiple open",
+    "brand-reveal": "Accordion — Brand reveal"
   },
   "action-buttons": {
     "slide-to-deploy": "Action Buttons — Slide to Deploy",
@@ -204,15 +204,15 @@
     "notched-cards": "Card — Notched cards",
     "blog-cards": "Card — Blog cards",
     "author-cards": "Card — Author cards",
-    "e-commerce-product-cards": "Card — E-commerce Product Cards",
     "3d-product-card": "Card — 3D product card",
     "shop-tiles": "Card — Shop tiles",
     "folder-cards": "Card — Folder cards",
     "quote-tiles": "Card — Quote tiles",
-    "platform-grid": "Card — Platform grid",
     "stat-grid": "Card — Stat grid",
     "standard-card": "Card — Standard Card",
-    "boarding-pass": "Card — Boarding pass"
+    "boarding-pass": "Card — Boarding pass",
+    "e-commerce-product-cards": "Card — E-commerce Product Cards",
+    "platform-grid": "Card — Platform grid"
   },
   "card-stack": {
     "swipe-to-discard": "Card Stack — Swipe to Discard",
@@ -895,8 +895,8 @@
     "interactive-brand-logo-carousel": "Reviews — Interactive Brand Logo Carousel"
   },
   "ribbon-drift": {
-    "cross-ribbon-logos": "Ribbon Drift — Cross Ribbon Logos",
-    "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card"
+    "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card",
+    "cross-ribbon-logos": "Ribbon Drift — Cross Ribbon Logos"
   },
   "scroll-area": {
     "hover-pill-list": "Scroll Area — Hover pill list",

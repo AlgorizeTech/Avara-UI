@@ -123,7 +123,11 @@ const rawNavigation: NavigationItem[] = [
   {
     label: "Ui Components",
     children: [
-      { label: "Accordion", slug: "accordion" },
+      {
+        label: "Accordion",
+        slug: "accordion",
+        keywords: ["accordion", "faq", "collapsible list", "brand logo", "brand reveal", "logo showcase", "client logos"],
+      },
       { label: "Action Button", slug: "action-buttons" },
       { label: "Agent Graph", slug: "agent-graph" },
       { label: "Ai-Chat", slug: "ai-chat" },
@@ -158,7 +162,11 @@ const rawNavigation: NavigationItem[] = [
         slug: "calendar",
         keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
       },
-      { label: "Card", slug: "card" },
+      {
+        label: "Card",
+        slug: "card",
+        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched"],
+      },
       {
         label: "Card Stack",
         slug: "card-stack",
@@ -170,7 +178,11 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel"],
       },
       { label: "Cart", slug: "cart" },
-      { label: "Chart", slug: "chart" },
+      {
+        label: "Chart",
+        slug: "chart",
+        keywords: ["chart", "bar", "line", "pie", "donut", "stacked bar", "multi-area", "area", "radar", "metrics overview", "traffic sources", "visitors by country", "gauge", "analytics"],
+      },
       { label: "Chat", slug: "chat" },
       { label: "Chat Bubble", slug: "chat-bubble" },
       {
@@ -318,7 +330,13 @@ const rawNavigation: NavigationItem[] = [
       { label: "Network Graph", slug: "network-graph", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "OTP Input", slug: "otp-input", badge: "Updated", updatedOn: "2026-12-08", keywords: ["otp", "one time code", "verification", "2fa", "sms", "email code", "verify"] },
       { label: "Pagination", slug: "pagination", badge: "Updated", updatedOn: "2026-12-08" },
-      { label: "Particle Canvas", slug: "particle-canvas", badge: "Updated", updatedOn: "2026-12-08" },
+      {
+        label: "Particle Canvas",
+        slug: "particle-canvas",
+        badge: "Updated",
+        updatedOn: "2026-12-08",
+        keywords: ["particle", "particles", "text particles", "repel", "wordmark", "wordmark glow", "glow", "big text", "footer wordmark"],
+      },
       { label: "Playable Piano", slug: "piano" },
       { label: "Popover", slug: "popover", badge: "Updated", updatedOn: "2026-12-08" },
       {
@@ -348,6 +366,10 @@ const rawNavigation: NavigationItem[] = [
           "showcase card",
           "hero card",
           "drift card",
+          "ribbon logos",
+          "cross ribbon",
+          "brand logos",
+          "trusted by",
         ],
       },
       { label: "Scroll Area", slug: "scroll-area", badge: "Updated", updatedOn: "2026-12-08" },
@@ -676,7 +698,11 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["profile", "user profile", "member", "team", "bento", "glass", "glassmorphism"],
       },
       { label: "Orbital Timeline", slug: "radial-orbital-timeline", badge: "New", addedOn: "2026-12-08" },
-      { label: "Review Section", slug: "reviews" },
+      {
+        label: "Review Section",
+        slug: "reviews",
+        keywords: ["reviews", "testimonials", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
+      },
       {
         label: "Sidebar Section",
         slug: "sidebar",
