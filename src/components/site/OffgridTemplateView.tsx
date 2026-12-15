@@ -184,7 +184,7 @@ const OFFGRID_STORIES: OffgridStoryItem[] = [
     cardTop: "OFFGRID",
     cardBottom: "FOUNDERS LAB",
     thumbImage:
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85",
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=85",
     thumbAlt: "OFFGRID Founders Lab heavyweight pullover",
     featureImage:
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85",
@@ -318,8 +318,14 @@ function useRevealBelow(
             );
       const vh = Math.max(240, visibleBottom);
       const relTop = el.getBoundingClientRect().top - parentTop;
+      const atScrollBottom =
+        scrollParent instanceof Window
+          ? window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 4
+          : scrollParent.scrollTop + scrollParent.clientHeight >=
+            scrollParent.scrollHeight - 4;
 
-      if (relTop <= vh * threshold) {
+      if (relTop <= vh * threshold || (atScrollBottom && relTop < vh)) {
         setRevealed(true);
       } else if (relTop >= vh * 0.98) {
         setRevealed(false);
@@ -459,6 +465,7 @@ function OffgridLandingPreview({
   const footerWordmarkInView = useRevealBelow(
     footerWordmarkRef,
     prefersReducedMotion,
+    0.95,
   );
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
