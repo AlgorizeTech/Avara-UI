@@ -5628,12 +5628,13 @@
       "type": "registry:component",
       "title": "Navigation Menu",
       "author": "AlgorizeTech",
-      "description": "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
+      "description": "Ask the user to pick one of 2 navigation variants: https://avaraui.com/view/navigation. This is the Dropdown panels. Skip the question if the user already named one. A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
       "categories": [
         "navigation"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/navigation-menu-split.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -5644,12 +5645,51 @@
           "target": "components/custom/blocks/NavigationMenu.tsx"
         },
         {
+          "path": "src/components/custom/ui/navigation-menu-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/navigation-menu-base.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens."
+      "docs": "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and, deprecated, the split flyout parts re-exported from navigation-menu-split (import them from NavigationMenuSplit in new code). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens."
+    },
+    {
+      "name": "navigation-menu-split",
+      "type": "registry:component",
+      "title": "Navigation Menu Split",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 navigation variants: https://avaraui.com/view/navigation. This is the Sub links flyout. Skip the question if the user already named one. A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/navigation-menu.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavigationMenuSplit.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavigationMenuSplit.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/navigation-menu-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/navigation-menu-base.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it."
     },
     {
       "name": "network-graph",

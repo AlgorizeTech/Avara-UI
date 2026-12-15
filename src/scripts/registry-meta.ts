@@ -823,7 +823,20 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
     categories: ["navigation"],
-    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
+    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and, deprecated, the split flyout parts re-exported from navigation-menu-split (import them from NavigationMenuSplit in new code). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
+  },
+  "navigation-menu-split": {
+    description:
+      "A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
+    categories: ["navigation"],
+    docs: "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it.",
+    usageDependencies: ["navigation-menu"],
+  },
+  "ui-navigation-menu-base": {
+    description:
+      "The class strings, arrival motion, context and helpers shared by the navigation menu and its split flyout. Installs with them; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: navigation-menu and navigation-menu-split import it. Exports the styles table, the arrival motion constants, NavContext and useNav, and the visible and mergeRefs helpers.",
   },
   menubar: {
     description:
