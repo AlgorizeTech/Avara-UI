@@ -985,13 +985,13 @@
     "static": "Skeleton — Static"
   },
   "social-links": {
-    "share-menu": "Social Links — Share menu",
     "brand-colours": "Social Links — Brand colours",
     "icons": "Social Links — Icons",
-    "share-bubble": "Social Links — Share bubble",
-    "share-fan": "Social Links — Share fan",
     "share-dialog": "Social Links — Share dialog",
-    "link-in-bio-profile": "Social Links — Link-in-bio profile"
+    "link-in-bio-profile": "Social Links — Link-in-bio profile",
+    "share-menu": "Social Links — Share menu",
+    "share-bubble": "Social Links — Share bubble",
+    "share-fan": "Social Links — Share fan"
   },
   "sonner": {
     "sonner": "Sonner",

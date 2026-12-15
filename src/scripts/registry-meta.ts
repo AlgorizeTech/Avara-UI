@@ -1508,7 +1508,7 @@ export const META: Record<string, ItemMeta> = {
   },
   "ui-pill-tabs": {
     description:
-      "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer and the scroll area tabs; you rarely add it yourself.",
+      "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
     categories: ["navigation", "overlays"],
     docs: "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs.",
   },

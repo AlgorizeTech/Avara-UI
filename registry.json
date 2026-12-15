@@ -10353,7 +10353,7 @@
       "type": "registry:ui",
       "title": "UI Pill Tabs",
       "author": "AlgorizeTech",
-      "description": "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer and the scroll area tabs; you rarely add it yourself.",
+      "description": "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
       "categories": [
         "navigation",
         "overlays"
