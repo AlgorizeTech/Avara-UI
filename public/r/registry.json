@@ -1475,11 +1475,11 @@
       "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter and the CardProps type; the code is in the ui-card-parts item, which installs alongside, and this file re-exports it. Deprecated: ProjectCard (also ShowcaseCard) and ProductCard are still re-exported for one release, so this item installs project-card and product-card too; import them from their own files in new code."
     },
     {
-      "name": "card-stack",
+      "name": "card-fan",
       "type": "registry:component",
-      "title": "Card Stack",
+      "title": "Card Fan",
       "author": "AlgorizeTech",
-      "description": "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective.",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Card fan. Skip the question if the user already named one. Three cards at once, the front one large between two smaller tilted ones. It loops forever, moves on by itself and pauses on hover and focus.",
       "categories": [
         "data-display",
         "marketing",
@@ -1490,6 +1490,84 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-stack-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CardFanBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CardFanBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Named export: CardFan (also default) and the CardFanProps type; CardStackItem is re-exported. Accepts items, title, defaultIndex, onCardChange, renderCard, cardClassName, showHeader, showNavigation, autoPlay (true) and autoPlayInterval (3200 ms). Click a side card or use the arrows to move; it has no swipe or dismiss props. Installs ui-card-stack-kit."
+    },
+    {
+      "name": "card-fan-motion",
+      "type": "registry:component",
+      "title": "Card Fan (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Card fan. Skip the question if the user already named one. Three cards at once, the front one large between two smaller tilted ones. It loops forever, moves on by itself and pauses on hover and focus.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-stack-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/CardFanBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CardFanBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Motion build of `card-fan` — same props, markup and install path; install one or the other. Named export: CardFan (also default) and the CardFanProps type; CardStackItem is re-exported. Accepts items, title, defaultIndex, onCardChange, renderCard, cardClassName, showHeader, showNavigation, autoPlay (true) and autoPlayInterval (3200 ms). Click a side card or use the arrows to move; it has no swipe or dismiss props. Installs ui-card-stack-kit."
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Card Stack",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Swipe deck. Skip the question if the user already named one. A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective. For a looping three-card fan, use card-fan.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/card-fan.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-stack-kit.json",
         "utils"
       ],
       "files": [
@@ -1507,16 +1585,21 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
         }
       ],
-      "docs": "Named export: CardStack (also default). Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation."
+      "docs": "Named export: CardStack (also default) and the CardStackItem and CardStackProps types. Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation. `layout=\"fan\"` (with `autoPlay` and `autoPlayInterval`) still works but is deprecated: it renders CardFan, which installs with this item. Installs ui-card-stack-kit."
     },
     {
       "name": "card-stack-motion",
       "type": "registry:component",
       "title": "Card Stack (Motion)",
       "author": "AlgorizeTech",
-      "description": "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective.",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Swipe deck. Skip the question if the user already named one. A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective. For a looping three-card fan, use card-fan.",
       "categories": [
         "data-display",
         "marketing",
@@ -1526,7 +1609,9 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/card-fan-motion.json",
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-stack-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -1534,9 +1619,14 @@
           "path": "src/components/custom/blocks/motion/CardStackBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CardStackBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
         }
       ],
-      "docs": "Motion build of `card-stack` — same props, markup and install path; install one or the other. Named export: CardStack (also default). Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation."
+      "docs": "Motion build of `card-stack` — same props, markup and install path; install one or the other. Named export: CardStack (also default) and the CardStackItem and CardStackProps types. Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation. `layout=\"fan\"` (with `autoPlay` and `autoPlayInterval`) still works but is deprecated: it renders CardFan, which installs with this item. Installs ui-card-stack-kit."
     },
     {
       "name": "carousel",
@@ -9601,6 +9691,76 @@
         }
       ],
       "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardProps and the class tokens SURFACE_SHADOW, WELL, WELL_HOVER, SOFT and FOCUS. `variant` is bordered (default) | default | flat; `interactive` lifts on hover; `reveal` (default true) blurs the card in once on scroll. The card item re-exports it from CardBlock."
+    },
+    {
+      "name": "ui-card-stack-kit",
+      "type": "registry:ui",
+      "title": "UI Card Stack Kit",
+      "author": "AlgorizeTech",
+      "description": "The GSAP card engine behind the card stack and card fan items: poses, the card with its drag, the deck that keeps leaving cards mounted, the counter and the done panel. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/card-stack-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-stack-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type."
+    },
+    {
+      "name": "ui-card-stack-motion-kit",
+      "type": "registry:ui",
+      "title": "UI Card Stack Motion Kit",
+      "author": "AlgorizeTech",
+      "description": "The Motion card engine behind the card stack and card fan items: the card with its drag, the counter, the done panel and the reveal recipe. Installs with the Motion builds; you rarely add it yourself.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/card-stack-motion-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-stack-motion-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the Motion card-stack-motion and card-fan-motion items import it. Named exports: StackCardItem, Counter, DonePanel, BLUR_FROM, BLUR_TO and revealTransition."
     },
     {
       "name": "ui-chart-kit",

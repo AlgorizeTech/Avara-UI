@@ -343,9 +343,33 @@ export const META: Record<string, ItemMeta> = {
   },
   "card-stack": {
     description:
-      "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective.",
+      "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective. For a looping three-card fan, use card-fan.",
     categories: ["data-display", "marketing", "actions"],
-    docs: "Named export: CardStack (also default). Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation.",
+    docs: "Named export: CardStack (also default) and the CardStackItem and CardStackProps types. Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation. `layout=\"fan\"` (with `autoPlay` and `autoPlayInterval`) still works but is deprecated: it renders CardFan, which installs with this item. Installs ui-card-stack-kit.",
+  },
+  "card-fan": {
+    description:
+      "Three cards at once, the front one large between two smaller tilted ones. It loops forever, moves on by itself and pauses on hover and focus.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named export: CardFan (also default) and the CardFanProps type; CardStackItem is re-exported. Accepts items, title, defaultIndex, onCardChange, renderCard, cardClassName, showHeader, showNavigation, autoPlay (true) and autoPlayInterval (3200 ms). Click a side card or use the arrows to move; it has no swipe or dismiss props. Installs ui-card-stack-kit.",
+  },
+  "ui-card-stack-base": {
+    description:
+      "The card item type, card surface, round button, edge mask and intro timing shared by the card stack and card fan items, in both builds. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Not used on its own. Named exports: CardStackItem, CardLayout, ROUND_BUTTON, CARD_SURFACE, EDGE_MASK, INTRO_STAGGER and INTRO_COPY_DELAY.",
+  },
+  "ui-card-stack-kit": {
+    description:
+      "The GSAP card engine behind the card stack and card fan items: poses, the card with its drag, the deck that keeps leaving cards mounted, the counter and the done panel. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type.",
+  },
+  "ui-card-stack-motion-kit": {
+    description:
+      "The Motion card engine behind the card stack and card fan items: the card with its drag, the counter, the done panel and the reveal recipe. Installs with the Motion builds; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the Motion card-stack-motion and card-fan-motion items import it. Named exports: StackCardItem, Counter, DonePanel, BLUR_FROM, BLUR_TO and revealTransition.",
   },
   wallet: {
     description:

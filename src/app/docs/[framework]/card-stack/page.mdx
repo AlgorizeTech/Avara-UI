@@ -8,9 +8,9 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Card Stack
 
-A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of GSAP or Motion builds.
+A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons and optional looping, plus a three-card looping fan (`CardFan`), each in a GSAP or Motion build.
 
-export const toMotion = (code) => code.replace("/blocks/CardStackBlock", "/blocks/motion/CardStackBlock");
+export const toMotion = (code) => code.replace("/blocks/CardStackBlock", "/blocks/motion/CardStackBlock").replace("/blocks/CardFanBlock", "/blocks/motion/CardFanBlock");
 
 export const stackHead = `"use client";
 
@@ -208,13 +208,17 @@ export default function Page() {
 }
 `;
 
-export const usageFan = `${stackHead}
+export const fanHead = stackHead.replace(
+  'import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";',
+  'import { CardFan, type CardStackItem } from "@/components/custom/blocks/CardFanBlock";',
+);
+
+export const usageFan = `${fanHead}
 export default function Page() {
   return (
     <div className="mx-auto flex w-full max-w-4xl justify-center">
-      <CardStack
+      <CardFan
         items={ARRIVALS}
-        layout="fan"
         showHeader={true}
         showNavigation={true}
       />
@@ -310,16 +314,20 @@ export default function Page() {
       usage: { gsap: usageLeft, motion: toMotion(usageLeft) },
       minHeight: 460,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="card-stack"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="card-fan" usage="below" />}
+  examples={[
     {
       title: "Fan Loop",
       ground: "stone",
       description: "Three cards at once, the front one large between two tilted ones. It loops forever and moves on by itself.",
       propNotes: [
-        {
-          prop: "layout",
-          value: "\"fan\"",
-          effect: "shows the front card between two smaller tilted cards and loops without end.",
-        },
         {
           prop: "autoPlay",
           value: "true",
@@ -339,7 +347,9 @@ export default function Page() {
 
 **How it is built.** The deck blurs in and deals out on load, cards settle into place with a spring, the top card tilts as you drag it, and a card leaving the deck blurs away into the stack's soft edge instead of being cut off. Arrow keys step the deck while the stack has focus. The GSAP build (`card-stack`) installs `gsap` and skips the motion under `prefers-reduced-motion`; the Motion build (`card-stack-motion`) installs `motion`. Neither imports `next/*`.
 
-**When to use it.** Use `CardStack` for swipeable onboarding decks, notification stacks, and card reviews. For a photo deck with 3D pointer tilt, use <DocLink to="memories-card">Memories Card</DocLink>; for scroll-driven card stacks, use <DocLink to="scroll-stack">Scroll Stack</DocLink>.
+**Two items.** `CardStack` is the swipe and step deck. `CardFan` (the `card-fan` item) shows three cards at once, the front one large between two tilted ones, loops forever and advances on a timer with `autoPlay`. Both share one card shell in `ui/card-stack-kit`.
+
+**When to use it.** Use `CardStack` for swipeable onboarding decks, notification stacks, and card reviews, and `CardFan` for a looping showcase of a few items. For a photo deck with 3D pointer tilt, use <DocLink to="memories-card">Memories Card</DocLink>; for scroll-driven card stacks, use <DocLink to="scroll-stack">Scroll Stack</DocLink>.
 
 ## For AI agents
 
@@ -348,6 +358,7 @@ export default function Page() {
 **When to use**
 
 - Swipe-to-discard or button-driven layered card decks (`swipeToDismiss`, `loop`, `showNavigation`)
+- A looping three-card fan that moves on by itself (`CardFan`, with `autoPlay`)
 
 **When not to use**
 
@@ -356,10 +367,11 @@ export default function Page() {
 
 **Agent notes**
 
-- Named exports: `CardStack`, `type CardStackItem` from `@/components/custom/blocks/CardStackBlock`; there is also a default export. The GSAP build (`card-stack`) and the Motion twin (`card-stack-motion`) install to the same path, so add only one
+- Ask which one the user wants, then install only that item: `card-stack` for the swipe deck, `card-fan` for the looping fan.
+- Named exports: `CardStack`, `type CardStackItem` from `@/components/custom/blocks/CardStackBlock`; `CardFan` from `@/components/custom/blocks/CardFanBlock`. The GSAP build (`card-stack`, `card-fan`) and the Motion twin (`card-stack-motion`, `card-fan-motion`) install to the same path, so add only one build of each
 - Every `CardStackItem` needs a unique `id` and a `title`; `description`, `category`, `date`, `meta`, `icon` (a node or an image URL string) and `href` are optional
 - Set `loop={true}` for infinite cycling; without `loop`, the final card stays pinned unless `canDismissLastCard` is true
-- `layout="fan"` is a looping three-card variant with `autoPlay`; its cards are the same size and carry the same content as stack cards
+- `CardFan` takes the same `items` and `renderCard` as `CardStack`, loops always, and has no swipe or dismiss props. `CardStack layout="fan"` still works but is deprecated and installs the fan too
 - `renderCard` receives `(item, offset, isTop)`, where `offset` is 0 for the front card and grows toward the back
 - Cards have a fixed height (about 210px) and clip overflow, so keep custom content short
 - `swipeToDismiss` is off by default, so the deck only moves from the header buttons until you enable it
@@ -367,6 +379,8 @@ export default function Page() {
 </AgentBrief>
 
 ## Props Reference
+
+### CardStack
 
 <div className="overflow-x-auto my-4">
   <table>
@@ -437,19 +451,7 @@ export default function Page() {
         <td><code>layout</code></td>
         <td><code>"stack" | "fan"</code></td>
         <td><code>"stack"</code></td>
-        <td><code>"fan"</code> shows three cards at once, the front one large between two tilted ones, and always loops. <code>swipeToDismiss</code> is ignored. Cards are the same size as in the stack; clicking a side card brings it forward.</td>
-      </tr>
-      <tr>
-        <td><code>autoPlay</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Fan layout only. Advances to the next card on a timer. It pauses while the pointer or focus is on the stack, while it is off screen, and under <code>prefers-reduced-motion</code>.</td>
-      </tr>
-      <tr>
-        <td><code>autoPlayInterval</code></td>
-        <td><code>number</code></td>
-        <td><code>3200</code></td>
-        <td>Fan layout only. Milliseconds between automatic advances.</td>
+        <td>Deprecated. <code>"fan"</code> renders <code>CardFan</code>; use that directly. <code>autoPlay</code> and <code>autoPlayInterval</code> are deprecated the same way.</td>
       </tr>
       <tr>
         <td><code>defaultIndex</code></td>
@@ -485,6 +487,53 @@ export default function Page() {
   </table>
 </div>
 
+### CardFan
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>CardStackItem[]</code></td>
+        <td><strong>Required</strong></td>
+        <td>Cards to fan. The fan loops, so it never runs out.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Advances on a timer. It pauses on hover and focus, while off screen, and under <code>prefers-reduced-motion</code>.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlayInterval</code></td>
+        <td><code>number</code></td>
+        <td><code>3200</code></td>
+        <td>Milliseconds between automatic advances.</td>
+      </tr>
+      <tr>
+        <td><code>title</code>, <code>showHeader</code>, <code>showNavigation</code></td>
+        <td><code>string</code>, <code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>The header, its counter and the arrow buttons, as on <code>CardStack</code>.</td>
+      </tr>
+      <tr>
+        <td><code>defaultIndex</code>, <code>onCardChange</code>, <code>renderCard</code>, <code>cardClassName</code></td>
+        <td></td>
+        <td></td>
+        <td>Same as <code>CardStack</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Compare with <DocLink to="memories-card">Memories Card</DocLink> for 3D-tilting photo decks and <DocLink to="scroll-stack">Scroll Stack</DocLink> for scroll-linked decks.
@@ -506,9 +555,13 @@ Pass `onCardChange`, which receives the new active index each time the front car
 
 Pass `renderCard`, called as `renderCard(item, offset, isTop)`, to replace the default body. The wrapper still supplies the rounded, raised surface and the drag behaviour, and `cardClassName` adds classes to it. `item` keeps any extra fields you add, since `CardStackItem` accepts arbitrary keys. Cards are about 210px tall and clip overflow.
 
-## Should I use the GSAP or the Motion build of CardStack?
+## Should I use CardStack or CardFan?
 
-Pick the library your project already ships. `card-stack` uses `gsap` and `card-stack-motion` uses `motion`; both place cards without animating when `prefers-reduced-motion` is set. Both take the same props and install to the same path, so add only one.
+Use `CardStack` when people swipe or step through cards and discard them, and `CardFan` for a looping row of three that moves on by itself. Each is its own item, so install only the one you need. `layout="fan"` on `CardStack` still works for one release.
+
+## Should I use the GSAP or the Motion build?
+
+Pick the library your project already ships. `card-stack` and `card-fan` use `gsap`; `card-stack-motion` and `card-fan-motion` use `motion`. Both place cards without animating when `prefers-reduced-motion` is set, take the same props and install to the same path, so add only one build of each.
 
 <DocsJsonLd slug="card-stack" />
 <FaqJsonLd slug="card-stack" />
