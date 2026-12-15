@@ -19,7 +19,7 @@ import {
   sum,
   formatMoney,
   formatChange,
-  TipFooter,
+  type TipFooter,
   SegmentedTabs,
   ChartCard,
   DeltaBadge,

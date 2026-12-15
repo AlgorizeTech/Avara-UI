@@ -26,7 +26,6 @@ import {
   compactFormat,
   formatShare,
   sum,
-  clamp,
   useReveal,
   useHold,
   Tooltip,

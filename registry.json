@@ -1204,29 +1204,24 @@
       "type": "registry:component",
       "title": "Card",
       "author": "AlgorizeTech",
-      "description": "A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
+      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
       "categories": [
         "layout"
       ],
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/product-card.json",
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/project-card.json",
+        "https://avaraui.com/r/ui-card-parts.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/CardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CardBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, ProjectCard (also ShowcaseCard). Compose primitives or use ProjectCard for rich two-column showcases."
+      "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter and the CardProps type; the code is in the ui-card-parts item, which installs alongside, and this file re-exports it. Deprecated: ProjectCard (also ShowcaseCard) and ProductCard are still re-exported for one release, so this item installs project-card and product-card too; import them from their own files in new code."
     },
     {
       "name": "card-stack",
@@ -5295,7 +5290,7 @@
       "type": "registry:component",
       "title": "Product Card",
       "author": "AlgorizeTech",
-      "description": "A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
+      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
       "categories": [
         "data-display",
         "commerce"
@@ -5438,6 +5433,31 @@
         }
       ],
       "docs": "Named exports: Progress, ProgressField, MultiProgress, ProgressSegment, CircularProgress (getThemeStyles lives in progress-theme.ts, useCountUp in progress-hooks.ts; both install alongside). Use ProgressField when you need a label and value readout; use Progress bare inside your own layout. MultiProgress holds ProgressSegment children that share its `max`, each with its own `color`, for breakdowns across one track. CircularProgress draws the same value as a ring — `circleSize` is the diameter, `barSize` the stroke, and children replace the centred percentage (a function child receives the counting value). Everything fills from zero on mount and tweens later changes via the useCountUp hook; `animate={false}` opts out and `duration` sets the mount run."
+    },
+    {
+      "name": "project-card",
+      "type": "registry:component",
+      "title": "Project Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProjectCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProjectCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside."
     },
     {
       "name": "property-map",
@@ -7554,6 +7574,33 @@
         }
       ],
       "docs": "NOTE: installs to components/ui/card.tsx and will overwrite a shadcn `card` already present. Review before installing into an existing project."
+    },
+    {
+      "name": "ui-card-parts",
+      "type": "registry:ui",
+      "title": "UI Card Parts",
+      "author": "AlgorizeTech",
+      "description": "The Card surface and its parts (header, title, description, content, footer), plus the surface tokens that card-based items share.",
+      "categories": [
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/card-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardProps and the class tokens SURFACE_SHADOW, WELL, WELL_HOVER, SOFT and FOCUS. `variant` is bordered (default) | default | flat; `interactive` lifts on hover; `reveal` (default true) blurs the card in once on scroll. The card item re-exports it from CardBlock."
     },
     {
       "name": "ui-chart-kit",

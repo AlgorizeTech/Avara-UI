@@ -6,7 +6,6 @@ import {
   getThemeColor,
   numberFormat,
   formatShare,
-  clamp,
   useReveal,
   useHold,
   Tooltip,
