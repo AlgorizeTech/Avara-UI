@@ -8,8 +8,6 @@ url: https://avaraui.com/docs/nextjs/image-viewer
 
 A photo viewer in the five layouts product and gallery pages actually ship: a main photo with hover zoom and a thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic that opens a full-screen lightbox, and an inline zoom-and-pan viewer.
 
-`ImageViewer` takes a list of photos and a `variant`. Every layout opens the same lightbox, with wheel, pinch and double-click zoom, drag to pan, swipe and keyboard navigation.
-
 ## Installation
 
 Add the component by URL — no setup needed:

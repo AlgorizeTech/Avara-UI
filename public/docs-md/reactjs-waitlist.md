@@ -1,123 +1,12 @@
 ---
 title: "Shadcn Waitlist"
-description: "A pre-launch sign-up in three layouts. Card is a compact card with the field over the button. Free shadcn/ui Waitlist block for React, Next.js and Tailwind CSS."
+description: "A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you. Free shadcn/ui Waitlist block for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/waitlist
 ---
 
 # Shadcn Waitlist
 
-A pre-launch sign-up in three layouts. **Card** is a compact card with the field over the button. **Launch** puts your mark and a live countdown to the opening date over the form on a wide panel. **Queue** sets the form as a pill on a soft ground, with the faces of who is already in and a bar of early spots claimed. In every layout the form becomes the reader's place in line when your promise resolves: a number that counts up, with an invite link to copy.
-
-`Waitlist` is built from library pieces: the countdown is the [Countdown](https://avaraui.com/docs/reactjs/counter)'s slide variant, the field is [Input](https://avaraui.com/docs/reactjs/input), the action is [Button](https://avaraui.com/docs/reactjs/button), the faces are an [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), the spots bar is [Progress](https://avaraui.com/docs/reactjs/progress) and the invite link is a [Copy Button](https://avaraui.com/docs/reactjs/copy-button). Every piece of copy is a named part — `Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots` — so the words are yours.
-
-## For AI agents
-
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 3 options as live previews: https://avaraui.com/view/waitlist
-
-**When to use it.** A pre-launch sign-up section in three layouts: a brand mark with a live countdown, a compact card, or a pill with a bar of early spots claimed.
-
-**When to use something else:**
-
-- [Newsletter](https://avaraui.com/docs/reactjs/newsletter): for an ongoing subscription rather than a place in line before launch.
-
-**Gotchas:**
-
-- All three are layouts of the one `waitlist` item: install it once and set `variant` from the index.
-
-### The 3 variants
-
-1. **Launch** (`launch`): Your mark, a live countdown to the opening date, and the form beside its button on a wide panel.
-   - Live: https://avaraui.com/view/waitlist/launch
-   - Best for: a product with a fixed launch date
-   - Avoid if: you have no launch date to count down to
-   - Traits: countdown to a date, place in line after joining, invite-link copy button, wide panel
-   - Install: `npx shadcn@latest add @avara-ui/waitlist`
-   - Set these props: `{"variant":"launch"}`
-   - Docs: https://avaraui.com/docs/nextjs/waitlist#launch
-2. **Card** (`card`): A compact card with the field over the button, for a sidebar, a footer or a modal.
-   - Live: https://avaraui.com/view/waitlist/card
-   - Best for: small spaces: a sidebar, a footer or a modal
-   - Avoid if: you want the sign-up to be a full section on the page
-   - Traits: compact, full-width button, validates an empty field
-   - Install: `npx shadcn@latest add @avara-ui/waitlist`
-   - Set these props: `{"variant":"card"}`
-   - Docs: https://avaraui.com/docs/nextjs/waitlist#card
-3. **Queue** (`queue`): A pill form on a soft ground, faces already in line under it, and a bar of early spots claimed that fills in.
-   - Live: https://avaraui.com/view/waitlist/queue
-   - Best for: limited early access, where scarcity and a visible crowd help
-   - Avoid if: there is no limit on spots
-   - Traits: spots claimed bar, faces in line, light and dark mode
-   - Install: `npx shadcn@latest add @avara-ui/waitlist`
-   - Set these props: `{"variant":"queue"}`
-   - Docs: https://avaraui.com/docs/nextjs/waitlist#queue
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/waitlist.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/waitlist
-```
-
-## Launch
-
-Your mark, a countdown to the opening date and the form on a wide panel. Submit an address and the form becomes your place in line, with an invite link to copy.
-
-- `Countdown` takes a `date` and counts down to it in days, hours, minutes and seconds. Once the date has passed it shows `doneLabel` instead.
-- Return a number from `onJoin` and it becomes the reader's place in line. Resolve with nothing for the thank-you alone; throw an `Error` to stay on the form with its message under the field.
-
-```tsx
-import { Waitlist } from "@/components/custom/blocks/WaitlistBlock";
-
-// Faces from Pexels, free to use.
-const FACES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg",
-];
-
-// Six weeks out, so the countdown always has days on it. Use your real opening date.
-const OPENS = new Date(Date.now() + 42 * 24 * 60 * 60 * 1000);
-
-export default function EarlyAccess() {
-  return (
-    <div className="flex w-full items-center justify-center px-4 py-10">
-      <Waitlist variant="launch" reveal="immediate" className="w-full">
-        <Waitlist.Mark>T</Waitlist.Mark>
-        <Waitlist.Countdown date={OPENS} />
-        <Waitlist.Heading>Be first in line for Tidewell</Waitlist.Heading>
-        <Waitlist.Intro>
-          Planning your week, minus the stress. Our first 1,000 sign-ups get access ahead of everyone, free of charge.
-        </Waitlist.Intro>
-        <Waitlist.Form
-          action="Get on the list"
-          onJoin={async (email) => {
-            const res = await fetch("/api/waitlist", { method: "POST", body: JSON.stringify({ email }) });
-            if (!res.ok) throw new Error("We couldn't add that address. Please retry.");
-            const { position } = await res.json();
-            return position; // shown as "#2,341 in line"
-          }}
-          shareUrl="https://tidewell.app/?ref=k7x2q"
-        />
-        <Waitlist.Proof avatars={FACES}>4,120 people have signed up already</Waitlist.Proof>
-      </Waitlist>
-    </div>
-  );
-}
-```
-
-## Examples
+A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you.
 
 ## Installation
 
@@ -220,15 +109,73 @@ export default function GetInLine() {
 }
 ```
 
-## Features
+## About Shadcn Waitlist
 
-Counter for the countdown, Input for the field, Button for the action, Avatar Stack for the faces, Progress for the spots bar and Copy Button for the invite link. Install this one item and all six come with it.
+**What it is.** A pre-launch sign-up with three layouts chosen by `variant`. `card` is a compact card, `launch` adds your mark and a live countdown to the opening `date`, and `queue` shows the faces of who is in and a bar of early spots claimed. When `onJoin` resolves with a number, the form becomes the reader's place in line, with an invite link to copy.
 
-Resolve your promise with a number and the form becomes that place in line, counting up. Add a share link and the reader can copy it to move up. A thrown error puts its message under the field.
+**How it is built.** It is composed from [Countdown](https://avaraui.com/docs/reactjs/counter), [Input](https://avaraui.com/docs/reactjs/input), [Button](https://avaraui.com/docs/reactjs/button), [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), [Progress](https://avaraui.com/docs/reactjs/progress) and [Copy Button](https://avaraui.com/docs/reactjs/copy-button), which install with it. Motion is CSS only with theme tokens, and `prefers-reduced-motion` renders the finished state.
 
-Mark, countdown, heading, form and proof rise in once. After that the seconds tick, the spots bar fills, and nothing else moves until the reader acts. Reduced motion renders the finished state.
+**When to use it.** Use it on a coming-soon or early-access page where you want emails before launch. Every piece of copy is a named part (`Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots`).
 
-A real email field with a label, a submit button with a busy state, an alert for a bad address, a status region for the thank-you, a timer role on the countdown and a progress bar with real values.
+## For AI agents
+
+**When to use**
+
+- A coming-soon or early-access page that collects emails
+- A launch page with a countdown to a date
+
+**When not to use**
+
+- An ongoing newsletter sign-up: use [Newsletter](https://avaraui.com/docs/reactjs/newsletter)
+- A full login or registration flow: use [Auth Forms](https://avaraui.com/docs/reactjs/auth-forms)
+
+**Agent notes**
+
+- Import `{ Waitlist }` from `@/components/custom/blocks/WaitlistBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- `onJoin(email)` may return a promise of a number; that number becomes the place in line. A thrown error shows its message under the field.
+- `launch` needs a `date`; `queue` uses `avatars` and a spots bar; `shareUrl` enables the invite link.
+- No animation library is needed.
+
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 3 options as live previews: https://avaraui.com/view/waitlist
+
+**When to use it.** A pre-launch sign-up section in three layouts: a brand mark with a live countdown, a compact card, or a pill with a bar of early spots claimed.
+
+**When to use something else:**
+
+- [Newsletter](https://avaraui.com/docs/reactjs/newsletter): for an ongoing subscription rather than a place in line before launch.
+
+**Gotchas:**
+
+- All three are layouts of the one `waitlist` item: install it once and set `variant` from the index.
+
+### The 3 variants
+
+1. **Launch** (`launch`): Your mark, a live countdown to the opening date, and the form beside its button on a wide panel.
+   - Live: https://avaraui.com/view/waitlist/launch
+   - Best for: a product with a fixed launch date
+   - Avoid if: you have no launch date to count down to
+   - Traits: countdown to a date, place in line after joining, invite-link copy button, wide panel
+   - Install: `npx shadcn@latest add @avara-ui/waitlist`
+   - Set these props: `{"variant":"launch"}`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#launch
+2. **Card** (`card`): A compact card with the field over the button, for a sidebar, a footer or a modal.
+   - Live: https://avaraui.com/view/waitlist/card
+   - Best for: small spaces: a sidebar, a footer or a modal
+   - Avoid if: you want the sign-up to be a full section on the page
+   - Traits: compact, full-width button, validates an empty field
+   - Install: `npx shadcn@latest add @avara-ui/waitlist`
+   - Set these props: `{"variant":"card"}`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#card
+3. **Queue** (`queue`): A pill form on a soft ground, faces already in line under it, and a bar of early spots claimed that fills in.
+   - Live: https://avaraui.com/view/waitlist/queue
+   - Best for: limited early access, where scarcity and a visible crowd help
+   - Avoid if: there is no limit on spots
+   - Traits: spots claimed bar, faces in line, light and dark mode
+   - Install: `npx shadcn@latest add @avara-ui/waitlist`
+   - Set these props: `{"variant":"queue"}`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#queue
 
 ## Props Reference
 
@@ -264,6 +211,28 @@ A real email field with a label, a submit button with a busy state, an alert for
 | `Spots` | `claimed`, `total` | `number` | How many early places are gone, of how many. The figure counts up and the bar fills to match; pass children to write the line yourself. |
 
 `Mark` takes children — a letter, an `<img>` or an SVG — and sits in a square of the accent. `Heading` and `Intro` take children and any heading / paragraph props.
+
+## Works with other components
+
+- Use [Newsletter](https://avaraui.com/docs/reactjs/newsletter) after launch for an ongoing list.
+- Pair with [Hero](https://avaraui.com/docs/reactjs/hero) above it on a coming-soon page.
+- The countdown is the [Counter](https://avaraui.com/docs/reactjs/counter)'s Countdown, and the spots bar is [Progress](https://avaraui.com/docs/reactjs/progress).
+
+## Which waitlist layout should I pick?
+
+Use `card` for a compact box, `launch` when there is a date to count down to, and `queue` when you can show who has joined and how many early spots are taken. All three are the one `waitlist` item.
+
+## How do I show the reader's place in line?
+
+Return a number from `onJoin`. The form becomes that place, counting up. Add `shareUrl` and the thank-you also offers a link to copy.
+
+## What happens when the email is invalid or the request fails?
+
+A bad address shows an alert under the field. If `onJoin` throws, its message is shown there and the form stays.
+
+## Does it respect reduced motion?
+
+Yes. With `prefers-reduced-motion` set the section renders its finished state.
 
 ---
 

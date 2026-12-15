@@ -13,109 +13,14 @@ A pinned toolkit board with 3D pushpins, in a corkboard grid or a winding roadma
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/designs-toolkit.json
+npx shadcn@latest add https://avaraui.com/r/designs-toolkit-grid.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/designs-toolkit
-```
-
-## Winding Roadmap Pathway
-
-Tilted pastel cards pinned along an alternating zigzag timeline with notebook ruled lines and a design partner note.
-
-- Set `variant="roadmap"` switches to the alternating winding S-curve pathway layout.
-- `showLines=true` overlays subtle notebook ruled lines across the board background.
-- `showDashedLine=true` draws a continuous curved S-path connecting the pushpins to the footer partner note.
-
-```tsx
-import DesignsToolkit, { type ToolkitItem } from "@/components/custom/blocks/DesignsToolkitBlock";
-import {
-  BookOpenIcon,
-  MailIcon,
-  MessageSquareQuoteIcon,
-  RotateCcwIcon,
-  ShieldCheckIcon,
-} from "@/components/custom/ui/animated-icons";
-
-const roadmapSteps: ToolkitItem[] = [
-  {
-    id: "testimonials",
-    number: "01",
-    title: "Testimonials",
-    description:
-      "The only way to attract new clients, is to show your experience with the previous ones. Include: real photo, position at company, links their profiles",
-    icon: <MessageSquareQuoteIcon className="size-5" />,
-    accentColor: "orange",
-    pinColor: "#ea580c",
-    onClick: () => {},
-  },
-  {
-    id: "trust-badges",
-    number: "02",
-    title: "Trust Badges",
-    description:
-      "Show all the achievements you have. Awards, certificates, payment protections, etc.",
-    icon: <ShieldCheckIcon className="size-5" />,
-    accentColor: "blue",
-    pinColor: "#3b82f6",
-    onClick: () => {},
-  },
-  {
-    id: "add-contacts",
-    number: "03",
-    title: "Add Contacts",
-    description:
-      "People need to understand that if something will happen, they can always reach out to you. Leave links to your social media, your email and the phone",
-    icon: <MailIcon className="size-5" />,
-    accentColor: "purple",
-    pinColor: "#8b5cf6",
-    onClick: () => {},
-  },
-  {
-    id: "case-studies",
-    number: "04",
-    title: "Case Studies",
-    description:
-      "Share detailed examples of how your product or service solved real problems. This helps visitors imagine their own success.",
-    icon: <BookOpenIcon className="size-5" />,
-    accentColor: "orange",
-    pinColor: "#ea580c",
-    onClick: () => {},
-  },
-  {
-    id: "refund-policy",
-    number: "05",
-    title: "Clear Refund Policy",
-    description:
-      "Offer a transparent money-back guarantee or easy return process",
-    icon: <RotateCcwIcon className="size-5" />,
-    accentColor: "blue",
-    pinColor: "#3b82f6",
-    onClick: () => {},
-  },
-];
-
-export default function RoadmapPathwaySection() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full p-4 sm:p-6 md:p-8 max-w-5xl">
-        <DesignsToolkit
-          variant="roadmap"
-          items={roadmapSteps}
-          showDashedLine={true}
-          showGrid={true}
-          showLines={true}
-          interactive={true}
-          animated={true}
-        />
-      </div>
-    </div>
-  );
-}
+npx shadcn@latest add @avara-ui/designs-toolkit-grid
 ```
 
 ## Pinned toolkit corkboard
@@ -128,7 +33,8 @@ Staggered 3-column pinned resource cards with 3D pushpins, custom icons, and con
 - `interactive=true` enables hover lift, a raised shadow, and pushpin bounce micro-interactions.
 
 ```tsx
-import DesignsToolkit, { DribbbleLogo, type ToolkitItem } from "@/components/custom/blocks/DesignsToolkitBlock";
+import { DesignsToolkitGrid, DribbbleLogo } from "@/components/custom/blocks/DesignsToolkitGridBlock";
+import type { ToolkitItem } from "@/components/custom/ui/pin-board";
 import {
   ImageIcon,
   LayersIcon,
@@ -216,8 +122,7 @@ export default function CreativeResourcesSection() {
   return (
     <div className="w-full">
       <div className="mx-auto w-full p-4 sm:p-6 md:p-8 max-w-6xl">
-        <DesignsToolkit
-          variant="grid"
+        <DesignsToolkitGrid
           items={creativeTools}
           showDashedLine={true}
           showGrid={true}
@@ -239,7 +144,8 @@ Minimal pinned card layout configured with custom developer stack tools and icon
 - Set `showDashedLine=false` to hide the decorative connecting dashed lines.
 
 ```tsx
-import DesignsToolkit, { type ToolkitItem } from "@/components/custom/blocks/DesignsToolkitBlock";
+import { DesignsToolkitGrid } from "@/components/custom/blocks/DesignsToolkitGridBlock";
+import type { ToolkitItem } from "@/components/custom/ui/pin-board";
 import {
   CodeIcon,
   DatabaseIcon,
@@ -328,8 +234,7 @@ export default function DeveloperStackSection() {
   return (
     <div className="w-full">
       <div className="mx-auto w-full p-4 sm:p-6 md:p-8 max-w-6xl">
-        <DesignsToolkit
-          variant="grid"
+        <DesignsToolkitGrid
           items={developerTools}
           showDashedLine={false}
           showGrid={true}
@@ -345,18 +250,18 @@ export default function DeveloperStackSection() {
 
 ## About Shadcn Designs Toolkit
 
-**What it is.** A pinned resource board for React: numbered cards with glossy 3D pushpins, brand icon badges and accent-tinted frames, in two layouts. `variant="grid"` is a staggered three-column corkboard, and `variant="roadmap"` is a winding S-curve pathway with an optional footer note. Pass your own `items`, and each card calls its own `onClick` instead of navigating.
+**What it is.** A pinned resource board for React: numbered cards with glossy 3D pushpins, brand icon badges and accent-tinted frames, in two layouts, each its own item. `DesignsToolkitGrid` is a staggered three-column corkboard, and `RoadmapBoard` is a winding S-curve pathway with an optional footer note. Pass your own `items`, and each card calls its own `onClick` instead of navigating.
 
 **How it is built.** Pure React and Tailwind with no GSAP or Motion dependency. The pushpins, dashed paths and grid are inline SVG and CSS, the card emergence is a timed sequence that starts when the board scrolls into view, and the icons come from the `ui-animated-icons` item. Colours read your shadcn theme tokens, and `prefers-reduced-motion` shows the finished board at once.
 
-**When to use it.** Reach for it for curated tool lists, resource directories, feature highlights and moodboard-style sections, or use `roadmap` for steps and milestones that should read as a journey. Give the grid six cards to fill its three staggered columns, and let the board take a full-width container (`max-w-6xl` for the grid, `max-w-4xl` for the roadmap).
+**When to use it.** Reach for it for curated tool lists, resource directories, feature highlights and moodboard-style sections, or use the roadmap for steps and milestones that should read as a journey. Give the grid six cards to fill its three staggered columns, and let the board take a full-width container (`max-w-6xl` for the grid, `max-w-4xl` for the roadmap).
 
 ## For AI agents
 
 **When to use**
 
-- Curated tool, resource or feature lists presented like a moodboard (`variant="grid"`)
-- Steps, milestones or a process that should read as a path (`variant="roadmap"`)
+- Curated tool, resource or feature lists presented like a moodboard (`designs-toolkit-grid`)
+- Steps, milestones or a process that should read as a path (`roadmap-board`)
 - Cards that trigger an action through `onClick` rather than navigate
 
 **When not to**
@@ -366,9 +271,8 @@ export default function DeveloperStackSection() {
 
 **Agent notes**
 
-- Import the default export `DesignsToolkit` from `@/components/custom/blocks/DesignsToolkitBlock`. Logos such as `DribbbleLogo` are named exports of the same file.
-- `items` expects `ToolkitItem[]` with `number`, `title`, `description`, `icon`, `accentColor`, `pinColor` and `onClick`. Omit `items` to render the built-in set for the chosen variant.
-- Ask the user which layout they want: the grid corkboard or the roadmap pathway.
+- Two items, so ask which and install only that one: `designs-toolkit-grid` exports `DesignsToolkitGrid` (and logos such as `DribbbleLogo`) from `@/components/custom/blocks/DesignsToolkitGridBlock`; `roadmap-board` exports `RoadmapBoard` from `@/components/custom/blocks/RoadmapBoardBlock`. `ToolkitItem` comes from `@/components/custom/ui/pin-board`. The old `designs-toolkit` item still works with `variant` but installs both.
+- `items` expects `ToolkitItem[]` with `number`, `title`, `description`, `icon`, `accentColor`, `pinColor` and `onClick`. Omit `items` to render the built-in set for that board.
 - Icons come from `@/components/custom/ui/animated-icons`, never from `lucide-react`.
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
@@ -379,8 +283,8 @@ All 2 options as live previews: https://avaraui.com/view/designs-toolkit
 
 **Gotchas:**
 
-- Both are looks of the one `designs-toolkit` item: install it once and set `variant` from the index.
-- The grid look takes a `preset` (such as `creative` or `developer`) and `showDashedLine`; the dashed connecting lines can be turned off without choosing another design.
+- Each board is its own item (`designs-toolkit-grid` renders `DesignsToolkitGrid`, `roadmap-board` renders `RoadmapBoard`): install only the one the user picks.
+- The grid takes `showDashedLine` and `showGrid`; the dashed connecting lines can be turned off without choosing another design. The roadmap takes `footerNote` and fits five cards.
 
 ### The 2 variants
 
@@ -389,27 +293,26 @@ All 2 options as live previews: https://avaraui.com/view/designs-toolkit
    - Best for: a curated list of tools, resources or features presented like a moodboard
    - Avoid if: the items form a sequence that should read as a journey
    - Traits: staggered columns, 3D pushpins, optional dashed connecting lines, default look
-   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit`
+   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit-grid`
    - Docs: https://avaraui.com/docs/nextjs/designs-toolkit#pinned-toolkit-corkboard
 2. **Winding roadmap pathway** (`roadmap`): The cards follow an alternating winding S-curve path, with optional ruled lines across the board.
    - Live: https://avaraui.com/view/designs-toolkit/roadmap
    - Best for: steps, milestones or a process that should read as a path
    - Avoid if: the items are an unordered collection
    - Traits: alternating S-curve path, optional ruled lines
-   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit`
-   - Set these props: `{"variant":"roadmap"}`
+   - Install: `npx shadcn@latest add @avara-ui/roadmap-board`
    - Docs: https://avaraui.com/docs/nextjs/designs-toolkit#winding-roadmap-pathway
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"grid" \| "roadmap"` | `"grid"` | Layout variant: `"grid"` for the staggered 3-column corkboard, or `"roadmap"` for the winding S-curve pathway. |
+| `variant` | `"grid" \| "roadmap"` | `"grid"` | Deprecated, only on the old `DesignsToolkit` wrapper: `"grid"` renders `DesignsToolkitGrid`, `"roadmap"` renders `RoadmapBoard`. |
 | `items` | `ToolkitItem[]` | `DEFAULT_TOOLKIT_ITEMS` | Array of pinned toolkit cards with number, title, description, icon, colors, and onClick handler. |
 | `title` | `string` | `undefined` | Optional title shown above the pinned toolkit board. |
 | `description` | `string` | `undefined` | Optional subtitle description below the title. |
 | `showDashedLine` | `boolean` | `true` | Whether to render the dashed corkboard or roadmap connecting path lines. |
-| `showGrid` | `boolean` | `true` | Renders subtle blueprint grid pattern across the board background (for grid variant). |
+| `showGrid` | `boolean` | `true` | Renders subtle blueprint grid pattern across the board background (`DesignsToolkitGrid` only). |
 | `showLines` | `boolean` | `false` | Renders subtle horizontal notebook ruled lines across the background (default true in roadmap). |
 | `footerNote` | `FooterNote` | `undefined` | Custom avatar, text, and highlightText for the roadmap pathway end badge. |
 | `interactive` | `boolean` | `true` | Enables card lift, pin zoom, and accent glow hover micro-interactions. |
@@ -420,12 +323,12 @@ All 2 options as live previews: https://avaraui.com/view/designs-toolkit
 ## Works with other components
 
 - Use [Card](https://avaraui.com/docs/reactjs/card) when you need plain content cards without pushpins, paths or a board background.
-- Choose [Timeline](https://avaraui.com/docs/reactjs/timeline) for dated events, and `variant="roadmap"` here for undated steps.
+- Choose [Timeline](https://avaraui.com/docs/reactjs/timeline) for dated events, and the roadmap board here for undated steps.
 - Pair with [Animated Timeline](https://avaraui.com/docs/reactjs/animated-timeline) when a page needs both a milestone history and a resource board.
 
 ## How do I switch between the corkboard and the roadmap?
 
-Set `variant` to `"grid"` (the default) or `"roadmap"`. Both are one install, so you do not add another component. `roadmap` also turns on `showLines` by default and accepts a `footerNote` for the closing badge.
+Use `DesignsToolkitGrid` or `RoadmapBoard`; each installs on its own. The old `DesignsToolkit` with `variant` (`"grid"` or `"roadmap"`) still works but installs both. The roadmap turns on `showLines` by default and accepts a `footerNote` for the closing badge.
 
 ## Can I remove the dashed connecting lines?
 
@@ -441,7 +344,7 @@ Yes. When `prefers-reduced-motion` is set, the board skips the card emergence an
 
 ## Can I use it without Next.js?
 
-Yes. `DesignsToolkit` imports nothing from `next/*`, so it works in Vite and any other React setup.
+Yes. Neither board imports anything from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

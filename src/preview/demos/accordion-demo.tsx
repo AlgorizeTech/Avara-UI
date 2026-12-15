@@ -2,9 +2,9 @@
 
 import {
   Accordion,
-  BrandLogoAccordion,
   type AccordionDataItem,
 } from "@/components/custom/blocks/Accordion";
+import { BrandLogoAccordion } from "@/components/custom/blocks/BrandLogoAccordionBlock";
 
 const sampleData: AccordionDataItem[] = [
   {

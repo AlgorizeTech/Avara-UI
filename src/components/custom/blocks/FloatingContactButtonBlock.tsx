@@ -42,9 +42,9 @@ export interface FloatingContactButtonProps
   containerMode?: "fixed" | "absolute";
   title?: string;
   subtitle?: string;
-  /** The agent shown in the chat header. */
+  /** The agent shown in the chat header. Without it the header shows a chat icon. */
   avatarUrl?: string;
-  /** Faces on the closed launcher. */
+  /** Face photos on the closed launcher (up to three). None by default. */
   team?: string[];
   /** Text on the closed launcher. */
   launcherLabel?: string;
@@ -54,7 +54,7 @@ export interface FloatingContactButtonProps
   suggestions?: string[];
   /** The reply that follows a message, or `false` for none. */
   autoReply?: string | false;
-  /** The rows of the `menu` variant. */
+  /** The rows of the `menu` variant. Default: one chat row; add links with `href`. */
   channels?: ContactChannel[];
   onSendMessage?: (message: string) => void;
 }
@@ -70,19 +70,12 @@ const CHIP = "bg-card shadow-[0_1px_2px_rgb(0_0_0/0.05)]";
 const CHIP_HOVER = "hover:bg-card/70";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-const FACE = (v: string, file: string) =>
-  `https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/${v}/${file}`;
-const TEAM = [
-  FACE("v1790145139", "pexels-photo-1036623-1790145143487.jpg"),
-  FACE("v1790145142", "pexels-photo-2043590-1790145143488.jpg"),
-  FACE("v1790145139", "pexels-photo-1587009-1790145143488.jpg"),
-];
-
+// ==========================================
+// DEFAULTS: change the text and rows here, or pass your own props.
+// No photos or contact details ship in the defaults: pass your own `team`, `avatarUrl` and `channels`.
+// ==========================================
 const DEFAULT_CHANNELS: ContactChannel[] = [
   { id: "chat", label: "Chat with us", description: "Replies in about 2 minutes", icon: "chat" },
-  { id: "mail", label: "Email support", description: "hello@acme.com", icon: "mail", href: "mailto:hello@acme.com" },
-  { id: "call", label: "Call sales", description: "Mon to Fri, 9 to 6", icon: "phone", href: "tel:+15550100" },
-  { id: "demo", label: "Book a demo", description: "A 20 minute walkthrough", icon: "calendar", href: "#" },
 ];
 
 const DEFAULT_MESSAGES: ChatMessage[] = [
@@ -123,8 +116,8 @@ export const FloatingContactButtonBlock = React.forwardRef<
       containerMode = "fixed",
       title,
       subtitle,
-      avatarUrl = TEAM[0],
-      team = TEAM,
+      avatarUrl,
+      team = [],
       launcherLabel,
       defaultOpen = false,
       initialMessages = DEFAULT_MESSAGES,
@@ -330,8 +323,14 @@ export const FloatingContactButtonBlock = React.forwardRef<
               ) : null}
               {isChat ? (
                 <span className="relative shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={avatarUrl} alt="" className="size-11 rounded-full object-cover ring-2 ring-card" />
+                  {avatarUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={avatarUrl} alt="" className="size-11 rounded-full object-cover ring-2 ring-card" />
+                  ) : (
+                    <span className="grid size-11 place-items-center rounded-full bg-muted text-muted-foreground ring-2 ring-card">
+                      <MessageCircleIcon className="size-5" />
+                    </span>
+                  )}
                   <span className="absolute bottom-0 right-0 size-3 rounded-full bg-emerald-500 ring-2 ring-card" />
                 </span>
               ) : null}

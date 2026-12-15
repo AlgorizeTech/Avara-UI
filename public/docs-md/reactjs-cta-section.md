@@ -1,126 +1,12 @@
 ---
 title: "Shadcn CTA Section"
-description: "Shadcn CTA Section. A conversion-focused call-to-action block with four layouts, chosen with `variant`: Brand Pillars, Concentric Portal."
+description: "A closing call-to-action section in four layouts, chosen with the `variant` prop. Free shadcn/ui CTA Section for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/cta-section
 ---
 
 # Shadcn CTA Section
 
-A conversion-focused call-to-action block with four layouts, chosen with `variant`: **Brand Pillars**, **Concentric Portal**, **Mobile App Showcase** and **Offer Showcase**.
-
-## For AI agents
-
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 4 options as live previews: https://avaraui.com/view/cta-section
-
-**When to use it.** A closing call-to-action block. Four designs, from a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.
-
-**When to use something else:**
-
-- [Pricing](https://avaraui.com/docs/reactjs/pricing): when the next step is choosing a plan and the prices need to be shown.
-- [Newsletter](https://avaraui.com/docs/reactjs/newsletter): when the action is an email sign-up.
-
-**Gotchas:**
-
-- All four are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.
-
-### The 4 variants
-
-1. **Offer showcase** (`offer-showcase`): A central promotional offer card with an animated price count-up, flanked by moving image reels.
-   - Live: https://avaraui.com/view/cta-section/offer-showcase
-   - Best for: a launch offer, lifetime deal or limited-time promotion
-   - Avoid if: you have no offer or price to promote; you have no images for the reels
-   - Traits: animated price count-up, compare-at price and discount badge, four moving image reels
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"offer-showcase"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#offer-showcase-variant-offer-showcase
-2. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
-   - Live: https://avaraui.com/view/cta-section/mobile-app
-   - Best for: driving downloads of a mobile app
-   - Avoid if: you do not have a mobile app
-   - Traits: Pixel 8 phone mockup, App Store and Google Play buttons, serif italic headline phrase
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"mobile-app"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#mobile-app-showcase-variant-mobile-app
-3. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
-   - Live: https://avaraui.com/view/cta-section/concentric-portal
-   - Best for: a memorable closing moment for a launch or event page
-   - Avoid if: you want a plain, quick-to-read call to action
-   - Traits: scroll-scrubbed expansion, rotating text orbits, monospace orbit text
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"concentric-portal"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#concentric-portal-variant-concentric-portal
-4. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
-   - Live: https://avaraui.com/view/cta-section/brand-pillars
-   - Best for: agencies and services that want to show what they offer before the ask
-   - Avoid if: you want a single headline and button
-   - Traits: interactive pillars, live score recalculation, accent colour, the default variant
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"brand-pillars"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#brand-pillars-variant-brand-pillars
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/cta-section.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/cta-section
-```
-
-## Offer Showcase — variant="offer-showcase"
-
-A promotional offer card flanked by moving reels of photos, with the price counting up.
-
-- `images=natureImages` feeds the four vertical reels that move behind the card.
-- `price=149` counts up to the offer price. Add `compareAtPrice` for the struck-through original.
-
-```tsx
-import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
-
-// Cloudinary Nature Imagery Collection
-const natureImages = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145142/photo-1511671782779-c97d3d27a1d4-1790145143493.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1550684848-fac1c5b4e853-1790145143489.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790166049/pexels-photo-7688336-1790166052227.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790166049/pexels-photo-8867434-1790166052229.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790166049/pexels-photo-7658387-1790166052226.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790166049/pexels-photo-7709086-1790166052228.jpg",
-];
-
-export default function OfferShowcaseExample() {
-  return (
-    <CTASection
-      variant="offer-showcase"
-      badge="Limited launch offer"
-      heading="Everything you need, one payment"
-      subheading="Lifetime access to every current and future release. No subscription, no renewals."
-      price={149}
-      compareAtPrice={349}
-      savingsText="Save 57%"
-      ctaText="Claim the offer"
-      ctaHref="#"
-      footnote="Secure checkout · 14-day refund"
-      images={natureImages}
-    />
-  );
-}
-```
-
-## Examples
+A closing call-to-action section in four layouts, chosen with the `variant` prop.
 
 ## Installation
 
@@ -217,17 +103,81 @@ export default function MobileAppExample() {
 };
 ```
 
-## Features
+## About Shadcn CTA Section
 
-Discover the key capabilities that make this component an excellent choice for modern interactive user interfaces.
+**What it is.** A call-to-action section with four layouts: `brand-pillars` (a feature list beside a live scorecard), `concentric-portal` (a scroll-driven portal), `mobile-app` (an app showcase with a phone) and `offer-showcase` (a promotional offer). In `brand-pillars`, picking a pillar updates the scorecard, whose scores and meters animate.
 
-Selecting any feature or service card on the left automatically synchronizes with the right scorecard canvas, animating scores and progress meters.
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, built with the library's Mobile Mockup, and no animation library. `color` sets the accent and falls back to your primary, and corner rounding follows `var(--radius)`. The layouts stack on small screens without horizontal overflow.
 
-Features an eye-catching floating active badge with vibrant accent gradients, bold typography, and smooth transitions.
+**When to use it.** Use it as the last section before the footer, where you want one clear ask. Pick `offer-showcase` for a promotion, `mobile-app` for an app download and `brand-pillars` for a services pitch.
 
-Seamlessly respects `var(--radius)` corner rounding and brand accent tokens across Light and Dark themes.
+## For AI agents
 
-Adapts effortlessly from expansive two-column desktop layouts to stacked, touch-friendly mobile flows without horizontal overflow.
+**When to use**
+
+- The closing conversion block of a landing page
+- A promotional offer, an app download prompt or a services scorecard
+
+**When not to use**
+
+- An email sign-up: use [Newsletter](https://avaraui.com/docs/reactjs/newsletter)
+- A top-of-page headline: use [Hero](https://avaraui.com/docs/reactjs/hero)
+
+**Agent notes**
+
+- Import `{ CTASection }` from `@/components/custom/blocks/CtaSectionBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- `color` sets the accent. `brand-pillars` reads `PillarItem[]`; the others take their own copy and image props, listed in the props tables.
+- No animation library is needed.
+
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 4 options as live previews: https://avaraui.com/view/cta-section
+
+**When to use it.** A closing call-to-action block. Four designs, from a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.
+
+**When to use something else:**
+
+- [Pricing](https://avaraui.com/docs/reactjs/pricing): when the next step is choosing a plan and the prices need to be shown.
+- [Newsletter](https://avaraui.com/docs/reactjs/newsletter): when the action is an email sign-up.
+
+**Gotchas:**
+
+- All four are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.
+
+### The 4 variants
+
+1. **Offer showcase** (`offer-showcase`): A central promotional offer card with an animated price count-up, flanked by moving image reels.
+   - Live: https://avaraui.com/view/cta-section/offer-showcase
+   - Best for: a launch offer, lifetime deal or limited-time promotion
+   - Avoid if: you have no offer or price to promote; you have no images for the reels
+   - Traits: animated price count-up, compare-at price and discount badge, four moving image reels
+   - Install: `npx shadcn@latest add @avara-ui/cta-section`
+   - Set these props: `{"variant":"offer-showcase"}`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#offer-showcase-variant-offer-showcase
+2. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
+   - Live: https://avaraui.com/view/cta-section/mobile-app
+   - Best for: driving downloads of a mobile app
+   - Avoid if: you do not have a mobile app
+   - Traits: Pixel 8 phone mockup, App Store and Google Play buttons, serif italic headline phrase
+   - Install: `npx shadcn@latest add @avara-ui/cta-section`
+   - Set these props: `{"variant":"mobile-app"}`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#mobile-app-showcase-variant-mobile-app
+3. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
+   - Live: https://avaraui.com/view/cta-section/concentric-portal
+   - Best for: a memorable closing moment for a launch or event page
+   - Avoid if: you want a plain, quick-to-read call to action
+   - Traits: scroll-scrubbed expansion, rotating text orbits, monospace orbit text
+   - Install: `npx shadcn@latest add @avara-ui/cta-section`
+   - Set these props: `{"variant":"concentric-portal"}`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#concentric-portal-variant-concentric-portal
+4. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
+   - Live: https://avaraui.com/view/cta-section/brand-pillars
+   - Best for: agencies and services that want to show what they offer before the ask
+   - Avoid if: you want a single headline and button
+   - Traits: interactive pillars, live score recalculation, accent colour, the default variant
+   - Install: `npx shadcn@latest add @avara-ui/cta-section`
+   - Set these props: `{"variant":"brand-pillars"}`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#brand-pillars-variant-brand-pillars
 
 ## Props Reference
 
@@ -248,6 +198,28 @@ Adapts effortlessly from expansive two-column desktop layouts to stacked, touch-
 | `ctaHref` | `string` | `"#"` | Link destination for the CTA button. |
 | `rounded` | `string \| number` | `"var(--radius, 16px)"` | Corner rounding radius for the cards, panels, and buttons. |
 | `className` | `string` | `undefined` | Custom Tailwind CSS classes applied to the root section element. |
+
+## Works with other components
+
+- Place it above [Footer](https://avaraui.com/docs/reactjs/footer) as the last ask.
+- Put [Review Section](https://avaraui.com/docs/reactjs/reviews) or [Counter Section](https://avaraui.com/docs/reactjs/counter-section) above it so proof leads into the ask.
+- Use [Newsletter](https://avaraui.com/docs/reactjs/newsletter) instead when the ask is an email address.
+
+## Which CTA layout should I pick?
+
+Use `offer-showcase` for a promotion, `mobile-app` for an app download, `concentric-portal` for a bold scroll-led close and `brand-pillars` for a feature scorecard. All four are the one `cta-section` item.
+
+## How do I change the accent colour?
+
+Pass `color`. Without it the section uses your theme's primary through `var(--primary)`.
+
+## Does it stack on phones?
+
+Yes. The two-column layouts become a single column, and the section avoids horizontal overflow.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

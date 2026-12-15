@@ -60,3 +60,5 @@ package-lock.json
 pnpm-lock.yaml
 USAGE-AND-DESIGN-AUDIT.md
 CATALOG-PREVIEWS.md
+split-audit/
+SPLIT-AUDIT-PLAN.md

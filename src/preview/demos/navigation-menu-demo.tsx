@@ -7,13 +7,15 @@ import {
   NavigationMenuLabel,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/custom/blocks/NavigationMenu";
+import {
   NavigationMenuSplit,
   NavigationMenuSplitList,
   NavigationMenuSplitPane,
   NavigationMenuSplitPanes,
   NavigationMenuSplitTrigger,
-  NavigationMenuTrigger,
-} from "@/components/custom/blocks/NavigationMenu";
+} from "@/components/custom/blocks/NavigationMenuSplit";
 import {
   BookOpenIcon,
   ChartLineIcon,

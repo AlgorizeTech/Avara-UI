@@ -13,281 +13,29 @@ A data-driven accordion with eight list styles and a brand reveal showcase.
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/accordion.json
+npx shadcn@latest add https://avaraui.com/r/brand-logo-accordion.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/accordion
+npx shadcn@latest add @avara-ui/brand-logo-accordion
 ```
 
-## Inset panel
-
-Lifts the open row and sets its answer inside an inset well.
-
-- Use `variant="inset"` to lift the open row and set its answer in an inset well.
-
-```tsx
-import { Accordion, type AccordionDataItem } from "@/components/custom/blocks/Accordion";
-
-const faqItems: AccordionDataItem[] = [
-  {
-    value: "getting-started",
-    title: "How do I get started?",
-    icon: "HelpCircle", // any key of the block's ICON_MAP
-    content: [
-      "Getting started takes a couple of minutes. Sign up for a free account, confirm your email and follow the guided setup to create your profile, invite your team and connect the tools you already use.",
-    ],
-  },
-  {
-    value: "pricing",
-    title: "What are your pricing plans?",
-    icon: "CreditCard",
-    content: [
-      "We offer flexible plans that grow with you. The Basic plan starts at $9 per month and includes every core feature, while Pro and Team add priority support, advanced analytics and unlimited projects.",
-    ],
-  },
-  {
-    value: "security",
-    title: "How secure is my data?",
-    icon: "Shield",
-    content: [
-      "Security is our top priority. Your data is encrypted in transit and at rest, stored in certified data centers and backed up every day, so your information stays private and recoverable at all times.",
-    ],
-  },
-];
-
-export default function InsetFaq() {
-  return (
-    <div className="mx-auto w-full max-w-2xl">
-      <Accordion
-        accordionData={faqItems}
-        variant="inset"
-        defaultValue="getting-started"
-      />
-    </div>
-  );
-}
-```
-
-## Tray
-
-Groups rows inside one rounded tray where the open row becomes a tile with a plus-to-minus toggle.
-
-- Use `variant="tray"` for one rounded tray whose open row becomes a tile, with a plus that turns into a minus.
-
-```tsx
-import { Accordion, type AccordionDataItem } from "@/components/custom/blocks/Accordion";
-
-const faqItems: AccordionDataItem[] = [
-  {
-    value: "getting-started",
-    title: "How do I get started?",
-    icon: "HelpCircle", // any key of the block's ICON_MAP
-    content: [
-      "Getting started takes a couple of minutes. Sign up for a free account, confirm your email and follow the guided setup to create your profile, invite your team and connect the tools you already use.",
-    ],
-  },
-  {
-    value: "pricing",
-    title: "What are your pricing plans?",
-    icon: "CreditCard",
-    content: [
-      "We offer flexible plans that grow with you. The Basic plan starts at $9 per month and includes every core feature, while Pro and Team add priority support, advanced analytics and unlimited projects.",
-    ],
-  },
-  {
-    value: "security",
-    title: "How secure is my data?",
-    icon: "Shield",
-    content: [
-      "Security is our top priority. Your data is encrypted in transit and at rest, stored in certified data centers and backed up every day, so your information stays private and recoverable at all times.",
-    ],
-  },
-];
-
-export default function TrayFaq() {
-  return (
-    <div className="mx-auto w-full max-w-2xl">
-      <Accordion
-        accordionData={faqItems}
-        variant="tray"
-        defaultValue="getting-started"
-      />
-    </div>
-  );
-}
-```
-
-## Bracket frame
-
-Outlined rows with corner brackets that open outward when expanded.
-
-- Use `variant="bracket"` for outlined rows whose corner brackets open outward.
-
-```tsx
-import { Accordion, type AccordionDataItem } from "@/components/custom/blocks/Accordion";
-
-const faqItems: AccordionDataItem[] = [
-  {
-    value: "getting-started",
-    title: "How do I get started?",
-    icon: "HelpCircle", // any key of the block's ICON_MAP
-    content: [
-      "Getting started takes a couple of minutes. Sign up for a free account, confirm your email and follow the guided setup to create your profile, invite your team and connect the tools you already use.",
-    ],
-  },
-  {
-    value: "pricing",
-    title: "What are your pricing plans?",
-    icon: "CreditCard",
-    content: [
-      "We offer flexible plans that grow with you. The Basic plan starts at $9 per month and includes every core feature, while Pro and Team add priority support, advanced analytics and unlimited projects.",
-    ],
-  },
-  {
-    value: "security",
-    title: "How secure is my data?",
-    icon: "Shield",
-    content: [
-      "Security is our top priority. Your data is encrypted in transit and at rest, stored in certified data centers and backed up every day, so your information stays private and recoverable at all times.",
-    ],
-  },
-];
-
-export default function BracketFaq() {
-  return (
-    <div className="mx-auto w-full max-w-2xl">
-      <Accordion
-        accordionData={faqItems}
-        variant="bracket"
-        defaultValue="getting-started"
-      />
-    </div>
-  );
-}
-```
-
-## Lift card
-
-Default card-lift style with an optional one-time stack entrance when scrolled into view.
-
-- Pass `accordionData` as an array of `{ value, title, icon, content }`.
-
-```tsx
-import { Accordion, type AccordionDataItem } from "@/components/custom/blocks/Accordion";
-
-const faqItems: AccordionDataItem[] = [
-  {
-    value: "getting-started",
-    title: "How do I get started?",
-    icon: "HelpCircle", // any key of the block's ICON_MAP
-    content: [
-      "Getting started takes a couple of minutes. Sign up for a free account, confirm your email and follow the guided setup to create your profile, invite your team and connect the tools you already use.",
-    ],
-  },
-  {
-    value: "pricing",
-    title: "What are your pricing plans?",
-    icon: "CreditCard",
-    content: [
-      "We offer flexible plans that grow with you. The Basic plan starts at $9 per month and includes every core feature, while Pro and Team add priority support, advanced analytics and unlimited projects.",
-    ],
-  },
-  {
-    value: "security",
-    title: "How secure is my data?",
-    icon: "Shield",
-    content: [
-      "Security is our top priority. Your data is encrypted in transit and at rest, stored in certified data centers and backed up every day, so your information stays private and recoverable at all times.",
-    ],
-  },
-];
-
-export default function Faq() {
-  // animation="stack" piles the items on the first one and deals them out
-  // once the accordion scrolls into view. Leave it off for plain rendering.
-  return (
-    <div className="mx-auto w-full max-w-2xl">
-      <Accordion
-        accordionData={faqItems}
-        type="single"
-        collapsible
-        animation="stack"
-        defaultValue="getting-started"
-      />
-    </div>
-  );
-}
-```
-
-## Brand reveal
+### Brand reveal
 
 Interactive horizontal brand logo showcase powered by `BrandLogoAccordion`.
 
-- Use `variant="brand-reveal"` or `<BrandLogoAccordion />` directly.
+- Render `BrandLogoAccordion` with `brands`, or leave it out for the sample set. `autoplay`, `autoplayInterval` and `pauseOnHover` run the timer.
 
 ```tsx
-import { BrandLogoAccordion } from "@/components/custom/blocks/Accordion";
+import { BrandLogoAccordion } from "@/components/custom/blocks/BrandLogoAccordionBlock";
 
-// Alternatively use <Accordion variant="brand-reveal" />
 export default function BrandRevealShowcase() {
   return (
     <div className="mx-auto w-full max-w-4xl">
       <BrandLogoAccordion autoplay autoplayInterval={4000} pauseOnHover />
-    </div>
-  );
-}
-```
-
-## Multiple open
-
-Ghost card stack configured with `type="multiple"` so several panels can remain open together.
-
-- Set `type="multiple"` so several panels can be open at once; each one still closes on click.
-
-```tsx
-import { Accordion, type AccordionDataItem } from "@/components/custom/blocks/Accordion";
-
-const faqItems: AccordionDataItem[] = [
-  {
-    value: "getting-started",
-    title: "How do I get started?",
-    icon: "HelpCircle", // any key of the block's ICON_MAP
-    content: [
-      "Getting started takes a couple of minutes. Sign up for a free account, confirm your email and follow the guided setup to create your profile, invite your team and connect the tools you already use.",
-    ],
-  },
-  {
-    value: "pricing",
-    title: "What are your pricing plans?",
-    icon: "CreditCard",
-    content: [
-      "We offer flexible plans that grow with you. The Basic plan starts at $9 per month and includes every core feature, while Pro and Team add priority support, advanced analytics and unlimited projects.",
-    ],
-  },
-  {
-    value: "security",
-    title: "How secure is my data?",
-    icon: "Shield",
-    content: [
-      "Security is our top priority. Your data is encrypted in transit and at rest, stored in certified data centers and backed up every day, so your information stays private and recoverable at all times.",
-    ],
-  },
-];
-
-export default function MultipleOpenFaq() {
-  // type="multiple" lets several panels stay open; clicking an open one closes it.
-  return (
-    <div className="mx-auto w-full max-w-2xl">
-      <Accordion
-        accordionData={faqItems}
-        type="multiple"
-        variant="ghost"
-        defaultValue={["getting-started"]}
-      />
     </div>
   );
 }
@@ -306,7 +54,7 @@ export default function MultipleOpenFaq() {
 **When to use**
 
 - FAQ sections, help centers, settings groups, and onboarding checklists
-- Brand/partner showcases via `variant="brand-reveal"` or `<BrandLogoAccordion />`
+- Brand/partner showcases with `<BrandLogoAccordion />`
 - Single-open (`type="single"`) or multi-open (`type="multiple"`) disclosure lists
 
 **When not to use**
@@ -316,7 +64,8 @@ export default function MultipleOpenFaq() {
 
 **Agent notes**
 
-- Import named exports `{ Accordion, BrandLogoAccordion, type AccordionDataItem }` from `@/components/custom/blocks/Accordion`.
+- Two items: ask the user which they want, then install only that one. `{ Accordion, type AccordionDataItem }` come from `@/components/custom/blocks/Accordion` (`accordion`); `{ BrandLogoAccordion }` comes from `@/components/custom/blocks/BrandLogoAccordionBlock` (`brand-logo-accordion`).
+- `variant="brand-reveal"` on `Accordion` still works and forwards to `BrandLogoAccordion`, but it makes `accordion` install the brand item too. Do not use it in new code.
 - `accordionData` expects items of `{ value, title, icon, content }`, where `icon` is a key of the block's `ICON_MAP` (such as `"HelpCircle"`, `"CreditCard"`, `"Shield"`).
 - Use `animation="stack"` on at most one accordion per page, with 3+ items and `defaultValue` set.
 - No GSAP or Motion dependency is needed; animations use CSS keyframes and the Web Animations API.
@@ -329,8 +78,8 @@ All 6 options as live previews: https://avaraui.com/view/accordion
 
 **Gotchas:**
 
-- All of them are looks of the one `accordion` item: install it once and set `variant` from the index.
-- How many panels may be open is the `interaction` prop (single, multiple, mandatory, non-collapsible), not a design; in multiple mode `defaultValue` must be an array.
+- The five lists are looks of the one `accordion` item: install it once and set `variant` from the index. The brand reveal is its own `brand-logo-accordion` item (import `BrandLogoAccordion` from `BrandLogoAccordionBlock`); install only the one the user picks. The old `variant="brand-reveal"` still works but makes `accordion` install the brand item too.
+- How many panels may be open is the `type` prop (`single` or `multiple`) with `collapsible`, not a design; in multiple mode `defaultValue` must be an array.
 - `animation="stack"` deals the items down when the accordion scrolls into view and works with any list style.
 
 ### The 6 variants
@@ -371,9 +120,8 @@ All 6 options as live previews: https://avaraui.com/view/accordion
    - Live: https://avaraui.com/view/accordion/brand-reveal
    - Best for: showing clients or partners as a feature, not answering questions
    - Avoid if: you need a FAQ or any text-heavy list
-   - Traits: horizontal panels, autoplay on a timer, pauses on hover, also available as `<BrandLogoAccordion />`
-   - Install: `npx shadcn@latest add @avara-ui/accordion`
-   - Set these props: `{"variant":"brand-reveal"}`
+   - Traits: horizontal panels, autoplay on a timer, pauses on hover, own `<BrandLogoAccordion />` item
+   - Install: `npx shadcn@latest add @avara-ui/brand-logo-accordion`
    - Docs: https://avaraui.com/docs/nextjs/accordion#brand-reveal
 6. **Ghost** (`ghost`): Type and hairlines only, with no boxes.
    - Live: https://avaraui.com/view/accordion/ghost

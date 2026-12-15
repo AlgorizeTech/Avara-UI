@@ -10,7 +10,7 @@ import { extractCode } from "@/lib/code";
 
 A highly accessible, semantic typography engine that supports all standard HTML text tags with advanced, staggered visual effects and deep layout controls.
 
-Building animated text that scales responsively and doesn't break screen readers is tricky. Standard staggered character animations often result in screen readers spelling out words letter-by-letter. This `AnimatedTypographyBlock` automatically wraps your content in an `sr-only` tag for assistive technologies, while orchestrating the visual animations on hidden child spans.
+Building animated text that scales responsively and doesn't break screen readers is tricky. Standard staggered character animations often result in screen readers spelling out words letter-by-letter. The three items here (`AnimatedTypographyBlock`, `RotatingText` and `TextEntrance`) automatically wrap your content in an `sr-only` tag for assistive technologies, while orchestrating the visual animations on hidden child spans.
 
 It features a **Smart Sizing Engine**. You can maintain semantic SEO value (like rendering an `h1`) but visually override the size using either a Tailwind class (`3xl`) or a hardcoded CSS value (`24px`, `2rem`).
 
@@ -128,7 +128,7 @@ export default function ColorRevealShowcase() {
   );
 }`;
 
-export const usageLetterBounce = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageLetterBounce = `import { RotatingText } from "@/components/custom/blocks/RotatingTextBlock";
 
 const words = ["interfaces", "components", "products"];
 
@@ -136,15 +136,15 @@ export default function LetterBounceShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="h4" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="p" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h3" effect="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h4" effect="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="p" effect="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
       </div>
     </div>
   );
 }`;
 
-export const usageTypewriter = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageTypewriter = `import { RotatingText } from "@/components/custom/blocks/RotatingTextBlock";
 
 const words = ["interfaces", "components", "products"];
 
@@ -152,15 +152,15 @@ export default function TypewriterShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="h4" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="p" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h3" effect="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h4" effect="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="p" effect="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
       </div>
     </div>
   );
 }`;
 
-export const usageTypewriterFixed = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageTypewriterFixed = `import { RotatingText } from "@/components/custom/blocks/RotatingTextBlock";
 
 const words = ["interfaces", "components", "products"];
 
@@ -168,15 +168,15 @@ export default function TypewriterFixedShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="h4" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="p" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h3" effect="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h4" effect="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="p" effect="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
       </div>
     </div>
   );
 }`;
 
-export const usageWordFlip = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageWordFlip = `import { RotatingText } from "@/components/custom/blocks/RotatingTextBlock";
 
 const words = ["interfaces", "components", "products"];
 
@@ -184,15 +184,15 @@ export default function WordFlipShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="h4" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="p" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h3" effect="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h4" effect="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="p" effect="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
       </div>
     </div>
   );
 }`;
 
-export const usageBlurSwap = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageBlurSwap = `import { RotatingText } from "@/components/custom/blocks/RotatingTextBlock";
 
 const words = ["interfaces", "components", "products"];
 
@@ -200,9 +200,9 @@ export default function BlurSwapShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="h4" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-        <AnimatedTypographyBlock as="p" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h3" effect="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="h4" effect="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <RotatingText as="p" effect="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
       </div>
     </div>
   );
@@ -237,57 +237,57 @@ export default function ColorWipeShowcase() {
 }`;
 
 
-export const usageCharRise = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageCharRise = `import { TextEntrance } from "@/components/custom/blocks/TextEntranceBlock";
 
 export default function CharRiseShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="h4" variant="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="p" variant="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h3" effect="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h4" effect="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="p" effect="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
       </div>
     </div>
   );
 }`;
 
-export const usageWave = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageWave = `import { TextEntrance } from "@/components/custom/blocks/TextEntranceBlock";
 
 export default function WaveShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="h4" variant="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="p" variant="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h3" effect="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h4" effect="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="p" effect="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
       </div>
     </div>
   );
 }`;
 
-export const usageSpinIn = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageSpinIn = `import { TextEntrance } from "@/components/custom/blocks/TextEntranceBlock";
 
 export default function SpinInShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="h4" variant="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="p" variant="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h3" effect="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h4" effect="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="p" effect="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
       </div>
     </div>
   );
 }`;
 
-export const usageBlurInUp = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+export const usageBlurInUp = `import { TextEntrance } from "@/components/custom/blocks/TextEntranceBlock";
 
 export default function BlurInUpShowcase() {
   return (
     <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
       <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
-        <AnimatedTypographyBlock as="h3" variant="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="h4" variant="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
-        <AnimatedTypographyBlock as="p" variant="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h3" effect="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="h4" effect="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <TextEntrance as="p" effect="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
       </div>
     </div>
   );
@@ -310,16 +310,6 @@ export default function BlurInUpShowcase() {
       props: { singleVariant: "spotlight-reveal" },
       usage: usageSpotlight,
       code: extractCode("src/components/custom/blocks/AnimatedTypographyBlock.tsx"),
-    },
-    {
-      title: "Blur Swap",
-      description: "The outgoing word lifts away into a blur as the next sharpens out of one, as in the Hero Carousel headline.",
-      propNotes: [
-        { prop: "variant", value: '"blur-swap"', effect: "cross-fades words through a blur." },
-        { prop: "words", value: '["interfaces", …]', effect: "the words to cycle through after titlePrefix." },
-      ],
-      props: { singleVariant: "blur-swap", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
-      usage: usageBlurSwap,
     },
     {
       title: "Color Reveal Staggered Sweep",
@@ -350,46 +340,6 @@ export default function BlurInUpShowcase() {
       ],
       props: { singleVariant: "matrix-scramble" },
       usage: usageMatrix,
-    },
-    {
-      title: "Typewriter",
-      description: "Types each word, holds it, deletes it and moves on behind a blinking caret, as in the Hero's typing title. The prefix re-centres as the word changes, just like the hero.",
-      propNotes: [
-        { prop: "variant", value: '"typewriter"', effect: "types and deletes each word in turn." },
-        { prop: "prefixPosition", value: '"fluid"', effect: "the default here: the text before the word re-centres as it types and deletes." },
-      ],
-      props: { singleVariant: "typewriter", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
-      usage: usageTypewriter,
-    },
-    {
-      title: "Typewriter, Fixed Prefix",
-      description: "The same typewriter with the prefix held in place: the line keeps the longest word's width, so only the typed word moves.",
-      propNotes: [
-        { prop: "prefixPosition", value: '"fixed"', effect: "reserves the longest word's width, so the text before it never moves." },
-        { prop: "variant", value: '"typewriter"', effect: "types and deletes each word in turn." },
-      ],
-      props: { singleVariant: "typewriter", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"], prefixPosition: "fixed" },
-      usage: usageTypewriterFixed,
-    },
-    {
-      title: "Letter Bounce Word Rotator",
-      description: "The word leaves letter by letter; the next springs in one letter at a time, as in the Hero's bounce title.",
-      propNotes: [
-        { prop: "variant", value: '"letter-bounce"', effect: "rotates words, each letter springing in and out." },
-        { prop: "words", value: '["interfaces", …]', effect: "the words to cycle through after titlePrefix." },
-      ],
-      props: { singleVariant: "letter-bounce", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
-      usage: usageLetterBounce,
-    },
-    {
-      title: "Word Flip",
-      description: "The word slides up and out, then the next slides up in from below, as in the homepage hero.",
-      propNotes: [
-        { prop: "variant", value: '"word-flip"', effect: "slides words vertically through a clipped slot." },
-        { prop: "interval", value: '2400', effect: "milliseconds each word stays." },
-      ],
-      props: { singleVariant: "word-flip", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
-      usage: usageWordFlip,
     },
     {
       title: "Blur Rise",
@@ -451,11 +401,81 @@ export default function BlurInUpShowcase() {
       props: { singleVariant: "underline-draw" },
       usage: usageUnderline,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260} headingLevel={2}
+  name="animated-typography"
+  colorControl
+  colorLabel="Text Color"
+  columns={1}
+  installation={<Installation name="rotating-text" usage="below" />}
+  examples={[
+    {
+      title: "Blur Swap",
+      description: "The outgoing word lifts away into a blur as the next sharpens out of one, as in the Hero Carousel headline.",
+      propNotes: [
+        { prop: "effect", value: '"blur-swap"', effect: "cross-fades words through a blur." },
+        { prop: "words", value: '["interfaces", …]', effect: "the words to cycle through after titlePrefix." },
+      ],
+      props: { singleVariant: "blur-swap", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
+      usage: usageBlurSwap,
+    },
+    {
+      title: "Typewriter",
+      description: "Types each word, holds it, deletes it and moves on behind a blinking caret, as in the Hero's typing title. The prefix re-centres as the word changes, just like the hero.",
+      propNotes: [
+        { prop: "effect", value: '"typewriter"', effect: "types and deletes each word in turn." },
+        { prop: "prefixPosition", value: '"fluid"', effect: "the default here: the text before the word re-centres as it types and deletes." },
+      ],
+      props: { singleVariant: "typewriter", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
+      usage: usageTypewriter,
+    },
+    {
+      title: "Typewriter, Fixed Prefix",
+      description: "The same typewriter with the prefix held in place: the line keeps the longest word's width, so only the typed word moves.",
+      propNotes: [
+        { prop: "prefixPosition", value: '"fixed"', effect: "reserves the longest word's width, so the text before it never moves." },
+        { prop: "effect", value: '"typewriter"', effect: "types and deletes each word in turn." },
+      ],
+      props: { singleVariant: "typewriter", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"], prefixPosition: "fixed" },
+      usage: usageTypewriterFixed,
+    },
+    {
+      title: "Letter Bounce Word Rotator",
+      description: "The word leaves letter by letter; the next springs in one letter at a time, as in the Hero's bounce title.",
+      propNotes: [
+        { prop: "effect", value: '"letter-bounce"', effect: "rotates words, each letter springing in and out." },
+        { prop: "words", value: '["interfaces", …]', effect: "the words to cycle through after titlePrefix." },
+      ],
+      props: { singleVariant: "letter-bounce", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
+      usage: usageLetterBounce,
+    },
+    {
+      title: "Word Flip",
+      description: "The word slides up and out, then the next slides up in from below, as in the homepage hero.",
+      propNotes: [
+        { prop: "effect", value: '"word-flip"', effect: "slides words vertically through a clipped slot." },
+        { prop: "interval", value: '2400', effect: "milliseconds each word stays." },
+      ],
+      props: { singleVariant: "word-flip", titlePrefix: "Build beautiful ", customText: "interfaces", words: ["interfaces", "components", "products"] },
+      usage: usageWordFlip,
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260} headingLevel={2}
+  name="animated-typography"
+  colorControl
+  colorLabel="Text Color"
+  columns={1}
+  installation={<Installation name="text-entrance" usage="below" />}
+  examples={[
     {
       title: "Char Rise",
       description: "Each letter fades up a few pixels in turn, spread over half a second.",
       propNotes: [
-        { prop: "variant", value: '"char-rise"', effect: "fades each letter up into place, one after another." },
+        { prop: "effect", value: '"char-rise"', effect: "fades each letter up into place, one after another." },
       ],
       props: { singleVariant: "char-rise" },
       usage: usageCharRise,
@@ -464,7 +484,7 @@ export default function BlurInUpShowcase() {
       title: "Wave",
       description: "Each letter springs up from below, one after another.",
       propNotes: [
-        { prop: "variant", value: '"wave"', effect: "springs each letter up in a quick ripple." },
+        { prop: "effect", value: '"wave"', effect: "springs each letter up in a quick ripple." },
       ],
       props: { singleVariant: "wave" },
       usage: usageWave,
@@ -473,7 +493,7 @@ export default function BlurInUpShowcase() {
       title: "Spin In",
       description: "Each letter spins in from nothing.",
       propNotes: [
-        { prop: "variant", value: '"spin-in"', effect: "scales each letter up from 0 while it turns." },
+        { prop: "effect", value: '"spin-in"', effect: "scales each letter up from 0 while it turns." },
       ],
       props: { singleVariant: "spin-in" },
       usage: usageSpinIn,
@@ -482,7 +502,7 @@ export default function BlurInUpShowcase() {
       title: "Blur In Up",
       description: "Each word rises out of a blur. Pass `renderWord` to change what a word renders as, keeping its entrance.",
       propNotes: [
-        { prop: "variant", value: '"blur-in-up"', effect: "lifts each word in out of a blur." },
+        { prop: "effect", value: '"blur-in-up"', effect: "lifts each word in out of a blur." },
       ],
       props: { singleVariant: "blur-in-up" },
       usage: usageBlurInUp,
@@ -492,9 +512,9 @@ export default function BlurInUpShowcase() {
 
 ## About Shadcn Animated Typography
 
-**What it is.** `AnimatedTypographyBlock` renders text with one of 18 `variant` animations: `matrix-scramble`, `color-reveal`, `wavy-float`, `3d-perspective-flip`, `elastic-spring`, `spotlight-reveal`, `split-stagger`, `underline-draw`, `letter-bounce`, `typewriter`, `word-flip`, `blur-swap`, `blur-rise`, `color-wipe`, `char-rise`, `wave`, `spin-in` and `blur-in-up`. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` cycle through a `words` list.
+**What it is.** Three items, one per kind of motion. `AnimatedTypographyBlock` plays one of ten `variant` effects over the text: `matrix-scramble`, `color-reveal`, `wavy-float`, `3d-perspective-flip`, `elastic-spring`, `spotlight-reveal`, `split-stagger`, `underline-draw`, `blur-rise` and `color-wipe`. `RotatingText` cycles a `words` list inside a line with `letter-bounce`, `typewriter`, `word-flip` or `blur-swap`. `TextEntrance` brings letters or words in once with `char-rise`, `wave`, `spin-in` or `blur-in-up`. The old rotating and entrance `variant` values still work on `AnimatedTypographyBlock`, which forwards them, so installing it also installs the other two.
 
-**How it is built.** It renders the real tag you choose with `as`, puts a plain-text copy in an `sr-only` span, and marks the animated copy `aria-hidden`. Motion comes from CSS keyframes and a few timers, with no animation library. `size` sets the visual size separately from the tag, and the base styles keep the text on one line.
+**How it is built.** Each renders the real tag you choose with `as`, puts a plain-text copy in an `sr-only` span, and marks the animated copy `aria-hidden`. Motion comes from CSS keyframes and a few timers, with no animation library. `size` sets the visual size separately from the tag, and the base styles keep the text on one line.
 
 **When to use it.** Use it for hero headlines, rotating value propositions, callouts and section titles where the wording itself should move.
 
@@ -513,15 +533,18 @@ export default function BlurInUpShowcase() {
 
 **Agent notes**
 
-- Named export `AnimatedTypographyBlock` from `@/components/custom/blocks/AnimatedTypographyBlock`. `as` defaults to `"p"` and `variant` to `"matrix-scramble"`.
-- `text` is what screen readers announce. For the rotating variants (`letter-bounce`, `typewriter`, `word-flip`, `blur-swap`) pass the words in `words` and set `text` to the first word.
+- Ask which kind of motion the user wants, then install only that item: `animated-typography` (ten per-text effects, `AnimatedTypographyBlock`, `variant`), `rotating-text` (`RotatingText` from `@/components/custom/blocks/RotatingTextBlock`, `effect`) or `text-entrance` (`TextEntrance` from `@/components/custom/blocks/TextEntranceBlock`, `effect`). `as` defaults to `"p"`; `variant` defaults to `"matrix-scramble"`, `effect` to `"letter-bounce"` and `"char-rise"`.
+- `text` is what screen readers announce. For `RotatingText` pass the words in `words` and set `text` to the first word.
 - `prefixPosition` is `"fixed"` or `"fluid"`. It defaults to `"fluid"` for `typewriter` and `"fixed"` for the others; use `"fixed"` when the text before the word must stay still.
+- Do not pass `variant="typewriter"` to `AnimatedTypographyBlock` in new code: it works, but it is the deprecated route to `RotatingText`.
 - `size` takes a Tailwind key such as `"3xl"` or a CSS length such as `"2rem"`. `color` takes `indigo`, `rose`, `emerald`, `zinc`, `primary` or a hex string; left out, the text uses the foreground color.
 - `delay` is in milliseconds and `speed` multiplies the stagger and animation times. Set `play={false}` to hold the text at rest until it should start.
 
 </AgentBrief>
 
 ## Props Reference
+
+### AnimatedTypographyBlock
 
 <div className="overflow-x-auto mb-8">
   <table>
@@ -581,83 +604,13 @@ export default function BlurInUpShowcase() {
           <code>
             "matrix-scramble" | "color-reveal" | "wavy-float" |
             "3d-perspective-flip" | "elastic-spring" | "spotlight-reveal" |
-            "split-stagger" | "underline-draw" | "letter-bounce" |
-            "typewriter" | "word-flip" | "blur-swap" | "blur-rise" |
-            "color-wipe" | "char-rise" | "wave" | "spin-in" | "blur-in-up"
+            "split-stagger" | "underline-draw" | "blur-rise" | "color-wipe"
           </code>
         </td>
         <td>
           <code>"matrix-scramble"</code>
         </td>
-        <td>The 14 animation patterns applied to the text. <code>letter-bounce</code>, <code>typewriter</code>, <code>word-flip</code> and <code>blur-swap</code> rotate through <code>words</code>.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>AnimatedTypographyBlock</code>
-        </td>
-        <td>
-          <code>words</code>
-        </td>
-        <td>
-          <code>ReactNode[]</code>
-        </td>
-        <td>
-          <code>[text]</code>
-        </td>
-        <td>
-          The words the rotating variants cycle through. Plain strings animate letter by letter; other nodes move whole. <code>text</code> is still what screen readers announce, so set it to the first word.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>AnimatedTypographyBlock</code>
-        </td>
-        <td>
-          <code>interval</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>2400</code>
-        </td>
-        <td>
-          Milliseconds each word stays on the rotating variants. The typewriter holds a finished word this long instead, <code>1800</code> by default.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>AnimatedTypographyBlock</code>
-        </td>
-        <td>
-          <code>prefixPosition</code>
-        </td>
-        <td>
-          <code>"fixed" | "fluid"</code>
-        </td>
-        <td>
-          <code>"fluid"</code> for typewriter, <code>"fixed"</code> otherwise
-        </td>
-        <td>
-          Whether the text before the rotating words holds still. <code>fixed</code> reserves the longest word's width; <code>fluid</code> follows the word on show, so a centred line re-centres as the word types, deletes or swaps.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>AnimatedTypographyBlock</code>
-        </td>
-        <td>
-          <code>index</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          —
-        </td>
-        <td>
-          Shows <code>words[index]</code> instead of stepping on a timer — for words kept in step with something else, like a carousel's slides. The typewriter keeps its own time.
-        </td>
+        <td>The ten effects. The old rotating and entrance values (<code>letter-bounce</code>, <code>typewriter</code>, <code>word-flip</code>, <code>blur-swap</code>, <code>char-rise</code>, <code>wave</code>, <code>spin-in</code>, <code>blur-in-up</code>) still work here and forward to <code>RotatingText</code> and <code>TextEntrance</code>; use those items for them.</td>
       </tr>
       <tr>
         <td>
@@ -708,23 +661,6 @@ export default function BlurInUpShowcase() {
         </td>
         <td>
           Drops the block's own weight, size, colour, alignment and padding, so <code>className</code> and the parent set the type — for composing it into a section heading.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>AnimatedTypographyBlock</code>
-        </td>
-        <td>
-          <code>renderWord</code>
-        </td>
-        <td>
-          <code>(word: string, index: number) =&gt; ReactNode</code>
-        </td>
-        <td>
-          —
-        </td>
-        <td>
-          What a word renders as on <code>blur-in-up</code>, keeping its entrance: a coloured span, say, or a word that changes later.
         </td>
       </tr>
       <tr>
@@ -789,6 +725,162 @@ export default function BlurInUpShowcase() {
   </table>
 </div>
 
+### RotatingText
+
+Takes the same `as`, `text`, `titlePrefix`, `titleSuffix`, `color`, `align`, `size`, `delay`, `speed`, `bare` and `play` props as `AnimatedTypographyBlock`, plus these.
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>RotatingText</code>
+        </td>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"letter-bounce" | "typewriter" | "word-flip" | "blur-swap"</code>
+        </td>
+        <td>
+          <code>"letter-bounce"</code>
+        </td>
+        <td>How the words change.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>RotatingText</code>
+        </td>
+        <td>
+          <code>words</code>
+        </td>
+        <td>
+          <code>ReactNode[]</code>
+        </td>
+        <td>
+          <code>[text]</code>
+        </td>
+        <td>
+          The words the rotating variants cycle through. Plain strings animate letter by letter; other nodes move whole. <code>text</code> is still what screen readers announce, so set it to the first word.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>RotatingText</code>
+        </td>
+        <td>
+          <code>interval</code>
+        </td>
+        <td>
+          <code>number</code>
+        </td>
+        <td>
+          <code>2400</code>
+        </td>
+        <td>
+          Milliseconds each word stays on the rotating variants. The typewriter holds a finished word this long instead, <code>1800</code> by default.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>RotatingText</code>
+        </td>
+        <td>
+          <code>prefixPosition</code>
+        </td>
+        <td>
+          <code>"fixed" | "fluid"</code>
+        </td>
+        <td>
+          <code>"fluid"</code> for typewriter, <code>"fixed"</code> otherwise
+        </td>
+        <td>
+          Whether the text before the rotating words holds still. <code>fixed</code> reserves the longest word's width; <code>fluid</code> follows the word on show, so a centred line re-centres as the word types, deletes or swaps.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>RotatingText</code>
+        </td>
+        <td>
+          <code>index</code>
+        </td>
+        <td>
+          <code>number</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>
+          Shows <code>words[index]</code> instead of stepping on a timer — for words kept in step with something else, like a carousel's slides. The typewriter keeps its own time.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### TextEntrance
+
+Takes the same shared props, plus these.
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>TextEntrance</code>
+        </td>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"char-rise" | "wave" | "spin-in" | "blur-in-up"</code>
+        </td>
+        <td>
+          <code>"char-rise"</code>
+        </td>
+        <td>How the text enters: per letter, or per word for <code>blur-in-up</code>.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>TextEntrance</code>
+        </td>
+        <td>
+          <code>renderWord</code>
+        </td>
+        <td>
+          <code>(word: string, index: number) =&gt; ReactNode</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>
+          What a word renders as on <code>blur-in-up</code>, keeping its entrance: a coloured span, say, or a word that changes later.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
 
 ## Works with other components
 
@@ -801,11 +893,11 @@ No. It renders your text once in an `sr-only` span, including `titlePrefix` and 
 
 ## How do I keep the `titlePrefix` from shifting during typewriter animations?
 
-Pass `prefixPosition="fixed"`. The typewriter defaults to `"fluid"`, where the text before the word re-centres as letters are typed and deleted. With `"fixed"` the block reserves the width of the longest entry in `words`, so `titlePrefix` stays where it is for the whole cycle.
+Pass `prefixPosition="fixed"` to `RotatingText`. The typewriter defaults to `"fluid"`, where the text before the word re-centres as letters are typed and deleted. With `"fixed"` the block reserves the width of the longest entry in `words`, so `titlePrefix` stays where it is for the whole cycle.
 
-## How do I rotate through several words with AnimatedTypographyBlock?
+## How do I rotate through several words?
 
-Use `variant="typewriter"`, `"letter-bounce"`, `"word-flip"` or `"blur-swap"` and pass `words`, for example `words={["Interfaces", "Components"]}` with `titlePrefix="Build "`. Each word stays `interval` ms (2400 by default, 1800 for the typewriter), or pass `index` to choose the word yourself.
+Use `RotatingText` with `effect="typewriter"`, `"letter-bounce"`, `"word-flip"` or `"blur-swap"` and pass `words`, for example `words={["Interfaces", "Components"]}` with `titlePrefix="Build "`. Each word stays `interval` ms (2400 by default, 1800 for the typewriter), or pass `index` to choose the word yourself.
 
 ## How do I change the size of AnimatedTypographyBlock without changing the heading tag?
 
@@ -817,7 +909,7 @@ Control `play` yourself. While `play` is `false` the text renders at rest, and t
 
 ## Does AnimatedTypographyBlock respect reduced motion?
 
-Mostly. A `prefers-reduced-motion: reduce` rule cuts the CSS animations to near zero duration, and the typewriter types and deletes whole words at once. `matrix-scramble` runs on a timer, so the media rule does not cover it; pass `play={false}` for people who prefer less motion.
+Mostly. A `prefers-reduced-motion: reduce` rule cuts the CSS animations to near zero duration in all three items, and the typewriter types and deletes whole words at once. `matrix-scramble` runs on a timer, so the media rule does not cover it; pass `play={false}` for people who prefer less motion.
 
 <DocsJsonLd slug="animated-typography" />
 <FaqJsonLd slug="animated-typography" />

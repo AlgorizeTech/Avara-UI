@@ -213,6 +213,7 @@ export default function PinEntry() {
       <tr><td><code>onResend</code></td><td><code>() =&gt; void | Promise&lt;void&gt;</code></td><td><code>undefined</code></td><td>Called when a new code is asked for. The button spins until it resolves.</td></tr>
       <tr><td><code>onContinue</code></td><td><code>() =&gt; void</code></td><td><code>undefined</code></td><td>Called by the confirmation's button.</td></tr>
       <tr><td><code>continueLabel</code></td><td><code>string</code></td><td><code>"Continue"</code></td><td>Label of that button.</td></tr>
+      <tr><td><code>copy</code></td><td><code>Partial&lt;OtpCopy&gt;</code></td><td>built-in text</td><td>Replaces any line of text (titles, status, resend, confirmation). Missing keys keep their default.</td></tr>
       <tr><td><code>onRememberDevice</code></td><td><code>(remember: boolean) =&gt; void</code></td><td><code>undefined</code></td><td>Called when the Trust this device switch changes. It starts on.</td></tr>
       <tr><td><code>autoFocus</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Focus the boxes when the card scrolls into view.</td></tr>
       <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Extra classes on the card.</td></tr>

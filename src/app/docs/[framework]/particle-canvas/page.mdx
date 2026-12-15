@@ -20,7 +20,6 @@ export default function ParticleCanvasDemo() {
   return (
     <div className="relative w-full h-[650px] min-h-max bg-background rounded-xl overflow-hidden flex items-center justify-center border border-border transition-colors">
       <ParticleCanvas
-        variant="repel"
         content="AlgorizeTech"
         particleSize={2.5}
         particleGap={5}
@@ -33,13 +32,12 @@ export default function ParticleCanvasDemo() {
 
 export const usageWordmarkGlow = `"use client";
 
-import { ParticleCanvas } from "@/components/custom/blocks/ParticleCanvasBlock";
+import { WordmarkGlowCanvas } from "@/components/custom/blocks/WordmarkGlowCanvasBlock";
 
 export default function WordmarkGlowDemo() {
   return (
     <div className="relative w-full h-[260px] min-h-max bg-background rounded-xl overflow-hidden flex items-end justify-center border border-border transition-colors">
-      <ParticleCanvas
-        variant="wordmark-glow"
+      <WordmarkGlowCanvas
         content="AlgorizeTech"
         className="w-full h-full min-h-[260px]"
       />
@@ -57,10 +55,9 @@ export default function WordmarkGlowDemo() {
       description: "Your text rasterised into thousands of dots that scatter away from the pointer and spring back.",
       propNotes: [
         {
-          lead: "Use",
-          prop: "variant",
-          value: '"repel"',
-          effect: "runs the particle physics where dots scatter from the pointer and return to their text positions.",
+          lead: "Render",
+          prop: "ParticleCanvas",
+          effect: "for particle physics where dots scatter from the pointer and return to their text positions.",
         },
         {
           prop: "content",
@@ -72,15 +69,22 @@ export default function WordmarkGlowDemo() {
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/ParticleCanvasBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={430}
+  name="particle-canvas"
+  columns={1}
+  installation={<Installation name="wordmark-glow-canvas" usage="below" />}
+  examples={[
     {
       title: "Wordmark Glow Canvas",
       description: "A giant bottom-anchored wordmark whose letters rise with a slow spring bounce on scroll, where the theme colour lights up inside the letters around the pointer and nowhere else.",
       propNotes: [
         {
-          lead: "Use",
-          prop: "variant",
-          value: '"wordmark-glow"',
-          effect: "renders the compact wordmark banner in the theme colour, with staggered blur-in letters that light up inside the glyphs under the cursor.",
+          lead: "Render",
+          prop: "WordmarkGlowCanvas",
+          effect: "for the compact wordmark banner in the theme colour, with staggered blur-in letters that light up inside the glyphs under the cursor.",
         },
         {
           prop: "content",
@@ -90,7 +94,7 @@ export default function WordmarkGlowDemo() {
       ],
       props: { variant: "wordmark-glow", content: "AlgorizeTech" },
       usage: usageWordmarkGlow,
-      code: extractCode("src/components/custom/blocks/ParticleCanvasBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/WordmarkGlowCanvasBlock.tsx"),
       minHeight: 160,
     },
   ]}
@@ -120,10 +124,11 @@ export default function WordmarkGlowDemo() {
 
 **Agent notes**
 
-- `ParticleCanvas` accepts `content` (string), `variant` (`"repel" | "wordmark-glow"`), `particleSize`, `particleGap`, `speed`, and `className`.
+- Two items: ask the user which look they want, then install only that one. `ParticleCanvas` (`particle-canvas`, from `@/components/custom/blocks/ParticleCanvasBlock`) accepts `content` (string), `particleSize`, `particleGap`, `speed`, and `className`. `WordmarkGlowCanvas` (`wordmark-glow-canvas`, from `@/components/custom/blocks/WordmarkGlowCanvasBlock`) accepts `content`, `color`, `className` and `style`.
+- `variant="wordmark-glow"` on `ParticleCanvas` still works and forwards to `WordmarkGlowCanvas`, but it makes `particle-canvas` install the wordmark item too. Do not use it in new code.
 - Wrap `ParticleCanvas` in a sized container (for example `h-[650px]` or `h-[260px]`); the canvas fills 100% of its parent.
 - Particle size and gap are overridden below a 1024px container width; the colour follows the theme's `--primary` variable unless `color` is set.
-- `variant="wordmark-glow"` only reads `content`, `color`, `className` and `style`; `particleSize`, `particleGap`, `speed` and `interactive` apply to `repel` only.
+- `WordmarkGlowCanvas` only reads `content`, `color`, `className` and `style`; `particleSize`, `particleGap`, `speed` and `interactive` apply to `ParticleCanvas` only.
 
 </AgentBrief>
 

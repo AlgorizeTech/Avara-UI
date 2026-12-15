@@ -10,7 +10,7 @@ import {
   PILL_SHADOW,
   SOFT,
   useActivePill,
-} from "./date-picker-kit";
+} from "@/components/custom/ui/date-picker-kit";
 
 // ==========================================
 // Year scroller: a long column that glides to the year you pick, with a sliding

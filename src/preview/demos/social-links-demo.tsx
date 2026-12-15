@@ -1,6 +1,7 @@
 "use client";
 
-import { SocialCopyField, type SocialLink, SocialLinkList, SocialLinks, SocialShareFan, SocialSharePopover } from "@/components/custom/blocks/SocialLinksBlock";
+import { type SocialLink, SocialLinkList, SocialLinks } from "@/components/custom/blocks/SocialLinksBlock";
+import { SocialCopyField, SocialShareFan, SocialSharePopover } from "@/components/custom/blocks/SocialShareBlock";
 import { BookmarkIcon, CheckIcon, MapPinIcon, PlayIcon, SendIcon, Share2Icon, Trash2Icon, UsersIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 import { useState } from "react";

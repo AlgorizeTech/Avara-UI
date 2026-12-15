@@ -126,7 +126,7 @@ export default function PinEntry() {
 
 **How it is built.** One invisible `<input autoComplete="one-time-code">` sits over the boxes, so typing, paste, backspace and SMS autofill all work and the status is announced politely. Motion is CSS keyframes plus the Web Animations API, with no animation library. The hover highlight in the confirmation uses `useHoverPill`, and icons come from `ui-animated-icons`. Colours come from theme tokens, and reduced motion shows every state without movement.
 
-**When to use it.** Email or SMS verification, sign-in codes and two-step checks where the code is the whole page or a dialog. Pick `length` from 3 to 8. The card is 380 px wide (420 px for `underline`) and shrinks to fit its parent.
+**When to use it.** Email or SMS verification, sign-in codes and two-step checks where the code is the whole page or a dialog. Pick `length` from 3 to 8. The card fills its parent up to 460 px (500 px for `underline`).
 
 ## For AI agents
 
@@ -192,6 +192,7 @@ All 2 options as live previews: https://avaraui.com/view/otp-input
 | `onResend` | `() => void \| Promise<void>` | `undefined` | Called when a new code is asked for. The button spins until it resolves. |
 | `onContinue` | `() => void` | `undefined` | Called by the confirmation's button. |
 | `continueLabel` | `string` | `"Continue"` | Label of that button. |
+| `copy` | `Partial<OtpCopy>` | built-in text | Replaces any line of text (titles, status, resend, confirmation). Missing keys keep their default. |
 | `onRememberDevice` | `(remember: boolean) => void` | `undefined` | Called when the Trust this device switch changes. It starts on. |
 | `autoFocus` | `boolean` | `false` | Focus the boxes when the card scrolls into view. |
 | `className` | `string` | `undefined` | Extra classes on the card. |

@@ -3,7 +3,7 @@
   "name": "time-picker",
   "title": "Time Picker",
   "author": "AlgorizeTech",
-  "description": "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
+  "description": "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. A standalone time field, with its own scrolling columns.",
   "dependencies": [],
   "registryDependencies": [
     "utils"
@@ -28,7 +28,7 @@
       "target": "components/custom/blocks/time-picker-utils.ts"
     }
   ],
-  "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on.",
+  "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. The date pickers' optional time row is a separate stepper inside `date-picker`, not this component.",
   "categories": [
     "dates",
     "forms"

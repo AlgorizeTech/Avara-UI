@@ -13,354 +13,33 @@ A media gallery with five interactive layouts, from 3D orbit rings and video sph
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/gallery.json
+npx shadcn@latest add https://avaraui.com/r/video-sphere-gallery.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/gallery
+npx shadcn@latest add @avara-ui/video-sphere-gallery
 ```
 
 Or the Motion build (same props, same file — install one):
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/gallery-motion.json
-```
-
-## Orbit Gallery
-
-Revolving 3D circular photo orbit ring with upright cards and smooth hover pause.
-
-- `variant="orbit-gallery"` is the revolving 3D photo ring (the default).
-- `images` are the cards on the ring, in orbit order. Any count works; they stay evenly spaced.
-- `duration=36` is the seconds for one full revolution.
-
-```tsx
-"use client";
-
-import Link from "next/link";
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
-
-// Landscapes from Unsplash, free to use.
-const IMAGES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790148863/photo-1447752875215-b2761acb3c5d-1790148865109.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790158813/photo-1433086966358-54859d0ed716-1790158812209.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790158814/photo-1518495973542-4542c06a5843-1790158812213.jpg",
-];
-
-export default function OrbitGalleryExample() {
-  return (
-    <div className="w-full my-4 sm:my-6 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="orbit-gallery"
-        images={IMAGES}
-        duration={36}
-        className="w-full py-12 sm:py-16 lg:py-20"
-      />
-    </div>
-  );
-}
-```
-
-## Circular Reel
-
-A scroll-driven circular dial: each item sits on a segmented ring that turns with scroll and idles in a slow passive rotation.
-
-- `variant="circular-reel"` switches to the circular dial spinner.
-- `reelItems` are the items, as `{ id, name, category, description, image }`.
-
-```tsx
-"use client";
-
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
-
-const REEL_ITEMS = [
-  {
-    id: "reel-1",
-    name: "Velvet Horizon",
-    category: "Yosemite Valley",
-    description: "Granite peaks glowing in the golden twilight above misty valley floor",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "reel-2",
-    name: "Glass Relay",
-    category: "Redwood Trail",
-    description: "Ancient sequoias towering through filtered coastal morning rays",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-  },
-  {
-    id: "reel-3",
-    name: "Noir Mist",
-    category: "Mountain Peaks",
-    description: "Monochrome layered ridges dissolving into distant cloud banks",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "reel-4",
-    name: "Driftline Rays",
-    category: "Canopy Light",
-    description: "Luminescent beams descending through mossy pine canopies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "reel-5",
-    name: "Pulse Emerald",
-    category: "Verdant Highlands",
-    description: "Vibrant rolling green bluffs descending toward serene shoreline",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-  },
-  {
-    id: "reel-6",
-    name: "Cold Meridian",
-    category: "Alpine Lake",
-    description: "Crystalline glacial waters reflecting jagged snow-capped crests",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-  },
-  {
-    id: "reel-7",
-    name: "Astra Wilds",
-    category: "Open Range",
-    description: "Solitary wanderer contemplating vast expanses of pristine tundra",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "reel-8",
-    name: "Mono Summit",
-    category: "Golden Ridge",
-    description: "Sharp stone pinnacles bathed in amber warmth at sunrise",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-  {
-    id: "reel-9",
-    name: "Lumen Cascade",
-    category: "Forest Waterfall",
-    description: "Rushing mountain falls carving through lush temperate rainforest",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158813/photo-1433086966358-54859d0ed716-1790158812209.jpg",
-  },
-  {
-    id: "reel-10",
-    name: "Shadow Bloom",
-    category: "Alpine Crest",
-    description: "Majestic European peaks framed by drifting atmospheric shadows",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-  },
-];
-
-export default function CircularReelExample() {
-  return (
-    <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="circular-reel"
-        reelItems={REEL_ITEMS}
-        idleRotationSpeed={5}
-        scrollSensitivity={0.06}
-        ringThickness={37}
-        className="w-full"
-      />
-    </div>
-  );
-}
-```
-
-## 3D Pill Carousel
-
-Layered diagonal pill-shaped cards with 3D depth, click-to-focus and keyboard navigation.
-
-- `variant="pill-carousel"` switches to the layered pill carousel.
-- `pillItems` are the items, as `{ id, image, tooltipText, link }`.
-- `autoSlide=true` keeps the cards sliding on their own. Pass `false` to change them only on click.
-
-```tsx
-"use client";
-
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
-
-const PILL_ITEMS = [
-  {
-    id: "pill-1",
-    image: {
-      src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-      alt: "Daily Rituals",
-    },
-    tooltipText: "Daily Rituals",
-    link: "",
-  },
-  {
-    id: "pill-2",
-    image: {
-      src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-      alt: "Slow Living",
-    },
-    tooltipText: "Slow Living",
-    link: "",
-  },
-  {
-    id: "pill-3",
-    image: {
-      src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-      alt: "Explore",
-    },
-    tooltipText: "Explore",
-    link: "",
-  },
-  {
-    id: "pill-4",
-    image: {
-      src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-      alt: "Morning Flow",
-    },
-    tooltipText: "Morning Flow",
-    link: "",
-  },
-  {
-    id: "pill-5",
-    image: {
-      src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-      alt: "Soft Focus",
-    },
-    tooltipText: "Soft Focus",
-    link: "",
-  },
-];
-
-export default function ThreeDPillCarouselExample() {
-  return (
-    <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="pill-carousel"
-        pillItems={PILL_ITEMS}
-        autoSlide={true}
-        cardBorderRadius={200}
-        activeBorderWidth={6}
-        transitionDuration={0.6}
-        autoPlayInterval={3000}
-        className="w-full"
-      />
-    </div>
-  );
-}
-```
-
-## Arc Carousel Gallery
-
-A curved 3D carousel along a concave arc that drifts on its own and spins with momentum when dragged.
-
-- `variant="arc-carousel"` switches to the curved arc carousel.
-- `arcItems` are the items, as `{ id, image, title, subtitle, link }`.
-- `curve=-200` runs from -300 to 300: negative is concave, `0` flat and positive convex.
-
-```tsx
-"use client";
-
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
-
-const ARC_ITEMS = [
-  {
-    id: "arc-1",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-    title: "Velvet Horizon",
-    subtitle: "Yosemite Valley",
-  },
-  {
-    id: "arc-2",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-    title: "Glass Relay",
-    subtitle: "Redwood Trail",
-  },
-  {
-    id: "arc-3",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-    title: "Noir Mist",
-    subtitle: "Mountain Peaks",
-  },
-  {
-    id: "arc-4",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Driftline Rays",
-    subtitle: "Canopy Light",
-  },
-  {
-    id: "arc-5",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-    title: "Pulse Emerald",
-    subtitle: "Verdant Highlands",
-  },
-  {
-    id: "arc-6",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-    title: "Cold Meridian",
-    subtitle: "Alpine Lake",
-  },
-  {
-    id: "arc-7",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-    title: "Astra Wilds",
-    subtitle: "Open Range",
-  },
-  {
-    id: "arc-8",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-    title: "Mono Summit",
-    subtitle: "Golden Ridge",
-  },
-  {
-    id: "arc-9",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158813/photo-1433086966358-54859d0ed716-1790158812209.jpg",
-    title: "Lumen Cascade",
-    subtitle: "Forest Waterfall",
-  },
-  {
-    id: "arc-10",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Shadow Bloom",
-    subtitle: "Alpine Crest",
-  },
-];
-
-export default function ArcCarouselGalleryExample() {
-  return (
-    <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="arc-carousel"
-        arcItems={ARC_ITEMS}
-        curve={-200}
-        cardSize={220}
-        autoScrollSpeed={0.22}
-        autoSlide={true}
-        className="w-full"
-      />
-    </div>
-  );
-}
+npx shadcn@latest add https://avaraui.com/r/video-sphere-gallery-motion.json
 ```
 
 ## Video Sphere Gallery
 
 Videos and images drift along a rotating sphere with drag navigation, depth-based blur and a popup preview.
 
-- `variant="video-sphere"` switches to the 3D video sphere.
-- `sphereItems` are the items, as `{ id, type, src, poster, title, description, link }`, where `type` is `"image"` or `"video"`.
+- `items` are the items, as `{ id, type, src, poster, title, description, link }`, where `type` is `"image"` or `"video"`.
 - `enablePopup=true` opens a video modal when a card is clicked.
 
 ```tsx
 "use client";
 
-import { Gallery, type VideoSphereItem } from "@/components/custom/blocks/GalleryBlock";
+import { VideoSphereSection, type VideoSphereItem } from "@/components/custom/blocks/VideoSphereGalleryBlock";
 
 const SPHERE_ITEMS: VideoSphereItem[] = [
   {
@@ -473,9 +152,8 @@ const SPHERE_ITEMS: VideoSphereItem[] = [
 export default function VideoSphereGalleryExample() {
   return (
     <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="video-sphere"
-        sphereItems={SPHERE_ITEMS}
+      <VideoSphereSection
+        items={SPHERE_ITEMS}
         radius={280}
         itemCount={35}
         autoRotateSpeed={0.0015}
@@ -491,9 +169,9 @@ export default function VideoSphereGalleryExample() {
 
 ## About Shadcn Gallery
 
-**What it is.** **Shadcn Gallery** (`Gallery`) is a multi-mode media showcase offering five 3D and interactive layouts: `orbit-gallery`, `circular-reel`, `pill-carousel`, `arc-carousel`, and `video-sphere`.
+**What it is.** Five media galleries, each its own item: `OrbitGallery` (a 3D photo ring), `CircularReelSection` (a scroll-driven dial), `PillCarouselSection` (layered 3D pills), `ArcCarouselSection` (a curved arc) and `VideoSphereSection` (a drifting video sphere). Each takes its own typed `items`. The old `Gallery` with a `variant` prop still works and installs all five.
 
-**How it is built.** Each mode renders from dedicated item props (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, `sphereItems`) with drag momentum, hover pause, optional `link` navigation on pill and arc cards, and a video popup modal on the sphere. The default build uses GSAP; `gallery-motion` is the same API on Motion.
+**How it is built.** Each gallery renders from its own item shape, with drag momentum, hover pause, optional `link` navigation on pill and arc cards, and a video popup modal on the sphere. The default build uses GSAP; every item has a Motion twin with the same API.
 
 **When to use it.** Use it for creative agency portfolios, product lookbooks, interactive media walls, and editorial visual storytelling.
 
@@ -511,11 +189,11 @@ export default function VideoSphereGalleryExample() {
 
 **Agent notes**
 
-- `Gallery` switches layout via `variant`: `"orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "video-sphere"`.
-- `variant` defaults to `"orbit"`; `"orbit-gallery"`, `"arc-carousel-gallery"` and `"video-sphere-gallery"` are accepted aliases.
+- Ask which gallery the user wants, then install only that item: `orbit-gallery` (`OrbitGallery`), `circular-reel` (`CircularReelSection`), `pill-carousel` (`PillCarouselSection`), `arc-carousel` (`ArcCarouselSection`) or `video-sphere-gallery` (`VideoSphereSection`).
+- Each takes its own `items` (`images` for the orbit): the reel `{ id, name, category, description, image }`, the pill `{ id, image, tooltipText, link }`, the arc `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.
 - There is no `linkComponent` prop. Pill and arc items open their `link` string with `window.open` or `window.location`, so a router `Link` is not used.
-- Install `gallery` (GSAP) or `gallery-motion` (Motion), not both.
-- Each variant reads its corresponding typed item array (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, or `sphereItems`).
+- Install the GSAP item or its `-motion` twin (`orbit-gallery-motion`, and so on), not both.
+- `gallery` is the deprecated all-in-one wrapper (`variant`, `reelItems`, `pillItems`, `arcItems`, `sphereItems`); do not use it in new code.
 
 **Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -529,7 +207,7 @@ All 5 options as live previews: https://avaraui.com/view/gallery
 
 **Gotchas:**
 
-- All five are looks of the one `gallery` item: install it once and set `variant` from the index.
+- Each look is its own item: install only the one the user picks. The old `gallery` item with a `variant` prop still works but installs all five.
 - Each look takes its own item shape: the reel `{ id, name, category, description, image }`, the pill carousel `{ id, image, tooltipText, link }`, the arc carousel `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.
 
 ### The 5 variants
@@ -539,70 +217,95 @@ All 5 options as live previews: https://avaraui.com/view/gallery
    - Best for: a travel, nature or portfolio photo showcase with a hero moment
    - Avoid if: you have only a few photos, since the ring spaces the cards evenly around
    - Traits: 3D ring, any number of cards, accent colour or theme, default look
-   - Install: `npx shadcn@latest add @avara-ui/gallery`
-   - Set these props: `{"variant":"orbit-gallery"}`
+   - Install: `npx shadcn@latest add @avara-ui/orbit-gallery`
    - Docs: https://avaraui.com/docs/nextjs/gallery#orbit-gallery
 2. **Circular reel** (`circular-reel`): A scroll-driven circular dial of segmented items that idles in rotation and spins with the wheel or touch.
    - Live: https://avaraui.com/view/gallery/circular-reel
    - Best for: a set of named items with a category and description, such as projects or services
    - Avoid if: you want visitors to browse by clicking through rather than spinning
    - Traits: circular dial, wheel and touch scroll, idle rotation, name, category and description per item
-   - Install: `npx shadcn@latest add @avara-ui/gallery`
-   - Set these props: `{"variant":"circular-reel"}`
+   - Install: `npx shadcn@latest add @avara-ui/circular-reel`
    - Docs: https://avaraui.com/docs/nextjs/gallery#circular-reel
 3. **Video sphere** (`video-sphere`): Cards of images or video spread over a drifting 3D sphere; far cards blur, and a click can open a video modal.
    - Live: https://avaraui.com/view/gallery/video-sphere
    - Best for: a showcase that mixes images and video clips
    - Avoid if: you have few items, since a sphere needs many cards to look full
    - Traits: 3D sphere, images or videos, depth blur, optional video modal
-   - Install: `npx shadcn@latest add @avara-ui/gallery`
-   - Set these props: `{"variant":"video-sphere"}`
+   - Install: `npx shadcn@latest add @avara-ui/video-sphere-gallery`
    - Docs: https://avaraui.com/docs/nextjs/gallery#video-sphere-gallery
 4. **3D pill carousel** (`pill-carousel`): Layered pill-shaped cards in 3D; they slide automatically and a click focuses one, ringed in your accent colour.
    - Live: https://avaraui.com/view/gallery/pill-carousel
    - Best for: a compact image carousel with a tooltip and link per card
    - Avoid if: you need captions beyond a short tooltip
    - Traits: layered 3D pills, auto slide or click-to-focus, tooltip and link per card
-   - Install: `npx shadcn@latest add @avara-ui/gallery`
-   - Set these props: `{"variant":"pill-carousel"}`
+   - Install: `npx shadcn@latest add @avara-ui/pill-carousel`
    - Docs: https://avaraui.com/docs/nextjs/gallery#3d-pill-carousel
 5. **Arc carousel** (`arc-carousel`): Cards on a 3D curved arc that drifts on its own and can be dragged and spun with momentum.
    - Live: https://avaraui.com/view/gallery/arc-carousel
    - Best for: a product, collection or project row with a title and subtitle per card
    - Avoid if: it must stay still, or you want a plain grid
    - Traits: curved arc from concave to convex, drag with momentum, auto-drift (can be turned off), title, subtitle and link per card
-   - Install: `npx shadcn@latest add @avara-ui/gallery`
-   - Set these props: `{"variant":"arc-carousel"}`
+   - Install: `npx shadcn@latest add @avara-ui/arc-carousel`
    - Docs: https://avaraui.com/docs/nextjs/gallery#arc-carousel-gallery
 
 ## Props Reference
 
+Every gallery also takes the usual `<section>` attributes (`className`, `style`, event handlers). The deprecated `Gallery` takes all of these with a `variant` prop and the item lists under their old names (`reelItems`, `pillItems`, `arcItems`, `sphereItems`).
+
+### OrbitGallery
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"orbit" \| "orbit-gallery" \| "circular-reel" \| "pill-carousel" \| "arc-carousel" \| "arc-carousel-gallery" \| "video-sphere" \| "video-sphere-gallery"` | `"orbit"` | Selects the revolving 3D circular photo orbit ring, 3D video sphere gallery, circular reel dial spinner, 3D pill carousel, or 3D curved arc carousel gallery. |
-| `images` | `string[]` | 15 landscapes | The cards on the ring for the `"orbit"` variant. |
+| `images` | `string[]` | 15 landscapes | The cards on the ring. |
 | `duration` | `number` | `36` | Seconds per revolution on the orbit ring. |
-| `gap` | `number` | `12` | Gap in pixels between cards in the arc carousel. |
-| `autoPlay` | `boolean` | `true` | Controls automatic card swaps or idle rotation in every variant except `"orbit"`, which is driven by `duration`. |
-| `reelItems` | `CircularReelItem[]` | 10 landscapes | The items positioned along the ring for the `"circular-reel"` variant. |
-| `idleRotationSpeed` | `number` | `5` | Degrees per second of passive idle rotation in the circular reel. |
-| `scrollSensitivity` | `number` | `0.06` | Scroll and wheel sensitivity factor in the circular reel. |
+| `color` | `string` | theme primary | Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour. |
+
+### CircularReelSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `CircularReelItem[]` | 10 landscapes | The items positioned along the ring. |
+| `idleRotationSpeed` | `number` | `5` | Degrees per second of passive idle rotation. |
+| `scrollSensitivity` | `number` | `0.06` | Scroll and wheel sensitivity factor. |
 | `ringThickness` | `number` | `37` | Percentage thickness of the circular reel segmented donut ring (10 to 60). |
 | `grayscale` | `boolean` | `false` | Applies a grayscale filter to the reel images. |
-| `pillItems` | `PillCarouselItem[]` | 5 landscapes | The items ({ id, image, tooltipText, link }) for the `"pill-carousel"` variant. |
-| `autoSlide` | `boolean` | `true` | Controls automatic sliding in the `"pill-carousel"` variant. When `true`, cards slide automatically and can also be clicked; set to `false` to disable auto-sliding and navigate by clicking only. |
-| `cardBorderRadius` | `number` | `200` | Border radius in pixels for the pill-shaped cards in the 3D pill carousel. |
+| `autoPlay` | `boolean` | `true` | Controls the automatic preview swaps and idle rotation. |
+| `color` | `string` | theme primary | Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour. |
+
+### PillCarouselSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `PillCarouselItem[]` | 5 landscapes | The items ({ id, image, tooltipText, link }). |
+| `autoSlide` | `boolean` | `true` | Controls automatic sliding. When `true`, cards slide automatically and can also be clicked; set to `false` to disable auto-sliding and navigate by clicking only. |
+| `cardBorderRadius` | `number` | `200` | Border radius in pixels for the pill-shaped cards. |
 | `activeBorderWidth` | `number` | `6` | Border width in pixels around the active center pill card (uses theme/accent colour by default). |
-| `autoPlayInterval` | `number` | `3000` | Milliseconds between automatic transitions in the 3D pill carousel when `autoSlide` is `true`. |
-| `arcItems` | `ArcCarouselItem[]` | 10 scenes | The items ({ id, image, title, subtitle, link }) for the `"arc-carousel"` variant. |
+| `autoPlayInterval` | `number` | `3000` | Milliseconds between automatic transitions when `autoSlide` is `true`. |
+| `autoPlay` | `boolean` | `true` | Controls automatic card swaps. |
+| `color` | `string` | theme primary | Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour. |
+
+### ArcCarouselSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `ArcCarouselItem[]` | 10 scenes | The items ({ id, image, title, subtitle, link }). |
+| `autoSlide` | `boolean` | `true` | Whether the arc drifts on its own. |
+| `gap` | `number` | `12` | Gap in pixels between cards. |
 | `curve` | `number` | `-200` | Curvature value from `-300` to `300`: negative for concave cylinder arc, `0` for flat row, and positive for convex barrel arc. |
-| `cardSize` | `number` | `220` | Width in pixels of each card in the arc carousel. |
-| `cardHeight` | `number` | `cardSize * 1.32` | Height in pixels of each card in the arc carousel. |
+| `cardSize` | `number` | `220` | Width in pixels of each card. |
+| `cardHeight` | `number` | `cardSize * 1.32` | Height in pixels of each card. |
 | `perspective` | `number` | `1200` | 3D CSS perspective depth in pixels for the cylindrical arc. |
 | `autoScrollSpeed` | `number` | `0.22` | Continuous auto-drift velocity in cards per second. |
 | `dragSpeed` | `number` | `1.2` | Pointer drag multiplier when grabbing and spinning the carousel. |
 | `inertia` | `number` | `0.75` | Friction momentum coefficient (`0` to `1`) for smooth coasting after pointer release. |
-| `sphereItems` | `VideoSphereItem[]` | 15 default cards | The items ({ id, src, poster, title, description, link }) for the `"video-sphere"` variant. |
+| `color` | `string` | theme primary | Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour. |
+
+### VideoSphereSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `VideoSphereItem[]` | 15 default cards | The items ({ id, src, poster, title, description, link }). |
+| `autoRotate` | `boolean` | `true` | Whether the sphere drifts on its own. |
 | `radius` | `number` | `280` | Radius in pixels of the 3D sphere. |
 | `itemCount` | `number` | `35` | Total count of cards distributed along the Fibonacci sphere surface. |
 | `itemWidth` | `number` | `110` | Width in pixels of each video card. |
@@ -611,8 +314,8 @@ All 5 options as live previews: https://avaraui.com/view/gallery
 | `enablePopup` | `boolean` | `true` | Whether clicking a video card opens an animated lightbox preview modal. |
 | `unmuteOnHover` | `boolean` | `false` | Whether to unmute audio while hovering over an individual video card. |
 | `maxConcurrentVideos` | `number` | `12` | Max number of front-facing videos actively playing at once for performance optimization. |
-| `color` | `string` | theme primary | Accent colour — a preset name or any CSS colour. |
-| `onCardClick` | `(item: any, index: number) => void` | `undefined` | Called when a card is clicked in the `"video-sphere"` variant. |
+| `onCardClick` | `(item: any, index: number) => void` | `undefined` | Called when a card is clicked. |
+| `color` | `string` | theme primary | Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour. |
 
 ## Works with other components
 
@@ -621,25 +324,25 @@ All 5 options as live previews: https://avaraui.com/view/gallery
 - [Carousel](https://avaraui.com/docs/nextjs/carousel) covers standard hero and thumbnail sliders.
 - [Image Viewer](https://avaraui.com/docs/nextjs/image-viewer) is for product photos with hover zoom, thumbnails, a carousel and a zoom lightbox.
 
-## Which Gallery variant should I use for my content?
+## Which Gallery should I use for my content?
 
-Set `variant` to `"orbit"` for a ring of photos, `"circular-reel"` for a scroll dial, `"pill-carousel"`, `"arc-carousel"`, or `"video-sphere"`. Each variant reads its own item prop, such as `images`, `reelItems`, `pillItems`, `arcItems` or `sphereItems`.
+Use `OrbitGallery` for a ring of photos, `CircularReelSection` for a scroll dial, `PillCarouselSection`, `ArcCarouselSection` or `VideoSphereSection`. Each reads its own `items` (`images` for the orbit).
 
 ## Can the Gallery video sphere mix images and videos?
 
-Yes. Each `sphereItems` entry has a `src` and an optional `type` of `"image"` or `"video"`. When `type` is omitted, anything without an image file extension is treated as video. Clicking a card opens a preview modal while `enablePopup` is true, and Escape closes it.
+Yes. Each `items` entry of `VideoSphereSection` has a `src` and an optional `type` of `"image"` or `"video"`. When `type` is omitted, anything without an image file extension is treated as video. Clicking a card opens a preview modal while `enablePopup` is true, and Escape closes it.
 
 ## How do I make a Gallery card open a link?
 
-Add a `link` string to a `pillItems` or `arcItems` entry. Clicking the card opens it in a new tab with `window.open`. There is no `linkComponent` prop, so client-side routing is not available. For custom behaviour in the video sphere, use `onCardClick` instead.
+Add a `link` string to a `PillCarouselSection` or `ArcCarouselSection` item. Clicking the card opens it in a new tab with `window.open`. There is no `linkComponent` prop, so client-side routing is not available. For custom behaviour in the video sphere, use `onCardClick` instead.
 
 ## How do I stop the Gallery from moving on its own?
 
-Set `autoPlay={false}` for the reel, pill, arc and sphere variants. The pill carousel also has `autoSlide` and `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
+Set `autoPlay={false}` on the reel, pill or arc, or `autoRotate={false}` on the sphere. The pill carousel and arc also have `autoSlide`, and the pill carousel `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
 
 ## Can I use the keyboard with Gallery, and does it need Next.js?
 
-The pill carousel listens for the arrow keys on the window, and Escape closes the sphere's video preview; other variants are pointer-driven. Gallery has no `next/*` imports, so it runs in Vite. Install `gallery` (GSAP) or `gallery-motion` (Motion), each with `lucide-react`.
+The pill carousel listens for the arrow keys on the window, and Escape closes the sphere's video preview; the other galleries are pointer-driven. None imports `next/*`, so they run in Vite. Install the GSAP item or its `-motion` twin, each with `lucide-react`.
 
 ---
 

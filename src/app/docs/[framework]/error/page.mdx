@@ -13,7 +13,7 @@ A full-page error section in five designs, for error boundaries and maintenance 
 export const usageDefault = `"use client";
 
 import { useEffect } from "react";
-import ErrorSection from "@/components/custom/blocks/ErrorBlock";
+import { ErrorTerminal } from "@/components/custom/blocks/ErrorTerminalBlock";
 
 export default function ErrorPage({
   error,
@@ -27,8 +27,7 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <ErrorSection
-      variant="terminal"
+    <ErrorTerminal
       errorCode="500"
       title="SYSTEM RUNTIME EXCEPTION"
       description={
@@ -47,7 +46,7 @@ export default function ErrorPage({
 export const usageModern = `"use client";
 
 import { useEffect } from "react";
-import ErrorSection from "@/components/custom/blocks/ErrorBlock";
+import { ErrorModernRadar } from "@/components/custom/blocks/ErrorModernRadarBlock";
 
 export default function ModernErrorPage({
   error,
@@ -61,9 +60,7 @@ export default function ModernErrorPage({
   }, [error]);
 
   return (
-    <ErrorSection
-      variant="modern-animated"
-      errorCode="500"
+    <ErrorModernRadar
       title="UNEXPECTED SYSTEM ANOMALY"
       description={
         error?.message ||
@@ -81,7 +78,7 @@ export default function ModernErrorPage({
 export const usagePipeline = `"use client";
 
 import { useEffect } from "react";
-import ErrorSection from "@/components/custom/blocks/ErrorBlock";
+import { ErrorServicePipeline } from "@/components/custom/blocks/ErrorServicePipelineBlock";
 
 export default function PipelineErrorPage({
   error,
@@ -95,8 +92,7 @@ export default function PipelineErrorPage({
   }, [error]);
 
   return (
-    <ErrorSection
-      variant="service-pipeline"
+    <ErrorServicePipeline
       errorCode="500"
       title="SERVICE PIPELINE INTERRUPTED"
       description={
@@ -115,7 +111,7 @@ export default function PipelineErrorPage({
 export const usageGlitch = `"use client";
 
 import { useEffect } from "react";
-import ErrorSection from "@/components/custom/blocks/ErrorBlock";
+import { ErrorQuantumGlitch } from "@/components/custom/blocks/ErrorQuantumGlitchBlock";
 
 export default function GlitchErrorPage({
   error,
@@ -129,8 +125,7 @@ export default function GlitchErrorPage({
   }, [error]);
 
   return (
-    <ErrorSection
-      variant="quantum-glitch"
+    <ErrorQuantumGlitch
       errorCode="500"
       title="KERNEL EXECUTION ANOMALY"
       description={
@@ -149,7 +144,7 @@ export default function GlitchErrorPage({
 export const usagePrismatic = `"use client";
 
 import { useEffect } from "react";
-import ErrorSection from "@/components/custom/blocks/ErrorBlock";
+import { ErrorPrismaticGlass } from "@/components/custom/blocks/ErrorPrismaticGlassBlock";
 
 export default function PrismaticErrorPage({
   error,
@@ -163,8 +158,7 @@ export default function PrismaticErrorPage({
   }, [error]);
 
   return (
-    <ErrorSection
-      variant="prismatic-glass"
+    <ErrorPrismaticGlass
       errorCode="500"
       title="UNRESOLVED SYSTEM STATE"
       description={
@@ -185,7 +179,7 @@ export default function PrismaticErrorPage({
   columns={1}
   colorControl={false}
   minHeight={550}
-  installation={<Installation name="error" usage="below" />}
+  installation={<Installation name="error-terminal" usage="below" />}
   examples={[
     {
       title: "Cyberpunk Terminal Section",
@@ -208,7 +202,7 @@ export default function PrismaticErrorPage({
         errorId: "ERR_0x9481FA",
       },
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/ErrorBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/ErrorTerminalBlock.tsx"),
     },
   ]}
 />
@@ -218,24 +212,13 @@ export default function PrismaticErrorPage({
   columns={1}
   colorControl={false}
   minHeight={440}
-  installation={<Installation name="error" usage="below" />}
+  installation={<Installation name="error-modern-radar" usage="below" />}
   examples={[
     {
       title: "Modern Animated Orbital Pulse",
       subheading:
         "An ultra-modern, interactive glassmorphic error canvas featuring concentric counter-rotating orbital rings, sweeping radar beam, live micro-service health monitors, and interactive stacktrace diagnostics.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"modern-animated"',
-          effect:
-            "activates the modern animated orbital radar layout with glassmorphic cards and live telemetry.",
-        },
-        {
-          prop: "errorCode",
-          value: '"500"',
-          effect: "displays the error status code or exception type.",
-        },
         {
           prop: "errorId",
           value: '"ERR_0x9481FA"',
@@ -244,25 +227,29 @@ export default function PrismaticErrorPage({
       ],
       props: {
         variant: "modern-animated",
-        errorCode: "500",
         title: "UNEXPECTED SYSTEM ANOMALY",
         description:
           "An unhandled runtime disruption interrupted the telemetry pipeline. Critical memory states were safely captured for telemetry diagnostics.",
         errorId: "ERR_0x9481FA",
       },
       usage: usageModern,
+      code: extractCode("src/components/custom/blocks/ErrorModernRadarBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="error"
+  columns={1}
+  colorControl={false}
+  minHeight={440}
+  installation={<Installation name="error-service-pipeline" usage="below" />}
+  examples={[
     {
       title: "Service Pipeline Topology",
       subheading:
         "An architectural, interactive service topology flow featuring animated SVG signal beams, live node health checks, point-of-failure alert ripple, heartbeat flatline telemetry, and remediation playbook.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"service-pipeline"',
-          effect:
-            "activates the interactive service pipeline topology layout with connected animated node beams and heartbeat monitor.",
-        },
         {
           prop: "errorCode",
           value: '"500"',
@@ -283,18 +270,23 @@ export default function PrismaticErrorPage({
         errorId: "ERR_0x9481FA",
       },
       usage: usagePipeline,
+      code: extractCode("src/components/custom/blocks/ErrorServicePipelineBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="error"
+  columns={1}
+  colorControl={false}
+  minHeight={440}
+  installation={<Installation name="error-quantum-glitch" usage="below" />}
+  examples={[
     {
       title: "Quantum Glitch Bento HUD",
       subheading:
         "A high-tech command center HUD featuring multi-layer chromatic aberration glitch typography, live crash vitals progress telemetry, interactive memory segment hex dump, and collapsible diagnostic drawer.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"quantum-glitch"',
-          effect:
-            "activates the 2-column bento command center HUD with chromatic glitch effect and system vitals telemetry.",
-        },
         {
           prop: "errorCode",
           value: '"500"',
@@ -315,18 +307,23 @@ export default function PrismaticErrorPage({
         errorId: "ERR_0x9481FA",
       },
       usage: usageGlitch,
+      code: extractCode("src/components/custom/blocks/ErrorQuantumGlitchBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="error"
+  columns={1}
+  colorControl={false}
+  minHeight={440}
+  installation={<Installation name="error-prismatic-glass" usage="below" />}
+  examples={[
     {
       title: "Prismatic Aurora Glass",
       subheading:
         "An ultra-clean, elegant glassmorphic error canvas featuring a floating diamond glass crystal, rotating rainbow refraction halo ring, liquid aurora glow, and micro-mesh telemetry pills.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"prismatic-glass"',
-          effect:
-            "activates the prismatic aurora glass layout with spinning refraction halo and floating diamond gem.",
-        },
         {
           prop: "errorCode",
           value: '"500"',
@@ -347,14 +344,14 @@ export default function PrismaticErrorPage({
         errorId: "ERR_0x9481FA",
       },
       usage: usagePrismatic,
+      code: extractCode("src/components/custom/blocks/ErrorPrismaticGlassBlock.tsx"),
     },
   ]}
 />
 
-
 ## About Shadcn Error Page
 
-**What it is.** `ErrorSection` is a full-page error screen with five designs chosen by `variant`: a cyberpunk `terminal`, a `modern-animated` orbital radar, a `service-pipeline` topology, a `quantum-glitch` bento HUD and a `prismatic-glass` aurora. Each shows an error code, a title, a description, a stack trace with one-click copy, and retry and home actions.
+**What it is.** A full-page error screen in five designs, each its own item: `ErrorTerminal` (cyberpunk terminal), `ErrorModernRadar` (orbital radar), `ErrorServicePipeline` (service topology), `ErrorQuantumGlitch` (bento HUD) and `ErrorPrismaticGlass` (aurora glass). Each shows a title, a description, a stack trace with one-click copy, and retry and home actions.
 
 **How it is built.** Plain React and CSS keyframes with theme tokens and `lucide-react` icons, and no animation library. The CSS motion is switched off under `prefers-reduced-motion`. Pass `onRetry` and `onHome` for the buttons, and `errorId`, `errorDetails` and `services` for the diagnostic content.
 
@@ -376,13 +373,16 @@ export default function PrismaticErrorPage({
 
 **Agent notes**
 
-- Import `{ ErrorSection }` from `@/components/custom/blocks/ErrorBlock`. It is one registry item; pick the design with `variant` and ask the user which one first.
+- Five items: ask the user which design they want, then install only that one. `error-terminal` renders `ErrorTerminal`, `error-modern-radar` renders `ErrorModernRadar`, `error-service-pipeline` renders `ErrorServicePipeline`, `error-quantum-glitch` renders `ErrorQuantumGlitch` and `error-prismatic-glass` renders `ErrorPrismaticGlass`. Each is a named export of `@/components/custom/blocks/Error<Design>Block`.
+- The old `error` item and `ErrorSection` with `variant` still work, but they install all five designs. Do not use them in new code.
 - Wire `onRetry` to your boundary's `reset` and `onHome` to your navigation. Pass the real error text as `errorDetails` and an incident id as `errorId`.
-- `services` takes `ServiceStatusItem[]` for the pipeline design.
+- `services` takes `ServiceStatusItem[]` on `ErrorModernRadar` and `ErrorPrismaticGlass` only. `errorCode` is read by every design except `ErrorModernRadar`.
 
 </AgentBrief>
 
 ## Props Reference
+
+The five components share the props below. The old `ErrorSection` (`variant`) takes the same props plus the deprecated `variant`.
 
 <div className="overflow-x-auto">
   <table>
@@ -396,16 +396,10 @@ export default function PrismaticErrorPage({
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>"terminal" | "modern-animated" | "service-pipeline" | "quantum-glitch" | "prismatic-glass"</code></td>
-        <td><code>"terminal"</code></td>
-        <td>Visual layout variant: <code>"terminal"</code> for the cyberpunk diagnostic enclosure, <code>"modern-animated"</code> for orbital radar, <code>"service-pipeline"</code> for service topology flow, <code>"quantum-glitch"</code> for chromatic glitch HUD, or <code>"prismatic-glass"</code> for prismatic aurora crystal.</td>
-      </tr>
-      <tr>
         <td><code>errorCode</code></td>
         <td><code>string</code></td>
         <td><code>"500"</code></td>
-        <td>Primary error code or HTTP status string displayed on the status telemetry badge.</td>
+        <td>Primary error code or HTTP status string on the status badge. Not read by `ErrorModernRadar`.</td>
       </tr>
       <tr>
         <td><code>title</code></td>
@@ -435,7 +429,7 @@ export default function PrismaticErrorPage({
         <td><code>services</code></td>
         <td><code>ServiceStatusItem[]</code></td>
         <td><code>default telemetry array</code></td>
-        <td>Custom micro-service health items (name, status, latency) displayed on the live telemetry cards in the modern variant.</td>
+        <td>Custom micro-service health items (name, status, latency) shown on the live telemetry pills of `ErrorModernRadar` and `ErrorPrismaticGlass`.</td>
       </tr>
       <tr>
         <td><code>onRetry</code></td>
@@ -473,7 +467,7 @@ export default function PrismaticErrorPage({
 
 ## Which error design should I pick?
 
-Use `terminal` for developer tools, `service-pipeline` when you can show which service failed, `quantum-glitch` for a loud HUD, `modern-animated` for a calm radar and `prismatic-glass` for a soft consumer look. All five are the one `error` item.
+Use `terminal` for developer tools, `service-pipeline` when you can show which service failed, `quantum-glitch` for a loud HUD, `modern-animated` for a calm radar and `prismatic-glass` for a soft consumer look. Each is its own item, so you install only the one you use. The old `error` item still installs all five.
 
 ## How do I hook it to my error boundary?
 

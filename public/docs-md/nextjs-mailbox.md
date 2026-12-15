@@ -306,7 +306,7 @@ export default function Mail() {
 
 **What it is.** `Mailbox` is a self-contained email client: Inbox, Starred, Sent, Archive and Trash, labels, search, an All / Unread / Starred filter, a reader with an optional summary strip and a reply bar, and a Compose dialog. It follows what people like in Gmail, Superhuman and HEY: a quiet list, hover actions, keyboard control and an undo after every removal.
 
-**How it is built.** Pass `initialMessages` (`MailboxMessage[]`); the component copies them into state and reports changes through `onChange` and `onSend`. The folder list and the filter switch each use one pill that slides to the choice, and a fainter pill follows the pointer. Compose is the [Dialog](https://avaraui.com/docs/nextjs/dialog) block, so it grows out of the Compose button. Motion is CSS and the Web Animations API, with no animation library, and honours `prefers-reduced-motion`. It uses theme tokens only, so every Themes preset restyles it.
+**How it is built.** Pass `initialMessages` (`MailboxMessage[]`); the component copies them into state and reports changes through `onChange` and `onSend`. The folder list and the filter switch each use one pill that slides to the choice, and a fainter pill follows the pointer. Compose is the [Dialog](https://avaraui.com/docs/nextjs/dialog) block, so it grows out of the Compose button. The message box and its HTML sanitiser (`cleanHtml`) live in their own file, `ui/rich-composer`, which installs with it. Motion is CSS and the Web Animations API, with no animation library, and honours `prefers-reduced-motion`. It uses theme tokens only, so every Themes preset restyles it.
 
 **When to use it.** Use it for a webmail view, a support or notification inbox, or a CRM message panel. The layout follows its own width, not the screen: below 48rem it is one pane and a menu button opens the folders as a sheet; from 48rem `split` shows the list beside the reader; from 64rem the folder sidebar joins them. `stacked` stays one view at a time at every width.
 
@@ -370,6 +370,10 @@ Archive moves a message to `archive` and delete moves it to `trash`; deleting fr
 ## How does it fit small screens?
 
 The layout follows the width of its own container, not the viewport. Under 64rem the folder sidebar is replaced by a menu button that opens the folders and labels as a sheet; it closes when you pick a folder, press Escape or click outside it. Under 48rem `split` also shows one pane at a time, with a back button in the message.
+
+## Where did the Email component go?
+
+`Email` was replaced by `Mailbox`, and its old page now redirects here. `initialMessages` replaces `initialEmails`, `unread` replaces `isRead` (inverted), `starred` replaces `isStarred`, and labels take a `tone` instead of class strings. There are no variants and no `color` prop: it follows your theme tokens. The old `email` item still installs and still exports `EmailApp`, which maps the old data onto `Mailbox`; it is deprecated and will be removed in a later release.
 
 ## Where do the faces and label colours come from?
 

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-pin-board",
+  "title": "UI Pin Board",
+  "author": "AlgorizeTech",
+  "description": "The ToolkitItem and FooterNote types and the reveal helpers shared by the designs-toolkit-grid and roadmap-board items. Installs with them; you rarely add it yourself.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/custom/ui/pin-board.tsx",
+      "content": "/**\n * Shared parts of the two pin boards (designs-toolkit-grid and roadmap-board): the item and\n * footer-note types, the soft-settle easing and the reveal and pin-drop helpers.\n */\n\"use client\";\n\nimport React, {\n  useEffect,\n  useState,\n} from \"react\";\n\nexport interface ToolkitItem {\n  id?: string;\n  number: string;\n  title: string;\n  description: string;\n  icon?: React.ReactNode;\n  iconName?: string;\n  logoBg?: string;\n  logoColor?: string;\n  accentColor: \"blue\" | \"red\" | \"green\" | \"pink\" | \"mint\" | \"cyan\" | \"orange\" | \"purple\" | string;\n  pinColor?: string;\n  onClick?: () => void;\n}\n\nexport interface FooterNote {\n  avatar?: string;\n  text?: React.ReactNode;\n  highlightText?: string;\n}\n\n// Soft settle: the one curve every transition here uses.\nexport const SOFT = \"cubic-bezier(0.22, 1, 0.36, 1)\";\n\n// Inline transitions beat classes, so reduced motion needs the important flag.\nexport const NO_MOTION = \"motion-reduce:transition-none!\";\n\n/**\n * Blur-in for one part of a card: it enters from blur and 14px away, and the\n * filter is dropped (not left at blur(0)) once it has settled. `index` is its\n * place in the left-to-right, top-to-bottom order of arrival.\n */\nexport function reveal(\n  on: boolean,\n  index: number,\n  duration: number,\n  axis: \"x\" | \"y\" = \"y\",\n): React.CSSProperties {\n  const ms = Math.round(duration * 0.3);\n  return {\n    opacity: on ? 1 : 0,\n    transform: on\n      ? \"none\"\n      : axis === \"x\"\n        ? \"translate3d(-14px, 0, 0)\"\n        : \"translate3d(0, 14px, 0)\",\n    filter: on ? \"none\" : \"blur(10px)\",\n    transition: `opacity ${ms}ms ease-out, transform ${ms}ms ${SOFT}, filter ${ms}ms ease-out`,\n    transitionDelay: on\n      ? `${Math.round(duration * 0.14 + index * duration * 0.035)}ms`\n      : \"0ms\",\n  };\n}\n\n/** The pushpin lands first: it drops in from above, then the card fills in. */\nexport function pinDrop(on: boolean, duration: number): React.CSSProperties {\n  const ms = Math.round(duration * 0.45);\n  return {\n    opacity: on ? 1 : 0,\n    transform: on ? \"none\" : \"translate3d(0, -10px, 0) scale(1.5)\",\n    filter: on ? \"none\" : \"blur(6px)\",\n    transition: `opacity ${ms}ms ease-out, transform ${ms}ms ${SOFT}, filter ${ms}ms ease-out`,\n  };\n}\n\n/** True one frame after mount, so a card that starts visible still plays its entrance. */\nexport function usePostMount() {\n  const [ready, setReady] = useState(false);\n  useEffect(() => {\n    const id = requestAnimationFrame(() => setReady(true));\n    return () => cancelAnimationFrame(id);\n  }, []);\n  return ready;\n}\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/pin-board.tsx"
+    }
+  ],
+  "docs": "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount.",
+  "categories": [
+    "data-display"
+  ],
+  "type": "registry:ui"
+}

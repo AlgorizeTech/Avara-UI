@@ -27,7 +27,7 @@ different animation library.
 
 **Cards & Stacks**
 
-- [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of… (Motion build available)
+- [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons and optional looping, plus a three-card looping fan… (Motion build available)
 - [Draggable Card List](https://avaraui.com/docs-md/nextjs-draggable-card-list.md): A list of rows or cards you reorder by dragging, with spring dragging and a keyboard-friendly grip. (Motion build available)
 - [Folder](https://avaraui.com/docs-md/nextjs-folder.md): A tactile folder (`Folder`, `SkeletonCard`) with a 3D frosted-glass pocket, OKLCH color-derived shades, and fanned card previews on hover, tap, or… (Motion build available)
 - [Kanban Board](https://avaraui.com/docs-md/nextjs-kanban-board.md): A React Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. (Motion build available)
@@ -40,7 +40,7 @@ different animation library.
 
 **Media & Carousels**
 
-- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. (Motion build available)
+- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. (Motion build available)
 - [Gallery](https://avaraui.com/docs-md/nextjs-gallery.md): A media gallery with five interactive layouts, from 3D orbit rings and video spheres to a circular reel dial. (Motion build available)
 
 **Apps & Messaging**
@@ -54,11 +54,11 @@ different animation library.
 
 **Marketing Sections**
 
-- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A sign-up section in three layouts. Portraits puts four readers' faces around a centred form on a soft panel and lets them drift with the pointer. (Motion build available)
+- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, built from the library's own pieces. (Motion build available)
 
 **More Sections**
 
-- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): A dual-row scroll-driven destination showcase. As the user scrolls down the page, two parallel rows of destination cards travel in opposite… (Motion build available)
+- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two rows of destination cards that scroll in opposite directions as the page scrolls. (Motion build available)
 
 ## What is a Motion build?
 

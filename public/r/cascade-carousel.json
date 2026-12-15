@@ -3,7 +3,7 @@
   "name": "cascade-carousel",
   "title": "Cascade Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
+  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

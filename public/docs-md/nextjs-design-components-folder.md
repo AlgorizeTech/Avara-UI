@@ -63,8 +63,36 @@ export default function Showcase() {
 
 - `DesignComponentsFolder` installs via `design-components-folder`; `DesignFolderCards` installs via `design-folder-cards`
 - Leave `color` unset to inherit the active `--primary` theme token
-- The eight cards and the "Design Components" wordmark are fixed; `DesignFolderCards` takes `images` (up to eight URLs), `imageComponent`, `color` and `className`
+- `DesignComponentsFolder` takes `cards` (up to eight `FolderCard`); the shipped ones sit in `DEFAULT_FOLDER_CARDS` at the top of its file. The "Design Components" wordmark is fixed; `DesignFolderCards` takes `images` (up to eight URLs), `imageComponent`, `color` and `className`
 - Card links point at `/docs/nextjs/<slug>`: pass `disableLinks` or your own `linkComponent` in an app that has no such routes
+
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/design-components-folder
+
+**When to use it.** An animated folder that fans out eight cards. Find out whether each card is a miniature component preview with a link, or just a photo.
+
+**Gotchas:**
+
+- `design-components-folder` takes a `cards` array (id, href, title, subtitle, file, tone, preview); the default cards link to this site's docs, so pass your own or set `disableLinks`.
+- `design-folder-cards` takes `images` (up to eight URLs) and has no links.
+
+### The 2 variants
+
+1. **Components folder** (`components`): The folder fans out eight component preview cards in little windows, each a link.
+   - Live: https://avaraui.com/view/design-components-folder/components
+   - Best for: a landing page or docs home that shows off a component library
+   - Avoid if: you only have photos to show
+   - Traits: preview cards, links, cards array
+   - Install: `npx shadcn@latest add @avara-ui/design-components-folder`
+   - Docs: https://avaraui.com/docs/nextjs/design-components-folder#design-components-folder
+2. **Folder with photo cards** (`photos`): The same folder and motion, with a photo on each of the eight cards.
+   - Live: https://avaraui.com/view/design-components-folder/photos
+   - Best for: a gallery, a portfolio or a team page
+   - Avoid if: you want cards that link to pages with a title
+   - Traits: photos, images array, no links
+   - Install: `npx shadcn@latest add @avara-ui/design-folder-cards`
+   - Docs: https://avaraui.com/docs/nextjs/design-components-folder#folder-cards
 
 ## Props Reference
 
@@ -74,6 +102,7 @@ export default function Showcase() {
 | `DesignComponentsFolder` | `disableLinks` | `boolean` | `false` | Points every card at `#` and cancels the click, so the cards no longer navigate to the `/docs/nextjs` pages. |
 | `DesignComponentsFolder` | `linkComponent` | `React.ElementType` | `"a"` | Element used for the card links. Pass `next/link` in Next.js for client-side navigation. |
 | `DesignComponentsFolder` | `className` | `string` | `undefined` | Merged onto the outer section for layout overrides. |
+| `DesignComponentsFolder` | `cards` | `FolderCard[]` | `DEFAULT_FOLDER_CARDS` | Up to eight cards: `id`, `href`, `title`, `subtitle`, `file`, `tone` and a `preview` node. |
 | `DesignFolderCards` | `color` | `string` | `undefined` | Same accent resolution as the hub — a preset name, a CSS color, or unset to inherit the theme. |
 | `DesignFolderCards` | `className` | `string` | `undefined` | Merged onto the outer section for layout overrides. |
 | `DesignFolderCards` | `images` | `string[]` | `eight sample photos` | Image URLs for the cards, in the order they come out. Fewer than eight repeat from the start. |
@@ -89,11 +118,11 @@ Pass `color` as `indigo`, `rose`, `emerald`, `zinc` or any CSS color. The compon
 
 ## Why do the cards in DesignComponentsFolder link to /docs/nextjs pages?
 
-Each card's `href` is hard-coded to a docs path such as `/docs/nextjs/calendar`. In an app without those routes, set `disableLinks` so the cards render `#` and cancel the click. In Next.js, pass `linkComponent={Link}` from `next/link` to keep client-side navigation.
+Each default card's `href` is a docs path such as `/docs/nextjs/calendar`, set in `DEFAULT_FOLDER_CARDS`; pass your own `cards` to change it. In an app without those routes, set `disableLinks` so the cards render `#` and cancel the click. In Next.js, pass `linkComponent={Link}` from `next/link` to keep client-side navigation.
 
 ## Can I change the cards or the wordmark in DesignComponentsFolder?
 
-Not through props. The eight cards are written into `DesignComponentsFolder` and the "Design Components" wordmark into `DesignFolderScene`, files you own after install, so edit them there.
+Yes: pass `cards`, an array of up to eight `{ id, href, title, subtitle, file, tone, preview }`, where `preview` is the picture inside the little window. The shipped cards are `DEFAULT_FOLDER_CARDS` at the top of `DesignComponentsFolder`, so change one entry there. The "Design Components" wordmark is in `DesignFolderScene`, a file you own after install.
 
 ## What is the difference between DesignComponentsFolder and DesignFolderCards?
 

@@ -1,14 +1,12 @@
 ---
 title: "Shadcn Flavour Carousel"
-description: "A product hero for anything that comes in flavours — a matcha latte here, but ice cream, juice or a candle would do. Free shadcn/ui Flavour Carousel block."
+description: "A product hero where flavour tiles turn a ring around one cup. Free shadcn/ui Flavour Carousel block for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/flavour-carousel
 ---
 
 # Shadcn Flavour Carousel
 
-A product hero for anything that comes in flavours — a matcha latte here, but ice cream, juice or a candle would do. The product stands in a mountain of powder while its flavours flank it on tilted tiles. Every few seconds, or when a tile is clicked, the ring turns: the chosen tile slides into the cup, and the cup cross-fades to the picture with that flavour inside.
-
-`FlavourCarousel` is built from library pieces: the cart button is [Button](https://avaraui.com/docs/reactjs/button).
+A product hero where flavour tiles turn a ring around one cup.
 
 ## Installation
 
@@ -89,19 +87,31 @@ export default function Flavours() {
 }
 ```
 
-## Preparing the pictures
+## About Shadcn Flavour Carousel
 
-The trick that makes the cup look untouched is that every `product` picture is the same photograph with different contents, cut with identical geometry. If your renders come as one sheet, cut every cell with the same crop box rather than trimming each to its own edges — a shift of even a few pixels reads as the cup jumping. The powder is a separate cutout with a transparent background and its peak at the horizontal centre, so it can stand in front of the cup over a plain backdrop; keep the backdrop free of powder or the two will fight. Transparent WebP keeps each picture under 150 KB.
+**What it is.** A product hero for anything that comes in flavours, such as a matcha latte, ice cream, juice or a candle. The product stands in a mound of powder while its flavours sit on tilted tiles around it. Every few seconds, or when a tile is clicked, the ring turns: the chosen tile slides into the cup and the cup cross-fades to the picture with that flavour inside.
 
-## Features
+**How it is built.** Plain React, CSS and spring easing from the block's own `motion-curves`, with the library's Button for the cart action and no animation library. Autoplay pauses while the pointer or focus is on the ring, while the tab is hidden and while the section is out of view. Reduced motion turns every change into a cut.
 
-The pictures are stacked and the newest fades in over the one before, so there is no dip, no flicker and no jump — only the contents change.
+**When to use it.** Use it as the hero of a product landing page where one product has a handful of variants. Pass `flavours` and set `interval` to `0` to turn autoplay off.
 
-Every tile animates to its resting place with a spring, so clicking during a turn redirects the motion instead of restarting it. A far tile is reached step by step at double pace, and a tile remembers which side of the cup it is on: it leaves on that side and comes back in from the other, never across the stage.
+## For AI agents
 
-The ring spins up from behind the powder once, as a single decelerating turn, and hands over to the springs where it stops. After that autoplay pauses while the pointer or focus is on the ring, while the tab is hidden and while the section is scrolled out of view.
+**When to use**
 
-Tiles are buttons with a pressed state, the arrow keys turn the ring, the tag is a live region and the cart button names the flavour it adds. Reduced motion turns every change into a cut.
+- A product hero for one item with several flavours or colourways
+- A launch page where the visitor picks a flavour and adds it to a cart
+
+**When not to use**
+
+- A generic slider of unrelated slides: use [Carousel](https://avaraui.com/docs/reactjs/carousel)
+- A full product page with sizes and a gallery: use [Product Details](https://avaraui.com/docs/reactjs/product-details)
+
+**Agent notes**
+
+- Import `{ FlavourCarousel }` from `@/components/custom/blocks/FlavourCarouselBlock`. `flavours` (`Flavour[]`) is required.
+- Every `product` picture must be the same photo with identical crop geometry, or the cup appears to jump. The powder is a separate transparent cutout.
+- Leave `onAdd` out to hide the cart button. `onChange` reports the active flavour.
 
 ## Props Reference
 
@@ -121,6 +131,32 @@ Tiles are buttons with a pressed state, the arrow keys turn the ring, the tag is
 | `background` | `string` | `"#3b4726"` | The drawn ground when there is no backdrop. |
 | `mound` | `[string, string]` | `["#7a9550", "#465b2b"]` | The drawn powder mound, light and dark. |
 | `paper` | `string` | `"#f4f1e7"` | The cream of the tiles (light mode), the price pill and the cart. |
+
+## Works with other components
+
+- Follow it with [Product Details](https://avaraui.com/docs/reactjs/product-details) for the full product page.
+- Use [Cart](https://avaraui.com/docs/reactjs/cart) behind the `onAdd` button.
+- For a plain image slider, use [Carousel](https://avaraui.com/docs/reactjs/carousel).
+
+## Preparing the pictures
+
+The trick that makes the cup look untouched is that every `product` picture is the same photograph with different contents, cut with identical geometry. If your renders come as one sheet, cut every cell with the same crop box rather than trimming each to its own edges — a shift of even a few pixels reads as the cup jumping. The powder is a separate cutout with a transparent background and its peak at the horizontal centre, so it can stand in front of the cup over a plain backdrop; keep the backdrop free of powder or the two will fight. Transparent WebP keeps each picture under 150 KB.
+
+## How do I stop autoplay?
+
+Set `interval={0}`. Otherwise it also pauses while the pointer or focus is on the ring, while the tab is hidden and while the section is scrolled out of view.
+
+## Can I use it with the keyboard?
+
+Yes. The tiles are buttons with a pressed state, and the arrow keys turn the ring. The tag is a live region and the cart button names the flavour it adds.
+
+## How do I show the cart button?
+
+Pass `onAdd`. It receives the flavour and its index. Without it the button is hidden; `addLabel` changes its text.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

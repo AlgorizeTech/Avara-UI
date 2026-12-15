@@ -5,7 +5,7 @@ export const error: PageVariants = {
   intro:
     "Error page sections for root application error boundaries, Next.js error.tsx, and system failure screens.",
   gotchas: [
-    "Install `error` once; choose between the cyberpunk terminal, modern orbital pulse, service pipeline topology, quantum glitch bento HUD, and prismatic aurora glass via `variant`.",
+    "Each design is its own item (`error-terminal`, `error-modern-radar`, `error-service-pipeline`, `error-quantum-glitch`, `error-prismatic-glass`): install only the one the user picks. The old `error` item with `variant` still works but installs all five.",
   ],
   variants: [
     {
@@ -16,7 +16,7 @@ export const error: PageVariants = {
       bestFor: ["developer platforms, cyber/tech apps, and root error boundaries needing technical telemetry"],
       avoidIf: ["you want a soft, minimalist, or non-technical presentation"],
       traits: ["terminal chrome", "stacktrace console", "incident hash copy"],
-      item: "error",
+      item: "error-terminal",
       demo: "error",
       example: "Cyberpunk Terminal Section",
     },
@@ -28,11 +28,10 @@ export const error: PageVariants = {
       bestFor: ["cutting-edge developer tools, AI platforms, cloud infrastructure, and cyber-tech applications"],
       avoidIf: ["you prefer an orbital circular radar or simple terminal console"],
       traits: ["chromatic glitch typography", "system vitals telemetry", "memory hex dump", "bento HUD layout"],
-      item: "error",
+      item: "error-quantum-glitch",
       demo: "error",
       example: "Quantum Glitch Bento HUD",
       props: { variant: "quantum-glitch" },
-      setProps: { variant: "quantum-glitch" },
     },
     {
       id: "modern-animated",
@@ -42,11 +41,10 @@ export const error: PageVariants = {
       bestFor: ["SaaS platforms, modern web apps, and polished production error boundaries"],
       avoidIf: ["you prefer dense terminal console output over clean visual aesthetics"],
       traits: ["animated orbital rings", "conic radar sweep", "micro-service monitors", "expandable trace drawer"],
-      item: "error",
+      item: "error-modern-radar",
       demo: "error",
       example: "Modern Animated Orbital Pulse",
       props: { variant: "modern-animated" },
-      setProps: { variant: "modern-animated" },
     },
     {
       id: "service-pipeline",
@@ -56,11 +54,10 @@ export const error: PageVariants = {
       bestFor: ["cloud platforms, API services, microservices architecture, and DevOps developer portals"],
       avoidIf: ["you prefer a dense terminal console or circular radar over topology flows"],
       traits: ["animated topology flow", "heartbeat flatline", "remediation playbook", "pipeline telemetry"],
-      item: "error",
+      item: "error-service-pipeline",
       demo: "error",
       example: "Service Pipeline Topology",
       props: { variant: "service-pipeline" },
-      setProps: { variant: "service-pipeline" },
     },
     {
       id: "prismatic-glass",
@@ -70,11 +67,10 @@ export const error: PageVariants = {
       bestFor: ["modern SaaS, design-led web apps, AI studios, and consumer platforms needing an elegant aesthetic"],
       avoidIf: ["you prefer dense terminal code blocks or raw cyberpunk command lines"],
       traits: ["prismatic halo spin", "floating diamond glass", "liquid aurora glow", "gradient code typography"],
-      item: "error",
+      item: "error-prismatic-glass",
       demo: "error",
       example: "Prismatic Aurora Glass",
       props: { variant: "prismatic-glass" },
-      setProps: { variant: "prismatic-glass" },
     },
   ],
 };

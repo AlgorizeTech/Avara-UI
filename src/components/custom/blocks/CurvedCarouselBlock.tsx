@@ -14,10 +14,15 @@ export interface CurvedCarouselCard {
   image: string;
 }
 
-export type CurvedCarouselVariant = "arc-sweep" | "infinite-marquee";
+export type CurvedCarouselLayout = "arc-sweep" | "infinite-marquee";
+/** @deprecated The values are a `layout`; this name stays for one release. */
+export type CurvedCarouselVariant = CurvedCarouselLayout;
 
 export interface CurvedCarouselProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: CurvedCarouselVariant;
+  /** `arc-sweep` rocks the cards around a wheel; `infinite-marquee` scrolls a straight row. Default `"arc-sweep"`. */
+  layout?: CurvedCarouselLayout;
+  /** @deprecated Use `layout`. */
+  variant?: CurvedCarouselLayout;
   autoPlay?: boolean;
   speed?: number;
   color?: string;
@@ -173,7 +178,8 @@ const CAROUSEL_ITEMS: CurvedCarouselCard[] = [
 ];
 
 export function CurvedCarousel({
-  variant = "arc-sweep",
+  layout: layoutProp,
+  variant,
   autoPlay = true,
   speed = 1,
   color = "primary",
@@ -181,6 +187,7 @@ export function CurvedCarousel({
   className,
   ...props
 }: CurvedCarouselProps) {
+  const layout = layoutProp ?? variant ?? "arc-sweep";
   const carouselItems = items || CAROUSEL_ITEMS;
   const rootRef = useRef<HTMLDivElement>(null);
   useBlurReveal(rootRef);
@@ -263,7 +270,7 @@ export function CurvedCarousel({
   const activeColorStyle = { "--glow": accent } as React.CSSProperties;
   const CARD_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_36px_-18px_var(--glow)]";
 
-  if (variant === "infinite-marquee") {
+  if (layout === "infinite-marquee") {
     // 100% Constant Linear Speed Marquee Track with Strict 12px Card Spacing
     const cardWidth = isMobile ? 140 : isTablet ? 195 : 245;
     const gap = 12;

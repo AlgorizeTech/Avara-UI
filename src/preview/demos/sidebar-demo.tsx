@@ -2,7 +2,6 @@
 
 import {
   CategorizedSidebar,
-  CurvedWaveSidebar,
   MobileSidebarTrigger,
   Sidebar,
   SidebarBrand,
@@ -13,8 +12,11 @@ import {
   SidebarItem,
   SidebarProvider,
   SidebarTrigger,
-  type WaveSidebarItem,
 } from "@/components/custom/blocks/SidebarBlock";
+import {
+  CurvedWaveSidebar,
+  type WaveSidebarItem,
+} from "@/components/custom/blocks/SidebarCurvedWaveBlock";
 import { cn } from "@/lib/utils";
 import {
   BarChart3,

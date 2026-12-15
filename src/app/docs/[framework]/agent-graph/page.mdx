@@ -16,6 +16,7 @@ export const usageAgentGraphShaded = `import {
   AgentGraph,
   type AgentGraphNode,
 } from "@/components/custom/blocks/AgentGraphBlock";
+import { ENGINEERING_SCRIPT } from "@/components/custom/blocks/agent-graph-script";
 
 const agentTree: AgentGraphNode = {
   id: "lead",
@@ -151,13 +152,14 @@ const agentTree: AgentGraphNode = {
 
 // Default look with tiered shaded backdrop
 export default function ShadedAgentWorkflowGraph() {
-  return <AgentGraph data={agentTree} variant="tree" shade={true} />;
+  return <AgentGraph data={agentTree} script={ENGINEERING_SCRIPT} shade={true} />;
 }`;
 
 export const usageAgentGraphFlat = `import {
   AgentGraph,
   type AgentGraphNode,
 } from "@/components/custom/blocks/AgentGraphBlock";
+import { ENGINEERING_SCRIPT } from "@/components/custom/blocks/agent-graph-script";
 
 const agentTree: AgentGraphNode = {
   id: "lead",
@@ -293,13 +295,14 @@ const agentTree: AgentGraphNode = {
 
 // Clean flat card look without outer shade
 export default function FlatAgentWorkflowGraph() {
-  return <AgentGraph data={agentTree} variant="tree" shade={false} />;
+  return <AgentGraph data={agentTree} script={ENGINEERING_SCRIPT} shade={false} />;
 }`;
 
 export const usageAgentGraphEditorial = `import {
   AgentGraph,
   type AgentGraphNode,
 } from "@/components/custom/blocks/AgentGraphBlock";
+import { EDITORIAL_SCRIPT } from "@/components/custom/blocks/agent-graph-script";
 
 const editorialTree: AgentGraphNode = {
   id: "editor",
@@ -384,7 +387,7 @@ const editorialTree: AgentGraphNode = {
 
 // Two-column editorial workflow (also supports shade={false})
 export default function EditorialAgentWorkflowGraph() {
-  return <AgentGraph data={editorialTree} variant="editorial" shade={true} />;
+  return <AgentGraph data={editorialTree} script={EDITORIAL_SCRIPT} shade={true} />;
 }`;
 
 <ExampleShowcase headingLevel={2}
@@ -396,12 +399,12 @@ export default function EditorialAgentWorkflowGraph() {
     {
       title: "Shaded Tree (Default)",
       ground: "stone",
-      description: "Tree variant featuring layered bevel card borders with shaded background and tinted tool/handoff footers.",
+      description: "Three-column tree featuring layered bevel card borders with shaded background and tinted tool/handoff footers.",
       propNotes: [
         {
-          prop: "variant",
-          value: "\"tree\"",
-          effect: "renders the hierarchical multi-agent tree layout (default).",
+          prop: "script",
+          value: "{ENGINEERING_SCRIPT}",
+          effect: "plays the shipped engineering-crew loop. Without a `script` the graph is static.",
         },
         {
           prop: "shade",
@@ -421,12 +424,12 @@ export default function EditorialAgentWorkflowGraph() {
       id: "flat-no-shade",
       title: "Flat Tree (No Shade)",
       ground: "stone",
-      description: "Pass `shade={false}` to the `tree` variant to remove the outer shaded backdrop and render clean single-surface cards.",
+      description: "Pass `shade={false}` to remove the outer shaded backdrop and render clean single-surface cards.",
       propNotes: [
         {
-          prop: "variant",
-          value: "\"tree\"",
-          effect: "renders the hierarchical multi-agent tree layout.",
+          prop: "script",
+          value: "{ENGINEERING_SCRIPT}",
+          effect: "plays the shipped engineering-crew loop.",
         },
         {
           prop: "shade",
@@ -442,17 +445,17 @@ export default function EditorialAgentWorkflowGraph() {
       id: "editorial-crew",
       title: "Editorial (2-Column)",
       ground: "stone",
-      description: "Two-column editorial workflow variant (`variant=\"editorial\"`) with shaded cards by default; pass `shade={false}` for a flat look.",
+      description: "Two-column editorial workflow with shaded cards by default; pass `shade={false}` for a flat look.",
       propNotes: [
         {
-          prop: "variant",
-          value: "\"editorial\"",
-          effect: "renders the 2-column editorial launch workflow (Researcher & Writer with Fact checker / SEO sub-agents).",
+          prop: "script",
+          value: "{EDITORIAL_SCRIPT}",
+          effect: "plays the shipped newsroom loop for this two-column tree.",
         },
         {
           prop: "shade",
           value: "{true}",
-          effect: "supports both `true` (default) and `false` just like the tree variant.",
+          effect: "supports both `true` (default) and `false`.",
         },
       ],
       props: { variant: "editorial", shade: true },
@@ -487,8 +490,8 @@ export default function EditorialAgentWorkflowGraph() {
 **Agent notes**
 
 - Pass one root `AgentGraphNode` as `data`. Required node fields are `id`, `name`, `status`, `message`, `tokensUsed`, `tokensMax` and `color`; `children` nests workers and sub-agents.
-- `variant` is `"tree"` or `"editorial"` and only picks which built-in simulation runs. `shade` (boolean) switches layered cards for flat ones. The column layout follows how many children the root has.
-- With `liveAnimation` on (the default), nodes whose `id` matches the sample ids (`lead`, `researcher`, `web-search`, `coder`, `linter`, `test-runner`, `reviewer`, `docs-writer`, `editor`, `writer`, `fact-checker`, `seo`) get their status, tokens and message overwritten by the simulation, even with `liveAnimation={false}`. Give your own nodes different ids.
+- `script` is the live animation as data (`AgentScript`, see `agent-graph-script.ts`); `ENGINEERING_SCRIPT` and `EDITORIAL_SCRIPT` are the two shipped examples. `variant` is deprecated and only picks one of them when `script` is missing. `shade` (boolean) switches layered cards for flat ones. The column layout follows how many children the root has.
+- `liveAnimation` plays `script` in a loop and does nothing without one. A script is keyed by your node `id` values: a step lists each agent's status, tokens and message, plus the beam between two agents. Ids that are not in a step keep your `data`.
 - The token bar turns orange at 80% of `tokensMax` and red at 95%.
 - The popover buttons (Message, Pause, Stop, Resume, Approve, Decline) change local display state only; there are no callback props.
 
@@ -514,10 +517,16 @@ export default function EditorialAgentWorkflowGraph() {
         <td>Root orchestrator node containing nested <code>children</code> for workers and sub-agents.</td>
       </tr>
       <tr>
+        <td><code>script</code></td>
+        <td><code>AgentScript</code></td>
+        <td><code>undefined</code></td>
+        <td>The live animation: <code>initial</code> states, <code>steps</code> (<code>delay</code>, <code>beam</code>, <code>update</code>) and optional <code>approved</code> texts, keyed by node <code>id</code>. Start from <code>ENGINEERING_SCRIPT</code> or <code>EDITORIAL_SCRIPT</code>. The column count comes from the number of root children.</td>
+      </tr>
+      <tr>
         <td><code>variant</code></td>
         <td><code>"tree" | "editorial"</code></td>
-        <td><code>"tree"</code></td>
-        <td>Picks which built-in live simulation runs (engineering tree or editorial crew). The column count comes from the number of root children.</td>
+        <td><code>undefined</code></td>
+        <td>Deprecated. Only selects <code>ENGINEERING_SCRIPT</code> (<code>"tree"</code>) or <code>EDITORIAL_SCRIPT</code> (<code>"editorial"</code>) when no <code>script</code> is passed.</td>
       </tr>
       <tr>
         <td><code>animateIn</code></td>
@@ -535,7 +544,7 @@ export default function EditorialAgentWorkflowGraph() {
         <td><code>liveAnimation</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Plays the scripted handoff loop. It only drives nodes that use the sample ids, and stops when <code>false</code>.</td>
+        <td>Plays <code>script</code> in a loop. Does nothing without a script; <code>false</code> stops it.</td>
       </tr>
       <tr>
         <td>Other props</td>
@@ -678,11 +687,11 @@ The meter compares `tokensUsed` with `tokensMax`. From 80% the bar turns orange 
 
 ## Why do my AgentGraph statuses keep changing by themselves?
 
-`liveAnimation` defaults to `true` and runs a scripted loop that rewrites status, tokens and message for nodes using the sample ids such as `lead`, `researcher` or `editor`. Use your own `id` values, and set `liveAnimation={false}` to stop the loop. Nodes with other ids always show your data.
+A `script` is playing. It rewrites status, tokens and message for the node ids it lists, in a loop. Remove the `script` prop (or set `liveAnimation={false}`) to stop it. Without a script the graph shows your `data` as it is.
 
-## What is the difference between the tree and editorial variants of AgentGraph?
+## How do I animate my own agents in AgentGraph?
 
-Very little in layout. `variant` only chooses which built-in simulation plays: `"tree"` runs the engineering crew script and `"editorial"` runs the launch-post script. The columns come from how many `children` the root has, and `shade` handles layered versus flat cards.
+Pass a `script`: `{ initial, steps }`, where each step has a `delay`, an optional `beam` `{ from, to }` and an `update(prev)` that returns the new state of each agent by `id`. Copy `ENGINEERING_SCRIPT` or `EDITORIAL_SCRIPT` from `agent-graph-script.ts` and change the ids and text. The old `variant` prop only picks one of those two.
 
 ## Do the AgentGraph popover buttons call my code?
 
