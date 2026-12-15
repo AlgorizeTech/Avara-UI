@@ -1,14 +1,13 @@
 "use client";
 
 import type React from "react";
-import {
-  FluidGlassSlider,
-  HeroCarousel,
-  ImageCarousel,
-  RadialCarousel,
-} from "@/components/custom/carousel";
+import { CarouselHero } from "@/components/custom/blocks/CarouselHeroBlock";
+import { FluidGlassSlider } from "@/components/custom/blocks/FluidGlassSliderBlock";
+import { ImageCarousel } from "@/components/custom/blocks/ImageCarouselBlock";
+import { RadialCarousel } from "@/components/custom/blocks/RadialCarouselBlock";
+import { ThumbnailCarousel } from "@/components/custom/blocks/ThumbnailCarouselBlock";
 
-type CarouselType = "image" | "hero" | "fluid" | "radial";
+type CarouselType = "image" | "hero" | "fluid" | "radial" | "thumbnails";
 
 const sampleImages = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
@@ -47,7 +46,13 @@ export default function CarouselDemo({
         </Stage>
       )}
 
-      {carouselType === "hero" && <HeroCarousel slides={sampleSlides} autoPlay={true} />}
+      {carouselType === "hero" && <CarouselHero slides={sampleSlides} autoPlay={true} />}
+
+      {carouselType === "thumbnails" && (
+        <Stage>
+          <ThumbnailCarousel items={sampleSlides} />
+        </Stage>
+      )}
 
       {carouselType === "fluid" && <FluidGlassSlider className="w-full" />}
 

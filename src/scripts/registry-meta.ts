@@ -1880,9 +1880,45 @@ export const META: Record<string, ItemMeta> = {
   },
   carousel: {
     description:
-      "Five carousels in one file: a plain image slider, a hero with a thumbnail queue, a thumbnail-rail gallery, a 3D radial wheel and a fluid glass slider, chosen with the `variant` prop. Reach for it for product shots, galleries and landing-page heroes.",
+      "Deprecated: the original all-in-one carousel file. It re-exports the five slider items (image-carousel, carousel-hero, thumbnail-carousel, radial-carousel, fluid-glass-slider) and keeps the default `Carousel` with its `variant` prop working for one release. Install the one you use instead.",
     categories: ["media", "navigation"],
-    docs: "Named exports: ImageCarousel, HeroCarousel, CustomCarousel, RadialCarousel, FanCarousel, FluidGlassSlider, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass). Slide data differs by look: `images` for image, `slides` for hero and glass, `items` for thumbnails and radial. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Surfaces use a soft shadow, controls are animated icons and content blurs in as slides change.",
+    docs: "Named exports: ImageCarousel, HeroCarousel (now CarouselHero in carousel-hero), CustomCarousel (now ThumbnailCarousel in thumbnail-carousel), RadialCarousel, FanCarousel, FluidGlassSlider and their types, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass | fluid). Import the per-design files in new code.",
+  },
+  "image-carousel": {
+    description:
+      "A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: ImageCarousel and the ImageCarouselProps type. `images` is a flat array of URL strings (or Next.js StaticImageData with `imageComponent`); `autoPlay` (off by default) advances every `autoPlayInterval` ms (3000); `showArrows` and `showDots` are on by default; `rootClassName` replaces the default root classes, height included. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Shares ui/carousel-kit and ui-animated-icons, which install with it.",
+  },
+  "carousel-hero": {
+    description:
+      "A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: CarouselHero, CarouselHeroProps, CarouselHeroSlide (also exported as HeroCarousel, HeroCarouselProps and HeroSlide from the deprecated carousel item). `slides` is { img, title?, des? }[]; `autoPlay` (off by default) uses `autoPlayInterval` (3000); `rootClassName`, `textContainerClassName`, `titleClassName` and `descriptionClassName` restyle it. The image is a CSS background, so give URL strings. Not the same as hero-carousel, the photo hero with a card queue. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "thumbnail-carousel": {
+    description:
+      "One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: ThumbnailCarousel, ThumbnailCarouselProps, ThumbnailCarouselItem (also exported as CustomCarousel, CustomCarouselProps and CustomItem from the deprecated carousel item). `items` is { img, title?, des? }[] (not `images`); `imageButtonPosition` is bottom (default) | left | right; autoplay is on by default every `interval` ms (5000), `autoPlay={false}` turns it off. The main image is a CSS background, so give URL strings. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "radial-carousel": {
+    description:
+      "Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: RadialCarousel, FanCarousel and the RadialCarouselProps, RadialCarouselItem, FanCarouselProps and FanCarouselItem types. `items` is { title, category, rating, img, price? }[]; `stepAngle` sets the rotation between cards (default 360 / items.length); `autoPlay` (off) uses `autoPlayInterval` (3500). FanCarousel takes the same props and lays the cards in a fan. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "fluid-glass-slider": {
+    description:
+      "A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: FluidGlassSlider, FluidGlassSliderProps, FluidGlassSlide. `slides` is { id, image, title, subtitle }[] (it has sample slides by default); `className` sizes it. Autoplay is fixed at 5000 ms and the previous and next buttons disable at the ends. CSS and the Web Animations API only; installs ui-animated-icons.",
+  },
+  "ui-carousel-kit": {
+    description:
+      "The surface constants, the sliding dot rail, the cross-fading backdrop and the active-item measuring hook shared by the image, hero, thumbnail, radial and fluid glass carousels. Installs with them; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: the carousel items import it. Exports SOFT, SURFACE_SHADOW, TRAY_SHADOW, RAISED_SHADOW, TRAY, FOCUS, ROUND_BUTTON, PILL_SLIDE, the ImgSrc type and srcOf, useActiveBox, DotRail and Backdrop.",
   },
   "carousel-3d": {
     description:
@@ -1912,7 +1948,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
     categories: ["media", "marketing"],
-    docs: "Named exports: CurvedCarousel, CurvedCarouselCard. `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content.",
+    docs: "Named exports: CurvedCarousel, CurvedCarouselCard. `layout` is arc-sweep (default) | infinite-marquee (`variant` is the deprecated old name). `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content.",
   },
   dock: {
     description:

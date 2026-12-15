@@ -179,7 +179,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Carousel",
         slug: "carousel",
-        keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel"],
+        keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel", "image carousel", "thumbnail carousel", "hero carousel", "fan carousel", "fluid glass slider", "glass slider", "image slider"],
       },
       { label: "Cart", slug: "cart" },
       {

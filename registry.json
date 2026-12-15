@@ -1611,36 +1611,34 @@
       "type": "registry:component",
       "title": "Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This item holds 4 of them as looks of one component (radial, glass, image, hero). Skip the question if the user already named one. Five carousels in one file: a plain image slider, a hero with a thumbnail queue, a thumbnail-rail gallery, a 3D radial wheel and a fluid glass slider, chosen with the `variant` prop. Reach for it for product shots, galleries and landing-page heroes.",
+      "description": "Deprecated: the original all-in-one carousel file. It re-exports the five slider items (image-carousel, carousel-hero, thumbnail-carousel, radial-carousel, fluid-glass-slider) and keeps the default `Carousel` with its `variant` prop working for one release. Install the one you use instead.",
       "categories": [
         "media",
         "navigation"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/carousel-hero.json",
+        "https://avaraui.com/r/fluid-glass-slider.json",
+        "https://avaraui.com/r/image-carousel.json",
+        "https://avaraui.com/r/radial-carousel.json",
+        "https://avaraui.com/r/thumbnail-carousel.json"
       ],
       "files": [
         {
           "path": "src/components/custom/carousel.tsx",
           "type": "registry:component",
           "target": "components/custom/carousel.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ImageCarousel, HeroCarousel, CustomCarousel, RadialCarousel, FanCarousel, FluidGlassSlider, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass). Slide data differs by look: `images` for image, `slides` for hero and glass, `items` for thumbnails and radial. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Surfaces use a soft shadow, controls are animated icons and content blurs in as slides change."
+      "docs": "Named exports: ImageCarousel, HeroCarousel (now CarouselHero in carousel-hero), CustomCarousel (now ThumbnailCarousel in thumbnail-carousel), RadialCarousel, FanCarousel, FluidGlassSlider and their types, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass | fluid). Import the per-design files in new code."
     },
     {
       "name": "carousel-3d",
       "type": "registry:component",
       "title": "Carousel 3D",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
       "categories": [
         "media",
         "marketing"
@@ -1681,7 +1679,7 @@
       "type": "registry:component",
       "title": "Carousel 3D (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
       "categories": [
         "media",
         "marketing"
@@ -1706,6 +1704,34 @@
         }
       ],
       "docs": "Motion build of `carousel-3d` — same props, markup and install path; install one or the other. Named exports: ThreeDCarousel, CarouselItem. `items` take { id, title, category, image, description? }. `autoPlay` with `autoPlayInterval` advances it; dragging pauses. Renders a plain <img>, so it works outside Next.js."
+    },
+    {
+      "name": "carousel-hero",
+      "type": "registry:component",
+      "title": "Carousel Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+      "categories": [
+        "media",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-carousel-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CarouselHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CarouselHeroBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: CarouselHero, CarouselHeroProps, CarouselHeroSlide (also exported as HeroCarousel, HeroCarouselProps and HeroSlide from the deprecated carousel item). `slides` is { img, title?, des? }[]; `autoPlay` (off by default) uses `autoPlayInterval` (3000); `rootClassName`, `textContainerClassName`, `titleClassName` and `descriptionClassName` restyle it. The image is a CSS background, so give URL strings. Not the same as hero-carousel, the photo hero with a card queue. Shares ui/carousel-kit and ui-animated-icons."
     },
     {
       "name": "cart",
@@ -1745,7 +1771,7 @@
       "type": "registry:component",
       "title": "Cascade Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
       "categories": [
         "media",
         "marketing"
@@ -2546,7 +2572,7 @@
       "type": "registry:component",
       "title": "Curved Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This item holds 2 of them as looks of one component (arc-sweep, infinite-marquee). Skip the question if the user already named one. A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This item holds 2 of them as looks of one component (arc-sweep, infinite-marquee). Skip the question if the user already named one. A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
       "categories": [
         "media",
         "marketing"
@@ -2567,7 +2593,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: CurvedCarousel, CurvedCarouselCard. `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content."
+      "docs": "Named exports: CurvedCarousel, CurvedCarouselCard. `layout` is arc-sweep (default) | infinite-marquee (`variant` is the deprecated old name). `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content."
     },
     {
       "name": "dashboard",
@@ -3695,6 +3721,36 @@
       "docs": "Named exports: Flowchart, FlowCanvas, FlowNode, FlowConnection, useFlowchart. Nodes declare `connectedPaths`; setting the active path highlights every node and connection on it. Positions are authored by you — there is no auto-layout. `layout=\"fluid\"` drops the fixed canvas so connections can be drawn over your own layout; `FlowConnection` takes `dashed`, `flowDash`, `glow` and `drawDuration`."
     },
     {
+      "name": "fluid-glass-slider",
+      "type": "registry:component",
+      "title": "Fluid Glass Slider",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+      "categories": [
+        "media",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-carousel-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FluidGlassSliderBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FluidGlassSliderBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: FluidGlassSlider, FluidGlassSliderProps, FluidGlassSlide. `slides` is { id, image, title, subtitle }[] (it has sample slides by default); `className` sizes it. Autoplay is fixed at 5000 ms and the previous and next buttons disable at the ends. CSS and the Web Animations API only; installs ui-animated-icons."
+    },
+    {
       "name": "folder",
       "type": "registry:component",
       "title": "Folder",
@@ -4358,7 +4414,7 @@
       "type": "registry:component",
       "title": "Honeycomb Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
       "categories": [
         "media",
         "marketing"
@@ -4517,6 +4573,35 @@
         }
       ],
       "docs": "Named exports include GoogleIcon, GitHubIcon, AppleIcon, MicrosoftIcon, SlackIcon, LinkedInIcon, TwitterIcon, FacebookIcon, EmailIcon. Inline SVG with no runtime dependency — not even `cn` — so this item installs standalone. Size via className; brand marks keep their own colours."
+    },
+    {
+      "name": "image-carousel",
+      "type": "registry:component",
+      "title": "Image Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+      "categories": [
+        "media",
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-carousel-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ImageCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ImageCarouselBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: ImageCarousel and the ImageCarouselProps type. `images` is a flat array of URL strings (or Next.js StaticImageData with `imageComponent`); `autoPlay` (off by default) advances every `autoPlayInterval` ms (3000); `showArrows` and `showDots` are on by default; `rootClassName` replaces the default root classes, height included. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Shares ui/carousel-kit and ui-animated-icons, which install with it."
     },
     {
       "name": "image-compare",
@@ -6058,7 +6143,7 @@
       "type": "registry:component",
       "title": "Orbit Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
       "categories": [
         "media",
         "marketing"
@@ -7208,6 +7293,35 @@
         }
       ],
       "docs": "Named exports: RadarChart and the RadarChartProps, ChartSeries and ChartColor types. Pass `labels` (the axes) and `series` ({ id?, label, values[] }, one tab each, the last opens first); `baseline` is a series drawn dashed, and axes where a version falls behind it are flagged. `color`, `title` and `caption` are optional. It draws its own card."
+    },
+    {
+      "name": "radial-carousel",
+      "type": "registry:component",
+      "title": "Radial Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+      "categories": [
+        "media",
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-carousel-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RadialCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RadialCarouselBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: RadialCarousel, FanCarousel and the RadialCarouselProps, RadialCarouselItem, FanCarouselProps and FanCarouselItem types. `items` is { title, category, rating, img, price? }[]; `stepAngle` sets the rotation between cards (default 360 / items.length); `autoPlay` (off) uses `autoPlayInterval` (3500). FanCarousel takes the same props and lays the cards in a fan. Shares ui/carousel-kit and ui-animated-icons."
     },
     {
       "name": "radial-orbit",
@@ -8454,7 +8568,7 @@
       "type": "registry:component",
       "title": "Squircle Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
       "categories": [
         "media",
         "scroll"
@@ -8971,6 +9085,34 @@
         }
       ],
       "docs": "Named exports: ThemeSwitcher (the dispatcher) and the five switchers it picks from, ThemeSwitcherIcon, ThemeSwitcherPill, ThemeSwitcherDropdown, ThemeSwitcherDayNight and ThemeSwitcherCards, for importing one directly. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme."
+    },
+    {
+      "name": "thumbnail-carousel",
+      "type": "registry:component",
+      "title": "Thumbnail Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+      "categories": [
+        "media",
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-carousel-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ThumbnailCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ThumbnailCarouselBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: ThumbnailCarousel, ThumbnailCarouselProps, ThumbnailCarouselItem (also exported as CustomCarousel, CustomCarouselProps and CustomItem from the deprecated carousel item). `items` is { img, title?, des? }[] (not `images`); `imageButtonPosition` is bottom (default) | left | right; autoplay is on by default every `interval` ms (5000), `autoPlay={false}` turns it off. The main image is a CSS background, so give URL strings. Shares ui/carousel-kit and ui-animated-icons."
     },
     {
       "name": "tilted-card",
@@ -9854,6 +9996,28 @@
         }
       ],
       "docs": "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type."
+    },
+    {
+      "name": "ui-carousel-kit",
+      "type": "registry:ui",
+      "title": "UI Carousel Kit",
+      "author": "AlgorizeTech",
+      "description": "The surface constants, the sliding dot rail, the cross-fading backdrop and the active-item measuring hook shared by the image, hero, thumbnail, radial and fluid glass carousels. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/carousel-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/carousel-kit.tsx"
+        }
+      ],
+      "docs": "Not used on its own: the carousel items import it. Exports SOFT, SURFACE_SHADOW, TRAY_SHADOW, RAISED_SHADOW, TRAY, FOCUS, ROUND_BUTTON, PILL_SLIDE, the ImgSrc type and srcOf, useActiveBox, DotRail and Backdrop."
     },
     {
       "name": "ui-chart-kit",

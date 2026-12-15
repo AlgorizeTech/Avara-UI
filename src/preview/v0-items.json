@@ -243,7 +243,8 @@
     "radial-carousel": "Carousel — Radial carousel",
     "fluid-glass-slider": "Carousel — Fluid glass slider",
     "image-carousel": "Carousel — Image carousel",
-    "hero-carousel": "Carousel — Hero carousel"
+    "hero-carousel": "Carousel — Hero carousel",
+    "thumbnail-carousel": "Carousel — Thumbnail carousel"
   },
   "carousel-3d": {
     "3d-carousel": "Carousel 3D — 3D carousel"
