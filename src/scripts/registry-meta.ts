@@ -1152,7 +1152,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A hierarchical multi-agent orchestration tree showing live status pills, token budgets, tool integrations, and handoff trails.",
     categories: ["data-display"],
-    docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
+    docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. The live animation is data: pass `script` (an AgentScript: `initial`, `steps` of { delay, beam, update }, `approved`) from agent-graph-script.ts, which exports ENGINEERING_SCRIPT and EDITORIAL_SCRIPT; without a script the graph is static and `liveAnimation` does nothing. `variant` is deprecated and only selects one of the two scripts. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
   },
   footer: {
     description:
