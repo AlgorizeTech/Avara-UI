@@ -410,6 +410,10 @@ const rawNavigation: NavigationItem[] = [
         label: "Secure Envelope",
         slug: "secure-envelope", badge: "Updated", updatedOn: "2026-12-09",
         keywords: [
+          "voucher envelope",
+          "folder envelope",
+          "smart card envelope",
+          "train ticket",
           "secure envelope",
           "envelope",
           "confidential folder",

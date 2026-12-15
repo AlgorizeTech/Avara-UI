@@ -1,9 +1,9 @@
 import type { PageVariants } from "./types";
 
 /**
- * Secure Envelope: 5 ready-made designs of one registry item (`secure-envelope`),
- * each its own component (`VoucherEnvelope`, `FolderEnvelope`, ...) and picked in
- * the demo with `preset`. `interactionMode` (step-flip or auto-flip) is how the
+ * Secure Envelope: 5 ready-made designs, each its own registry item
+ * (`voucher-envelope`, `folder-envelope`, ...) and component, plus the `envelope`
+ * core for a custom look. The demo picks one with `preset`. `interactionMode` (step-flip or auto-flip) is how the
  * card moves, a behaviour, so it is not a separate variant. Claims come from
  * src/app/docs/[framework]/secure-envelope/page.mdx.
  */
@@ -16,7 +16,7 @@ export const secureEnvelope: PageVariants = {
     { use: "Folder", slug: "folder", reason: "you are showing files or photos in a folder, not a single pass" },
   ],
   gotchas: [
-    "All five are the one `secure-envelope` item: install it once and render the component for the design from the index (`VoucherEnvelope`, `FolderEnvelope`, `SmartCardEnvelope`, `TrainTicketEnvelope`, `BoardingPassEnvelope`). For a new look, compose `Envelope` with its parts.",
+    "Each design is its own item (`voucher-envelope`, `folder-envelope`, `smart-card-envelope`, `train-ticket-envelope`, `boarding-pass-envelope`): install only the one the user picks, and render its component. Every design also installs `envelope`. For a new look, install `envelope` alone and compose `Envelope` with its parts. The old `secure-envelope` item still works but installs all of them.",
     "`interactionMode` is how it moves, not a design: `step-flip` (the default) takes three clicks (slide out, flip, return) and `auto-flip` slides and flips on the first click.",
     "Each design takes its own flat props (for example `holderName` for the smartcard, `passengerName` for the ticket), so pass the fields for the design you picked. The old `SecureEnvelope` with `cardDesign` and `data` is deprecated.",
   ],
@@ -29,11 +29,10 @@ export const secureEnvelope: PageVariants = {
       bestFor: ["a security dossier or classified-file reveal", "a bold, playful hero moment"],
       avoidIf: ["you want a serious payment or ticket look"],
       traits: ["manila folder", "stamp badge", "step-flip", "slide-out card"],
-      item: "secure-envelope",
+      item: "folder-envelope",
       demo: "secure-envelope",
       example: "Confidential dossier folder with a stamped slide-out memo card",
       props: { preset: "folder", interactionMode: "step-flip" },
-      setProps: { preset: "folder" },
     },
     {
       id: "smart-card",
@@ -43,11 +42,10 @@ export const secureEnvelope: PageVariants = {
       bestFor: ["a VIP access pass or digital ID", "a security or fintech product page"],
       avoidIf: ["you want a lighthearted look"],
       traits: ["smartcard", "chip and NFC glyph", "clearance badge", "step-flip"],
-      item: "secure-envelope",
+      item: "smart-card-envelope",
       demo: "secure-envelope",
       example: "Biometric smart ID card in a key-vault sleeve",
       props: { preset: "smart-card", interactionMode: "step-flip" },
-      setProps: { preset: "smart-card" },
     },
     {
       id: "classic-voucher",
@@ -57,7 +55,7 @@ export const secureEnvelope: PageVariants = {
       bestFor: ["a reward or discount voucher", "a membership offer"],
       avoidIf: ["you need passenger or seat details"],
       traits: ["voucher", "auto-flip", "default design"],
-      item: "secure-envelope",
+      item: "voucher-envelope",
       demo: "secure-envelope",
       example: "Reward voucher that slides out and flips to its terms",
       props: { preset: "voucher", interactionMode: "auto-flip" },
@@ -70,11 +68,10 @@ export const secureEnvelope: PageVariants = {
       bestFor: ["travel, event or transport ticketing", "a booking confirmation"],
       avoidIf: ["there is no route, seat or passenger to show"],
       traits: ["ticket", "barcode", "tear-off stub", "step-flip"],
-      item: "secure-envelope",
+      item: "train-ticket-envelope",
       demo: "secure-envelope",
       example: "Rail ticket with route, seat details and a barcode stub",
       props: { preset: "train-ticket", interactionMode: "step-flip" },
-      setProps: { preset: "train-ticket" },
     },
     {
       id: "boarding-pass",
@@ -84,11 +81,23 @@ export const secureEnvelope: PageVariants = {
       bestFor: ["airline or travel booking confirmations", "a VIP lounge or priority-boarding pass"],
       avoidIf: ["there is no route, flight or passenger to show"],
       traits: ["boarding pass", "airport codes", "barcode stub", "step-flip"],
-      item: "secure-envelope",
+      item: "boarding-pass-envelope",
       demo: "secure-envelope",
       example: "Airline boarding pass with route codes and flight details",
       props: { preset: "boarding-pass", interactionMode: "step-flip" },
-      setProps: { preset: "boarding-pass" },
+    },
+    {
+      id: "custom",
+      label: "Build your own",
+      group: "Pass and ticket",
+      summary: "An envelope assembled from the exported parts with your own content, such as an event invitation.",
+      bestFor: ["a pass or invitation none of the five designs fits"],
+      avoidIf: ["one of the five ready-made designs already matches"],
+      traits: ["compose parts", "own content", "no preset fields"],
+      item: "envelope",
+      demo: "secure-envelope",
+      example: "Event invitation built from the envelope parts",
+      props: { preset: "custom" },
     },
   ],
 };

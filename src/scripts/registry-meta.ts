@@ -253,9 +253,57 @@ export const META: Record<string, ItemMeta> = {
   },
   "secure-envelope": {
     description:
-      "An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
+      "Deprecated all-in-one wrapper for the envelope designs. Install voucher-envelope, folder-envelope, smart-card-envelope, train-ticket-envelope or boarding-pass-envelope, or build your own on envelope.",
     categories: ["data-display", "marketing", "actions"],
-    docs: "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated.",
+    docs: "Default and named export: SecureEnvelope (also ConfidentialFolder), which maps `cardDesign` and `data` onto the matching design. It re-exports Envelope and its parts, the five designs, their seal art, aliases and prop types, and therefore installs all of them. Import the per-design files in new code.",
+  },
+  envelope: {
+    title: "Envelope",
+    description:
+      "A tinted sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Compose it from sleeve, card and face parts to reveal a ticket, pass, dossier or invitation.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named exports: Envelope, useEnvelope, the parts EnvelopeSleeve, EnvelopeCard, EnvelopeFront, EnvelopeBack, EnvelopeBadge, EnvelopeEmblem, EnvelopeTitle, EnvelopeBarcode, EnvelopeLabel, EnvelopeStat, EnvelopeStatList, EnvelopeStamp, EnvelopeBand, EnvelopePerforation, EnvelopeLiveDot, and the types. `interactionMode` is step-flip (default, three clicks) or auto-flip; `color`, `fill`, `sleeveTint`, `initialPeek` (capped at 14% of the sleeve), `hoverPeek` (30%) and `cardVariant` (adaptive | ivory) shape it. CSS transforms only; reduced motion skips the movement.",
+  },
+  "voucher-envelope": {
+    title: "Voucher Envelope",
+    description:
+      "A reward voucher in a tinted sleeve with a classified crest. One click slides the card out and flips it to its terms.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: VoucherEnvelope, VOUCHER_DEFAULTS (the sample copy) and the VoucherEnvelopeProps type. Pass fields such as `sleeveTitle`, `frontTitle`, `highlightQuote`, `metrics` ({ label, value }[]), plus any `envelope` prop. Installs envelope and ui-envelope-seal.",
+  },
+  "folder-envelope": {
+    title: "Folder Envelope",
+    description:
+      "A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: FolderEnvelope, FOLDER_DEFAULTS and the FolderEnvelopeProps type. Pass fields such as `idNumber`, `tagline`, `stampBadge`, `dossierNumber`, `metrics`; `color` paints sleeve and card in one colour. Installs envelope and ui-envelope-seal.",
+  },
+  "smart-card-envelope": {
+    title: "Smart Card Envelope",
+    description:
+      "A biometric identity card in a key-vault sleeve, with a chip, an NFC glyph and a clearance badge. Three clicks: open, flip to the signature side, close.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: SmartCardEnvelope, SMART_CARD_DEFAULTS, the circuit, chip and NFC art (CyberNexusSeal, SmartChipGlyph, NfcContactlessGlyph, CyberCircuitWatermark) and the SmartCardEnvelopeProps type. Pass fields such as `holderName`, `roleTitle`, `authLevel`, `securityKey`, `hashSignature`. Installs envelope.",
+  },
+  "train-ticket-envelope": {
+    title: "Train Ticket Envelope",
+    description:
+      "A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: TrainTicketEnvelope, TRAIN_TICKET_DEFAULTS, the Hyperbolt art (HyperboltTrainLogo, TrainWatermark, HyperboltSleeveSeal) and the TrainTicketEnvelopeProps type. Pass fields such as `passengerName`, `routeText` (split at the dash or arrow), `departureTime`, `seatNumber`, `trainNumber`. Installs envelope.",
+  },
+  "boarding-pass-envelope": {
+    title: "Boarding Pass Envelope",
+    description:
+      "An airline boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: BoardingPassEnvelope, BOARDING_PASS_DEFAULTS, the aviation art (AviationRadarSeal, FlightWingsLogo, AirplaneWatermark) and the BoardingPassEnvelopeProps type. Pass fields such as `passengerName`, `flightRoute` (split into two airport codes) or `origin` and `destination`, `flightNumber`, `gate`, `seatNumber`. Installs envelope.",
+  },
+  "ui-envelope-seal": {
+    description:
+      "The classified security crest drawn by the voucher and folder envelope items.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: ClassifiedSeal and OrbitalSpirograph (the same drawing under its old name). Not used on its own.",
   },
   "scroll-split-cards": {
     description:

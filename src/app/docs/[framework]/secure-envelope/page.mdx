@@ -10,7 +10,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 An envelope sleeve with a pass that slides out and flips in 3D. Use one of five ready-made designs, or compose your own from the exported parts.
 
-export const usageVoucher = `import { VoucherEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
+export const usageVoucher = `import { VoucherEnvelope } from "@/components/custom/blocks/VoucherEnvelopeBlock";
 
 export default function VoucherExample() {
   return (
@@ -25,7 +25,7 @@ export default function VoucherExample() {
   );
 }`;
 
-export const usageFolder = `import { FolderEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
+export const usageFolder = `import { FolderEnvelope } from "@/components/custom/blocks/FolderEnvelopeBlock";
 
 export default function ConfidentialFolderExample() {
   return (
@@ -39,7 +39,7 @@ export default function ConfidentialFolderExample() {
   );
 }`;
 
-export const usageSmartCard = `import { SmartCardEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
+export const usageSmartCard = `import { SmartCardEnvelope } from "@/components/custom/blocks/SmartCardEnvelopeBlock";
 
 export default function SmartCardExample() {
   return (
@@ -51,7 +51,7 @@ export default function SmartCardExample() {
   );
 }`;
 
-export const usageTrainTicket = `import { TrainTicketEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
+export const usageTrainTicket = `import { TrainTicketEnvelope } from "@/components/custom/blocks/TrainTicketEnvelopeBlock";
 
 export default function TrainTicketExample() {
   return (
@@ -64,7 +64,7 @@ export default function TrainTicketExample() {
   );
 }`;
 
-export const usageBoardingPass = `import { BoardingPassEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
+export const usageBoardingPass = `import { BoardingPassEnvelope } from "@/components/custom/blocks/BoardingPassEnvelopeBlock";
 
 export default function BoardingPassExample() {
   return (
@@ -93,7 +93,7 @@ export const usageCustom = `import {
   EnvelopeSleeve,
   EnvelopeStatList,
   EnvelopeTitle,
-} from "@/components/custom/blocks/SecureEnvelopeBlock";
+} from "@/components/custom/blocks/EnvelopeBlock";
 import { CalendarDaysIcon, MailCheckIcon } from "@/components/custom/ui/animated-icons";
 
 export default function InviteExample() {
@@ -145,13 +145,11 @@ export default function InviteExample() {
   );
 }`;
 
-export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnvelopeBlock.tsx");
-
 <ExampleShowcase headingLevel={2}
   name="secure-envelope"
   colorControl
   columns={1}
-  installation={<Installation name="secure-envelope" usage="below" />}
+  installation={<Installation name="voucher-envelope" usage="below" />}
   examples={[
     {
       title: "Reward voucher that slides out and flips to its terms",
@@ -174,9 +172,18 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
       },
       ground: "stone",
       usage: usageVoucher,
-      code: envelopeCode,
+      code: extractCode("src/components/custom/blocks/VoucherEnvelopeBlock.tsx"),
       minHeight: 600,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="secure-envelope"
+  colorControl
+  columns={1}
+  installation={<Installation name="folder-envelope" usage="below" />}
+  examples={[
     {
       title: "Confidential dossier folder with a stamped slide-out memo card",
       description: "A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.",
@@ -196,9 +203,18 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
       },
       ground: "stone",
       usage: usageFolder,
-      code: envelopeCode,
+      code: extractCode("src/components/custom/blocks/FolderEnvelopeBlock.tsx"),
       minHeight: 600,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="secure-envelope"
+  colorControl
+  columns={1}
+  installation={<Installation name="smart-card-envelope" usage="below" />}
+  examples={[
     {
       title: "Biometric smart ID card in a key-vault sleeve",
       description: "A biometric identity card in a key-vault sleeve, with a chip, NFC glyph and clearance badge. The back carries the signature strip and key.",
@@ -216,9 +232,18 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
       },
       ground: "stone",
       usage: usageSmartCard,
-      code: envelopeCode,
+      code: extractCode("src/components/custom/blocks/SmartCardEnvelopeBlock.tsx"),
       minHeight: 600,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="secure-envelope"
+  colorControl
+  columns={1}
+  installation={<Installation name="train-ticket-envelope" usage="below" />}
+  examples={[
     {
       title: "Rail ticket with route, seat details and a barcode stub",
       description: "A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.",
@@ -237,9 +262,18 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
       },
       ground: "stone",
       usage: usageTrainTicket,
-      code: envelopeCode,
+      code: extractCode("src/components/custom/blocks/TrainTicketEnvelopeBlock.tsx"),
       minHeight: 600,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="secure-envelope"
+  colorControl
+  columns={1}
+  installation={<Installation name="boarding-pass-envelope" usage="below" />}
+  examples={[
     {
       title: "Airline boarding pass with route codes and flight details",
       description: "A boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.",
@@ -259,9 +293,18 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
       },
       ground: "stone",
       usage: usageBoardingPass,
-      code: envelopeCode,
+      code: extractCode("src/components/custom/blocks/BoardingPassEnvelopeBlock.tsx"),
       minHeight: 600,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="secure-envelope"
+  colorControl
+  columns={1}
+  installation={<Installation name="envelope" usage="below" />}
+  examples={[
     {
       title: "Event invitation built from the envelope parts",
       description: "Build your own: the same sleeve, card and faces as the ready-made designs, assembled from the exported parts with your own content.",
@@ -277,7 +320,7 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
       },
       ground: "stone",
       usage: usageCustom,
-      code: envelopeCode,
+      code: extractCode("src/components/custom/blocks/EnvelopeBlock.tsx"),
       minHeight: 600,
     },
   ]}
@@ -306,8 +349,9 @@ export const envelopeCode = extractCode("src/components/custom/blocks/SecureEnve
 
 **Agent notes**
 
-- Import the design from `@/components/custom/blocks/SecureEnvelopeBlock`: `VoucherEnvelope`, `FolderEnvelope`, `SmartCardEnvelope`, `TrainTicketEnvelope` or `BoardingPassEnvelope`. Ask the user which one they want, and pass that design's own fields as flat props
-- For a new look, compose `Envelope`, `EnvelopeSleeve` and `EnvelopeCard` with the content parts. The old `SecureEnvelope` with `cardDesign` and `data` still works but is deprecated
+- Ask the user which design they want, then install only that item and pass its own fields as flat props: `voucher-envelope` (`VoucherEnvelope`), `folder-envelope` (`FolderEnvelope`), `smart-card-envelope` (`SmartCardEnvelope`), `train-ticket-envelope` (`TrainTicketEnvelope`) or `boarding-pass-envelope` (`BoardingPassEnvelope`). Each is a named export of `@/components/custom/blocks/<Design>EnvelopeBlock`. Every design installs `envelope` too
+- For a new look, install `envelope` and compose `Envelope`, `EnvelopeSleeve` and `EnvelopeCard` with the content parts, imported from `@/components/custom/blocks/EnvelopeBlock`
+- The old `secure-envelope` item and `SecureEnvelope` with `cardDesign` and `data` still work, but they install all five designs. Do not use them in new code
 
 </AgentBrief>
 

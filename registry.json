@@ -889,6 +889,32 @@
       "docs": "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, star-rating, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className."
     },
     {
+      "name": "boarding-pass-envelope",
+      "type": "registry:component",
+      "title": "Boarding Pass Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Boarding pass. Skip the question if the user already named one. An airline boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/BoardingPassEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/BoardingPassEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: BoardingPassEnvelope, BOARDING_PASS_DEFAULTS, the aviation art (AviationRadarSeal, FlightWingsLogo, AirplaneWatermark) and the BoardingPassEnvelopeProps type. Pass fields such as `passengerName`, `flightRoute` (split into two airport codes) or `origin` and `destination`, `flightNumber`, `gate`, `seatNumber`. Installs envelope."
+    },
+    {
       "name": "book-appointment",
       "type": "registry:component",
       "title": "Book Appointment",
@@ -2675,6 +2701,41 @@
       "docs": "Deprecated. Named exports: EmailApp (default) and the old Email, EmailLabel and Attachment types. It renders Mailbox, so install `mailbox` for new work."
     },
     {
+      "name": "envelope",
+      "type": "registry:component",
+      "title": "Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Build your own. Skip the question if the user already named one. A tinted sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Compose it from sleeve, card and face parts to reveal a ticket, pass, dossier or invitation.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/EnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/EnvelopeBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Envelope, useEnvelope, the parts EnvelopeSleeve, EnvelopeCard, EnvelopeFront, EnvelopeBack, EnvelopeBadge, EnvelopeEmblem, EnvelopeTitle, EnvelopeBarcode, EnvelopeLabel, EnvelopeStat, EnvelopeStatList, EnvelopeStamp, EnvelopeBand, EnvelopePerforation, EnvelopeLiveDot, and the types. `interactionMode` is step-flip (default, three clicks) or auto-flip; `color`, `fill`, `sleeveTint`, `initialPeek` (capped at 14% of the sleeve), `hoverPeek` (30%) and `cardVariant` (adaptive | ivory) shape it. CSS transforms only; reduced motion skips the movement."
+    },
+    {
       "name": "error",
       "type": "registry:component",
       "title": "Error",
@@ -3202,6 +3263,36 @@
         }
       ],
       "docs": "Named exports: Folder, SkeletonCard (plus FolderFile / FolderProps types). `files` is { thumb?, name?, progress? }[]; without files, `peek` skeleton cards show. `color` tints body, pocket, icon and cards via OKLCH; `icon` is a lucide component. Hover, tap or focus opens the fan; past five files it pages with arrows or by dragging a card. `interactive` adds drag-and-drop + click-to-browse with `onFiles`, `progress` and `onRemoveFile`. Pulls in `tooltip` for file-name hovers."
+    },
+    {
+      "name": "folder-envelope",
+      "type": "registry:component",
+      "title": "Folder Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Confidential folder. Skip the question if the user already named one. A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-envelope-seal.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FolderEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FolderEnvelopeBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: FolderEnvelope, FOLDER_DEFAULTS and the FolderEnvelopeProps type. Pass fields such as `idNumber`, `tagline`, `stampBadge`, `dossierNumber`, `metrics`; `color` paints sleeve and card in one colour. Installs envelope and ui-envelope-seal."
     },
     {
       "name": "folder-motion",
@@ -6795,7 +6886,7 @@
       "type": "registry:component",
       "title": "Secure Envelope",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 secure envelope variants: https://avaraui.com/view/secure-envelope. This item holds 5 of them as looks of one component (confidential-folder, smart-card, classic-voucher, train-ticket, boarding-pass). Skip the question if the user already named one. An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
+      "description": "Deprecated all-in-one wrapper for the envelope designs. Install voucher-envelope, folder-envelope, smart-card-envelope, train-ticket-envelope or boarding-pass-envelope, or build your own on envelope.",
       "categories": [
         "data-display",
         "marketing",
@@ -6803,27 +6894,22 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/boarding-pass-envelope.json",
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/folder-envelope.json",
+        "https://avaraui.com/r/smart-card-envelope.json",
+        "https://avaraui.com/r/train-ticket-envelope.json",
+        "https://avaraui.com/r/ui-envelope-seal.json",
+        "https://avaraui.com/r/voucher-envelope.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/SecureEnvelopeBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/SecureEnvelopeBlock.tsx"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated."
+      "docs": "Default and named export: SecureEnvelope (also ConfidentialFolder), which maps `cardDesign` and `data` onto the matching design. It re-exports Envelope and its parts, the five designs, their seal art, aliases and prop types, and therefore installs all of them. Import the per-design files in new code."
     },
     {
       "name": "select",
@@ -6994,6 +7080,32 @@
         }
       ],
       "docs": "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed."
+    },
+    {
+      "name": "smart-card-envelope",
+      "type": "registry:component",
+      "title": "Smart Card Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Biometric smartcard. Skip the question if the user already named one. A biometric identity card in a key-vault sleeve, with a chip, an NFC glyph and a clearance badge. Three clicks: open, flip to the signature side, close.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SmartCardEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SmartCardEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: SmartCardEnvelope, SMART_CARD_DEFAULTS, the circuit, chip and NFC art (CyberNexusSeal, SmartChipGlyph, NfcContactlessGlyph, CyberCircuitWatermark) and the SmartCardEnvelopeProps type. Pass fields such as `holderName`, `roleTitle`, `authLevel`, `securityKey`, `hashSignature`. Installs envelope."
     },
     {
       "name": "social-links",
@@ -8080,6 +8192,32 @@
       "docs": "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card."
     },
     {
+      "name": "train-ticket-envelope",
+      "type": "registry:component",
+      "title": "Train Ticket Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Rail ticket. Skip the question if the user already named one. A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TrainTicketEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TrainTicketEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: TrainTicketEnvelope, TRAIN_TICKET_DEFAULTS, the Hyperbolt art (HyperboltTrainLogo, TrainWatermark, HyperboltSleeveSeal) and the TrainTicketEnvelopeProps type. Pass fields such as `passengerName`, `routeText` (split at the dash or arrow), `departureTime`, `seatNumber`, `trainNumber`. Installs envelope."
+    },
+    {
       "name": "ui-accordion",
       "type": "registry:ui",
       "title": "UI Accordion",
@@ -8440,6 +8578,29 @@
         }
       ],
       "docs": "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own."
+    },
+    {
+      "name": "ui-envelope-seal",
+      "type": "registry:ui",
+      "title": "UI Envelope Seal",
+      "author": "AlgorizeTech",
+      "description": "The classified security crest drawn by the voucher and folder envelope items.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/envelope-seal.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/envelope-seal.tsx"
+        }
+      ],
+      "docs": "Named exports: ClassifiedSeal and OrbitalSpirograph (the same drawing under its old name). Not used on its own."
     },
     {
       "name": "ui-error-kit",
@@ -9298,6 +9459,33 @@
         }
       ],
       "docs": "Named exports: VoiceNote, VoiceNoteProps, VoiceNoteRecordResult, VoiceNoteVariant. Variants: default | aurora. Supports hold-to-record, slide-to-cancel, slide-up-to-lock, real or simulated audio capture, live waveform and playback with seeking."
+    },
+    {
+      "name": "voucher-envelope",
+      "type": "registry:component",
+      "title": "Voucher Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Classic voucher. Skip the question if the user already named one. A reward voucher in a tinted sleeve with a classified crest. One click slides the card out and flips it to its terms.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-envelope-seal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VoucherEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VoucherEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: VoucherEnvelope, VOUCHER_DEFAULTS (the sample copy) and the VoucherEnvelopeProps type. Pass fields such as `sleeveTitle`, `frontTitle`, `highlightQuote`, `metrics` ({ label, value }[]), plus any `envelope` prop. Installs envelope and ui-envelope-seal."
     },
     {
       "name": "waitlist",
