@@ -1779,7 +1779,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating contact launcher that opens a chat panel with quick replies or a menu of contact channels. Use it for support and sales entry points on marketing sites.",
     categories: ["communication", "marketing"],
-    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` and `launcherLabel` brand it. Messages are local: connect your own backend. Colours follow the theme's primary.",
+    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary.",
   },
   "theme-switcher": {
     description:
