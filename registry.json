@@ -1789,7 +1789,33 @@
       "type": "registry:component",
       "title": "Command Palette",
       "author": "AlgorizeTech",
-      "description": "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
+      "description": "Deprecated all-in-one wrapper for the three command palettes. Install command-palette-linear, command-palette-nested or command-palette-ai instead.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/command-palette-ai.json",
+        "https://avaraui.com/r/command-palette-linear.json",
+        "https://avaraui.com/r/command-palette-nested.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommandPaletteBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommandPaletteBlock.tsx"
+        }
+      ],
+      "docs": "Default and named export: CommandPalette, which renders the matching palette from `variant` (linear | nested | ai). It also re-exports CommandPaletteLinear, CommandPaletteNested, CommandPaletteAi, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE and the types, and therefore installs all three. Import the per-palette files in new code."
+    },
+    {
+      "name": "command-palette-ai",
+      "type": "registry:component",
+      "title": "Command Palette AI",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 command palette variants: https://avaraui.com/view/command-palette. This is the Ask AI. Skip the question if the user already named one. An always-open Ask AI palette: suggested questions, a skeleton, then a streamed answer with citations and sources. Answers come from a built-in knowledge base, not a model.",
       "categories": [
         "navigation",
         "actions"
@@ -1797,13 +1823,14 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/CommandPaletteBlock.tsx",
+          "path": "src/components/custom/blocks/CommandPaletteAiBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/CommandPaletteBlock.tsx"
+          "target": "components/custom/blocks/CommandPaletteAiBlock.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -1811,7 +1838,62 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses."
+      "docs": "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts."
+    },
+    {
+      "name": "command-palette-linear",
+      "type": "registry:component",
+      "title": "Command Palette Linear",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 command palette variants: https://avaraui.com/view/command-palette. This is the Linear command list. Skip the question if the user already named one. An always-open command palette with instant search, grouped commands and shortcut keycaps. It sits in your layout like a card, with no trigger or overlay.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommandPaletteLinearBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommandPaletteLinearBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts."
+    },
+    {
+      "name": "command-palette-nested",
+      "type": "registry:component",
+      "title": "Command Palette Nested",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 command palette variants: https://avaraui.com/view/command-palette. This is the Nested record actions. Skip the question if the user already named one. An always-open command palette for one record, with drill-down Status, Assignee, Priority and Project sub-menus. Backspace or the back button returns.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommandPaletteNestedBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommandPaletteNestedBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts."
     },
     {
       "name": "component-wall",
@@ -8549,6 +8631,35 @@
         }
       ],
       "docs": "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki."
+    },
+    {
+      "name": "ui-command-palette-parts",
+      "type": "registry:ui",
+      "title": "UI Command Palette Parts",
+      "author": "AlgorizeTech",
+      "description": "The tray shell, result list, search field, key hints and look constants shared by the three command palette items.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/command-palette-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/command-palette-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Shell, ResultList, SearchField, Hints, KeyCap, Chip, BackButton, PALETTE_CSS, the surface constants and the CommandPaletteItemType, CommandPaletteVariant types. Not used on its own."
     },
     {
       "name": "ui-cursor-stage",

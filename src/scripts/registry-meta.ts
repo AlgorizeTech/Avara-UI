@@ -755,9 +755,36 @@ export const META: Record<string, ItemMeta> = {
   },
   "command-palette": {
     description:
-      "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
+      "Deprecated all-in-one wrapper for the three command palettes. Install command-palette-linear, command-palette-nested or command-palette-ai instead.",
     categories: ["navigation", "actions"],
-    docs: "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses.",
+    docs: "Default and named export: CommandPalette, which renders the matching palette from `variant` (linear | nested | ai). It also re-exports CommandPaletteLinear, CommandPaletteNested, CommandPaletteAi, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE and the types, and therefore installs all three. Import the per-palette files in new code.",
+  },
+  "command-palette-linear": {
+    title: "Command Palette Linear",
+    description:
+      "An always-open command palette with instant search, grouped commands and shortcut keycaps. It sits in your layout like a card, with no trigger or overlay.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts.",
+  },
+  "command-palette-nested": {
+    title: "Command Palette Nested",
+    description:
+      "An always-open command palette for one record, with drill-down Status, Assignee, Priority and Project sub-menus. Backspace or the back button returns.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts.",
+  },
+  "command-palette-ai": {
+    title: "Command Palette AI",
+    description:
+      "An always-open Ask AI palette: suggested questions, a skeleton, then a streamed answer with citations and sources. Answers come from a built-in knowledge base, not a model.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
+  },
+  "ui-command-palette-parts": {
+    description:
+      "The tray shell, result list, search field, key hints and look constants shared by the three command palette items.",
+    categories: ["navigation", "actions"],
+    docs: "Named exports: Shell, ResultList, SearchField, Hints, KeyCap, Chip, BackButton, PALETTE_CSS, the surface constants and the CommandPaletteItemType, CommandPaletteVariant types. Not used on its own.",
   },
   "context-menu": {
     usageDependencies: ["ui-animated-icons"],
