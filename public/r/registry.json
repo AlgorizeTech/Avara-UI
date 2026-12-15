@@ -794,28 +794,24 @@
       "docs": "Named export: AudioPlayerVinyl. `tracks` is { title, artist, src, cover }[]; the first word of the title is set small and the rest large in a script face. `curator` is { name, handle, avatarUrl }, `tag`, `mixLabel`, `year` and `brand` set the printed text, and `onShare` runs from the share button. The script face is a system font stack (Segoe Script, Snell Roundhand, Bradley Hand, cursive), so it differs by platform. Serve the audio with CORS for real loudness. Pulls in ui-audio-kit and ui-animated-icons."
     },
     {
-      "name": "avatar-stack",
+      "name": "avatar-group",
       "type": "registry:component",
-      "title": "Avatar Stack",
+      "title": "Avatar Group",
       "author": "AlgorizeTech",
-      "description": "A row of overlapping faces that folds the rest into a +N disc and takes a trailing action. Use it as the social-proof cue under a headline or beside a count.",
+      "description": "Ask the user to pick one of 2 avatar stack variants: https://avaraui.com/view/avatar-stack. This is the Avatar group (shift on hover). Skip the question if the user already named one. A composable group of overlapping faces that lift on a spring when hovered, with one tooltip that glides between them. Use it for active viewers and team rows where you place each face yourself.",
       "categories": [
         "data-display"
       ],
-      "dependencies": [
-        "@radix-ui/react-avatar"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/tooltip.json",
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "https://avaraui.com/r/ui-avatar.json",
+        "https://avaraui.com/r/ui-avatar-stack-kit.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/AvatarStackBlock.tsx",
+          "path": "src/components/custom/blocks/AvatarGroupBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/AvatarStackBlock.tsx"
+          "target": "components/custom/blocks/AvatarGroupBlock.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -823,7 +819,34 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: AvatarStack. `avatars` are { src, alt? }; `size` sm | md | lg; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips."
+      "docs": "Named exports: AvatarGroup and AvatarGroupTooltipArrow; Avatar and AvatarGroupTooltip come from the avatar-stack-kit item. Place <Avatar> children inside <AvatarGroup>, each with an <img> and an optional <AvatarGroupTooltip designation>. `translate` is the lift (default -30%), `invertOverlap` keeps earlier faces on top, `showTooltip` turns the tooltip off, `transition` tunes the spring."
+    },
+    {
+      "name": "avatar-stack",
+      "type": "registry:component",
+      "title": "Avatar Stack",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 avatar stack variants: https://avaraui.com/view/avatar-stack. This is the Avatar stack (zoom or spread). Skip the question if the user already named one. A row of overlapping faces built from an avatars array: zoom or spread on hover, a name tooltip, a +N disc for the rest and a trailing action. Use it as the social-proof cue under a headline or beside a count.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/avatar-group.json",
+        "https://avaraui.com/r/tooltip.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-avatar.json",
+        "https://avaraui.com/r/ui-avatar-stack-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AvatarStackBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AvatarStackBlock.tsx"
+        }
+      ],
+      "docs": "Named export: AvatarStack (default). `avatars` are { src, alt?, name?, designation? }; `variant` default | zoom | spread; `type` default | tooltip | tooltip-arrow; `size` sm | md | lg | xl; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips. `variant=\"shift\"` still works and installs avatar-group too; use avatar-group directly for that style."
     },
     {
       "name": "bento-cascade-hero",
@@ -887,6 +910,32 @@
         }
       ],
       "docs": "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, star-rating, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className."
+    },
+    {
+      "name": "boarding-pass-envelope",
+      "type": "registry:component",
+      "title": "Boarding Pass Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Boarding pass. Skip the question if the user already named one. An airline boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/BoardingPassEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/BoardingPassEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: BoardingPassEnvelope, BOARDING_PASS_DEFAULTS, the aviation art (AviationRadarSeal, FlightWingsLogo, AirplaneWatermark) and the BoardingPassEnvelopeProps type. Pass fields such as `passengerName`, `flightRoute` (split into two airport codes) or `origin` and `destination`, `flightNumber`, `gate`, `seatNumber`. Installs envelope."
     },
     {
       "name": "book-appointment",
@@ -1763,7 +1812,33 @@
       "type": "registry:component",
       "title": "Command Palette",
       "author": "AlgorizeTech",
-      "description": "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
+      "description": "Deprecated all-in-one wrapper for the three command palettes. Install command-palette-linear, command-palette-nested or command-palette-ai instead.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/command-palette-ai.json",
+        "https://avaraui.com/r/command-palette-linear.json",
+        "https://avaraui.com/r/command-palette-nested.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommandPaletteBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommandPaletteBlock.tsx"
+        }
+      ],
+      "docs": "Default and named export: CommandPalette, which renders the matching palette from `variant` (linear | nested | ai). It also re-exports CommandPaletteLinear, CommandPaletteNested, CommandPaletteAi, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE and the types, and therefore installs all three. Import the per-palette files in new code."
+    },
+    {
+      "name": "command-palette-ai",
+      "type": "registry:component",
+      "title": "Command Palette AI",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 command palette variants: https://avaraui.com/view/command-palette. This is the Ask AI. Skip the question if the user already named one. An always-open Ask AI palette: suggested questions, a skeleton, then a streamed answer with citations and sources. Answers come from a built-in knowledge base, not a model.",
       "categories": [
         "navigation",
         "actions"
@@ -1771,13 +1846,14 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/CommandPaletteBlock.tsx",
+          "path": "src/components/custom/blocks/CommandPaletteAiBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/CommandPaletteBlock.tsx"
+          "target": "components/custom/blocks/CommandPaletteAiBlock.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -1785,7 +1861,62 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses."
+      "docs": "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts."
+    },
+    {
+      "name": "command-palette-linear",
+      "type": "registry:component",
+      "title": "Command Palette Linear",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 command palette variants: https://avaraui.com/view/command-palette. This is the Linear command list. Skip the question if the user already named one. An always-open command palette with instant search, grouped commands and shortcut keycaps. It sits in your layout like a card, with no trigger or overlay.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommandPaletteLinearBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommandPaletteLinearBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts."
+    },
+    {
+      "name": "command-palette-nested",
+      "type": "registry:component",
+      "title": "Command Palette Nested",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 command palette variants: https://avaraui.com/view/command-palette. This is the Nested record actions. Skip the question if the user already named one. An always-open command palette for one record, with drill-down Status, Assignee, Priority and Project sub-menus. Backspace or the back button returns.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-command-palette-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommandPaletteNestedBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommandPaletteNestedBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts."
     },
     {
       "name": "component-wall",
@@ -2049,31 +2180,29 @@
       "type": "registry:component",
       "title": "Cursor Animation",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This item holds 7 of them as looks of one component (image-trail, pixel-trail, glow-trail, label, cursor, name-tag, magnetic). Skip the question if the user already named one. Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
+      "description": "Deprecated all-in-one wrapper for the seven cursor effects. Install image-trail-cursor, label-cursor, disc-cursor, pixel-trail-cursor, name-tag-cursor, magnetic-cursor or glow-trail-cursor instead.",
       "categories": [
         "utilities",
         "marketing"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/disc-cursor.json",
+        "https://avaraui.com/r/glow-trail-cursor.json",
+        "https://avaraui.com/r/image-trail-cursor.json",
+        "https://avaraui.com/r/label-cursor.json",
+        "https://avaraui.com/r/magnetic-cursor.json",
+        "https://avaraui.com/r/name-tag-cursor.json",
+        "https://avaraui.com/r/pixel-trail-cursor.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/CursorAnimationBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CursorAnimationBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: CursorAnimation. `variant` is image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label` tune the trail, `name` the tag, `columns` the pixel grid width. `label` reads `data-cursor-label`; `cursor` is a spring-follow dot reading `data-cursor-grow`; `magnetic` reads `data-cursor-magnet`. Custom cursors yield to elements that set their own cursor. Wrap a region rather than the page. Pointer-only — no effect on touch."
+      "docs": "Named and default export: CursorAnimation, which renders the matching effect from `variant` (image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label`, `name` and `columns` pass through). It also re-exports ImageTrailCursor, LabelCursor, DiscCursor, PixelTrailCursor, NameTagCursor, MagneticCursor and GlowTrailCursor, and therefore installs all seven. Import the per-effect files in new code."
     },
     {
       "name": "curved-carousel",
@@ -2383,15 +2512,16 @@
       "type": "registry:component",
       "title": "Designs Toolkit",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 designs toolkit variants: https://avaraui.com/view/designs-toolkit. This item holds 2 of them as looks of one component (corkboard, roadmap). Skip the question if the user already named one. A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines.",
+      "description": "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines. Installs both boards; use designs-toolkit-grid or roadmap-board to take just one.",
       "categories": [
         "marketing",
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/designs-toolkit-grid.json",
+        "https://avaraui.com/r/roadmap-board.json",
+        "https://avaraui.com/r/ui-pin-board.json"
       ],
       "files": [
         {
@@ -2400,7 +2530,32 @@
           "target": "components/custom/blocks/DesignsToolkitBlock.tsx"
         }
       ],
-      "docs": "Named exports: DesignsToolkitBlock (default), ToolkitItem."
+      "docs": "Deprecated wrapper. Named exports: DesignsToolkitBlock (default; `variant` grid | roadmap), ToolkitItem. Prefer designs-toolkit-grid or roadmap-board."
+    },
+    {
+      "name": "designs-toolkit-grid",
+      "type": "registry:component",
+      "title": "Designs Toolkit Grid",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 designs toolkit variants: https://avaraui.com/view/designs-toolkit. This is the Pinned corkboard grid. Skip the question if the user already named one. A pinned resource corkboard: staggered cards with glossy 3D pushpins, brand badges and bold numbering, joined by dashed paths. Use it for a curated list of tools or resources.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pin-board.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DesignsToolkitGridBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DesignsToolkitGridBlock.tsx"
+        }
+      ],
+      "docs": "Named export: DesignsToolkitGrid (plus the brand logos and item sets such as DribbbleLogo and CREATIVE_TOOLKIT_ITEMS). `items` are ToolkitItem[] ({ number, title, description, icon, accentColor, pinColor, onClick }, from ui-pin-board); `showDashedLine`, `showGrid` and `showLines` toggle the decoration; `animated`, `autoStartOnView` and `animationDuration` control the card emergence."
     },
     {
       "name": "dialog",
@@ -2430,6 +2585,36 @@
         }
       ],
       "docs": "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose Tabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`."
+    },
+    {
+      "name": "disc-cursor",
+      "type": "registry:component",
+      "title": "Disc Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Frosted disc. Skip the question if the user already named one. A spring-follow dot that inverts what is under it and scales up over any element marked data-cursor-grow. Use it as a custom cursor that grows over headings and links.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DiscCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DiscCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: DiscCursor and the DiscCursorProps type. Put `data-cursor-grow` on any element inside it. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor."
     },
     {
       "name": "dispatch-map",
@@ -2647,11 +2832,75 @@
       "docs": "Deprecated. Named exports: EmailApp (default) and the old Email, EmailLabel and Attachment types. It renders Mailbox, so install `mailbox` for new work."
     },
     {
+      "name": "envelope",
+      "type": "registry:component",
+      "title": "Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Build your own. Skip the question if the user already named one. A tinted sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Compose it from sleeve, card and face parts to reveal a ticket, pass, dossier or invitation.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/EnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/EnvelopeBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Envelope, useEnvelope, the parts EnvelopeSleeve, EnvelopeCard, EnvelopeFront, EnvelopeBack, EnvelopeBadge, EnvelopeEmblem, EnvelopeTitle, EnvelopeBarcode, EnvelopeLabel, EnvelopeStat, EnvelopeStatList, EnvelopeStamp, EnvelopeBand, EnvelopePerforation, EnvelopeLiveDot, and the types. `interactionMode` is step-flip (default, three clicks) or auto-flip; `color`, `fill`, `sleeveTint`, `initialPeek` (capped at 14% of the sleeve), `hoverPeek` (30%) and `cardVariant` (adaptive | ivory) shape it. CSS transforms only; reduced motion skips the movement."
+    },
+    {
       "name": "error",
       "type": "registry:component",
       "title": "Error",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This item holds 5 of them as looks of one component (terminal, quantum-glitch, modern-animated, service-pipeline, prismatic-glass). Skip the question if the user already named one. A responsive, animated Cyberpunk Diagnostic Terminal Error Website Section with full Light and Dark mode adaptive styling, diagnostic monitors, and live stacktrace inspection.",
+      "description": "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/error-modern-radar.json",
+        "https://avaraui.com/r/error-prismatic-glass.json",
+        "https://avaraui.com/r/error-quantum-glitch.json",
+        "https://avaraui.com/r/error-service-pipeline.json",
+        "https://avaraui.com/r/error-terminal.json",
+        "https://avaraui.com/r/ui-error-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ErrorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ErrorBlock.tsx"
+        }
+      ],
+      "docs": "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code."
+    },
+    {
+      "name": "error-modern-radar",
+      "type": "registry:component",
+      "title": "Error Modern Radar",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Modern Animated Pulse. Skip the question if the user already named one. A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
       "categories": [
         "marketing",
         "layout",
@@ -2661,16 +2910,125 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-error-kit.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/ErrorBlock.tsx",
+          "path": "src/components/custom/blocks/ErrorModernRadarBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ErrorBlock.tsx"
+          "target": "components/custom/blocks/ErrorModernRadarBlock.tsx"
         }
       ],
-      "docs": "Named export: ErrorSection (also default export) and ErrorSectionProps. Designed to serve as a full-page 500, 404, or runtime error boundary with light & dark theme support, one-click incident copying, and reboot action triggers."
+      "docs": "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion."
+    },
+    {
+      "name": "error-prismatic-glass",
+      "type": "registry:component",
+      "title": "Error Prismatic Glass",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Prismatic Aurora Glass. Skip the question if the user already named one. A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-error-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ErrorPrismaticGlassBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ErrorPrismaticGlassBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion."
+    },
+    {
+      "name": "error-quantum-glitch",
+      "type": "registry:component",
+      "title": "Error Quantum Glitch",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Quantum Glitch Bento HUD. Skip the question if the user already named one. A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-error-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ErrorQuantumGlitchBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ErrorQuantumGlitchBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion."
+    },
+    {
+      "name": "error-service-pipeline",
+      "type": "registry:component",
+      "title": "Error Service Pipeline",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Service Pipeline Topology. Skip the question if the user already named one. A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-error-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ErrorServicePipelineBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ErrorServicePipelineBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion."
+    },
+    {
+      "name": "error-terminal",
+      "type": "registry:component",
+      "title": "Error Terminal",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Cyberpunk Terminal. Skip the question if the user already named one. A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-error-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ErrorTerminalBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ErrorTerminalBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library."
     },
     {
       "name": "falling-tags",
@@ -3038,6 +3396,36 @@
       "docs": "Named exports: Folder, SkeletonCard (plus FolderFile / FolderProps types). `files` is { thumb?, name?, progress? }[]; without files, `peek` skeleton cards show. `color` tints body, pocket, icon and cards via OKLCH; `icon` is a lucide component. Hover, tap or focus opens the fan; past five files it pages with arrows or by dragging a card. `interactive` adds drag-and-drop + click-to-browse with `onFiles`, `progress` and `onRemoveFile`. Pulls in `tooltip` for file-name hovers."
     },
     {
+      "name": "folder-envelope",
+      "type": "registry:component",
+      "title": "Folder Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Confidential folder. Skip the question if the user already named one. A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-envelope-seal.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FolderEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FolderEnvelopeBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: FolderEnvelope, FOLDER_DEFAULTS and the FolderEnvelopeProps type. Pass fields such as `idNumber`, `tagline`, `stampBadge`, `dossierNumber`, `metrics`; `color` paints sleeve and card in one colour. Installs envelope and ui-envelope-seal."
+    },
+    {
       "name": "folder-motion",
       "type": "registry:component",
       "title": "Folder (Motion)",
@@ -3235,6 +3623,37 @@
         }
       ],
       "docs": "Named exports: GlassBackdrop, GlassPanel (plus SurfaceVariant, GlassShape types); useSurface is exported from glass-panel-context.ts, which installs alongside. `GlassBackdrop` washes three `aurora` colours behind a 12-column grid (`gridClassName` for row heights and gaps) and sets `variant` (glass | solid) for every `GlassPanel` inside; panels take `shape` (slab, tile, disc, capsule), `interactive`, and Tailwind column spans."
+    },
+    {
+      "name": "glow-trail-cursor",
+      "type": "registry:component",
+      "title": "Glow Trail Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Glow trail. Skip the question if the user already named one. A tapering comet of soft dots chases the pointer, each following the one before it, and fades to nothing. Use it on dark, atmospheric heroes.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/GlowTrailCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/GlowTrailCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: GlowTrailCursor and the GlowTrailCursorProps type. Pass `children` to replace the demo content and `className` for the root."
     },
     {
       "name": "guest-morph",
@@ -3625,6 +4044,37 @@
       "docs": "Named export: ImageCompare. `variant` is elastic (rope divider that bows and swings back) or plain (straight). `beforeImage` (left) and `afterImage` (right) take URLs, with `beforeLabel` / `afterLabel` for the switch and alt text, and `initialPosition` as a 0-100 percentage of the frame showing the before image. Both images should share an aspect ratio. It fills the width of its parent."
     },
     {
+      "name": "image-trail-cursor",
+      "type": "registry:component",
+      "title": "Image Trail Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Image trail. Skip the question if the user already named one. Photos blur in along the pointer's path, drift along its heading and fade away, behind a soft pointer arrow. Use it on portfolio and agency heroes.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ImageTrailCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ImageTrailCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: ImageTrailCursor and the ImageTrailCursorProps type. Pass `images` (string[], eight bundled photos by default), `distance` (px of pointer travel between photos, default 96), `label` (pill text beside the pointer, default \"Explore\", empty hides it), `children` (replaces the demo content) and `className`. GSAP moves everything; mouse and pen only, and under prefers-reduced-motion the system cursor stays."
+    },
+    {
       "name": "image-viewer",
       "type": "registry:component",
       "title": "Image Viewer",
@@ -3948,6 +4398,37 @@
       "docs": "Named exports: Kbd (one key; size sm | md | lg, pressed), Shortcut (keys=\"mod+shift+k\" or an array; platform auto | mac | windows, listen presses the caps while real keys are held, animate) and ShortcutList (items of { label, keys }, title, platform, onPlatformChange). Display only: wire the real key handler yourself. Respects prefers-reduced-motion."
     },
     {
+      "name": "label-cursor",
+      "type": "registry:component",
+      "title": "Label Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Label pill. Skip the question if the user already named one. A soft pointer that opens into a pill naming whatever you hover. Use it for View, Play or Drag captions over cards and media.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/LabelCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/LabelCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: LabelCursor and the LabelCursorProps type. Put `data-cursor-label=\"View project\"` on any element inside it; the nearest ancestor with the attribute wins. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor."
+    },
+    {
       "name": "liquid-fill-button",
       "type": "registry:component",
       "title": "Liquid Fill Button",
@@ -4156,6 +4637,36 @@
         }
       ],
       "docs": "Named exports: MagicBento, MagicBentoCard. Cards take `icon`, `title`, `description`, `category`, `highlight` and children for a visual; span cards with your own `col-span-*` / `row-span-*`. Pass `filters` ({ value, label }[], value `all` shows everything) to MagicBento for the pill switch. Ask the user whether they want it."
+    },
+    {
+      "name": "magnetic-cursor",
+      "type": "registry:component",
+      "title": "Magnetic Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Magnetic. Skip the question if the user already named one. A dot that opens into a frame around any element marked data-cursor-magnet and pulls that element toward the pointer. Use it on buttons and links.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MagneticCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MagneticCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: MagneticCursor and the MagneticCursorProps type. Put `data-cursor-magnet` on any element inside it; the element leans about a third of the way toward the pointer and springs back. Pass `children` and `className`."
     },
     {
       "name": "mailbox",
@@ -4504,6 +5015,38 @@
       "docs": "Named export: ModernScrollStack (also default export), DEFAULT_MODERN_SCROLL_STACK_ITEMS, ModernScrollStackItem, and ModernScrollStackProps."
     },
     {
+      "name": "name-tag-cursor",
+      "type": "registry:component",
+      "title": "Name Tag Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Name tag. Skip the question if the user already named one. A pointer with a name tag that trails a beat behind, like a shared editor. Use it on collaboration pages.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NameTagCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NameTagCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: NameTagCursor and the NameTagCursorProps type. Pass `name` (tag text, default \"Maya\"), `children` and `className`. Installs ui-animated-icons for the demo content."
+    },
+    {
       "name": "navbar",
       "type": "registry:component",
       "title": "Navbar",
@@ -4665,7 +5208,41 @@
       "type": "registry:component",
       "title": "Not Found",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This item holds 6 of them as looks of one component (component-wall, aurora-glass, blueprint, spatial-portal, hyperspace, quantum-hologram). Skip the question if the user already named one. A responsive, full-page 404 Hyperspace website section with ambient radial glow, masked cyber grid backdrop, animated compass indicator, and customizable shortcuts.",
+      "description": "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/not-found-animated-beam.json",
+        "https://avaraui.com/r/not-found-aurora-glass.json",
+        "https://avaraui.com/r/not-found-component-wall.json",
+        "https://avaraui.com/r/not-found-hyperspace.json",
+        "https://avaraui.com/r/not-found-kinetic-wireframe.json",
+        "https://avaraui.com/r/not-found-quantum-hologram.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        }
+      ],
+      "docs": "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code."
+    },
+    {
+      "name": "not-found-animated-beam",
+      "type": "registry:component",
+      "title": "Not Found Animated Beam",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Architectural CAD blueprint. Skip the question if the user already named one. A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
       "categories": [
         "marketing",
         "layout",
@@ -4679,9 +5256,14 @@
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/NotFoundBlock.tsx",
+          "path": "src/components/custom/blocks/NotFoundAnimatedBeamBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/NotFoundBlock.tsx"
+          "target": "components/custom/blocks/NotFoundAnimatedBeamBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
         },
         {
           "path": "src/lib/accent.ts",
@@ -4689,7 +5271,185 @@
           "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named export: NotFoundSection (also default export) and NotFoundSectionProps. Ready for drop-in use in Next.js not-found.tsx or standalone 404 routes."
+      "docs": "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
+    },
+    {
+      "name": "not-found-aurora-glass",
+      "type": "registry:component",
+      "title": "Not Found Aurora Glass",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Aurora celestial singularity. Skip the question if the user already named one. A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundAuroraGlassBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundAuroraGlassBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types."
+    },
+    {
+      "name": "not-found-component-wall",
+      "type": "registry:component",
+      "title": "Not Found Component Wall",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Component Wall Mosaic 404. Skip the question if the user already named one. A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundComponentWallBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundComponentWallBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types."
+    },
+    {
+      "name": "not-found-hyperspace",
+      "type": "registry:component",
+      "title": "Not Found Hyperspace",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Hyperspace. Skip the question if the user already named one. A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundHyperspaceBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundHyperspaceBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
+    },
+    {
+      "name": "not-found-kinetic-wireframe",
+      "type": "registry:component",
+      "title": "Not Found Kinetic Wireframe",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Infinite Horizon Color 404. Skip the question if the user already named one. A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundKineticWireframeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundKineticWireframeBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types."
+    },
+    {
+      "name": "not-found-quantum-hologram",
+      "type": "registry:component",
+      "title": "Not Found Quantum Hologram",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Quantum hologram. Skip the question if the user already named one. A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundQuantumHologramBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundQuantumHologramBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
     },
     {
       "name": "orbit-carousel",
@@ -4830,6 +5590,36 @@
         }
       ],
       "docs": "Named export: Piano. Supports `defaultVolume` (0 to 1), `defaultShowKeys` (boolean), and `className`. Synthesizes real acoustic piano notes using native Web Audio API."
+    },
+    {
+      "name": "pixel-trail-cursor",
+      "type": "registry:component",
+      "title": "Pixel Trail Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Pixel trail. Skip the question if the user already named one. Hard squares in the theme colour strike under the pointer and dissolve behind it in a blur. Use it on a playful or retro card or hero.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PixelTrailCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PixelTrailCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: PixelTrailCursor and the PixelTrailCursorProps type. Pass `columns` (squares across the frame, default 20; rows follow the height and the grid coarsens past 4200 cells), `children` and `className`."
     },
     {
       "name": "platform-grid",
@@ -6056,6 +6846,31 @@
       "docs": "Named exports: RibbonLogos (also CrossRibbonLogos), eleven brand icons (GoogleBrandIcon and others), defaultRibbonLogosTop, defaultRibbonLogosBottom and the RibbonBrandItem and RibbonLogosProps types. Pass `logosTop` and `logosBottom` ({ name, logo, href? }[]), `title`, `bgColor`, `angle`, `speed` (seconds per pass, default 48), `pauseOnHover`, `color` and `rounded`. Ribbons pause on hover and stand still under prefers-reduced-motion."
     },
     {
+      "name": "roadmap-board",
+      "type": "registry:component",
+      "title": "Roadmap Board",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 designs toolkit variants: https://avaraui.com/view/designs-toolkit. This is the Winding roadmap pathway. Skip the question if the user already named one. A winding roadmap of pinned cards on an alternating S-curve with notebook ruled lines and a closing partner note. Use it for steps, milestones or a process that reads as a path.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pin-board.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RoadmapBoardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RoadmapBoardBlock.tsx"
+        }
+      ],
+      "docs": "Named export: RoadmapBoard (plus ROADMAP_TOOLKIT_ITEMS). `items` are ToolkitItem[] (from ui-pin-board), five fit the path; `footerNote` ({ avatar?, text?, highlightText? }) is the closing badge; `showDashedLine` and `showLines` toggle the path and ruled lines; `animated`, `autoStartOnView` and `animationDuration` control the sequence."
+    },
+    {
       "name": "route-map",
       "type": "registry:component",
       "title": "Route Map",
@@ -6227,7 +7042,7 @@
       "type": "registry:component",
       "title": "Secure Envelope",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 secure envelope variants: https://avaraui.com/view/secure-envelope. This item holds 5 of them as looks of one component (confidential-folder, smart-card, classic-voucher, train-ticket, boarding-pass). Skip the question if the user already named one. An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
+      "description": "Deprecated all-in-one wrapper for the envelope designs. Install voucher-envelope, folder-envelope, smart-card-envelope, train-ticket-envelope or boarding-pass-envelope, or build your own on envelope.",
       "categories": [
         "data-display",
         "marketing",
@@ -6235,27 +7050,22 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/boarding-pass-envelope.json",
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/folder-envelope.json",
+        "https://avaraui.com/r/smart-card-envelope.json",
+        "https://avaraui.com/r/train-ticket-envelope.json",
+        "https://avaraui.com/r/ui-envelope-seal.json",
+        "https://avaraui.com/r/voucher-envelope.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/SecureEnvelopeBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/SecureEnvelopeBlock.tsx"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated."
+      "docs": "Default and named export: SecureEnvelope (also ConfidentialFolder), which maps `cardDesign` and `data` onto the matching design. It re-exports Envelope and its parts, the five designs, their seal art, aliases and prop types, and therefore installs all of them. Import the per-design files in new code."
     },
     {
       "name": "select",
@@ -6426,6 +7236,32 @@
         }
       ],
       "docs": "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed."
+    },
+    {
+      "name": "smart-card-envelope",
+      "type": "registry:component",
+      "title": "Smart Card Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Biometric smartcard. Skip the question if the user already named one. A biometric identity card in a key-vault sleeve, with a chip, an NFC glyph and a clearance badge. Three clicks: open, flip to the signature side, close.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SmartCardEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SmartCardEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: SmartCardEnvelope, SMART_CARD_DEFAULTS, the circuit, chip and NFC art (CyberNexusSeal, SmartChipGlyph, NfcContactlessGlyph, CyberCircuitWatermark) and the SmartCardEnvelopeProps type. Pass fields such as `holderName`, `roleTitle`, `authLevel`, `securityKey`, `hashSignature`. Installs envelope."
     },
     {
       "name": "social-links",
@@ -7512,6 +8348,32 @@
       "docs": "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card."
     },
     {
+      "name": "train-ticket-envelope",
+      "type": "registry:component",
+      "title": "Train Ticket Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Rail ticket. Skip the question if the user already named one. A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TrainTicketEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TrainTicketEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: TrainTicketEnvelope, TRAIN_TICKET_DEFAULTS, the Hyperbolt art (HyperboltTrainLogo, TrainWatermark, HyperboltSleeveSeal) and the TrainTicketEnvelopeProps type. Pass fields such as `passengerName`, `routeText` (split at the dash or arrow), `departureTime`, `seatNumber`, `trainNumber`. Installs envelope."
+    },
+    {
       "name": "ui-accordion",
       "type": "registry:ui",
       "title": "UI Accordion",
@@ -7634,6 +8496,30 @@
         }
       ],
       "docs": "Named exports: Avatar, AvatarImage, AvatarFallback. Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
+    },
+    {
+      "name": "ui-avatar-stack-kit",
+      "type": "registry:ui",
+      "title": "UI Avatar Stack Kit",
+      "author": "AlgorizeTech",
+      "description": "The round Avatar and AvatarGroupTooltip parts shared by the avatar-stack and avatar-group items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "@radix-ui/react-avatar"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/avatar-stack-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/avatar-stack-kit.tsx"
+        }
+      ],
+      "docs": "Named exports: Avatar, AvatarGroupTooltip, SIZES, ENTRANCE_CSS and the AvatarStackSize and AvatarProps types."
     },
     {
       "name": "ui-badge",
@@ -7843,6 +8729,108 @@
         }
       ],
       "docs": "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki."
+    },
+    {
+      "name": "ui-command-palette-parts",
+      "type": "registry:ui",
+      "title": "UI Command Palette Parts",
+      "author": "AlgorizeTech",
+      "description": "The tray shell, result list, search field, key hints and look constants shared by the three command palette items.",
+      "categories": [
+        "navigation",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/command-palette-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/command-palette-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Shell, ResultList, SearchField, Hints, KeyCap, Chip, BackButton, PALETTE_CSS, the surface constants and the CommandPaletteItemType, CommandPaletteVariant types. Not used on its own."
+    },
+    {
+      "name": "ui-cursor-stage",
+      "type": "registry:ui",
+      "title": "UI Cursor Stage",
+      "author": "AlgorizeTech",
+      "description": "The rounded stage, pointer watcher and arrow shared by the seven cursor items.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/cursor-stage.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/cursor-stage.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own."
+    },
+    {
+      "name": "ui-envelope-seal",
+      "type": "registry:ui",
+      "title": "UI Envelope Seal",
+      "author": "AlgorizeTech",
+      "description": "The classified security crest drawn by the voucher and folder envelope items.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/envelope-seal.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/envelope-seal.tsx"
+        }
+      ],
+      "docs": "Named exports: ClassifiedSeal and OrbitalSpirograph (the same drawing under its old name). Not used on its own."
+    },
+    {
+      "name": "ui-error-kit",
+      "type": "registry:ui",
+      "title": "UI Error Kit",
+      "author": "AlgorizeTech",
+      "description": "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+      "categories": [
+        "marketing",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/error-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/error-kit.tsx"
+        }
+      ],
+      "docs": "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own."
     },
     {
       "name": "ui-fluid-glass-slider",
@@ -8058,6 +9046,26 @@
         }
       ],
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
+    },
+    {
+      "name": "ui-pin-board",
+      "type": "registry:ui",
+      "title": "UI Pin Board",
+      "author": "AlgorizeTech",
+      "description": "The ToolkitItem and FooterNote types and the reveal helpers shared by the designs-toolkit-grid and roadmap-board items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/pin-board.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/pin-board.tsx"
+        }
+      ],
+      "docs": "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount."
     },
     {
       "name": "ui-pricing-parts",
@@ -8680,6 +9688,33 @@
         }
       ],
       "docs": "Named exports: VoiceNote, VoiceNoteProps, VoiceNoteRecordResult, VoiceNoteVariant. Variants: default | aurora. Supports hold-to-record, slide-to-cancel, slide-up-to-lock, real or simulated audio capture, live waveform and playback with seeking."
+    },
+    {
+      "name": "voucher-envelope",
+      "type": "registry:component",
+      "title": "Voucher Envelope",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 secure envelope variants: https://avaraui.com/view/secure-envelope. This is the Classic voucher. Skip the question if the user already named one. A reward voucher in a tinted sleeve with a classified crest. One click slides the card out and flips it to its terms.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/envelope.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-envelope-seal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VoucherEnvelopeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VoucherEnvelopeBlock.tsx"
+        }
+      ],
+      "docs": "Named and default export: VoucherEnvelope, VOUCHER_DEFAULTS (the sample copy) and the VoucherEnvelopeProps type. Pass fields such as `sleeveTitle`, `frontTitle`, `highlightQuote`, `metrics` ({ label, value }[]), plus any `envelope` prop. Installs envelope and ui-envelope-seal."
     },
     {
       "name": "waitlist",

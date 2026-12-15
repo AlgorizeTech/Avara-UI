@@ -74,6 +74,8 @@ import { cursorAnimation } from "./cursor-animation";
 import { profileCard } from "./profile-card";
 import { radioButton } from "./radio-button";
 import { secureEnvelope } from "./secure-envelope";
+import { commandPalette } from "./command-palette";
+import { avatarStack } from "./avatar-stack";
 import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
@@ -160,6 +162,8 @@ export const pageVariants: PageVariants[] = [
   profileCard,
   radioButton,
   secureEnvelope,
+  commandPalette,
+  avatarStack,
   fallingTags,
   memoriesCard,
   menubar,
@@ -212,9 +216,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Its two examples are scroll-pacing profiles of one cinematic layout (default or slow
   // transition), a setting rather than two designs (audited 2026-11-10).
   "scroll-split-cards",
-  // Its examples differ by hover behaviour (zoom or spread), tooltip type (none, plain, arrow),
-  // size and an action slot, all props of one row of faces (audited 2026-11-10).
-  "avatar-stack",
   // Its examples are states of one picker (an error, disabled past dates, a time column), all props
   // (audited 2026-11-10).
   "date-picker",
@@ -227,9 +228,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   "arc-process",
   // Editorial typography manifesto section with 8-card stacking nature images on hover.
   "hover-peek",
-  // Always-open command palette: a command list, a drill-down sub-menu and Ask AI. The three
-  // are the same surface with different content.
-  "command-palette",
   // Its two examples are the same surface-neutral card inside a plain card and a
   // liquid-glass panel: the surface comes from the container, nothing inside the card changes
   // (audited 2026-11-25).

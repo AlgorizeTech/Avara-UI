@@ -151,22 +151,159 @@ export const META: Record<string, ItemMeta> = {
   "not-found": {
     title: "Not Found",
     description:
-      "A responsive, full-page 404 Hyperspace website section with ambient radial glow, masked cyber grid backdrop, animated compass indicator, and customizable shortcuts.",
+      "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named export: NotFoundSection (also default export) and NotFoundSectionProps. Ready for drop-in use in Next.js not-found.tsx or standalone 404 routes.",
+    docs: "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code.",
+  },
+  "not-found-hyperspace": {
+    title: "Not Found Hyperspace",
+    description:
+      "A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-animated-beam": {
+    title: "Not Found Animated Beam",
+    description:
+      "A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-quantum-hologram": {
+    title: "Not Found Quantum Hologram",
+    description:
+      "A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-kinetic-wireframe": {
+    title: "Not Found Kinetic Wireframe",
+    description:
+      "A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-aurora-glass": {
+    title: "Not Found Aurora Glass",
+    description:
+      "A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-component-wall": {
+    title: "Not Found Component Wall",
+    description:
+      "A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types.",
+  },
+  "ui-not-found-types": {
+    description:
+      "The ShortcutItem and NotFoundAction types and the shared props used by the six not-found items.",
+    categories: ["marketing", "feedback"],
+    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundBaseProps, NotFoundShortcutProps and NotFoundWallProps. Not used on its own.",
   },
   error: {
     title: "Error",
     description:
-      "A responsive, animated Cyberpunk Diagnostic Terminal Error Website Section with full Light and Dark mode adaptive styling, diagnostic monitors, and live stacktrace inspection.",
+      "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named export: ErrorSection (also default export) and ErrorSectionProps. Designed to serve as a full-page 500, 404, or runtime error boundary with light & dark theme support, one-click incident copying, and reboot action triggers.",
+    docs: "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code.",
+  },
+  "error-terminal": {
+    title: "Error Terminal",
+    description:
+      "A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library.",
+  },
+  "error-modern-radar": {
+    title: "Error Modern Radar",
+    description:
+      "A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-service-pipeline": {
+    title: "Error Service Pipeline",
+    description:
+      "A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-quantum-glitch": {
+    title: "Error Quantum Glitch",
+    description:
+      "A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-prismatic-glass": {
+    title: "Error Prismatic Glass",
+    description:
+      "A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+  },
+  "ui-error-kit": {
+    description:
+      "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+    categories: ["marketing", "feedback"],
+    docs: "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
   },
   "secure-envelope": {
     description:
-      "An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
+      "Deprecated all-in-one wrapper for the envelope designs. Install voucher-envelope, folder-envelope, smart-card-envelope, train-ticket-envelope or boarding-pass-envelope, or build your own on envelope.",
     categories: ["data-display", "marketing", "actions"],
-    docs: "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated.",
+    docs: "Default and named export: SecureEnvelope (also ConfidentialFolder), which maps `cardDesign` and `data` onto the matching design. It re-exports Envelope and its parts, the five designs, their seal art, aliases and prop types, and therefore installs all of them. Import the per-design files in new code.",
+  },
+  envelope: {
+    title: "Envelope",
+    description:
+      "A tinted sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Compose it from sleeve, card and face parts to reveal a ticket, pass, dossier or invitation.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named exports: Envelope, useEnvelope, the parts EnvelopeSleeve, EnvelopeCard, EnvelopeFront, EnvelopeBack, EnvelopeBadge, EnvelopeEmblem, EnvelopeTitle, EnvelopeBarcode, EnvelopeLabel, EnvelopeStat, EnvelopeStatList, EnvelopeStamp, EnvelopeBand, EnvelopePerforation, EnvelopeLiveDot, and the types. `interactionMode` is step-flip (default, three clicks) or auto-flip; `color`, `fill`, `sleeveTint`, `initialPeek` (capped at 14% of the sleeve), `hoverPeek` (30%) and `cardVariant` (adaptive | ivory) shape it. CSS transforms only; reduced motion skips the movement.",
+  },
+  "voucher-envelope": {
+    title: "Voucher Envelope",
+    description:
+      "A reward voucher in a tinted sleeve with a classified crest. One click slides the card out and flips it to its terms.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: VoucherEnvelope, VOUCHER_DEFAULTS (the sample copy) and the VoucherEnvelopeProps type. Pass fields such as `sleeveTitle`, `frontTitle`, `highlightQuote`, `metrics` ({ label, value }[]), plus any `envelope` prop. Installs envelope and ui-envelope-seal.",
+  },
+  "folder-envelope": {
+    title: "Folder Envelope",
+    description:
+      "A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: FolderEnvelope, FOLDER_DEFAULTS and the FolderEnvelopeProps type. Pass fields such as `idNumber`, `tagline`, `stampBadge`, `dossierNumber`, `metrics`; `color` paints sleeve and card in one colour. Installs envelope and ui-envelope-seal.",
+  },
+  "smart-card-envelope": {
+    title: "Smart Card Envelope",
+    description:
+      "A biometric identity card in a key-vault sleeve, with a chip, an NFC glyph and a clearance badge. Three clicks: open, flip to the signature side, close.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: SmartCardEnvelope, SMART_CARD_DEFAULTS, the circuit, chip and NFC art (CyberNexusSeal, SmartChipGlyph, NfcContactlessGlyph, CyberCircuitWatermark) and the SmartCardEnvelopeProps type. Pass fields such as `holderName`, `roleTitle`, `authLevel`, `securityKey`, `hashSignature`. Installs envelope.",
+  },
+  "train-ticket-envelope": {
+    title: "Train Ticket Envelope",
+    description:
+      "A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: TrainTicketEnvelope, TRAIN_TICKET_DEFAULTS, the Hyperbolt art (HyperboltTrainLogo, TrainWatermark, HyperboltSleeveSeal) and the TrainTicketEnvelopeProps type. Pass fields such as `passengerName`, `routeText` (split at the dash or arrow), `departureTime`, `seatNumber`, `trainNumber`. Installs envelope.",
+  },
+  "boarding-pass-envelope": {
+    title: "Boarding Pass Envelope",
+    description:
+      "An airline boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: BoardingPassEnvelope, BOARDING_PASS_DEFAULTS, the aviation art (AviationRadarSeal, FlightWingsLogo, AirplaneWatermark) and the BoardingPassEnvelopeProps type. Pass fields such as `passengerName`, `flightRoute` (split into two airport codes) or `origin` and `destination`, `flightNumber`, `gate`, `seatNumber`. Installs envelope.",
+  },
+  "ui-envelope-seal": {
+    description:
+      "The classified security crest drawn by the voucher and folder envelope items.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: ClassifiedSeal and OrbitalSpirograph (the same drawing under its old name). Not used on its own.",
   },
   "scroll-split-cards": {
     description:
@@ -618,9 +755,36 @@ export const META: Record<string, ItemMeta> = {
   },
   "command-palette": {
     description:
-      "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
+      "Deprecated all-in-one wrapper for the three command palettes. Install command-palette-linear, command-palette-nested or command-palette-ai instead.",
     categories: ["navigation", "actions"],
-    docs: "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses.",
+    docs: "Default and named export: CommandPalette, which renders the matching palette from `variant` (linear | nested | ai). It also re-exports CommandPaletteLinear, CommandPaletteNested, CommandPaletteAi, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE and the types, and therefore installs all three. Import the per-palette files in new code.",
+  },
+  "command-palette-linear": {
+    title: "Command Palette Linear",
+    description:
+      "An always-open command palette with instant search, grouped commands and shortcut keycaps. It sits in your layout like a card, with no trigger or overlay.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts.",
+  },
+  "command-palette-nested": {
+    title: "Command Palette Nested",
+    description:
+      "An always-open command palette for one record, with drill-down Status, Assignee, Priority and Project sub-menus. Backspace or the back button returns.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts.",
+  },
+  "command-palette-ai": {
+    title: "Command Palette AI",
+    description:
+      "An always-open Ask AI palette: suggested questions, a skeleton, then a streamed answer with citations and sources. Answers come from a built-in knowledge base, not a model.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
+  },
+  "ui-command-palette-parts": {
+    description:
+      "The tray shell, result list, search field, key hints and look constants shared by the three command palette items.",
+    categories: ["navigation", "actions"],
+    docs: "Named exports: Shell, ResultList, SearchField, Hints, KeyCap, Chip, BackButton, PALETTE_CSS, the surface constants and the CommandPaletteItemType, CommandPaletteVariant types. Not used on its own.",
   },
   "context-menu": {
     usageDependencies: ["ui-animated-icons"],
@@ -917,9 +1081,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "avatar-stack": {
     description:
-      "A row of overlapping faces that folds the rest into a +N disc and takes a trailing action. Use it as the social-proof cue under a headline or beside a count.",
+      "A row of overlapping faces built from an avatars array: zoom or spread on hover, a name tooltip, a +N disc for the rest and a trailing action. Use it as the social-proof cue under a headline or beside a count.",
     categories: ["data-display"],
-    docs: "Named export: AvatarStack. `avatars` are { src, alt? }; `size` sm | md | lg; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips.",
+    docs: "Named export: AvatarStack (default). `avatars` are { src, alt?, name?, designation? }; `variant` default | zoom | spread; `type` default | tooltip | tooltip-arrow; `size` sm | md | lg | xl; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips. `variant=\"shift\"` still works and installs avatar-group too; use avatar-group directly for that style.",
+  },
+  "avatar-group": {
+    description:
+      "A composable group of overlapping faces that lift on a spring when hovered, with one tooltip that glides between them. Use it for active viewers and team rows where you place each face yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: AvatarGroup and AvatarGroupTooltipArrow; Avatar and AvatarGroupTooltip come from the avatar-stack-kit item. Place <Avatar> children inside <AvatarGroup>, each with an <img> and an optional <AvatarGroupTooltip designation>. `translate` is the lift (default -30%), `invertOverlap` keeps earlier faces on top, `showTooltip` turns the tooltip off, `transition` tunes the spring.",
+  },
+  "ui-avatar-stack-kit": {
+    description:
+      "The round Avatar and AvatarGroupTooltip parts shared by the avatar-stack and avatar-group items. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: Avatar, AvatarGroupTooltip, SIZES, ENTRANCE_CSS and the AvatarStackSize and AvatarProps types.",
   },
   "fashion-hero": {
     description:
@@ -1615,9 +1791,64 @@ export const META: Record<string, ItemMeta> = {
   },
   "cursor-animation": {
     description:
-      "Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
+      "Deprecated all-in-one wrapper for the seven cursor effects. Install image-trail-cursor, label-cursor, disc-cursor, pixel-trail-cursor, name-tag-cursor, magnetic-cursor or glow-trail-cursor instead.",
     categories: ["utilities", "marketing"],
-    docs: "Named export: CursorAnimation. `variant` is image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label` tune the trail, `name` the tag, `columns` the pixel grid width. `label` reads `data-cursor-label`; `cursor` is a spring-follow dot reading `data-cursor-grow`; `magnetic` reads `data-cursor-magnet`. Custom cursors yield to elements that set their own cursor. Wrap a region rather than the page. Pointer-only — no effect on touch.",
+    docs: "Named and default export: CursorAnimation, which renders the matching effect from `variant` (image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label`, `name` and `columns` pass through). It also re-exports ImageTrailCursor, LabelCursor, DiscCursor, PixelTrailCursor, NameTagCursor, MagneticCursor and GlowTrailCursor, and therefore installs all seven. Import the per-effect files in new code.",
+  },
+  "image-trail-cursor": {
+    title: "Image Trail Cursor",
+    description:
+      "Photos blur in along the pointer's path, drift along its heading and fade away, behind a soft pointer arrow. Use it on portfolio and agency heroes.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: ImageTrailCursor and the ImageTrailCursorProps type. Pass `images` (string[], eight bundled photos by default), `distance` (px of pointer travel between photos, default 96), `label` (pill text beside the pointer, default \"Explore\", empty hides it), `children` (replaces the demo content) and `className`. GSAP moves everything; mouse and pen only, and under prefers-reduced-motion the system cursor stays.",
+  },
+  "label-cursor": {
+    title: "Label Cursor",
+    description:
+      "A soft pointer that opens into a pill naming whatever you hover. Use it for View, Play or Drag captions over cards and media.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: LabelCursor and the LabelCursorProps type. Put `data-cursor-label=\"View project\"` on any element inside it; the nearest ancestor with the attribute wins. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor.",
+  },
+  "disc-cursor": {
+    title: "Disc Cursor",
+    description:
+      "A spring-follow dot that inverts what is under it and scales up over any element marked data-cursor-grow. Use it as a custom cursor that grows over headings and links.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: DiscCursor and the DiscCursorProps type. Put `data-cursor-grow` on any element inside it. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor.",
+  },
+  "pixel-trail-cursor": {
+    title: "Pixel Trail Cursor",
+    description:
+      "Hard squares in the theme colour strike under the pointer and dissolve behind it in a blur. Use it on a playful or retro card or hero.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: PixelTrailCursor and the PixelTrailCursorProps type. Pass `columns` (squares across the frame, default 20; rows follow the height and the grid coarsens past 4200 cells), `children` and `className`.",
+  },
+  "name-tag-cursor": {
+    title: "Name Tag Cursor",
+    description:
+      "A pointer with a name tag that trails a beat behind, like a shared editor. Use it on collaboration pages.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: NameTagCursor and the NameTagCursorProps type. Pass `name` (tag text, default \"Maya\"), `children` and `className`. Installs ui-animated-icons for the demo content.",
+  },
+  "magnetic-cursor": {
+    title: "Magnetic Cursor",
+    description:
+      "A dot that opens into a frame around any element marked data-cursor-magnet and pulls that element toward the pointer. Use it on buttons and links.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: MagneticCursor and the MagneticCursorProps type. Put `data-cursor-magnet` on any element inside it; the element leans about a third of the way toward the pointer and springs back. Pass `children` and `className`.",
+  },
+  "glow-trail-cursor": {
+    title: "Glow Trail Cursor",
+    description:
+      "A tapering comet of soft dots chases the pointer, each following the one before it, and fades to nothing. Use it on dark, atmospheric heroes.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: GlowTrailCursor and the GlowTrailCursorProps type. Pass `children` to replace the demo content and `className` for the root.",
+  },
+  "ui-cursor-stage": {
+    description:
+      "The rounded stage, pointer watcher and arrow shared by the seven cursor items.",
+    categories: ["utilities"],
+    docs: "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own.",
   },
   "ui-fluid-glass-slider": {
     description:
@@ -1903,9 +2134,29 @@ export const META: Record<string, ItemMeta> = {
   "designs-toolkit": {
     title: "Designs Toolkit",
     description:
-      "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines.",
+      "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines. Installs both boards; use designs-toolkit-grid or roadmap-board to take just one.",
     categories: ["marketing", "data-display"],
-    docs: "Named exports: DesignsToolkitBlock (default), ToolkitItem.",
+    docs: "Deprecated wrapper. Named exports: DesignsToolkitBlock (default; `variant` grid | roadmap), ToolkitItem. Prefer designs-toolkit-grid or roadmap-board.",
+  },
+  "designs-toolkit-grid": {
+    title: "Designs Toolkit Grid",
+    description:
+      "A pinned resource corkboard: staggered cards with glossy 3D pushpins, brand badges and bold numbering, joined by dashed paths. Use it for a curated list of tools or resources.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: DesignsToolkitGrid (plus the brand logos and item sets such as DribbbleLogo and CREATIVE_TOOLKIT_ITEMS). `items` are ToolkitItem[] ({ number, title, description, icon, accentColor, pinColor, onClick }, from ui-pin-board); `showDashedLine`, `showGrid` and `showLines` toggle the decoration; `animated`, `autoStartOnView` and `animationDuration` control the card emergence.",
+  },
+  "roadmap-board": {
+    title: "Roadmap Board",
+    description:
+      "A winding roadmap of pinned cards on an alternating S-curve with notebook ruled lines and a closing partner note. Use it for steps, milestones or a process that reads as a path.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: RoadmapBoard (plus ROADMAP_TOOLKIT_ITEMS). `items` are ToolkitItem[] (from ui-pin-board), five fit the path; `footerNote` ({ avatar?, text?, highlightText? }) is the closing badge; `showDashedLine` and `showLines` toggle the path and ruled lines; `animated`, `autoStartOnView` and `animationDuration` control the sequence.",
+  },
+  "ui-pin-board": {
+    description:
+      "The ToolkitItem and FooterNote types and the reveal helpers shared by the designs-toolkit-grid and roadmap-board items. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount.",
   },
   "solar-snapshot-hero": {
     title: "Solar Snapshot Hero",

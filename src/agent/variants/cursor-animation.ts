@@ -1,17 +1,18 @@
 import type { PageVariants } from "./types";
 
 /**
- * Cursor Animation: one item (`cursor-animation`) with seven looks picked by
- * the `variant` prop. Claims come from
+ * Cursor Animation: seven looks, each its own registry item (`image-trail-cursor`,
+ * `label-cursor`, `disc-cursor`, `pixel-trail-cursor`, `name-tag-cursor`,
+ * `magnetic-cursor`, `glow-trail-cursor`). Claims come from
  * src/app/docs/[framework]/cursor-animation/page.mdx.
  */
 export const cursorAnimation: PageVariants = {
   slug: "cursor-animation",
-  intro: "Seven soft, blurred cursor effects for any region, all one component switched by `variant`. Find out whether the effect should leave a trail, label what is under the pointer or pull toward it, then offer the matching looks.",
+  intro: "Seven soft, blurred cursor effects for any region, each its own component. Find out whether the effect should leave a trail, label what is under the pointer or pull toward it, then offer the matching looks.",
   gotchas: [
-    "All looks are one item, `cursor-animation`; set `variant` on `CursorAnimation` to pick the look. The default is `image-trail`.",
+    "Each look is its own item (for example `label-cursor` renders `LabelCursor`): install only the one the user picks. The old `cursor-animation` item with `variant` still works but installs all seven.",
     "`label`, `cursor` and `magnetic` react to elements marked `data-cursor-label`, `data-cursor-grow` and `data-cursor-magnet`; without those marks the effect has nothing to act on.",
-    "Without `children` each variant renders its own demo content. The root is `min-h-[420px] sm:min-h-[520px]`; override it with `className`.",
+    "Without `children` each look renders its own demo content. The root is `min-h-[420px] sm:min-h-[520px]`; override it with `className`.",
   ],
   variants: [
     {
@@ -22,7 +23,7 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["a portfolio, gallery or creative studio hero"],
       avoidIf: ["you have no images to trail"],
       traits: ["image trail", "default"],
-      item: "cursor-animation",
+      item: "image-trail-cursor",
       demo: "cursor-animation",
       example: "Image Trail",
     },
@@ -34,11 +35,10 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["a playful or retro card or hero"],
       avoidIf: ["you want a smooth, soft pointer"],
       traits: ["squares", "theme colour", "columns prop"],
-      item: "cursor-animation",
+      item: "pixel-trail-cursor",
       demo: "cursor-animation",
       example: "Pixel Trail",
       props: { variant: "pixel-trail", columns: 20 },
-      setProps: { variant: "pixel-trail" },
     },
     {
       id: "glow-trail",
@@ -48,11 +48,10 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["a dark, atmospheric hero or product page"],
       avoidIf: ["you need to label or highlight elements"],
       traits: ["soft dots", "comet"],
-      item: "cursor-animation",
+      item: "glow-trail-cursor",
       demo: "cursor-animation",
       example: "Glow Trail",
       props: { variant: "glow-trail" },
-      setProps: { variant: "glow-trail" },
     },
     {
       id: "label",
@@ -62,11 +61,10 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["captions like View or Drag over cards and media"],
       avoidIf: ["nothing on the page needs a hover label"],
       traits: ["pill", "data-cursor-label"],
-      item: "cursor-animation",
+      item: "label-cursor",
       demo: "cursor-animation",
       example: "Label Pill",
       props: { variant: "label" },
-      setProps: { variant: "label" },
     },
     {
       id: "cursor",
@@ -76,11 +74,10 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["a custom cursor that grows over links and buttons"],
       avoidIf: ["you want a trail instead of a single dot"],
       traits: ["spring follow", "blend", "data-cursor-grow"],
-      item: "cursor-animation",
+      item: "disc-cursor",
       demo: "cursor-animation",
       example: "Frosted Disc",
       props: { variant: "cursor" },
-      setProps: { variant: "cursor" },
     },
     {
       id: "name-tag",
@@ -90,11 +87,10 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["collaboration or multiplayer-style pages"],
       avoidIf: ["there is no person or name to show"],
       traits: ["tag", "name prop", "lagging"],
-      item: "cursor-animation",
+      item: "name-tag-cursor",
       demo: "cursor-animation",
       example: "Name Tag",
       props: { variant: "name-tag", name: "Maya" },
-      setProps: { variant: "name-tag" },
     },
     {
       id: "magnetic",
@@ -104,11 +100,10 @@ export const cursorAnimation: PageVariants = {
       bestFor: ["buttons and links that should feel pulled toward the pointer"],
       avoidIf: ["nothing on the page is a target to snap to"],
       traits: ["frame", "leans toward pointer", "data-cursor-magnet"],
-      item: "cursor-animation",
+      item: "magnetic-cursor",
       demo: "cursor-animation",
       example: "Magnetic",
       props: { variant: "magnetic" },
-      setProps: { variant: "magnetic" },
     },
   ],
 };
