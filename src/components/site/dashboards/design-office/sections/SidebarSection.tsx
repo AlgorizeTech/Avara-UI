@@ -239,7 +239,7 @@ export function SidebarSection({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden h-full w-[220px] shrink-0 overflow-y-auto border-r border-[#ececef] bg-white @4xl:block">
+      <aside className="hidden h-full w-[220px] shrink-0 overflow-y-auto border-r border-[#ececef] bg-white @4xl:block [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8]">
         <SidebarContent activeNav={activeNav} onSelectNav={onSelectNav} />
       </aside>
 
@@ -267,7 +267,7 @@ export function SidebarSection({
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 h-full w-[236px] shrink-0 overflow-y-auto border-r border-[#ececef] bg-white"
+              className="relative z-10 h-full w-[236px] shrink-0 overflow-y-auto border-r border-[#ececef] bg-white [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8]"
             >
               <SidebarContent
                 activeNav={activeNav}

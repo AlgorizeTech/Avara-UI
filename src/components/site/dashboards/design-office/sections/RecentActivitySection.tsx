@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Clock } from "lucide-react";
 import data from "../data.json";
 
@@ -9,6 +10,7 @@ export function RecentActivitySection({
 }: {
   searchQuery?: string;
 }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const { title, groups } = data.recentActivity;
   const query = searchQuery.trim().toLowerCase();
 
@@ -27,7 +29,12 @@ export function RecentActivitySection({
   const displayGroups = filteredGroups.length > 0 ? filteredGroups : groups;
 
   return (
-    <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+    <motion.section
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.48, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+    >
       {/* Header */}
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
@@ -39,15 +46,22 @@ export function RecentActivitySection({
 
       {/* Activity Groups */}
       <div className="mt-3 space-y-3">
-        {displayGroups.map((group) => (
+        {displayGroups.map((group, gIdx) => (
           <div key={group.label}>
             <p className="text-[10.5px] font-medium text-[#71717a]">
               {group.label}
             </p>
             <div className="mt-1.5 space-y-2">
-              {group.items.map((item) => (
-                <div
+              {group.items.map((item, iIdx) => (
+                <motion.div
                   key={item.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.36,
+                    delay: prefersReducedMotion ? 0 : 0.28 + (gIdx * 2 + iIdx) * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="flex items-center justify-between gap-2.5 rounded-lg border border-[#f0f0f3] bg-[#fafafa] px-2.5 py-2"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
@@ -70,12 +84,12 @@ export function RecentActivitySection({
                   <span className="shrink-0 text-[11.5px] font-semibold text-[#111827] tabular-nums">
                     {item.price}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }

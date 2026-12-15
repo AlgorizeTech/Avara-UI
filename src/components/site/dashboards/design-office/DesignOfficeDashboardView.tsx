@@ -39,7 +39,7 @@ function DesignOfficeDashboardPreview() {
   return (
     <div
       className={cn(
-        "@container relative flex h-[min(820px,84dvh)] min-h-[560px] w-full overflow-hidden bg-[#f8f9fb] text-[#111827] antialiased",
+        "@container relative flex h-[min(820px,84dvh)] min-h-[560px] [[role=dialog]_&]:h-[calc(100dvh-49px)] w-full overflow-hidden bg-white text-[#111827] antialiased",
         inter.className,
       )}
     >
@@ -52,7 +52,7 @@ function DesignOfficeDashboardPreview() {
       />
 
       {/* Main Content Area */}
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-[#f8f9fb]">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
         <TopbarSection
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -63,7 +63,7 @@ function DesignOfficeDashboardPreview() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
-        <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5">
+        <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5 [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8] hover:[&::-webkit-scrollbar-thumb]:bg-[#a1a1aa]">
           {/* 4-Column KPI Summary Row */}
           <KpiCardsSection
             periodMultiplier={periodMultiplier * channelMultiplier}

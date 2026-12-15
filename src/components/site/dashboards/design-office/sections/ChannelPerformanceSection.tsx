@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, PieChart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountUpNumber } from "../CountUpNumber";
@@ -12,6 +12,7 @@ export function ChannelPerformanceSection({
 }: {
   selectedChannel?: string;
 }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const { title, totalLabel, totalSegments, channels } =
     data.channelPerformance;
 
@@ -48,7 +49,12 @@ export function ChannelPerformanceSection({
   });
 
   return (
-    <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+    <motion.section
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+    >
       {/* Header */}
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
@@ -68,13 +74,13 @@ export function ChannelPerformanceSection({
               y1={seg.y1}
               x2={seg.x2}
               y2={seg.y2}
-              initial={false}
+              initial={prefersReducedMotion ? false : { stroke: "#e4e4e7" }}
               animate={{
                 stroke: seg.filled ? "#27272a" : "#e4e4e7",
               }}
               transition={{
-                duration: 0.3,
-                delay: seg.index * 0.015,
+                duration: 0.35,
+                delay: prefersReducedMotion ? 0 : 0.14 + seg.index * 0.025,
               }}
               strokeWidth="8"
               strokeLinecap="round"
@@ -91,11 +97,18 @@ export function ChannelPerformanceSection({
 
       {/* Channel List */}
       <ul className="mt-4 divide-y divide-[#f4f4f5]">
-        {displayChannels.map((ch) => {
+        {displayChannels.map((ch, idx) => {
           const isUp = ch.trend === "up";
           return (
-            <li
+            <motion.li
               key={ch.name}
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.38,
+                delay: prefersReducedMotion ? 0 : 0.22 + idx * 0.07,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="flex items-center justify-between gap-2 py-2.5 first:pt-1 last:pb-0"
             >
               <div className="min-w-0">
@@ -123,10 +136,10 @@ export function ChannelPerformanceSection({
                   {ch.amount}
                 </span>
               </div>
-            </li>
+            </motion.li>
           );
         })}
       </ul>
-    </section>
+    </motion.section>
   );
 }

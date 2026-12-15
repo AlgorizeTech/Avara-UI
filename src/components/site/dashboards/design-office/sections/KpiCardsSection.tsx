@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -111,18 +111,29 @@ export function KpiCardsSection({
     : data.kpis;
   const items = visibleKpis.length > 0 ? visibleKpis : data.kpis;
 
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <section
       aria-label="Key metrics"
       className="grid grid-cols-1 gap-3 @sm:grid-cols-2 @4xl:grid-cols-4"
     >
-      {items.map((kpi) => {
+      {items.map((kpi, idx) => {
         const Icon = KPI_ICON_MAP[kpi.icon] ?? Tag;
         const isUp = kpi.trend === "up";
 
         return (
-          <article
+          <motion.article
             key={kpi.id}
+            initial={
+              prefersReducedMotion ? false : { opacity: 0, y: 12 }
+            }
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.45,
+              delay: prefersReducedMotion ? 0 : idx * 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
           >
             {/* Outer Header Strip */}
@@ -173,7 +184,7 @@ export function KpiCardsSection({
                 <span className="text-[#71717a]">{kpi.note}</span>
               </div>
             </div>
-          </article>
+          </motion.article>
         );
       })}
     </section>

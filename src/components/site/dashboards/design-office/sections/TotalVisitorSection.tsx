@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check, ChevronDown, Eye, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountUpNumber } from "../CountUpNumber";
@@ -20,6 +21,7 @@ export function TotalVisitorSection({
   channelMultiplier?: number;
   selectedChannel?: string;
 }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const {
     title,
     period,
@@ -67,7 +69,12 @@ export function TotalVisitorSection({
     visibleChannels.length > 0 ? visibleChannels : channels;
 
   return (
-    <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+    <motion.section
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.48, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+    >
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
@@ -183,13 +190,22 @@ export function TotalVisitorSection({
                   selectedCell.row === rIdx && selectedCell.col === cIdx;
                 const showPill = isSelected || Boolean(cell.highlight);
                 return (
-                  <button
+                  <motion.button
                     key={`${slot.time}-${days[cIdx]}`}
                     type="button"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                      duration: 0.3,
+                      delay: prefersReducedMotion ? 0 : 0.22 + (rIdx * 5 + cIdx) * 0.02,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     onClick={() => setSelectedCell({ row: rIdx, col: cIdx })}
                     title={`${days[cIdx]} ${slot.time}: ${cell.value} visitors`}
                     className={cn(
-                      "flex h-5 items-center justify-center rounded-[5px] text-[9px] font-semibold transition-all cursor-pointer",
+                      "flex h-5 items-center justify-center rounded-[5px] text-[9px] font-semibold transition-colors cursor-pointer",
                       showPill
                         ? "bg-[#18181b] text-white ring-1 ring-[#18181b]"
                         : INTENSITY_CLASSES[cell.intensity] ?? "bg-[#f4f4f5]",
@@ -201,13 +217,13 @@ export function TotalVisitorSection({
                         <span>{cell.value}</span>
                       </span>
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check, ChevronDown, Info, LineChart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountUpNumber } from "../CountUpNumber";
@@ -33,6 +33,7 @@ export function AverageSalesSection({
 }: {
   channelMultiplier?: number;
 }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const {
     title,
     headlineAmount,
@@ -88,41 +89,61 @@ export function AverageSalesSection({
     [series, filterScale, selectedYear],
   );
 
-  const { revPoints, tgtPoints, revPath, revAreaPath, tgtPath, tgtAreaPath } =
-    useMemo(() => {
-      const minVal = 9000;
-      const maxVal = 26000;
-      const plotW = CHART_W - PAD_L - PAD_R;
-      const plotH = CHART_H - PAD_T - PAD_B;
+  const {
+    revPoints,
+    tgtPoints,
+    revPath,
+    revAreaPath,
+    tgtPath,
+    tgtAreaPath,
+    flatPath,
+    flatAreaPath,
+  } = useMemo(() => {
+    const minVal = 9000;
+    const maxVal = 26000;
+    const plotW = CHART_W - PAD_L - PAD_R;
+    const plotH = CHART_H - PAD_T - PAD_B;
 
-      const toCoord = (idx: number, val: number) => ({
-        x: PAD_L + (idx / Math.max(scaledSeries.length - 1, 1)) * plotW,
-        y: PAD_T + (1 - (val - minVal) / (maxVal - minVal)) * plotH,
-      });
+    const toCoord = (idx: number, val: number) => ({
+      x: PAD_L + (idx / Math.max(scaledSeries.length - 1, 1)) * plotW,
+      y: PAD_T + (1 - (val - minVal) / (maxVal - minVal)) * plotH,
+    });
 
-      const rPts = scaledSeries.map((item, idx) => toCoord(idx, item.revenue));
-      const tPts = scaledSeries.map((item, idx) => toCoord(idx, item.target));
-      const rPath = buildSmoothPath(rPts);
-      const tPath = buildSmoothPath(tPts);
-      const baseLineY = CHART_H - PAD_B;
-      const rArea =
-        rPts.length > 0
-          ? `${rPath} L ${rPts[rPts.length - 1].x} ${baseLineY} L ${rPts[0].x} ${baseLineY} Z`
-          : "";
-      const tArea =
-        tPts.length > 0
-          ? `${tPath} L ${tPts[tPts.length - 1].x} ${baseLineY} L ${tPts[0].x} ${baseLineY} Z`
-          : "";
+    const rPts = scaledSeries.map((item, idx) => toCoord(idx, item.revenue));
+    const tPts = scaledSeries.map((item, idx) => toCoord(idx, item.target));
+    const baseLineY = CHART_H - PAD_B;
+    const fPts = scaledSeries.map((_, idx) => ({
+      x: PAD_L + (idx / Math.max(scaledSeries.length - 1, 1)) * plotW,
+      y: baseLineY,
+    }));
 
-      return {
-        revPoints: rPts,
-        tgtPoints: tPts,
-        revPath: rPath,
-        revAreaPath: rArea,
-        tgtPath: tPath,
-        tgtAreaPath: tArea,
-      };
-    }, [scaledSeries]);
+    const rPath = buildSmoothPath(rPts);
+    const tPath = buildSmoothPath(tPts);
+    const fPath = buildSmoothPath(fPts);
+    const rArea =
+      rPts.length > 0
+        ? `${rPath} L ${rPts[rPts.length - 1].x} ${baseLineY} L ${rPts[0].x} ${baseLineY} Z`
+        : "";
+    const tArea =
+      tPts.length > 0
+        ? `${tPath} L ${tPts[tPts.length - 1].x} ${baseLineY} L ${tPts[0].x} ${baseLineY} Z`
+        : "";
+    const fArea =
+      fPts.length > 0
+        ? `${fPath} L ${fPts[fPts.length - 1].x} ${baseLineY} L ${fPts[0].x} ${baseLineY} Z`
+        : "";
+
+    return {
+      revPoints: rPts,
+      tgtPoints: tPts,
+      revPath: rPath,
+      revAreaPath: rArea,
+      tgtPath: tPath,
+      tgtAreaPath: tArea,
+      flatPath: fPath,
+      flatAreaPath: fArea,
+    };
+  }, [scaledSeries]);
 
   const activePoint = scaledSeries[activeIdx] ?? scaledSeries[0];
   const activeRevCoord = revPoints[activeIdx] ?? revPoints[0];
@@ -131,7 +152,12 @@ export function AverageSalesSection({
     `$${val.toLocaleString("en-US")}`;
 
   return (
-    <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+    <motion.section
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+    >
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
@@ -320,15 +346,15 @@ export function AverageSalesSection({
 
           {/* Target Area + Line */}
           <motion.path
-            initial={false}
+            initial={prefersReducedMotion ? false : { d: flatAreaPath }}
             animate={{ d: tgtAreaPath }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             fill="url(#designOfficeTgtArea)"
           />
           <motion.path
-            initial={false}
+            initial={prefersReducedMotion ? false : { d: flatPath }}
             animate={{ d: tgtPath }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             fill="none"
             stroke="#d4d4d8"
             strokeWidth="1.5"
@@ -337,15 +363,15 @@ export function AverageSalesSection({
 
           {/* Revenue Area + Line */}
           <motion.path
-            initial={false}
+            initial={prefersReducedMotion ? false : { d: flatAreaPath }}
             animate={{ d: revAreaPath }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             fill="url(#designOfficeRevArea)"
           />
           <motion.path
-            initial={false}
+            initial={prefersReducedMotion ? false : { d: flatPath }}
             animate={{ d: revPath }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
             fill="none"
             stroke="#3b82f6"
             strokeWidth="2"
@@ -372,17 +398,25 @@ export function AverageSalesSection({
                   fill="transparent"
                 />
                 <motion.circle
-                  initial={false}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { cx: tPt.x, cy: CHART_H - PAD_B, r: 0 }
+                  }
                   animate={{ cx: tPt.x, cy: tPt.y, r: isActive ? 4 : 2.5 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                   fill={isActive ? "#a1a1aa" : "#ffffff"}
                   stroke="#d4d4d8"
                   strokeWidth="1.5"
                 />
                 <motion.circle
-                  initial={false}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { cx: rPt.x, cy: CHART_H - PAD_B, r: 0 }
+                  }
                   animate={{ cx: rPt.x, cy: rPt.y, r: isActive ? 4.5 : 2.5 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
                   fill={isActive ? "#3b82f6" : "#ffffff"}
                   stroke="#3b82f6"
                   strokeWidth="1.75"
@@ -439,6 +473,6 @@ export function AverageSalesSection({
           </div>
         )}
       </div>
-    </section>
+    </motion.section>
   );
 }

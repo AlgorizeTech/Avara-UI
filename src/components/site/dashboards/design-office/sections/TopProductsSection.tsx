@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { BarChart3, Box, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountUpNumber } from "../CountUpNumber";
@@ -12,6 +12,7 @@ export function TopProductsSection({
 }: {
   channelMultiplier?: number;
 }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const { title, period, periodOptions, summaryCount, items } =
     data.topProducts;
 
@@ -46,7 +47,12 @@ export function TopProductsSection({
   ];
 
   return (
-    <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+    <motion.section
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.48, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+    >
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
@@ -128,7 +134,7 @@ export function TopProductsSection({
 
         {/* Bars */}
         <div className="flex flex-1 items-end gap-2">
-          {items.map((item) => {
+          {items.map((item, idx) => {
             const scaledVal = Math.round(
               item.value * currentOpt.multiplier * channelMultiplier,
             );
@@ -140,11 +146,15 @@ export function TopProductsSection({
               <div key={item.name} className="flex flex-1 flex-col items-center">
                 <div className="flex h-[136px] w-full items-end">
                   <motion.div
-                    initial={false}
+                    initial={prefersReducedMotion ? false : { height: "0%" }}
                     animate={{ height: `${barRatio}%` }}
-                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      duration: 0.65,
+                      delay: prefersReducedMotion ? 0 : 0.15 + idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className={cn(
-                      "relative flex w-full items-end rounded-lg p-2",
+                      "relative flex w-full items-end overflow-hidden rounded-lg p-2",
                       item.tone === "dark" && "bg-[#3f3f46] text-white",
                       item.tone === "medium" && "bg-[#b4b4bc] text-[#18181b]",
                       item.tone === "light" && "bg-[#dcdce0] text-[#18181b]",
@@ -167,6 +177,6 @@ export function TopProductsSection({
           })}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
