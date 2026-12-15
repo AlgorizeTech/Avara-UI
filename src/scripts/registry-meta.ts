@@ -1617,7 +1617,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A light/dark toggle in icon, pill, dropdown, day-night or appearance-cards form, with a circular reveal that grows out of the control. Use it in a navbar or settings panel.",
     categories: ["utilities", "actions"],
-    docs: "Named export: ThemeSwitcher. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
+    docs: "Named exports: ThemeSwitcher (the dispatcher) and the five switchers it picks from, ThemeSwitcherIcon, ThemeSwitcherPill, ThemeSwitcherDropdown, ThemeSwitcherDayNight and ThemeSwitcherCards, for importing one directly. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
   },
   "design-components-folder": {
     description:
