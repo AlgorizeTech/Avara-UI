@@ -521,7 +521,19 @@ export const META: Record<string, ItemMeta> = {
       "Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
     categories: ["navigation", "marketing"],
     usageDependencies: ["dialog"],
-    docs: "Named exports: SocialLinks, SocialLinkList, SocialSharePopover, SocialShareFan, SocialCopyField (plus the SocialLink and SocialNetwork types). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. SocialSharePopover: `layout` list | row, `align`, `note`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+    docs: "Named exports: SocialLinks, SocialLinkList (plus the SocialLink and SocialNetwork types); SocialSharePopover, SocialShareFan and SocialCopyField are re-exported from social-share for one release (import them from SocialShareBlock in new code). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+  },
+  "social-share": {
+    description:
+      "Share buttons for a link: a bubble with a tail above any trigger (a list of apps or a row of icons), a round button that fans its links along an arc, and a read-only link field with a copy button. Use them on articles, photos, documents and videos.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: SocialSharePopover, SocialShareFan, SocialCopyField. `links` is { network, href, label?, handle? }[] (put the share-intent URL in `href`); `tone` is brand (default) | mono. SocialSharePopover: `layout` list | row, `align`, `note`, `defaultOpen`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false. Brand marks are inline SVG, so no icon package is needed. For a share dialog, compose SocialCopyField with SocialLinks from social-links inside a Dialog.",
+  },
+  "ui-social-links-base": {
+    description:
+      "The inline brand marks, the network list, the link types and the class tables shared by the social links and social share items. Installs with them; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: social-links and social-share import it. Exports the NETWORKS map, the SocialLink, SocialNetwork, SocialTone and LinkBehaviour types, and the class tables and helpers (BRAND, markColor, linkProps, keyOf).",
   },
   progress: {
     description:

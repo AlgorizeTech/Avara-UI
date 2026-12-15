@@ -10,7 +10,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 Brand-colour icon rows, a connect card and share buttons that open as a menu, a bubble, a fan or a dialog.
 
-export const usage_menu = `import { SocialSharePopover, type SocialLink } from "@/components/custom/blocks/SocialLinksBlock";
+export const usage_menu = `import { SocialSharePopover, type SocialLink } from "@/components/custom/blocks/SocialShareBlock";
 import { BookmarkIcon, SendIcon, Share2Icon, Trash2Icon, UsersIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 
@@ -117,7 +117,7 @@ export default function MonoIcons() {
   );
 }`;
 
-export const usage_bubble = `import { SocialSharePopover } from "@/components/custom/blocks/SocialLinksBlock";
+export const usage_bubble = `import { SocialSharePopover } from "@/components/custom/blocks/SocialShareBlock";
 
 export default function PostCard() {
   return (
@@ -159,7 +159,7 @@ export default function PostCard() {
   );
 }`;
 
-export const usage_fan = `import { SocialShareFan } from "@/components/custom/blocks/SocialLinksBlock";
+export const usage_fan = `import { SocialShareFan } from "@/components/custom/blocks/SocialShareBlock";
 
 export default function TrailCard() {
   return (
@@ -210,7 +210,8 @@ export const usage_dialog = `"use client";
 
 import { useState } from "react";
 import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/custom/blocks/DialogBlock";
-import { SocialCopyField, SocialLinks } from "@/components/custom/blocks/SocialLinksBlock";
+import { SocialLinks } from "@/components/custom/blocks/SocialLinksBlock";
+import { SocialCopyField } from "@/components/custom/blocks/SocialShareBlock";
 import { PlayIcon, Share2Icon } from "@/components/custom/ui/animated-icons";
 
 export default function ShareVideo() {
@@ -374,19 +375,6 @@ export default function DesignerProfile() {
   installation={<Installation name="social-links" usage="below" />}
   examples={[
     {
-      title: "Share menu",
-      description: "A share button in a document toolbar. The bubble opens by itself as the page loads, with one row per app, a copy button and an arrow on each, and a copy-link chip at the foot.",
-      propNotes: [
-        { prop: "defaultOpen", effect: "opens the bubble a moment after it mounts, so visitors see the opening animation. It still closes on Escape, an outside press or the button." },
-        { prop: "children", effect: "is your own trigger, a function that gets `open` and `triggerProps` to spread on its button. Leave it out for the built-in round button." },
-        { prop: "note", effect: "is the quiet line at the foot of the list, next to the copy-link chip." },
-      ],
-      props: { example: "menu" },
-      ground: "stone",
-      usage: usage_menu,
-      minHeight: 430,
-    },
-    {
       title: "Brand colours",
       description: "Every network in its own brand colour on one soft track. This is the default look, and a pill slides to whichever icon you hover.",
       propNotes: [
@@ -406,30 +394,6 @@ export default function DesignerProfile() {
       props: { example: "icons" },
       usage: usage_icons,
       minHeight: 220,
-    },
-    {
-      title: "Share bubble",
-      description: "The built-in round button on an article opens a capsule of icons above it, with a tail pointing back at the button.",
-      propNotes: [
-        { prop: "layout", value: '"row"', effect: "draws the bubble as a capsule of icons instead of a list of rows." },
-        { prop: "align", value: '"end"', effect: "lines the bubble up with the button's right edge, so a button at a card's right side stays on it." },
-      ],
-      props: { example: "bubble" },
-      ground: "stone",
-      usage: usage_bubble,
-      minHeight: 380,
-    },
-    {
-      title: "Share fan",
-      description: "A floating button on a trail photo fans its links out along an arc. Tap the button again to fold them back.",
-      propNotes: [
-        { prop: "fanDirection", value: '"up-left"', effect: "picks the corner the arc opens towards. Leave room on that side." },
-        { prop: "radius", effect: "is the distance in px from the button's centre to each link's centre. The default is 92; a short card uses less." },
-      ],
-      props: { example: "fan" },
-      ground: "stone",
-      usage: usage_fan,
-      minHeight: 560,
     },
     {
       title: "Share dialog",
@@ -456,6 +420,54 @@ export default function DesignerProfile() {
       usage: usage_bio,
       minHeight: 700,
     },
+    ]}
+/>
+
+<ExampleShowcase
+  headingLevel={2}
+  name="social-links"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="social-share" usage="below" />}
+  examples={[
+    {
+      title: "Share menu",
+      description: "A share button in a document toolbar. The bubble opens by itself as the page loads, with one row per app, a copy button and an arrow on each, and a copy-link chip at the foot.",
+      propNotes: [
+        { prop: "defaultOpen", effect: "opens the bubble a moment after it mounts, so visitors see the opening animation. It still closes on Escape, an outside press or the button." },
+        { prop: "children", effect: "is your own trigger, a function that gets `open` and `triggerProps` to spread on its button. Leave it out for the built-in round button." },
+        { prop: "note", effect: "is the quiet line at the foot of the list, next to the copy-link chip." },
+      ],
+      props: { example: "menu" },
+      ground: "stone",
+      usage: usage_menu,
+      code: extractCode("src/components/custom/blocks/SocialShareBlock.tsx"),
+      minHeight: 430,
+    },
+    {
+      title: "Share bubble",
+      description: "The built-in round button on an article opens a capsule of icons above it, with a tail pointing back at the button.",
+      propNotes: [
+        { prop: "layout", value: '"row"', effect: "draws the bubble as a capsule of icons instead of a list of rows." },
+        { prop: "align", value: '"end"', effect: "lines the bubble up with the button's right edge, so a button at a card's right side stays on it." },
+      ],
+      props: { example: "bubble" },
+      ground: "stone",
+      usage: usage_bubble,
+      minHeight: 380,
+    },
+    {
+      title: "Share fan",
+      description: "A floating button on a trail photo fans its links out along an arc. Tap the button again to fold them back.",
+      propNotes: [
+        { prop: "fanDirection", value: '"up-left"', effect: "picks the corner the arc opens towards. Leave room on that side." },
+        { prop: "radius", effect: "is the distance in px from the button's centre to each link's centre. The default is 92; a short card uses less." },
+      ],
+      props: { example: "fan" },
+      ground: "stone",
+      usage: usage_fan,
+      minHeight: 560,
+    },
   ]}
 />
 
@@ -481,7 +493,7 @@ export default function DesignerProfile() {
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/SocialLinksBlock`: `SocialLinks`, `SocialLinkList`, `SocialSharePopover`, `SocialShareFan`, `SocialCopyField` and the `SocialLink` type
+- Two items. `social-links` (`@/components/custom/blocks/SocialLinksBlock`) exports `SocialLinks`, `SocialLinkList` and the `SocialLink` type. `social-share` (`@/components/custom/blocks/SocialShareBlock`) exports `SocialSharePopover`, `SocialShareFan` and `SocialCopyField`. Install only the one the user picks; `social-links` still re-exports the share parts for one release, so it installs the share item too
 - `links` is `{ network, href, label?, handle? }[]`. For sharing, put the share-intent URL in `href`
 - `tone` defaults to `"brand"` (each mark in its colour); pass `tone="mono"` for one quiet colour
 - `SocialLinks` has four looks (`pill`, `tile`, `ghost`, `solid`) and the share buttons open as a menu, a bubble, a fan or a dialog: ask the user which one they want
