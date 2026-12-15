@@ -18,6 +18,7 @@ import { TopProductsSection } from "./sections/TopProductsSection";
 import { TotalVisitorSection } from "./sections/TotalVisitorSection";
 import { ProductsPageView } from "./pages/ProductsPageView";
 import { OrdersInvoicesPageView } from "./pages/OrdersInvoicesPageView";
+import { SalesAnalyticsPageView } from "./pages/SalesAnalyticsPageView";
 
 function DesignOfficeDashboardPreview() {
   const [activeNav, setActiveNav] = useState("dashboard");
@@ -73,6 +74,11 @@ function DesignOfficeDashboardPreview() {
             />
           ) : activeNav === "order" ? (
             <OrdersInvoicesPageView
+              searchQuery={searchQuery}
+              periodMultiplier={periodMultiplier * channelMultiplier}
+            />
+          ) : activeNav === "analytics" ? (
+            <SalesAnalyticsPageView
               searchQuery={searchQuery}
               periodMultiplier={periodMultiplier * channelMultiplier}
             />

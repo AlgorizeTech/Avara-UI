@@ -707,5 +707,131 @@
         "status": "Paid"
       }
     ]
+  },
+  "analyticsPage": {
+    "title": "Sales Analytics",
+    "subtitle": "Deep-dive into revenue velocity, conversion funnel, category mix, and regional performance.",
+    "ranges": [
+      { "id": "monthly", "label": "Monthly", "multiplier": 1 },
+      { "id": "quarterly", "label": "Quarterly", "multiplier": 2.9 },
+      { "id": "yearly", "label": "Yearly", "multiplier": 11.2 }
+    ],
+    "kpis": [
+      {
+        "id": "an-rev",
+        "title": "NET REVENUE",
+        "icon": "dollar",
+        "value": 142860,
+        "prefix": "$",
+        "delta": "14.2%",
+        "trend": "up",
+        "note": "vs previous period"
+      },
+      {
+        "id": "an-aov",
+        "title": "AVG ORDER VALUE",
+        "icon": "tag",
+        "value": 296,
+        "prefix": "$",
+        "delta": "4.8%",
+        "trend": "up",
+        "note": "Per checkout"
+      },
+      {
+        "id": "an-conv",
+        "title": "CONVERSION RATE",
+        "icon": "percent",
+        "value": 3.84,
+        "decimals": 2,
+        "suffix": "%",
+        "delta": "0.6%",
+        "trend": "up",
+        "note": "Storewide avg"
+      },
+      {
+        "id": "an-ret",
+        "title": "RETURNING BUYERS",
+        "icon": "repeat",
+        "value": 42.5,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "1.2%",
+        "trend": "down",
+        "note": "Repeat orders"
+      }
+    ],
+    "trendTabs": [
+      { "id": "revenue", "label": "Revenue" },
+      { "id": "profit", "label": "Net Profit" },
+      { "id": "orders", "label": "Orders" }
+    ],
+    "trendSeries": [
+      { "month": "Jan", "revenue": 16200, "prevRevenue": 13900, "profit": 6400, "prevProfit": 5200, "orders": 118, "prevOrders": 98 },
+      { "month": "Feb", "revenue": 14800, "prevRevenue": 13400, "profit": 5900, "prevProfit": 5100, "orders": 106, "prevOrders": 94 },
+      { "month": "Mar", "revenue": 18400, "prevRevenue": 15600, "profit": 7600, "prevProfit": 6200, "orders": 134, "prevOrders": 112 },
+      { "month": "Apr", "revenue": 21200, "prevRevenue": 17900, "profit": 8900, "prevProfit": 7100, "orders": 152, "prevOrders": 128 },
+      { "month": "May", "revenue": 19600, "prevRevenue": 18200, "profit": 8100, "prevProfit": 7400, "orders": 141, "prevOrders": 131 },
+      { "month": "Jun", "revenue": 22900, "prevRevenue": 19400, "profit": 9800, "prevProfit": 7900, "orders": 168, "prevOrders": 139 },
+      { "month": "Jul", "revenue": 24800, "prevRevenue": 20800, "profit": 10600, "prevProfit": 8600, "orders": 182, "prevOrders": 150 }
+    ],
+    "peakDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "peakSlots": [
+      {
+        "label": "06:00 - 12:00",
+        "cells": [
+          { "level": 1, "orders": 18, "revenue": 4200 },
+          { "level": 2, "orders": 29, "revenue": 6800 },
+          { "level": 3, "orders": 44, "revenue": 10400 },
+          { "level": 2, "orders": 31, "revenue": 7300 },
+          { "level": 3, "orders": 48, "revenue": 11500 },
+          { "level": 2, "orders": 36, "revenue": 8600 },
+          { "level": 1, "orders": 22, "revenue": 5100 }
+        ]
+      },
+      {
+        "label": "12:00 - 18:00",
+        "cells": [
+          { "level": 2, "orders": 34, "revenue": 8100 },
+          { "level": 4, "orders": 68, "revenue": 16400 },
+          { "level": 3, "orders": 52, "revenue": 12400 },
+          { "level": 4, "orders": 74, "revenue": 18200 },
+          { "level": 4, "orders": 79, "revenue": 19400 },
+          { "level": 3, "orders": 56, "revenue": 13500 },
+          { "level": 2, "orders": 38, "revenue": 9100 }
+        ]
+      },
+      {
+        "label": "18:00 - 24:00",
+        "cells": [
+          { "level": 2, "orders": 28, "revenue": 6700 },
+          { "level": 3, "orders": 49, "revenue": 11800 },
+          { "level": 4, "orders": 64, "revenue": 15600 },
+          { "level": 3, "orders": 51, "revenue": 12200 },
+          { "level": 4, "orders": 71, "revenue": 17300 },
+          { "level": 4, "orders": 66, "revenue": 16100 },
+          { "level": 3, "orders": 45, "revenue": 10900 }
+        ]
+      }
+    ],
+    "funnel": [
+      { "stage": "Store Visits", "count": 18420, "pct": 100 },
+      { "stage": "Product Views", "count": 11240, "pct": 61 },
+      { "stage": "Added to Cart", "count": 4180, "pct": 23 },
+      { "stage": "Checkout Started", "count": 1640, "pct": 9 },
+      { "stage": "Completed Orders", "count": 708, "pct": 4 }
+    ],
+    "categoryMix": [
+      { "name": "Outerwear", "amount": 54200, "share": 38, "tone": "bg-[#18181b]" },
+      { "name": "Footwear", "amount": 39980, "share": 28, "tone": "bg-[#3b82f6]" },
+      { "name": "Apparel", "amount": 31420, "share": 22, "tone": "bg-[#71717a]" },
+      { "name": "Accessories", "amount": 17260, "share": 12, "tone": "bg-[#d4d4d8]" }
+    ],
+    "regions": [
+      { "country": "United States", "code": "US", "orders": 214, "conversion": "4.2%", "revenue": 64200 },
+      { "country": "United Kingdom", "code": "UK", "orders": 112, "conversion": "3.9%", "revenue": 33400 },
+      { "country": "Germany", "code": "DE", "orders": 76, "conversion": "3.4%", "revenue": 22800 },
+      { "country": "Canada", "code": "CA", "orders": 48, "conversion": "3.1%", "revenue": 13920 },
+      { "country": "Japan", "code": "JP", "orders": 32, "conversion": "2.9%", "revenue": 8540 }
+    ]
   }
 }
