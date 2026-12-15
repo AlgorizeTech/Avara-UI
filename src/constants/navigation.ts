@@ -631,6 +631,11 @@ const rawNavigation: NavigationItem[] = [
           "terminal",
           "aurora glass",
           "maintenance",
+          "error terminal",
+          "orbital radar",
+          "service pipeline",
+          "quantum glitch",
+          "prismatic glass",
         ],
       },
       {

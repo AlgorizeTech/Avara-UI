@@ -158,9 +158,50 @@ export const META: Record<string, ItemMeta> = {
   error: {
     title: "Error",
     description:
-      "A responsive, animated Cyberpunk Diagnostic Terminal Error Website Section with full Light and Dark mode adaptive styling, diagnostic monitors, and live stacktrace inspection.",
+      "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named export: ErrorSection (also default export) and ErrorSectionProps. Designed to serve as a full-page 500, 404, or runtime error boundary with light & dark theme support, one-click incident copying, and reboot action triggers.",
+    docs: "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code.",
+  },
+  "error-terminal": {
+    title: "Error Terminal",
+    description:
+      "A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library.",
+  },
+  "error-modern-radar": {
+    title: "Error Modern Radar",
+    description:
+      "A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-service-pipeline": {
+    title: "Error Service Pipeline",
+    description:
+      "A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-quantum-glitch": {
+    title: "Error Quantum Glitch",
+    description:
+      "A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-prismatic-glass": {
+    title: "Error Prismatic Glass",
+    description:
+      "A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+  },
+  "ui-error-kit": {
+    description:
+      "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+    categories: ["marketing", "feedback"],
+    docs: "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
   },
   "secure-envelope": {
     description:
