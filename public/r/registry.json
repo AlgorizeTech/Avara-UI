@@ -2512,15 +2512,16 @@
       "type": "registry:component",
       "title": "Designs Toolkit",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 designs toolkit variants: https://avaraui.com/view/designs-toolkit. This item holds 2 of them as looks of one component (corkboard, roadmap). Skip the question if the user already named one. A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines.",
+      "description": "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines. Installs both boards; use designs-toolkit-grid or roadmap-board to take just one.",
       "categories": [
         "marketing",
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/designs-toolkit-grid.json",
+        "https://avaraui.com/r/roadmap-board.json",
+        "https://avaraui.com/r/ui-pin-board.json"
       ],
       "files": [
         {
@@ -2529,7 +2530,32 @@
           "target": "components/custom/blocks/DesignsToolkitBlock.tsx"
         }
       ],
-      "docs": "Named exports: DesignsToolkitBlock (default), ToolkitItem."
+      "docs": "Deprecated wrapper. Named exports: DesignsToolkitBlock (default; `variant` grid | roadmap), ToolkitItem. Prefer designs-toolkit-grid or roadmap-board."
+    },
+    {
+      "name": "designs-toolkit-grid",
+      "type": "registry:component",
+      "title": "Designs Toolkit Grid",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 designs toolkit variants: https://avaraui.com/view/designs-toolkit. This is the Pinned corkboard grid. Skip the question if the user already named one. A pinned resource corkboard: staggered cards with glossy 3D pushpins, brand badges and bold numbering, joined by dashed paths. Use it for a curated list of tools or resources.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pin-board.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DesignsToolkitGridBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DesignsToolkitGridBlock.tsx"
+        }
+      ],
+      "docs": "Named export: DesignsToolkitGrid (plus the brand logos and item sets such as DribbbleLogo and CREATIVE_TOOLKIT_ITEMS). `items` are ToolkitItem[] ({ number, title, description, icon, accentColor, pinColor, onClick }, from ui-pin-board); `showDashedLine`, `showGrid` and `showLines` toggle the decoration; `animated`, `autoStartOnView` and `animationDuration` control the card emergence."
     },
     {
       "name": "dialog",
@@ -6820,6 +6846,31 @@
       "docs": "Named exports: RibbonLogos (also CrossRibbonLogos), eleven brand icons (GoogleBrandIcon and others), defaultRibbonLogosTop, defaultRibbonLogosBottom and the RibbonBrandItem and RibbonLogosProps types. Pass `logosTop` and `logosBottom` ({ name, logo, href? }[]), `title`, `bgColor`, `angle`, `speed` (seconds per pass, default 48), `pauseOnHover`, `color` and `rounded`. Ribbons pause on hover and stand still under prefers-reduced-motion."
     },
     {
+      "name": "roadmap-board",
+      "type": "registry:component",
+      "title": "Roadmap Board",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 designs toolkit variants: https://avaraui.com/view/designs-toolkit. This is the Winding roadmap pathway. Skip the question if the user already named one. A winding roadmap of pinned cards on an alternating S-curve with notebook ruled lines and a closing partner note. Use it for steps, milestones or a process that reads as a path.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pin-board.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RoadmapBoardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RoadmapBoardBlock.tsx"
+        }
+      ],
+      "docs": "Named export: RoadmapBoard (plus ROADMAP_TOOLKIT_ITEMS). `items` are ToolkitItem[] (from ui-pin-board), five fit the path; `footerNote` ({ avatar?, text?, highlightText? }) is the closing badge; `showDashedLine` and `showLines` toggle the path and ruled lines; `animated`, `autoStartOnView` and `animationDuration` control the sequence."
+    },
+    {
       "name": "route-map",
       "type": "registry:component",
       "title": "Route Map",
@@ -8995,6 +9046,26 @@
         }
       ],
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
+    },
+    {
+      "name": "ui-pin-board",
+      "type": "registry:ui",
+      "title": "UI Pin Board",
+      "author": "AlgorizeTech",
+      "description": "The ToolkitItem and FooterNote types and the reveal helpers shared by the designs-toolkit-grid and roadmap-board items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/pin-board.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/pin-board.tsx"
+        }
+      ],
+      "docs": "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount."
     },
     {
       "name": "ui-pricing-parts",

@@ -2134,9 +2134,29 @@ export const META: Record<string, ItemMeta> = {
   "designs-toolkit": {
     title: "Designs Toolkit",
     description:
-      "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines.",
+      "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines. Installs both boards; use designs-toolkit-grid or roadmap-board to take just one.",
     categories: ["marketing", "data-display"],
-    docs: "Named exports: DesignsToolkitBlock (default), ToolkitItem.",
+    docs: "Deprecated wrapper. Named exports: DesignsToolkitBlock (default; `variant` grid | roadmap), ToolkitItem. Prefer designs-toolkit-grid or roadmap-board.",
+  },
+  "designs-toolkit-grid": {
+    title: "Designs Toolkit Grid",
+    description:
+      "A pinned resource corkboard: staggered cards with glossy 3D pushpins, brand badges and bold numbering, joined by dashed paths. Use it for a curated list of tools or resources.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: DesignsToolkitGrid (plus the brand logos and item sets such as DribbbleLogo and CREATIVE_TOOLKIT_ITEMS). `items` are ToolkitItem[] ({ number, title, description, icon, accentColor, pinColor, onClick }, from ui-pin-board); `showDashedLine`, `showGrid` and `showLines` toggle the decoration; `animated`, `autoStartOnView` and `animationDuration` control the card emergence.",
+  },
+  "roadmap-board": {
+    title: "Roadmap Board",
+    description:
+      "A winding roadmap of pinned cards on an alternating S-curve with notebook ruled lines and a closing partner note. Use it for steps, milestones or a process that reads as a path.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: RoadmapBoard (plus ROADMAP_TOOLKIT_ITEMS). `items` are ToolkitItem[] (from ui-pin-board), five fit the path; `footerNote` ({ avatar?, text?, highlightText? }) is the closing badge; `showDashedLine` and `showLines` toggle the path and ruled lines; `animated`, `autoStartOnView` and `animationDuration` control the sequence.",
+  },
+  "ui-pin-board": {
+    description:
+      "The ToolkitItem and FooterNote types and the reveal helpers shared by the designs-toolkit-grid and roadmap-board items. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount.",
   },
   "solar-snapshot-hero": {
     title: "Solar Snapshot Hero",
