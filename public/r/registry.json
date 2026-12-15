@@ -2494,6 +2494,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
         "utils"
       ],
       "files": [
@@ -2511,11 +2512,6 @@
           "path": "src/components/custom/blocks/internal/MonthYearView.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/internal/MonthYearView.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/internal/date-picker-kit.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/internal/date-picker-kit.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -2538,6 +2534,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
         "utils"
       ],
       "files": [
@@ -2545,11 +2542,6 @@
           "path": "src/components/custom/date-range-picker.tsx",
           "type": "registry:component",
           "target": "components/custom/date-range-picker.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/internal/date-picker-kit.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/internal/date-picker-kit.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -8285,7 +8277,7 @@
       "type": "registry:component",
       "title": "Time Picker",
       "author": "AlgorizeTech",
-      "description": "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
+      "description": "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. A standalone time field, with its own scrolling columns.",
       "categories": [
         "dates",
         "forms"
@@ -8311,7 +8303,7 @@
           "target": "components/custom/blocks/time-picker-utils.ts"
         }
       ],
-      "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on."
+      "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. The date pickers' optional time row is a separate stepper inside `date-picker`, not this component."
     },
     {
       "name": "timeline",
@@ -9132,6 +9124,31 @@
         }
       ],
       "docs": "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own."
+    },
+    {
+      "name": "ui-date-picker-kit",
+      "type": "registry:ui",
+      "title": "UI Date Picker Kit",
+      "author": "AlgorizeTech",
+      "description": "Date maths, the blur-in motion, the sliding active pill and the soft tray styles shared by the date-picker and date-range-picker items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "dates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/date-picker-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/date-picker-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SOFT, WELL, WELL_HOVER, WELL_ACTIVE, FIELD_HOVER, FOCUS, TRAY_SHADOW, PILL_SHADOW, HOVER_PILL, DATE_PICKER_CSS, date helpers (startOfDay, addDays, addMonths, isSameDay, isSameMonth, dayKey), enter, useSwapIn, useActivePill, ActivePill."
     },
     {
       "name": "ui-envelope-seal",

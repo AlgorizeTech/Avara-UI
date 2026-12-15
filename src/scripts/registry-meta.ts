@@ -507,9 +507,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "time-picker": {
     description:
-      "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
+      "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. A standalone time field, with its own scrolling columns.",
     categories: ["dates", "forms"],
-    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on.",
+    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. The date pickers' optional time row is a separate stepper inside `date-picker`, not this component.",
   },
   "selection-frame": {
     description:
@@ -562,6 +562,12 @@ export const META: Record<string, ItemMeta> = {
       "Form parts on a soft tray: fields in gray wells, errors that make room, a sliding choice control, multi-step progress and a success state. Use it to keep spacing and validation consistent across a form.",
     categories: ["forms"],
     docs: "Named exports: FormWrapper, FormField, FormError, FormInput, FormTextarea, FormChoices, FormSubmit, FormProgress, FormStep, FormSuccess. Layout, styling and motion only: bring your own state, via react-hook-form or otherwise (FormInput and FormTextarea forward the ref). FormField links its label, hint and error to its single child with id and aria attributes. FormSubmit takes `isSubmitting` and `loadingLabel`. FormStep blurs its children in when its key changes.",
+  },
+  "ui-date-picker-kit": {
+    description:
+      "Date maths, the blur-in motion, the sliding active pill and the soft tray styles shared by the date-picker and date-range-picker items. Installs with them; you rarely add it yourself.",
+    categories: ["dates"],
+    docs: "Named exports: SOFT, WELL, WELL_HOVER, WELL_ACTIVE, FIELD_HOVER, FOCUS, TRAY_SHADOW, PILL_SHADOW, HOVER_PILL, DATE_PICKER_CSS, date helpers (startOfDay, addDays, addMonths, isSameDay, isSameMonth, dayKey), enter, useSwapIn, useActivePill, ActivePill.",
   },
   "date-picker": {
     description:

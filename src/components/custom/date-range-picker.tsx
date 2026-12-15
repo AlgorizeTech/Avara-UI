@@ -38,7 +38,7 @@ import {
   startOfDay,
   useActivePill,
   useSwapIn,
-} from "./blocks/internal/date-picker-kit";
+} from "@/components/custom/ui/date-picker-kit";
 
 // ==========================================
 // A date range picker: one field that opens a soft calendar tray. Pick a start
