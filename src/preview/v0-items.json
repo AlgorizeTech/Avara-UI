@@ -199,7 +199,8 @@
     "auth-glass-liquid-glass-scenic-ribbon-buttons": "Button — Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons",
     "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles",
     "slide-button-icon-background-and-text": "Button — Slide Button: icon, background and text",
-    "icon-button-expand-rotate-bounce-and-spin": "Button — Icon Button: expand, rotate, bounce and spin"
+    "icon-button-expand-rotate-bounce-and-spin": "Button — Icon Button: expand, rotate, bounce and spin",
+    "animated-border-button-six-border-effects": "Button — Animated Border Button: six border effects"
   },
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",
