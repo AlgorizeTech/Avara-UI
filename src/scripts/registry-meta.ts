@@ -1599,6 +1599,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "media"],
     docs: "Named export: VideoPlayer. `videoUrl` and `thumbnailUrl` drive it; `playbackMode` is modal | inline | direct and `source` is youtube | video (a native <video>). `aspectRatio` is 16/9 | 21/9 | 4/3 | 1/1 and `modalSize` is md | lg | xl | full. `onPlay` and `onClose` hook into analytics. In modal and inline the media only loads on click, so it stays off the initial page weight; `direct` renders it immediately and honours `autoPlay` / `muted` / `loop`.",
   },
+  "ui-media-overlay": {
+    description:
+      "The title and subtitle laid over a video frame: at the foot before playback, at the top on hover once it has started. Installs with the video player items; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: video-player, video-player-plyr and video-player-jw import it. Named export: MediaOverlay with title, subtitle and hasPlayed.",
+  },
   "audio-player": {
     title: "Audio Player",
     description:

@@ -10211,6 +10211,26 @@
       "docs": "Named exports: MapCanvas, MapMarker, MapLine, MapFit, MapControls, PillTabs, BlurIn, Dot, useGeoLayer, useMapCamera, useMapMoved, resolveAccent, withAlpha and the surface class constants. Parts must render inside MapCanvas, which mounts them once the basemap style has loaded. Needs `maplibre-gl`; tiles come from OpenFreeMap (no key)."
     },
     {
+      "name": "ui-media-overlay",
+      "type": "registry:ui",
+      "title": "UI Media Overlay",
+      "author": "AlgorizeTech",
+      "description": "The title and subtitle laid over a video frame: at the foot before playback, at the top on hover once it has started. Installs with the video player items; you rarely add it yourself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/media-overlay.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/media-overlay.tsx"
+        }
+      ],
+      "docs": "Not used on its own: video-player, video-player-plyr and video-player-jw import it. Named export: MediaOverlay with title, subtitle and hasPlayed."
+    },
+    {
       "name": "ui-mockup-picker",
       "type": "registry:ui",
       "title": "UI Mockup Picker",
@@ -10797,6 +10817,7 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-media-overlay.json",
         "utils"
       ],
       "files": [
@@ -10821,6 +10842,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-media-overlay.json",
         "utils"
       ],
       "files": [
@@ -10873,6 +10895,7 @@
         "plyr"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-media-overlay.json",
         "utils"
       ],
       "files": [
