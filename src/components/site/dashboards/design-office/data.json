@@ -522,5 +522,190 @@
         "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=160&q=80"
       }
     ]
+  },
+  "ordersPage": {
+    "title": "Orders & Invoices",
+    "subtitle": "Track customer orders, payment status, and downloadable invoices.",
+    "createLabel": "New Invoice",
+    "statuses": ["All", "Paid", "Processing", "Pending", "Refunded"],
+    "paymentMethods": ["All Methods", "Card", "Bank Transfer", "Apple Pay"],
+    "sortOptions": [
+      { "id": "newest", "label": "Newest First" },
+      { "id": "amount-desc", "label": "Amount: High to Low" },
+      { "id": "amount-asc", "label": "Amount: Low to High" }
+    ],
+    "kpis": [
+      {
+        "id": "ord-total",
+        "title": "TOTAL ORDERS",
+        "icon": "bag",
+        "value": 482,
+        "delta": "9.2%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "ord-paid",
+        "title": "PAID INVOICES",
+        "icon": "check",
+        "value": 76420,
+        "prefix": "$",
+        "delta": "12.4%",
+        "trend": "up",
+        "note": "394 settled"
+      },
+      {
+        "id": "ord-pending",
+        "title": "PENDING PAYMENT",
+        "icon": "clock",
+        "value": 8100,
+        "prefix": "$",
+        "delta": "3.1%",
+        "trend": "down",
+        "note": "18 awaiting"
+      },
+      {
+        "id": "ord-refunded",
+        "title": "REFUNDED",
+        "icon": "rotate",
+        "value": 1240,
+        "prefix": "$",
+        "delta": "1.5%",
+        "trend": "down",
+        "note": "6 orders"
+      }
+    ],
+    "items": [
+      {
+        "id": "ORD-4821",
+        "invoiceNo": "INV-2025-089",
+        "customer": "Ethan Clarke",
+        "email": "ethan.clarke@studio.io",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Meridian Wool Overcoat × 1",
+        "date": "15 Dec 2025",
+        "method": "Card",
+        "amount": 320,
+        "tax": 24,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4820",
+        "invoiceNo": "INV-2025-088",
+        "customer": "Ava Mitchell",
+        "email": "ava.mitchell@north.co",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Aero Runner Low × 2",
+        "date": "14 Dec 2025",
+        "method": "Apple Pay",
+        "amount": 390,
+        "tax": 30,
+        "status": "Processing"
+      },
+      {
+        "id": "ORD-4819",
+        "invoiceNo": "INV-2025-087",
+        "customer": "Liam Parker",
+        "email": "liam.p@foundry.dev",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Obsidian Field Jacket × 1",
+        "date": "14 Dec 2025",
+        "method": "Bank Transfer",
+        "amount": 280,
+        "tax": 21,
+        "status": "Pending"
+      },
+      {
+        "id": "ORD-4818",
+        "invoiceNo": "INV-2025-086",
+        "customer": "Sophia Hayes",
+        "email": "sophia@hayesdesign.com",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Boxy Loopback Hoodie × 2",
+        "date": "13 Dec 2025",
+        "method": "Card",
+        "amount": 270,
+        "tax": 20,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4817",
+        "invoiceNo": "INV-2025-085",
+        "customer": "Noah Bennett",
+        "email": "noah.b@monolith.co",
+        "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Chrono Matte Watch × 1",
+        "date": "12 Dec 2025",
+        "method": "Card",
+        "amount": 290,
+        "tax": 22,
+        "status": "Refunded"
+      },
+      {
+        "id": "ORD-4816",
+        "invoiceNo": "INV-2025-084",
+        "customer": "Chloe Turner",
+        "email": "chloe@turnerlab.io",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Technical Shell Parka × 1",
+        "date": "12 Dec 2025",
+        "method": "Apple Pay",
+        "amount": 345,
+        "tax": 26,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4815",
+        "invoiceNo": "INV-2025-083",
+        "customer": "Lucas Meyer",
+        "email": "lucas@meyer.berlin",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Minimalist Court Sneaker × 2",
+        "date": "11 Dec 2025",
+        "method": "Bank Transfer",
+        "amount": 350,
+        "tax": 26,
+        "status": "Pending"
+      },
+      {
+        "id": "ORD-4814",
+        "invoiceNo": "INV-2025-082",
+        "customer": "Elena Rostova",
+        "email": "elena@atelier.co",
+        "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Suede Chelsea Boot × 1",
+        "date": "10 Dec 2025",
+        "method": "Card",
+        "amount": 265,
+        "tax": 20,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4813",
+        "invoiceNo": "INV-2025-081",
+        "customer": "Marcus Vance",
+        "email": "marcus@vance.org",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Pleated Tailored Trouser × 2",
+        "date": "09 Dec 2025",
+        "method": "Apple Pay",
+        "amount": 320,
+        "tax": 24,
+        "status": "Processing"
+      },
+      {
+        "id": "ORD-4812",
+        "invoiceNo": "INV-2025-080",
+        "customer": "Hannah Kim",
+        "email": "hannah@seoulstudio.kr",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Heavyweight Studio Tee × 3",
+        "date": "08 Dec 2025",
+        "method": "Card",
+        "amount": 204,
+        "tax": 15,
+        "status": "Paid"
+      }
+    ]
   }
 }

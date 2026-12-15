@@ -17,6 +17,7 @@ import { RecentActivitySection } from "./sections/RecentActivitySection";
 import { TopProductsSection } from "./sections/TopProductsSection";
 import { TotalVisitorSection } from "./sections/TotalVisitorSection";
 import { ProductsPageView } from "./pages/ProductsPageView";
+import { OrdersInvoicesPageView } from "./pages/OrdersInvoicesPageView";
 
 function DesignOfficeDashboardPreview() {
   const [activeNav, setActiveNav] = useState("dashboard");
@@ -67,6 +68,11 @@ function DesignOfficeDashboardPreview() {
         <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5 [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8] hover:[&::-webkit-scrollbar-thumb]:bg-[#a1a1aa]">
           {activeNav === "product" ? (
             <ProductsPageView
+              searchQuery={searchQuery}
+              periodMultiplier={periodMultiplier * channelMultiplier}
+            />
+          ) : activeNav === "order" ? (
+            <OrdersInvoicesPageView
               searchQuery={searchQuery}
               periodMultiplier={periodMultiplier * channelMultiplier}
             />
