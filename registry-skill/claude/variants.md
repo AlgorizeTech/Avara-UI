@@ -101,7 +101,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `toast`: 2 variants. All live: https://avaraui.com/view/toast
 - `theme-switcher`: 5 variants. All live: https://avaraui.com/view/theme-switcher
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
-- `calendar`: 2 variants. All live: https://avaraui.com/view/calendar
+- `calendar`: 4 variants. All live: https://avaraui.com/view/calendar
 - `color-picker`: 3 variants. All live: https://avaraui.com/view/color-picker
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
 - `world-map`: 2 variants. All live: https://avaraui.com/view/world-map

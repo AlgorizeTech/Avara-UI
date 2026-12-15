@@ -33,6 +33,7 @@ export const sandboxNames = [
   "breadcrumb-flow",
   "button",
   "calendar",
+  "calendar-picker",
   "card",
   "card-stack",
   "card-stack-motion",

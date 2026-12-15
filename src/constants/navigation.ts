@@ -164,7 +164,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Calendar",
         slug: "calendar",
-        keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
+        keywords: ["calendar picker", "date grid", "react-day-picker", "day picker", "cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
       },
       {
         label: "Card",

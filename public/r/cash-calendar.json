@@ -3,7 +3,7 @@
   "name": "cash-calendar",
   "title": "Cash Calendar",
   "author": "AlgorizeTech",
-  "description": "A sales calendar that totals sales and dues for every day of the month, with customer faces, weekly totals, a day popover and an add and edit form. Use it to see where cash is coming in and what is still to be collected.",
+  "description": "Ask the user to pick one of 4 calendar variants: https://avaraui.com/view/calendar. This is the Cash calendar. Skip the question if the user already named one. A sales calendar that totals sales and dues for every day of the month, with customer faces, weekly totals, a day popover and an add and edit form. Use it to see where cash is coming in and what is still to be collected.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/date-picker.json",

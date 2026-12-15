@@ -577,9 +577,15 @@ export const META: Record<string, ItemMeta> = {
   },
   calendar: {
     description:
-      "A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
+      "A calendar dashboard with Month, Week and Day views, events, notes, filters and CSV export. Reach for it when dates need to be seen in context rather than just entered.",
     categories: ["dates"],
-    docs: "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`.",
+    docs: "Named export: CalendarDashboard (default); the file also exports LiquidGlassSvgFilter and the CalendarNote, CalendarNoteSeed and CalendarEvent types. `Calendar` and `CalendarDayButton` are deprecated re-exports of `calendar-picker`, kept for one release. Variants are default | minimal | glass | liquid-glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `dialog`, plus `calendar-picker` for the deprecated re-exports. For a plain date field, use `date-picker`.",
+  },
+  "calendar-picker": {
+    description:
+      "The shadcn date grid: a react-day-picker calendar styled with theme tokens, with a month and year dropdown option. Use it inside a form, popover or card to pick a day or a range.",
+    categories: ["forms", "dates"],
+    docs: "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`.",
   },
   "cash-calendar": {
     description:

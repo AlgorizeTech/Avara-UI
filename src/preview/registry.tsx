@@ -38,6 +38,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "breadcrumb-flow": lazyRetry(() => import("./demos/breadcrumb-flow-demo")),
   "button": lazyRetry(() => import("./demos/button-demo")),
   "calendar": lazyRetry(() => import("./demos/calendar-demo")),
+  "calendar-picker": lazyRetry(() => import("./demos/calendar-picker-demo")),
   "card": lazyRetry(() => import("./demos/card-demo")),
   "card-stack": lazyRetry(() => import("./demos/card-stack-demo")),
   "card-stack-motion": lazyRetry(() => import("./demos/card-stack-motion-demo")),
