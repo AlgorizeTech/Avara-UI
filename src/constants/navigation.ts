@@ -174,7 +174,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Card Stack",
         slug: "card-stack",
-        keywords: ["card stack", "cards", "swipe", "drag", "stack", "discard", "deck", "layered"],
+        keywords: ["card stack", "cards", "swipe", "drag", "stack", "discard", "deck", "layered", "card fan", "fan", "looping carousel", "autoplay cards"],
       },
       {
         label: "Carousel",

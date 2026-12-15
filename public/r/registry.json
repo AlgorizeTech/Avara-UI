@@ -115,16 +115,16 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/add-to-cart-button-motion.json",
-        "https://avaraui.com/r/async-button-motion.json",
-        "https://avaraui.com/r/follow-button-motion.json",
-        "https://avaraui.com/r/hold-to-confirm-motion.json",
-        "https://avaraui.com/r/interactive-button-motion.json",
-        "https://avaraui.com/r/payment-button-motion.json",
-        "https://avaraui.com/r/slide-to-confirm-motion.json",
-        "https://avaraui.com/r/split-button-motion.json",
-        "https://avaraui.com/r/star-button-motion.json",
-        "https://avaraui.com/r/waitlist-button-motion.json"
+        "https://avaraui.com/r/add-to-cart-button.json",
+        "https://avaraui.com/r/async-button.json",
+        "https://avaraui.com/r/follow-button.json",
+        "https://avaraui.com/r/hold-to-confirm.json",
+        "https://avaraui.com/r/interactive-button.json",
+        "https://avaraui.com/r/payment-button.json",
+        "https://avaraui.com/r/slide-to-confirm.json",
+        "https://avaraui.com/r/split-button.json",
+        "https://avaraui.com/r/star-button.json",
+        "https://avaraui.com/r/waitlist-button.json"
       ],
       "files": [
         {
@@ -290,10 +290,10 @@
       "categories": [
         "communication"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-ai-composer-kit.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
@@ -310,22 +310,12 @@
           "target": "components/custom/blocks/glass-panel-context.ts"
         },
         {
-          "path": "src/components/custom/blocks/gsap-motion.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/gsap-motion.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
-        },
-        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant)."
+      "docs": "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | liquid-glass. `size=\"compact\"` has no history sidebar and opens as a hero with `heroTitle` over the prompt bar until the first message (`showSidebar={false}` does the same for any variant); `variant=\"compact\"` still works but is deprecated."
     },
     {
       "name": "ai-chat-motion",
@@ -340,6 +330,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
@@ -361,7 +352,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Motion build of `ai-chat` — same props, markup and install path; install one or the other. Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant)."
+      "docs": "Motion build of `ai-chat` — same props, markup and install path; install one or the other. Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | liquid-glass. `size=\"compact\"` has no history sidebar and opens as a hero with `heroTitle` over the prompt bar until the first message (`showSidebar={false}` does the same for any variant); `variant=\"compact\"` still works but is deprecated."
     },
     {
       "name": "ai-chat-workspace",
@@ -372,12 +363,12 @@
       "categories": [
         "communication"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/conversation-timeline.json",
         "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-ai-composer-kit.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -386,21 +377,6 @@
           "path": "src/components/custom/blocks/AiChatWorkspace.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/AiChatWorkspace.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/glass-panel-context.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/glass-panel-context.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/gsap-motion.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/gsap-motion.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         },
         {
           "path": "src/lib/animate.ts",
@@ -1475,11 +1451,11 @@
       "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter and the CardProps type; the code is in the ui-card-parts item, which installs alongside, and this file re-exports it. Deprecated: ProjectCard (also ShowcaseCard) and ProductCard are still re-exported for one release, so this item installs project-card and product-card too; import them from their own files in new code."
     },
     {
-      "name": "card-stack",
+      "name": "card-fan",
       "type": "registry:component",
-      "title": "Card Stack",
+      "title": "Card Fan",
       "author": "AlgorizeTech",
-      "description": "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective.",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Card fan. Skip the question if the user already named one. Three cards at once, the front one large between two smaller tilted ones. It loops forever, moves on by itself and pauses on hover and focus.",
       "categories": [
         "data-display",
         "marketing",
@@ -1490,6 +1466,83 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-stack-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CardFanBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CardFanBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Named export: CardFan (also default) and the CardFanProps type; CardStackItem is re-exported. Accepts items, title, defaultIndex, onCardChange, renderCard, cardClassName, showHeader, showNavigation, autoPlay (true) and autoPlayInterval (3200 ms). Click a side card or use the arrows to move; it has no swipe or dismiss props. Installs ui-card-stack-kit."
+    },
+    {
+      "name": "card-fan-motion",
+      "type": "registry:component",
+      "title": "Card Fan (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Card fan. Skip the question if the user already named one. Three cards at once, the front one large between two smaller tilted ones. It loops forever, moves on by itself and pauses on hover and focus.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/CardFanBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CardFanBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Motion build of `card-fan` — same props, markup and install path; install one or the other. Named export: CardFan (also default) and the CardFanProps type; CardStackItem is re-exported. Accepts items, title, defaultIndex, onCardChange, renderCard, cardClassName, showHeader, showNavigation, autoPlay (true) and autoPlayInterval (3200 ms). Click a side card or use the arrows to move; it has no swipe or dismiss props. Installs ui-card-stack-kit."
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Card Stack",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Swipe deck. Skip the question if the user already named one. A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective. For a looping three-card fan, use card-fan.",
+      "categories": [
+        "data-display",
+        "marketing",
+        "actions"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/card-fan.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-card-stack-kit.json",
         "utils"
       ],
       "files": [
@@ -1507,16 +1560,21 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
         }
       ],
-      "docs": "Named export: CardStack (also default). Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation."
+      "docs": "Named export: CardStack (also default) and the CardStackItem and CardStackProps types. Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation. `layout=\"fan\"` (with `autoPlay` and `autoPlayInterval`) still works but is deprecated: it renders CardFan, which installs with this item. Installs ui-card-stack-kit."
     },
     {
       "name": "card-stack-motion",
       "type": "registry:component",
       "title": "Card Stack (Motion)",
       "author": "AlgorizeTech",
-      "description": "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective.",
+      "description": "Ask the user to pick one of 2 card stack variants: https://avaraui.com/view/card-stack. This is the Swipe deck. Skip the question if the user already named one. A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective. For a looping three-card fan, use card-fan.",
       "categories": [
         "data-display",
         "marketing",
@@ -1534,9 +1592,14 @@
           "path": "src/components/custom/blocks/motion/CardStackBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CardStackBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/card-stack-base.ts"
         }
       ],
-      "docs": "Motion build of `card-stack` — same props, markup and install path; install one or the other. Named export: CardStack (also default). Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation."
+      "docs": "Motion build of `card-stack` — same props, markup and install path; install one or the other. Named export: CardStack (also default) and the CardStackItem and CardStackProps types. Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation. `layout=\"fan\"` (with `autoPlay` and `autoPlayInterval`) still works but is deprecated: it renders CardFan, which installs with this item. Installs ui-card-stack-kit."
     },
     {
       "name": "carousel",
@@ -4233,7 +4296,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -4513,6 +4575,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-image-stage.json",
         "utils"
       ],
       "files": [
@@ -4676,7 +4739,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -6158,7 +6220,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -6166,6 +6227,11 @@
           "path": "src/components/custom/blocks/motion/PaymentButtonBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/PaymentButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
         }
       ],
       "docs": "Motion build of `payment-button` — same props, markup and install path; install one or the other. Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit."
@@ -7985,7 +8051,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -9350,33 +9415,65 @@
       "docs": "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass."
     },
     {
-      "name": "ui-action-button-motion-kit",
+      "name": "ui-ai-composer-base",
       "type": "registry:ui",
-      "title": "UI Action Button Motion Kit",
+      "title": "UI AI Composer Base",
       "author": "AlgorizeTech",
-      "description": "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
+      "description": "The upload, model and effort types, surface tokens, formatBytes, the composer look context and the dictation hook shared by the AI chat items in both builds. Installs with them; you rarely add it yourself.",
       "categories": [
-        "actions"
+        "communication"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/ai-composer-base.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/ai-composer-base.tsx"
+        }
+      ],
+      "docs": "Not used on its own. Named exports include WELL, SURFACE_SHADOW, ModelTier, PendingAttachment, ComposerEffort, Theme, ComposerLookContext, formatBytes and useVoiceInput."
+    },
+    {
+      "name": "ui-ai-composer-kit",
+      "type": "registry:ui",
+      "title": "UI AI Composer Kit",
+      "author": "AlgorizeTech",
+      "description": "The GSAP composer parts behind ai-chat and ai-chat-workspace: attachment chips with the rocket upload indicator, the effort slider, the Premium and Pro flourishes, the listening wave and the motion CSS. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "communication"
       ],
       "dependencies": [
-        "motion"
+        "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/ui/action-button-motion-kit.tsx",
+          "path": "src/components/custom/ui/ai-composer-kit.tsx",
           "type": "registry:ui",
-          "target": "components/custom/ui/action-button-motion-kit.tsx"
+          "target": "components/custom/ui/ai-composer-kit.tsx"
         },
         {
-          "path": "src/components/custom/ui/action-button-base.ts",
+          "path": "src/components/custom/blocks/glass-panel-context.ts",
           "type": "registry:ui",
-          "target": "components/custom/ui/action-button-base.ts"
+          "target": "components/custom/blocks/glass-panel-context.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button)."
+      "docs": "Not used on its own. Named exports include AttachmentChips, AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS, ListeningWave and MOTION_CSS."
     },
     {
       "name": "ui-animated-icons",
@@ -9629,6 +9726,46 @@
         }
       ],
       "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardProps and the class tokens SURFACE_SHADOW, WELL, WELL_HOVER, SOFT and FOCUS. `variant` is bordered (default) | default | flat; `interactive` lifts on hover; `reveal` (default true) blurs the card in once on scroll. The card item re-exports it from CardBlock."
+    },
+    {
+      "name": "ui-card-stack-kit",
+      "type": "registry:ui",
+      "title": "UI Card Stack Kit",
+      "author": "AlgorizeTech",
+      "description": "The GSAP card engine behind the card stack and card fan items: poses, the card with its drag, the deck that keeps leaving cards mounted, the counter and the done panel. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/card-stack-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-stack-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/card-stack-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/card-stack-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type."
     },
     {
       "name": "ui-chart-kit",
@@ -9909,6 +10046,34 @@
       "docs": "Named exports: GraphFace, GraphLink, accentVars, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP and the GraphStatus type. Render GRAPH_KEYFRAMES in a <style> tag once per graph; GraphLink draws a connector inside an <svg> and expects pathLength-based dashes from those keyframes."
     },
     {
+      "name": "ui-image-stage",
+      "type": "registry:ui",
+      "title": "UI Image Stage",
+      "author": "AlgorizeTech",
+      "description": "The parts of the image viewer: a zoomable and pannable photo stage, a thumbnail rail with a sliding ring, and the full-screen zoom lightbox. Installs with the image viewer item; you rarely add it yourself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/image-stage.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/image-stage.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: image-viewer imports it. Named exports: Stage (wheel, drag, pinch and double-click zoom), Filmstrip (thumbnails with one sliding ring), Lightbox (full-screen zoom with keyboard, swipe and focus return), plus the shared surface tokens and the useIntro and useImageSwap motion hooks."
+    },
+    {
       "name": "ui-liquid-fill",
       "type": "registry:ui",
       "title": "UI Liquid Fill",
@@ -10004,6 +10169,26 @@
         }
       ],
       "docs": "Named exports: MapCanvas, MapMarker, MapLine, MapFit, MapControls, PillTabs, BlurIn, Dot, useGeoLayer, useMapCamera, useMapMoved, resolveAccent, withAlpha and the surface class constants. Parts must render inside MapCanvas, which mounts them once the basemap style has loaded. Needs `maplibre-gl`; tiles come from OpenFreeMap (no key)."
+    },
+    {
+      "name": "ui-media-overlay",
+      "type": "registry:ui",
+      "title": "UI Media Overlay",
+      "author": "AlgorizeTech",
+      "description": "The title and subtitle laid over a video frame: at the foot before playback, at the top on hover once it has started. Installs with the video player items; you rarely add it yourself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/media-overlay.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/media-overlay.tsx"
+        }
+      ],
+      "docs": "Not used on its own: video-player, video-player-plyr and video-player-jw import it. Named export: MediaOverlay with title, subtitle and hasPlayed."
     },
     {
       "name": "ui-mockup-picker",
@@ -10592,6 +10777,7 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-media-overlay.json",
         "utils"
       ],
       "files": [
@@ -10616,6 +10802,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-media-overlay.json",
         "utils"
       ],
       "files": [
@@ -10668,6 +10855,7 @@
         "plyr"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-media-overlay.json",
         "utils"
       ],
       "files": [

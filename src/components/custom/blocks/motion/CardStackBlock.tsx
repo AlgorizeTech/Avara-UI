@@ -1,102 +1,20 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-  type Transition,
-} from "motion/react";
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  RotateCcwIcon,
-} from "@/components/custom/ui/animated-icons";
+import { AnimatePresence, MotionConfig, motion, useMotionValue, useReducedMotion, useTransform, type Transition } from "motion/react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, RotateCcwIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
+import {
+  CARD_SURFACE,
+  EDGE_MASK,
+  INTRO_COPY_DELAY,
+  INTRO_STAGGER,
+  ROUND_BUTTON,
+  type CardLayout,
+  type CardStackItem,
+} from "@/components/custom/ui/card-stack-base";
 
-export interface CardStackItem {
-  id: string | number;
-  title: string;
-  description?: string;
-  category?: string;
-  date?: string;
-  meta?: string;
-  icon?: React.ReactNode | string;
-  href?: string;
-  [key: string]: unknown;
-}
-
-export interface CardStackProps extends React.HTMLAttributes<HTMLDivElement> {
-  items: CardStackItem[];
-  title?: string;
-  /** Maximum number of cards visually stacked (front card + cards behind). Defaults to 3. */
-  visibleCards?: number;
-  /** Direction the card slides off on next: "right" | "left". Defaults to "right". */
-  slideDirection?: "right" | "left";
-  /** Whether the stack loops infinitely or stops at ends. Defaults to false. */
-  loop?: boolean;
-  /** Initial active card index. Defaults to 0. */
-  defaultIndex?: number;
-  /** Callback fired when the active card index changes. */
-  onCardChange?: (index: number) => void;
-  /** Callback fired when a card is dismissed/swiped. */
-  onDismiss?: (item: CardStackItem, direction: "left" | "right") => void;
-  /** Custom render function for card content. */
-  renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
-  /** Custom class for individual cards. */
-  cardClassName?: string;
-  /** Enable dragging and swiping the top card to discard (left or right). Defaults to false. */
-  swipeToDismiss?: boolean;
-  /** Whether to show header navigation buttons (arrows). Defaults to true. Set to false for pure swipe-to-discard mode. */
-  showNavigation?: boolean;
-  /** Whether to render the header bar (title, counter, and navigation). Defaults to true. */
-  showHeader?: boolean;
-  /** Whether the last card can be dismissed in swipe mode. Defaults to false. */
-  canDismissLastCard?: boolean;
-  /**
-   * "stack" (default) piles the cards up behind the front one. "fan" shows three
-   * at once, the front card large between two smaller tilted ones, and loops
-   * forever: `loop` is always on and `swipeToDismiss` is ignored.
-   */
-  layout?: CardLayout;
-  /** Fan layout only: advance to the next card on a timer. Pauses on hover and focus. Defaults to true. */
-  autoPlay?: boolean;
-  /** Fan layout only: milliseconds between automatic advances. Defaults to 3200. */
-  autoPlayInterval?: number;
-}
-
-export type CardLayout = "stack" | "fan";
-
-// ============================================================================
-// SURFACES
-// ============================================================================
-
-/** A round well-coloured button: no border, a tonal hover step, a quick press. */
-const ROUND_BUTTON =
-  "inline-flex shrink-0 items-center justify-center rounded-full bg-[#F7F7F6] text-foreground hover:bg-[#EFEFED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 dark:bg-background/50 dark:hover:bg-background/70 [transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),transform_200ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
-
-/** A card is lit by the Tray shadow and lifts to the Raised shadow while dragged. */
-const CARD_SURFACE =
-  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[dragging=true]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] dark:ring-border/60 motion-reduce:transition-none";
-
-/**
- * The stack clips cards at its edges. A soft mask fades them out there instead
- * of cutting them off, so a card that leaves the deck dissolves as it reaches
- * the edge (the exit also blurs it). The fade zone is the stack's own padding,
- * so a card at rest is never dimmed.
- */
-const EDGE_MASK: React.CSSProperties = {
-  maskImage:
-    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem, #000 calc(100% - 2.5rem), transparent)",
-  WebkitMaskImage:
-    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem, #000 calc(100% - 2.5rem), transparent)",
-  maskComposite: "intersect",
-  WebkitMaskComposite: "source-in",
-};
+export type { CardLayout, CardStackItem };
 
 // ============================================================================
 // MOTION
@@ -107,10 +25,6 @@ const REVEAL_EASE = [0.215, 0.61, 0.355, 1] as const;
 /** Cards settle into their slot through this spring (position, tilt, scale). */
 const SETTLE = { type: "spring", stiffness: 280, damping: 26, mass: 0.8 } as const;
 
-/** On first load each card behind the front one fans out this much later. */
-const INTRO_STAGGER = 0.09;
-/** On first load the copy blurs in once the cards have started to deal. */
-const INTRO_COPY_DELAY = 0.35;
 
 /** The blur recipe: parts rise from `blur + 14px down`, top to bottom, left to right. */
 const BLUR_FROM = { opacity: 0, y: 14, filter: "blur(10px)" };
@@ -186,8 +100,8 @@ interface StackCardItemProps {
   intro: boolean;
   layout: CardLayout;
   /** A click on a card beside the front one (the fan): moves it to the front. */
-  onSelect: (offset: number) => void;
-  onDismiss: (dir: "left" | "right") => void;
+  onSelect?: (offset: number) => void;
+  onDismiss?: (dir: "left" | "right") => void;
   renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
   cardClassName?: string;
 }
@@ -341,11 +255,11 @@ function StackCardItem({
             role: "button",
             tabIndex: 0,
             "aria-label": `Show ${item.title}`,
-            onClick: () => onSelect(offset),
+            onClick: () => onSelect?.(offset),
             onKeyDown: (e: React.KeyboardEvent) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                onSelect(offset);
+                onSelect?.(offset);
               }
             },
           }
@@ -361,9 +275,9 @@ function StackCardItem({
         const threshold = 80;
         const velocityThreshold = 280;
         if (info.offset.x > threshold || info.velocity.x > velocityThreshold) {
-          onDismiss("right");
+          onDismiss?.("right");
         } else if (info.offset.x < -threshold || info.velocity.x < -velocityThreshold) {
-          onDismiss("left");
+          onDismiss?.("left");
         }
       }}
       variants={{
@@ -465,25 +379,82 @@ function DonePanel({ onReplay }: { onReplay: () => void }) {
 // MAIN COMPONENT
 // ============================================================================
 
-export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
+
+interface CardStackDeckProps extends React.HTMLAttributes<HTMLDivElement> {
+  items: CardStackItem[];
+  title?: string;
+  /** Maximum number of cards visually stacked (front card + cards behind). Defaults to 3. */
+  visibleCards?: number;
+  /** Direction the card slides off on next: "right" | "left". Defaults to "right". */
+  slideDirection?: "right" | "left";
+  /** Whether the stack loops infinitely or stops at ends. Defaults to false. */
+  loop?: boolean;
+  /** Initial active card index. Defaults to 0. */
+  defaultIndex?: number;
+  /** Callback fired when the active card index changes. */
+  onCardChange?: (index: number) => void;
+  /** Callback fired when a card is dismissed/swiped. */
+  onDismiss?: (item: CardStackItem, direction: "left" | "right") => void;
+  /** Custom render function for card content. */
+  renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
+  /** Custom class for individual cards. */
+  cardClassName?: string;
+  /** Enable dragging and swiping the top card to discard (left or right). Defaults to false. */
+  swipeToDismiss?: boolean;
+  /** Whether to show header navigation buttons (arrows). Defaults to true. Set to false for pure swipe-to-discard mode. */
+  showNavigation?: boolean;
+  /** Whether to render the header bar (title, counter, and navigation). Defaults to true. */
+  showHeader?: boolean;
+  /** Whether the last card can be dismissed in swipe mode. Defaults to false. */
+  canDismissLastCard?: boolean;
+}
+
+export interface CardStackProps extends CardStackDeckProps {
+  /**
+   * @deprecated The fan is its own item now: use `CardFan` from `card-fan`. `layout="fan"`
+   * still works for one release and renders it.
+   */
+  layout?: CardLayout;
+  /** @deprecated Fan only: use the `autoPlay` prop of `CardFan`. */
+  autoPlay?: boolean;
+  /** @deprecated Fan only: use the `autoPlayInterval` prop of `CardFan`. */
+  autoPlayInterval?: number;
+}
+
+/** The deprecated fan, kept for one release behind `layout="fan"`; the card-fan item is the way to use it. */
+interface CardFanProps extends React.HTMLAttributes<HTMLDivElement> {
+  items: CardStackItem[];
+  title?: string;
+  /** Initial active card index. Defaults to 0. */
+  defaultIndex?: number;
+  /** Callback fired when the active card index changes. */
+  onCardChange?: (index: number) => void;
+  /** Custom render function for card content. */
+  renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
+  /** Custom class for individual cards. */
+  cardClassName?: string;
+  /** Whether to show header navigation buttons (arrows). Defaults to true. */
+  showNavigation?: boolean;
+  /** Whether to render the header bar (title, counter, and navigation). Defaults to true. */
+  showHeader?: boolean;
+  /** Advance to the next card on a timer. Pauses on hover and focus. Defaults to true. */
+  autoPlay?: boolean;
+  /** Milliseconds between automatic advances. Defaults to 3200. */
+  autoPlayInterval?: number;
+}
+
+const CardFan = React.forwardRef<HTMLDivElement, CardFanProps>(
   (
     {
       items,
       title,
-      visibleCards = 3,
-      slideDirection = "right",
-      loop = false,
       defaultIndex = 0,
       onCardChange,
-      onDismiss,
       renderCard,
       className,
       cardClassName,
-      swipeToDismiss = false,
       showNavigation = true,
       showHeader = true,
-      canDismissLastCard = false,
-      layout = "stack",
       autoPlay = true,
       autoPlayInterval = 3200,
       onKeyDown,
@@ -501,8 +472,6 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     const [paused, setPaused] = useState(false);
     const [inView, setInView] = useState(true);
     const reduceMotion = Boolean(useReducedMotion());
-    const isFan = layout === "fan";
-    const looping = loop || isFan;
     const onCardChangeRef = useRef(onCardChange);
     useLayoutEffect(() => {
       onCardChangeRef.current = onCardChange;
@@ -512,7 +481,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     // pointing at it or using it.
     useEffect(() => {
       const root = rootRef.current;
-      if (!isFan || !autoPlay || !root) return;
+      if (!autoPlay || !root) return;
       const pause = () => setPaused(true);
       const resume = () => setPaused(false);
       root.addEventListener("pointerenter", pause);
@@ -528,12 +497,12 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
         root.removeEventListener("focusout", resume);
         observer.disconnect();
       };
-    }, [isFan, autoPlay]);
+    }, [autoPlay]);
 
     // Each change of card (timed or by hand) restarts the wait.
     const itemCount = items?.length ?? 0;
     useEffect(() => {
-      if (!isFan || !autoPlay || paused || !inView || itemCount < 2 || reduceMotion) return;
+      if (!autoPlay || paused || !inView || itemCount < 2 || reduceMotion) return;
       const timer = window.setTimeout(() => {
         const next = (currentIndex + 1) % itemCount;
         setInteracted(true);
@@ -542,7 +511,193 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
         onCardChangeRef.current?.(next);
       }, autoPlayInterval);
       return () => window.clearTimeout(timer);
-    }, [isFan, autoPlay, paused, inView, itemCount, currentIndex, autoPlayInterval, reduceMotion]);
+    }, [autoPlay, paused, inView, itemCount, currentIndex, autoPlayInterval, reduceMotion]);
+
+    if (!items || items.length === 0) {
+      return null;
+    }
+
+    const total = items.length;
+
+    const handlePrev = () => {
+      setInteracted(true);
+      setDirection(-1);
+      const nextIdx = currentIndex > 0 ? currentIndex - 1 : total - 1;
+      setCurrentIndex(nextIdx);
+      onCardChange?.(nextIdx);
+    };
+
+    const handleNext = () => {
+      setInteracted(true);
+      setDirection(1);
+      const nextIdx = currentIndex < total - 1 ? currentIndex + 1 : 0;
+      setCurrentIndex(nextIdx);
+      onCardChange?.(nextIdx);
+    };
+
+    // A click on a fanned side card brings it to the front.
+    const handleSelect = (slot: number) => {
+      if (slot > 0) handleNext();
+      else if (slot < 0) handlePrev();
+    };
+
+    // Arrow keys step the fan while it has focus.
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(e);
+      if (e.defaultPrevented || e.target !== e.currentTarget) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const key = e.key === "ArrowRight" ? "right" : "left";
+      if (key === "right") handleNext();
+      else handlePrev();
+    };
+
+    // The front card, the one before it on the left and the one after it on the right.
+    const visibleItems: { item: CardStackItem; offset: number }[] = [];
+    const count = Math.min(3, total);
+    const slots = total >= 3 ? [-1, 0, 1] : total === 2 ? [0, 1] : [0];
+    for (const slot of slots) {
+      visibleItems.push({ item: items[(currentIndex + slot + total) % total], offset: slot });
+    }
+
+    const counterText = `${currentIndex + 1} of ${total}`;
+
+    // Header parts blur in once on first load, after the cards have started to deal.
+    const headerPart = (i: number) => ({
+      initial: BLUR_FROM,
+      animate: BLUR_TO,
+      transition: revealTransition(0.1 + i * 0.07),
+    });
+
+    return (
+      <MotionConfig reducedMotion="user">
+        <div
+          ref={(node) => {
+            rootRef.current = node;
+            if (typeof ref === "function") ref(node);
+            else if (ref) ref.current = node;
+          }}
+          role="group"
+          aria-roledescription="card stack"
+          aria-label={title ?? "Card stack"}
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          className={cn(
+            "w-full select-none rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "max-w-[780px]",
+            className,
+          )}
+          {...props}
+        >
+          {/* Header: title or counter on the left, navigation on the right */}
+          {showHeader && (
+            <div className="mb-4 flex items-center justify-between px-1">
+              {title ? (
+                <motion.h2 {...headerPart(0)} className="text-xl font-semibold tracking-tight text-foreground">
+                  {title}
+                </motion.h2>
+              ) : (
+                <motion.div {...headerPart(0)}>
+                  <Counter text={counterText} />
+                </motion.div>
+              )}
+              <div className="flex items-center gap-3">
+                {title && (
+                  <motion.div {...headerPart(1)}>
+                    <Counter text={counterText} />
+                  </motion.div>
+                )}
+                {showNavigation && (
+                  <div className="flex items-center gap-1.5">
+                    <motion.button
+                      {...headerPart(2)}
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous card"
+                      className={cn(ROUND_BUTTON, "size-9")}
+                    >
+                      <ArrowLeftIcon className="size-4" />
+                    </motion.button>
+                    <motion.button
+                      {...headerPart(3)}
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next card"
+                      className={cn(ROUND_BUTTON, "size-9")}
+                    >
+                      <ArrowRightIcon className="size-4" />
+                    </motion.button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Stack container with generous padding so stacked cards and shadows never clip */}
+          <div style={EDGE_MASK} className={"relative w-full overflow-hidden px-6 pb-16 pt-7 sm:px-10"}>
+            <div className={"relative h-[176px] w-full sm:h-[210px]"}>
+              <AnimatePresence custom={direction}>
+                {visibleItems
+                  .slice()
+                  .reverse()
+                  .map(({ item, offset }) => (
+                    <StackCardItem
+                      key={item.id}
+                      item={item}
+                      offset={offset}
+                      isTop={offset === 0}
+                      count={count}
+                      direction={direction}
+                      slideMultiplier={1}
+                      layout="fan"
+                      swipeToDismiss={false}
+                      canDismiss
+                      intro={!interacted}
+                      onSelect={handleSelect}
+                      renderCard={renderCard}
+                      cardClassName={cardClassName}
+                    />
+                  ))}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </MotionConfig>
+    );
+  },
+);
+
+
+const CardStackDeck = React.forwardRef<HTMLDivElement, CardStackDeckProps>(
+  (
+    {
+      items,
+      title,
+      visibleCards = 3,
+      slideDirection = "right",
+      loop = false,
+      defaultIndex = 0,
+      onCardChange,
+      onDismiss,
+      renderCard,
+      className,
+      cardClassName,
+      swipeToDismiss = false,
+      showNavigation = true,
+      showHeader = true,
+      canDismissLastCard = false,
+      onKeyDown,
+      ...props
+    },
+    ref,
+  ) => {
+    const [currentIndex, setCurrentIndex] = useState(
+      Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
+    );
+    const [direction, setDirection] = useState<1 | -1>(1);
+    /** Cards mounted before the first interaction play the first-load intro. */
+    const [interacted, setInteracted] = useState(false);
+    const looping = loop;
 
     if (!items || items.length === 0) {
       return null;
@@ -583,12 +738,6 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       onCardChange?.(nextIdx % total);
     };
 
-    // A click on a fanned side card brings it to the front.
-    const handleSelect = (slot: number) => {
-      if (slot > 0) handleNext();
-      else if (slot < 0) handlePrev();
-    };
-
     const handleReplay = () => {
       setInteracted(true);
       setDirection(-1);
@@ -604,7 +753,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       const key = e.key === "ArrowRight" ? "right" : "left";
-      if (swipeToDismiss && !isFan) handleDismissCard(key);
+      if (swipeToDismiss) handleDismissCard(key);
       else if (key === "right") handleNext();
       else handlePrev();
     };
@@ -613,13 +762,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     const visibleItems: { item: CardStackItem; offset: number }[] = [];
     const count = Math.min(visibleCards, total);
 
-    if (isFan) {
-      // The front card, the one before it on the left and the one after it on the right.
-      const slots = total >= 3 ? [-1, 0, 1] : total === 2 ? [0, 1] : [0];
-      for (const slot of slots) {
-        visibleItems.push({ item: items[(currentIndex + slot + total) % total], offset: slot });
-      }
-    } else if (!isCompleted) {
+    if (!isCompleted) {
       for (let i = 0; i < count; i++) {
         const itemIndex = (currentIndex + i) % total;
         if (!looping && currentIndex + i >= total) {
@@ -645,11 +788,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     return (
       <MotionConfig reducedMotion="user">
         <div
-          ref={(node) => {
-            rootRef.current = node;
-            if (typeof ref === "function") ref(node);
-            else if (ref) ref.current = node;
-          }}
+          ref={ref}
           role="group"
           aria-roledescription="card stack"
           aria-label={title ?? "Card stack"}
@@ -657,7 +796,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
           onKeyDown={handleKeyDown}
           className={cn(
             "w-full select-none rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            isFan ? "max-w-[780px]" : "max-w-[500px]",
+            "max-w-[500px]",
             className,
           )}
           {...props}
@@ -709,8 +848,8 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
           )}
 
           {/* Stack container with generous padding so stacked cards and shadows never clip */}
-          <div style={EDGE_MASK} className={cn("relative w-full overflow-hidden pb-16 pt-7", isFan ? "px-6 sm:px-10" : "px-10")}>
-            <div className={cn("relative w-full", isFan ? "h-[176px] sm:h-[210px]" : "h-[210px]")}>
+          <div style={EDGE_MASK} className={"relative w-full overflow-hidden px-10 pb-16 pt-7"}>
+            <div className={"relative h-[210px] w-full"}>
               <AnimatePresence>
                 {isCompleted && <DonePanel key="done" onReplay={handleReplay} />}
               </AnimatePresence>
@@ -727,11 +866,10 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
                       count={count}
                       direction={direction}
                       slideMultiplier={slideMultiplier}
-                      layout={layout}
+                      layout="stack"
                       swipeToDismiss={swipeToDismiss}
                       canDismiss={canDismiss}
                       intro={!interacted}
-                      onSelect={handleSelect}
                       onDismiss={handleDismissCard}
                       renderCard={renderCard}
                       cardClassName={cardClassName}
@@ -743,6 +881,22 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
         </div>
       </MotionConfig>
     );
+  },
+);
+
+
+/**
+ * A layered deck of cards: swipe or step the top one away. `layout="fan"` and the fan's
+ * `autoPlay` props are deprecated and hand over to `CardFan`.
+ */
+export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
+  ({ layout, autoPlay, autoPlayInterval, ...props }, ref) => {
+    if (layout === "fan") {
+      const { visibleCards, slideDirection, loop, onDismiss, swipeToDismiss, canDismissLastCard, ...fan } = props;
+      void visibleCards, slideDirection, loop, onDismiss, swipeToDismiss, canDismissLastCard;
+      return <CardFan ref={ref} autoPlay={autoPlay} autoPlayInterval={autoPlayInterval} {...(fan as CardFanProps)} />;
+    }
+    return <CardStackDeck ref={ref} {...props} />;
   },
 );
 

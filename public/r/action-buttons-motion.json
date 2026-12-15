@@ -6,21 +6,21 @@
   "description": "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
   "dependencies": [],
   "registryDependencies": [
-    "https://avaraui.com/r/add-to-cart-button-motion.json",
-    "https://avaraui.com/r/async-button-motion.json",
-    "https://avaraui.com/r/follow-button-motion.json",
-    "https://avaraui.com/r/hold-to-confirm-motion.json",
-    "https://avaraui.com/r/interactive-button-motion.json",
-    "https://avaraui.com/r/payment-button-motion.json",
-    "https://avaraui.com/r/slide-to-confirm-motion.json",
-    "https://avaraui.com/r/split-button-motion.json",
-    "https://avaraui.com/r/star-button-motion.json",
-    "https://avaraui.com/r/waitlist-button-motion.json"
+    "https://avaraui.com/r/add-to-cart-button.json",
+    "https://avaraui.com/r/async-button.json",
+    "https://avaraui.com/r/follow-button.json",
+    "https://avaraui.com/r/hold-to-confirm.json",
+    "https://avaraui.com/r/interactive-button.json",
+    "https://avaraui.com/r/payment-button.json",
+    "https://avaraui.com/r/slide-to-confirm.json",
+    "https://avaraui.com/r/split-button.json",
+    "https://avaraui.com/r/star-button.json",
+    "https://avaraui.com/r/waitlist-button.json"
   ],
   "files": [
     {
       "path": "src/components/custom/blocks/motion/ActionButtons.tsx",
-      "content": "\"use client\";\n\n/**\n * @deprecated Use one item per button: `async-button`, `waitlist-button`, `hold-to-confirm`, `star-button`, `follow-button`,\n * `split-button`, `add-to-cart-button`, `payment-button`, `interactive-button` or `slide-to-confirm`.\n * This wrapper keeps every old export working and installs all ten.\n */\nexport { AsyncButton } from \"./AsyncButtonBlock\";\nexport type { AsyncButtonProps } from \"./AsyncButtonBlock\";\nexport { WaitlistButton } from \"./WaitlistButtonBlock\";\nexport type { WaitlistResult, WaitlistButtonProps } from \"./WaitlistButtonBlock\";\nexport { HoldToConfirm } from \"./HoldToConfirmBlock\";\nexport type { HoldToConfirmProps } from \"./HoldToConfirmBlock\";\nexport { StarButton } from \"./StarButtonBlock\";\nexport type { StarButtonProps } from \"./StarButtonBlock\";\nexport { FollowButton } from \"./FollowButtonBlock\";\nexport type { FollowButtonProps } from \"./FollowButtonBlock\";\nexport { SplitButton } from \"./SplitButtonBlock\";\nexport type { SplitOption, SplitButtonProps } from \"./SplitButtonBlock\";\nexport { AddToCart } from \"./AddToCartButtonBlock\";\nexport type { AddToCartProps } from \"./AddToCartButtonBlock\";\nexport { PaymentButton } from \"./PaymentButtonBlock\";\nexport type { PaymentButtonProps } from \"./PaymentButtonBlock\";\nexport { InteractiveButton } from \"./InteractiveButtonBlock\";\nexport type { InteractiveButtonProps } from \"./InteractiveButtonBlock\";\nexport { SlideToConfirm } from \"./SlideToConfirmBlock\";\nexport type { SlideToConfirmProps } from \"./SlideToConfirmBlock\";\n",
+      "content": "\"use client\";\n\n/**\n * @deprecated Use one item per button: `async-button`, `waitlist-button`, `hold-to-confirm`, `star-button`, `follow-button`,\n * `split-button`, `add-to-cart-button`, `payment-button`, `interactive-button` or `slide-to-confirm`.\n * This wrapper keeps every old export working and installs all ten.\n */\nexport { AsyncButton } from \"@/components/custom/blocks/AsyncButtonBlock\";\nexport type { AsyncButtonProps } from \"@/components/custom/blocks/AsyncButtonBlock\";\nexport { WaitlistButton } from \"@/components/custom/blocks/WaitlistButtonBlock\";\nexport type { WaitlistResult, WaitlistButtonProps } from \"@/components/custom/blocks/WaitlistButtonBlock\";\nexport { HoldToConfirm } from \"@/components/custom/blocks/HoldToConfirmBlock\";\nexport type { HoldToConfirmProps } from \"@/components/custom/blocks/HoldToConfirmBlock\";\nexport { StarButton } from \"@/components/custom/blocks/StarButtonBlock\";\nexport type { StarButtonProps } from \"@/components/custom/blocks/StarButtonBlock\";\nexport { FollowButton } from \"@/components/custom/blocks/FollowButtonBlock\";\nexport type { FollowButtonProps } from \"@/components/custom/blocks/FollowButtonBlock\";\nexport { SplitButton } from \"@/components/custom/blocks/SplitButtonBlock\";\nexport type { SplitOption, SplitButtonProps } from \"@/components/custom/blocks/SplitButtonBlock\";\nexport { AddToCart } from \"@/components/custom/blocks/AddToCartButtonBlock\";\nexport type { AddToCartProps } from \"@/components/custom/blocks/AddToCartButtonBlock\";\nexport { PaymentButton } from \"@/components/custom/blocks/PaymentButtonBlock\";\nexport type { PaymentButtonProps } from \"@/components/custom/blocks/PaymentButtonBlock\";\nexport { InteractiveButton } from \"@/components/custom/blocks/InteractiveButtonBlock\";\nexport type { InteractiveButtonProps } from \"@/components/custom/blocks/InteractiveButtonBlock\";\nexport { SlideToConfirm } from \"@/components/custom/blocks/SlideToConfirmBlock\";\nexport type { SlideToConfirmProps } from \"@/components/custom/blocks/SlideToConfirmBlock\";\n",
       "type": "registry:component",
       "target": "components/custom/blocks/ActionButtons.tsx"
     }

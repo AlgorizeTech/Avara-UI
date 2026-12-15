@@ -57,8 +57,8 @@ export const aiChat: PageVariants = {
       item: "ai-chat",
       demo: "ai-chat",
       example: "Compact",
-      props: { variant: "compact" },
-      setProps: { variant: "compact" },
+      props: { size: "compact" },
+      setProps: { size: "compact" },
     },
     {
       id: "glass",

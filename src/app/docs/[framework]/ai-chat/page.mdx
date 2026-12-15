@@ -153,7 +153,7 @@ export default function CompactAssistant() {
         {/* No sidebar and nothing said yet: just the title and the prompt bar, like a hero.
             The first message swaps it for the conversation view. */}
         <AIChat
-          variant="compact"
+          size="compact"
           defaultModelId="lumen-flash"
           chatHistory={[]}
           initialMessages={[]}
@@ -260,7 +260,7 @@ export default function LiquidGlassAssistant() {
       propNotes: [
         {
           lead: "Set",
-          prop: "variant",
+          prop: "size",
           value: '"compact"',
           effect:
             "for no history sidebar. While nothing has been said it is a hero — `heroTitle` over the prompt bar, no header, no messages. The first message you send swaps it for the conversation view, and **New chat** in that view brings the hero back.",
@@ -277,7 +277,7 @@ export default function LiquidGlassAssistant() {
             "does the same to any other variant, so a `glass` panel can open on its hero too.",
         },
       ],
-      props: { variant: "compact" },
+      props: { size: "compact" },
       usage: usageCompact,
     },
     {
@@ -414,15 +414,29 @@ Everything under the prompt is built in and works without any props:
           <code>variant</code>
         </td>
         <td>
-          <code>"default" | "minimal" | "glass" | "compact" | "liquid-glass"</code>
+          <code>"default" | "minimal" | "glass" | "liquid-glass"</code>
         </td>
         <td>
           <code>"default"</code>
         </td>
         <td>
-          Applies overarching structural and aesthetic layout styling.{" "}
-          <code>"compact"</code> is the default shell without the history
-          sidebar, and <code>"liquid-glass"</code> delivers high-refraction specular liquid glass physics.
+          Applies overarching structural and aesthetic layout styling, and{" "}
+          <code>"liquid-glass"</code> delivers high-refraction specular liquid glass physics.{" "}
+          <code>"compact"</code> still works but is deprecated: use <code>size="compact"</code>.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>size</code>
+        </td>
+        <td>
+          <code>"default" | "compact"</code>
+        </td>
+        <td>
+          <code>"default"</code>
+        </td>
+        <td>
+          <code>"compact"</code> drops the history sidebar and shows a hero prompt until the first message.
         </td>
       </tr>
       <tr>
@@ -433,7 +447,7 @@ Everything under the prompt is built in and works without any props:
           <code>boolean</code>
         </td>
         <td>
-          <code>variant !== "compact"</code>
+          <code>size !== "compact"</code>
         </td>
         <td>
           Renders the thread history beside the conversation. Pass{" "}
