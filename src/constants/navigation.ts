@@ -650,6 +650,12 @@ const rawNavigation: NavigationItem[] = [
           "hyperspace",
           "missing route",
           "page not found",
+          "animated beam",
+          "quantum hologram",
+          "kinetic wireframe",
+          "aurora glass",
+          "component wall",
+          "blueprint",
         ],
       },
       {

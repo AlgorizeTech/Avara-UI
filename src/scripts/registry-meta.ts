@@ -151,9 +151,57 @@ export const META: Record<string, ItemMeta> = {
   "not-found": {
     title: "Not Found",
     description:
-      "A responsive, full-page 404 Hyperspace website section with ambient radial glow, masked cyber grid backdrop, animated compass indicator, and customizable shortcuts.",
+      "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named export: NotFoundSection (also default export) and NotFoundSectionProps. Ready for drop-in use in Next.js not-found.tsx or standalone 404 routes.",
+    docs: "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code.",
+  },
+  "not-found-hyperspace": {
+    title: "Not Found Hyperspace",
+    description:
+      "A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-animated-beam": {
+    title: "Not Found Animated Beam",
+    description:
+      "A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-quantum-hologram": {
+    title: "Not Found Quantum Hologram",
+    description:
+      "A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-kinetic-wireframe": {
+    title: "Not Found Kinetic Wireframe",
+    description:
+      "A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-aurora-glass": {
+    title: "Not Found Aurora Glass",
+    description:
+      "A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-component-wall": {
+    title: "Not Found Component Wall",
+    description:
+      "A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types.",
+  },
+  "ui-not-found-types": {
+    description:
+      "The ShortcutItem and NotFoundAction types and the shared props used by the six not-found items.",
+    categories: ["marketing", "feedback"],
+    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundBaseProps, NotFoundShortcutProps and NotFoundWallProps. Not used on its own.",
   },
   error: {
     title: "Error",
