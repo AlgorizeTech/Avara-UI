@@ -35,7 +35,7 @@ interface MenuItem {
   slug?: string;
   href?: string;
   badge?: string;
-  installs?: number;
+  previews?: number;
   children?: MenuItem[];
 }
 
@@ -49,7 +49,7 @@ const transformNavigation = (): MenuItem[] => {
         label: child.label,
         slug: child.slug,
         badge: child.badge,
-        installs: child.installs,
+        previews: child.previews,
       };
     }),
   }));
@@ -150,13 +150,13 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean; onClose: () => vo
                     <span className="truncate">{child.label}</span>
                     {child.badge && <span className={BADGE}>{child.badge}</span>}
                   </Link>
-                  {child.installs && (
+                  {child.previews && (
                     <span
                       className="shrink-0 pr-2 text-[11px] tabular-nums text-foreground/40"
-                      title={`${child.installs} separate installations`}
-                      aria-label={`${child.installs} separate installations`}
+                      title={`${child.previews} previews`}
+                      aria-label={`${child.previews} previews`}
                     >
-                      {child.installs}
+                      {child.previews}
                     </span>
                   )}
                 </div>

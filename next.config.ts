@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { formatComponentCount } from "./src/lib/component-count";
-import { getInstallCounts } from "./src/lib/install-counts";
+import { getPreviewCounts } from "./src/lib/preview-counts";
 
 // Bundle analyzer for performance monitoring
 const withBundleAnalyzer = require("@next/bundle-analyzer")({
@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
     // Counted from registry.json, which `npm run build` regenerates before
     // `next build`. Read it as COMPONENT_COUNT from src/config/site.ts.
     NEXT_PUBLIC_REGISTRY_COMPONENT_COUNT: formatComponentCount(),
-    // Separate installations per docs page, shown in the sidebar.
-    NEXT_PUBLIC_INSTALL_COUNTS: JSON.stringify(getInstallCounts()),
+    // Live previews per docs page, shown in the sidebar.
+    NEXT_PUBLIC_PREVIEW_COUNTS: JSON.stringify(getPreviewCounts()),
   },
   trailingSlash: false,
   reactStrictMode: true,

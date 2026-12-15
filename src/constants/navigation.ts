@@ -31,7 +31,7 @@ export type NavigationChild = {
    */
   keywords?: string[];
   /** Separate installations the page offers; set only when there are two or more. */
-  installs?: number;
+  previews?: number;
   children?: NavigationChild[];
 };
 
@@ -73,9 +73,9 @@ const badgeClock =
 export const isFreshlyAdded = (date?: string) =>
   !!date && badgeClock - Date.parse(date) < BADGE_DAYS * 24 * 60 * 60 * 1000;
 
-/** Page slug -> installation count, stamped at build time by next.config.ts. */
-const installCounts: Record<string, number> = JSON.parse(
-  process.env.NEXT_PUBLIC_INSTALL_COUNTS || "{}",
+/** Page slug -> live preview count, stamped at build time by next.config.ts. */
+const previewCounts: Record<string, number> = JSON.parse(
+  process.env.NEXT_PUBLIC_PREVIEW_COUNTS || "{}",
 );
 
 const resolveEntries = (items: NavigationItem[]): NavigationItem[] =>
@@ -85,9 +85,9 @@ const resolveEntries = (items: NavigationItem[]): NavigationItem[] =>
       const expired =
         (child.badge === "New" && child.addedOn && !isFreshlyAdded(child.addedOn)) ||
         (child.badge === "Updated" && child.updatedOn && !isFreshlyAdded(child.updatedOn));
-      const installs = child.slug ? installCounts[child.slug] : undefined;
-      return expired || installs
-        ? { ...child, ...(expired && { badge: undefined }), installs }
+      const previews = child.slug ? previewCounts[child.slug] : undefined;
+      return expired || previews
+        ? { ...child, ...(expired && { badge: undefined }), previews }
         : child;
     }),
   }));
@@ -821,5 +821,5 @@ const rawNavigation: NavigationItem[] = [
   },
 ];
 
-/** The sidebar tree with time-limited badges and install counts resolved. */
+/** The sidebar tree with time-limited badges and preview counts resolved. */
 export const navigation: NavigationItem[] = resolveEntries(rawNavigation);
