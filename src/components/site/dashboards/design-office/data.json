@@ -15,39 +15,35 @@
   },
   "brand": {
     "name": "Design Office",
-    "subtitle": "Marketing & Sales"
+    "subtitle": "Marketing & Sales",
+    "badge": "Pro",
+    "visibility": "Private"
   },
   "user": {
-    "name": "Rafatar",
-    "email": "Fatara66@gmail.com",
+    "name": "Jhon Deo",
+    "email": "jhondeo@gmail.com",
+    "greetingPrefix": "Welcome Back,",
     "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
   },
   "navGroups": [
     {
-      "title": "MAIN",
+      "title": "MENU",
       "items": [
         { "id": "dashboard", "label": "Dashboard", "icon": "home", "active": true },
-        { "id": "product", "label": "Product", "icon": "box" },
-        { "id": "order", "label": "Order", "icon": "shopping-bag" },
-        { "id": "customer", "label": "Customer", "icon": "users" },
-        { "id": "chat", "label": "Chat", "icon": "message-square", "badge": 2 }
+        { "id": "product", "label": "Products", "icon": "box", "badge": 4 },
+        { "id": "order", "label": "Orders & Invoices", "icon": "shopping-bag", "badge": 6 },
+        { "id": "analytics", "label": "Sales Analytics", "icon": "bar-chart" },
+        { "id": "customer", "label": "Customer Insights", "icon": "lightbulb" },
+        { "id": "reports", "label": "Reports", "icon": "file-text", "badge": 2 }
       ]
     },
     {
-      "title": "OTHER",
+      "title": "OTHERS",
       "items": [
-        { "id": "email", "label": "Email", "icon": "mail", "badge": 3 },
-        { "id": "analytics", "label": "Analytics", "icon": "bar-chart" },
-        { "id": "integration", "label": "Integration", "icon": "git-fork" },
-        { "id": "performance", "label": "Performance", "icon": "gauge" }
-      ]
-    },
-    {
-      "title": "ACCOUNT",
-      "items": [
-        { "id": "members", "label": "Members", "icon": "user-plus" },
-        { "id": "account", "label": "Account", "icon": "user-circle" },
-        { "id": "setting", "label": "Setting", "icon": "settings" }
+        { "id": "setting", "label": "Settings", "icon": "settings" },
+        { "id": "members", "label": "Team Members", "icon": "users", "badge": 3 },
+        { "id": "help", "label": "Help Center", "icon": "help-circle" },
+        { "id": "logout", "label": "Logout", "icon": "log-out" }
       ]
     }
   ],
