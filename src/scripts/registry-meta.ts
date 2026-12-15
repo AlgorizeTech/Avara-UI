@@ -814,9 +814,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "color-picker": {
     description:
-      "A short pill that blurs open into a colour picker, in three styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents), a tone palette grid and a CSS gradient editor with draggable stops.",
+      "A short pill that blurs open into a colour picker, in two styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents) and a tone palette grid. For a CSS gradient editor, use gradient-picker.",
     categories: ["forms", "utilities"],
-    docs: "Named export: ColorPicker. `variant` is 'studio' (default), 'palette' or 'gradient'. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'), or a CSS gradient string for 'gradient'. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
+    docs: "Named export: ColorPicker. `variant` is 'studio' (default) or 'palette'; 'gradient' still works but is deprecated and renders GradientPicker from the gradient-picker item, which installs with it. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'). The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
+  },
+  "gradient-picker": {
+    description:
+      "A short pill that blurs open into a CSS gradient editor: two to four draggable stops, linear, radial or conic, an angle slider and one-click CSS copy.",
+    categories: ["forms", "utilities"],
+    docs: "Named export: GradientPicker and the GradientPickerProps type. `value` and `onChange` are a CSS gradient string such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`; `defaultValue` seeds it. `label` names the collapsed pill. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Installs ui-color-math.",
+  },
+  "ui-color-math": {
+    description:
+      "The colour model, parsing, drag sliders, motion CSS and pill shell shared by the colour-picker and gradient-picker items. Installs with them; you rarely add it yourself.",
+    categories: ["forms", "utilities"],
+    docs: "Not used on its own: the pickers import it. Named exports include the Hsva type, parseColor, formatColor, toHex, useColor, useDisclosure, Shell, Cell, ColorArea, HueSlider, TrackSlider, ColorField, Swatch and the ColorFormat, ColorPickerVariant and ColorPickerProps types.",
   },
   piano: {
     description:
