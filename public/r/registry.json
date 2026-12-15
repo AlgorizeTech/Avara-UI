@@ -5668,7 +5668,6 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/navigation-menu.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],

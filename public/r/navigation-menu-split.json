@@ -6,7 +6,6 @@
   "description": "Ask the user to pick one of 2 navigation variants: https://avaraui.com/view/navigation. This is the Sub links flyout. Skip the question if the user already named one. A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
   "dependencies": [],
   "registryDependencies": [
-    "https://avaraui.com/r/navigation-menu.json",
     "https://avaraui.com/r/ui-animated-icons.json",
     "utils"
   ],

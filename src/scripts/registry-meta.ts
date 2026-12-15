@@ -830,7 +830,6 @@ export const META: Record<string, ItemMeta> = {
       "A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
     categories: ["navigation"],
     docs: "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it.",
-    usageDependencies: ["navigation-menu"],
   },
   "ui-navigation-menu-base": {
     description:
