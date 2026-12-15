@@ -34,6 +34,7 @@ import { themeSwitcher } from "./theme-switcher";
 import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
+import { actionButtons } from "./action-buttons";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./world-map";
 import { draggableCardList } from "./draggable-card-list";
@@ -54,6 +55,7 @@ import { splitFlap } from "./split-flap";
 import { terminal } from "./terminal";
 import { counter } from "./counter";
 import { designsToolkit } from "./designs-toolkit";
+import { animatedTypography } from "./animated-typography";
 import { glassPanel } from "./glass-panel";
 import { otpInput } from "./otp-input";
 import { progress } from "./progress";
@@ -124,6 +126,7 @@ export const pageVariants: PageVariants[] = [
   chat,
   calendar,
   colorPicker,
+  actionButtons,
   aiChat,
   dataMaps,
   draggableCardList,
@@ -144,6 +147,7 @@ export const pageVariants: PageVariants[] = [
   terminal,
   counter,
   designsToolkit,
+  animatedTypography,
   glassPanel,
   otpInput,
   progress,

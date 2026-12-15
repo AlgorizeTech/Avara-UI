@@ -101,8 +101,9 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `toast`: 2 variants. All live: https://avaraui.com/view/toast
 - `theme-switcher`: 5 variants. All live: https://avaraui.com/view/theme-switcher
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
-- `calendar`: 2 variants. All live: https://avaraui.com/view/calendar
+- `calendar`: 4 variants. All live: https://avaraui.com/view/calendar
 - `color-picker`: 3 variants. All live: https://avaraui.com/view/color-picker
+- `action-buttons`: 11 variants. All live: https://avaraui.com/view/action-buttons
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
 - `world-map`: 2 variants. All live: https://avaraui.com/view/world-map
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
@@ -123,6 +124,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `terminal`: 3 variants. All live: https://avaraui.com/view/terminal
 - `counter`: 8 variants. All live: https://avaraui.com/view/counter
 - `designs-toolkit`: 2 variants. All live: https://avaraui.com/view/designs-toolkit
+- `animated-typography`: 3 variants. All live: https://avaraui.com/view/animated-typography
 - `glass-panel`: 2 variants. All live: https://avaraui.com/view/glass-panel
 - `otp-input`: 2 variants. All live: https://avaraui.com/view/otp-input
 - `progress`: 2 variants. All live: https://avaraui.com/view/progress

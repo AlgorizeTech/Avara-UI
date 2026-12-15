@@ -402,9 +402,81 @@ export const META: Record<string, ItemMeta> = {
   // ---- Curated in Phase 3. Verified against source. ----
   "action-buttons": {
     description:
-      "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
     categories: ["actions", "forms"],
-    docs: "Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton.",
+    docs: "Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it.",
+  },
+  "async-button": {
+    description:
+      "A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+    categories: ["actions", "forms"],
+    docs: "Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit.",
+  },
+  "waitlist-button": {
+    description:
+      "A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+    categories: ["actions", "forms"],
+    docs: "Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit.",
+  },
+  "hold-to-confirm": {
+    description:
+      "A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+    categories: ["actions", "forms"],
+    docs: "Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit.",
+  },
+  "star-button": {
+    description:
+      "A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+    categories: ["actions", "forms"],
+    docs: "Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit.",
+  },
+  "follow-button": {
+    description:
+      "A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+    categories: ["actions", "forms"],
+    docs: "Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit.",
+  },
+  "split-button": {
+    description:
+      "A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+    categories: ["actions", "forms"],
+    docs: "Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit.",
+  },
+  "add-to-cart-button": {
+    description:
+      "An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+    categories: ["commerce", "actions"],
+    docs: "Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit.",
+  },
+  "payment-button": {
+    description:
+      "A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+    categories: ["commerce", "actions"],
+    docs: "Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit.",
+  },
+  "interactive-button": {
+    description:
+      "A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+    categories: ["actions", "forms"],
+    docs: "Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit.",
+  },
+  "slide-to-confirm": {
+    description:
+      "A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+    categories: ["actions", "forms"],
+    docs: "Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit.",
+  },
+  "ui-action-button-kit": {
+    description:
+      "The shared GSAP helpers behind the action button items: reduced-motion hook, presence swap, pop-in, slide slot, glide and tween helpers. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass.",
+  },
+  "ui-action-button-motion-kit": {
+    description:
+      "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button).",
   },
   button: {
     usageDependencies: ["icons"],
@@ -507,9 +579,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "time-picker": {
     description:
-      "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
+      "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. A standalone time field, with its own scrolling columns.",
     categories: ["dates", "forms"],
-    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on.",
+    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. The date pickers' optional time row is a separate stepper inside `date-picker`, not this component.",
   },
   "selection-frame": {
     description:
@@ -563,6 +635,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["forms"],
     docs: "Named exports: FormWrapper, FormField, FormError, FormInput, FormTextarea, FormChoices, FormSubmit, FormProgress, FormStep, FormSuccess. Layout, styling and motion only: bring your own state, via react-hook-form or otherwise (FormInput and FormTextarea forward the ref). FormField links its label, hint and error to its single child with id and aria attributes. FormSubmit takes `isSubmitting` and `loadingLabel`. FormStep blurs its children in when its key changes.",
   },
+  "ui-date-picker-kit": {
+    description:
+      "Date maths, the blur-in motion, the sliding active pill and the soft tray styles shared by the date-picker and date-range-picker items. Installs with them; you rarely add it yourself.",
+    categories: ["dates"],
+    docs: "Named exports: SOFT, WELL, WELL_HOVER, WELL_ACTIVE, FIELD_HOVER, FOCUS, TRAY_SHADOW, PILL_SHADOW, HOVER_PILL, DATE_PICKER_CSS, date helpers (startOfDay, addDays, addMonths, isSameDay, isSameMonth, dayKey), enter, useSwapIn, useActivePill, ActivePill.",
+  },
   "date-picker": {
     description:
       "A soft, animated single-date field with a popover or inline calendar, a month and year jump with a scrolling year list and an optional time row. Use it for one-off dates such as a deadline or birth date.",
@@ -571,9 +649,15 @@ export const META: Record<string, ItemMeta> = {
   },
   calendar: {
     description:
-      "A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
+      "A calendar dashboard with Month, Week and Day views, events, notes, filters and CSV export. Reach for it when dates need to be seen in context rather than just entered.",
     categories: ["dates"],
-    docs: "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`.",
+    docs: "Named export: CalendarDashboard (default); the file also exports LiquidGlassSvgFilter and the CalendarNote, CalendarNoteSeed and CalendarEvent types. `Calendar` and `CalendarDayButton` are deprecated re-exports of `calendar-picker`, kept for one release. Variants are default | minimal | glass | liquid-glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `dialog`, plus `calendar-picker` for the deprecated re-exports. For a plain date field, use `date-picker`.",
+  },
+  "calendar-picker": {
+    description:
+      "The shadcn date grid: a react-day-picker calendar styled with theme tokens, with a month and year dropdown option. Use it inside a form, popover or card to pick a day or a range.",
+    categories: ["forms", "dates"],
+    docs: "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`.",
   },
   "cash-calendar": {
     description:
@@ -802,9 +886,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "color-picker": {
     description:
-      "A short pill that blurs open into a colour picker, in three styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents), a tone palette grid and a CSS gradient editor with draggable stops.",
+      "A short pill that blurs open into a colour picker, in two styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents) and a tone palette grid. For a CSS gradient editor, use gradient-picker.",
     categories: ["forms", "utilities"],
-    docs: "Named export: ColorPicker. `variant` is 'studio' (default), 'palette' or 'gradient'. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'), or a CSS gradient string for 'gradient'. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
+    docs: "Named export: ColorPicker. `variant` is 'studio' (default) or 'palette'; 'gradient' still works but is deprecated and renders GradientPicker from the gradient-picker item, which installs with it. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'). The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
+  },
+  "gradient-picker": {
+    description:
+      "A short pill that blurs open into a CSS gradient editor: two to four draggable stops, linear, radial or conic, an angle slider and one-click CSS copy.",
+    categories: ["forms", "utilities"],
+    docs: "Named export: GradientPicker and the GradientPickerProps type. `value` and `onChange` are a CSS gradient string such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`; `defaultValue` seeds it. `label` names the collapsed pill. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Installs ui-color-math.",
+  },
+  "ui-color-math": {
+    description:
+      "The colour model, parsing, drag sliders, motion CSS and pill shell shared by the colour-picker and gradient-picker items. Installs with them; you rarely add it yourself.",
+    categories: ["forms", "utilities"],
+    docs: "Not used on its own: the pickers import it. Named exports include the Hsva type, parseColor, formatColor, toHex, useColor, useDisclosure, Shell, Cell, ColorArea, HueSlider, TrackSlider, ColorField, Swatch and the ColorFormat, ColorPickerVariant and ColorPickerProps types.",
   },
   piano: {
     description:
@@ -1137,9 +1233,50 @@ export const META: Record<string, ItemMeta> = {
   gallery: {
     title: "Gallery",
     description:
-      "A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
     categories: ["media", "scroll", "layout"],
-    docs: "Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options.",
+    docs: "Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs.",
+  },
+  "orbit-gallery": {
+    title: "Orbit Gallery",
+    description:
+      "Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit.",
+  },
+  "circular-reel": {
+    title: "Circular Reel",
+    description:
+      "A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "pill-carousel": {
+    title: "Pill Carousel",
+    description:
+      "Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "arc-carousel": {
+    title: "Arc Carousel",
+    description:
+      "Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "video-sphere-gallery": {
+    title: "Video Sphere Gallery",
+    description:
+      "Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "ui-gallery-kit": {
+    description:
+      "The accent-colour helpers and the OrbitHighlight type shared by the five gallery items. Installs with them; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Named exports: galleryAccentStyle, reelAccentStyle, OrbitHighlight. Uses parseColor, relLuminance and ensureContrast from lib/accent.",
   },
   "bento-cascade-hero": {
     title: "Bento Cascade Hero",
@@ -1564,7 +1701,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A light/dark toggle in icon, pill, dropdown, day-night or appearance-cards form, with a circular reveal that grows out of the control. Use it in a navbar or settings panel.",
     categories: ["utilities", "actions"],
-    docs: "Named export: ThemeSwitcher. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
+    docs: "Named exports: ThemeSwitcher (the dispatcher) and the five switchers it picks from, ThemeSwitcherIcon, ThemeSwitcherPill, ThemeSwitcherDropdown, ThemeSwitcherDayNight and ThemeSwitcherCards, for importing one directly. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
   },
   "design-components-folder": {
     description:
@@ -1605,9 +1742,27 @@ export const META: Record<string, ItemMeta> = {
   },
   "animated-typography": {
     description:
-      "Headings and paragraphs that animate in with scramble, typewriter, rotating-word, blur and reveal effects. Use it for section titles that should draw the eye once.",
+      "Headings and paragraphs that animate in with one effect: scramble, colour reveal, wave, flip, spring, spotlight, split, underline, blur rise or colour wipe. Use it for section titles that should draw the eye once. Also forwards the old rotating-word and entrance values to rotating-text and text-entrance, so it installs those too.",
     categories: ["typography", "marketing"],
-    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. `char-rise`, `wave` and `spin-in` animate per letter, `blur-in-up` per word (`renderWord(word, index)` swaps what a word renders as).",
+    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. `variant` is one of ten effects (matrix-scramble, color-reveal, wavy-float, 3d-perspective-flip, elastic-spring, spotlight-reveal, split-stagger, underline-draw, blur-rise, color-wipe); blur-rise and color-wipe take rich `children` in place of `text`. `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies: CSS and timers only. Deprecated: variant=\"letter-bounce\" | \"typewriter\" | \"word-flip\" | \"blur-swap\" forwards to RotatingText and variant=\"char-rise\" | \"wave\" | \"spin-in\" | \"blur-in-up\" to TextEntrance (with words, interval, prefixPosition, index and renderWord); use the rotating-text and text-entrance items for them.",
+  },
+  "rotating-text": {
+    description:
+      "A line of text where one word is swapped for the next on a timer: letters bounce, a caret types and deletes, words flip or blur through. Use it for \"Build beautiful ...\" value propositions.",
+    categories: ["typography", "marketing"],
+    docs: "Named exports: RotatingText, RotatingTextProps, RotatingTextEffect, PrefixPosition. `effect` is letter-bounce, typewriter, word-flip or blur-swap. `words` are cycled between `titlePrefix` and `titleSuffix`, one every `interval` ms (2400; the typewriter holds a finished word 1800), or `index` shows words[index] when something else keeps time; plain strings animate letter by letter, other nodes move whole. `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes; the default for the typewriter). Also takes as, color, align, size, delay, speed, bare and play. Installs ui-typography-frame.",
+  },
+  "text-entrance": {
+    description:
+      "Text that enters once, letter by letter or word by word, from a small rise, a wave, a spin or a blur. Use it for a headline that arrives as the page loads.",
+    categories: ["typography", "marketing"],
+    docs: "Named exports: TextEntrance, TextEntranceProps, TextEntranceEffect. `effect` is char-rise (letters fade up over half a second), wave, spin-in (letters scale up while turning) or blur-in-up (words lift out of a blur). `renderWord(word, index)` swaps what a word renders as on blur-in-up while keeping its entrance. Also takes as, color, align, size, delay, speed, bare and play (false renders the text at rest). Springs are solved once into CSS linear() easings; no runtime dependencies. Installs ui-typography-frame.",
+  },
+  "ui-typography-frame": {
+    description:
+      "The tag, colour, size and screen-reader copy that the animated-typography, rotating-text and text-entrance items render into. Installs with them; you rarely add it yourself.",
+    categories: ["typography"],
+    docs: "Named exports: TypographyFrame, TypographyBaseProps, TypographyTag, TypographyColor, TypographyAlign.",
   },
   "text-animation": {
     description:

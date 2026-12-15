@@ -76,46 +76,101 @@
       "type": "registry:component",
       "title": "Action Buttons",
       "author": "AlgorizeTech",
-      "description": "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "description": "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
       "categories": [
         "actions",
         "forms"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/add-to-cart-button.json",
+        "https://avaraui.com/r/async-button.json",
+        "https://avaraui.com/r/follow-button.json",
+        "https://avaraui.com/r/hold-to-confirm.json",
+        "https://avaraui.com/r/interactive-button.json",
+        "https://avaraui.com/r/payment-button.json",
+        "https://avaraui.com/r/slide-to-confirm.json",
+        "https://avaraui.com/r/split-button.json",
+        "https://avaraui.com/r/star-button.json",
+        "https://avaraui.com/r/waitlist-button.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/ActionButtons.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ActionButtons.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/gsap-motion.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/gsap-motion.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton."
+      "docs": "Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it."
     },
     {
       "name": "action-buttons-motion",
       "type": "registry:component",
       "title": "Action Buttons (Motion)",
       "author": "AlgorizeTech",
-      "description": "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "description": "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
       "categories": [
         "actions",
         "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/add-to-cart-button-motion.json",
+        "https://avaraui.com/r/async-button-motion.json",
+        "https://avaraui.com/r/follow-button-motion.json",
+        "https://avaraui.com/r/hold-to-confirm-motion.json",
+        "https://avaraui.com/r/interactive-button-motion.json",
+        "https://avaraui.com/r/payment-button-motion.json",
+        "https://avaraui.com/r/slide-to-confirm-motion.json",
+        "https://avaraui.com/r/split-button-motion.json",
+        "https://avaraui.com/r/star-button-motion.json",
+        "https://avaraui.com/r/waitlist-button-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/ActionButtons.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ActionButtons.tsx"
+        }
+      ],
+      "docs": "Motion build of `action-buttons` — same props, markup and install path; install one or the other. Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it."
+    },
+    {
+      "name": "add-to-cart-button",
+      "type": "registry:component",
+      "title": "Add To Cart Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Add to cart button. Skip the question if the user already named one. An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+      "categories": [
+        "commerce",
+        "actions"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AddToCartButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AddToCartButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit."
+    },
+    {
+      "name": "add-to-cart-button-motion",
+      "type": "registry:component",
+      "title": "Add To Cart Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Add to cart button. Skip the question if the user already named one. An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+      "categories": [
+        "commerce",
+        "actions"
       ],
       "dependencies": [
         "lucide-react",
@@ -126,12 +181,17 @@
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/motion/ActionButtons.tsx",
+          "path": "src/components/custom/blocks/motion/AddToCartButtonBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ActionButtons.tsx"
+          "target": "components/custom/blocks/AddToCartButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
         }
       ],
-      "docs": "Motion build of `action-buttons` — same props, markup and install path; install one or the other. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton."
+      "docs": "Motion build of `add-to-cart-button` — same props, markup and install path; install one or the other. Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit."
     },
     {
       "name": "agent-graph",
@@ -542,13 +602,16 @@
       "type": "registry:component",
       "title": "Animated Typography",
       "author": "AlgorizeTech",
-      "description": "Headings and paragraphs that animate in with scramble, typewriter, rotating-word, blur and reveal effects. Use it for section titles that should draw the eye once.",
+      "description": "Ask the user to pick one of 3 animated typography variants: https://avaraui.com/view/animated-typography. This is the Per-text effects. Skip the question if the user already named one. Headings and paragraphs that animate in with one effect: scramble, colour reveal, wave, flip, spring, spotlight, split, underline, blur rise or colour wipe. Use it for section titles that should draw the eye once. Also forwards the old rotating-word and entrance values to rotating-text and text-entrance, so it installs those too.",
       "categories": [
         "typography",
         "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/rotating-text.json",
+        "https://avaraui.com/r/text-entrance.json",
+        "https://avaraui.com/r/ui-typography-frame.json",
         "utils"
       ],
       "files": [
@@ -556,19 +619,9 @@
           "path": "src/components/custom/blocks/AnimatedTypographyBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/AnimatedTypographyBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/animated-typography-theme.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/animated-typography-theme.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. `char-rise`, `wave` and `spin-in` animate per letter, `blur-in-up` per word (`renderWord(word, index)` swaps what a word renders as)."
+      "docs": "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. `variant` is one of ten effects (matrix-scramble, color-reveal, wavy-float, 3d-perspective-flip, elastic-spring, spotlight-reveal, split-stagger, underline-draw, blur-rise, color-wipe); blur-rise and color-wipe take rich `children` in place of `text`. `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies: CSS and timers only. Deprecated: variant=\"letter-bounce\" | \"typewriter\" | \"word-flip\" | \"blur-swap\" forwards to RotatingText and variant=\"char-rise\" | \"wave\" | \"spin-in\" | \"blur-in-up\" to TextEntrance (with words, interval, prefixPosition, index and renderWord); use the rotating-text and text-entrance items for them."
     },
     {
       "name": "api-playground",
@@ -628,6 +681,74 @@
       "docs": "Named export: AppleSelect. `text` is the full string and `selection` is a `[start, end]` character range (end exclusive, like String.slice) or an array of them for several phrases. The range is fixed by the author, not draggable. `color` takes any CSS colour, `handles={false}` drops the lollipops, and `animate` fades the highlight in on mount. Renders a <p> by default; `as=\"span\"` sets it inline inside your own paragraph. Other HTML attributes are forwarded to it."
     },
     {
+      "name": "arc-carousel",
+      "type": "registry:component",
+      "title": "Arc Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Arc carousel. Skip the question if the user already named one. Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ArcCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ArcCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "arc-carousel-motion",
+      "type": "registry:component",
+      "title": "Arc Carousel (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Arc carousel. Skip the question if the user already named one. Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/ArcCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ArcCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `arc-carousel` — same props, markup and install path; install one or the other. Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
       "name": "arc-process",
       "type": "registry:component",
       "title": "Arc Process",
@@ -652,6 +773,62 @@
         }
       ],
       "docs": "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ARC_COLOR_PRESETS and the ArcProcessStep, ArcProcessProps types. Props: steps ({ id, stepNumber, title, description, icon, meta? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, autoPlay, autoPlayInterval. Page scroll, wheel, drag, arrow keys and the dots all move the ring; auto-play pauses on hover and when off screen. Installs ui-process-kit and ui-animated-icons. No animation library."
+    },
+    {
+      "name": "async-button",
+      "type": "registry:component",
+      "title": "Async Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Async button. Skip the question if the user already named one. A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AsyncButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AsyncButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit."
+    },
+    {
+      "name": "async-button-motion",
+      "type": "registry:component",
+      "title": "Async Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Async button. Skip the question if the user already named one. A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/AsyncButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AsyncButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `async-button` — same props, markup and install path; install one or the other. Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit."
     },
     {
       "name": "audio-player",
@@ -1209,19 +1386,16 @@
       "type": "registry:component",
       "title": "Calendar",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 calendar variants: https://avaraui.com/view/calendar. This item holds 2 of them as looks of one component (default, liquid-glass). Skip the question if the user already named one. A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
+      "description": "Ask the user to pick one of 4 calendar variants: https://avaraui.com/view/calendar. This item holds 2 of them as looks of one component (default, liquid-glass). Skip the question if the user already named one. A calendar dashboard with Month, Week and Day views, events, notes, filters and CSV export. Reach for it when dates need to be seen in context rather than just entered.",
       "categories": [
         "dates"
       ],
-      "dependencies": [
-        "class-variance-authority",
-        "react-day-picker"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/calendar-picker.json",
         "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/select.json",
         "https://avaraui.com/r/ui-animated-icons.json",
-        "https://avaraui.com/r/ui-button.json",
         "utils"
       ],
       "files": [
@@ -1229,11 +1403,6 @@
           "path": "src/components/custom/blocks/Calendar.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/Calendar.tsx"
-        },
-        {
-          "path": "src/components/custom/ui/button-variants.ts",
-          "type": "registry:component",
-          "target": "components/custom/ui/button-variants.ts"
         },
         {
           "path": "src/lib/accent.ts",
@@ -1246,7 +1415,40 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`."
+      "docs": "Named export: CalendarDashboard (default); the file also exports LiquidGlassSvgFilter and the CalendarNote, CalendarNoteSeed and CalendarEvent types. `Calendar` and `CalendarDayButton` are deprecated re-exports of `calendar-picker`, kept for one release. Variants are default | minimal | glass | liquid-glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `dialog`, plus `calendar-picker` for the deprecated re-exports. For a plain date field, use `date-picker`."
+    },
+    {
+      "name": "calendar-picker",
+      "type": "registry:component",
+      "title": "Calendar Picker",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 calendar variants: https://avaraui.com/view/calendar. This is the Date grid. Skip the question if the user already named one. The shadcn date grid: a react-day-picker calendar styled with theme tokens, with a month and year dropdown option. Use it inside a form, popover or card to pick a day or a range.",
+      "categories": [
+        "forms",
+        "dates"
+      ],
+      "dependencies": [
+        "class-variance-authority",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CalendarPickerBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CalendarPickerBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/button-variants.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/button-variants.ts"
+        }
+      ],
+      "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."
     },
     {
       "name": "card",
@@ -1504,7 +1706,7 @@
       "type": "registry:component",
       "title": "Cash Calendar",
       "author": "AlgorizeTech",
-      "description": "A sales calendar that totals sales and dues for every day of the month, with customer faces, weekly totals, a day popover and an add and edit form. Use it to see where cash is coming in and what is still to be collected.",
+      "description": "Ask the user to pick one of 4 calendar variants: https://avaraui.com/view/calendar. This is the Cash calendar. Skip the question if the user already named one. A sales calendar that totals sales and dues for every day of the month, with customer faces, weekly totals, a day popover and an add and edit form. Use it to see where cash is coming in and what is still to be collected.",
       "categories": [
         "dates",
         "data-display"
@@ -1670,6 +1872,78 @@
       "docs": "Named export: CircularProgress (plus getThemeStyles from counter-theme.ts, which installs alongside). `value` is a percentage, clamped to 0-100 for the ring; `suffix` (e.g. \"%\") sits beside the figure, `label` captions it and `color` takes a theme name, a hex code or `inherit`. Display-only."
     },
     {
+      "name": "circular-reel",
+      "type": "registry:component",
+      "title": "Circular Reel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Circular reel. Skip the question if the user already named one. A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CircularReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CircularReelBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "circular-reel-motion",
+      "type": "registry:component",
+      "title": "Circular Reel (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Circular reel. Skip the question if the user already named one. A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/CircularReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CircularReelBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `circular-reel` — same props, markup and install path; install one or the other. Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
       "name": "circular-text",
       "type": "registry:component",
       "title": "Circular Text",
@@ -1783,29 +2057,24 @@
       "type": "registry:component",
       "title": "Color Picker",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 color picker variants: https://avaraui.com/view/color-picker. This item holds 3 of them as looks of one component (studio, palette, gradient). Skip the question if the user already named one. A short pill that blurs open into a colour picker, in three styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents), a tone palette grid and a CSS gradient editor with draggable stops.",
+      "description": "Ask the user to pick one of 3 color picker variants: https://avaraui.com/view/color-picker. This item holds 2 of them as looks of one component (studio, palette). Skip the question if the user already named one. A short pill that blurs open into a colour picker, in two styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents) and a tone palette grid. For a CSS gradient editor, use gradient-picker.",
       "categories": [
         "forms",
         "utilities"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/gradient-picker.json",
+        "https://avaraui.com/r/ui-color-math.json"
       ],
       "files": [
         {
           "path": "src/components/custom/color-picker.tsx",
           "type": "registry:component",
           "target": "components/custom/color-picker.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ColorPicker. `variant` is 'studio' (default), 'palette' or 'gradient'. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'), or a CSS gradient string for 'gradient'. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette."
+      "docs": "Named export: ColorPicker. `variant` is 'studio' (default) or 'palette'; 'gradient' still works but is deprecated and renders GradientPicker from the gradient-picker item, which installs with it. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'). The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette."
     },
     {
       "name": "command-palette",
@@ -2361,6 +2630,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
         "utils"
       ],
       "files": [
@@ -2378,11 +2648,6 @@
           "path": "src/components/custom/blocks/internal/MonthYearView.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/internal/MonthYearView.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/internal/date-picker-kit.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/internal/date-picker-kit.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -2405,6 +2670,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
         "utils"
       ],
       "files": [
@@ -2412,11 +2678,6 @@
           "path": "src/components/custom/date-range-picker.tsx",
           "type": "registry:component",
           "target": "components/custom/date-range-picker.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/internal/date-picker-kit.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/internal/date-picker-kit.tsx"
         },
         {
           "path": "src/lib/animate.ts",
@@ -3457,6 +3718,62 @@
       "docs": "Motion build of `folder` — same props, markup and install path; install one or the other. Named exports: Folder, SkeletonCard (plus FolderFile / FolderProps types). `files` is { thumb?, name?, progress? }[]; without files, `peek` skeleton cards show. `color` tints body, pocket, icon and cards via OKLCH; `icon` is a lucide component. Hover, tap or focus opens the fan; past five files it pages with arrows or by dragging a card. `interactive` adds drag-and-drop + click-to-browse with `onFiles`, `progress` and `onRemoveFile`. Pulls in `tooltip` for file-name hovers."
     },
     {
+      "name": "follow-button",
+      "type": "registry:component",
+      "title": "Follow Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Follow button. Skip the question if the user already named one. A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FollowButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FollowButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit."
+    },
+    {
+      "name": "follow-button-motion",
+      "type": "registry:component",
+      "title": "Follow Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Follow button. Skip the question if the user already named one. A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/FollowButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FollowButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `follow-button` — same props, markup and install path; install one or the other. Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit."
+    },
+    {
       "name": "footer",
       "type": "registry:component",
       "title": "Footer",
@@ -3528,52 +3845,76 @@
       "type": "registry:component",
       "title": "Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/arc-carousel.json",
+        "https://avaraui.com/r/circular-reel.json",
+        "https://avaraui.com/r/orbit-gallery.json",
+        "https://avaraui.com/r/pill-carousel.json",
+        "https://avaraui.com/r/video-sphere-gallery.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/GalleryBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/GalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options."
+      "docs": "Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs."
     },
     {
       "name": "gallery-motion",
       "type": "registry:component",
       "title": "Gallery (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/arc-carousel.json",
+        "https://avaraui.com/r/circular-reel.json",
+        "https://avaraui.com/r/orbit-gallery.json",
+        "https://avaraui.com/r/pill-carousel.json",
+        "https://avaraui.com/r/video-sphere-gallery.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/motion/GalleryBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/GalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Motion build of `gallery` — same props, markup and install path; install one or the other. Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options."
+      "docs": "Motion build of `gallery` — same props, markup and install path; install one or the other. Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs."
     },
     {
       "name": "glass-folder-cards",
@@ -3654,6 +3995,31 @@
         }
       ],
       "docs": "Named and default export: GlowTrailCursor and the GlowTrailCursorProps type. Pass `children` to replace the demo content and `className` for the root."
+    },
+    {
+      "name": "gradient-picker",
+      "type": "registry:component",
+      "title": "Gradient Picker",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 color picker variants: https://avaraui.com/view/color-picker. This is the Gradient. Skip the question if the user already named one. A short pill that blurs open into a CSS gradient editor: two to four draggable stops, linear, radial or conic, an angle slider and one-click CSS copy.",
+      "categories": [
+        "forms",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-color-math.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/gradient-picker.tsx",
+          "type": "registry:component",
+          "target": "components/custom/gradient-picker.tsx"
+        }
+      ],
+      "docs": "Named export: GradientPicker and the GradientPickerProps type. `value` and `onChange` are a CSS gradient string such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`; `defaultValue` seeds it. `label` names the collapsed pill. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Installs ui-color-math."
     },
     {
       "name": "guest-morph",
@@ -3824,6 +4190,65 @@
         }
       ],
       "docs": "Named export: HeroCarousel. Composed from the avatar-stack item, which installs alongside it. Pass `slides` ({ image, alt, title, description?, heading?, position? }), `eyebrow`, `heading`, `intro`, `avatars` + `avatarsLabel`, `cta` ({ label, href }) and `linkComponent`. `interval` is the autoplay gap in ms (0 turns it off), `accent` sets --primary, `reveal` is in-view or immediate, `onChange` reports the front slide."
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:component",
+      "title": "Hold To Confirm",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Hold to confirm. Skip the question if the user already named one. A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/HoldToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HoldToConfirmBlock.tsx"
+        }
+      ],
+      "docs": "Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit."
+    },
+    {
+      "name": "hold-to-confirm-motion",
+      "type": "registry:component",
+      "title": "Hold To Confirm (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Hold to confirm. Skip the question if the user already named one. A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/HoldToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HoldToConfirmBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `hold-to-confirm` — same props, markup and install path; install one or the other. Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit."
     },
     {
       "name": "homepage-hero",
@@ -4210,6 +4635,65 @@
       "docs": "Named export: InputBlock. Accepts type (text | password | email | number | search | tel | url), variant (default | soft | floating | password-strength | bare), inputSize, and a `color` for the focus ring (a theme name or any CSS colour). Also takes label, helperText, error, leftIcon/rightIcon, clearable, showCount and suggestions (autocomplete). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error. Use `bare` only inside a surface you already have."
     },
     {
+      "name": "interactive-button",
+      "type": "registry:component",
+      "title": "Interactive Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Interactive button. Skip the question if the user already named one. A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/InteractiveButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/InteractiveButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit."
+    },
+    {
+      "name": "interactive-button-motion",
+      "type": "registry:component",
+      "title": "Interactive Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Interactive button. Skip the question if the user already named one. A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/InteractiveButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/InteractiveButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `interactive-button` — same props, markup and install path; install one or the other. Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit."
+    },
+    {
       "name": "invoice",
       "type": "registry:component",
       "title": "Invoice",
@@ -4433,7 +4917,7 @@
       "type": "registry:component",
       "title": "Liquid Fill Button",
       "author": "AlgorizeTech",
-      "description": "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Liquid fill button. Skip the question if the user already named one. A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
       "categories": [
         "actions",
         "forms"
@@ -5481,6 +5965,74 @@
       "docs": "Named export: OrbitCarousel. `items` take { image, title, subtitle?, alt? }; fewer than eight are repeated so the ring closes. `interval` is the autoplay gap in ms (0 turns it off); it pauses on hover and stays still under reduced motion. `onChange` reports the front item. Renders a plain <img>."
     },
     {
+      "name": "orbit-gallery",
+      "type": "registry:component",
+      "title": "Orbit Gallery",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Orbit gallery. Skip the question if the user already named one. Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/OrbitGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/OrbitGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit."
+    },
+    {
+      "name": "orbit-gallery-motion",
+      "type": "registry:component",
+      "title": "Orbit Gallery (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Orbit gallery. Skip the question if the user already named one. Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/OrbitGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/OrbitGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `orbit-gallery` — same props, markup and install path; install one or the other. Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit."
+    },
+    {
       "name": "otp-input",
       "type": "registry:component",
       "title": "OTP Input",
@@ -5567,6 +6119,58 @@
       "docs": "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it."
     },
     {
+      "name": "payment-button",
+      "type": "registry:component",
+      "title": "Payment Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Payment button. Skip the question if the user already named one. A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+      "categories": [
+        "commerce",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PaymentButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PaymentButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit."
+    },
+    {
+      "name": "payment-button-motion",
+      "type": "registry:component",
+      "title": "Payment Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Payment button. Skip the question if the user already named one. A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+      "categories": [
+        "commerce",
+        "actions"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/PaymentButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PaymentButtonBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `payment-button` — same props, markup and install path; install one or the other. Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit."
+    },
+    {
       "name": "piano",
       "type": "registry:component",
       "title": "Piano",
@@ -5590,6 +6194,74 @@
         }
       ],
       "docs": "Named export: Piano. Supports `defaultVolume` (0 to 1), `defaultShowKeys` (boolean), and `className`. Synthesizes real acoustic piano notes using native Web Audio API."
+    },
+    {
+      "name": "pill-carousel",
+      "type": "registry:component",
+      "title": "Pill Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the 3D pill carousel. Skip the question if the user already named one. Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PillCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PillCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "pill-carousel-motion",
+      "type": "registry:component",
+      "title": "Pill Carousel (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the 3D pill carousel. Skip the question if the user already named one. Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/PillCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PillCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `pill-carousel` — same props, markup and install path; install one or the other. Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit."
     },
     {
       "name": "pixel-trail-cursor",
@@ -6871,6 +7543,30 @@
       "docs": "Named export: RoadmapBoard (plus ROADMAP_TOOLKIT_ITEMS). `items` are ToolkitItem[] (from ui-pin-board), five fit the path; `footerNote` ({ avatar?, text?, highlightText? }) is the closing badge; `showDashedLine` and `showLines` toggle the path and ruled lines; `animated`, `autoStartOnView` and `animationDuration` control the sequence."
     },
     {
+      "name": "rotating-text",
+      "type": "registry:component",
+      "title": "Rotating Text",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 animated typography variants: https://avaraui.com/view/animated-typography. This is the Rotating words. Skip the question if the user already named one. A line of text where one word is swapped for the next on a timer: letters bounce, a caret types and deletes, words flip or blur through. Use it for \"Build beautiful ...\" value propositions.",
+      "categories": [
+        "typography",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-typography-frame.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RotatingTextBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RotatingTextBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: RotatingText, RotatingTextProps, RotatingTextEffect, PrefixPosition. `effect` is letter-bounce, typewriter, word-flip or blur-swap. `words` are cycled between `titlePrefix` and `titleSuffix`, one every `interval` ms (2400; the typewriter holds a finished word 1800), or `index` shows words[index] when something else keeps time; plain strings animate letter by letter, other nodes move whole. `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes; the default for the typewriter). Also takes as, color, align, size, delay, speed, bare and play. Installs ui-typography-frame."
+    },
+    {
       "name": "route-map",
       "type": "registry:component",
       "title": "Route Map",
@@ -7090,6 +7786,11 @@
           "target": "components/custom/blocks/SelectBlock.tsx"
         },
         {
+          "path": "src/components/custom/blocks/internal/SelectChips.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/internal/SelectChips.tsx"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
@@ -7238,6 +7939,70 @@
       "docs": "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed."
     },
     {
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide To Confirm",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Slide to confirm. Skip the question if the user already named one. A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SlideToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SlideToConfirmBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit."
+    },
+    {
+      "name": "slide-to-confirm-motion",
+      "type": "registry:component",
+      "title": "Slide To Confirm (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Slide to confirm. Skip the question if the user already named one. A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/SlideToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SlideToConfirmBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `slide-to-confirm` — same props, markup and install path; install one or the other. Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit."
+    },
+    {
       "name": "smart-card-envelope",
       "type": "registry:component",
       "title": "Smart Card Envelope",
@@ -7352,6 +8117,64 @@
         }
       ],
       "docs": "Named exports: Toaster (SonnerBlock.tsx); toast, toastState, createToastStore (sonner-store.ts). Mount Toaster once, then call `toast()` from anywhere, including non-React code, since state lives in a module singleton. `toast.success|error|warning|info|loading` set the type, `toast.promise(p, { loading, success, error })` turns one toast into its result, and options take `description`, `action`, `cancel`, `icon`, `meta`, `duration` and `id`. `variant` is default | solid. Set `expand` to keep the stack open, otherwise hover, focus or tap fans it out. For a provider and hook API, use `toast`."
+    },
+    {
+      "name": "split-button",
+      "type": "registry:component",
+      "title": "Split Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Split button. Skip the question if the user already named one. A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SplitButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SplitButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit."
+    },
+    {
+      "name": "split-button-motion",
+      "type": "registry:component",
+      "title": "Split Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Split button. Skip the question if the user already named one. A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/SplitButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SplitButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `split-button` — same props, markup and install path; install one or the other. Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit."
     },
     {
       "name": "split-flap",
@@ -7501,6 +8324,62 @@
         }
       ],
       "docs": "Named export: SquircleCarousel. Interactive drag with grab cursor, momentum physics, barrel fisheye distortion, and squircle grid masking."
+    },
+    {
+      "name": "star-button",
+      "type": "registry:component",
+      "title": "Star Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Star button. Skip the question if the user already named one. A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StarButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StarButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit."
+    },
+    {
+      "name": "star-button-motion",
+      "type": "registry:component",
+      "title": "Star Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Star button. Skip the question if the user already named one. A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/StarButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StarButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `star-button` — same props, markup and install path; install one or the other. Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit."
     },
     {
       "name": "star-rating",
@@ -7877,6 +8756,34 @@
       "docs": "Deprecated. Named export: TextAnimation, a thin wrapper that maps its seven variants onto AnimatedTypographyBlock (typewriter becomes char-rise, blur-reveal blur-rise, pop-in elastic-spring, flip 3d-perspective-flip; wave, spin-in and blur-in-up keep their names). `duration` and `delay` are seconds. Use `animated-typography` directly: it has the same effects plus `renderWord`."
     },
     {
+      "name": "text-entrance",
+      "type": "registry:component",
+      "title": "Text Entrance",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 animated typography variants: https://avaraui.com/view/animated-typography. This is the Letter and word entrances. Skip the question if the user already named one. Text that enters once, letter by letter or word by word, from a small rise, a wave, a spin or a blur. Use it for a headline that arrives as the page loads.",
+      "categories": [
+        "typography",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-typography-frame.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TextEntranceBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TextEntranceBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
+        }
+      ],
+      "docs": "Named exports: TextEntrance, TextEntranceProps, TextEntranceEffect. `effect` is char-rise (letters fade up over half a second), wave, spin-in (letters scale up while turning) or blur-in-up (words lift out of a blur). `renderWord(word, index)` swaps what a word renders as on blur-in-up while keeping its entrance. Also takes as, color, align, size, delay, speed, bare and play (false renders the text at rest). Springs are solved once into CSS linear() easings; no runtime dependencies. Installs ui-typography-frame."
+    },
+    {
       "name": "theme-switcher",
       "type": "registry:component",
       "title": "Theme Switcher",
@@ -7900,12 +8807,17 @@
           "target": "components/custom/blocks/ThemeSwitcherBlock.tsx"
         },
         {
+          "path": "src/components/custom/ui/theme-reveal.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/theme-reveal.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ThemeSwitcher. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme."
+      "docs": "Named exports: ThemeSwitcher (the dispatcher) and the five switchers it picks from, ThemeSwitcherIcon, ThemeSwitcherPill, ThemeSwitcherDropdown, ThemeSwitcherDayNight and ThemeSwitcherCards, for importing one directly. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme."
     },
     {
       "name": "tilted-card",
@@ -7940,7 +8852,7 @@
       "type": "registry:component",
       "title": "Time Picker",
       "author": "AlgorizeTech",
-      "description": "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
+      "description": "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. A standalone time field, with its own scrolling columns.",
       "categories": [
         "dates",
         "forms"
@@ -7966,7 +8878,7 @@
           "target": "components/custom/blocks/time-picker-utils.ts"
         }
       ],
-      "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on."
+      "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. The date pickers' optional time row is a separate stepper inside `date-picker`, not this component."
     },
     {
       "name": "timeline",
@@ -8399,6 +9311,74 @@
       "docs": "Named exports: Accordion, AccordionItem, AccordionTrigger, AccordionContent. This is the internal primitive — most projects want the `accordion` item instead. Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
     },
     {
+      "name": "ui-action-button-kit",
+      "type": "registry:ui",
+      "title": "UI Action Button Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared GSAP helpers behind the action button items: reduced-motion hook, presence swap, pop-in, slide slot, glide and tween helpers. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/action-button-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass."
+    },
+    {
+      "name": "ui-action-button-motion-kit",
+      "type": "registry:ui",
+      "title": "UI Action Button Motion Kit",
+      "author": "AlgorizeTech",
+      "description": "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/action-button-motion-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-motion-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button)."
+    },
+    {
       "name": "ui-animated-icons",
       "type": "registry:ui",
       "title": "UI Animated Icons",
@@ -8731,6 +9711,35 @@
       "docs": "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki."
     },
     {
+      "name": "ui-color-math",
+      "type": "registry:ui",
+      "title": "UI Color Math",
+      "author": "AlgorizeTech",
+      "description": "The colour model, parsing, drag sliders, motion CSS and pill shell shared by the colour-picker and gradient-picker items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "forms",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/color-math.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/color-math.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: the pickers import it. Named exports include the Hsva type, parseColor, formatColor, toHex, useColor, useDisclosure, Shell, Cell, ColorArea, HueSlider, TrackSlider, ColorField, Swatch and the ColorFormat, ColorPickerVariant and ColorPickerProps types."
+    },
+    {
       "name": "ui-command-palette-parts",
       "type": "registry:ui",
       "title": "UI Command Palette Parts",
@@ -8787,6 +9796,31 @@
         }
       ],
       "docs": "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own."
+    },
+    {
+      "name": "ui-date-picker-kit",
+      "type": "registry:ui",
+      "title": "UI Date Picker Kit",
+      "author": "AlgorizeTech",
+      "description": "Date maths, the blur-in motion, the sliding active pill and the soft tray styles shared by the date-picker and date-range-picker items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "dates"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/date-picker-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/date-picker-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SOFT, WELL, WELL_HOVER, WELL_ACTIVE, FIELD_HOVER, FOCUS, TRAY_SHADOW, PILL_SHADOW, HOVER_PILL, DATE_PICKER_CSS, date helpers (startOfDay, addDays, addMonths, isSameDay, isSameMonth, dayKey), enter, useSwapIn, useActivePill, ActivePill."
     },
     {
       "name": "ui-envelope-seal",
@@ -9287,6 +10321,33 @@
       "docs": "Named exports: ToastViewport, plus the ToastData, ToastType, ToastVariant, ToastPosition and ToastButton types. Not used on its own: it renders a newest-first `toasts` list with `onDismiss`, and `toast` (provider) and `sonner` (module store) both feed it. Props: position, variant (default | solid), expand, contained. Uses ui-animated-icons and the useHoverPill helper."
     },
     {
+      "name": "ui-typography-frame",
+      "type": "registry:ui",
+      "title": "UI Typography Frame",
+      "author": "AlgorizeTech",
+      "description": "The tag, colour, size and screen-reader copy that the animated-typography, rotating-text and text-entrance items render into. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "typography"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/typography-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/typography-frame.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/animated-typography-theme.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/animated-typography-theme.ts"
+        }
+      ],
+      "docs": "Named exports: TypographyFrame, TypographyBaseProps, TypographyTag, TypographyColor, TypographyAlign."
+    },
+    {
       "name": "ui-wallet-parts",
       "type": "registry:ui",
       "title": "UI Wallet Parts",
@@ -9643,6 +10704,78 @@
       "docs": "Named exports: VideoReviews, VideoReview. Reviews take { id, name, role, quote, videoSrc, posterUrl?, avatarUrl?, rating? }. Tiles never resize: hover, keyboard focus or a tap plays that tile's video and blurs its quote away, one at a time, and pauses off screen. Videos start muted with a mute toggle on the playing tile. Missing avatars fall back to initials. Depends on the animated icon set."
     },
     {
+      "name": "video-sphere-gallery",
+      "type": "registry:component",
+      "title": "Video Sphere Gallery",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Video sphere. Skip the question if the user already named one. Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VideoSphereGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VideoSphereGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "video-sphere-gallery-motion",
+      "type": "registry:component",
+      "title": "Video Sphere Gallery (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Video sphere. Skip the question if the user already named one. Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/VideoSphereGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VideoSphereGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `video-sphere-gallery` — same props, markup and install path; install one or the other. Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
       "name": "visitors-by-country-chart",
       "type": "registry:component",
       "title": "Visitors By Country Chart",
@@ -9751,6 +10884,69 @@
         }
       ],
       "docs": "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the countdown, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the countdown item's slide variant; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate."
+    },
+    {
+      "name": "waitlist-button",
+      "type": "registry:component",
+      "title": "Waitlist Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Waitlist button. Skip the question if the user already named one. A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WaitlistButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WaitlistButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit."
+    },
+    {
+      "name": "waitlist-button-motion",
+      "type": "registry:component",
+      "title": "Waitlist Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Waitlist button. Skip the question if the user already named one. A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/WaitlistButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WaitlistButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `waitlist-button` — same props, markup and install path; install one or the other. Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit."
     },
     {
       "name": "wallet",

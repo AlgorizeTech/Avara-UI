@@ -128,14 +128,18 @@ const rawNavigation: NavigationItem[] = [
         slug: "accordion",
         keywords: ["accordion", "faq", "collapsible list", "brand logo", "brand reveal", "logo showcase", "client logos"],
       },
-      { label: "Action Button", slug: "action-buttons" },
+      { label: "Action Button", slug: "action-buttons", keywords: ["action button", "async button", "waitlist", "hold to confirm", "star button", "follow button", "split button", "add to cart", "payment button", "download button", "slide to confirm"] },
       { label: "Agent Graph", slug: "agent-graph" },
       { label: "Ai-Chat", slug: "ai-chat" },
       { label: "Alert", slug: "alert" },
       { label: "Animated List", slug: "animated-list" },
       { label: "Animated Number", slug: "animated-number" },
       { label: "Animated Timeline", slug: "animated-timeline" },
-      { label: "Animated Typography", slug: "animated-typography" },
+      {
+        label: "Animated Typography",
+        slug: "animated-typography",
+        keywords: ["rotating text", "rotating words", "word rotator", "typewriter", "text entrance", "letter animation", "kinetic typography", "text effects"],
+      },
       { label: "Api Playground", slug: "api-playground" },
       { label: "Apple Select", slug: "apple-select" },
       { label: "Audio Player", slug: "audio-player" },
@@ -160,7 +164,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Calendar",
         slug: "calendar",
-        keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
+        keywords: ["calendar picker", "date grid", "react-day-picker", "day picker", "cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
       },
       {
         label: "Card",
@@ -292,7 +296,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Gallery",
         slug: "gallery",
-        keywords: ["gallery", "orbit", "reel", "pill carousel", "arc carousel", "cards", "3d", "revolving"],
+        keywords: ["gallery", "orbit", "reel", "pill carousel", "arc carousel", "video sphere", "cards", "3d", "revolving"],
       },
       {
         label: "Glass Panel",
