@@ -833,5 +833,190 @@
       { "country": "Canada", "code": "CA", "orders": 48, "conversion": "3.1%", "revenue": 13920 },
       { "country": "Japan", "code": "JP", "orders": 32, "conversion": "2.9%", "revenue": 8540 }
     ]
+  },
+  "customerInsightsPage": {
+    "title": "Customer Insights",
+    "subtitle": "Understand buyer cohorts, retention health, lifetime value, and top customer segments.",
+    "segmentFilters": ["All", "VIP", "Repeat", "New", "At Risk"],
+    "kpis": [
+      {
+        "id": "ci-total",
+        "title": "TOTAL CUSTOMERS",
+        "icon": "users",
+        "value": 12480,
+        "delta": "8.6%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "ci-ltv",
+        "title": "AVG LIFETIME VALUE",
+        "icon": "dollar",
+        "value": 842,
+        "prefix": "$",
+        "delta": "11.3%",
+        "trend": "up",
+        "note": "Per active buyer"
+      },
+      {
+        "id": "ci-ret",
+        "title": "RETENTION RATE",
+        "icon": "heart",
+        "value": 68.4,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "3.2%",
+        "trend": "up",
+        "note": "90-day cohort"
+      },
+      {
+        "id": "ci-churn",
+        "title": "CHURN RISK",
+        "icon": "alert",
+        "value": 4.2,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "0.9%",
+        "trend": "down",
+        "note": "Needs win-back"
+      }
+    ],
+    "cohorts": [
+      { "label": "Month 1 (Onboarding)", "pct": 100, "retained": 2480 },
+      { "label": "Month 2 (2nd Purchase)", "pct": 78, "retained": 1934 },
+      { "label": "Month 3 (Habitual)", "pct": 68, "retained": 1686 },
+      { "label": "Month 4 (Loyal)", "pct": 61, "retained": 1512 },
+      { "label": "Month 5 (Advocate)", "pct": 56, "retained": 1388 }
+    ],
+    "csatScore": "4.8",
+    "csatReviews": "1,420 verified reviews",
+    "segments": [
+      { "name": "VIP", "count": 1840, "share": 34, "avgSpend": 1480, "tone": "bg-[#18181b]" },
+      { "name": "Repeat", "count": 5120, "share": 41, "avgSpend": 690, "tone": "bg-[#3b82f6]" },
+      { "name": "New", "count": 3980, "share": 17, "avgSpend": 240, "tone": "bg-[#16a34a]" },
+      { "name": "At Risk", "count": 1540, "share": 8, "avgSpend": 410, "tone": "bg-[#f59e0b]" }
+    ],
+    "customers": [
+      {
+        "id": "CUS-201",
+        "name": "Ethan Clarke",
+        "email": "ethan.clarke@studio.io",
+        "location": "New York, US",
+        "segment": "VIP",
+        "orders": 18,
+        "ltv": 3420,
+        "lastActive": "2 hours ago",
+        "favoriteCategory": "Outerwear",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-202",
+        "name": "Ava Mitchell",
+        "email": "ava.mitchell@north.co",
+        "location": "London, UK",
+        "segment": "VIP",
+        "orders": 14,
+        "ltv": 2890,
+        "lastActive": "5 hours ago",
+        "favoriteCategory": "Footwear",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-203",
+        "name": "Liam Parker",
+        "email": "liam.p@foundry.dev",
+        "location": "Berlin, DE",
+        "segment": "Repeat",
+        "orders": 9,
+        "ltv": 1540,
+        "lastActive": "1 day ago",
+        "favoriteCategory": "Outerwear",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-204",
+        "name": "Sophia Hayes",
+        "email": "sophia@hayesdesign.com",
+        "location": "Toronto, CA",
+        "segment": "Repeat",
+        "orders": 7,
+        "ltv": 1180,
+        "lastActive": "1 day ago",
+        "favoriteCategory": "Apparel",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-205",
+        "name": "Noah Bennett",
+        "email": "noah.b@monolith.co",
+        "location": "Austin, US",
+        "segment": "At Risk",
+        "orders": 4,
+        "ltv": 640,
+        "lastActive": "28 days ago",
+        "favoriteCategory": "Accessories",
+        "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-206",
+        "name": "Chloe Turner",
+        "email": "chloe@turnerlab.io",
+        "location": "Melbourne, AU",
+        "segment": "VIP",
+        "orders": 16,
+        "ltv": 3150,
+        "lastActive": "6 hours ago",
+        "favoriteCategory": "Outerwear",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-207",
+        "name": "Lucas Meyer",
+        "email": "lucas@meyer.berlin",
+        "location": "Munich, DE",
+        "segment": "New",
+        "orders": 2,
+        "ltv": 380,
+        "lastActive": "3 hours ago",
+        "favoriteCategory": "Footwear",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-208",
+        "name": "Elena Rostova",
+        "email": "elena@atelier.co",
+        "location": "Paris, FR",
+        "segment": "Repeat",
+        "orders": 8,
+        "ltv": 1420,
+        "lastActive": "2 days ago",
+        "favoriteCategory": "Footwear",
+        "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-209",
+        "name": "Marcus Vance",
+        "email": "marcus@vance.org",
+        "location": "Chicago, US",
+        "segment": "At Risk",
+        "orders": 3,
+        "ltv": 490,
+        "lastActive": "34 days ago",
+        "favoriteCategory": "Apparel",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-210",
+        "name": "Hannah Kim",
+        "email": "hannah@seoulstudio.kr",
+        "location": "Seoul, KR",
+        "segment": "New",
+        "orders": 1,
+        "ltv": 204,
+        "lastActive": "12 hours ago",
+        "favoriteCategory": "Apparel",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+      }
+    ]
   }
 }
