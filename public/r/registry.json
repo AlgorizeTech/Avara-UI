@@ -2760,7 +2760,7 @@
       "type": "registry:component",
       "title": "Design Components Folder",
       "author": "AlgorizeTech",
-      "description": "An animated folder that opens to fan out component preview cards. Use it on portfolio and feature pages to reveal a collection on interaction.",
+      "description": "Ask the user to pick one of 2 design components folder variants: https://avaraui.com/view/design-components-folder. This is the Components folder. Skip the question if the user already named one. An animated folder that opens to fan out component preview cards. Use it on portfolio and feature pages to reveal a collection on interaction.",
       "categories": [
         "media",
         "marketing"
@@ -2778,14 +2778,14 @@
           "target": "components/custom/blocks/DesignComponentsFolder.tsx"
         }
       ],
-      "docs": "Named export: DesignComponentsFolder. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`."
+      "docs": "Named exports: DesignComponentsFolder, DEFAULT_FOLDER_CARDS and the FolderCard and FolderCardTone types. `cards` (up to eight { id, href, title, subtitle, file, tone, preview }) replaces the shipped cards; the default links point at this site's docs, so pass your own or set `disableLinks`. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`."
     },
     {
       "name": "design-folder-cards",
       "type": "registry:component",
       "title": "Design Folder Cards",
       "author": "AlgorizeTech",
-      "description": "The Design folder with a photo on each of its eight cards, which spring out of the folder, retract one at a time and lift on hover. Use it on portfolio and gallery sections to showcase a collection of images.",
+      "description": "Ask the user to pick one of 2 design components folder variants: https://avaraui.com/view/design-components-folder. This is the Folder with photo cards. Skip the question if the user already named one. The Design folder with a photo on each of its eight cards, which spring out of the folder, retract one at a time and lift on hover. Use it on portfolio and gallery sections to showcase a collection of images.",
       "categories": [
         "media",
         "marketing"

@@ -1791,7 +1791,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An animated folder that opens to fan out component preview cards. Use it on portfolio and feature pages to reveal a collection on interaction.",
     categories: ["media", "marketing"],
-    docs: "Named export: DesignComponentsFolder. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
+    docs: "Named exports: DesignComponentsFolder, DEFAULT_FOLDER_CARDS and the FolderCard and FolderCardTone types. `cards` (up to eight { id, href, title, subtitle, file, tone, preview }) replaces the shipped cards; the default links point at this site's docs, so pass your own or set `disableLinks`. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
   },
   "memories-card": {
     description:

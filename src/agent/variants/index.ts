@@ -80,6 +80,7 @@ import { radioButton } from "./radio-button";
 import { secureEnvelope } from "./secure-envelope";
 import { commandPalette } from "./command-palette";
 import { avatarStack } from "./avatar-stack";
+import { designComponentsFolder } from "./design-components-folder";
 import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
@@ -172,6 +173,7 @@ export const pageVariants: PageVariants[] = [
   secureEnvelope,
   commandPalette,
   avatarStack,
+  designComponentsFolder,
   fallingTags,
   memoriesCard,
   menubar,
@@ -206,9 +208,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // One look and one `<Installation>`; sorting, tabs, search, paging and
   // selection are props, not variants (audited 2026-12-05).
   "table",
-  // A components showcase and a decorative frosted-glass folder shape: two
-  // different components, not two designs of one (audited 2026-11-09).
-  "design-components-folder",
   // One example and one `<Installation>` each, no `variant` prop (audited 2026-11-09).
   "top-destinations",
   "bento-showcase",

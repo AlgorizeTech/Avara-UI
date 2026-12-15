@@ -147,6 +147,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `secure-envelope`: 6 variants. All live: https://avaraui.com/view/secure-envelope
 - `command-palette`: 3 variants. All live: https://avaraui.com/view/command-palette
 - `avatar-stack`: 2 variants. All live: https://avaraui.com/view/avatar-stack
+- `design-components-folder`: 2 variants. All live: https://avaraui.com/view/design-components-folder
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
