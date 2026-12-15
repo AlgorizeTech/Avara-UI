@@ -294,6 +294,8 @@
         "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-ai-composer-kit.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
@@ -310,22 +312,12 @@
           "target": "components/custom/blocks/glass-panel-context.ts"
         },
         {
-          "path": "src/components/custom/blocks/gsap-motion.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/gsap-motion.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
-        },
-        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant)."
+      "docs": "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | liquid-glass. `size=\"compact\"` has no history sidebar and opens as a hero with `heroTitle` over the prompt bar until the first message (`showSidebar={false}` does the same for any variant); `variant=\"compact\"` still works but is deprecated."
     },
     {
       "name": "ai-chat-motion",
@@ -340,6 +332,8 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-ai-composer-motion-kit.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
@@ -361,7 +355,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Motion build of `ai-chat` — same props, markup and install path; install one or the other. Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant)."
+      "docs": "Motion build of `ai-chat` — same props, markup and install path; install one or the other. Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | liquid-glass. `size=\"compact\"` has no history sidebar and opens as a hero with `heroTitle` over the prompt bar until the first message (`showSidebar={false}` does the same for any variant); `variant=\"compact\"` still works but is deprecated."
     },
     {
       "name": "ai-chat-workspace",
@@ -378,6 +372,8 @@
       "registryDependencies": [
         "https://avaraui.com/r/conversation-timeline.json",
         "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-ai-composer-kit.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -386,21 +382,6 @@
           "path": "src/components/custom/blocks/AiChatWorkspace.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/AiChatWorkspace.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/glass-panel-context.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/glass-panel-context.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/gsap-motion.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/gsap-motion.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         },
         {
           "path": "src/lib/animate.ts",
@@ -9439,6 +9420,98 @@
         }
       ],
       "docs": "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass."
+    },
+    {
+      "name": "ui-ai-composer-base",
+      "type": "registry:ui",
+      "title": "UI AI Composer Base",
+      "author": "AlgorizeTech",
+      "description": "The upload, model and effort types, surface tokens, formatBytes, the composer look context and the dictation hook shared by the AI chat items in both builds. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "communication"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/ai-composer-base.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/ai-composer-base.tsx"
+        }
+      ],
+      "docs": "Not used on its own. Named exports include WELL, SURFACE_SHADOW, ModelTier, PendingAttachment, ComposerEffort, Theme, ComposerLookContext, formatBytes and useVoiceInput."
+    },
+    {
+      "name": "ui-ai-composer-kit",
+      "type": "registry:ui",
+      "title": "UI AI Composer Kit",
+      "author": "AlgorizeTech",
+      "description": "The GSAP composer parts behind ai-chat and ai-chat-workspace: attachment chips with the rocket upload indicator, the effort slider, the Premium and Pro flourishes, the listening wave and the motion CSS. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "communication"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/ai-composer-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/ai-composer-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/glass-panel-context.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/glass-panel-context.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/motion-curves.ts"
+        }
+      ],
+      "docs": "Not used on its own. Named exports include AttachmentChips, AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS, ListeningWave and MOTION_CSS."
+    },
+    {
+      "name": "ui-ai-composer-motion-kit",
+      "type": "registry:ui",
+      "title": "UI AI Composer Motion Kit",
+      "author": "AlgorizeTech",
+      "description": "The Motion composer parts behind ai-chat-motion: attachment chip, rocket upload indicator, effort slider, tier flourishes and the listening wave. Installs with it; you rarely add it yourself.",
+      "categories": [
+        "communication"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-ai-composer-base.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/ai-composer-motion-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/ai-composer-motion-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/glass-panel-context.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/glass-panel-context.ts"
+        }
+      ],
+      "docs": "Not used on its own. Named exports include AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS and ListeningWave."
     },
     {
       "name": "ui-animated-icons",

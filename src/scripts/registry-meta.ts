@@ -1546,7 +1546,25 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An AI assistant interface with thread history sidebar, streaming-style responses and a prompt composer. Use it as the front end for an LLM feature.",
     categories: ["communication"],
-    docs: "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant).",
+    docs: "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | liquid-glass. `size=\"compact\"` has no history sidebar and opens as a hero with `heroTitle` over the prompt bar until the first message (`showSidebar={false}` does the same for any variant); `variant=\"compact\"` still works but is deprecated.",
+  },
+  "ui-ai-composer-base": {
+    description:
+      "The upload, model and effort types, surface tokens, formatBytes, the composer look context and the dictation hook shared by the AI chat items in both builds. Installs with them; you rarely add it yourself.",
+    categories: ["communication"],
+    docs: "Not used on its own. Named exports include WELL, SURFACE_SHADOW, ModelTier, PendingAttachment, ComposerEffort, Theme, ComposerLookContext, formatBytes and useVoiceInput.",
+  },
+  "ui-ai-composer-kit": {
+    description:
+      "The GSAP composer parts behind ai-chat and ai-chat-workspace: attachment chips with the rocket upload indicator, the effort slider, the Premium and Pro flourishes, the listening wave and the motion CSS. Installs with them; you rarely add it yourself.",
+    categories: ["communication"],
+    docs: "Not used on its own. Named exports include AttachmentChips, AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS, ListeningWave and MOTION_CSS.",
+  },
+  "ui-ai-composer-motion-kit": {
+    description:
+      "The Motion composer parts behind ai-chat-motion: attachment chip, rocket upload indicator, effort slider, tier flourishes and the listening wave. Installs with it; you rarely add it yourself.",
+    categories: ["communication"],
+    docs: "Not used on its own. Named exports include AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS and ListeningWave.",
   },
   "ai-chat-workspace": {
     title: "AI Chat Workspace",
