@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("product-details");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Product Details
 
-A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components designed with unique layout architectures, glassmorphism cards, bento hero showcases, and colorway image synchronization.
-
-`ProductDetails` adapts seamlessly across mobile screens, tablets, and desktop viewports, with support for image slider arrows, color-synced previews, stock urgency bars, specs tabs, and checkout CTAs.
-
-<AgentVariants slug="product-details" />
+An e-commerce product page section in four layouts, with a synced image gallery.
 
 export const productData = `const product = {
   title: "Nike Air Max Pulse 2026",
@@ -151,18 +148,36 @@ export default function ColorSyncDemo() {
   ]}
 />
 
-## Features
 
-Discover the key capabilities of the `ProductDetails` component:
+## About Shadcn Product Details
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="4 Unique Responsive Footwear Layouts">
-    <p>Includes Modern Split Gallery Slider, Floating Glass Card, Bento Editorial Showcase, and Color-Synced Swatch Gallery.</p>
-  </InfoCard>
-  <InfoCard title="100% Screen & Device Responsive">
-    <p>Fluid Tailwind CSS grid and flex layouts built to adapt from 320px mobile viewports up to 4K ultra-wide screens.</p>
-  </InfoCard>
-</div>
+**What it is.** A product details section with four layouts chosen by `variant`: `color-sync-gallery`, `modern-split-gallery`, `floating-card-glass` and `bento-editorial-showcase`. Each shows a title, price, rating, description, colour and size pickers and a gallery that follows the chosen colourway. `zoomMode` switches the image zoom between `inner` and `side`.
+
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. Content comes from props such as `images`, `colors`, `sizes`, `price` and `originalPrice`, and it ships placeholder shoes so the first render is complete.
+
+**When to use it.** Use it as the main block of a product page in a store. Pick `modern-split-gallery` for a classic image-and-details page, `floating-card-glass` over a photo, and `bento-editorial-showcase` for a fashion or sneaker launch.
+
+## For AI agents
+
+<AgentBrief name="product-details">
+
+**When to use**
+
+- The product page of an online store with a gallery, colours and sizes
+- A product launch page with a bold editorial layout
+
+**When not to use**
+
+- A grid of many products: use <DocLink to="platform-grid">Platform Grid</DocLink> or <DocLink to="card">Card</DocLink>
+- A shopping cart: use <DocLink to="cart">Cart</DocLink>
+
+**Agent notes**
+
+- Import `{ ProductDetails }` from `@/components/custom/blocks/ProductDetailsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Pass `images` as URLs and `colors` as `ProductColor[]` so the gallery can follow the colourway; `sizes` is a string array.
+- The block renders plain `<img>` elements. It has no checkout logic, so wire the button yourself.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -259,6 +274,27 @@ Discover the key capabilities of the `ProductDetails` component:
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Pair with <DocLink to="cart">Cart</DocLink> so the add-to-cart button leads somewhere.
+- Add the <DocLink to="reviews">Review Section</DocLink> underneath for social proof.
+- Use <DocLink to="navbar">Navbar</DocLink> with its `ecommerce-mega-nav` design above it for a full store.
+
+## Which product layout should I pick?
+
+Use `modern-split-gallery` for a plain image slider beside the details, `color-sync-gallery` when each colour has its own photo, `floating-card-glass` for a glass card over imagery and `bento-editorial-showcase` for a bento launch page. All four are the one `product-details` item.
+
+## How do colours and images stay in sync?
+
+Pass `colors` and `images` together. Choosing a colour in the picker selects the matching photo in the gallery.
+
+## What does zoomMode do?
+
+`zoomMode="inner"` zooms inside the image; `"side"` shows the zoomed view beside it.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*` and uses plain `<img>` elements, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="product-details" />
+<FaqJsonLd slug="product-details" />

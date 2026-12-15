@@ -11,11 +11,7 @@ export const metadata = docsPageMetadata("faq-section", {
 
 # Shadcn FAQ Section
 
-An animated, editorial FAQ section designed for modern landing pages, SaaS platforms, and digital agencies. Pairs a centered section header with an interactive nature photography canvas that dynamically morphs its height and width and crossfades photos with each active question, alongside a keyboard-accessible, smooth accordion list.
-
-Built with pure CSS keyframes and transitions — zero third-party animation library runtime dependencies, guaranteed 60fps performance, and full adaptive styling for both Light and Dark themes.
-
-<AgentVariants slug="faq-section" />
+An animated FAQ section with an expandable question accordion, in two layouts.
 
 export const usageDefault = `"use client";
 
@@ -125,6 +121,35 @@ export default function TwoColumnFAQExample() {
     },
   ]}
 />
+
+## About Shadcn FAQ Section
+
+**What it is.** A full FAQ section for a landing page, in two layouts of one component. The default `canvas` layout pairs a centred header with a photography canvas that resizes and crossfades to match the open question. The `two-column` layout puts a sticky headline and a support team card beside the question list.
+
+**How it is built.** Plain React and CSS transitions with theme tokens, plus `lucide-react` icons, and no animation library. Each question is a button with `aria-expanded`. Questions come from the `items` prop and fall back to a built-in set.
+
+**When to use it.** Use `canvas` on a marketing page where the FAQ should feel part of the design and you have photos for each answer. Use `two-column` for a support or help page with many questions and a person to contact.
+
+## For AI agents
+
+<AgentBrief name="faq-section">
+
+**When to use**
+
+- A landing-page FAQ with a header and an expandable question list (`canvas`)
+- A support or help page with many questions and a contact card (`two-column`)
+
+**When not to use**
+
+- A bare list of disclosures with no section chrome: use <DocLink to="accordion">Accordion</DocLink>
+- A single show/hide toggle: use <DocLink to="collapsible">Collapsible</DocLink>
+
+**Agent notes**
+
+- Import `{ FAQSection, type FAQItem }` from `@/components/custom/blocks/FAQSectionBlock`. It is one registry item; pick the layout with `variant`.
+- Ask the user which layout they want before installing. `canvas` needs a photo for every item in `items`; `two-column` takes `supportTeam` and `supportEmail`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -265,6 +290,29 @@ export default function TwoColumnFAQExample() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use <DocLink to="accordion">Accordion</DocLink> when you only need the disclosure list, without the header and canvas.
+- Pair with <DocLink to="newsletter">Newsletter</DocLink> or <DocLink to="cta-section">CTA Section</DocLink> as the closing band under the questions.
+- For a single independent toggle, use <DocLink to="collapsible">Collapsible</DocLink>.
+
+## Which FAQ layout should I use?
+
+Use `canvas` (the default) when each answer has a photo to show, and `two-column` when you want a sticky headline and a support card beside a long list. Both come from the one `faq-section` item.
+
+## How do I use my own questions?
+
+Pass `items` as an array of `FAQItem`. The type is exported from the block. Without it the section shows its built-in questions.
+
+## How do I show the support team in the two-column layout?
+
+Pass `supportTeam` as `{ name, src }` entries for the avatars and `supportEmail` for the contact address.
+
+## Can I use it without Next.js?
+
+Yes. The block imports only React, `lucide-react` and local files, and uses a plain `<img>`, so it works in Vite and any other React setup.
+
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 <DocsJsonLd slug="faq-section" />
+<FaqJsonLd slug="faq-section" />

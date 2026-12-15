@@ -96,8 +96,8 @@ const BOXES: Record<
   }
 > = {
   default: {
-    card: "w-[380px]",
-    cell: "max-w-[52px]",
+    card: "w-full max-w-[460px]",
+    cell: "max-w-[64px]",
     shape: "rounded-2xl",
     idle: WELL,
     active:
@@ -109,8 +109,8 @@ const BOXES: Record<
     }),
   },
   underline: {
-    card: "w-[420px]",
-    cell: "max-w-[60px]",
+    card: "w-full max-w-[500px]",
+    cell: "max-w-[72px]",
     shape: "rounded-none",
     idle: "bg-transparent",
     active: "bg-transparent",

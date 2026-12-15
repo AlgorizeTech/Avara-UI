@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("footer");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Footer
 
-A collection of 9 production-ready, high-capacity, fully responsive Footer components designed for modern web applications, SaaS platforms, e-commerce stores, and enterprise products.
-
-`Footer` adapts seamlessly across mobile screens, tablets, and desktop viewports, with support for architectural blueprint drafting grids with interactive liquid ink typography, centered layouts, frosted glass docks, cyberpunk neon glow pulses, quantum particle beams, snapshot studio card piles, colorful modern scroll stack cards, giant glowing scroll-reveal wordmarks, and architectural editorial tilted CTA cards.
-
-<AgentVariants slug="footer" />
+A responsive footer in nine designs, chosen with the `variant` prop.
 
 export const usageArchitecturalLiquid = `import { Footer } from "@/components/custom/blocks/FooterBlock";
 
@@ -174,8 +171,6 @@ export default function WordmarkFooterDemo() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase minHeight={390}
   name="footer"
   columns={1}
@@ -224,18 +219,36 @@ export default function WordmarkFooterDemo() {
   ]}
 />
 
-## Features
 
-Discover the key capabilities of the `Footer` component:
+## About Shadcn Footer
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="9 High-Performance Responsive Variants">
-    <p>Includes Architectural Blueprint Liquid, Editorial Tilted Card, Snapshot, Modern Stack, Wordmark Glow, Simple Centered, Glass Dock, Neon Glow Pulse, and Quantum Particle Beam.</p>
-  </InfoCard>
-  <InfoCard title="100% Screen & Device Responsive">
-    <p>Fluid Tailwind CSS grid and flex layouts built to adapt from 320px mobile viewports up to 4K ultra-wide screens.</p>
-  </InfoCard>
-</div>
+**What it is.** One `Footer` component that renders nine different footers: a simple centred one, a glass dock, a neon glow pulse, a quantum particle beam, a snapshot card pile, a modern stack of cards, a giant glowing wordmark, an editorial tilted CTA card and an architectural blueprint with liquid ink type. Pass `sections` for the link columns, `socialLinks` for the social row and per-design objects such as `snapshot` or `editorialCta` for the extra copy.
+
+**How it is built.** Plain React and CSS with theme tokens, `lucide-react` icons and the library's Button and Social Links, and no animation library. Motion comes from the CSS and helpers shipped in the block, and `prefers-reduced-motion` is honoured. The accent follows `color`, which takes a preset name or a hex value.
+
+**When to use it.** Use it as the last section of a marketing site, a product site or a store. Pick `simple-centered` or `glass-dock` for a quiet footer, `wordmark-glow` or `architectural-liquid` for a brand-led finish, and `snapshot`, `modern-stack` or `editorial-card` when the footer should carry a call to action.
+
+## For AI agents
+
+<AgentBrief name="footer">
+
+**When to use**
+
+- The closing footer of a landing page, SaaS site, store or portfolio
+- A footer that carries a call to action or a large brand wordmark
+
+**When not to use**
+
+- A top bar or menu: use <DocLink to="navbar">Navbar</DocLink>
+- A sign-up band above the footer: use <DocLink to="newsletter">Newsletter</DocLink> or <DocLink to="cta-section">CTA Section</DocLink>
+
+**Agent notes**
+
+- Import `{ Footer }` from `@/components/custom/blocks/FooterBlock`. It is one registry item; pick the design with `variant`. Ask the user which design they want first.
+- `sections` takes `FooterLinkSection[]` and `socialLinks` takes `SocialLink[]`; both have defaults, so a first render needs neither.
+- Some designs read an extra object: `snapshot`, `wordmarkFooter`, `editorialCta` or `architecturalLiquid`. `wordmark` and `blueprintWordmark` set the giant text.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -332,6 +345,27 @@ Discover the key capabilities of the `Footer` component:
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Put a <DocLink to="newsletter">Newsletter</DocLink> or <DocLink to="cta-section">CTA Section</DocLink> directly above it to end the page on a sign-up.
+- Pair with <DocLink to="navbar">Navbar</DocLink> so the page opens and closes in one visual language.
+- The social row is <DocLink to="social-links">Social Links</DocLink>, installed with the footer.
+
+## Which footer variant do I install?
+
+There is one `footer` item, and `variant` picks the design: `simple-centered`, `glass-dock`, `neon-glow-pulse`, `quantum-particle-beam`, `snapshot`, `modern-stack`, `wordmark-glow`, `editorial-card` or `architectural-liquid`. You install the component once and switch designs with the prop.
+
+## How do I change the accent colour?
+
+Pass `color` with a preset name such as `"indigo"` or `"rose"`, or a hex value. Without it the footer uses your theme's primary.
+
+## How do I set the link columns and social icons?
+
+Pass `sections` as an array of `FooterLinkSection` and `socialLinks` as `SocialLink[]`. The social row defaults to X, GitHub, LinkedIn, YouTube and Instagram pointing at `#`.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="footer" />
+<FaqJsonLd slug="footer" />

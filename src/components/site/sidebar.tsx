@@ -43,6 +43,7 @@ export interface MenuItemType {
   href?: string;
   badge?: string;
   badges?: string[];
+  installs?: number;
   children?: MenuItemType[];
 }
 
@@ -52,6 +53,7 @@ const transformItem = (item: any): MenuItemType => {
     label: item.label,
     slug: item.slug ?? item.children?.[0]?.slug ?? "",
     badge: item.badge,
+    installs: item.installs,
     children: item.children ? item.children.map(transformItem) : undefined,
   };
 };
@@ -162,11 +164,16 @@ const MenuItem: React.FC<{
           </span>
         )}
         <span className="truncate">{item.label}</span>
+        {item.badge && <span className={cn(BADGE, "shrink-0")}>{item.badge}</span>}
       </span>
 
-      {item.badge && (
-        <span className={cn(BADGE, "ml-2 shrink-0")}>
-          {item.badge}
+      {item.installs && (
+        <span
+          className="ml-2 shrink-0 text-[11px] tabular-nums text-foreground/40"
+          title={`${item.installs} separate installations`}
+          aria-label={`${item.installs} separate installations`}
+        >
+          {item.installs}
         </span>
       )}
     </span>

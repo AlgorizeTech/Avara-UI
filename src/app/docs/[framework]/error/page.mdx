@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("error");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Error Page
 
-A full-page, responsive Cyberpunk Diagnostic Terminal, Modern Animated Orbital Radar, Interactive Service Pipeline Topology, Quantum Glitch Bento HUD, and Prismatic Aurora Glass section designed for root application error boundaries, Next.js `error.tsx` / `global-error.tsx`, and dedicated maintenance pages.
-
-Features full-width terminal enclosures, interactive network topology flows, chromatic glitch bento HUDs, floating prismatic aurora glass crystals, diagnostic monitors, adaptive light & dark mode styling, live stacktrace inspectors, and one-click incident copying.
-
-<AgentVariants slug="error" />
+A full-page error section in five designs, for error boundaries and maintenance pages.
 
 export const usageDefault = `"use client";
 
@@ -216,8 +213,6 @@ export default function PrismaticErrorPage({
   ]}
 />
 
-## Variations
-
 <ExampleShowcase
   name="error"
   columns={1}
@@ -356,36 +351,36 @@ export default function PrismaticErrorPage({
   ]}
 />
 
-## Features
 
-Discover the key capabilities of the `ErrorSection` component:
+## About Shadcn Error Page
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Prismatic Aurora Glass">
-    <p>Floating diamond glass crystal with counter-rotating rainbow refraction halo, liquid aurora glow, and frosted status pills.</p>
-  </InfoCard>
-  <InfoCard title="Chromatic Glitch Bento HUD">
-    <p>Two-column command center with layered chromatic aberration glitch typography, memory overflow bars, and hex dump inspector.</p>
-  </InfoCard>
-  <InfoCard title="Service Topology & Heartbeat">
-    <p>Interactive 4-node architectural pipeline with animated signal beams, failed-node ripple alert, and real-time flatline ECG waveform.</p>
-  </InfoCard>
-  <InfoCard title="Actionable Remediation Playbook">
-    <p>Tabbed diagnostic drawer pairing raw technical error stacktraces with numbered step-by-step resolution checklists for engineers.</p>
-  </InfoCard>
-  <InfoCard title="Modern Animated Orbital Pulse">
-    <p>Concentric counter-rotating orbital rings with sweeping radar scanner beam, floating satellite beads, and breathing luminous focal halo.</p>
-  </InfoCard>
-  <InfoCard title="Live Micro-Service Health Monitors">
-    <p>Dynamic status indicator cards for API Gateway, Worker Nodes, and Database Shards with real-time latency badges.</p>
-  </InfoCard>
-  <InfoCard title="Cyberpunk Diagnostic Enclosure">
-    <p>Full-width futuristic telemetry console with macOS window indicators, pulsating status badge, and glowing holographic crash icon.</p>
-  </InfoCard>
-  <InfoCard title="Live Stacktrace Console & Copy">
-    <p>Scroll-safe diagnostic trace terminal with one-click clipboard copying for quick bug triage and escalation.</p>
-  </InfoCard>
-</div>
+**What it is.** `ErrorSection` is a full-page error screen with five designs chosen by `variant`: a cyberpunk `terminal`, a `modern-animated` orbital radar, a `service-pipeline` topology, a `quantum-glitch` bento HUD and a `prismatic-glass` aurora. Each shows an error code, a title, a description, a stack trace with one-click copy, and retry and home actions.
+
+**How it is built.** Plain React and CSS keyframes with theme tokens and `lucide-react` icons, and no animation library. The CSS motion is switched off under `prefers-reduced-motion`. Pass `onRetry` and `onHome` for the buttons, and `errorId`, `errorDetails` and `services` for the diagnostic content.
+
+**When to use it.** Use it for an app's error boundary, a 500 page or a maintenance page, where a plain "something went wrong" would waste the moment. It is the 500 counterpart of <DocLink to="not-found">Not Found</DocLink>.
+
+## For AI agents
+
+<AgentBrief name="error">
+
+**When to use**
+
+- A root error boundary (`error.tsx`, `global-error.tsx` or your router's equivalent), a 500 page or a maintenance page
+- A screen that lets engineers copy a stack trace and an incident id
+
+**When not to use**
+
+- A missing page (404): use <DocLink to="not-found">Not Found</DocLink>
+- A small inline failure message: use <DocLink to="alert">Alert</DocLink>
+
+**Agent notes**
+
+- Import `{ ErrorSection }` from `@/components/custom/blocks/ErrorBlock`. It is one registry item; pick the design with `variant` and ask the user which one first.
+- Wire `onRetry` to your boundary's `reset` and `onHome` to your navigation. Pass the real error text as `errorDetails` and an incident id as `errorId`.
+- `services` takes `ServiceStatusItem[]` for the pipeline design.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -470,6 +465,27 @@ Discover the key capabilities of the `ErrorSection` component:
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use <DocLink to="not-found">Not Found</DocLink> for missing routes, so errors and 404s match.
+- Show smaller failures inline with <DocLink to="alert">Alert</DocLink> or <DocLink to="toast">Toast</DocLink>.
+- Link back to your <DocLink to="navbar">Navbar</DocLink> layout through `onHome`.
+
+## Which error design should I pick?
+
+Use `terminal` for developer tools, `service-pipeline` when you can show which service failed, `quantum-glitch` for a loud HUD, `modern-animated` for a calm radar and `prismatic-glass` for a soft consumer look. All five are the one `error` item.
+
+## How do I hook it to my error boundary?
+
+Pass your boundary's `reset` function as `onRetry` and a navigation callback as `onHome`. Set `errorDetails` to the message or stack trace and `errorId` to the digest.
+
+## Does the copy button work in every browser?
+
+It writes the error id and details with `navigator.clipboard`, which needs a secure context (HTTPS or localhost).
+
+## Does it respect reduced motion?
+
+Yes. The shipped CSS animations are turned off under `prefers-reduced-motion: reduce`.
 
 <DocsJsonLd slug="error" />
+<FaqJsonLd slug="error" />
