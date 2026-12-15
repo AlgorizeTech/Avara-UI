@@ -128,7 +128,7 @@ const rawNavigation: NavigationItem[] = [
         slug: "accordion",
         keywords: ["accordion", "faq", "collapsible list", "brand logo", "brand reveal", "logo showcase", "client logos"],
       },
-      { label: "Action Button", slug: "action-buttons" },
+      { label: "Action Button", slug: "action-buttons", keywords: ["action button", "async button", "waitlist", "hold to confirm", "star button", "follow button", "split button", "add to cart", "payment button", "download button", "slide to confirm"] },
       { label: "Agent Graph", slug: "agent-graph" },
       { label: "Ai-Chat", slug: "ai-chat" },
       { label: "Alert", slug: "alert" },

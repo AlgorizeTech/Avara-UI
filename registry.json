@@ -76,46 +76,101 @@
       "type": "registry:component",
       "title": "Action Buttons",
       "author": "AlgorizeTech",
-      "description": "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "description": "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
       "categories": [
         "actions",
         "forms"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/add-to-cart-button.json",
+        "https://avaraui.com/r/async-button.json",
+        "https://avaraui.com/r/follow-button.json",
+        "https://avaraui.com/r/hold-to-confirm.json",
+        "https://avaraui.com/r/interactive-button.json",
+        "https://avaraui.com/r/payment-button.json",
+        "https://avaraui.com/r/slide-to-confirm.json",
+        "https://avaraui.com/r/split-button.json",
+        "https://avaraui.com/r/star-button.json",
+        "https://avaraui.com/r/waitlist-button.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/ActionButtons.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ActionButtons.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/gsap-motion.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/gsap-motion.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton."
+      "docs": "Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it."
     },
     {
       "name": "action-buttons-motion",
       "type": "registry:component",
       "title": "Action Buttons (Motion)",
       "author": "AlgorizeTech",
-      "description": "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "description": "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
       "categories": [
         "actions",
         "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/add-to-cart-button-motion.json",
+        "https://avaraui.com/r/async-button-motion.json",
+        "https://avaraui.com/r/follow-button-motion.json",
+        "https://avaraui.com/r/hold-to-confirm-motion.json",
+        "https://avaraui.com/r/interactive-button-motion.json",
+        "https://avaraui.com/r/payment-button-motion.json",
+        "https://avaraui.com/r/slide-to-confirm-motion.json",
+        "https://avaraui.com/r/split-button-motion.json",
+        "https://avaraui.com/r/star-button-motion.json",
+        "https://avaraui.com/r/waitlist-button-motion.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/ActionButtons.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ActionButtons.tsx"
+        }
+      ],
+      "docs": "Motion build of `action-buttons` — same props, markup and install path; install one or the other. Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it."
+    },
+    {
+      "name": "add-to-cart-button",
+      "type": "registry:component",
+      "title": "Add To Cart Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Add to cart button. Skip the question if the user already named one. An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+      "categories": [
+        "commerce",
+        "actions"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AddToCartButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AddToCartButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit."
+    },
+    {
+      "name": "add-to-cart-button-motion",
+      "type": "registry:component",
+      "title": "Add To Cart Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Add to cart button. Skip the question if the user already named one. An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+      "categories": [
+        "commerce",
+        "actions"
       ],
       "dependencies": [
         "lucide-react",
@@ -126,12 +181,17 @@
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/motion/ActionButtons.tsx",
+          "path": "src/components/custom/blocks/motion/AddToCartButtonBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ActionButtons.tsx"
+          "target": "components/custom/blocks/AddToCartButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
         }
       ],
-      "docs": "Motion build of `action-buttons` — same props, markup and install path; install one or the other. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton."
+      "docs": "Motion build of `add-to-cart-button` — same props, markup and install path; install one or the other. Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit."
     },
     {
       "name": "agent-graph",
@@ -713,6 +773,62 @@
         }
       ],
       "docs": "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ARC_COLOR_PRESETS and the ArcProcessStep, ArcProcessProps types. Props: steps ({ id, stepNumber, title, description, icon, meta? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, autoPlay, autoPlayInterval. Page scroll, wheel, drag, arrow keys and the dots all move the ring; auto-play pauses on hover and when off screen. Installs ui-process-kit and ui-animated-icons. No animation library."
+    },
+    {
+      "name": "async-button",
+      "type": "registry:component",
+      "title": "Async Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Async button. Skip the question if the user already named one. A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AsyncButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AsyncButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit."
+    },
+    {
+      "name": "async-button-motion",
+      "type": "registry:component",
+      "title": "Async Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Async button. Skip the question if the user already named one. A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/AsyncButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AsyncButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `async-button` — same props, markup and install path; install one or the other. Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit."
     },
     {
       "name": "audio-player",
@@ -3602,6 +3718,62 @@
       "docs": "Motion build of `folder` — same props, markup and install path; install one or the other. Named exports: Folder, SkeletonCard (plus FolderFile / FolderProps types). `files` is { thumb?, name?, progress? }[]; without files, `peek` skeleton cards show. `color` tints body, pocket, icon and cards via OKLCH; `icon` is a lucide component. Hover, tap or focus opens the fan; past five files it pages with arrows or by dragging a card. `interactive` adds drag-and-drop + click-to-browse with `onFiles`, `progress` and `onRemoveFile`. Pulls in `tooltip` for file-name hovers."
     },
     {
+      "name": "follow-button",
+      "type": "registry:component",
+      "title": "Follow Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Follow button. Skip the question if the user already named one. A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FollowButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FollowButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit."
+    },
+    {
+      "name": "follow-button-motion",
+      "type": "registry:component",
+      "title": "Follow Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Follow button. Skip the question if the user already named one. A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/FollowButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FollowButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `follow-button` — same props, markup and install path; install one or the other. Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit."
+    },
+    {
       "name": "footer",
       "type": "registry:component",
       "title": "Footer",
@@ -4020,6 +4192,65 @@
       "docs": "Named export: HeroCarousel. Composed from the avatar-stack item, which installs alongside it. Pass `slides` ({ image, alt, title, description?, heading?, position? }), `eyebrow`, `heading`, `intro`, `avatars` + `avatarsLabel`, `cta` ({ label, href }) and `linkComponent`. `interval` is the autoplay gap in ms (0 turns it off), `accent` sets --primary, `reveal` is in-view or immediate, `onChange` reports the front slide."
     },
     {
+      "name": "hold-to-confirm",
+      "type": "registry:component",
+      "title": "Hold To Confirm",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Hold to confirm. Skip the question if the user already named one. A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/HoldToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HoldToConfirmBlock.tsx"
+        }
+      ],
+      "docs": "Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit."
+    },
+    {
+      "name": "hold-to-confirm-motion",
+      "type": "registry:component",
+      "title": "Hold To Confirm (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Hold to confirm. Skip the question if the user already named one. A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/HoldToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HoldToConfirmBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `hold-to-confirm` — same props, markup and install path; install one or the other. Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit."
+    },
+    {
       "name": "homepage-hero",
       "type": "registry:component",
       "title": "Homepage Hero",
@@ -4404,6 +4635,65 @@
       "docs": "Named export: InputBlock. Accepts type (text | password | email | number | search | tel | url), variant (default | soft | floating | password-strength | bare), inputSize, and a `color` for the focus ring (a theme name or any CSS colour). Also takes label, helperText, error, leftIcon/rightIcon, clearable, showCount and suggestions (autocomplete). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error. Use `bare` only inside a surface you already have."
     },
     {
+      "name": "interactive-button",
+      "type": "registry:component",
+      "title": "Interactive Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Interactive button. Skip the question if the user already named one. A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/InteractiveButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/InteractiveButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit."
+    },
+    {
+      "name": "interactive-button-motion",
+      "type": "registry:component",
+      "title": "Interactive Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Interactive button. Skip the question if the user already named one. A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/InteractiveButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/InteractiveButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `interactive-button` — same props, markup and install path; install one or the other. Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit."
+    },
+    {
       "name": "invoice",
       "type": "registry:component",
       "title": "Invoice",
@@ -4627,7 +4917,7 @@
       "type": "registry:component",
       "title": "Liquid Fill Button",
       "author": "AlgorizeTech",
-      "description": "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Liquid fill button. Skip the question if the user already named one. A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
       "categories": [
         "actions",
         "forms"
@@ -5827,6 +6117,58 @@
         }
       ],
       "docs": "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it."
+    },
+    {
+      "name": "payment-button",
+      "type": "registry:component",
+      "title": "Payment Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Payment button. Skip the question if the user already named one. A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+      "categories": [
+        "commerce",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PaymentButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PaymentButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit."
+    },
+    {
+      "name": "payment-button-motion",
+      "type": "registry:component",
+      "title": "Payment Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Payment button. Skip the question if the user already named one. A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+      "categories": [
+        "commerce",
+        "actions"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/PaymentButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PaymentButtonBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `payment-button` — same props, markup and install path; install one or the other. Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit."
     },
     {
       "name": "piano",
@@ -7597,6 +7939,70 @@
       "docs": "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed."
     },
     {
+      "name": "slide-to-confirm",
+      "type": "registry:component",
+      "title": "Slide To Confirm",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Slide to confirm. Skip the question if the user already named one. A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SlideToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SlideToConfirmBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit."
+    },
+    {
+      "name": "slide-to-confirm-motion",
+      "type": "registry:component",
+      "title": "Slide To Confirm (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Slide to confirm. Skip the question if the user already named one. A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-motion-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/SlideToConfirmBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SlideToConfirmBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `slide-to-confirm` — same props, markup and install path; install one or the other. Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit."
+    },
+    {
       "name": "smart-card-envelope",
       "type": "registry:component",
       "title": "Smart Card Envelope",
@@ -7711,6 +8117,64 @@
         }
       ],
       "docs": "Named exports: Toaster (SonnerBlock.tsx); toast, toastState, createToastStore (sonner-store.ts). Mount Toaster once, then call `toast()` from anywhere, including non-React code, since state lives in a module singleton. `toast.success|error|warning|info|loading` set the type, `toast.promise(p, { loading, success, error })` turns one toast into its result, and options take `description`, `action`, `cancel`, `icon`, `meta`, `duration` and `id`. `variant` is default | solid. Set `expand` to keep the stack open, otherwise hover, focus or tap fans it out. For a provider and hook API, use `toast`."
+    },
+    {
+      "name": "split-button",
+      "type": "registry:component",
+      "title": "Split Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Split button. Skip the question if the user already named one. A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SplitButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SplitButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit."
+    },
+    {
+      "name": "split-button-motion",
+      "type": "registry:component",
+      "title": "Split Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Split button. Skip the question if the user already named one. A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/SplitButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SplitButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `split-button` — same props, markup and install path; install one or the other. Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit."
     },
     {
       "name": "split-flap",
@@ -7860,6 +8324,62 @@
         }
       ],
       "docs": "Named export: SquircleCarousel. Interactive drag with grab cursor, momentum physics, barrel fisheye distortion, and squircle grid masking."
+    },
+    {
+      "name": "star-button",
+      "type": "registry:component",
+      "title": "Star Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Star button. Skip the question if the user already named one. A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StarButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StarButtonBlock.tsx"
+        }
+      ],
+      "docs": "Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit."
+    },
+    {
+      "name": "star-button-motion",
+      "type": "registry:component",
+      "title": "Star Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Star button. Skip the question if the user already named one. A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/StarButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StarButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `star-button` — same props, markup and install path; install one or the other. Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit."
     },
     {
       "name": "star-rating",
@@ -8789,6 +9309,74 @@
         }
       ],
       "docs": "Named exports: Accordion, AccordionItem, AccordionTrigger, AccordionContent. This is the internal primitive — most projects want the `accordion` item instead. Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
+    },
+    {
+      "name": "ui-action-button-kit",
+      "type": "registry:ui",
+      "title": "UI Action Button Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared GSAP helpers behind the action button items: reduced-motion hook, presence swap, pop-in, slide slot, glide and tween helpers. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/action-button-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/gsap-motion.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/gsap-motion.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass."
+    },
+    {
+      "name": "ui-action-button-motion-kit",
+      "type": "registry:ui",
+      "title": "UI Action Button Motion Kit",
+      "author": "AlgorizeTech",
+      "description": "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/action-button-motion-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-motion-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button)."
     },
     {
       "name": "ui-animated-icons",
@@ -10296,6 +10884,69 @@
         }
       ],
       "docs": "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the countdown, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the countdown item's slide variant; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate."
+    },
+    {
+      "name": "waitlist-button",
+      "type": "registry:component",
+      "title": "Waitlist Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Waitlist button. Skip the question if the user already named one. A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-action-button-kit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WaitlistButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WaitlistButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit."
+    },
+    {
+      "name": "waitlist-button-motion",
+      "type": "registry:component",
+      "title": "Waitlist Button (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Waitlist button. Skip the question if the user already named one. A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/WaitlistButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WaitlistButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
+        }
+      ],
+      "docs": "Motion build of `waitlist-button` — same props, markup and install path; install one or the other. Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit."
     },
     {
       "name": "wallet",

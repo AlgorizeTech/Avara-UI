@@ -103,6 +103,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
 - `calendar`: 4 variants. All live: https://avaraui.com/view/calendar
 - `color-picker`: 3 variants. All live: https://avaraui.com/view/color-picker
+- `action-buttons`: 11 variants. All live: https://avaraui.com/view/action-buttons
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
 - `world-map`: 2 variants. All live: https://avaraui.com/view/world-map
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list

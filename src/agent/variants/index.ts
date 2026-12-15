@@ -34,6 +34,7 @@ import { themeSwitcher } from "./theme-switcher";
 import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
+import { actionButtons } from "./action-buttons";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./world-map";
 import { draggableCardList } from "./draggable-card-list";
@@ -125,6 +126,7 @@ export const pageVariants: PageVariants[] = [
   chat,
   calendar,
   colorPicker,
+  actionButtons,
   aiChat,
   dataMaps,
   draggableCardList,

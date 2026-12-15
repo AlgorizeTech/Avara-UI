@@ -402,9 +402,81 @@ export const META: Record<string, ItemMeta> = {
   // ---- Curated in Phase 3. Verified against source. ----
   "action-buttons": {
     description:
-      "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
     categories: ["actions", "forms"],
-    docs: "Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton.",
+    docs: "Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it.",
+  },
+  "async-button": {
+    description:
+      "A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+    categories: ["actions", "forms"],
+    docs: "Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit.",
+  },
+  "waitlist-button": {
+    description:
+      "A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+    categories: ["actions", "forms"],
+    docs: "Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit.",
+  },
+  "hold-to-confirm": {
+    description:
+      "A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+    categories: ["actions", "forms"],
+    docs: "Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit.",
+  },
+  "star-button": {
+    description:
+      "A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+    categories: ["actions", "forms"],
+    docs: "Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit.",
+  },
+  "follow-button": {
+    description:
+      "A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+    categories: ["actions", "forms"],
+    docs: "Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit.",
+  },
+  "split-button": {
+    description:
+      "A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+    categories: ["actions", "forms"],
+    docs: "Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit.",
+  },
+  "add-to-cart-button": {
+    description:
+      "An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+    categories: ["commerce", "actions"],
+    docs: "Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit.",
+  },
+  "payment-button": {
+    description:
+      "A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+    categories: ["commerce", "actions"],
+    docs: "Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit.",
+  },
+  "interactive-button": {
+    description:
+      "A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+    categories: ["actions", "forms"],
+    docs: "Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit.",
+  },
+  "slide-to-confirm": {
+    description:
+      "A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+    categories: ["actions", "forms"],
+    docs: "Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit.",
+  },
+  "ui-action-button-kit": {
+    description:
+      "The shared GSAP helpers behind the action button items: reduced-motion hook, presence swap, pop-in, slide slot, glide and tween helpers. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass.",
+  },
+  "ui-action-button-motion-kit": {
+    description:
+      "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button).",
   },
   button: {
     usageDependencies: ["icons"],

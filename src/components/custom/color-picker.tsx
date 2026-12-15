@@ -26,7 +26,6 @@ import {
   GroupLabel,
   type ColorFormat,
   type ColorPickerProps,
-  type ColorPickerVariant,
   type Hsva,
 } from "@/components/custom/ui/color-math";
 import { GradientPicker } from "@/components/custom/gradient-picker";
