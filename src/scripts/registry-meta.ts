@@ -1615,6 +1615,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["communication"],
     docs: "Named exports: Mailbox (also the default), plus MailboxMessage, MailboxLabel, MailboxAttachment, MailboxFolder, MailboxTone and MailboxProps types. Pass `initialMessages` (read once); `onChange` gets the full list after every change and `onSend` the message a compose or reply produced. No variants: it uses theme tokens and its layout follows its own container width (one pane, then list plus reader from 48rem, then the sidebar from 64rem). Compose is the Dialog block, which installs alongside it. Honours prefers-reduced-motion.",
   },
+  "ui-rich-composer": {
+    description:
+      "A Gmail-style message box: a toolbar over an editable area (bold, italic, underline, strike, size, colour, alignment, lists, quote, link, emoji, undo) with attachments, and the sanitiser that keeps only that formatting. Installs with the mailbox; you can also use it alone for comment boxes and notes.",
+    categories: ["communication"],
+    docs: "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles.",
+  },
   email: {
     description:
       "Deprecated: replaced by the mailbox item. A thin EmailApp wrapper that maps the old Email data onto Mailbox and ignores variant and color.",

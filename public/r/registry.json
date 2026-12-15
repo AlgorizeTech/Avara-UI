@@ -5238,6 +5238,7 @@
       "registryDependencies": [
         "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-rich-composer.json",
         "utils"
       ],
       "files": [
@@ -10512,6 +10513,34 @@
         }
       ],
       "docs": "Named exports: colorMap, formatRadius, ribbonKeyframes and the RibbonDriftColor type. Not used on its own."
+    },
+    {
+      "name": "ui-rich-composer",
+      "type": "registry:ui",
+      "title": "UI Rich Composer",
+      "author": "AlgorizeTech",
+      "description": "A Gmail-style message box: a toolbar over an editable area (bold, italic, underline, strike, size, colour, alignment, lists, quote, link, emoji, undo) with attachments, and the sanitiser that keeps only that formatting. Installs with the mailbox; you can also use it alone for comment boxes and notes.",
+      "categories": [
+        "communication"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/rich-composer.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/rich-composer.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles."
     },
     {
       "name": "ui-sheet",
