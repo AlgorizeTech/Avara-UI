@@ -1018,5 +1018,208 @@
         "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
       }
     ]
+  },
+  "reportsPage": {
+    "title": "Reports",
+    "subtitle": "Generate, schedule, preview, and export executive sales, inventory, and customer reports.",
+    "createLabel": "Generate Report",
+    "categories": ["All", "Sales", "Inventory", "Customers", "Finance"],
+    "formats": ["All Formats", "CSV", "JSON", "PDF"],
+    "kpis": [
+      {
+        "id": "rep-total",
+        "title": "GENERATED REPORTS",
+        "icon": "file",
+        "value": 48,
+        "delta": "12.5%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "rep-sched",
+        "title": "SCHEDULED JOBS",
+        "icon": "calendar",
+        "value": 12,
+        "delta": "4.0%",
+        "trend": "up",
+        "note": "Active automations"
+      },
+      {
+        "id": "rep-dl",
+        "title": "TOTAL DOWNLOADS",
+        "icon": "download",
+        "value": 318,
+        "delta": "18.4%",
+        "trend": "up",
+        "note": "Team exports"
+      },
+      {
+        "id": "rep-uptime",
+        "title": "DATA FRESHNESS",
+        "icon": "check",
+        "value": 99.9,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "0.2%",
+        "trend": "up",
+        "note": "Synced 2m ago"
+      }
+    ],
+    "schedules": [
+      {
+        "id": "sch-1",
+        "title": "Weekly Executive Sales",
+        "cadence": "Every Monday · 09:00 AM",
+        "format": "CSV",
+        "category": "Sales",
+        "enabled": true
+      },
+      {
+        "id": "sch-2",
+        "title": "Low Stock Inventory Alert",
+        "cadence": "Daily · 08:00 AM",
+        "format": "JSON",
+        "category": "Inventory",
+        "enabled": true
+      },
+      {
+        "id": "sch-3",
+        "title": "Monthly Cohort & LTV Digest",
+        "cadence": "1st of Month · 10:00 AM",
+        "format": "PDF",
+        "category": "Customers",
+        "enabled": false
+      }
+    ],
+    "items": [
+      {
+        "id": "REP-308",
+        "name": "Q4 Revenue & Channel Attribution",
+        "category": "Sales",
+        "period": "Q4 2025",
+        "format": "CSV",
+        "size": "1.4 MB",
+        "createdAt": "15 Dec 2025",
+        "author": "Jhon Deo",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Gross Revenue", "value": "$84,520" },
+          { "label": "Top Channel", "value": "Website ($42,650)" },
+          { "label": "Net Growth", "value": "+12.4%" }
+        ]
+      },
+      {
+        "id": "REP-307",
+        "name": "SKU Stock Health & Reorder Sheet",
+        "category": "Inventory",
+        "period": "Dec 2025",
+        "format": "JSON",
+        "size": "840 KB",
+        "createdAt": "14 Dec 2025",
+        "author": "Maya Lin",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Total SKUs", "value": "148 items" },
+          { "label": "Low Stock", "value": "16 SKUs" },
+          { "label": "Out of Stock", "value": "2 SKUs" }
+        ]
+      },
+      {
+        "id": "REP-306",
+        "name": "VIP & Repeat Buyer Retention Audit",
+        "category": "Customers",
+        "period": "90 Days",
+        "format": "PDF",
+        "size": "2.1 MB",
+        "createdAt": "13 Dec 2025",
+        "author": "Alex Rivera",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Retention Rate", "value": "68.4%" },
+          { "label": "Avg LTV", "value": "$842" },
+          { "label": "VIP Buyers", "value": "1,840" }
+        ]
+      },
+      {
+        "id": "REP-305",
+        "name": "Tax & Invoice Settlement Ledger",
+        "category": "Finance",
+        "period": "Dec 2025",
+        "format": "CSV",
+        "size": "1.1 MB",
+        "createdAt": "12 Dec 2025",
+        "author": "Nora Patel",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Settled Invoices", "value": "$76,420" },
+          { "label": "Pending", "value": "$8,100" },
+          { "label": "Tax Collected", "value": "$6,113" }
+        ]
+      },
+      {
+        "id": "REP-304",
+        "name": "Marketplace Fee & Margin Breakdown",
+        "category": "Finance",
+        "period": "Nov 2025",
+        "format": "PDF",
+        "size": "1.8 MB",
+        "createdAt": "10 Dec 2025",
+        "author": "Liam Chen",
+        "status": "Scheduled",
+        "highlights": [
+          { "label": "Gross Margin", "value": "41.8%" },
+          { "label": "Platform Fees", "value": "$3,420" },
+          { "label": "Net Margin", "value": "34.2%" }
+        ]
+      },
+      {
+        "id": "REP-303",
+        "name": "Top 10 Products Velocity Report",
+        "category": "Sales",
+        "period": "30 Days",
+        "format": "CSV",
+        "size": "620 KB",
+        "createdAt": "09 Dec 2025",
+        "author": "Jhon Deo",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Best Seller", "value": "Heavyweight Studio Tee" },
+          { "label": "Units Sold", "value": "312 units" },
+          { "label": "Avg Rating", "value": "4.8 / 5.0" }
+        ]
+      },
+      {
+        "id": "REP-302",
+        "name": "At-Risk Customer Win-Back List",
+        "category": "Customers",
+        "period": "60 Days",
+        "format": "JSON",
+        "size": "490 KB",
+        "createdAt": "07 Dec 2025",
+        "author": "Alex Rivera",
+        "status": "Ready",
+        "highlights": [
+          { "label": "At-Risk Segment", "value": "1,540 users" },
+          { "label": "Churn Risk", "value": "4.2%" },
+          { "label": "Est. Recoverable", "value": "$18,400" }
+        ]
+      },
+      {
+        "id": "REP-301",
+        "name": "Warehouse Stock Valuation Snapshot",
+        "category": "Inventory",
+        "period": "Q4 2025",
+        "format": "PDF",
+        "size": "2.6 MB",
+        "createdAt": "05 Dec 2025",
+        "author": "Maya Lin",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Total Valuation", "value": "$64,820" },
+          { "label": "In-Stock Share", "value": "83.7%" },
+          { "label": "Turn Rate", "value": "4.2x" }
+        ]
+      }
+    ]
   }
 }
