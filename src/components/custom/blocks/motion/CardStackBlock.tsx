@@ -444,7 +444,7 @@ interface CardFanProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const CardFan = React.forwardRef<HTMLDivElement, CardFanProps>(
-  (
+  function CardFan(
     {
       items,
       title,
@@ -461,7 +461,7 @@ const CardFan = React.forwardRef<HTMLDivElement, CardFanProps>(
       ...props
     },
     ref,
-  ) => {
+  ) {
     const [currentIndex, setCurrentIndex] = useState(
       Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
     );
@@ -669,7 +669,7 @@ const CardFan = React.forwardRef<HTMLDivElement, CardFanProps>(
 
 
 const CardStackDeck = React.forwardRef<HTMLDivElement, CardStackDeckProps>(
-  (
+  function CardStackDeck(
     {
       items,
       title,
@@ -690,7 +690,7 @@ const CardStackDeck = React.forwardRef<HTMLDivElement, CardStackDeckProps>(
       ...props
     },
     ref,
-  ) => {
+  ) {
     const [currentIndex, setCurrentIndex] = useState(
       Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
     );

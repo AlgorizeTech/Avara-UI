@@ -7,7 +7,7 @@ import {
   type NotFoundWallProps,
 } from "@/components/custom/ui/not-found-types";
 
-export interface ComponentWallNotFoundSectionProps extends NotFoundWallProps {}
+export type ComponentWallNotFoundSectionProps = NotFoundWallProps;
 
 const COMPONENT_WALL_IMAGES = {
   bento:

@@ -64,7 +64,7 @@ export interface CardStackProps extends CardStackDeckProps {
 }
 
 const CardStackDeck = React.forwardRef<HTMLDivElement, CardStackDeckProps>(
-  (
+  function CardStackDeck(
     {
       items,
       title,
@@ -85,7 +85,7 @@ const CardStackDeck = React.forwardRef<HTMLDivElement, CardStackDeckProps>(
       ...props
     },
     ref,
-  ) => {
+  ) {
     const [currentIndex, setCurrentIndex] = useState(
       Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
     );

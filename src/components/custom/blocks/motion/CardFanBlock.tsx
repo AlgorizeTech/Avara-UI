@@ -369,7 +369,7 @@ export interface CardFanProps extends React.HTMLAttributes<HTMLDivElement> {
  * forever: click a side card, use the arrows or let `autoPlay` move on.
  */
 export const CardFan = React.forwardRef<HTMLDivElement, CardFanProps>(
-  (
+  function CardFan(
     {
       items,
       title,
@@ -386,7 +386,7 @@ export const CardFan = React.forwardRef<HTMLDivElement, CardFanProps>(
       ...props
     },
     ref,
-  ) => {
+  ) {
     const [currentIndex, setCurrentIndex] = useState(
       Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
     );

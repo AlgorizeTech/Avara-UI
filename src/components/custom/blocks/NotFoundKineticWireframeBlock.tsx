@@ -11,7 +11,7 @@ import {
   type NotFoundBaseProps,
 } from "@/components/custom/ui/not-found-types";
 
-export interface KineticWireframeNotFoundSectionProps extends NotFoundBaseProps {}
+export type KineticWireframeNotFoundSectionProps = NotFoundBaseProps;
 
 const WIREFRAME_STYLES = `
 @keyframes perspective-grid-flow {

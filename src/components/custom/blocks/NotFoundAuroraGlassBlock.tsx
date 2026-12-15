@@ -12,7 +12,7 @@ import {
   type NotFoundBaseProps,
 } from "@/components/custom/ui/not-found-types";
 
-export interface AuroraGlassNotFoundSectionProps extends NotFoundBaseProps {}
+export type AuroraGlassNotFoundSectionProps = NotFoundBaseProps;
 
 const AURORA_GLASS_STYLES = `
 @keyframes hero-prismatic-flow {
