@@ -1,15 +1,20 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React, { useEffect, useState } from "react";
-import { ArrowRightIcon, LoaderCircleIcon, type IconProps } from "@/components/custom/ui/animated-icons";
+import React from "react";
+import { ArrowRightIcon } from "@/components/custom/ui/animated-icons";
+import {
+  BASE_PLAIN,
+  BASE_WIPE,
+  Loader2,
+  RIPPLE_COLOR,
+  buttonSizeClasses,
+  useButtonRipples,
+  type ButtonSize,
+} from "@/components/custom/ui/button-kit";
 import { getButtonAccentStyle } from "./button-theme";
+import { SlideButton, type SlideButtonEffect } from "./SlideButtonBlock";
 import { ShardsControl, type ShardsEffect, type ShardsEffectMode } from "./ShardsControlBlock";
-
-/** The loading spinner: always turning, so it takes no hover motion of its own. */
-const Loader2 = ({ className, ...props }: IconProps) => (
-  <LoaderCircleIcon animated={false} className={cn("animate-spin", className)} {...props} />
-);
 
 export type ButtonVariant =
   | "outline"
@@ -110,7 +115,6 @@ export type ButtonVariant =
   | "scenic-primary"
   | "scenic-secondary"
   | "scenic-option";
-type ButtonSize = "default" | "sm" | "lg";
 
 export type { ShardsEffect, ShardsEffectMode };
 
@@ -205,13 +209,6 @@ export interface ButtonProps
   effectActive?: boolean;
 }
 
-interface Ripple {
-  x: number;
-  y: number;
-  size: number;
-  id: number;
-}
-
 const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
@@ -245,75 +242,17 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref,
   ) => {
-    const [ripples, setRipples] = useState<Ripple[]>([]);
+    const { ripples, createRipple } = useButtonRipples(loading, onClick);
 
     const iconOnly = !children && Boolean(iconLeft || iconRight);
     const combinedStyle = style;
 
-    useEffect(() => {
-      const styleId = "ripple-animation-style";
-      if (document.getElementById(styleId)) return;
-
-      const style = document.createElement("style");
-      style.id = styleId;
-      style.innerHTML = `
-            @keyframes ripple-effect {
-                from {
-                    transform: scale(0);
-                    opacity: 1;
-                }
-                to {
-                    transform: scale(2);
-                    opacity: 0;
-                }
-            }
-            .animate-ripple {
-                animation: ripple-effect 0.7s ease-out forwards;
-            }
-        `;
-      document.head.appendChild(style);
-    }, []);
-
-    const createRipple = (event: React.MouseEvent<HTMLButtonElement>) => {
-      if (loading) return;
-
-      const button = event.currentTarget;
-      const rect = button.getBoundingClientRect();
-      const rippleSize = Math.max(rect.width, rect.height);
-      const x = event.clientX - rect.left - rippleSize / 2;
-      const y = event.clientY - rect.top - rippleSize / 2;
-
-      const newRipple: Ripple = { x, y, size: rippleSize, id: Date.now() };
-
-      setRipples((currentRipples) => [...currentRipples, newRipple]);
-
-      setTimeout(() => {
-        setRipples((currentRipples) => currentRipples.slice(1));
-      }, 700);
-
-      onClick?.(event);
-    };
-
     const baseClasses =
-      variant === "slide-icon" ||
-      variant === "slide-icon-loop" ||
-      variant === "slide-text" ||
-      variant === "slide-text-down" ||
-      variant === "slide-text-bounce"
-        ? "relative inline-flex items-center justify-center rounded-full keep-rounded text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground hover:bg-primary hover:text-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:duration-200 overflow-hidden"
-        : variant === "expand-icon" || variant === "slide-bg"
-        ? "relative inline-flex items-center justify-center rounded-full keep-rounded text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:duration-200 overflow-hidden"
-        : "relative inline-flex items-center justify-center rounded-full keep-rounded text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground hover:bg-primary hover:text-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:duration-200";
+      variant === "expand-icon" ? BASE_WIPE : BASE_PLAIN;
 
-    const sizeClasses = {
-      default: iconOnly ? "h-12 w-12 p-0" : "h-12 py-2.5 px-6",
-      sm: iconOnly ? "h-10 w-10 p-0" : "h-10 px-4 rounded-full keep-rounded text-xs",
-      lg: iconOnly ? "h-14 w-14 p-0" : "h-14 px-8 rounded-full keep-rounded text-base",
-    };
+    const sizeClasses = buttonSizeClasses(iconOnly);
 
-    const rippleColor = "bg-primary/10 dark:bg-white/10";
-
-    const activeIcon = iconRight || iconLeft;
+    const rippleColor = RIPPLE_COLOR;
 
     // The plain surfaces short-circuit ahead of every animated variant: they
     // share one render and differ only by the token classes above.
@@ -379,199 +318,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 </span>
               )
             )}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
-    // Style 1: Upwards Text Roll (Initial text goes UP, duplicate comes from BOTTOM)
-    if (variant === "slide-text") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          {/* Invisible copy holds the width; both visible labels are absolute
-              and travel the button's full height, so the outgoing one clears
-              the top edge completely and both land on the same centre. */}
-          <span aria-hidden className="invisible inline-flex items-center gap-2">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-          <span className="absolute inset-0 inline-flex items-center justify-center gap-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:-translate-y-full">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-          <span aria-hidden className="absolute inset-0 inline-flex items-center justify-center gap-2 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
-    // Style 2: Downwards Text Roll (Initial text goes DOWN, duplicate comes from TOP)
-    if (variant === "slide-text-down") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          {/* Same construction as slide-text, mirrored - see the note there. */}
-          <span aria-hidden className="invisible inline-flex items-center gap-2">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-          <span className="absolute inset-0 inline-flex items-center justify-center gap-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-full">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-          <span aria-hidden className="absolute inset-0 inline-flex items-center justify-center gap-2 -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
-    // Style 3: Homepage Hero Staggered Character Spring Bounce (Exact Homepage Hero Animation)
-    if (variant === "slide-text-bounce") {
-      const text = typeof children === "string" ? children : "Spring Bounce";
-      const letters = text.split("");
-
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-6 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          {/* Main Initial Character Row (Spring Bounce Out Upwards on Hover) */}
-          <span className="inline-flex items-center justify-center">
-            {loading && <Loader2 className="h-4 w-4 mr-2" />}
-            {letters.map((char, index) => (
-              <span
-                key={index}
-                className="inline-block transition-all duration-300 group-hover:-translate-y-6 group-hover:opacity-0 group-hover:scale-50"
-                style={{
-                  transitionDelay: `${index * 25}ms`,
-                  transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
-                }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
-          </span>
-
-          {/* Duplicate Character Row (Spring Bounce In from Bottom on Hover) */}
-          <span className="absolute inset-0 inline-flex items-center justify-center">
-            {loading && <Loader2 className="h-4 w-4 mr-2" />}
-            {letters.map((char, index) => (
-              <span
-                key={index}
-                className="inline-block translate-y-6 opacity-0 scale-50 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:scale-100"
-                style={{
-                  transitionDelay: `${index * 25}ms`,
-                  transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
-                }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
           </span>
 
           {!loading && (
@@ -675,129 +421,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
               ))}
             </div>
           )}
-        </button>
-      );
-    }
-
-    // Variant: Horizontal Slide Background Wipe (Background slides in from left to right on hover)
-    if (variant === "slide-bg") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="absolute inset-0 bg-primary -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
-    // Variant: Slide BG Top (Top to bottom fill)
-    if (variant === "slide-bg-top") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="absolute inset-0 bg-primary -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-        </button>
-      );
-    }
-
-    // Variant: Slide BG Bottom (Bottom to top fill)
-    if (variant === "slide-bg-bottom") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="absolute inset-0 bg-primary translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-        </button>
-      );
-    }
-
-    // Variant: Slide BG Right (Right to left fill)
-    if (variant === "slide-bg-right") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="absolute inset-0 bg-primary translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
         </button>
       );
     }
@@ -1669,123 +1292,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
       );
     }
 
-    // Variant: Sliding Icon Physics (Horizontal rounded icon slide)
-    if (variant === "slide-icon") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max pl-4 pr-3.5 gap-3",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          {/* Sliding Left Icon on Hover */}
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center h-7 w-7 rounded-full keep-rounded bg-primary-foreground text-primary shadow-xs -translate-x-10 opacity-0 blur-[3px] group-hover:translate-x-0 group-hover:opacity-100 group-hover:blur-0 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none z-20">
-            {activeIcon}
-          </span>
-
-          {/* Main Button Label Text */}
-          <span className="relative z-10 font-semibold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-[36px]">
-            {children}
-          </span>
-
-          {/* Initial Right Icon (slides out to right on hover) */}
-          <span className="relative z-10 flex items-center justify-center h-7 w-7 rounded-full keep-rounded bg-[#F7F7F6] dark:bg-background/50 text-foreground group-hover:translate-x-10 group-hover:opacity-0 group-hover:blur-[3px] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
-            {loading ? <Loader2 className="h-4 w-4" /> : activeIcon}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
-    // Variant: Slide Icon Loop (same rounded icon as slide-icon, but the arrow
-    // never rests: it travels out of the circle to the right and re-enters
-    // from the left, on a loop. The circle clips it, so only the pass shows.)
-    if (variant === "slide-icon-loop") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max pl-4 pr-3.5 gap-3",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          {/* Plain <style> rather than styled-jsx — see shine-sweep. */}
-          <style
-            dangerouslySetInnerHTML={{
-              __html: `@keyframes slide-icon-loop {
-  0%   { transform: translateX(-100%); animation-timing-function: ease-out; }
-  50%  { transform: translateX(0);     animation-timing-function: ease-in; }
-  100% { transform: translateX(100%); }
-}`,
-            }}
-          />
-
-          <span className="relative z-10 font-semibold">{children}</span>
-
-          {/* Looping Right Icon (circle clips the arrow as it wraps around) */}
-          <span className="relative z-10 flex items-center justify-center h-7 w-7 rounded-full keep-rounded bg-[#F7F7F6] dark:bg-background/50 text-foreground overflow-hidden transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:bg-primary-foreground group-hover:text-primary">
-            {loading ? (
-              <Loader2 className="h-4 w-4" />
-            ) : (
-              <span className="flex items-center justify-center animate-[slide-icon-loop_1.4s_linear_infinite] motion-reduce:animate-none">
-                {activeIcon}
-              </span>
-            )}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
     // Variant: Split Door Reveal (Continuous horizontal split door pulse using ::before & ::after)
     if (variant === "split-door-reveal") {
       return (
@@ -2502,7 +2008,32 @@ ButtonBase.displayName = "ButtonBase";
  * `display: contents`, so it adds no box and custom properties still reach
  * variants that render a wrapper around the button.
  */
+/** Variants that moved to their own items: the component that draws each, and the `effect` it takes. */
+const SLIDE_EFFECTS: Partial<Record<ButtonVariant, SlideButtonEffect>> = {
+  "slide-icon": "icon",
+  "slide-icon-loop": "icon-loop",
+  "slide-bg": "bg",
+  "slide-bg-top": "bg-top",
+  "slide-bg-bottom": "bg-bottom",
+  "slide-bg-right": "bg-right",
+  "slide-text": "text",
+  "slide-text-down": "text-down",
+  "slide-text-bounce": "text-bounce",
+};
+
+/** What a routed variant gets: the button props without the ones only `variant` or `shards-control` read. */
+function routedProps(props: ButtonProps) {
+  const {
+    variant, showArrow, controlType, label, value, options, checked, onCheckedChange, colorHex,
+    onColorChange, min, max, step, onValueChange, effect, effectMode, effectActive, ...rest
+  } = props;
+  return rest;
+}
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+  const slide = props.variant && SLIDE_EFFECTS[props.variant];
+  if (slide) return <SlideButton ref={ref} effect={slide} {...routedProps(props)} />;
+
   // Deprecated variant: the tile moved to the `shards-control` item, which draws exactly what this did.
   if (props.variant === "shards-control") {
     return (

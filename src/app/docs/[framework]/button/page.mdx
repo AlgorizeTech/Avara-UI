@@ -374,6 +374,48 @@ export default function AuthAndGlassButtonsDemo() {
   );
 }`;
 
+export const usageSlideButton = `import SlideButton from "@/components/custom/blocks/SlideButtonBlock";
+import {
+  ArrowRightIcon,
+  DownloadIcon,
+  MailIcon,
+  SettingsIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function SlideButtonDemo() {
+  return (
+    <div className="mx-auto w-full max-w-4xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <SlideButton effect="icon" iconRight={<ArrowRightIcon animated={false} />}>
+          Sliding Icon
+        </SlideButton>
+        <SlideButton effect="icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
+          Looping Icon
+        </SlideButton>
+        <SlideButton effect="bg" iconRight={<DownloadIcon />}>
+          Background Wipe
+        </SlideButton>
+        <SlideButton effect="bg-top" iconLeft={<MailIcon />}>
+          Slide Top
+        </SlideButton>
+        <SlideButton effect="bg-bottom" iconRight={<ArrowRightIcon />}>
+          Slide Bottom
+        </SlideButton>
+        <SlideButton effect="bg-right" iconLeft={<SettingsIcon />}>
+          Slide Right
+        </SlideButton>
+        <SlideButton effect="text-bounce">Spring Bounce</SlideButton>
+        <SlideButton effect="text" iconRight={<ArrowRightIcon animated={false} />}>
+          Upward Roll
+        </SlideButton>
+        <SlideButton effect="text-down" iconLeft={<MailIcon animated={false} />}>
+          Downward Roll
+        </SlideButton>
+      </div>
+    </div>
+  );
+}`;
+
 <ExampleShowcase
   minHeight={260}
   headingLevel={2}
@@ -464,6 +506,28 @@ export default function AuthAndGlassButtonsDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="slide-button" usage="below" />}
+  examples={[
+    {
+      title: "Slide Button: icon, background and text",
+      ground: "stone",
+      description: "One button, nine slides: the icon, a background wipe from any side, or the label.",
+      propNotes: [
+        { lead: "Effect", prop: "effect", value: '"icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"', effect: "picks what slides on hover; `icon-loop` keeps moving on its own and holds still under `prefers-reduced-motion`." },
+      ],
+      props: { layout: "slide-button" },
+      usage: usageSlideButton,
+      code: extractCode("src/components/custom/blocks/SlideButtonBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Button
 
 **What it is.** A versatile `Button` component with 20+ visual and motion variants — including a 4-side conic-gradient glowing outline, 3D raised press, sliding icons, vertical text roll, `shards-control` parameter tiles, and auth/glass surfaces. Every button is a pill and is black and white by default.
@@ -501,6 +565,7 @@ export default function AuthAndGlassButtonsDemo() {
 - Default export: `import Button from "@/components/custom/blocks/Button"`
 - Pass `loading` for the built-in spinner and disabled state; omit `children` and pass `iconLeft` for an icon-only square button
 - `shards-control` is its own item: `import ShardsControl from "@/components/custom/blocks/ShardsControlBlock"`, with `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`. `<Button variant="shards-control">` still works but is deprecated.
+- `slide-button` is its own item: `import SlideButton from "@/components/custom/blocks/SlideButtonBlock"`, with `effect="icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"`. `<Button variant="slide-icon">` and the other `slide-*` values still work but are deprecated.
 
 </AgentBrief>
 
@@ -695,6 +760,47 @@ export default function AuthAndGlassButtonsDemo() {
   </table>
 </div>
 
+### SlideButton
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"</code>
+        </td>
+        <td>
+          <code>"icon"</code>
+        </td>
+        <td>What slides on hover: the icon, a background fill from one side, or the label.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>size · loading · iconLeft · iconRight · color</code>
+        </td>
+        <td>
+          <code>as on Button</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Work exactly as they do on <code>Button</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair `Button` as the trigger inside <DocLink to="dialog">Dialog</DocLink>, <DocLink to="popover">Popover</DocLink>, or <DocLink to="drawer">Drawer</DocLink>.
@@ -707,6 +813,10 @@ Pass your icon via `iconLeft` (or `iconRight`) and omit `children`. When no text
 ## How do the shards-control parameter tiles work?
 
 Install `shards-control` and render `<ShardsControl />` with a `controlType` (`"color"`, `"select"`, `"slider"`, or `"toggle"`). You can attach an interactive completion animation with `effect` (`"sparkle"`, `"orbit"`, `"beacon"`, or `"shimmer"`) and control whether it plays once or loops via `effectMode`.
+
+## How do I choose what a SlideButton slides?
+
+Install `slide-button` and set `effect`: `icon` and `icon-loop` move the icon, `bg`, `bg-top`, `bg-bottom` and `bg-right` wipe the background in from a side, and `text`, `text-down` and `text-bounce` roll the label. Each effect keeps its own hover motion; `icon-loop` runs without hover and holds still under reduced motion.
 
 ## Does Button respect reduced-motion preferences?
 

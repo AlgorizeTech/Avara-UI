@@ -1,6 +1,7 @@
 "use client";
 
 import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button";
+import SlideButton from "@/components/custom/blocks/SlideButtonBlock";
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 import {
   AppleIcon,
@@ -113,7 +114,7 @@ export default function ButtonDemo({
   layout = "basic",
   color = "primary",
 }: {
-  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass";
+  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass" | "slide-button";
   color?: string;
 }) {
   const themeStyle = getButtonThemeStyle(color);
@@ -275,6 +276,38 @@ export default function ButtonDemo({
                 Downward Roll
               </Button>
             </Group>
+          </div>
+        </Stage>
+      )}
+
+      {layout === "slide-button" && (
+        <Stage className="max-w-4xl">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <SlideButton effect="icon" iconRight={<ArrowRightIcon animated={false} />}>
+              Sliding Icon
+            </SlideButton>
+            <SlideButton effect="icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
+              Looping Icon
+            </SlideButton>
+            <SlideButton effect="bg" iconRight={<DownloadIcon />}>
+              Background Wipe
+            </SlideButton>
+            <SlideButton effect="bg-top" iconLeft={<MailIcon />}>
+              Slide Top
+            </SlideButton>
+            <SlideButton effect="bg-bottom" iconRight={<ArrowRightIcon />}>
+              Slide Bottom
+            </SlideButton>
+            <SlideButton effect="bg-right" iconLeft={<SettingsIcon />}>
+              Slide Right
+            </SlideButton>
+            <SlideButton effect="text-bounce">Spring Bounce</SlideButton>
+            <SlideButton effect="text" iconRight={<ArrowRightIcon animated={false} />}>
+              Upward Roll
+            </SlideButton>
+            <SlideButton effect="text-down" iconLeft={<MailIcon animated={false} />}>
+              Downward Roll
+            </SlideButton>
           </div>
         </Stage>
       )}

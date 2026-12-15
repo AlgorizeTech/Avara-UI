@@ -1332,7 +1332,7 @@
       "type": "registry:component",
       "title": "Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
+      "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
       "categories": [
         "actions",
         "forms"
@@ -1341,7 +1341,9 @@
       "registryDependencies": [
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/shards-control.json",
+        "https://avaraui.com/r/slide-button.json",
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-button-kit.json",
         "utils"
       ],
       "files": [
@@ -8090,7 +8092,7 @@
       "type": "registry:component",
       "title": "Shards Control",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+      "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
       "categories": [
         "actions",
         "forms"
@@ -8203,6 +8205,34 @@
         }
       ],
       "docs": "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed."
+    },
+    {
+      "name": "slide-button",
+      "type": "registry:component",
+      "title": "Slide Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SlideButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SlideButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/button-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/button-theme.ts"
+        }
+      ],
+      "docs": "Named and default export: SlideButton and the SlideButtonProps and SlideButtonEffect types. `effect` is icon | icon-loop | bg | bg-top | bg-bottom | bg-right | text | text-down | text-bounce (icon by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. `text-bounce` splits string children into letters. Other button attributes pass through. `icon-loop` moves without hover and holds still under reduced motion. Installs ui-button-kit."
     },
     {
       "name": "slide-to-confirm",
@@ -9937,6 +9967,29 @@
         }
       ],
       "docs": "This is the internal primitive, not the main `button` item. Prefer `button` unless you specifically need the Slot-based base. Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
+    },
+    {
+      "name": "ui-button-kit",
+      "type": "registry:ui",
+      "title": "UI Button Kit",
+      "author": "AlgorizeTech",
+      "description": "The spinner, size classes, base pill classes and click-ripple hook shared by the button, slide-button and the other animated button items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/button-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/button-kit.tsx"
+        }
+      ],
+      "docs": "Not used on its own. Exports Loader2, ButtonSize, RIPPLE_COLOR, BASE_PLAIN, BASE_CLIPPED, BASE_WIPE, buttonSizeClasses and useButtonRipples. The ripple keyframes are injected into document.head once, on mount."
     },
     {
       "name": "ui-card",

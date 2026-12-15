@@ -160,7 +160,7 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["brand bridge", "integrations", "hub", "logos", "wires", "comets", "particles", "connect"],
       },
       { label: "Breadcrumb", slug: "breadcrumb" },
-      { label: "Buttons", slug: "button", keywords: ["control tile", "parameter tile", "shards control"] },
+      { label: "Buttons", slug: "button", keywords: ["control tile", "parameter tile", "shards control", "slide button", "sliding icon button", "text roll button"] },
       {
         label: "Calendar",
         slug: "calendar",

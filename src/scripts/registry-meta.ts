@@ -503,6 +503,18 @@ export const META: Record<string, ItemMeta> = {
     categories: ["actions", "forms"],
     docs: "Named and default export: ShardsControl and the ShardsControlProps, ShardsEffect and ShardsEffectMode types. `controlType` is color | select | slider | toggle (select by default); `label` names the tile; `value` and `options` feed the select, `min`, `max` and `step` the slider, `checked` and `onCheckedChange` the toggle, `colorHex` and `onColorChange` the colour picker; `onValueChange` reports a select or slider change. `effect` is none | sparkle | orbit | beacon | shimmer, `effectMode` is once | continuous and `effectActive` says when a continuous effect runs. `color` sets the accent. Continuous effects stand still under reduced motion.",
   },
+  "ui-button-kit": {
+    description:
+      "The spinner, size classes, base pill classes and click-ripple hook shared by the button, slide-button and the other animated button items. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own. Exports Loader2, ButtonSize, RIPPLE_COLOR, BASE_PLAIN, BASE_CLIPPED, BASE_WIPE, buttonSizeClasses and useButtonRipples. The ripple keyframes are injected into document.head once, on mount.",
+  },
+  "slide-button": {
+    description:
+      "A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+    categories: ["actions"],
+    docs: "Named and default export: SlideButton and the SlideButtonProps and SlideButtonEffect types. `effect` is icon | icon-loop | bg | bg-top | bg-bottom | bg-right | text | text-down | text-bounce (icon by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. `text-bounce` splits string children into letters. Other button attributes pass through. `icon-loop` moves without hover and holds still under reduced motion. Installs ui-button-kit.",
+  },
   card: {
     usageDependencies: ["product-card"],
     description:

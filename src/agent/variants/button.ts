@@ -1,8 +1,8 @@
 import type { PageVariants } from "./types";
 
 /**
- * Buttons: the `button` item (every surface and animated look, chosen with `variant`) and the
- * `shards-control` tile, which is a control and not a button. Claims come from
+ * Buttons: the `button` item (every surface and the animated looks not split out yet, chosen with `variant`),
+ * `slide-button` (nine slides, chosen with `effect`) and the `shards-control` tile, which is a control and not a button. Claims come from
  * src/app/docs/[framework]/button/page.mdx.
  */
 export const button: PageVariants = {
@@ -21,6 +21,7 @@ export const button: PageVariants = {
     },
   ],
   gotchas: [
+    "`slide-button` is its own item with an `effect` prop. `<Button variant=\"slide-icon\">` and the other `slide-*` values still work but are deprecated.",
     "The `shards-control` tile is its own item (`ShardsControl`). `<Button variant=\"shards-control\">` still works but is deprecated.",
     "Every button is a pill and is black and white by default; pass `color` for an accent.",
   ],
@@ -37,6 +38,19 @@ export const button: PageVariants = {
       demo: "button",
       example: "4-Side Spinning Glowing Line Animated Button",
       props: { layout: "basic" },
+    },
+    {
+      id: "slide-button",
+      label: "Slide button",
+      group: "Buttons",
+      summary: "A pill that slides its icon, a background wipe from any side, or its label on hover.",
+      bestFor: ["calls to action that should move when pointed at"],
+      avoidIf: ["you want a still button or an animated border"],
+      traits: ["nine slides", "effect prop", "loading state", "icon slots"],
+      item: "slide-button",
+      demo: "button",
+      example: "Slide Button: icon, background and text",
+      props: { layout: "slide-button" },
     },
     {
       id: "shards-control",
