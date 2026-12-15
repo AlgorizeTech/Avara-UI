@@ -521,7 +521,19 @@ export const META: Record<string, ItemMeta> = {
       "Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
     categories: ["navigation", "marketing"],
     usageDependencies: ["dialog"],
-    docs: "Named exports: SocialLinks, SocialLinkList, SocialSharePopover, SocialShareFan, SocialCopyField (plus the SocialLink and SocialNetwork types). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. SocialSharePopover: `layout` list | row, `align`, `note`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+    docs: "Named exports: SocialLinks, SocialLinkList (plus the SocialLink and SocialNetwork types); SocialSharePopover, SocialShareFan and SocialCopyField are re-exported from social-share for one release (import them from SocialShareBlock in new code). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+  },
+  "social-share": {
+    description:
+      "Share buttons for a link: a bubble with a tail above any trigger (a list of apps or a row of icons), a round button that fans its links along an arc, and a read-only link field with a copy button. Use them on articles, photos, documents and videos.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: SocialSharePopover, SocialShareFan, SocialCopyField. `links` is { network, href, label?, handle? }[] (put the share-intent URL in `href`); `tone` is brand (default) | mono. SocialSharePopover: `layout` list | row, `align`, `note`, `defaultOpen`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false. Brand marks are inline SVG, so no icon package is needed. For a share dialog, compose SocialCopyField with SocialLinks from social-links inside a Dialog.",
+  },
+  "ui-social-links-base": {
+    description:
+      "The inline brand marks, the network list, the link types and the class tables shared by the social links and social share items. Installs with them; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: social-links and social-share import it. Exports the NETWORKS map, the SocialLink, SocialNetwork, SocialTone and LinkBehaviour types, and the class tables and helpers (BRAND, markColor, linkProps, keyOf).",
   },
   progress: {
     description:
@@ -823,7 +835,19 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
     categories: ["navigation"],
-    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
+    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and, deprecated, the split flyout parts re-exported from navigation-menu-split (import them from NavigationMenuSplit in new code). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
+  },
+  "navigation-menu-split": {
+    description:
+      "A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
+    categories: ["navigation"],
+    docs: "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it.",
+  },
+  "ui-navigation-menu-base": {
+    description:
+      "The class strings, arrival motion, context and helpers shared by the navigation menu and its split flyout. Installs with them; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: navigation-menu and navigation-menu-split import it. Exports the styles table, the arrival motion constants, NavContext and useNav, and the visible and mergeRefs helpers.",
   },
   menubar: {
     description:
@@ -1469,6 +1493,24 @@ export const META: Record<string, ItemMeta> = {
       "A panel that floats in from the edge over a soft, blurred veil, and becomes a draggable bottom sheet on phones. Includes tabs with a sliding pill and rows with a sliding hover highlight. Use it for details, notifications, menus and filters.",
     categories: ["overlays"],
     docs: "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes.",
+  },
+  "ui-overlay": {
+    description:
+      "The well and focus classes, settle curve, controlled-state hook, bottom-sheet test and dismiss thresholds shared by overlay items such as the drawer. Installs with them; you rarely add it yourself.",
+    categories: ["overlays"],
+    docs: "Not used on its own: drawer imports it. Exports WELL, WELL_HOVER, FOCUS, SETTLE, SETTLE_CLASS, FOCUSABLE, DISMISS_DISTANCE, DISMISS_VELOCITY, isSheet, useControllable and useIsoLayoutEffect.",
+  },
+  "ui-pill-button": {
+    description:
+      "The rounded primary, soft or plain button used by overlay triggers and close buttons. Installs with the drawer; you rarely add it yourself.",
+    categories: ["overlays"],
+    docs: "Not used on its own: drawer imports it. Exports pillClass(variant) and the PillButtonProps type (variant is primary, soft or plain).",
+  },
+  "ui-pill-tabs": {
+    description:
+      "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
+    categories: ["navigation", "overlays"],
+    docs: "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs.",
   },
   popover: {
     description:

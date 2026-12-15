@@ -44,6 +44,7 @@ import { floatingContactButton } from "./floating-contact-button";
 import { starRating } from "./star-rating";
 import { heartSignal } from "./heart-signal";
 import { imageViewer } from "./image-viewer";
+import { navigation } from "./navigation";
 import { input } from "./input";
 import { invoice } from "./invoice";
 import { item } from "./item";
@@ -137,6 +138,7 @@ export const pageVariants: PageVariants[] = [
   starRating,
   heartSignal,
   imageViewer,
+  navigation,
   input,
   invoice,
   item,
@@ -225,9 +227,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Its examples are states of one picker (an error, disabled past dates, a time column), all props
   // (audited 2026-11-10).
   "date-picker",
-  // One example (minimal) beside the default look, so there is no pair of previews to offer
-  // (audited 2026-11-10).
-  "navigation",
   // One design offering customizable theme color, soundwave waves, and interactive modal roster.
   "live-pulse-pill",
   // Interactive rotating semicircle dome process with orbital milestone nodes (single design layout).

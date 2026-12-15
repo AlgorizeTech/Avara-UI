@@ -3117,6 +3117,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pill-tabs.json",
         "utils"
       ],
       "files": [
@@ -3124,6 +3125,16 @@
           "path": "src/components/custom/blocks/Drawer.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/Drawer.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/components/custom/ui/pill-button.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pill-button.ts"
         },
         {
           "path": "src/lib/animate.ts",
@@ -5628,12 +5639,13 @@
       "type": "registry:component",
       "title": "Navigation Menu",
       "author": "AlgorizeTech",
-      "description": "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
+      "description": "Ask the user to pick one of 2 navigation variants: https://avaraui.com/view/navigation. This is the Dropdown panels. Skip the question if the user already named one. A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
       "categories": [
         "navigation"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/navigation-menu-split.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -5644,12 +5656,50 @@
           "target": "components/custom/blocks/NavigationMenu.tsx"
         },
         {
+          "path": "src/components/custom/ui/navigation-menu-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/navigation-menu-base.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens."
+      "docs": "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and, deprecated, the split flyout parts re-exported from navigation-menu-split (import them from NavigationMenuSplit in new code). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens."
+    },
+    {
+      "name": "navigation-menu-split",
+      "type": "registry:component",
+      "title": "Navigation Menu Split",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 navigation variants: https://avaraui.com/view/navigation. This is the Sub links flyout. Skip the question if the user already named one. A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavigationMenuSplit.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavigationMenuSplit.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/navigation-menu-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/navigation-menu-base.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it."
     },
     {
       "name": "network-graph",
@@ -8098,7 +8148,7 @@
       "type": "registry:component",
       "title": "Social Links",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 7 social links variants: https://avaraui.com/view/social-links. This item holds 7 of them as looks of one component (menu, brand, icons, list, bubble, fan, dialog). Skip the question if the user already named one. Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
+      "description": "Ask the user to pick one of 7 social links variants: https://avaraui.com/view/social-links. This item holds 4 of them as looks of one component (brand, icons, list, dialog). Skip the question if the user already named one. Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
       "categories": [
         "navigation",
         "marketing"
@@ -8106,7 +8156,9 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/social-share.json",
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-social-links-base.json",
         "utils"
       ],
       "files": [
@@ -8121,7 +8173,37 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: SocialLinks, SocialLinkList, SocialSharePopover, SocialShareFan, SocialCopyField (plus the SocialLink and SocialNetwork types). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. SocialSharePopover: `layout` list | row, `align`, `note`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed."
+      "docs": "Named exports: SocialLinks, SocialLinkList (plus the SocialLink and SocialNetwork types); SocialSharePopover, SocialShareFan and SocialCopyField are re-exported from social-share for one release (import them from SocialShareBlock in new code). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed."
+    },
+    {
+      "name": "social-share",
+      "type": "registry:component",
+      "title": "Social Share",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 social links variants: https://avaraui.com/view/social-links. This item holds 3 of them as looks of one component (menu, bubble, fan). Skip the question if the user already named one. Share buttons for a link: a bubble with a tail above any trigger (a list of apps or a row of icons), a round button that fans its links along an arc, and a read-only link field with a copy button. Use them on articles, photos, documents and videos.",
+      "categories": [
+        "navigation",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-social-links-base.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SocialShareBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SocialShareBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SocialSharePopover, SocialShareFan, SocialCopyField. `links` is { network, href, label?, handle? }[] (put the share-intent URL in `href`); `tone` is brand (default) | mono. SocialSharePopover: `layout` list | row, `align`, `note`, `defaultOpen`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false. Brand marks are inline SVG, so no icon package is needed. For a share dialog, compose SocialCopyField with SocialLinks from social-links inside a Dialog."
     },
     {
       "name": "solar-snapshot-hero",
@@ -10267,6 +10349,40 @@
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
     },
     {
+      "name": "ui-pill-tabs",
+      "type": "registry:ui",
+      "title": "UI Pill Tabs",
+      "author": "AlgorizeTech",
+      "description": "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
+      "categories": [
+        "navigation",
+        "overlays"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/pill-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/pill-tabs.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs."
+    },
+    {
       "name": "ui-pin-board",
       "type": "registry:ui",
       "title": "UI Pin Board",
@@ -10445,6 +10561,28 @@
         }
       ],
       "docs": "Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
+    },
+    {
+      "name": "ui-social-links-base",
+      "type": "registry:ui",
+      "title": "UI Social Links Base",
+      "author": "AlgorizeTech",
+      "description": "The inline brand marks, the network list, the link types and the class tables shared by the social links and social share items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/social-links-base.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/social-links-base.tsx"
+        }
+      ],
+      "docs": "Not used on its own: social-links and social-share import it. Exports the NETWORKS map, the SocialLink, SocialNetwork, SocialTone and LinkBehaviour types, and the class tables and helpers (BRAND, markColor, linkProps, keyOf)."
     },
     {
       "name": "ui-table-parts",

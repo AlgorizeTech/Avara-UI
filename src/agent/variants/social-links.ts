@@ -1,15 +1,15 @@
 import type { PageVariants } from "./types";
 
 /**
- * Social links: one registry item (`social-links`) with a row of icons, a connect
- * list and four ways to share. Claims come from
+ * Social links: two registry items, `social-links` (an icon row, a connect list, and the
+ * share dialog that composes them) and `social-share` (the menu, bubble and fan). Claims come from
  * src/app/docs/[framework]/social-links/page.mdx.
  */
 export const socialLinks: PageVariants = {
   slug: "social-links",
   intro: "Brand-colour social links: an icon row, a connect card with handles, and share buttons that open as a menu, a bubble, a fan or a dialog.",
   gotchas: [
-    "All looks are one `social-links` item: install it once and import `SocialLinks`, `SocialLinkList`, `SocialSharePopover`, `SocialShareFan` or `SocialCopyField`.",
+    "Two items: `social-links` has `SocialLinks` and `SocialLinkList`; `social-share` has `SocialSharePopover`, `SocialShareFan` and `SocialCopyField`. Install only the one the user picks. The share dialog is `SocialLinks` plus `SocialCopyField` inside a `Dialog`, so it installs `social-links`, which still re-exports the share parts for one release.",
     "`links` is `{ network, href, label?, handle? }[]`, drawn in the order given; external links open in a new tab with `rel=\"noopener noreferrer\"` unless `external={false}`. For sharing, put the share-intent URL in `href`.",
     "`tone` defaults to `\"brand\"` (each mark in its colour); `tone=\"mono\"` draws them in the text colour. `SocialLinks` takes `variant` (`pill`, `tile`, `ghost`, `solid`) and `size`.",
   ],
@@ -22,7 +22,7 @@ export const socialLinks: PageVariants = {
       bestFor: ["a document, file or dashboard toolbar"],
       avoidIf: ["there is no room above the button"],
       traits: ["bubble with tail", "list of apps", "own trigger"],
-      item: "social-links",
+      item: "social-share",
       demo: "social-links",
       example: "Share menu",
       props: { example: "menu" },
@@ -74,7 +74,7 @@ export const socialLinks: PageVariants = {
       bestFor: ["an article or post footer"],
       avoidIf: ["there are more than five or six networks"],
       traits: ["bubble with tail", "icon row", "built-in button"],
-      item: "social-links",
+      item: "social-share",
       demo: "social-links",
       example: "Share bubble",
       props: { example: "bubble" },
@@ -87,7 +87,7 @@ export const socialLinks: PageVariants = {
       bestFor: ["a photo, video or product image"],
       avoidIf: ["the button sits mid-page with no room on the arc's side"],
       traits: ["arc of round buttons", "floating button"],
-      item: "social-links",
+      item: "social-share",
       demo: "social-links",
       example: "Share fan",
       props: { example: "fan" },

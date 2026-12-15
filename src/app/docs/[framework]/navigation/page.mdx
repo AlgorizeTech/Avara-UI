@@ -107,13 +107,15 @@ export const usageSubLinks = `import {
   NavigationMenuLabel,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/custom/blocks/NavigationMenu";
+import {
   NavigationMenuSplit,
   NavigationMenuSplitList,
   NavigationMenuSplitPane,
   NavigationMenuSplitPanes,
   NavigationMenuSplitTrigger,
-  NavigationMenuTrigger,
-} from "@/components/custom/blocks/NavigationMenu";
+} from "@/components/custom/blocks/NavigationMenuSplit";
 import {
   ChartLineIcon,
   LifeBuoyIcon,
@@ -195,6 +197,7 @@ export default function ProductNav() {
 
 
 export const navigationCode = extractCode("src/components/custom/blocks/NavigationMenu.tsx");
+export const navigationSplitCode = extractCode("src/components/custom/blocks/NavigationMenuSplit.tsx");
 
 <ExampleShowcase
   headingLevel={2}
@@ -224,6 +227,16 @@ export const navigationCode = extractCode("src/components/custom/blocks/Navigati
       usage: usagePanels,
       code: navigationCode,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  headingLevel={2}
+  name="navigation-menu"
+  columns={1}
+  minHeight={420}
+  installation={<Installation name="navigation-menu-split" usage="below" />}
+  examples={[
     {
       title: "Sub links",
       description: "Point at a row on the left and the gray well on the right swaps to that row's own sub links.",
@@ -238,7 +251,7 @@ export const navigationCode = extractCode("src/components/custom/blocks/Navigati
       ground: "stone",
       align: "top",
       usage: usageSubLinks,
-      code: navigationCode,
+      code: navigationSplitCode,
     },
   ]}
 />
@@ -267,11 +280,11 @@ export const navigationCode = extractCode("src/components/custom/blocks/Navigati
 
 **Agent notes**
 
-- Installs via `navigation-menu` (`@/components/custom/blocks/NavigationMenu`). There is no `variant` or `color` prop, so there is nothing to ask the user about its look.
+- Two items: `navigation-menu` (`@/components/custom/blocks/NavigationMenu`) is the bar, and `navigation-menu-split` (`@/components/custom/blocks/NavigationMenuSplit`) is the optional sub-links flyout. Ask whether the user wants sub links, then install `navigation-menu` alone or with the flyout. There is no `variant` or `color` prop.
 - Keep the hierarchy `NavigationMenu` → `NavigationMenuList` → `NavigationMenuItem` → `NavigationMenuTrigger` + `NavigationMenuContent` (or a `NavigationMenuLink`). Every item needs a unique `value`.
 - It renders plain `<a>` links. Pass your router's navigation in `onClick`, or wrap the link yourself.
 - Give `NavigationMenuContent` an explicit width in `className` (`w-[17rem] sm:w-[34rem]`). The panel sizes itself from it and clamps to the screen.
-- For a menu with sub links, use `NavigationMenuSplit` inside `NavigationMenuContent`: `NavigationMenuSplitList` holds `NavigationMenuSplitTrigger` rows, `NavigationMenuSplitPanes` holds one `NavigationMenuSplitPane` per row, and each row's `value` must equal its pane's `value`.
+- For a menu with sub links, install `navigation-menu-split` and use `NavigationMenuSplit` inside `NavigationMenuContent`: `NavigationMenuSplitList` holds `NavigationMenuSplitTrigger` rows, `NavigationMenuSplitPanes` holds one `NavigationMenuSplitPane` per row, and each row's `value` must equal its pane's `value`.
 - Icons come from `@/components/custom/ui/animated-icons`, and it installs with the item.
 
 </AgentBrief>
