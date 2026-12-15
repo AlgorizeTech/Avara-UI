@@ -1,6 +1,9 @@
 "use client";
 
 import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button";
+import SlideButton from "@/components/custom/blocks/SlideButtonBlock";
+import IconButton from "@/components/custom/blocks/IconButtonBlock";
+import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock";
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 import {
   AppleIcon,
@@ -113,7 +116,7 @@ export default function ButtonDemo({
   layout = "basic",
   color = "primary",
 }: {
-  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass";
+  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass" | "slide-button" | "icon-button" | "animated-border";
   color?: string;
 }) {
   const themeStyle = getButtonThemeStyle(color);
@@ -275,6 +278,82 @@ export default function ButtonDemo({
                 Downward Roll
               </Button>
             </Group>
+          </div>
+        </Stage>
+      )}
+
+      {layout === "slide-button" && (
+        <Stage className="max-w-4xl">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <SlideButton effect="icon" iconRight={<ArrowRightIcon animated={false} />}>
+              Sliding Icon
+            </SlideButton>
+            <SlideButton effect="icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
+              Looping Icon
+            </SlideButton>
+            <SlideButton effect="bg" iconRight={<DownloadIcon />}>
+              Background Wipe
+            </SlideButton>
+            <SlideButton effect="bg-top" iconLeft={<MailIcon />}>
+              Slide Top
+            </SlideButton>
+            <SlideButton effect="bg-bottom" iconRight={<ArrowRightIcon />}>
+              Slide Bottom
+            </SlideButton>
+            <SlideButton effect="bg-right" iconLeft={<SettingsIcon />}>
+              Slide Right
+            </SlideButton>
+            <SlideButton effect="text-bounce">Spring Bounce</SlideButton>
+            <SlideButton effect="text" iconRight={<ArrowRightIcon animated={false} />}>
+              Upward Roll
+            </SlideButton>
+            <SlideButton effect="text-down" iconLeft={<MailIcon animated={false} />}>
+              Downward Roll
+            </SlideButton>
+          </div>
+        </Stage>
+      )}
+
+      {layout === "icon-button" && (
+        <Stage className="max-w-3xl">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <IconButton effect="expand" iconLeft={<ArrowRightIcon animated={false} />}>
+              Radial Expand
+            </IconButton>
+            <IconButton effect="rotate" iconLeft={<SettingsIcon animated={false} />}>
+              Icon Rotate
+            </IconButton>
+            <IconButton effect="bounce" iconRight={<ArrowRightIcon animated={false} />}>
+              Icon Bounce
+            </IconButton>
+            <IconButton effect="spin" iconLeft={<SettingsIcon animated={false} />}>
+              Icon Spin
+            </IconButton>
+          </div>
+        </Stage>
+      )}
+
+      {layout === "animated-border" && (
+        <Stage className="max-w-3xl">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <AnimatedBorderButton effect="spin-border" iconRight={<ArrowRightIcon />}>
+              Spinning Border
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="border-beam" iconRight={<DownloadIcon />}>
+              Border Beam
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="border-chase" iconRight={<ArrowRightIcon />}>
+              Border Chase
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="laser-border" iconRight={<ArrowRightIcon />}>
+              Laser Border
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="border-expand" iconRight={<CheckIcon />}>
+              Border Expand
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="radar-ping" iconRight={<DownloadIcon />}>
+              Radar Ping
+            </AnimatedBorderButton>
           </div>
         </Stage>
       )}

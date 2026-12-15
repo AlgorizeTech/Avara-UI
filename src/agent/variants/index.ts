@@ -7,6 +7,7 @@ import { counterSection } from "./counter-section";
 import { ctaSection } from "./cta-section";
 import { dashboard } from "./dashboard";
 import { faqSection } from "./faq-section";
+import { sidebar } from "./sidebar";
 import { fileUpload } from "./file-upload";
 import { footer } from "./footer";
 import { hero } from "./hero";
@@ -24,6 +25,8 @@ import { videoPlayer } from "./video-player";
 import { waitlist } from "./waitlist";
 import { tabs } from "./tabs";
 import { accordion } from "./accordion";
+import { card } from "./card";
+import { chart } from "./chart";
 import { gallery } from "./gallery";
 import { imageCompare } from "./image-compare";
 import { toast } from "./toast";
@@ -31,6 +34,9 @@ import { themeSwitcher } from "./theme-switcher";
 import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
+import { actionButtons } from "./action-buttons";
+import { button } from "./button";
+import { cardStack } from "./card-stack";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./world-map";
 import { draggableCardList } from "./draggable-card-list";
@@ -39,6 +45,7 @@ import { floatingContactButton } from "./floating-contact-button";
 import { starRating } from "./star-rating";
 import { heartSignal } from "./heart-signal";
 import { imageViewer } from "./image-viewer";
+import { navigation } from "./navigation";
 import { input } from "./input";
 import { invoice } from "./invoice";
 import { item } from "./item";
@@ -51,6 +58,7 @@ import { splitFlap } from "./split-flap";
 import { terminal } from "./terminal";
 import { counter } from "./counter";
 import { designsToolkit } from "./designs-toolkit";
+import { animatedTypography } from "./animated-typography";
 import { glassPanel } from "./glass-panel";
 import { otpInput } from "./otp-input";
 import { progress } from "./progress";
@@ -71,6 +79,9 @@ import { cursorAnimation } from "./cursor-animation";
 import { profileCard } from "./profile-card";
 import { radioButton } from "./radio-button";
 import { secureEnvelope } from "./secure-envelope";
+import { commandPalette } from "./command-palette";
+import { avatarStack } from "./avatar-stack";
+import { designComponentsFolder } from "./design-components-folder";
 import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
@@ -105,10 +116,13 @@ export const pageVariants: PageVariants[] = [
   notFound,
   dashboard,
   faqSection,
+  sidebar,
   bookAppointment,
   loader,
   tabs,
   accordion,
+  card,
+  chart,
   gallery,
   imageCompare,
   toast,
@@ -116,6 +130,9 @@ export const pageVariants: PageVariants[] = [
   chat,
   calendar,
   colorPicker,
+  actionButtons,
+  button,
+  cardStack,
   aiChat,
   dataMaps,
   draggableCardList,
@@ -124,6 +141,7 @@ export const pageVariants: PageVariants[] = [
   starRating,
   heartSignal,
   imageViewer,
+  navigation,
   input,
   invoice,
   item,
@@ -136,6 +154,7 @@ export const pageVariants: PageVariants[] = [
   terminal,
   counter,
   designsToolkit,
+  animatedTypography,
   glassPanel,
   otpInput,
   progress,
@@ -154,6 +173,9 @@ export const pageVariants: PageVariants[] = [
   profileCard,
   radioButton,
   secureEnvelope,
+  commandPalette,
+  avatarStack,
+  designComponentsFolder,
   fallingTags,
   memoriesCard,
   menubar,
@@ -188,17 +210,11 @@ export const NO_CHOICE_NEEDED: string[] = [
   // One look and one `<Installation>`; sorting, tabs, search, paging and
   // selection are props, not variants (audited 2026-12-05).
   "table",
-  // A components showcase and a decorative frosted-glass folder shape: two
-  // different components, not two designs of one (audited 2026-11-09).
-  "design-components-folder",
   // One example and one `<Installation>` each, no `variant` prop (audited 2026-11-09).
   "top-destinations",
   "bento-showcase",
   "flavour-carousel",
   "platform-grid",
-  // Its two examples differ only by `defaultExpanded` (open or icon rail): a
-  // state of one design, not two designs (audited 2026-11-09).
-  "sidebar",
   // One example and one `<Installation>`; the `variant: "masonry-portfolio"` it
   // sets is the only look (audited 2026-11-10).
   "portfolio-showcase",
@@ -206,31 +222,18 @@ export const NO_CHOICE_NEEDED: string[] = [
   // to the content that is loading, plus pulse or no animation as a state. The shape follows the UI
   // being loaded, not a design preference to ask the user about (audited 2026-11-10).
   "skeleton",
-  // Its examples are compositions of the Card primitives for different kinds of content (product,
-  // stat tile, blog, profile, shop tile, boarding pass, now playing). The recipe follows the content,
-  // not a design preference to ask the user about (audited 2026-11-10).
-  "card",
   // Its two examples are scroll-pacing profiles of one cinematic layout (default or slow
   // transition), a setting rather than two designs (audited 2026-11-10).
   "scroll-split-cards",
-  // Its examples differ by hover behaviour (zoom or spread), tooltip type (none, plain, arrow),
-  // size and an action slot, all props of one row of faces (audited 2026-11-10).
-  "avatar-stack",
   // Its examples are states of one picker (an error, disabled past dates, a time column), all props
   // (audited 2026-11-10).
   "date-picker",
-  // One example (minimal) beside the default look, so there is no pair of previews to offer
-  // (audited 2026-11-10).
-  "navigation",
   // One design offering customizable theme color, soundwave waves, and interactive modal roster.
   "live-pulse-pill",
   // Interactive rotating semicircle dome process with orbital milestone nodes (single design layout).
   "arc-process",
   // Editorial typography manifesto section with 8-card stacking nature images on hover.
   "hover-peek",
-  // Always-open command palette: a command list, a drill-down sub-menu and Ask AI. The three
-  // are the same surface with different content.
-  "command-palette",
   // Its two examples are the same surface-neutral card inside a plain card and a
   // liquid-glass panel: the surface comes from the container, nothing inside the card changes
   // (audited 2026-11-25).

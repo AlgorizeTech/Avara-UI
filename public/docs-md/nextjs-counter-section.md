@@ -1,63 +1,12 @@
 ---
 title: "Shadcn Counter Section"
-description: "Shadcn Counter Section. A collection of 4 animated high-impact Counter and Stats Sections designed for modern landing pages, SaaS platforms, agency portfolios."
+description: "An animated stats section in four designs, that counts up when scrolled into view. Free shadcn/ui Counter Section for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/counter-section
 ---
 
 # Shadcn Counter Section
 
-A collection of 4 animated high-impact Counter and Stats Sections designed for modern landing pages, SaaS platforms, agency portfolios, and enterprise portals. From high-tech telemetry HUDs to clean agency minimalism with monospace slash labels, architectural halftone strips, and interactive cursor spotlights. All variants are built with viewport-triggered count-up animations, zero shadows, clean flat borders, and full adaptive styling for both Light and Dark modes.
-
-## For AI agents
-
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 4 options as live previews: https://avaraui.com/view/counter-section
-
-**When to use it.** A stats row for a landing page: big animated numbers with labels. Four designs, from a developer terminal HUD to an architectural halftone strip.
-
-**When to use something else:**
-
-- [Counter](https://avaraui.com/docs/nextjs/counter): for a single animated number or stepper rather than a whole stats section.
-
-**Gotchas:**
-
-- All four are looks of the one `counter-section` item: install it once and set `variant` from the index. Pass your own numbers through the `stats` prop.
-
-### The 4 variants
-
-1. **Cyber HUD** (`cyber-hud`): A developer and fintech terminal HUD with corner crosshairs, scanlines, status LEDs and decrypting characters on reveal.
-   - Live: https://avaraui.com/view/counter-section/cyber-hud
-   - Best for: developer tools, fintech and security products
-   - Avoid if: your brand is warm, soft or editorial
-   - Traits: terminal look, scanlines, status LEDs, character scramble on reveal
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"cyber-hud"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#1-cyber-hud-terminal-telemetry
-2. **Spotlight gradient** (`spotlight-gradient`): Floating cards lit by a radial spotlight that follows the cursor, with gradient accents, icon badges and trend metrics.
-   - Live: https://avaraui.com/view/counter-section/spotlight-gradient
-   - Best for: SaaS and product sites that want a polished, interactive stats row
-   - Avoid if: your visitors are mostly on touch devices (the spotlight follows a cursor)
-   - Traits: cursor-tracking spotlight, gradient accents, category icon badges, trend metrics
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"spotlight-gradient"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#4-spotlight-gradient-interactive-pointer
-3. **Minimal slash** (`minimal-slash`): Clean typographic layout with floating Swiss cards, giant watermark numerals and monospace uppercase labels.
-   - Live: https://avaraui.com/view/counter-section/minimal-slash
-   - Best for: agencies and studios that want a confident, typographic stats row
-   - Avoid if: you want a techy or glowing look
-   - Traits: Swiss cards, watermark numerals, monospace labels, expanding accents
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"minimal-slash"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#2-minimal-slash-agency-studio
-4. **Halftone cinema** (`halftone-cinema`): An atmospheric strip with a dot-matrix halftone texture, hairline column dividers and multi-line descriptions.
-   - Live: https://avaraui.com/view/counter-section/halftone-cinema
-   - Best for: architecture, design and premium brands that want an atmospheric strip
-   - Avoid if: you want bright, playful cards
-   - Traits: halftone dot-matrix texture, hairline dividers, multi-line descriptions
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"halftone-cinema"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#3-halftone-cinema-architectural
+An animated stats section in four designs, that counts up when scrolled into view.
 
 ## Installation
 
@@ -294,23 +243,80 @@ export default function SpotlightGradientCounter() {
 }
 ```
 
-## Features
+## About Shadcn Counter Section
 
-Cyber HUD for fintech & developer tools, Minimal Slash for agencies, Halftone Cinema for architecture, and Spotlight Gradient for modern tech.
+**What it is.** A stats and counter section with four designs chosen by `variant`: `cyber-hud`, `minimal-slash`, `halftone-cinema` and `spotlight-gradient`. Pass `stats` as items with `value`, `prefix`, `suffix`, `label`, `sublabel`, `tag` and `decimals`. Each design renders in both light and dark mode.
 
-Every variant accepts a typed stats array prop with value, prefix, suffix, label, sublabel, and tag for complete customization.
+**How it is built.** Plain React and CSS with theme tokens, and no animation library. The count-up starts when the section is a quarter visible (an in-view check inside the block). The `cyber-hud` design scrambles characters, and `spotlight-gradient` follows the cursor.
 
-Engineered with clean, crisp borders and zero box-shadows for a modern, sleek aesthetic that blends into any layout.
+**When to use it.** Use it below the hero or after the feature highlights as social proof. Choose `cyber-hud` for developer tools and fintech, `minimal-slash` for agencies and SaaS, `halftone-cinema` for architecture and editorial brands, and `spotlight-gradient` for consumer tech and AI products.
 
-Every variant—including Halftone and Cyber HUD—renders completely light in Light Mode and deep dark in Dark Mode.
+## For AI agents
 
-## Best Practices & Guidelines
+**When to use**
 
-Place counter sections below the hero fold or immediately after high-level feature highlights. The animated count-up runs automatically when the section intersects the viewport (using `useInView`), making it ideal for social proof and conversion trust anchors.
+- A row of headline numbers (customers, uptime, revenue) on a landing page
+- Social-proof stats that should count up as the visitor scrolls
 
-Choose `variant="cyber-hud"` for developer tools, Web3, security, and fintech telemetry; `variant="minimal-slash"` for modern agencies, SaaS, and portfolios; `variant="halftone-cinema"` for architecture and editorial brands; and `variant="spotlight-gradient"` for interactive consumer tech and modern AI applications.
+**When not to use**
 
-Always specify the `decimals` prop on stats when dealing with floating-point metrics (e.g., `decimals: 1` for `2.4` or `decimals: 3` for `99.999`). This prevents awkward integer rounding during the count-up animation.
+- A single number that updates live: use [Animated Number](https://avaraui.com/docs/nextjs/animated-number)
+- Charts or trends: use [Chart](https://avaraui.com/docs/nextjs/chart)
+
+**Agent notes**
+
+- Import `{ CounterSection }` from `@/components/custom/blocks/CounterSectionBlock`. It is one registry item; pick the design with `variant` and ask the user which one first.
+- `stats` takes `StatItem[]`. Set `decimals` for fractional values (`decimals: 1` for 2.4, `3` for 99.999), or the count-up rounds to whole numbers.
+- No animation library is needed.
+
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 4 options as live previews: https://avaraui.com/view/counter-section
+
+**When to use it.** A stats row for a landing page: big animated numbers with labels. Four designs, from a developer terminal HUD to an architectural halftone strip.
+
+**When to use something else:**
+
+- [Counter](https://avaraui.com/docs/nextjs/counter): for a single animated number or stepper rather than a whole stats section.
+
+**Gotchas:**
+
+- All four are looks of the one `counter-section` item: install it once and set `variant` from the index. Pass your own numbers through the `stats` prop.
+
+### The 4 variants
+
+1. **Cyber HUD** (`cyber-hud`): A developer and fintech terminal HUD with corner crosshairs, scanlines, status LEDs and decrypting characters on reveal.
+   - Live: https://avaraui.com/view/counter-section/cyber-hud
+   - Best for: developer tools, fintech and security products
+   - Avoid if: your brand is warm, soft or editorial
+   - Traits: terminal look, scanlines, status LEDs, character scramble on reveal
+   - Install: `npx shadcn@latest add @avara-ui/counter-section`
+   - Set these props: `{"variant":"cyber-hud"}`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#1-cyber-hud-terminal-telemetry
+2. **Spotlight gradient** (`spotlight-gradient`): Floating cards lit by a radial spotlight that follows the cursor, with gradient accents, icon badges and trend metrics.
+   - Live: https://avaraui.com/view/counter-section/spotlight-gradient
+   - Best for: SaaS and product sites that want a polished, interactive stats row
+   - Avoid if: your visitors are mostly on touch devices (the spotlight follows a cursor)
+   - Traits: cursor-tracking spotlight, gradient accents, category icon badges, trend metrics
+   - Install: `npx shadcn@latest add @avara-ui/counter-section`
+   - Set these props: `{"variant":"spotlight-gradient"}`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#4-spotlight-gradient-interactive-pointer
+3. **Minimal slash** (`minimal-slash`): Clean typographic layout with floating Swiss cards, giant watermark numerals and monospace uppercase labels.
+   - Live: https://avaraui.com/view/counter-section/minimal-slash
+   - Best for: agencies and studios that want a confident, typographic stats row
+   - Avoid if: you want a techy or glowing look
+   - Traits: Swiss cards, watermark numerals, monospace labels, expanding accents
+   - Install: `npx shadcn@latest add @avara-ui/counter-section`
+   - Set these props: `{"variant":"minimal-slash"}`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#2-minimal-slash-agency-studio
+4. **Halftone cinema** (`halftone-cinema`): An atmospheric strip with a dot-matrix halftone texture, hairline column dividers and multi-line descriptions.
+   - Live: https://avaraui.com/view/counter-section/halftone-cinema
+   - Best for: architecture, design and premium brands that want an atmospheric strip
+   - Avoid if: you want bright, playful cards
+   - Traits: halftone dot-matrix texture, hairline dividers, multi-line descriptions
+   - Install: `npx shadcn@latest add @avara-ui/counter-section`
+   - Set these props: `{"variant":"halftone-cinema"}`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#3-halftone-cinema-architectural
 
 ## Props Reference
 
@@ -337,6 +343,28 @@ Always specify the `decimals` prop on stats when dealing with floating-point met
 | `tag` | `string` | `undefined` | Status badge or delta indicator pill. |
 | `trend` | `string` | `undefined` | Percentage or trend delta string. |
 | `icon` | `React.ReactNode` | `undefined` | Optional Lucide icon or custom SVG graphic element. |
+
+## Works with other components
+
+- Place it under a [Hero](https://avaraui.com/docs/nextjs/hero) or a feature section as proof.
+- Follow with [Review Section](https://avaraui.com/docs/nextjs/reviews) or [CTA Section](https://avaraui.com/docs/nextjs/cta-section) to turn proof into action.
+- Use [Animated Number](https://avaraui.com/docs/nextjs/animated-number) when you need one standalone counting number.
+
+## Which counter design should I pick?
+
+Use `cyber-hud` for a terminal feel, `minimal-slash` for clean agency type with monospace labels, `halftone-cinema` for an architectural strip and `spotlight-gradient` for a cursor spotlight. All four are the one `counter-section` item.
+
+## When does the count-up run?
+
+When the section is about a quarter visible in the viewport. It is driven by an in-view check inside the block.
+
+## Why does my decimal number round?
+
+Set `decimals` on the stat. Without it, a value such as 2.4 counts up as a whole number.
+
+## Does it work in both light and dark mode?
+
+Yes. Every design reads your theme tokens and renders light in light mode and dark in dark mode.
 
 ---
 

@@ -1,305 +1,12 @@
 ---
 title: "Shadcn Video Player"
-description: "An embeddable, hardware-accelerated video hero for landing pages and high-conversion sections. Free shadcn/ui Video Player component for React and Tailwind CSS."
+description: "Four video players for landing pages and docs: a poster hero, a native player, Plyr and JW Player. Free shadcn/ui component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/video-player
 ---
 
 # Shadcn Video Player
 
-An embeddable, hardware-accelerated video hero for landing pages and high-conversion sections. Features a glassmorphism CTA, automatic dark/light mode responsiveness, and full keyboard accessibility.
-
-Four independent components live on this page, and each installs on its own:
-
-- **`VideoPlayer`** — the poster hero. `playbackMode` opens the video in a **modal**, swaps it **inline** into the card, or renders it **directly** on load; `source` puts either a YouTube embed or a native HTML5 `<video>` behind it. No player library.
-- **`NativePlayer`** — a plain `<video>` with Avara's own floating control bar: chapters, hover time, speed, captions, picture-in-picture and keyboard shortcuts. No player library.
-- **`PlyrPlayer`** — [Plyr](https://plyr.io) driving HTML5 files, YouTube and Vimeo behind one skinnable control bar.
-- **`JwPlayer`** — [JW Player](https://jwplayer.com) with colour skin presets, for teams already on JW's platform.
-
-Reach for the first unless you need adaptive streaming, DRM or a shared control bar across providers — it adds no player dependency at all. Looking for audio? The [Audio Player](https://avaraui.com/docs/nextjs/audio-player) has its own page.
-
-## YouTube & native video
-
-Click the CTA in any preview to start playback. In `modal` mode `Esc` closes the dialog and focus returns to the play button.
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/video-player.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/video-player
-```
-
-### Modal player
-
-The default. A full-width 4K nature preview, glass CTA button and a centered dialog player.
-
-- `playbackMode="modal"` opens the video in a centered dialog. `Esc` closes it, the page behind it stops scrolling, and focus returns to the play button.
-- `thumbnailUrl` is the preview background and `videoUrl` the embed that only loads once the modal opens.
-- `modalSize` sizes the dialog — md | lg | xl | full. `full` fills the viewport at 90vh.
-
-```tsx
-import { VideoPlayer } from "@/components/custom/blocks/VideoPlayerBlock";
-
-export default function HeroSection() {
-  return (
-    <VideoPlayer
-      badge="Nature 4K"
-      title="Wilderness Unbound"
-      subtitle="A cinematic journey through serene mountain vistas and ancient forests."
-      playButtonLabel="Watch Film"
-      videoUrl="https://www.youtube.com/embed/LXb3EKWsInQ"
-      thumbnailUrl="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg"
-    />
-  );
-}
-```
-
-### Inline player
-
-Same poster hero, but the player swaps into the card instead of opening an overlay.
-
-- `playbackMode="inline"` replaces the poster with the player in place. Nothing covers the page and body scrolling is untouched, so it is safe inside a scrolling column or a carousel slide.
-- The close button restores the poster — use it over `playbackMode="modal"` when the hero sits mid-page rather than above the fold.
-
-```tsx
-import { VideoPlayer } from "@/components/custom/blocks/VideoPlayerBlock";
-
-export default function InlineHero() {
-  return (
-    <VideoPlayer
-      playbackMode="inline"
-      badge="Nature 4K"
-      title="Wilderness Unbound"
-      subtitle="A cinematic journey through serene mountain vistas and ancient forests."
-      playButtonLabel="Watch Film"
-      videoUrl="https://www.youtube.com/embed/LXb3EKWsInQ"
-      thumbnailUrl="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg"
-    />
-  );
-}
-```
-
-### Direct embed
-
-No poster at all — the embed renders on load and keeps its own title chrome.
-
-- `playbackMode="direct"` drops the thumbnail and the CTA, so the embed is the whole component.
-- No copy is drawn over an embed: `source="youtube"` already renders YouTube's own title bar, and a second one stacked on it is duplicate chrome. `title` still reaches the iframe as its accessible name. The native player below gets the full treatment.
-- `autoPlay` is only read in this mode — the other two are click-initiated and always start playing. The native player mutes itself when it is set, because browsers block unmuted autoplay.
-
-```tsx
-import { VideoPlayer } from "@/components/custom/blocks/VideoPlayerBlock";
-
-export default function DirectEmbedHero() {
-  return (
-    <VideoPlayer
-      playbackMode="direct"
-      title="Wilderness Unbound"
-      videoUrl="https://www.youtube.com/embed/LXb3EKWsInQ"
-    />
-  );
-}
-```
-
-### Native HTML5 video
-
-A self-hosted mp4 with the browser's own controls — no embed, no third-party player.
-
-- `source="video"` renders a real `<video>` element instead of an iframe, so `videoUrl` is a media file and `thumbnailUrl` becomes its `poster`.
-- `videoType="video/mp4"` goes on the `<source>` so the browser can skip a codec it cannot play. `loop`, `muted` and `controls` pass straight through.
-- The title sits at the foot of the frame until you press play, then moves to a hover-only top bar the way YouTube does. Set `showOverlay={false}` for a bare player with no copy on it at all.
-
-```tsx
-import { VideoPlayer } from "@/components/custom/blocks/VideoPlayerBlock";
-
-export default function NativeVideoHero() {
-  return (
-    <VideoPlayer
-      source="video"
-      videoType="video/mp4"
-      playbackMode="direct"
-      title="View From A Blue Moon"
-      subtitle="A plain video element with the browser's own controls"
-      videoUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
-      thumbnailUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
-    />
-  );
-}
-```
-
-### Native video in a modal
-
-The same file behind the poster hero, opening ultrawide at full viewport size.
-
-- `source="video"` works in every playback mode — the reveal and the player are independent choices.
-- `onPlay` and `onClose` fire on open and dismiss, which is where analytics goes.
-
-```tsx
-import { VideoPlayer } from "@/components/custom/blocks/VideoPlayerBlock";
-
-const track = (event: string) => console.log(event);
-
-export default function NativeModalHero() {
-  return (
-    <VideoPlayer
-      source="video"
-      videoType="video/mp4"
-      modalSize="full"
-      aspectRatio="21/9"
-      badge="Native HTML5"
-      title="View From A Blue Moon"
-      subtitle="A plain video element with the browser's own controls"
-      playButtonLabel="Play Trailer"
-      videoUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
-      thumbnailUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
-      onPlay={() => track("hero_video_opened")}
-      onClose={() => track("hero_video_closed")}
-    />
-  );
-}
-```
-
-## Plyr player
-
-[Plyr](https://plyr.io) puts one accessible control bar in front of HTML5 files, YouTube and Vimeo, so all three look and behave identically. It installs the `plyr` package and is imported dynamically inside an effect, which keeps the component server-renderable.
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/video-player-plyr.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/video-player-plyr
-```
-
-### Plyr — HTML5
-
-A self-hosted mp4 behind Plyr's control bar, skinned with a single CSS variable.
-
-- `provider="html5"` plays `src` as a media file. `srcType` goes on the `<source>` and `posterUrl` on the `<video>`.
-- `accentColor` sets Plyr's `--plyr-color-main`, which is what actually colours the control bar, the progress fill and the focus ring.
-
-```tsx
-import { PlyrPlayer } from "@/components/custom/blocks/VideoPlayerPlyrBlock";
-
-export default function PlyrHero() {
-  return (
-    <PlyrPlayer
-      provider="html5"
-      mediaType="video"
-      aspectRatio="16/9"
-      enableGlow={true}
-      showOverlay={true}
-      accentColor="var(--theme-color, var(--primary))"
-      src="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
-      srcType="video/mp4"
-      posterUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
-      title="View From A Blue Moon"
-      subtitle="A native mp4 behind Plyr's control bar"
-    />
-  );
-}
-```
-
-### Plyr — YouTube
-
-A YouTube embed wearing exactly the same controls as the file above.
-
-- `provider="youtube"` accepts a watch URL or a bare video id — `src` is normalised to the embed id either way. `vimeo` works the same.
-- `controls` takes Plyr's control-name array in bar order, so you can drop settings, captions or the volume slider.
-
-```tsx
-import { PlyrPlayer } from "@/components/custom/blocks/VideoPlayerPlyrBlock";
-
-export default function PlyrYouTubeHero() {
-  return (
-    <PlyrPlayer
-      provider="youtube"
-      mediaType="video"
-      aspectRatio="16/9"
-      enableGlow={true}
-      showOverlay={true}
-      accentColor="var(--theme-color, var(--primary))"
-      src="LXb3EKWsInQ"
-      title="Wilderness Unbound"
-      subtitle="The same control bar, in front of YouTube"
-    />
-  );
-}
-```
-
-## Native player
-
-`NativePlayer` is the house-styled player for a self-hosted file. The control bar floats on the frame, blurs away while the video plays untouched and returns on pointer, focus or pause. The timeline thickens on hover, shows the time (and chapter) under the pointer, and splits into segments at each chapter. No player library is installed.
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/video-player-native.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/video-player-native
-```
-
-### Native player
-
-A self-hosted mp4 with chapters, a speed menu, picture-in-picture and keyboard shortcuts.
-
-- `chapters` takes `{ time, title }` objects. The timeline splits at each start time and the hover tooltip names the section.
-- `tracks` takes WebVTT files (`src`, `srcLang`, `label`) and adds a captions button. The file must be served with CORS headers.
-
-```tsx
-import { NativePlayer } from "@/components/custom/blocks/VideoPlayerNativeBlock";
-
-export default function NativeHero() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-        <NativePlayer
-          aspectRatio="16/9"
-          skipSeconds={10}
-          loop={false}
-          muted={false}
-          autoPlay={false}
-          src="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
-          srcType="video/mp4"
-          posterUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
-          title="View From A Blue Moon"
-          subtitle="Trailer"
-          chapters={[
-            { time: 0, title: "Opening" },
-            { time: 20, title: "The ride" },
-            { time: 45, title: "Finale" },
-          ]}
-        />
-      </div>
-    </div>
-  );
-}
-```
-
-## JW Player
-
-[JW Player](https://jwplayer.com) is a licensed, remotely hosted library rather than an npm package, so `JwPlayer` loads it from a `libraryUrl` you supply and falls back to a native `<video>` if it is unavailable. The previews below run on JW's public documentation library — see the setup note under Installation before shipping.
+Four video players for landing pages and docs: a poster hero, a native player, Plyr and JW Player.
 
 ## Installation
 
@@ -391,7 +98,7 @@ export default function BrandedJwHero() {
 }
 ```
 
-### JW Player setup
+## JW Player setup
 
 `JwPlayer` has no npm dependency: JW ships a licensed library from its own CDN, and the component loads it at runtime.
 
@@ -400,6 +107,17 @@ export default function BrandedJwHero() {
 3. Leave `libraryUrl` unset only while evaluating. The default is JW's public documentation library, which carries JW's branding and can be rotated or rate-limited without notice.
 
 If the library fails to load, the component renders a native `<video>` with the poster and a visible warning rather than a black box — so a licence problem degrades instead of breaking the page.
+
+## Which player should I use?
+
+Each of the four components installs on its own:
+
+- **`VideoPlayer`** — the poster hero. `playbackMode` opens the video in a **modal**, swaps it **inline** into the card, or renders it **directly** on load; `source` puts either a YouTube embed or a native HTML5 `<video>` behind it. No player library.
+- **`NativePlayer`** — a plain `<video>` with Avara's own floating control bar: chapters, hover time, speed, captions, picture-in-picture and keyboard shortcuts. No player library.
+- **`PlyrPlayer`** — [Plyr](https://plyr.io) driving HTML5 files, YouTube and Vimeo behind one skinnable control bar.
+- **`JwPlayer`** — [JW Player](https://jwplayer.com) with colour skin presets, for teams already on JW's platform.
+
+Reach for the first unless you need adaptive streaming, DRM or a shared control bar across providers — it adds no player dependency at all. Looking for audio? The [Audio Player](https://avaraui.com/docs/nextjs/audio-player) has its own page.
 
 ## About Shadcn Video Player
 
@@ -456,7 +174,7 @@ All 5 options as live previews: https://avaraui.com/view/video-player
    - Install: `npx shadcn@latest add @avara-ui/video-player`
    - Set these props: `{"playbackMode":"inline"}`
    - Docs: https://avaraui.com/docs/nextjs/video-player#inline-player
-3. **Native player with Avara controls** (`native`): A plain video element with a floating control bar: chapter timeline, hover time, speed, captions, picture-in-picture and keyboard shortcuts.
+3. **Native player with Avara controls** (`native`): A plain video element with a floating bar: chapters, speed, captions, picture-in-picture and shortcuts.
    - Live: https://avaraui.com/view/video-player/native
    - Best for: a self-hosted file that should look like the rest of the product, with no player library
    - Avoid if: the video lives on YouTube or Vimeo (use the embed player or Plyr)

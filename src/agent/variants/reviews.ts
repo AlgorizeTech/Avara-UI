@@ -1,15 +1,16 @@
 import type { PageVariants } from "./types";
 
 /**
- * Reviews: 5 looks of one registry item (`reviews`), chosen with the `variant`
- * prop. Claims come from src/app/docs/[framework]/reviews/page.mdx.
+ * Reviews: 5 looks, each its own registry item (`reviews-switcher`,
+ * `reviews-loom`, `reviews-marquee`, `reviews-stacked`, `reviews-logo-carousel`).
+ * The old `reviews` item is a deprecated wrapper that installs all five. Claims come from src/app/docs/[framework]/reviews/page.mdx.
  */
 export const reviews: PageVariants = {
   slug: "reviews",
   intro:
     "A testimonials section. Five designs: an interactive spotlight card with thumbnail switching and video play modal, an envelope that opens to a letter, rolling stacked cards, a logo-tab carousel with a quote card, and a wall of vertical marquee columns.",
   gotchas: [
-    "All five are looks of the one `reviews` item: install it once and set `variant` from the index.",
+    "Each look is its own item with its own component (`ReviewsSwitcher`, `ReviewsLoom`, `ReviewsMarquee`, `ReviewsStacked`, `ReviewsLogoCarousel`, each in `<Name>Block`): install only the one the user picks. The old `reviews` item and its `variant` prop still work but install all five.",
   ],
   variants: [
     {
@@ -20,11 +21,10 @@ export const reviews: PageVariants = {
       bestFor: ["spotlight video or high-profile client testimonials that visitors click to explore"],
       avoidIf: ["you have text-only reviews without photos"],
       traits: ["spotlight card", "thumbnail row", "dynamic quote switcher", "play modal"],
-      item: "reviews",
+      item: "reviews-switcher",
       demo: "reviews",
       example: "Interactive Testimonial Switcher",
       props: { variant: "interactive-testimonial-switcher" },
-      setProps: { variant: "interactive-testimonial-switcher" },
     },
     {
       id: "testimonial-loom",
@@ -34,11 +34,10 @@ export const reviews: PageVariants = {
       bestFor: ["a few strong, personal testimonials that deserve a moment each"],
       avoidIf: ["you have many short reviews to show at once"],
       traits: ["3D envelope flap", "letter card", "rubber postmark", "carousel"],
-      item: "reviews",
+      item: "reviews-loom",
       demo: "reviews",
       example: "Testimonial Loom Pro (Envelope Carousel)",
       props: { variant: "testimonial-loom" },
-      setProps: { variant: "testimonial-loom" },
     },
     {
       id: "stacked-carousel",
@@ -48,11 +47,10 @@ export const reviews: PageVariants = {
       bestFor: ["testimonials that come with a portrait of the person"],
       avoidIf: ["you have no portraits or photos of reviewers"],
       traits: ["3 stacked portrait cards", "rolling rotation", "arrow navigation"],
-      item: "reviews",
+      item: "reviews-stacked",
       demo: "reviews",
       example: "3D Stacked Cards Carousel with Rolling Motion & Arrows",
       props: { variant: "stacked-carousel" },
-      setProps: { variant: "stacked-carousel" },
     },
     {
       id: "logo-carousel",
@@ -62,11 +60,10 @@ export const reviews: PageVariants = {
       bestFor: ["B2B proof: quotes from named companies, led by their logos"],
       avoidIf: ["your reviewers are individuals with no company logos"],
       traits: ["company logo tabs", "split quote card", "author portrait"],
-      item: "reviews",
+      item: "reviews-logo-carousel",
       demo: "reviews",
       example: "Interactive Brand Logo Carousel",
       props: { variant: "logo-carousel" },
-      setProps: { variant: "logo-carousel" },
     },
     {
       id: "up-down-marquee",
@@ -76,11 +73,10 @@ export const reviews: PageVariants = {
       bestFor: ["a wall of many short reviews that shows volume"],
       avoidIf: ["you have only a few reviews", "you want visitors to read each one at their own pace"],
       traits: ["4 infinite columns", "alternating directions", "pauses on hover"],
-      item: "reviews",
+      item: "reviews-marquee",
       demo: "reviews",
       example: "UpDown Vertical Marquee",
       props: { variant: "up-down-vertical-marquee" },
-      setProps: { variant: "up-down-vertical-marquee" },
     },
   ],
 };

@@ -250,7 +250,7 @@ export default function SocialButtonDemo() {
 export const usageShardsPanel = `"use client";
 
 import { useState } from "react";
-import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button";
+import ShardsControl, { type ShardsEffectMode } from "@/components/custom/blocks/ShardsControlBlock";
 
 const EFFECT_MODES: Record<string, ShardsEffectMode> = {
   "One time": "once",
@@ -264,8 +264,7 @@ export default function ControlButtonsDemo() {
     <div className="mx-auto w-full max-w-6xl">
     <div className="grid grid-cols-1 gap-3.5 pb-80 font-sans sm:grid-cols-2 lg:grid-cols-5 xl:gap-4">
       {/* 0. Effect mode picker: one-time plays or continuous loops */}
-      <Button
-        variant="shards-control"
+      <ShardsControl
         controlType="select"
         label="Animation"
         value="One time"
@@ -275,8 +274,7 @@ export default function ControlButtonsDemo() {
       />
 
       {/* 1. Color Picker Button - shimmer on every pick, tinted with the colour */}
-      <Button
-        variant="shards-control"
+      <ShardsControl
         controlType="color"
         label="Shards"
         colorHex="#a855f7"
@@ -285,8 +283,7 @@ export default function ControlButtonsDemo() {
       />
 
       {/* 2. Dropdown Select Button - beams orbit the edge on a new pick */}
-      <Button
-        variant="shards-control"
+      <ShardsControl
         controlType="select"
         label="Placement"
         value="Full"
@@ -296,8 +293,7 @@ export default function ControlButtonsDemo() {
       />
 
       {/* 3. Range Slider Button - sparkles when dragged to full */}
-      <Button
-        variant="shards-control"
+      <ShardsControl
         controlType="slider"
         label="Scale"
         value={1}
@@ -309,8 +305,7 @@ export default function ControlButtonsDemo() {
       />
 
       {/* 4. Toggle Switch Button - beacon pings when switched on */}
-      <Button
-        variant="shards-control"
+      <ShardsControl
         controlType="toggle"
         label="Hold to Gather"
         checked={true}
@@ -379,6 +374,109 @@ export default function AuthAndGlassButtonsDemo() {
   );
 }`;
 
+export const usageSlideButton = `import SlideButton from "@/components/custom/blocks/SlideButtonBlock";
+import {
+  ArrowRightIcon,
+  DownloadIcon,
+  MailIcon,
+  SettingsIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function SlideButtonDemo() {
+  return (
+    <div className="mx-auto w-full max-w-4xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <SlideButton effect="icon" iconRight={<ArrowRightIcon animated={false} />}>
+          Sliding Icon
+        </SlideButton>
+        <SlideButton effect="icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
+          Looping Icon
+        </SlideButton>
+        <SlideButton effect="bg" iconRight={<DownloadIcon />}>
+          Background Wipe
+        </SlideButton>
+        <SlideButton effect="bg-top" iconLeft={<MailIcon />}>
+          Slide Top
+        </SlideButton>
+        <SlideButton effect="bg-bottom" iconRight={<ArrowRightIcon />}>
+          Slide Bottom
+        </SlideButton>
+        <SlideButton effect="bg-right" iconLeft={<SettingsIcon />}>
+          Slide Right
+        </SlideButton>
+        <SlideButton effect="text-bounce">Spring Bounce</SlideButton>
+        <SlideButton effect="text" iconRight={<ArrowRightIcon animated={false} />}>
+          Upward Roll
+        </SlideButton>
+        <SlideButton effect="text-down" iconLeft={<MailIcon animated={false} />}>
+          Downward Roll
+        </SlideButton>
+      </div>
+    </div>
+  );
+}`;
+
+export const usageIconButton = `import IconButton from "@/components/custom/blocks/IconButtonBlock";
+import {
+  ArrowRightIcon,
+  SettingsIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function IconButtonDemo() {
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <IconButton effect="expand" iconLeft={<ArrowRightIcon animated={false} />}>
+          Radial Expand
+        </IconButton>
+        <IconButton effect="rotate" iconLeft={<SettingsIcon animated={false} />}>
+          Icon Rotate
+        </IconButton>
+        <IconButton effect="bounce" iconRight={<ArrowRightIcon animated={false} />}>
+          Icon Bounce
+        </IconButton>
+        <IconButton effect="spin" iconLeft={<SettingsIcon animated={false} />}>
+          Icon Spin
+        </IconButton>
+      </div>
+    </div>
+  );
+}`;
+
+export const usageAnimatedBorderButton = `import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  DownloadIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function AnimatedBorderButtonDemo() {
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <AnimatedBorderButton effect="spin-border" iconRight={<ArrowRightIcon />}>
+          Spinning Border
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-beam" iconRight={<DownloadIcon />}>
+          Border Beam
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-chase" iconRight={<ArrowRightIcon />}>
+          Border Chase
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="laser-border" iconRight={<ArrowRightIcon />}>
+          Laser Border
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-expand" iconRight={<CheckIcon />}>
+          Border Expand
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="radar-ping" iconRight={<DownloadIcon />}>
+          Radar Ping
+        </AnimatedBorderButton>
+      </div>
+    </div>
+  );
+}`;
+
 <ExampleShowcase
   minHeight={260}
   headingLevel={2}
@@ -393,19 +491,6 @@ export default function AuthAndGlassButtonsDemo() {
       propNotes: [{ lead: "Feature", prop: "variant", value: '"outline"', effect: "renders a continuous spinning conic-gradient glowing line with solid white/black bg and hover theme fill." }],
       props: { layout: "basic" },
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/Button.tsx"),
-    },
-    {
-      title: "Parameter Control Panel Tiles",
-      ground: "stone",
-      description: "White pill tiles with a soft shadow for parameter panels: colour pickers, selects, sliders and toggles.",
-      propNotes: [
-        { lead: "Shards Control", prop: "variant", value: '"shards-control"', effect: "renders a white, shadowed control tile supporting `controlType='color' | 'select' | 'slider' | 'toggle'`." },
-        { lead: "Effect", prop: "effect", value: '"sparkle" | "orbit" | "beacon" | "shimmer"', effect: "plays when the tile lands on something: a slider reaching full, a toggle switching on, or a new select / colour pick. Any tile can take any effect; the colour tile tints its effect with the picked colour." },
-        { lead: "Mode", prop: "effectMode", value: '"once" | "continuous"', effect: "`once` plays a single time per landing; `continuous` loops while the tile stays active and fades out when it no longer is. Override when it counts as active with `effectActive`. Skipped under `prefers-reduced-motion`." },
-      ],
-      props: { layout: "shards-panel" },
-      usage: usageShardsPanel,
       code: extractCode("src/components/custom/blocks/Button.tsx"),
     },
     {
@@ -458,6 +543,96 @@ export default function AuthAndGlassButtonsDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="shards-control" usage="below" />}
+  examples={[
+    {
+      title: "Parameter Control Panel Tiles",
+      ground: "stone",
+      description: "White pill tiles with a soft shadow for parameter panels: colour pickers, selects, sliders and toggles.",
+      propNotes: [
+        { lead: "Control type", prop: "controlType", value: '"color" | "select" | "slider" | "toggle"', effect: "a white, shadowed tile for a colour picker, a dropdown, a range slider or a switch." },
+        { lead: "Effect", prop: "effect", value: '"sparkle" | "orbit" | "beacon" | "shimmer"', effect: "plays when the tile lands on something: a slider reaching full, a toggle switching on, or a new select / colour pick. Any tile can take any effect; the colour tile tints its effect with the picked colour." },
+        { lead: "Mode", prop: "effectMode", value: '"once" | "continuous"', effect: "`once` plays a single time per landing; `continuous` loops while the tile stays active and fades out when it no longer is. Override when it counts as active with `effectActive`. Skipped under `prefers-reduced-motion`." },
+      ],
+      props: { layout: "shards-panel" },
+      usage: usageShardsPanel,
+      code: extractCode("src/components/custom/blocks/ShardsControlBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="slide-button" usage="below" />}
+  examples={[
+    {
+      title: "Slide Button: icon, background and text",
+      ground: "stone",
+      description: "One button, nine slides: the icon, a background wipe from any side, or the label.",
+      propNotes: [
+        { lead: "Effect", prop: "effect", value: '"icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"', effect: "picks what slides on hover; `icon-loop` keeps moving on its own and holds still under `prefers-reduced-motion`." },
+      ],
+      props: { layout: "slide-button" },
+      usage: usageSlideButton,
+      code: extractCode("src/components/custom/blocks/SlideButtonBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="icon-button" usage="below" />}
+  examples={[
+    {
+      title: "Icon Button: expand, rotate, bounce and spin",
+      ground: "stone",
+      description: "One button, four icon motions on hover.",
+      propNotes: [
+        { lead: "Effect", prop: "effect", value: "\"expand\" | \"rotate\" | \"bounce\" | \"spin\"", effect: "\"expand\" fills the whole button from the icon's centre; the others rotate, bounce or spin the icon." },
+      ],
+      props: { layout: "icon-button" },
+      usage: usageIconButton,
+      code: extractCode("src/components/custom/blocks/IconButtonBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="animated-border-button" usage="below" />}
+  examples={[
+    {
+      title: "Animated Border Button: six border effects",
+      ground: "stone",
+      description: "One button, six borders: a spinning beam, a travelling beam, a chasing light, a laser line, an expanding ring and a radar ping.",
+      propNotes: [
+        { lead: "Effect", prop: "effect", value: "\"spin-border\" | \"border-beam\" | \"border-chase\" | \"laser-border\" | \"border-expand\" | \"radar-ping\"", effect: "picks the border animation; \"spin-border\" is the default look of `Button` itself." },
+      ],
+      props: { layout: "animated-border" },
+      usage: usageAnimatedBorderButton,
+      code: extractCode("src/components/custom/blocks/AnimatedBorderButtonBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Button
 
 **What it is.** A versatile `Button` component with 20+ visual and motion variants — including a 4-side conic-gradient glowing outline, 3D raised press, sliding icons, vertical text roll, `shards-control` parameter tiles, and auth/glass surfaces. Every button is a pill and is black and white by default.
@@ -494,11 +669,16 @@ export default function AuthAndGlassButtonsDemo() {
 
 - Default export: `import Button from "@/components/custom/blocks/Button"`
 - Pass `loading` for the built-in spinner and disabled state; omit `children` and pass `iconLeft` for an icon-only square button
-- `shards-control` tiles accept `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`
+- `shards-control` is its own item: `import ShardsControl from "@/components/custom/blocks/ShardsControlBlock"`, with `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`. `<Button variant="shards-control">` still works but is deprecated.
+- `slide-button` is its own item: `import SlideButton from "@/components/custom/blocks/SlideButtonBlock"`, with `effect="icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"`. `<Button variant="slide-icon">` and the other `slide-*` values still work but are deprecated.
+- `icon-button` is its own item: `import IconButton from "@/components/custom/blocks/IconButtonBlock"`, with `effect=\"expand\" | \"rotate\" | \"bounce\" | \"spin\"`. `<Button variant="expand-icon">`, `"icon-rotate"`, `"icon-bounce"` and `"icon-spin"` still work but are deprecated.
+- `animated-border-button` is its own item: `import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock"`, with `effect=\"spin-border\" | \"border-beam\" | \"border-chase\" | \"laser-border\" | \"border-expand\" | \"radar-ping\"`. `<Button variant="outline">`, `"spin-border"`, `"border-beam"`, `"border-chase"`, `"laser-border"`, `"border-expand"` and `"radar-ping"` still work but are deprecated.
 
 </AgentBrief>
 
 ## Props Reference
+
+### Button
 
 <div className="overflow-x-auto">
   <table>
@@ -522,72 +702,6 @@ export default function AuthAndGlassButtonsDemo() {
           <code>"outline"</code>
         </td>
         <td>Choose between 4-side border glow, sliding/looping icon, vertical text roll, raised 3D press, parameter control tiles, Auth &amp; Glass surfaces (<code>"auth-social"</code>, <code>"glass-social"</code>, <code>"liquid-glass-primary"</code>, <code>"liquid-glass-social"</code>, <code>"scenic-primary"</code>, <code>"scenic-secondary"</code>, <code>"scenic-option"</code>, <code>"ribbon-primary"</code>, <code>"ribbon-social"</code>).</td>
-      </tr>
-      <tr>
-        <td>
-          <code>controlType</code>
-        </td>
-        <td>
-          <code>"color" | "select" | "slider" | "toggle"</code>
-        </td>
-        <td>
-          <code>"select"</code>
-        </td>
-        <td>Input type for <code>variant="shards-control"</code> (color picker, select dropdown, range slider, or toggle switch).</td>
-      </tr>
-      <tr>
-        <td>
-          <code>label</code> · <code>value</code> · <code>options</code>
-        </td>
-        <td>
-          <code>string | number | string[]</code>
-        </td>
-        <td>
-          <code>—</code>
-        </td>
-        <td>Label title, active value, and option choices for control tiles.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>effect</code>
-        </td>
-        <td>
-          <code>"none" | "sparkle" | "orbit" | "beacon" | "shimmer"</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Effect a control tile plays when a slider reaches full, a toggle switches on, or a select / colour pick changes. <code>sparkle</code> is a floor glow with twinkling specks, <code>orbit</code> runs two beams around the edge, <code>beacon</code> pings rings outward, <code>shimmer</code> wipes a bright band across. Unset keeps the built-in feedback (slider beacon at full, colour burst); <code>"none"</code> turns all of it off.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>effectMode</code>
-        </td>
-        <td>
-          <code>"once" | "continuous"</code>
-        </td>
-        <td>
-          <code>"once"</code>
-        </td>
-        <td>
-          <code>once</code> plays a single time per change; <code>continuous</code> loops while the tile is active.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>effectActive</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>—</code>
-        </td>
-        <td>
-          Forces a <code>continuous</code> effect on or off. By default it runs while the slider is full, the toggle is on, or once a select / colour tile has been picked.
-        </td>
       </tr>
       <tr>
         <td>
@@ -658,6 +772,224 @@ export default function AuthAndGlassButtonsDemo() {
 </div>
 
 
+### ShardsControl
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>controlType</code>
+        </td>
+        <td>
+          <code>"color" | "select" | "slider" | "toggle"</code>
+        </td>
+        <td>
+          <code>"select"</code>
+        </td>
+        <td>Which control the tile is: a colour picker, a select dropdown, a range slider or a toggle switch.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>label</code> · <code>value</code> · <code>options</code>
+        </td>
+        <td>
+          <code>string | number | string[]</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Label title, active value and option choices of the tile.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"none" | "sparkle" | "orbit" | "beacon" | "shimmer"</code>
+        </td>
+        <td>
+          <code>undefined</code>
+        </td>
+        <td>
+          Effect a control tile plays when a slider reaches full, a toggle switches on, or a select / colour pick changes. <code>sparkle</code> is a floor glow with twinkling specks, <code>orbit</code> runs two beams around the edge, <code>beacon</code> pings rings outward, <code>shimmer</code> wipes a bright band across. Unset keeps the built-in feedback (slider beacon at full, colour burst); <code>"none"</code> turns all of it off.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>effectMode</code>
+        </td>
+        <td>
+          <code>"once" | "continuous"</code>
+        </td>
+        <td>
+          <code>"once"</code>
+        </td>
+        <td>
+          <code>once</code> plays a single time per change; <code>continuous</code> loops while the tile is active.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>effectActive</code>
+        </td>
+        <td>
+          <code>boolean</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>
+          Forces a <code>continuous</code> effect on or off. By default it runs while the slider is full, the toggle is on, or once a select / colour tile has been picked.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>checked</code> · <code>colorHex</code> · <code>min</code> · <code>max</code> · <code>step</code>
+        </td>
+        <td>
+          <code>boolean | string | number</code>
+        </td>
+        <td>
+          <code>false</code> · <code>"#896abd"</code> · <code>0</code> · <code>10</code> · <code>0.1</code>
+        </td>
+        <td>The toggle state, the picker colour and the slider range. Report changes with <code>onCheckedChange</code>, <code>onColorChange</code> and <code>onValueChange</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### SlideButton
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"</code>
+        </td>
+        <td>
+          <code>"icon"</code>
+        </td>
+        <td>What slides on hover: the icon, a background fill from one side, or the label.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>size · loading · iconLeft · iconRight · color</code>
+        </td>
+        <td>
+          <code>as on Button</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Work exactly as they do on <code>Button</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### IconButton
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"expand" | "rotate" | "bounce" | "spin"</code>
+        </td>
+        <td>
+          <code>"expand"</code>
+        </td>
+        <td>What the icon does on hover: fill the button from its centre, rotate, bounce or spin.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>size · loading · iconLeft · iconRight · color</code>
+        </td>
+        <td>
+          <code>as on Button</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Work exactly as they do on <code>Button</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### AnimatedBorderButton
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"spin-border" | "border-beam" | "border-chase" | "laser-border" | "border-expand" | "radar-ping"</code>
+        </td>
+        <td>
+          <code>"spin-border"</code>
+        </td>
+        <td>The border animation: a spinning conic beam, a travelling beam, a chasing light, a laser line, an expanding ring or a radar ping.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>size · loading · iconLeft · iconRight · color</code>
+        </td>
+        <td>
+          <code>as on Button</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Work exactly as they do on <code>Button</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair `Button` as the trigger inside <DocLink to="dialog">Dialog</DocLink>, <DocLink to="popover">Popover</DocLink>, or <DocLink to="drawer">Drawer</DocLink>.
@@ -669,7 +1001,19 @@ Pass your icon via `iconLeft` (or `iconRight`) and omit `children`. When no text
 
 ## How do the shards-control parameter tiles work?
 
-Set `variant="shards-control"` along with `controlType` (`"color"`, `"select"`, `"slider"`, or `"toggle"`). You can attach an interactive completion animation with `effect` (`"sparkle"`, `"orbit"`, `"beacon"`, or `"shimmer"`) and control whether it plays once or loops via `effectMode`.
+Install `shards-control` and render `<ShardsControl />` with a `controlType` (`"color"`, `"select"`, `"slider"`, or `"toggle"`). You can attach an interactive completion animation with `effect` (`"sparkle"`, `"orbit"`, `"beacon"`, or `"shimmer"`) and control whether it plays once or loops via `effectMode`.
+
+## How do I choose what a SlideButton slides?
+
+Install `slide-button` and set `effect`: `icon` and `icon-loop` move the icon, `bg`, `bg-top`, `bg-bottom` and `bg-right` wipe the background in from a side, and `text`, `text-down` and `text-bounce` roll the label. Each effect keeps its own hover motion; `icon-loop` runs without hover and holds still under reduced motion.
+
+## How do I pick the icon motion on an IconButton?
+
+Install `icon-button` and set `effect`: `expand` grows a circle from the icon until it fills the button, `rotate` turns the icon, `bounce` hops it and `spin` loops a full turn. Pass the icon with `iconLeft` or `iconRight`.
+
+## How do I pick the border animation?
+
+Install `animated-border-button` and set `effect`: `spin-border` turns a conic beam under the frame, `border-beam` sends a light around it, `laser-border` and `border-chase` draw a travelling line, `border-expand` grows a ring on hover and `radar-ping` pulses outward. All of them sit on the same white pill.
 
 ## Does Button respect reduced-motion preferences?
 

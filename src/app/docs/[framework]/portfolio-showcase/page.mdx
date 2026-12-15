@@ -1,7 +1,7 @@
 import { docsPageMetadata } from "@/lib/docs-metadata";
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
 
 export const metadata = docsPageMetadata("portfolio-showcase", {
   title: "Portfolio Showcase",
@@ -10,7 +10,7 @@ export const metadata = docsPageMetadata("portfolio-showcase", {
 
 # Portfolio Showcase
 
-An infinite, draggable masonry canvas for creative agencies, design studios and freelance portfolios. It wraps endlessly in every direction, drifts on its own as a camera glides from card to card, and opens a project modal when a card is clicked.
+An endless, draggable masonry canvas for portfolios, with a project modal.
 
 export const usageMasonryPortfolio = `"use client";
 
@@ -205,24 +205,36 @@ export default function PortfolioShowcaseExample() {
   ]}
 />
 
-## Features
 
-Discover the key capabilities that make Portfolio Showcase the ultimate display engine for creative work.
+## About Shadcn Portfolio Showcase
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="2D Infinite Canvas">
-    <p>Cards seamlessly wrap around all 4 screen boundaries with zero stutter or boundaries, creating an uninterrupted endless browsing experience.</p>
-  </InfoCard>
-  <InfoCard title="Inertial Momentum Physics">
-    <p>Natural kinetic friction and velocity tracking respond to mouse flings and touch swipes, smoothly decelerating like a physical surface.</p>
-  </InfoCard>
-  <InfoCard title="Organic Masonry Stagger">
-    <p>Configurable column offsets produce an asymmetric waterfall composition that highlights projects without rigid row constraints.</p>
-  </InfoCard>
-  <InfoCard title="Rich Project Inspection Modal">
-    <p>Clicking any work card pops open an accessible, responsive presentation dialog with client specs, deliverables, and live project triggers.</p>
-  </InfoCard>
-</div>
+**What it is.** An infinite masonry canvas for design studios, agencies and freelancers. Cards wrap around in every direction, it drifts on its own as a camera glides from card to card, and clicking a card opens a project modal with client, year, tags and specs. `variant` chooses `masonry-portfolio` or `fullscreen`.
+
+**How it is built.** Plain React and CSS with theme tokens, built with the library's Button and Modal, and no animation library. Dragging has momentum, so mouse flings and touch swipes decelerate like a physical surface. Self-driven drift is skipped under `prefers-reduced-motion`.
+
+**When to use it.** Use it as the work section of a portfolio, where browsing should feel like exploring a wall. Pass `items` as `PortfolioItem[]` and tune `columns`, `gap` and `zoom`.
+
+## For AI agents
+
+<AgentBrief name="portfolio-showcase">
+
+**When to use**
+
+- A creative portfolio or agency work section with many projects
+- A browsable image canvas that opens a detail dialog per project
+
+**When not to use**
+
+- A simple image grid: use <DocLink to="masonry-grid">Masonry Grid</DocLink>
+- A single gallery lightbox: use <DocLink to="image-viewer">Image Viewer</DocLink>
+
+**Agent notes**
+
+- Import `{ PortfolioShowcase }` from `@/components/custom/blocks/PortfolioShowcaseBlock`. It is one registry item; pick the look with `variant`.
+- `items` takes `PortfolioItem[]` (`title` and `image` required). Without it the block uses `DEFAULT_PORTFOLIO_ITEMS`, so replace them.
+- `drift` and `draggable` turn the camera and dragging on or off; `order` is `"serial"` or `"shuffle"`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -325,4 +337,27 @@ Discover the key capabilities that make Portfolio Showcase the ultimate display 
   </table>
 </div>
 
+## Works with other components
+
+- Pair with <DocLink to="masonry-grid">Masonry Grid</DocLink> when you want a static grid instead of an endless canvas.
+- The project dialog is <DocLink to="modal">Modal</DocLink>.
+- Follow it with <DocLink to="cta-section">CTA Section</DocLink> to turn browsing into an enquiry.
+
+## Can I turn off the automatic drift?
+
+Yes. Set `drift={false}`. It is also skipped under `prefers-reduced-motion`.
+
+## Can visitors drag the canvas?
+
+Yes. `draggable` is on by default, and the motion keeps a little momentum after a mouse fling or a touch swipe.
+
+## What does the project dialog show?
+
+The item's `title`, `category`, `client`, `year`, `description`, `tags`, `specs` and an `href` link, when you provide them.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
+
 <DocsJsonLd slug="portfolio-showcase" />
+<FaqJsonLd slug="portfolio-showcase" />

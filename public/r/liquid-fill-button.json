@@ -3,7 +3,7 @@
   "name": "liquid-fill-button",
   "title": "Liquid Fill Button",
   "author": "AlgorizeTech",
-  "description": "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+  "description": "Ask the user to pick one of 11 action buttons variants: https://avaraui.com/view/action-buttons. This is the Liquid fill button. Skip the question if the user already named one. A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-liquid-fill.json",

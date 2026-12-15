@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("profile-page");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Profile Page
 
-A person as a page: an aurora backdrop, frosted panels in four shapes, and a 24-hour dial that shows when they are at work, live, in their own time zone.
-
-The page is built from primitives. `ProfilePage` is the backdrop and a 12-column grid; `GlassPanel`, from <DocLink to="glass-panel">Glass Panel</DocLink>, which installs alongside, takes a `shape` that encodes hierarchy (`slab`, `tile`, `disc` or `capsule`); `WorkdayDial` is the one element that moves, driven by the `useLocalTime` hook. The example also uses a <DocLink to="verify-badge">Verify Badge</DocLink> beside the name and a row of <DocLink to="social-links">Social Links</DocLink> under the contact details.
-
-<AgentVariants slug="profile-page" />
+A person as a page: frosted panels over an aurora backdrop, in three surface styles.
 
 export const usagePage = `"use client";
 
@@ -1088,55 +1085,36 @@ export default function ProfileExample() {
   ]}
 />
 
-## Building your own
 
-The page above is a composition, not a component with forty props. Start from three panels and add what your data has.
+## About Shadcn Profile Page
 
-```tsx
-import { GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-import { ProfilePage, WorkdayDial } from "@/components/custom/blocks/ProfilePageBlock";
+**What it is.** A profile page built from primitives: `ProfilePage` is the aurora backdrop and a 12-column grid, `GlassPanel` takes a `shape` (`slab`, `tile`, `disc` or `capsule`) that encodes hierarchy, and `WorkdayDial` is a 24-hour ring showing when the person is at work, live, in their own time zone. The surface comes in three styles: `glass`, `solid` and `liquid-glass`.
 
-export default function Minimal() {
-  return (
-    <ProfilePage className="rounded-[36px]" aurora={["#f9a8d4", "#a5b4fc", "#fde68a"]}>
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h1 className="text-3xl font-semibold tracking-tight">Farah Haque</h1>
-        <p className="mt-2 text-foreground/60">UI engineer at Brightmoor</p>
-      </GlassPanel>
+**How it is built.** Plain React and CSS with theme tokens, composed from <DocLink to="glass-panel">Glass Panel</DocLink>, <DocLink to="verify-badge">Verify Badge</DocLink> and <DocLink to="social-links">Social Links</DocLink>, which install with it. The dial's time comes from `Intl.DateTimeFormat` through the `useLocalTime` hook, with no library. Arcs, buttons and bars use `primary` and `ring`, so a theme preset repaints the page. Nothing animates on load, and the dial marker holds still under `prefers-reduced-motion`.
 
-      <GlassPanel shape="slab" className="p-6 lg:col-span-4">
-        <WorkdayDial timeZone="Asia/Dhaka" start={10} end={18} place="Dhaka" name="Farah" />
-      </GlassPanel>
+**When to use it.** Use it for a team member, creator, freelancer or customer profile page. It is a composition rather than a component with forty props: start from three panels and add what your data has.
 
-      <GlassPanel shape="disc" className="grid place-items-center lg:col-span-2">
-        <p className="text-3xl font-semibold tabular-nums">116</p>
-      </GlassPanel>
-    </ProfilePage>
-  );
-}
-```
+## For AI agents
 
-Grid spans are plain Tailwind: the grid is `grid-cols-1 md:grid-cols-6 lg:grid-cols-12`, so `lg:col-span-8` is two thirds of the page on desktop and full width on a phone. The three-disc row in the example is a nested `grid grid-cols-3` inside one cell, which keeps the discs square at every width.
+<AgentBrief name="profile-page">
 
-## Features
+**When to use**
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="One glass, four shapes">
-    <p>Every panel shares a single recipe. Slab, tile, disc and capsule differ only in corners, so the page reads as one material rather than a kit of cards.</p>
-  </InfoCard>
-  <InfoCard title="A live dial, not a status dot">
-    <p>The 24-hour ring shows the working window and where the day is right now, computed in the person's own time zone with Intl.DateTimeFormat — no library.</p>
-  </InfoCard>
-  <InfoCard title="Light and dark by construction">
-    <p>Panels are translucent white over the aurora in light mode and over near-black in dark mode. The blobs dim, the text flips, nothing else has to change.</p>
-  </InfoCard>
-  <InfoCard title="Theme colours">
-    <p>The dial's arc and marker, the Follow button, the progress bars and the avatar are all written against <code>primary</code> and <code>ring</code>, so the page follows your theme preset — and the colour picker above — with no prop. Pass <code>var(--primary)</code> into <code>aurora</code> and the backdrop follows too.</p>
-  </InfoCard>
-  <InfoCard title="Still, on purpose">
-    <p>Nothing animates on load. The only motion is the marker on the dial and a lift on panels you mark interactive — and both hold still under prefers-reduced-motion.</p>
-  </InfoCard>
-</div>
+- A public profile or team-member page with contact details, a bio and a live local time
+- A bento-style personal page over an aurora backdrop
+
+**When not to use**
+
+- A small profile summary inside a list or menu: use <DocLink to="profile-card">Profile Card</DocLink>
+- An account settings form: use <DocLink to="form">Form</DocLink>
+
+**Agent notes**
+
+- Import `{ ProfilePage, WorkdayDial }` from `@/components/custom/blocks/ProfilePageBlock` and `GlassPanel` from `@/components/custom/blocks/GlassPanelBlock`. Ask the user which surface (`glass`, `solid` or `liquid-glass`) they want first.
+- `WorkdayDial` needs the person's `timeZone`. Pass `var(--primary)` into `aurora` so the backdrop follows your theme.
+- Put children in a 12-column grid with ordinary Tailwind column classes.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -1263,6 +1241,57 @@ Installed alongside the page in `profile-page-hooks.ts`: `import { useLocalTime 
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- The panels are <DocLink to="glass-panel">Glass Panel</DocLink>; use it directly for glass surfaces elsewhere.
+- Add a <DocLink to="verify-badge">Verify Badge</DocLink> beside the name and <DocLink to="social-links">Social Links</DocLink> under the contact details.
+- Use <DocLink to="profile-card">Profile Card</DocLink> for a compact version of the same person.
+
+## Building your own
+
+The page above is a composition, not a component with forty props. Start from three panels and add what your data has.
+
+```tsx
+import { GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
+import { ProfilePage, WorkdayDial } from "@/components/custom/blocks/ProfilePageBlock";
+
+export default function Minimal() {
+  return (
+    <ProfilePage className="rounded-[36px]" aurora={["#f9a8d4", "#a5b4fc", "#fde68a"]}>
+      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
+        <h1 className="text-3xl font-semibold tracking-tight">Farah Haque</h1>
+        <p className="mt-2 text-foreground/60">UI engineer at Brightmoor</p>
+      </GlassPanel>
+
+      <GlassPanel shape="slab" className="p-6 lg:col-span-4">
+        <WorkdayDial timeZone="Asia/Dhaka" start={10} end={18} place="Dhaka" name="Farah" />
+      </GlassPanel>
+
+      <GlassPanel shape="disc" className="grid place-items-center lg:col-span-2">
+        <p className="text-3xl font-semibold tabular-nums">116</p>
+      </GlassPanel>
+    </ProfilePage>
+  );
+}
+```
+
+Grid spans are plain Tailwind: the grid is `grid-cols-1 md:grid-cols-6 lg:grid-cols-12`, so `lg:col-span-8` is two thirds of the page on desktop and full width on a phone. The three-disc row in the example is a nested `grid grid-cols-3` inside one cell, which keeps the discs square at every width.
+
+## How does the working-hours dial know the time?
+
+`WorkdayDial` takes the person's `timeZone` and computes the local time with `Intl.DateTimeFormat` through the `useLocalTime` hook. There is no date library.
+
+## What do the panel shapes mean?
+
+`slab`, `tile`, `disc` and `capsule` differ only in their corners, so the page reads as one material. Use them to rank content by importance.
+
+## How do I change the backdrop colours?
+
+Pass `aurora` to `ProfilePage`, three colours. Pass `var(--primary)` to make the backdrop follow your theme preset.
+
+## Does it work in dark mode?
+
+Yes. Panels are translucent white over the aurora in light mode and over near-black in dark mode, with no extra prop.
 
 <DocsJsonLd slug="profile-page" />
+<FaqJsonLd slug="profile-page" />

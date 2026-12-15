@@ -112,6 +112,7 @@ export default function DropdownSwitcher() {
 **Agent notes**
 
 - Named export: `import { ThemeSwitcher } from "@/components/custom/blocks/ThemeSwitcherBlock"`
+- Each layout is also exported on its own (`ThemeSwitcherIcon`, `ThemeSwitcherPill`, `ThemeSwitcherDropdown`, `ThemeSwitcherDayNight`, `ThemeSwitcherCards`) for trimming the file down to one
 - Requires `next-themes` `ThemeProvider` wrapping the root layout with `suppressHydrationWarning` on `<html>`
 - `"dropdown"`, `"pill"` and `"cards"` expose the `"system"` option; `"icon"` and `"day-night"` only toggle light and dark. Pass `reveal={false}` to disable the circular View Transitions sweep
 - Ask the user which look they want: the variants differ in shape, not just colour

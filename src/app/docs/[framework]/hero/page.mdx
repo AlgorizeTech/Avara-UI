@@ -8,29 +8,6 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Hero
 
-Every hero section in the library, on one page. Each is its own registry item with its own preview, install command and props — pick the one that suits the site and install only that. They run from the most opinionated layouts to the general-purpose `HeroBlock` and its five variants at the foot.
-
-<AgentVariants slug="hero" />
-
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-6 not-prose text-sm">
-  <a href="#honeycomb-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Honeycomb Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">A turning honeycomb of hexagonal photographs on a ground that changes colour with each slide — travel, nature, tours.</span></a>
-  <a href="#hero-carousel" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Hero Carousel</strong><span className="text-[13px] leading-relaxed text-foreground/50">A full-bleed photo hero with a queue of cards and a glass panel.</span></a>
-  <a href="#fashion-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Fashion Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">Staggered columns of looks on flat colour — lookbook, store, editorial.</span></a>
-  <a href="#support-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Support Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">A frosted bento of cards and counting figures — SaaS and AI products.</span></a>
-  <a href="#collage-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Collage Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">A photo collage under a turning badge — school, studio, workshop.</span></a>
-  <a href="#bento-cascade-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Bento Cascade Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">An infinite vertical bento marquee with seamless looping and soft edge fades — SaaS, AI, and creative platforms.</span></a>
-  <a href="#hero-block" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Hero Block</strong><span className="text-[13px] leading-relaxed text-foreground/50">Comprehensive variants from one component — orbit ring, bounce, typing, slider, pet shop, doctor, facility, and rotating vortex cyclone radar.</span></a>
-  <a href="#breathe-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Breathe Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">Curved 5-card arch hero with dynamic focal zoom and scroll choreography.</span></a>
-  <a href="#solar-snapshot-hero" className="rounded-xl bg-foreground/[0.03] border border-foreground/[0.06] px-4 py-3 hover:bg-foreground/[0.05] hover:border-primary/30 transition-colors"><strong className="block text-[14px] font-semibold text-foreground">Solar Snapshot Hero</strong><span className="text-[13px] leading-relaxed text-foreground/50">Pointer-tracking radiant sun with interactive live Polaroid screenshot stack.</span></a>
-</div>
-
-## Honeycomb Hero
-
-
-A travel hero on a dark ground that shifts colour: a huge white word on the left, and on the right a honeycomb of hexagonal photographs with a primary call-to-action hexagon among them. The large hexagon is the slide on screen, and its photograph tints the whole section. Every four seconds, or on the arrows at the foot, every hexagon moves one step along the honeycomb, and the loop never ends.
-
-The word's letters over the photographs, the rule, the arrows and the call to action take your theme's `primary`, so switching themes repaints them.
-
 {/* The snippets below use the component default <a> for links; in Next.js pass next/link as linkComponent for client-side routing. */}
 
 export const nextAndReact = (code) => ({
@@ -106,113 +83,6 @@ export default function Hero() {
     },
   ]}
 />
-
-### Features
-
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="A honeycomb that turns">
-    <p>The nine cells sit on a real hexagonal lattice, and the queue snakes around it so every step is a hop between neighbours. Each cell glides to its next place with a short stagger — the one heading for the feature spot leads, the one leaving it follows last.</p>
-  </InfoCard>
-  <InfoCard title="The feature is the background">
-    <p>Whatever photograph is in the large hexagon also fills the section behind everything, tinted with its own tone and darkened towards the copy. Photograph and colour crossfade together as the honeycomb turns — deep green behind the gorge, indigo behind the cabins, night blue behind the snow.</p>
-  </InfoCard>
-  <InfoCard title="Measured, not guessed">
-    <p>Every hexagon's position comes from the design in percentages of a fixed-aspect stage, so the composition is the same at 1024 and 1920 — including the cells cut by the right edge and the foot. Below the desktop breakpoint the honeycomb stacks under the copy.</p>
-  </InfoCard>
-  <InfoCard title="Operable">
-    <p>Arrows at the foot and the keyboard's arrow keys step the queue either way; a live region names the featured photograph; under prefers-reduced-motion the cells swap places without travelling.</p>
-  </InfoCard>
-</div>
-
-### Props Reference
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>title</code>, <code>titleAccent</code></td>
-        <td><code>string</code></td>
-        <td><code>"Wander the"</code>, <code>"Fjords"</code></td>
-        <td>The light line and the huge accent word.</td>
-      </tr>
-      <tr>
-        <td><code>titleOverlapColor</code></td>
-        <td><code>string</code></td>
-        <td>theme primary</td>
-        <td>The letters of the accent word that cross the photographs.</td>
-      </tr>
-      <tr>
-        <td><code>subtitle</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>The paragraph under the headline.</td>
-      </tr>
-      <tr>
-        <td><code>primaryActionLabel</code>, <code>primaryActionHref</code></td>
-        <td><code>string</code></td>
-        <td><code>"Plan\nyour trip"</code>, <code>"#"</code></td>
-        <td>The call-to-action hexagon, in <code>primary</code> with a compass above the label; <code>\n</code> breaks the line.</td>
-      </tr>
-      <tr>
-        <td><code>images</code></td>
-        <td><code>&#123; src: string; alt: string; tone?: string &#125;[]</code></td>
-        <td>nine Lofoten photographs, each with a tone</td>
-        <td>The queue, first featured. <code>tone</code> is the colour behind everything while that photograph is featured; keep it deep, the copy is white.</td>
-      </tr>
-      <tr>
-        <td><code>socialLinks</code></td>
-        <td><code>&#123; label: string; href: string &#125;[]</code></td>
-        <td>four networks, all <code>#</code></td>
-        <td>The links along the foot; <code>[]</code> hides them.</td>
-      </tr>
-      <tr>
-        <td><code>interval</code></td>
-        <td><code>number</code></td>
-        <td><code>4000</code></td>
-        <td>Milliseconds between steps; <code>0</code> turns autoplay off.</td>
-      </tr>
-      <tr>
-        <td><code>onChange</code></td>
-        <td><code>(index: number) =&gt; void</code></td>
-        <td>—</td>
-        <td>Called with the index of the photograph that just became the feature.</td>
-      </tr>
-      <tr>
-        <td><code>accent</code></td>
-        <td><code>string</code></td>
-        <td>theme primary</td>
-        <td>Sets <code>--primary</code> for the section: the word, the rule, the arrows and the call to action.</td>
-      </tr>
-      <tr>
-        <td><code>background</code></td>
-        <td><code>string</code></td>
-        <td>a deep shade of the primary</td>
-        <td>The tone for photographs without their own.</td>
-      </tr>
-      <tr>
-        <td><code>linkComponent</code></td>
-        <td><code>ElementType</code></td>
-        <td><code>"a"</code></td>
-        <td>What renders every link; pass <code>next/link</code> in Next.js.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-## Hero Carousel
-
-
-A full-bleed photo hero for a place worth travelling to: an eyebrow pill, a large light headline, a glass panel with a call to action, and a queue of cards. The front card is the slide on screen. Every five seconds, or when a card is clicked, the queue slides forward and the photograph, headline and caption follow it.
-
-`HeroCarousel` composes the library: the faces are an <DocLink to="avatar-stack">AvatarStack</DocLink>. Accents use the theme's `--primary`, which `accent` pins.
 
 export const usageHeroCarousel = `"use client";
 
@@ -356,127 +226,6 @@ export default function Hero() {
   ]}
 />
 
-### Height
-
-The section takes the height its content needs — about 44rem on a desktop — and never uses viewport units of its own, so it behaves inside any container. For a screen-tall hero, size it from outside:
-
-```tsx
-<HeroCarousel className="lg:h-svh" {...props} />
-```
-
-### Features
-
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="A queue, not a slider">
-    <p>Cards glide between their places in the queue; the one sent to the back appears where it belongs instead of flying across the others. The background crossfades, settles and then drifts slowly until the next slide.</p>
-  </InfoCard>
-  <InfoCard title="The clock is the progress line">
-    <p>One CSS animation fills the line under the front card and moves the queue when it completes. Pausing the line pauses the clock, so a hover never throws away the time already spent.</p>
-  </InfoCard>
-  <InfoCard title="Every device">
-    <p>The rail measures itself and picks card sizes from its own width, not the viewport. Desktop puts the panel beside the rail; tablets stack them; phones give the front card most of the row and keep the rest of the queue peeking in.</p>
-  </InfoCard>
-  <InfoCard title="Operable and readable">
-    <p>Every card is a button with a visible focus ring; arrow keys walk the queue, a swipe moves it on touch, and a live region announces the slide. Reduced motion swaps slides without the crossfade or drift.</p>
-  </InfoCard>
-</div>
-
-### Props Reference
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>slides</code></td>
-        <td><code>&#123; image: string; alt: string; title: string; description?: string; heading?: ReactNode; position?: string &#125;[]</code></td>
-        <td>—</td>
-        <td>The slides, in queue order.</td>
-      </tr>
-      <tr>
-        <td><code>eyebrow</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>The pill above the headline.</td>
-      </tr>
-      <tr>
-        <td><code>heading</code></td>
-        <td><code>ReactNode</code></td>
-        <td>—</td>
-        <td>The headline, used whenever the front slide has none of its own.</td>
-      </tr>
-      <tr>
-        <td><code>intro</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>The paragraph in the glass panel.</td>
-      </tr>
-      <tr>
-        <td><code>avatars</code>, <code>avatarsLabel</code></td>
-        <td><code>&#123; src: string; alt?: string &#125;[]</code>, <code>string</code></td>
-        <td>—</td>
-        <td>The faces at the top of the panel and the words beside them.</td>
-      </tr>
-      <tr>
-        <td><code>cta</code></td>
-        <td><code>&#123; label: string; href: string &#125;</code></td>
-        <td>—</td>
-        <td>The pill at the foot of the panel.</td>
-      </tr>
-      <tr>
-        <td><code>interval</code></td>
-        <td><code>number</code></td>
-        <td><code>5000</code></td>
-        <td>Milliseconds between slides; <code>0</code> turns autoplay off.</td>
-      </tr>
-      <tr>
-        <td><code>defaultIndex</code></td>
-        <td><code>number</code></td>
-        <td><code>0</code></td>
-        <td>The slide in front at first.</td>
-      </tr>
-      <tr>
-        <td><code>onChange</code></td>
-        <td><code>(index: number) =&gt; void</code></td>
-        <td>—</td>
-        <td>Called with the index of the slide that just came to the front.</td>
-      </tr>
-      <tr>
-        <td><code>accent</code></td>
-        <td><code>string</code></td>
-        <td>theme primary</td>
-        <td>Sets <code>--primary</code> for the section.</td>
-      </tr>
-      <tr>
-        <td><code>reveal</code></td>
-        <td><code>"in-view" | "immediate"</code></td>
-        <td><code>"in-view"</code></td>
-        <td>When the entrance plays.</td>
-      </tr>
-      <tr>
-        <td><code>linkComponent</code></td>
-        <td><code>ElementType</code></td>
-        <td><code>"a"</code></td>
-        <td>What renders the CTA; pass <code>next/link</code> in Next.js.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-## Fashion Hero
-
-
-A fashion hero: a bold two-line headline between a turning video badge and a stack of faces, five staggered columns of looks — each a person on a flat colour that tilts under the pointer — and a call to action on the middle look.
-
-`FashionHero` is built from library pieces: the badge is <DocLink to="circular-text">Circular Text</DocLink>, the faces are <DocLink to="avatar-stack">Avatar Stack</DocLink>, the headline is <DocLink to="animated-typography">Animated Typography</DocLink>, every look is a <DocLink to="tilted-card">Tilted Card</DocLink>, and the badge opens a <DocLink to="dialog">Dialog</DocLink>.
-
 export const usageFashion = `"use client";
 
 import { FashionHero, type Look } from "@/components/custom/blocks/FashionHeroBlock";
@@ -563,111 +312,6 @@ export default function Hero() {
   ]}
 />
 
-### Photos on colour
-
-The reference look is a person cut out on a flat colour. Cut-outs are expensive; a studio shot on a plain background is not. With `blend` on, the photo is drawn with `mix-blend-mode: multiply` over its `tone`, so white becomes the tone and the person keeps their colours — and the effect is strongest with lighter tones and darker clothes. A shot that already has a coloured background is better left unblended: pass `blend: false` and pick a `tone` that matches its edges.
-
-### Features
-
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Built from the library">
-    <p>Circular Text for the badge, Avatar Stack for the faces, Text Animation for the headline, Tilted Card for every look, Dialog for the video. Install this one item and all five come with it.</p>
-  </InfoCard>
-  <InfoCard title="One reveal, then the pointer">
-    <p>A single timeline plays on first view: badge and faces, looks from the middle outward, the button, the footer. After that only the badge turns; tilt, zoom, fan-out and arrows all answer the pointer.</p>
-  </InfoCard>
-  <InfoCard title="Responsive to two columns">
-    <p>Five staggered columns at lg, three at sm, two on phones with the middle look — and its button — full width. The header folds the badge and faces above the headline.</p>
-  </InfoCard>
-  <InfoCard title="Links are links">
-    <p>The call to action, the plus beside the faces and the teaser are anchors — pass your router's Link as linkComponent — and the video badge is a real button with a label for screen readers.</p>
-  </InfoCard>
-</div>
-
-### Props Reference
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>heading</code></td>
-        <td><code>string</code></td>
-        <td><strong>Required</strong></td>
-        <td>The headline, revealed word by word.</td>
-      </tr>
-      <tr>
-        <td><code>looks</code></td>
-        <td><code>Look[]</code></td>
-        <td><strong>Required</strong></td>
-        <td>Up to seven <code>&#123; src, alt, tone, blend?, position? &#125;</code>, in slot order.</td>
-      </tr>
-      <tr>
-        <td><code>video</code></td>
-        <td><code>&#123; badge: string; url: string; title?: string &#125;</code></td>
-        <td>—</td>
-        <td>Words on the turning badge and the embed it opens.</td>
-      </tr>
-      <tr>
-        <td><code>avatars</code>, <code>avatarsHref</code>, <code>avatarsLabel</code></td>
-        <td><code>&#123; src, alt? &#125;[]</code>, <code>string</code>, <code>string</code></td>
-        <td>—, —, <code>"Become a member"</code></td>
-        <td>Faces in the top-right stack; the href adds a "+" link after them with that label.</td>
-      </tr>
-      <tr>
-        <td><code>cta</code></td>
-        <td><code>&#123; label: string; href: string &#125;</code></td>
-        <td>—</td>
-        <td>The pill sitting on the middle look.</td>
-      </tr>
-      <tr>
-        <td><code>quote</code></td>
-        <td><code>&#123; text: string; author: string &#125;</code></td>
-        <td>—</td>
-        <td>A customer's words and their name, set in the serif italic with a highlighter stroke.</td>
-      </tr>
-      <tr>
-        <td><code>teaser</code></td>
-        <td><code>&#123; index, label, title, href &#125;</code></td>
-        <td>—</td>
-        <td>The next story, as one link.</td>
-      </tr>
-      <tr>
-        <td><code>accent</code></td>
-        <td><code>string</code></td>
-        <td>theme primary</td>
-        <td>Sets <code>--primary</code> for the section: the highlighter stroke, focus rings and the mark above the middle look.</td>
-      </tr>
-      <tr>
-        <td><code>reveal</code></td>
-        <td><code>"in-view" | "immediate"</code></td>
-        <td><code>"in-view"</code></td>
-        <td>When the sequence plays.</td>
-      </tr>
-      <tr>
-        <td><code>linkComponent</code></td>
-        <td><code>ElementType</code></td>
-        <td><code>"a"</code></td>
-        <td>Your router's link for every href.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-## Support Hero
-
-
-A product hero on a soft grey ground: a headline that rises in word by word, one call to action, then a bento of frosted cards — integrations, counting figures, portraits and a team card. The cards land in one staggered pass; after that only the pointer moves anything.
-
-`SupportHero` is built from library pieces: the cards are <DocLink to="glass-panel">Glass Panel</DocLink>, the headline is <DocLink to="animated-typography">Animated Typography</DocLink>, the figures are <DocLink to="counter">Counter</DocLink> and the call to action is <DocLink to="button">Button</DocLink>. Every card is a named part — `Integrations`, `Stat`, `Photo`, `Team` — plus a plain `Card` for anything else.
-
 export const usageSupport = `"use client";
 
 import { SupportHero } from "@/components/custom/blocks/SupportHeroBlock";
@@ -752,241 +396,6 @@ export default function Hero() {
   ]}
 />
 
-### Layout
-
-The bento is the `GlassBackdrop` grid — one column on phones, six at `md`, twelve at `lg` — and every part carries a default span (`Integrations`, `Stat` and `Photo` take three columns, `Team` takes six). Cards are a fixed `13rem` tall at `lg`, so a part given `lg:row-span-2 lg:h-auto` is exactly two cards tall. Pass any other span through `className`; the built-in parts are `GlassPanel`s, so `variant="solid"` on a card also works.
-
-The call to action is a `Button`. Give `cta` an `onClick`, or an `href` to navigate to on click — pass a router `push` in `onClick` when you want client-side navigation.
-
-### Features
-
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Built from the library">
-    <p>Glass Panel for the ground and the cards, Text Animation for the headline, Counter for the figures, Button for the call to action. Install this one item and all four come with it.</p>
-  </InfoCard>
-  <InfoCard title="One sequence, then the pointer">
-    <p>Words, line, button, cards, faces — one timeline the first time the section appears. After that nothing moves unless you hover it. Reduced motion renders the finished state.</p>
-  </InfoCard>
-  <InfoCard title="Figures that count when seen">
-    <p>Each Stat waits until its card is on screen before counting, so a hero below the fold does not run its numbers while nobody is looking.</p>
-  </InfoCard>
-  <InfoCard title="Server-safe">
-    <p>Cards and faces render opaque in the HTML and only animate once the page is live; nothing depends on JavaScript to be visible.</p>
-  </InfoCard>
-</div>
-
-### Props Reference
-
-#### SupportHero
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>heading</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>The headline, animated word by word.</td>
-      </tr>
-      <tr>
-        <td><code>subtitle</code></td>
-        <td><code>ReactNode</code></td>
-        <td>—</td>
-        <td>The line under it.</td>
-      </tr>
-      <tr>
-        <td><code>cta</code></td>
-        <td><code>&#123; label: string; href?: string; onClick?: () =&gt; void &#125;</code></td>
-        <td>—</td>
-        <td>The button. <code>href</code> is navigated to on click.</td>
-      </tr>
-      <tr>
-        <td><code>aurora</code></td>
-        <td><code>[string, string, string]</code></td>
-        <td>three greys</td>
-        <td>Colours washed behind the glass.</td>
-      </tr>
-      <tr>
-        <td><code>reveal</code></td>
-        <td><code>"in-view" | "immediate"</code></td>
-        <td><code>"in-view"</code></td>
-        <td>When the sequence plays.</td>
-      </tr>
-      <tr>
-        <td><code>children</code></td>
-        <td><code>ReactNode</code></td>
-        <td>—</td>
-        <td>The cards, in the order they should fill the grid.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-#### SupportHero.Integrations
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>icons</code></td>
-        <td><code>ReactNode[]</code></td>
-        <td>Marks shown on white tiles, e.g. from the <code>icons</code> item.</td>
-      </tr>
-      <tr>
-        <td><code>title</code>, <code>text</code></td>
-        <td><code>string</code></td>
-        <td>Heading and the line under it.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-#### SupportHero.Stat
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>value</code></td>
-        <td><code>number</code></td>
-        <td>—</td>
-        <td>The figure counted up to.</td>
-      </tr>
-      <tr>
-        <td><code>decimals</code></td>
-        <td><code>number</code></td>
-        <td><code>0</code></td>
-        <td>Decimal places, e.g. <code>1</code> for 5.5.</td>
-      </tr>
-      <tr>
-        <td><code>prefix</code>, <code>suffix</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>Text either side of the figure, e.g. <code>"%"</code>, <code>"B"</code>.</td>
-      </tr>
-      <tr>
-        <td><code>caption</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>What the figure means.</td>
-      </tr>
-      <tr>
-        <td><code>tone</code></td>
-        <td><code>"glass" | "accent"</code></td>
-        <td><code>"glass"</code></td>
-        <td>Frosted, or the accent card in the theme's primary colour with its foreground for text.</td>
-      </tr>
-      <tr>
-        <td><code>image</code>, <code>imageAlt</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>A picture behind the whole card. Only the bottom-left corner, under the figure, is washed with the card colour; the rest stays clear. Zooms a touch on hover.</td>
-      </tr>
-      <tr>
-        <td><code>imagePosition</code></td>
-        <td><code>string</code></td>
-        <td><code>"center"</code></td>
-        <td>CSS <code>object-position</code> for the crop — e.g. <code>"70% center"</code> to favour a subject on the right.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-#### SupportHero.Photo
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>src</code>, <code>alt</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>The portrait.</td>
-      </tr>
-      <tr>
-        <td><code>label</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>A word in the top-left corner.</td>
-      </tr>
-      <tr>
-        <td><code>position</code></td>
-        <td><code>string</code></td>
-        <td><code>"center"</code></td>
-        <td>CSS <code>object-position</code> for the crop.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-#### SupportHero.Team
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>title</code></td>
-        <td><code>ReactNode</code></td>
-        <td>The heading; use <code>&lt;br /&gt;</code> for deliberate breaks.</td>
-      </tr>
-      <tr>
-        <td><code>avatars</code></td>
-        <td><code>&#123; src: string; alt?: string &#125;[]</code></td>
-        <td>Up to six faces, scattered over the right half.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-#### SupportHero.Card
-
-A <code>GlassPanel</code> that takes part in the reveal: <code>shape="tile"</code>, <code>interactive</code>, three columns wide and <code>13rem</code> tall at <code>lg</code>. All <code>GlassPanel</code> props apply.
-
-## Collage Hero
-
-
-A hero for a place that is warm and busy — a kindergarten here, but any studio, school or workshop: a badge whose name turns around a mark, a serif headline with two words in colour, hashtag pills, a collage of photographs in five staggered columns, and a footer with a quote and a watch-video trigger.
-
-`CollageHero` is built from library pieces: the scroll pill is <DocLink to="button">Button</DocLink> and the video opens in a <DocLink to="dialog">Dialog</DocLink>. The accent is `--primary` (pin it with `accent`) and the second colour is `highlight`.
-
 export const usageCollage = `"use client";
 
 import { CollageHero } from "@/components/custom/blocks/CollageHeroBlock";
@@ -1049,127 +458,6 @@ export default function Hero() {
     },
   ]}
 />
-
-### The badge
-
-`CollageHero.Badge` is exported on its own: the `brand` text set on an SVG circle with `textPath`, turning once every 22 seconds, around a `logo` — three dots in the accent and highlight by default, or anything you pass. Under `prefers-reduced-motion` it does not turn.
-
-```tsx
-import { Sparkles } from "lucide-react";
-
-<CollageHero.Badge text="PlayMeadow" logo={<Sparkles className="size-10 text-primary" />} />
-```
-
-### Features
-
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Built from the library">
-    <p>Button for the scroll pill, Dialog for the video. Both install with this item; the rest is Tailwind and one SVG.</p>
-  </InfoCard>
-  <InfoCard title="One reveal, one thing that keeps moving">
-    <p>Headline, pills, photographs, footer — one timeline the first time the section appears. The turning badge is the only ambient motion, and it stops under reduced motion.</p>
-  </InfoCard>
-  <InfoCard title="Two colours, from the theme">
-    <p>The accent is your primary colour unless you pin it; the second colour is one prop. Pills, badge, coloured words, play button and scroll pill all follow.</p>
-  </InfoCard>
-  <InfoCard title="Real links and dialogs">
-    <p>The video trigger is keyboard-operable and opens a proper dialog with focus handling; every photograph carries its alt text; nothing depends on JavaScript to be visible.</p>
-  </InfoCard>
-</div>
-
-### Props Reference
-
-<div className="overflow-x-auto my-4">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><code>brand</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>The words that run around the badge.</td>
-      </tr>
-      <tr>
-        <td><code>logo</code></td>
-        <td><code>ReactNode</code></td>
-        <td>three dots</td>
-        <td>What sits in the middle of the badge.</td>
-      </tr>
-      <tr>
-        <td><code>heading</code></td>
-        <td><code>ReactNode</code></td>
-        <td>—</td>
-        <td>The headline. <code>&lt;em&gt;</code> words take the accent, then the highlight.</td>
-      </tr>
-      <tr>
-        <td><code>tags</code></td>
-        <td><code>&#123; label: string; tone?: "accent" | "highlight" | "soft" &#125;[]</code></td>
-        <td><code>[]</code></td>
-        <td>Up to three pills.</td>
-      </tr>
-      <tr>
-        <td><code>caption</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>Tracked caps over the first photograph.</td>
-      </tr>
-      <tr>
-        <td><code>photos</code></td>
-        <td><code>&#123; src: string; alt: string; position?: string &#125;[]</code></td>
-        <td>—</td>
-        <td>Up to seven photographs, in layout order.</td>
-      </tr>
-      <tr>
-        <td><code>quote</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
-        <td>Footer quote, with a large opening mark in the accent.</td>
-      </tr>
-      <tr>
-        <td><code>scrollLabel</code>, <code>scrollTo</code></td>
-        <td><code>string</code></td>
-        <td><code>"Keep scrolling"</code>, next section</td>
-        <td>The scroll pill and the selector it scrolls to.</td>
-      </tr>
-      <tr>
-        <td><code>video</code></td>
-        <td><code>&#123; eyebrow?: string; text: string; url: string; title?: string &#125;</code></td>
-        <td>—</td>
-        <td>The play trigger and the embed it opens.</td>
-      </tr>
-      <tr>
-        <td><code>accent</code></td>
-        <td><code>string</code></td>
-        <td>theme primary</td>
-        <td>Sets <code>--primary</code> for the section.</td>
-      </tr>
-      <tr>
-        <td><code>highlight</code></td>
-        <td><code>string</code></td>
-        <td><code>"#f5c542"</code></td>
-        <td>The second colour.</td>
-      </tr>
-      <tr>
-        <td><code>reveal</code></td>
-        <td><code>"in-view" | "immediate"</code></td>
-        <td><code>"in-view"</code></td>
-        <td>When the sequence plays.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-
-## Hero Block
-
-Several hero layouts in one component, chosen with `variant`. Built with Tailwind CSS and plain CSS animations, with no animation library.
-
 
 export const usageWordBounce = `import { HeroBlock } from "@/components/custom/blocks/HeroBlock";
 
@@ -1533,10 +821,6 @@ export default function OrbitHeroExample() {
   ]}
 />
 
-## Bento Cascade Hero
-
-An infinite vertical bento marquee hero that loops seamlessly, with staggered cards, soft edge fades and no visible reset jump.
-
 export const usageBentoCascade = `"use client";
 
 import { BentoCascadeHero } from "@/components/custom/blocks/BentoCascadeHeroBlock";
@@ -1595,10 +879,6 @@ export default function Hero() {
     },
   ]}
 />
-
-## Breathe Hero
-
-A serif headline over a staggered five-card curved arch. On scroll the centre card grows while the others drift outward and dim. Headline fonts load from Google Fonts at runtime; if that request is blocked (strict CSP), it falls back to your sans or serif font.
 
 export const usageBreathe = `"use client";
 
@@ -1662,10 +942,6 @@ export default function Hero() {
   ]}
 />
 
-## Solar Snapshot Hero
-
-A lightweight hero with a pointer-following sun orb, typographic curtain buttons, an avatar group and a click-to-capture Polaroid stack of section screenshots. Fonts load from Google Fonts at runtime; if that request is blocked (strict CSP), it falls back to your sans font.
-
 export const usageSolarSnapshot = `"use client";
 
 import { SolarSnapshotHero } from "@/components/custom/blocks/SolarSnapshotHeroBlock";
@@ -1719,6 +995,708 @@ export default function Hero() {
     },
   ]}
 />
+
+## Honeycomb Hero
+
+A travel hero on a dark ground that shifts colour: a huge white word on the left, and on the right a honeycomb of hexagonal photographs with a primary call-to-action hexagon among them. The large hexagon is the slide on screen, and its photograph tints the whole section. Every four seconds, or on the arrows at the foot, every hexagon moves one step along the honeycomb, and the loop never ends.
+
+The word's letters over the photographs, the rule, the arrows and the call to action take your theme's `primary`, so switching themes repaints them.
+
+### Features
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="A honeycomb that turns">
+    <p>The nine cells sit on a real hexagonal lattice, and the queue snakes around it so every step is a hop between neighbours. Each cell glides to its next place with a short stagger — the one heading for the feature spot leads, the one leaving it follows last.</p>
+  </InfoCard>
+  <InfoCard title="The feature is the background">
+    <p>Whatever photograph is in the large hexagon also fills the section behind everything, tinted with its own tone and darkened towards the copy. Photograph and colour crossfade together as the honeycomb turns — deep green behind the gorge, indigo behind the cabins, night blue behind the snow.</p>
+  </InfoCard>
+  <InfoCard title="Measured, not guessed">
+    <p>Every hexagon's position comes from the design in percentages of a fixed-aspect stage, so the composition is the same at 1024 and 1920 — including the cells cut by the right edge and the foot. Below the desktop breakpoint the honeycomb stacks under the copy.</p>
+  </InfoCard>
+  <InfoCard title="Operable">
+    <p>Arrows at the foot and the keyboard's arrow keys step the queue either way; a live region names the featured photograph; under prefers-reduced-motion the cells swap places without travelling.</p>
+  </InfoCard>
+</div>
+
+### Props Reference
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>title</code>, <code>titleAccent</code></td>
+        <td><code>string</code></td>
+        <td><code>"Wander the"</code>, <code>"Fjords"</code></td>
+        <td>The light line and the huge accent word.</td>
+      </tr>
+      <tr>
+        <td><code>titleOverlapColor</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>The letters of the accent word that cross the photographs.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The paragraph under the headline.</td>
+      </tr>
+      <tr>
+        <td><code>primaryActionLabel</code>, <code>primaryActionHref</code></td>
+        <td><code>string</code></td>
+        <td><code>"Plan\nyour trip"</code>, <code>"#"</code></td>
+        <td>The call-to-action hexagon, in <code>primary</code> with a compass above the label; <code>\n</code> breaks the line.</td>
+      </tr>
+      <tr>
+        <td><code>images</code></td>
+        <td><code>&#123; src: string; alt: string; tone?: string &#125;[]</code></td>
+        <td>nine Lofoten photographs, each with a tone</td>
+        <td>The queue, first featured. <code>tone</code> is the colour behind everything while that photograph is featured; keep it deep, the copy is white.</td>
+      </tr>
+      <tr>
+        <td><code>socialLinks</code></td>
+        <td><code>&#123; label: string; href: string &#125;[]</code></td>
+        <td>four networks, all <code>#</code></td>
+        <td>The links along the foot; <code>[]</code> hides them.</td>
+      </tr>
+      <tr>
+        <td><code>interval</code></td>
+        <td><code>number</code></td>
+        <td><code>4000</code></td>
+        <td>Milliseconds between steps; <code>0</code> turns autoplay off.</td>
+      </tr>
+      <tr>
+        <td><code>onChange</code></td>
+        <td><code>(index: number) =&gt; void</code></td>
+        <td>—</td>
+        <td>Called with the index of the photograph that just became the feature.</td>
+      </tr>
+      <tr>
+        <td><code>accent</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Sets <code>--primary</code> for the section: the word, the rule, the arrows and the call to action.</td>
+      </tr>
+      <tr>
+        <td><code>background</code></td>
+        <td><code>string</code></td>
+        <td>a deep shade of the primary</td>
+        <td>The tone for photographs without their own.</td>
+      </tr>
+      <tr>
+        <td><code>linkComponent</code></td>
+        <td><code>ElementType</code></td>
+        <td><code>"a"</code></td>
+        <td>What renders every link; pass <code>next/link</code> in Next.js.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Hero Carousel
+
+A full-bleed photo hero for a place worth travelling to: an eyebrow pill, a large light headline, a glass panel with a call to action, and a queue of cards. The front card is the slide on screen. Every five seconds, or when a card is clicked, the queue slides forward and the photograph, headline and caption follow it.
+
+`HeroCarousel` composes the library: the faces are an <DocLink to="avatar-stack">AvatarStack</DocLink>. Accents use the theme's `--primary`, which `accent` pins.
+
+### Height
+
+The section takes the height its content needs — about 44rem on a desktop — and never uses viewport units of its own, so it behaves inside any container. For a screen-tall hero, size it from outside:
+
+```tsx
+<HeroCarousel className="lg:h-svh" {...props} />
+```
+
+### Features
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="A queue, not a slider">
+    <p>Cards glide between their places in the queue; the one sent to the back appears where it belongs instead of flying across the others. The background crossfades, settles and then drifts slowly until the next slide.</p>
+  </InfoCard>
+  <InfoCard title="The clock is the progress line">
+    <p>One CSS animation fills the line under the front card and moves the queue when it completes. Pausing the line pauses the clock, so a hover never throws away the time already spent.</p>
+  </InfoCard>
+  <InfoCard title="Every device">
+    <p>The rail measures itself and picks card sizes from its own width, not the viewport. Desktop puts the panel beside the rail; tablets stack them; phones give the front card most of the row and keep the rest of the queue peeking in.</p>
+  </InfoCard>
+  <InfoCard title="Operable and readable">
+    <p>Every card is a button with a visible focus ring; arrow keys walk the queue, a swipe moves it on touch, and a live region announces the slide. Reduced motion swaps slides without the crossfade or drift.</p>
+  </InfoCard>
+</div>
+
+### Props Reference
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>slides</code></td>
+        <td><code>&#123; image: string; alt: string; title: string; description?: string; heading?: ReactNode; position?: string &#125;[]</code></td>
+        <td>—</td>
+        <td>The slides, in queue order.</td>
+      </tr>
+      <tr>
+        <td><code>eyebrow</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The pill above the headline.</td>
+      </tr>
+      <tr>
+        <td><code>heading</code></td>
+        <td><code>ReactNode</code></td>
+        <td>—</td>
+        <td>The headline, used whenever the front slide has none of its own.</td>
+      </tr>
+      <tr>
+        <td><code>intro</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The paragraph in the glass panel.</td>
+      </tr>
+      <tr>
+        <td><code>avatars</code>, <code>avatarsLabel</code></td>
+        <td><code>&#123; src: string; alt?: string &#125;[]</code>, <code>string</code></td>
+        <td>—</td>
+        <td>The faces at the top of the panel and the words beside them.</td>
+      </tr>
+      <tr>
+        <td><code>cta</code></td>
+        <td><code>&#123; label: string; href: string &#125;</code></td>
+        <td>—</td>
+        <td>The pill at the foot of the panel.</td>
+      </tr>
+      <tr>
+        <td><code>interval</code></td>
+        <td><code>number</code></td>
+        <td><code>5000</code></td>
+        <td>Milliseconds between slides; <code>0</code> turns autoplay off.</td>
+      </tr>
+      <tr>
+        <td><code>defaultIndex</code></td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>The slide in front at first.</td>
+      </tr>
+      <tr>
+        <td><code>onChange</code></td>
+        <td><code>(index: number) =&gt; void</code></td>
+        <td>—</td>
+        <td>Called with the index of the slide that just came to the front.</td>
+      </tr>
+      <tr>
+        <td><code>accent</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Sets <code>--primary</code> for the section.</td>
+      </tr>
+      <tr>
+        <td><code>reveal</code></td>
+        <td><code>"in-view" | "immediate"</code></td>
+        <td><code>"in-view"</code></td>
+        <td>When the entrance plays.</td>
+      </tr>
+      <tr>
+        <td><code>linkComponent</code></td>
+        <td><code>ElementType</code></td>
+        <td><code>"a"</code></td>
+        <td>What renders the CTA; pass <code>next/link</code> in Next.js.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Fashion Hero
+
+A fashion hero: a bold two-line headline between a turning video badge and a stack of faces, five staggered columns of looks — each a person on a flat colour that tilts under the pointer — and a call to action on the middle look.
+
+`FashionHero` is built from library pieces: the badge is <DocLink to="circular-text">Circular Text</DocLink>, the faces are <DocLink to="avatar-stack">Avatar Stack</DocLink>, the headline is <DocLink to="animated-typography">Animated Typography</DocLink>, every look is a <DocLink to="tilted-card">Tilted Card</DocLink>, and the badge opens a <DocLink to="dialog">Dialog</DocLink>.
+
+### Photos on colour
+
+The reference look is a person cut out on a flat colour. Cut-outs are expensive; a studio shot on a plain background is not. With `blend` on, the photo is drawn with `mix-blend-mode: multiply` over its `tone`, so white becomes the tone and the person keeps their colours — and the effect is strongest with lighter tones and darker clothes. A shot that already has a coloured background is better left unblended: pass `blend: false` and pick a `tone` that matches its edges.
+
+### Features
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Built from the library">
+    <p>Circular Text for the badge, Avatar Stack for the faces, Text Animation for the headline, Tilted Card for every look, Dialog for the video. Install this one item and all five come with it.</p>
+  </InfoCard>
+  <InfoCard title="One reveal, then the pointer">
+    <p>A single timeline plays on first view: badge and faces, looks from the middle outward, the button, the footer. After that only the badge turns; tilt, zoom, fan-out and arrows all answer the pointer.</p>
+  </InfoCard>
+  <InfoCard title="Responsive to two columns">
+    <p>Five staggered columns at lg, three at sm, two on phones with the middle look — and its button — full width. The header folds the badge and faces above the headline.</p>
+  </InfoCard>
+  <InfoCard title="Links are links">
+    <p>The call to action, the plus beside the faces and the teaser are anchors — pass your router's Link as linkComponent — and the video badge is a real button with a label for screen readers.</p>
+  </InfoCard>
+</div>
+
+### Props Reference
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>heading</code></td>
+        <td><code>string</code></td>
+        <td><strong>Required</strong></td>
+        <td>The headline, revealed word by word.</td>
+      </tr>
+      <tr>
+        <td><code>looks</code></td>
+        <td><code>Look[]</code></td>
+        <td><strong>Required</strong></td>
+        <td>Up to seven <code>&#123; src, alt, tone, blend?, position? &#125;</code>, in slot order.</td>
+      </tr>
+      <tr>
+        <td><code>video</code></td>
+        <td><code>&#123; badge: string; url: string; title?: string &#125;</code></td>
+        <td>—</td>
+        <td>Words on the turning badge and the embed it opens.</td>
+      </tr>
+      <tr>
+        <td><code>avatars</code>, <code>avatarsHref</code>, <code>avatarsLabel</code></td>
+        <td><code>&#123; src, alt? &#125;[]</code>, <code>string</code>, <code>string</code></td>
+        <td>—, —, <code>"Become a member"</code></td>
+        <td>Faces in the top-right stack; the href adds a "+" link after them with that label.</td>
+      </tr>
+      <tr>
+        <td><code>cta</code></td>
+        <td><code>&#123; label: string; href: string &#125;</code></td>
+        <td>—</td>
+        <td>The pill sitting on the middle look.</td>
+      </tr>
+      <tr>
+        <td><code>quote</code></td>
+        <td><code>&#123; text: string; author: string &#125;</code></td>
+        <td>—</td>
+        <td>A customer's words and their name, set in the serif italic with a highlighter stroke.</td>
+      </tr>
+      <tr>
+        <td><code>teaser</code></td>
+        <td><code>&#123; index, label, title, href &#125;</code></td>
+        <td>—</td>
+        <td>The next story, as one link.</td>
+      </tr>
+      <tr>
+        <td><code>accent</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Sets <code>--primary</code> for the section: the highlighter stroke, focus rings and the mark above the middle look.</td>
+      </tr>
+      <tr>
+        <td><code>reveal</code></td>
+        <td><code>"in-view" | "immediate"</code></td>
+        <td><code>"in-view"</code></td>
+        <td>When the sequence plays.</td>
+      </tr>
+      <tr>
+        <td><code>linkComponent</code></td>
+        <td><code>ElementType</code></td>
+        <td><code>"a"</code></td>
+        <td>Your router's link for every href.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Support Hero
+
+A product hero on a soft grey ground: a headline that rises in word by word, one call to action, then a bento of frosted cards — integrations, counting figures, portraits and a team card. The cards land in one staggered pass; after that only the pointer moves anything.
+
+`SupportHero` is built from library pieces: the cards are <DocLink to="glass-panel">Glass Panel</DocLink>, the headline is <DocLink to="animated-typography">Animated Typography</DocLink>, the figures are <DocLink to="counter">Counter</DocLink> and the call to action is <DocLink to="button">Button</DocLink>. Every card is a named part — `Integrations`, `Stat`, `Photo`, `Team` — plus a plain `Card` for anything else.
+
+### Layout
+
+The bento is the `GlassBackdrop` grid — one column on phones, six at `md`, twelve at `lg` — and every part carries a default span (`Integrations`, `Stat` and `Photo` take three columns, `Team` takes six). Cards are a fixed `13rem` tall at `lg`, so a part given `lg:row-span-2 lg:h-auto` is exactly two cards tall. Pass any other span through `className`; the built-in parts are `GlassPanel`s, so `variant="solid"` on a card also works.
+
+The call to action is a `Button`. Give `cta` an `onClick`, or an `href` to navigate to on click — pass a router `push` in `onClick` when you want client-side navigation.
+
+### Features
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Built from the library">
+    <p>Glass Panel for the ground and the cards, Text Animation for the headline, Counter for the figures, Button for the call to action. Install this one item and all four come with it.</p>
+  </InfoCard>
+  <InfoCard title="One sequence, then the pointer">
+    <p>Words, line, button, cards, faces — one timeline the first time the section appears. After that nothing moves unless you hover it. Reduced motion renders the finished state.</p>
+  </InfoCard>
+  <InfoCard title="Figures that count when seen">
+    <p>Each Stat waits until its card is on screen before counting, so a hero below the fold does not run its numbers while nobody is looking.</p>
+  </InfoCard>
+  <InfoCard title="Server-safe">
+    <p>Cards and faces render opaque in the HTML and only animate once the page is live; nothing depends on JavaScript to be visible.</p>
+  </InfoCard>
+</div>
+
+### Props Reference
+
+#### SupportHero
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>heading</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The headline, animated word by word.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>ReactNode</code></td>
+        <td>—</td>
+        <td>The line under it.</td>
+      </tr>
+      <tr>
+        <td><code>cta</code></td>
+        <td><code>&#123; label: string; href?: string; onClick?: () =&gt; void &#125;</code></td>
+        <td>—</td>
+        <td>The button. <code>href</code> is navigated to on click.</td>
+      </tr>
+      <tr>
+        <td><code>aurora</code></td>
+        <td><code>[string, string, string]</code></td>
+        <td>three greys</td>
+        <td>Colours washed behind the glass.</td>
+      </tr>
+      <tr>
+        <td><code>reveal</code></td>
+        <td><code>"in-view" | "immediate"</code></td>
+        <td><code>"in-view"</code></td>
+        <td>When the sequence plays.</td>
+      </tr>
+      <tr>
+        <td><code>children</code></td>
+        <td><code>ReactNode</code></td>
+        <td>—</td>
+        <td>The cards, in the order they should fill the grid.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+#### SupportHero.Integrations
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>icons</code></td>
+        <td><code>ReactNode[]</code></td>
+        <td>Marks shown on white tiles, e.g. from the <code>icons</code> item.</td>
+      </tr>
+      <tr>
+        <td><code>title</code>, <code>text</code></td>
+        <td><code>string</code></td>
+        <td>Heading and the line under it.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+#### SupportHero.Stat
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>value</code></td>
+        <td><code>number</code></td>
+        <td>—</td>
+        <td>The figure counted up to.</td>
+      </tr>
+      <tr>
+        <td><code>decimals</code></td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Decimal places, e.g. <code>1</code> for 5.5.</td>
+      </tr>
+      <tr>
+        <td><code>prefix</code>, <code>suffix</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Text either side of the figure, e.g. <code>"%"</code>, <code>"B"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>caption</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>What the figure means.</td>
+      </tr>
+      <tr>
+        <td><code>tone</code></td>
+        <td><code>"glass" | "accent"</code></td>
+        <td><code>"glass"</code></td>
+        <td>Frosted, or the accent card in the theme's primary colour with its foreground for text.</td>
+      </tr>
+      <tr>
+        <td><code>image</code>, <code>imageAlt</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>A picture behind the whole card. Only the bottom-left corner, under the figure, is washed with the card colour; the rest stays clear. Zooms a touch on hover.</td>
+      </tr>
+      <tr>
+        <td><code>imagePosition</code></td>
+        <td><code>string</code></td>
+        <td><code>"center"</code></td>
+        <td>CSS <code>object-position</code> for the crop — e.g. <code>"70% center"</code> to favour a subject on the right.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+#### SupportHero.Photo
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>src</code>, <code>alt</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The portrait.</td>
+      </tr>
+      <tr>
+        <td><code>label</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>A word in the top-left corner.</td>
+      </tr>
+      <tr>
+        <td><code>position</code></td>
+        <td><code>string</code></td>
+        <td><code>"center"</code></td>
+        <td>CSS <code>object-position</code> for the crop.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+#### SupportHero.Team
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>ReactNode</code></td>
+        <td>The heading; use <code>&lt;br /&gt;</code> for deliberate breaks.</td>
+      </tr>
+      <tr>
+        <td><code>avatars</code></td>
+        <td><code>&#123; src: string; alt?: string &#125;[]</code></td>
+        <td>Up to six faces, scattered over the right half.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+#### SupportHero.Card
+
+A <code>GlassPanel</code> that takes part in the reveal: <code>shape="tile"</code>, <code>interactive</code>, three columns wide and <code>13rem</code> tall at <code>lg</code>. All <code>GlassPanel</code> props apply.
+
+## Collage Hero
+
+A hero for a place that is warm and busy — a kindergarten here, but any studio, school or workshop: a badge whose name turns around a mark, a serif headline with two words in colour, hashtag pills, a collage of photographs in five staggered columns, and a footer with a quote and a watch-video trigger.
+
+`CollageHero` is built from library pieces: the scroll pill is <DocLink to="button">Button</DocLink> and the video opens in a <DocLink to="dialog">Dialog</DocLink>. The accent is `--primary` (pin it with `accent`) and the second colour is `highlight`.
+
+### The badge
+
+`CollageHero.Badge` is exported on its own: the `brand` text set on an SVG circle with `textPath`, turning once every 22 seconds, around a `logo` — three dots in the accent and highlight by default, or anything you pass. Under `prefers-reduced-motion` it does not turn.
+
+```tsx
+import { Sparkles } from "lucide-react";
+
+<CollageHero.Badge text="PlayMeadow" logo={<Sparkles className="size-10 text-primary" />} />
+```
+
+### Features
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Built from the library">
+    <p>Button for the scroll pill, Dialog for the video. Both install with this item; the rest is Tailwind and one SVG.</p>
+  </InfoCard>
+  <InfoCard title="One reveal, one thing that keeps moving">
+    <p>Headline, pills, photographs, footer — one timeline the first time the section appears. The turning badge is the only ambient motion, and it stops under reduced motion.</p>
+  </InfoCard>
+  <InfoCard title="Two colours, from the theme">
+    <p>The accent is your primary colour unless you pin it; the second colour is one prop. Pills, badge, coloured words, play button and scroll pill all follow.</p>
+  </InfoCard>
+  <InfoCard title="Real links and dialogs">
+    <p>The video trigger is keyboard-operable and opens a proper dialog with focus handling; every photograph carries its alt text; nothing depends on JavaScript to be visible.</p>
+  </InfoCard>
+</div>
+
+### Props Reference
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>brand</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The words that run around the badge.</td>
+      </tr>
+      <tr>
+        <td><code>logo</code></td>
+        <td><code>ReactNode</code></td>
+        <td>three dots</td>
+        <td>What sits in the middle of the badge.</td>
+      </tr>
+      <tr>
+        <td><code>heading</code></td>
+        <td><code>ReactNode</code></td>
+        <td>—</td>
+        <td>The headline. <code>&lt;em&gt;</code> words take the accent, then the highlight.</td>
+      </tr>
+      <tr>
+        <td><code>tags</code></td>
+        <td><code>&#123; label: string; tone?: "accent" | "highlight" | "soft" &#125;[]</code></td>
+        <td><code>[]</code></td>
+        <td>Up to three pills.</td>
+      </tr>
+      <tr>
+        <td><code>caption</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Tracked caps over the first photograph.</td>
+      </tr>
+      <tr>
+        <td><code>photos</code></td>
+        <td><code>&#123; src: string; alt: string; position?: string &#125;[]</code></td>
+        <td>—</td>
+        <td>Up to seven photographs, in layout order.</td>
+      </tr>
+      <tr>
+        <td><code>quote</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Footer quote, with a large opening mark in the accent.</td>
+      </tr>
+      <tr>
+        <td><code>scrollLabel</code>, <code>scrollTo</code></td>
+        <td><code>string</code></td>
+        <td><code>"Keep scrolling"</code>, next section</td>
+        <td>The scroll pill and the selector it scrolls to.</td>
+      </tr>
+      <tr>
+        <td><code>video</code></td>
+        <td><code>&#123; eyebrow?: string; text: string; url: string; title?: string &#125;</code></td>
+        <td>—</td>
+        <td>The play trigger and the embed it opens.</td>
+      </tr>
+      <tr>
+        <td><code>accent</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Sets <code>--primary</code> for the section.</td>
+      </tr>
+      <tr>
+        <td><code>highlight</code></td>
+        <td><code>string</code></td>
+        <td><code>"#f5c542"</code></td>
+        <td>The second colour.</td>
+      </tr>
+      <tr>
+        <td><code>reveal</code></td>
+        <td><code>"in-view" | "immediate"</code></td>
+        <td><code>"in-view"</code></td>
+        <td>When the sequence plays.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Hero Block
+
+Several hero layouts in one component, chosen with `variant`. Built with Tailwind CSS and plain CSS animations, with no animation library.
+
+## Bento Cascade Hero
+
+An infinite vertical bento marquee hero that loops seamlessly, with staggered cards, soft edge fades and no visible reset jump.
+
+## Breathe Hero
+
+A serif headline over a staggered five-card curved arch. On scroll the centre card grows while the others drift outward and dim. Headline fonts load from Google Fonts at runtime; if that request is blocked (strict CSP), it falls back to your sans or serif font.
+
+## Solar Snapshot Hero
+
+A lightweight hero with a pointer-following sun orb, typographic curtain buttons, an avatar group and a click-to-capture Polaroid stack of section screenshots. Fonts load from Google Fonts at runtime; if that request is blocked (strict CSP), it falls back to your sans font.
 
 ### Props Reference
 
@@ -1917,6 +1895,59 @@ export default function Hero() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## About Shadcn Hero
+
+**What it is.** The library's hero sections on one page: Honeycomb Hero, Hero Carousel, Fashion Hero, Support Hero, Collage Hero, Bento Cascade Hero, Breathe Hero and Solar Snapshot Hero, plus `HeroBlock`, a general component whose `variant` prop switches between its own looks (`bounce`, `typing`, `slider`, `pet-shop`, `doctor`, `facility`, `cyclone`, `orbit` and more). Each is a separate registry item with its own install command and props.
+
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, composed from library pieces such as Animated Typography, Avatar Stack, Button and Glass Panel, which install with the item you pick. None needs an animation library. Most of them honour `prefers-reduced-motion`. Links default to `<a>`, and in Next.js you pass `next/link` as `linkComponent`.
+
+**When to use it.** Use it as the first screen of a landing page. Pick by content: photography for travel or nature (Honeycomb, Hero Carousel), looks for fashion (Fashion Hero), figures for SaaS and AI products (Support, Bento Cascade), and a general-purpose block when you want one component with several looks (`HeroBlock`).
+
+## For AI agents
+
+<AgentBrief name="hero">
+
+**When to use**
+
+- The above-the-fold section of a landing page, product page or store
+- A headline, a call to action and a visual that carries the brand
+
+**When not to use**
+
+- A closing call to action lower on the page: use <DocLink to="cta-section">CTA Section</DocLink>
+- A top bar with links: use <DocLink to="navbar">Navbar</DocLink>
+
+**Agent notes**
+
+- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `collage-hero`, `bento-cascade-hero`, `breathe-hero`, `solar-snapshot-hero` or `hero`. Installing `hero` also installs the Bento Cascade, Breathe and Solar Snapshot heroes.
+- Import from `@/components/custom/blocks/<Name>Block`, for example `{ HoneycombHero }` from `HoneycombHeroBlock` or `{ HeroBlock }` from `HeroBlock`. Use the Props Reference under each section for the data shape; most heroes need photos you supply.
+- Pass `linkComponent={Link}` from `next/link` in Next.js; the blocks never import it.
+
+</AgentBrief>
+
+## Works with other components
+
+- Put a <DocLink to="navbar">Navbar</DocLink> above any hero for a complete top of page.
+- Follow it with <DocLink to="counter-section">Counter Section</DocLink> or <DocLink to="reviews">Review Section</DocLink> for proof.
+- Close the page with a <DocLink to="cta-section">CTA Section</DocLink> and a <DocLink to="footer">Footer</DocLink>.
+
+## Which hero do I install?
+
+Match the hero to your content: Honeycomb or Hero Carousel for travel and nature photography, Fashion Hero for lookbooks, Support Hero or Bento Cascade Hero for SaaS and AI, Collage Hero for schools and studios, Breathe Hero for a curved card arch and Solar Snapshot Hero for product screenshots. Use `HeroBlock` when you want one component with many looks.
+
+## Can I install more than one hero?
+
+Yes. Each hero is its own registry item, so you can install several side by side. Installing `hero` also pulls in the Bento Cascade, Breathe and Solar Snapshot heroes.
+
+## Does the hero need photos?
+
+Most do. Honeycomb, Hero Carousel, Fashion, Collage and Solar Snapshot are built around images you pass in. Support Hero and Bento Cascade Hero lean on cards and figures instead.
+
+## Can I use it without Next.js?
+
+Yes. The blocks import nothing from `next/*`. Links render through `linkComponent`, which defaults to `<a>`.
+
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 <DocsJsonLd slug="hero" />
+<FaqJsonLd slug="hero" />

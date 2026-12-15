@@ -146,7 +146,7 @@ export default function WeekSplit() {
   );
 }`;
 
-export const usageTrafficSources = `import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
+export const usageTrafficSources = `import { TrafficSourcesChart } from "@/components/custom/blocks/TrafficSourcesChartBlock";
 
 const sources = [
   { label: "Direct", value: 3420 },
@@ -159,8 +159,7 @@ const sources = [
 export default function TrafficSourcesDemo() {
   return (
     <div className="w-full max-w-lg mx-auto">
-      <ChartBlock
-        type="traffic-sources"
+      <TrafficSourcesChart
         data={sources}
         signUps={412}
         title="Traffic sources"
@@ -170,7 +169,7 @@ export default function TrafficSourcesDemo() {
   );
 }`;
 
-export const usageVisitorsByCountry = `import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
+export const usageVisitorsByCountry = `import { VisitorsByCountryChart } from "@/components/custom/blocks/VisitorsByCountryChartBlock";
 
 const countryVisits = [
   { label: "United States", value: 4250, code: "US" },
@@ -184,8 +183,7 @@ const countryVisits = [
 export default function CountryVisitorsDemo() {
   return (
     <div className="w-full max-w-lg mx-auto">
-      <ChartBlock
-        type="visitors-by-country"
+      <VisitorsByCountryChart
         data={countryVisits}
         title="Visitors by country"
         caption="Today"
@@ -194,7 +192,7 @@ export default function CountryVisitorsDemo() {
   );
 }`;
 
-export const usageMetricsOverview = `import { ChartBlock, type MetricTabItem } from "@/components/custom/blocks/ChartBlock";
+export const usageMetricsOverview = `import { MetricsOverviewChart, type MetricTabItem } from "@/components/custom/blocks/MetricsOverviewChartBlock";
 import { MailIcon, PenLineIcon, UserPlusIcon, WalletIcon } from "@/components/custom/ui/animated-icons";
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
@@ -235,8 +233,7 @@ const overviewMetrics: MetricTabItem[] = [
 export default function MetricsOverviewDemo() {
   return (
     <div className="w-full max-w-4xl mx-auto">
-      <ChartBlock
-        type="metrics-overview"
+      <MetricsOverviewChart
         metrics={overviewMetrics}
         title="This year by month"
         caption="vs last month"
@@ -245,7 +242,7 @@ export default function MetricsOverviewDemo() {
   );
 }`;
 
-export const usageMultiArea = `import { ChartBlock, type ChartSeries } from "@/components/custom/blocks/ChartBlock";
+export const usageMultiArea = `import { SeriesChart, type ChartSeries } from "@/components/custom/blocks/SeriesChartBlock";
 
 // Ninety days of orders per channel, a little noisy so the curves read as real.
 const MONTHS = ["Aug", "Sep", "Oct", "Nov"];
@@ -270,8 +267,7 @@ const channels: ChartSeries[] = [
 export default function OrdersByChannel() {
   return (
     <div className="w-full max-w-2xl mx-auto">
-      <ChartBlock
-        type="multi-area"
+      <SeriesChart
         labels={days}
         series={channels}
         title="Orders by channel"
@@ -282,7 +278,7 @@ export default function OrdersByChannel() {
   );
 }`;
 
-export const usageRadar = `import { ChartBlock, type ChartSeries } from "@/components/custom/blocks/ChartBlock";
+export const usageRadar = `import { RadarChart, type ChartSeries } from "@/components/custom/blocks/RadarChartBlock";
 
 const axes = ["Accuracy", "Tone", "Brevity", "Tool use", "Speed", "Safety"];
 
@@ -298,8 +294,7 @@ const live: ChartSeries = { label: "v2 · live", values: [86, 84, 83, 86, 82, 83
 export default function PromptEvals() {
   return (
     <div className="w-full max-w-md mx-auto">
-      <ChartBlock
-        type="radar"
+      <RadarChart
         labels={axes}
         series={versions}
         baseline={live}
@@ -394,6 +389,15 @@ export default function PromptEvals() {
       props: { type: "stacked-bar" },
       usage: usageStackedBar,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={330}
+  name="chart"
+  colorControl
+  columns={1}
+  installation={<Installation name="series-chart" usage="below" />}
+  examples={[
     {
       minHeight: 310,
       title: "Multi-area chart",
@@ -407,7 +411,17 @@ export default function PromptEvals() {
       ],
       props: { type: "multi-area" },
       usage: usageMultiArea,
+      code: extractCode("src/components/custom/blocks/SeriesChartBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={330}
+  name="chart"
+  colorControl
+  columns={1}
+  installation={<Installation name="radar-chart" usage="below" />}
+  examples={[
     {
       minHeight: 310,
       title: "Radar chart",
@@ -421,7 +435,17 @@ export default function PromptEvals() {
       ],
       props: { type: "radar" },
       usage: usageRadar,
+      code: extractCode("src/components/custom/blocks/RadarChartBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={330}
+  name="chart"
+  colorControl
+  columns={1}
+  installation={<Installation name="traffic-sources-chart" usage="below" />}
+  examples={[
     {
       minHeight: 310,
       title: "Traffic sources gauge",
@@ -435,7 +459,17 @@ export default function PromptEvals() {
       ],
       props: { type: "traffic-sources" },
       usage: usageTrafficSources,
+      code: extractCode("src/components/custom/blocks/TrafficSourcesChartBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={330}
+  name="chart"
+  colorControl
+  columns={1}
+  installation={<Installation name="visitors-by-country-chart" usage="below" />}
+  examples={[
     {
       minHeight: 310,
       title: "Visitors by country",
@@ -443,7 +477,17 @@ export default function PromptEvals() {
       description: "A barcode of visitor share with ISO country badges and a ranked list.",
       props: { type: "visitors-by-country" },
       usage: usageVisitorsByCountry,
+      code: extractCode("src/components/custom/blocks/VisitorsByCountryChartBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={330}
+  name="chart"
+  colorControl
+  columns={1}
+  installation={<Installation name="metrics-overview-chart" usage="below" />}
+  examples={[
     {
       minHeight: 310,
       title: "Metrics overview tabs",
@@ -457,13 +501,14 @@ export default function PromptEvals() {
       ],
       props: { type: "metrics-overview" },
       usage: usageMetricsOverview,
+      code: extractCode("src/components/custom/blocks/MetricsOverviewChartBlock.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Chart
 
-**What it is.** **Shadcn Chart** (`ChartBlock`) draws eleven chart types from a `type` prop: `bar`, `line`, `pie`, `donut`, `donut-legend`, `stacked-bar`, `traffic-sources`, `visitors-by-country`, `metrics-overview`, `multi-area` and `radar`. Most read a `data` array of `{ label, value }`. `multi-area` and `radar` read `labels` and `series`, and `metrics-overview` reads `metrics`.
+**What it is.** **Shadcn Chart** is six items. `ChartBlock` (`chart`) draws `bar`, `line`, `pie`, `donut`, `donut-legend` and `stacked-bar` from one `data` array of `{ label, value }`. Five charts take their own data and are their own items: `SeriesChart` (`series-chart`), `RadarChart` (`radar-chart`), `MetricsOverviewChart` (`metrics-overview-chart`), `TrafficSourcesChart` (`traffic-sources-chart`) and `VisitorsByCountryChart` (`visitors-by-country-chart`).
 
 **How it is built.** Plain SVG and HTML with no `recharts`, `chart.js` or `gsap`. Marks animate in once the chart scrolls into view, every chart opens a tooltip on hover or keyboard focus, and the colours are shades of the theme accent, so every preset on the Themes page restyles it. Installing it also adds the animated icon set.
 
@@ -485,12 +530,12 @@ export default function PromptEvals() {
 
 **Agent notes**
 
-- `ChartBlock` takes `type` (`"bar" | "line" | "pie" | "donut" | "donut-legend" | "stacked-bar" | "traffic-sources" | "visitors-by-country" | "metrics-overview" | "multi-area" | "radar"`).
-- `data` is `{ label, value }[]`. `multi-area` and `radar` take `labels: string[]` plus `series: { label, values: number[] }[]`; `radar` also takes `baseline`.
+- Six items: ask the user which chart they want, then install only that item. `ChartBlock` (`chart`, from `@/components/custom/blocks/ChartBlock`) takes `type` (`"bar" | "line" | "pie" | "donut" | "donut-legend" | "stacked-bar"`) and `data` as `{ label, value }[]`. The others are separate files: `SeriesChart` (`SeriesChartBlock`) and `RadarChart` (`RadarChartBlock`) take `labels: string[]` plus `series: { label, values: number[] }[]` (radar also `baseline`); `MetricsOverviewChart`, `TrafficSourcesChart` and `VisitorsByCountryChart` live in `MetricsOverviewChartBlock`, `TrafficSourcesChartBlock` and `VisitorsByCountryChartBlock`.
+- The old `ChartBlock` still accepts the other `type` values (`traffic-sources`, `visitors-by-country`, `metrics-overview`, `multi-area`, `radar`) and forwards to the new items for one release, which makes `chart` install all six. Do not use them in new code.
 - There is no `"area"` type. Use `type="line"` for one series, or `multi-area` for several. `showArea={false}` gives a bare line.
-- Width is 100% responsive. `height` defaults to 300 for `bar`, `line`, `pie` and `donut`, and 240 for `multi-area`. The card charts size to their content.
+- Width is 100% responsive. `height` defaults to 300 for `bar`, `line`, `pie` and `donut`, and 240 for `SeriesChart`. The card charts size to their content.
 - Bar and line charts scale from 0 to a rounded maximum, so there is no negative axis.
-- The card charts (`traffic-sources`, `visitors-by-country`, `metrics-overview`, `multi-area`, `radar`) bring their own surface. Wrap the others in a card.
+- The five separate charts (series, radar, metrics overview, traffic sources, visitors by country) bring their own surface. Wrap the others in a card.
 
 </AgentBrief>
 

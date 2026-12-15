@@ -13,113 +13,14 @@ A floating pill nav with one dropdown panel that morphs between menus, a sliding
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/navigation-menu.json
+npx shadcn@latest add https://avaraui.com/r/navigation-menu-split.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/navigation-menu
-```
-
-## With dropdown panels
-
-Hover or focus a trigger and one panel opens under the bar, then resizes and blurs between menus.
-
-- Put `NavigationMenuContent` beside a trigger. All menus share one panel, so moving between them morphs it.
-- Set `defaultValue` to the current page's item value. The active pill rests there.
-
-```tsx
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLabel,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/custom/blocks/NavigationMenu";
-import {
-  BookOpenIcon,
-  ChartLineIcon,
-  CompassIcon,
-  LifeBuoyIcon,
-  RocketIcon,
-  ShieldCheckIcon,
-  SparklesIcon,
-  WebhookIcon,
-  WorkflowIcon,
-} from "@/components/custom/ui/animated-icons";
-
-export default function SiteNav() {
-  return (
-    <div className="mx-auto w-full max-w-2xl">
-      <NavigationMenu defaultValue="product">
-        <NavigationMenuList>
-          <NavigationMenuItem value="product">
-            <NavigationMenuTrigger>Product</NavigationMenuTrigger>
-            <NavigationMenuContent className="w-[17rem] sm:w-[34rem] sm:grid sm:grid-cols-[1fr_1.1fr] sm:gap-1">
-              <NavigationMenuLink
-                href="#"
-                className="hidden flex-col justify-between gap-10 bg-[#F7F7F6] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70 sm:row-span-4 sm:flex"
-              >
-                <span className="grid size-9 place-items-center rounded-xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
-                  <SparklesIcon className="size-4" />
-                </span>
-                <span>
-                  <span className="block text-sm font-medium">What&apos;s new</span>
-                  <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
-                    Automations 2.0 ships today, with branching and retries built in.
-                  </span>
-                </span>
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#" icon={ChartLineIcon} description="Track growth as it happens.">
-                Analytics
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#" icon={WorkflowIcon} description="Build flows without code.">
-                Automations
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#" icon={WebhookIcon} description="Connect the tools you use.">
-                Integrations
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#" icon={ShieldCheckIcon} description="Audit logs and SSO.">
-                Security
-              </NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-
-          <NavigationMenuItem value="resources">
-            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-            <NavigationMenuContent className="w-[17rem] sm:w-[20rem]">
-              <NavigationMenuLabel>Learn</NavigationMenuLabel>
-              <NavigationMenuLink href="#" icon={BookOpenIcon} description="Guides and API reference.">
-                Documentation
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#" icon={CompassIcon} description="Start here, step by step.">
-                Tutorials
-              </NavigationMenuLink>
-              <NavigationMenuLabel>Support</NavigationMenuLabel>
-              <NavigationMenuLink href="#" icon={RocketIcon} description="See what shipped this week.">
-                Changelog
-              </NavigationMenuLink>
-              <NavigationMenuLink href="#" icon={LifeBuoyIcon} description="Talk to a real person.">
-                Help center
-              </NavigationMenuLink>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-
-          <NavigationMenuItem value="pricing">
-            <NavigationMenuLink href="#">Pricing</NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem value="about">
-            <NavigationMenuLink href="#">About</NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
-    </div>
-  );
-}
+npx shadcn@latest add @avara-ui/navigation-menu-split
 ```
 
 ## Sub links
@@ -136,13 +37,15 @@ import {
   NavigationMenuLabel,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/custom/blocks/NavigationMenu";
+import {
   NavigationMenuSplit,
   NavigationMenuSplitList,
   NavigationMenuSplitPane,
   NavigationMenuSplitPanes,
   NavigationMenuSplitTrigger,
-  NavigationMenuTrigger,
-} from "@/components/custom/blocks/NavigationMenu";
+} from "@/components/custom/blocks/NavigationMenuSplit";
 import {
   ChartLineIcon,
   LifeBuoyIcon,
@@ -245,12 +148,45 @@ export default function ProductNav() {
 
 **Agent notes**
 
-- Installs via `navigation-menu` (`@/components/custom/blocks/NavigationMenu`). There is no `variant` or `color` prop, so there is nothing to ask the user about its look.
+- Two items: `navigation-menu` (`@/components/custom/blocks/NavigationMenu`) is the bar, and `navigation-menu-split` (`@/components/custom/blocks/NavigationMenuSplit`) is the optional sub-links flyout. Ask whether the user wants sub links, then install `navigation-menu` alone or with the flyout. There is no `variant` or `color` prop.
 - Keep the hierarchy `NavigationMenu` → `NavigationMenuList` → `NavigationMenuItem` → `NavigationMenuTrigger` + `NavigationMenuContent` (or a `NavigationMenuLink`). Every item needs a unique `value`.
 - It renders plain `<a>` links. Pass your router's navigation in `onClick`, or wrap the link yourself.
 - Give `NavigationMenuContent` an explicit width in `className` (`w-[17rem] sm:w-[34rem]`). The panel sizes itself from it and clamps to the screen.
-- For a menu with sub links, use `NavigationMenuSplit` inside `NavigationMenuContent`: `NavigationMenuSplitList` holds `NavigationMenuSplitTrigger` rows, `NavigationMenuSplitPanes` holds one `NavigationMenuSplitPane` per row, and each row's `value` must equal its pane's `value`.
+- For a menu with sub links, install `navigation-menu-split` and use `NavigationMenuSplit` inside `NavigationMenuContent`: `NavigationMenuSplitList` holds `NavigationMenuSplitTrigger` rows, `NavigationMenuSplitPanes` holds one `NavigationMenuSplitPane` per row, and each row's `value` must equal its pane's `value`.
 - Icons come from `@/components/custom/ui/animated-icons`, and it installs with the item.
+
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/navigation
+
+**When to use it.** A floating pill nav with one dropdown panel that morphs between menus, and an optional split flyout for sub links inside a panel.
+
+**When to use something else:**
+
+- [Navbar](https://avaraui.com/docs/nextjs/navbar): for a complete header with a logo, actions and a mobile drawer.
+- [Menubar](https://avaraui.com/docs/nextjs/menubar): for File/Edit/View command menus in an app.
+
+**Gotchas:**
+
+- The split flyout only works inside a `NavigationMenuContent`, so `navigation-menu-split` is added next to `navigation-menu`, never on its own.
+- `navigation-menu` still re-exports the split parts for one release, so old imports keep working; new code imports them from `NavigationMenuSplit`.
+
+### The 2 variants
+
+1. **Dropdown panels** (`panels`): A pill bar of links and triggers; one shared panel opens under it and morphs between menus.
+   - Live: https://avaraui.com/view/navigation/panels
+   - Best for: a marketing site header or a section switcher
+   - Avoid if: the menu needs a second column of sub links
+   - Traits: sliding active pill, hover pill, one morphing panel
+   - Install: `npx shadcn@latest add @avara-ui/navigation-menu`
+   - Docs: https://avaraui.com/docs/nextjs/navigation#with-dropdown-panels
+2. **Sub links flyout** (`sub-links`): Inside a panel, rows on the left swap a gray well on the right; on phones each row expands in place.
+   - Live: https://avaraui.com/view/navigation/sub-links
+   - Best for: a product menu where every entry has its own short list of links
+   - Avoid if: every menu is a flat list of links
+   - Traits: row and pane share a value, accordion on phones, needs navigation-menu
+   - Install: `npx shadcn@latest add @avara-ui/navigation-menu-split`
+   - Docs: https://avaraui.com/docs/nextjs/navigation#sub-links
 
 ## Props Reference
 

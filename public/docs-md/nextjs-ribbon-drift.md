@@ -15,25 +15,25 @@ Originally the visual counterpart for authentication layouts, it works as a stan
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/ribbon-drift.json
+npx shadcn@latest add https://avaraui.com/r/ribbon-logos.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/ribbon-drift
+npx shadcn@latest add @avara-ui/ribbon-logos
 ```
 
 ### Cross Ribbon Logos
 
 Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient.
 
-- `variant="cross-logos"` switches to the two intersecting brand ribbons.
+- Render `RibbonLogos` for the two intersecting brand ribbons, with `logosTop` and `logosBottom` as `{ name, logo }[]`.
 - `speed` is the seconds one marquee takes to scroll (48 by default).
 
 ```tsx
-import { RibbonLogos } from "@/components/custom/blocks/RibbonDriftBlock";
+import { RibbonLogos } from "@/components/custom/blocks/RibbonLogosBlock";
 
 export default function CrossRibbonLogosExample() {
   return (
@@ -54,72 +54,11 @@ export default function CrossRibbonLogosExample() {
 }
 ```
 
-### Ribbon Drift Hero Card
-
-Dual infinite marquee ribbons, central 3D character, ambient gradient drift, and frosted promo card.
-
-- Use `color` tunes the glow, the diamond separators and the hover accents.
-- `ribbonsTop` and `ribbonsBottom` fill the two ribbons, tilted opposite ways.
-
-```tsx
-import { RibbonDriftBlock } from "@/components/custom/blocks/RibbonDriftBlock";
-
-const AVATARS = [
-  {
-    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
-    alt: "Ana Watson",
-    name: "Ana Watson",
-    designation: "Founder & CEO",
-  },
-  {
-    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
-    alt: "Tom Hardy",
-    name: "Tom Hardy",
-    designation: "Co-Founder & CTO",
-  },
-  {
-    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
-    alt: "Mara Jade",
-    name: "Mara Jade",
-    designation: "Managing Director",
-  },
-];
-
-export default function RibbonDriftCardExample() {
-  return (
-    <div className="w-full min-h-[580px] p-2 sm:p-6 flex items-center justify-center">
-      <div className="w-full max-w-4xl">
-        <RibbonDriftBlock
-          color="primary"
-          image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png"
-          ribbonsTop={[
-            "Interviews run day and night",
-            "Every applicant, the same questions",
-            "Recordings ready for your review",
-          ]}
-          ribbonsBottom={[
-            "Qualified candidates, interviewed in minutes",
-            "Your first round, handled",
-            "You make every hiring decision",
-          ]}
-          promo={{
-            title: "Interviews run day and night",
-            body: "See who qualified while you were away",
-            href: "#",
-            avatars: AVATARS,
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-```
-
 ## About Shadcn Ribbon Drift
 
 **What it is.** **Shadcn Ribbon Drift** (`RibbonDriftBlock`) is a hero showcase card pairing two angled infinite marquee ribbons with a drifting ambient gradient backdrop, central 3D artwork, and a frosted glass promo overlay.
 
-**How it is built.** `RibbonDriftBlock` supports `"default"` (split promo card and dual tilted ribbons) and `"cross-logos"` (intersecting brand logo ribbons), with configurable `speed`, `ribbonsTop`, `ribbonsBottom`, and `color` accents.
+**How it is built.** The hero card (`ribbon-drift`) has a split promo card and dual tilted ribbons, with configurable `speed`, `ribbonsTop`, `ribbonsBottom`, and `color` accents. The intersecting brand logo ribbons are their own item, `RibbonLogos` (`ribbon-logos`).
 
 **When to use it.** Use it for authentication side-panels, product launch heroes, onboarding cards, and partner ecosystem showcases.
 
@@ -137,8 +76,8 @@ export default function RibbonDriftCardExample() {
 
 **Agent notes**
 
-- `RibbonDriftBlock` supports `variant` (`"default" | "cross-logos"`), `speed` (seconds per pass, default `48`), `ribbonsTop`, `ribbonsBottom`, and `color`.
-- Use `variant="cross-logos"` for intersecting brand logo ribbons or `variant="default"` for a frosted promo card hero.
+- Two items: ask the user which look they want, then install only that one. `RibbonDriftBlock` (`ribbon-drift`, from `@/components/custom/blocks/RibbonDriftBlock`) is the frosted promo card hero and takes `speed` (seconds per pass, default `48`), `ribbonsTop`, `ribbonsBottom`, and `color`. `RibbonLogos` (`ribbon-logos`, from `@/components/custom/blocks/RibbonLogosBlock`) is the intersecting brand logo ribbons and takes `logosTop`, `logosBottom`, `bgColor`, `speed` and `color`.
+- `variant="cross-logos"` on `RibbonDriftBlock` still works and forwards to `RibbonLogos`, but it makes `ribbon-drift` install the logos item too. Do not use it in new code.
 - Tunes glow, diamond separators, and hover accents automatically from `color`.
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
@@ -149,7 +88,7 @@ All 2 options as live previews: https://avaraui.com/view/ribbon-drift
 
 **Gotchas:**
 
-- Both are looks of the one `ribbon-drift` item: install it once and set `variant` from the index.
+- Each look is its own item (`ribbon-logos` renders `RibbonLogos`, `ribbon-drift` renders `RibbonDriftBlock`): install only the one the user picks. The old `variant="cross-logos"` on `RibbonDriftBlock` still works but installs both.
 - `color` tunes the ambient glow for either look; `bgColor` overrides the background with a custom colour.
 
 ### The 2 variants
@@ -159,8 +98,7 @@ All 2 options as live previews: https://avaraui.com/view/ribbon-drift
    - Best for: a trusted-by or partner strip that should feel animated
    - Avoid if: you have no brand logos to show; you want a hero card with a central illustration
    - Traits: criss-crossing ribbons, brand logos, frosted glass, ambient background
-   - Install: `npx shadcn@latest add @avara-ui/ribbon-drift`
-   - Set these props: `{"variant":"cross-logos"}`
+   - Install: `npx shadcn@latest add @avara-ui/ribbon-logos`
    - Docs: https://avaraui.com/docs/nextjs/ribbon-drift#cross-ribbon-logos
 2. **Hero card** (`default`): Two tilted marquee ribbons around a central 3D character, with a frosted promo card.
    - Live: https://avaraui.com/view/ribbon-drift/default
@@ -168,7 +106,6 @@ All 2 options as live previews: https://avaraui.com/view/ribbon-drift
    - Avoid if: you only need a quiet logo strip
    - Traits: tilted ribbons, 3D character, frosted promo card, ambient background
    - Install: `npx shadcn@latest add @avara-ui/ribbon-drift`
-   - Set these props: `{"variant":"default"}`
    - Docs: https://avaraui.com/docs/nextjs/ribbon-drift#ribbon-drift-hero-card
 
 ## Props Reference

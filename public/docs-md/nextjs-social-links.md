@@ -13,14 +13,14 @@ Brand-colour icon rows, a connect card and share buttons that open as a menu, a 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/social-links.json
+npx shadcn@latest add https://avaraui.com/r/social-share.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/social-links
+npx shadcn@latest add @avara-ui/social-share
 ```
 
 ## Share menu
@@ -32,7 +32,7 @@ A share button in a document toolbar. The bubble opens by itself as the page loa
 - `note` is the quiet line at the foot of the list, next to the copy-link chip.
 
 ```tsx
-import { SocialSharePopover, type SocialLink } from "@/components/custom/blocks/SocialLinksBlock";
+import { SocialSharePopover, type SocialLink } from "@/components/custom/blocks/SocialShareBlock";
 import { BookmarkIcon, SendIcon, Share2Icon, Trash2Icon, UsersIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 
@@ -89,73 +89,6 @@ export default function DocumentToolbar() {
 }
 ```
 
-## Brand colours
-
-Every network in its own brand colour on one soft track. This is the default look, and a pill slides to whichever icon you hover.
-
-- `links` is the only required prop: `{ network, href, label? }[]`, drawn in the order given.
-
-```tsx
-import { SocialLinks } from "@/components/custom/blocks/SocialLinksBlock";
-
-export default function BrandColours() {
-  return (
-    <div className="mx-auto flex w-full max-w-xl justify-center p-4 sm:p-6 md:p-8">
-      <SocialLinks
-        className="justify-center"
-        links={[
-          { network: "x", href: "#" },
-          { network: "github", href: "#" },
-          { network: "linkedin", href: "#" },
-          { network: "youtube", href: "#" },
-          { network: "instagram", href: "#" },
-          { network: "facebook", href: "#" },
-          { network: "discord", href: "#" },
-          { network: "dribbble", href: "#" },
-          { network: "whatsapp", href: "#" },
-          { network: "telegram", href: "#" },
-          { network: "email", href: "#" },
-        ]}
-      />
-    </div>
-  );
-}
-```
-
-## Icons
-
-The same row with every mark in the text colour, for a footer or header that should stay quiet.
-
-- `tone="mono"` draws every mark in the text colour. The default, `"brand"`, paints each in its own colour.
-
-```tsx
-import { SocialLinks } from "@/components/custom/blocks/SocialLinksBlock";
-
-export default function MonoIcons() {
-  return (
-    <div className="mx-auto flex w-full max-w-xl justify-center p-4 sm:p-6 md:p-8">
-      <SocialLinks
-        tone="mono"
-        className="justify-center"
-        links={[
-          { network: "x", href: "#" },
-          { network: "github", href: "#" },
-          { network: "linkedin", href: "#" },
-          { network: "youtube", href: "#" },
-          { network: "instagram", href: "#" },
-          { network: "facebook", href: "#" },
-          { network: "discord", href: "#" },
-          { network: "dribbble", href: "#" },
-          { network: "whatsapp", href: "#" },
-          { network: "telegram", href: "#" },
-          { network: "email", href: "#" },
-        ]}
-      />
-    </div>
-  );
-}
-```
-
 ## Share bubble
 
 The built-in round button on an article opens a capsule of icons above it, with a tail pointing back at the button.
@@ -164,7 +97,7 @@ The built-in round button on an article opens a capsule of icons above it, with 
 - `align="end"` lines the bubble up with the button's right edge, so a button at a card's right side stays on it.
 
 ```tsx
-import { SocialSharePopover } from "@/components/custom/blocks/SocialLinksBlock";
+import { SocialSharePopover } from "@/components/custom/blocks/SocialShareBlock";
 
 export default function PostCard() {
   return (
@@ -215,7 +148,7 @@ A floating button on a trail photo fans its links out along an arc. Tap the butt
 - `radius` is the distance in px from the button's centre to each link's centre. The default is 92; a short card uses less.
 
 ```tsx
-import { SocialShareFan } from "@/components/custom/blocks/SocialLinksBlock";
+import { SocialShareFan } from "@/components/custom/blocks/SocialShareBlock";
 
 export default function TrailCard() {
   return (
@@ -263,185 +196,6 @@ export default function TrailCard() {
 }
 ```
 
-## Share dialog
-
-A video with a poster image opens a share dialog: round brand buttons with names, the link with a copy button, and a checkbox that adds the start time to the link.
-
-- `variant="solid"` fills each icon's circle with its brand colour and draws the mark in white.
-- `labels` writes each network's name under its icon.
-
-```tsx
-"use client";
-
-import { useState } from "react";
-import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/custom/blocks/DialogBlock";
-import { SocialCopyField, SocialLinks } from "@/components/custom/blocks/SocialLinksBlock";
-import { PlayIcon, Share2Icon } from "@/components/custom/ui/animated-icons";
-
-export default function ShareVideo() {
-  const [startAt, setStartAt] = useState(false);
-  const url = "https://avara.video/watch/xaZ8m5zSYRg" + (startAt ? "?t=66" : "");
-  const q = encodeURIComponent(url);
-
-  return (
-    <div className="mx-auto w-full max-w-md p-4 sm:p-6 md:p-8">
-      <Dialog>
-        <article className="rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-3">
-          <div className="relative grid aspect-video place-items-center overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-stone-800 via-stone-600 to-stone-400">
-            <img
-              src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1000,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
-              alt="Sunlight breaking over green hills and a winding road"
-              className="absolute inset-0 size-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/0 to-black/0" />
-            <span className="relative grid size-14 place-items-center rounded-full bg-white/25 text-white ring-1 ring-white/30 backdrop-blur-md">
-              <PlayIcon className="size-6" />
-            </span>
-            <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white">12:04</span>
-          </div>
-          <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-4">
-            <div className="min-w-0">
-              <h3 className="truncate text-sm font-semibold">Designing calm interfaces</h3>
-              <p className="mt-0.5 truncate text-xs text-muted-foreground">Avara · 12 min</p>
-            </div>
-            <DialogTrigger
-              variant="plain"
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-sm font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70 active:scale-[0.98]"
-            >
-              <Share2Icon className="size-4" />
-              Share
-            </DialogTrigger>
-          </div>
-        </article>
-        <DialogContent size="md">
-          <DialogHeader>
-            <DialogTitle>Share</DialogTitle>
-          </DialogHeader>
-          <DialogBody className="pb-6">
-            <SocialLinks
-              variant="solid"
-              size="lg"
-              labels
-              className="justify-between"
-              links={[
-                { network: "facebook", href: "https://www.facebook.com/sharer/sharer.php?u=" + q },
-                { network: "x", href: "https://x.com/intent/post?url=" + q },
-                { network: "linkedin", href: "https://www.linkedin.com/sharing/share-offsite/?url=" + q },
-                { network: "whatsapp", href: "https://wa.me/?text=" + q },
-                { network: "telegram", href: "https://t.me/share/url?url=" + q },
-                { network: "email", href: "mailto:?subject=Designing%20calm%20interfaces&body=" + q },
-              ]}
-            />
-            <SocialCopyField className="mt-6" url={url} />
-            <label className="mt-5 flex cursor-pointer items-center gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={startAt}
-                onChange={(e) => setStartAt(e.target.checked)}
-                className="size-4 accent-primary"
-              />
-              Start at <span className="text-muted-foreground">1:06</span>
-            </label>
-          </DialogBody>
-        </DialogContent>
-      </Dialog>
-    </div>
-  );
-}
-```
-
-## Link-in-bio profile
-
-A designer's profile page: cover, avatar, role, bio, skills, stats and a booking button on one card, with every account as a row with its handle beside it. It stacks on phones.
-
-- `handle` on a link is the second line of its row, such as `@ayesha`.
-- `label` on a link replaces the row's name, as in `Email me`.
-- `title` is the small group label above the rows, such as `Find me online`.
-
-```tsx
-import { SocialLinkList } from "@/components/custom/blocks/SocialLinksBlock";
-import { CheckIcon, MapPinIcon } from "@/components/custom/ui/animated-icons";
-
-export default function DesignerProfile() {
-  return (
-    <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-      <div className="grid items-start gap-5 sm:grid-cols-[1fr_17rem]">
-        <article className="rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-2">
-          <div className="relative h-28 overflow-hidden rounded-[1.25rem]">
-            <img src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1000,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" alt="" className="size-full object-cover" />
-            <span className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-neutral-900 backdrop-blur-sm">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              Booking Jan 2027
-            </span>
-          </div>
-          <div className="px-4 pb-4">
-            <img
-              src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_200,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg"
-              alt="Ayesha Karim"
-              className="relative -mt-9 size-[4.5rem] rounded-full object-cover ring-4 ring-card"
-            />
-            <div className="mt-3 flex items-center gap-2">
-              <h3 className="text-lg font-semibold tracking-tight">Ayesha Karim</h3>
-              <span className="grid size-4 place-items-center rounded-full bg-primary text-primary-foreground" title="Verified">
-                <CheckIcon className="size-2.5" />
-              </span>
-            </div>
-            <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-              Product designer
-              <span aria-hidden>·</span>
-              <MapPinIcon className="size-3.5" />
-              Dhaka
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              I design and ship interfaces for fintech and health teams. Previously at Bkash and Pathao.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {["Design systems", "Prototyping", "Next.js"].map((skill) => (
-                <span key={skill} className="rounded-full bg-[#F7F7F6] px-3 py-1 text-xs text-foreground dark:bg-background/50">
-                  {skill}
-                </span>
-              ))}
-            </div>
-            <dl className="mt-5 grid grid-cols-3 gap-2 rounded-[1.25rem] bg-[#F7F7F6] p-3 text-center dark:bg-background/50">
-              {[
-                ["8 yrs", "Experience"],
-                ["64", "Projects"],
-                ["4.9", "Client rating"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <dt className="text-base font-semibold leading-none">{value}</dt>
-                  <dd className="mt-1.5 text-xs text-muted-foreground">{label}</dd>
-                </div>
-              ))}
-            </dl>
-            <a
-              href="#"
-              className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity duration-500 hover:opacity-90 active:scale-[0.98]"
-            >
-              Book a call
-            </a>
-          </div>
-        </article>
-        <SocialLinkList
-          title="Find me online"
-          links={[
-            { network: "dribbble", href: "#", handle: "dribbble.com/ayesha" },
-            { network: "linkedin", href: "#", handle: "in/ayeshakarim" },
-            { network: "github", href: "#", handle: "@ayesha" },
-            { network: "x", href: "#", handle: "@ayesha_design" },
-            { network: "instagram", href: "#", handle: "@ayesha.designs" },
-            { network: "email", href: "#", label: "Email me", handle: "hello@ayesha.design" },
-          ]}
-        />
-      </div>
-    </div>
-  );
-}
-```
-
 ## About Shadcn Social Links
 
 **What it is.** Five parts for one job. `SocialLinks` is a row of icons, `SocialLinkList` is a card of rows with handles, `SocialSharePopover` opens a bubble with a tail (a list of apps or a row of icons), `SocialShareFan` fans its links along an arc, and `SocialCopyField` is the link field with a copy button for a share dialog. They cover X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail and email, each in its brand colour by default.
@@ -462,7 +216,7 @@ export default function DesignerProfile() {
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/SocialLinksBlock`: `SocialLinks`, `SocialLinkList`, `SocialSharePopover`, `SocialShareFan`, `SocialCopyField` and the `SocialLink` type
+- Two items. `social-links` (`@/components/custom/blocks/SocialLinksBlock`) exports `SocialLinks`, `SocialLinkList` and the `SocialLink` type. `social-share` (`@/components/custom/blocks/SocialShareBlock`) exports `SocialSharePopover`, `SocialShareFan` and `SocialCopyField`. Install only the one the user picks; `social-links` still re-exports the share parts for one release, so it installs the share item too
 - `links` is `{ network, href, label?, handle? }[]`. For sharing, put the share-intent URL in `href`
 - `tone` defaults to `"brand"` (each mark in its colour); pass `tone="mono"` for one quiet colour
 - `SocialLinks` has four looks (`pill`, `tile`, `ghost`, `solid`) and the share buttons open as a menu, a bubble, a fan or a dialog: ask the user which one they want
@@ -475,7 +229,7 @@ All 7 options as live previews: https://avaraui.com/view/social-links
 
 **Gotchas:**
 
-- All looks are one `social-links` item: install it once and import `SocialLinks`, `SocialLinkList`, `SocialSharePopover`, `SocialShareFan` or `SocialCopyField`.
+- Two items: `social-links` has `SocialLinks` and `SocialLinkList`; `social-share` has `SocialSharePopover`, `SocialShareFan` and `SocialCopyField`. Install only the one the user picks. The share dialog is `SocialLinks` plus `SocialCopyField` inside a `Dialog`, so it installs `social-links`, which still re-exports the share parts for one release.
 - `links` is `{ network, href, label?, handle? }[]`, drawn in the order given; external links open in a new tab with `rel="noopener noreferrer"` unless `external={false}`. For sharing, put the share-intent URL in `href`.
 - `tone` defaults to `"brand"` (each mark in its colour); `tone="mono"` draws them in the text colour. `SocialLinks` takes `variant` (`pill`, `tile`, `ghost`, `solid`) and `size`.
 
@@ -486,7 +240,7 @@ All 7 options as live previews: https://avaraui.com/view/social-links
    - Best for: a document, file or dashboard toolbar
    - Avoid if: there is no room above the button
    - Traits: bubble with tail, list of apps, own trigger
-   - Install: `npx shadcn@latest add @avara-ui/social-links`
+   - Install: `npx shadcn@latest add @avara-ui/social-share`
    - Docs: https://avaraui.com/docs/nextjs/social-links#share-menu
 2. **Brand colours** (`brand`): Every network in its own brand colour on one soft track, with a pill that slides to the hovered icon: the default.
    - Live: https://avaraui.com/view/social-links/brand
@@ -514,14 +268,14 @@ All 7 options as live previews: https://avaraui.com/view/social-links
    - Best for: an article or post footer
    - Avoid if: there are more than five or six networks
    - Traits: bubble with tail, icon row, built-in button
-   - Install: `npx shadcn@latest add @avara-ui/social-links`
+   - Install: `npx shadcn@latest add @avara-ui/social-share`
    - Docs: https://avaraui.com/docs/nextjs/social-links#share-bubble
 6. **Share fan** (`fan`): A floating button on a trail photo fans its links out along an arc.
    - Live: https://avaraui.com/view/social-links/fan
    - Best for: a photo, video or product image
    - Avoid if: the button sits mid-page with no room on the arc's side
    - Traits: arc of round buttons, floating button
-   - Install: `npx shadcn@latest add @avara-ui/social-links`
+   - Install: `npx shadcn@latest add @avara-ui/social-share`
    - Docs: https://avaraui.com/docs/nextjs/social-links#share-fan
 7. **Share dialog** (`dialog`): A dialog with round brand buttons, the link with a copy button, and an option that changes the link.
    - Live: https://avaraui.com/view/social-links/dialog

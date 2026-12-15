@@ -13,125 +13,17 @@ An envelope sleeve with a pass that slides out and flips in 3D. Use one of five 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/secure-envelope.json
+npx shadcn@latest add https://avaraui.com/r/envelope.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/secure-envelope
+npx shadcn@latest add @avara-ui/envelope
 ```
 
-## Reward voucher that slides out and flips to its terms
-
-A reward voucher in a tinted sleeve. One click slides the card out and flips it to its terms; the next click puts it back.
-
-- `interactionMode="auto-flip"` runs the slide-out and the 180° flip on the first click, so the voucher is always read in one go.
-
-```tsx
-import { VoucherEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
-
-export default function VoucherExample() {
-  return (
-    <VoucherEnvelope
-      interactionMode="auto-flip"
-      sleeveTitle="Designed to endure"
-      sleeveSubtitle="Crafted for those who value timeless clarity."
-      frontTitle="Exclusive Access"
-      frontSubtitle="Limited edition membership and premium reward voucher."
-      highlightQuote="Unlock 50% off on all annual pro plans."
-    />
-  );
-}
-```
-
-## Confidential dossier folder with a stamped slide-out memo card
-
-A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.
-
-- `FolderEnvelope` is the manila folder with its tab and red stamp. `color` paints the sleeve and the card in one colour.
-
-```tsx
-import { FolderEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
-
-export default function ConfidentialFolderExample() {
-  return (
-    <FolderEnvelope
-      idNumber="ID · 0042"
-      tagline={"STAY\nHUNGRY"}
-      subTagline="STAY FOOLISH · CLASSIFIED"
-      stampBadge="CONFIDENTIAL"
-      dossierNumber="DOSSIER // SEC-0042"
-    />
-  );
-}
-```
-
-## Biometric smart ID card in a key-vault sleeve
-
-A biometric identity card in a key-vault sleeve, with a chip, NFC glyph and clearance badge. The back carries the signature strip and key.
-
-- `SmartCardEnvelope` is the dark smart card. Three clicks: open, flip to the signature side, close.
-
-```tsx
-import { SmartCardEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
-
-export default function SmartCardExample() {
-  return (
-    <SmartCardEnvelope
-      holderName="Dr. Kaelen Vance"
-      roleTitle="CHIEF ARCHITECT"
-      authLevel="LEVEL 09 // OMNI"
-    />
-  );
-}
-```
-
-## Rail ticket with route, seat details and a barcode stub
-
-A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.
-
-- `routeText` is split at the dash or arrow into origin and destination.
-
-```tsx
-import { TrainTicketEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
-
-export default function TrainTicketExample() {
-  return (
-    <TrainTicketEnvelope
-      passengerName="Barbara M. Sandoval"
-      routeText="ZÜRICH HB - PARIS-EST"
-      seatNumber="18A"
-      trainNumber="6"
-    />
-  );
-}
-```
-
-## Airline boarding pass with route codes and flight details
-
-A boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.
-
-- `flightRoute` is split into the two big airport codes. Set `origin` and `destination` instead to name them directly.
-
-```tsx
-import { BoardingPassEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
-
-export default function BoardingPassExample() {
-  return (
-    <BoardingPassEnvelope
-      passengerName="Alexander V. Wright"
-      flightRoute="JFK ➔ LHR"
-      flightNumber="SA-892"
-      gate="G-14"
-      seatNumber="02K"
-    />
-  );
-}
-```
-
-## Event invitation built from the envelope parts
+### Event invitation built from the envelope parts
 
 Build your own: the same sleeve, card and faces as the ready-made designs, assembled from the exported parts with your own content.
 
@@ -153,7 +45,7 @@ import {
   EnvelopeSleeve,
   EnvelopeStatList,
   EnvelopeTitle,
-} from "@/components/custom/blocks/SecureEnvelopeBlock";
+} from "@/components/custom/blocks/EnvelopeBlock";
 import { CalendarDaysIcon, MailCheckIcon } from "@/components/custom/ui/animated-icons";
 
 export default function InviteExample() {
@@ -227,12 +119,13 @@ export default function InviteExample() {
 
 **Agent notes**
 
-- Import the design from `@/components/custom/blocks/SecureEnvelopeBlock`: `VoucherEnvelope`, `FolderEnvelope`, `SmartCardEnvelope`, `TrainTicketEnvelope` or `BoardingPassEnvelope`. Ask the user which one they want, and pass that design's own fields as flat props
-- For a new look, compose `Envelope`, `EnvelopeSleeve` and `EnvelopeCard` with the content parts. The old `SecureEnvelope` with `cardDesign` and `data` still works but is deprecated
+- Ask the user which design they want, then install only that item and pass its own fields as flat props: `voucher-envelope` (`VoucherEnvelope`), `folder-envelope` (`FolderEnvelope`), `smart-card-envelope` (`SmartCardEnvelope`), `train-ticket-envelope` (`TrainTicketEnvelope`) or `boarding-pass-envelope` (`BoardingPassEnvelope`). Each is a named export of `@/components/custom/blocks/<Design>EnvelopeBlock`. Every design installs `envelope` too
+- For a new look, install `envelope` and compose `Envelope`, `EnvelopeSleeve` and `EnvelopeCard` with the content parts, imported from `@/components/custom/blocks/EnvelopeBlock`
+- The old `secure-envelope` item and `SecureEnvelope` with `cardDesign` and `data` still work, but they install all five designs. Do not use them in new code
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/secure-envelope
+All 6 options as live previews: https://avaraui.com/view/secure-envelope
 
 **When to use it.** An interactive sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Five ready-made designs: a classic voucher, a confidential dossier folder, a biometric smartcard, a rail ticket and a boarding pass.
 
@@ -243,51 +136,54 @@ All 5 options as live previews: https://avaraui.com/view/secure-envelope
 
 **Gotchas:**
 
-- All five are the one `secure-envelope` item: install it once and render the component for the design from the index (`VoucherEnvelope`, `FolderEnvelope`, `SmartCardEnvelope`, `TrainTicketEnvelope`, `BoardingPassEnvelope`). For a new look, compose `Envelope` with its parts.
+- Each design is its own item (`voucher-envelope`, `folder-envelope`, `smart-card-envelope`, `train-ticket-envelope`, `boarding-pass-envelope`): install only the one the user picks, and render its component. Every design also installs `envelope`. For a new look, install `envelope` alone and compose `Envelope` with its parts. The old `secure-envelope` item still works but installs all of them.
 - `interactionMode` is how it moves, not a design: `step-flip` (the default) takes three clicks (slide out, flip, return) and `auto-flip` slides and flips on the first click.
 - Each design takes its own flat props (for example `holderName` for the smartcard, `passengerName` for the ticket), so pass the fields for the design you picked. The old `SecureEnvelope` with `cardDesign` and `data` is deprecated.
 
-### The 5 variants
+### The 6 variants
 
 1. **Confidential folder** (`confidential-folder`): A manila dossier folder with a CONFIDENTIAL stamp and a hot pink card that slides out of it.
    - Live: https://avaraui.com/view/secure-envelope/confidential-folder
    - Best for: a security dossier or classified-file reveal; a bold, playful hero moment
    - Avoid if: you want a serious payment or ticket look
    - Traits: manila folder, stamp badge, step-flip, slide-out card
-   - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
-   - Set these props: `{"preset":"folder"}`
+   - Install: `npx shadcn@latest add @avara-ui/folder-envelope`
    - Docs: https://avaraui.com/docs/nextjs/secure-envelope#confidential-dossier-folder-with-a-stamped-slide-out-memo-card
 2. **Biometric smartcard** (`smart-card`): An identity smartcard in an encrypted key-vault sleeve, with a chip, NFC glyph and clearance badge.
    - Live: https://avaraui.com/view/secure-envelope/smart-card
    - Best for: a VIP access pass or digital ID; a security or fintech product page
    - Avoid if: you want a lighthearted look
    - Traits: smartcard, chip and NFC glyph, clearance badge, step-flip
-   - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
-   - Set these props: `{"preset":"smart-card"}`
+   - Install: `npx shadcn@latest add @avara-ui/smart-card-envelope`
    - Docs: https://avaraui.com/docs/nextjs/secure-envelope#biometric-smart-id-card-in-a-key-vault-sleeve
 3. **Classic voucher** (`classic-voucher`): A reward voucher in a sleeve: the first click slides it out and flips it, the second returns it.
    - Live: https://avaraui.com/view/secure-envelope/classic-voucher
    - Best for: a reward or discount voucher; a membership offer
    - Avoid if: you need passenger or seat details
    - Traits: voucher, auto-flip, default design
-   - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
+   - Install: `npx shadcn@latest add @avara-ui/voucher-envelope`
    - Docs: https://avaraui.com/docs/nextjs/secure-envelope#reward-voucher-that-slides-out-and-flips-to-its-terms
 4. **Rail ticket** (`train-ticket`): A high-speed rail ticket with passenger details, a vertical barcode and a tear-off stub.
    - Live: https://avaraui.com/view/secure-envelope/train-ticket
    - Best for: travel, event or transport ticketing; a booking confirmation
    - Avoid if: there is no route, seat or passenger to show
    - Traits: ticket, barcode, tear-off stub, step-flip
-   - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
-   - Set these props: `{"preset":"train-ticket"}`
+   - Install: `npx shadcn@latest add @avara-ui/train-ticket-envelope`
    - Docs: https://avaraui.com/docs/nextjs/secure-envelope#rail-ticket-with-route-seat-details-and-a-barcode-stub
 5. **Boarding pass** (`boarding-pass`): A boarding pass with large origin and destination codes, flight details and a barcode stub.
    - Live: https://avaraui.com/view/secure-envelope/boarding-pass
    - Best for: airline or travel booking confirmations; a VIP lounge or priority-boarding pass
    - Avoid if: there is no route, flight or passenger to show
    - Traits: boarding pass, airport codes, barcode stub, step-flip
-   - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
-   - Set these props: `{"preset":"boarding-pass"}`
+   - Install: `npx shadcn@latest add @avara-ui/boarding-pass-envelope`
    - Docs: https://avaraui.com/docs/nextjs/secure-envelope#airline-boarding-pass-with-route-codes-and-flight-details
+6. **Build your own** (`custom`): An envelope assembled from the exported parts with your own content, such as an event invitation.
+   - Live: https://avaraui.com/view/secure-envelope/custom
+   - Best for: a pass or invitation none of the five designs fits
+   - Avoid if: one of the five ready-made designs already matches
+   - Traits: compose parts, own content, no preset fields
+   - Install: `npx shadcn@latest add @avara-ui/envelope`
+   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#event-invitation-built-from-the-envelope-parts
 
 ## Props Reference
 

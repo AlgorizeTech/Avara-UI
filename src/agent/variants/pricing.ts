@@ -1,8 +1,8 @@
 import type { PageVariants } from "./types";
 
 /**
- * Pricing: 12 looks of one registry item (`pricing`), chosen with the
- * `layout` and `variant` props. Every look has a titled example with a live
+ * Pricing: 12 looks across nine registry items (`pricing-cards` has four
+ * card skins chosen with `variant`; every other look is its own item). Every look has a titled example with a live
  * preview. Claims come from src/app/docs/[framework]/pricing/page.mdx.
  */
 export const pricing: PageVariants = {
@@ -17,7 +17,7 @@ export const pricing: PageVariants = {
     },
   ],
   gotchas: [
-    "All twelve are looks of the one `pricing` item: install it once and set the `layout` and `variant` props from the index. Do not install it again per look.",
+    "Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks; the old `pricing` item is a deprecated wrapper that ships all nine.",
     "Each look takes its plans in its own shape (`plans`, `tabs`, a `{ monthly, annually }` pair, modules for the builder). Read the page's Markdown for the data shape of the chosen look.",
   ],
   variants: [
@@ -30,11 +30,10 @@ export const pricing: PageVariants = {
       bestFor: ["a standard subscription pricing page"],
       avoidIf: ["you want an interactive calculator or a feature-by-feature comparison"],
       traits: ["one card per plan", "billing-cycle tabs", "popular plan scales up with a tilt on hover"],
-      item: "pricing",
+      item: "pricing-cards",
       demo: "pricing",
       example: "Tiered cards",
       props: { layout: "cards", variant: "default", counting: true },
-      setProps: { layout: "cards", variant: "default" },
     },
     {
       id: "elegant-cards",
@@ -44,11 +43,11 @@ export const pricing: PageVariants = {
       bestFor: ["refined brands that want a quieter pricing section"],
       avoidIf: ["you want a bold, high-contrast pricing section"],
       traits: ["light type", "top-border accent", "static numbers (no price counting)"],
-      item: "pricing",
+      item: "pricing-cards",
       demo: "pricing",
       example: "Elegant cards",
       props: { layout: "cards", variant: "elegant", counting: false },
-      setProps: { layout: "cards", variant: "elegant" },
+      setProps: { variant: "elegant" },
     },
     {
       id: "minimal-cards",
@@ -58,11 +57,11 @@ export const pricing: PageVariants = {
       bestFor: ["clean pages where heavy card chrome would compete with the content"],
       avoidIf: ["you want each plan boxed and clearly separated"],
       traits: ["no card borders", "ring on the popular plan"],
-      item: "pricing",
+      item: "pricing-cards",
       demo: "pricing",
       example: "Minimal cards",
       props: { layout: "cards", variant: "minimal", counting: true },
-      setProps: { layout: "cards", variant: "minimal" },
+      setProps: { variant: "minimal" },
     },
     {
       id: "bordered-cards",
@@ -72,11 +71,11 @@ export const pricing: PageVariants = {
       bestFor: ["bold, playful or developer-leaning brands"],
       avoidIf: ["your brand is soft, formal or luxury"],
       traits: ["square corners", "thick borders", "offset shadows"],
-      item: "pricing",
+      item: "pricing-cards",
       demo: "pricing",
       example: "Bordered cards",
       props: { layout: "cards", variant: "bordered", counting: true },
-      setProps: { layout: "cards", variant: "bordered" },
+      setProps: { variant: "bordered" },
     },
 
     // --- Distinctive cards ----------------------------------------------------
@@ -88,11 +87,10 @@ export const pricing: PageVariants = {
       bestFor: ["technical and developer products that want a crafted, minimalist look"],
       avoidIf: ["you want conventional, friendly cards"],
       traits: ["dot-matrix pattern", "corner frame accents", "featured glow"],
-      item: "pricing",
+      item: "pricing-dot-pattern",
       demo: "pricing",
       example: "Dot matrix cards",
       props: { layout: "dot-pattern", variant: "dot-pattern", counting: true },
-      setProps: { layout: "dot-pattern", variant: "dot-pattern" },
     },
     {
       id: "scale-cards",
@@ -102,11 +100,10 @@ export const pricing: PageVariants = {
       bestFor: ["services or products with two clear plans and a sales call as the next step"],
       avoidIf: ["you have three or more plans"],
       traits: ["two plans", "monthly and annual toggle", "bottom call-to-action banner"],
-      item: "pricing",
+      item: "pricing-scale",
       demo: "pricing",
       example: "Scale cards",
       props: { layout: "scale", variant: "scale", counting: true },
-      setProps: { layout: "scale", variant: "scale" },
     },
     {
       id: "selectable-plans",
@@ -116,11 +113,10 @@ export const pricing: PageVariants = {
       bestFor: ["team products priced per seat, where the visitor picks a plan and a team size"],
       avoidIf: ["your pricing is not per seat"],
       traits: ["selectable plans", "monthly and annual switch", "seat stepper", "mobile accordion view"],
-      item: "pricing",
+      item: "pricing-plans-pro",
       demo: "pricing",
       example: "Selectable workspace plans",
       props: { layout: "plans-pro", variant: "plans-pro", counting: true },
-      setProps: { layout: "plans-pro", variant: "plans-pro" },
     },
 
     // --- Interactive pricing --------------------------------------------------
@@ -132,11 +128,10 @@ export const pricing: PageVariants = {
       bestFor: ["custom-priced services where the visitor assembles the scope"],
       avoidIf: ["you have fixed plans with set prices"],
       traits: ["modules", "animated total", "interactive"],
-      item: "pricing",
+      item: "pricing-builder",
       demo: "pricing",
       example: "Quote builder",
       props: { layout: "builder", variant: "builder", counting: true },
-      setProps: { layout: "builder", variant: "builder" },
     },
     {
       id: "service-checklist",
@@ -146,11 +141,10 @@ export const pricing: PageVariants = {
       bestFor: ["agencies and studios that price by selected services"],
       avoidIf: ["you have fixed subscription plans"],
       traits: ["service toggles", "live quote card", "estimated cost"],
-      item: "pricing",
+      item: "pricing-plans",
       demo: "pricing",
       example: "Interactive service checklist",
       props: { layout: "plans", variant: "plans", counting: true },
-      setProps: { layout: "plans", variant: "plans" },
     },
     {
       id: "usage-slider",
@@ -160,11 +154,10 @@ export const pricing: PageVariants = {
       bestFor: ["usage-based products priced by volume tiers"],
       avoidIf: ["you charge a flat price per plan"],
       traits: ["range slider", "volume tiers", "live price and limits"],
-      item: "pricing",
+      item: "pricing-slider",
       demo: "pricing",
       example: "Usage slider",
       props: { layout: "slider", variant: "slider", counting: true },
-      setProps: { layout: "slider", variant: "slider" },
     },
 
     // --- Comparison and editorial ---------------------------------------------
@@ -176,11 +169,10 @@ export const pricing: PageVariants = {
       bestFor: ["products with many features where buyers compare plans line by line"],
       avoidIf: ["you have only a few features per plan"],
       traits: ["plans as columns", "grouped feature rows", "true, false or text values"],
-      item: "pricing",
+      item: "pricing-table",
       demo: "pricing",
       example: "Comparison table",
       props: { layout: "table", variant: "table", counting: true },
-      setProps: { layout: "table", variant: "table" },
     },
     {
       id: "typographic-menu",
@@ -190,11 +182,10 @@ export const pricing: PageVariants = {
       bestFor: ["design-led or editorial sites that want pricing set like a menu"],
       avoidIf: ["you want boxed cards that stand out visually"],
       traits: ["editorial list", "billing-cycle toggle", "type-led"],
-      item: "pricing",
+      item: "pricing-typographic",
       demo: "pricing",
       example: "Typographic menu",
       props: { layout: "typographic", variant: "typographic", counting: true },
-      setProps: { layout: "typographic", variant: "typographic" },
     },
   ],
 };

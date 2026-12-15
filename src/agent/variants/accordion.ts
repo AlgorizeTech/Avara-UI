@@ -1,18 +1,21 @@
 import type { PageVariants } from "./types";
 
 /**
- * Accordion: the docs show 6 looks (inset, tray, bracket, lift-card and ghost lists, brand-reveal showcase), all one registry item
- * (`accordion`), chosen with the `variant` prop. How many panels stay open is
- * `interaction` (a behaviour), and the stack entrance is `animation`, so the
- * examples that only change those are not separate designs. Claims come from
+ * Accordion: the docs show 6 looks across two registry items. Five accordion
+ * lists (inset, tray, bracket, lift-card, ghost) are the `accordion` item,
+ * chosen with `variant`; the brand reveal showcase is its own item,
+ * `brand-logo-accordion`. How many panels stay open is `type` and
+ * `collapsible`, and the stack entrance is `animation`, so the examples that
+ * only change those are not separate designs. (`interaction` in the
+ * `props` below only drives the preview demo; it is not a prop of the item.) Claims come from
  * src/app/docs/[framework]/accordion/page.mdx.
  */
 export const accordion: PageVariants = {
   slug: "accordion",
   intro: "A data-driven accordion. You pass an `accordionData` array and the open panel is the only thing that gets the accent. The examples show the inset, tray, bracket, lift-card and ghost lists and an automated brand reveal showcase; `variant` also accepts `tray`, `inset`, `bracket`, `bordered`, `filled` and `elevated`.",
   gotchas: [
-    "All of them are looks of the one `accordion` item: install it once and set `variant` from the index.",
-    "How many panels may be open is the `interaction` prop (single, multiple, mandatory, non-collapsible), not a design; in multiple mode `defaultValue` must be an array.",
+    "The five lists are looks of the one `accordion` item: install it once and set `variant` from the index. The brand reveal is its own `brand-logo-accordion` item (import `BrandLogoAccordion` from `BrandLogoAccordionBlock`); install only the one the user picks. The old `variant=\"brand-reveal\"` still works but makes `accordion` install the brand item too.",
+    "How many panels may be open is the `type` prop (`single` or `multiple`) with `collapsible`, not a design; in multiple mode `defaultValue` must be an array.",
     "`animation=\"stack\"` deals the items down when the accordion scrolls into view and works with any list style.",
   ],
   variants: [
@@ -79,12 +82,11 @@ export const accordion: PageVariants = {
       summary: "An editorial horizontal brand accordion that cycles through client or partner brands on a timer.",
       bestFor: ["showing clients or partners as a feature, not answering questions"],
       avoidIf: ["you need a FAQ or any text-heavy list"],
-      traits: ["horizontal panels", "autoplay on a timer", "pauses on hover", "also available as `<BrandLogoAccordion />`"],
-      item: "accordion",
+      traits: ["horizontal panels", "autoplay on a timer", "pauses on hover", "own `<BrandLogoAccordion />` item"],
+      item: "brand-logo-accordion",
       demo: "accordion",
       example: "Brand reveal",
       props: { variant: "brand-reveal" },
-      setProps: { variant: "brand-reveal" },
     },
     {
       id: "ghost",

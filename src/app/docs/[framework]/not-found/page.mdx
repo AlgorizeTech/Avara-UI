@@ -3,45 +3,15 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("not-found");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn 404 Page
 
-A responsive, full-page 404 Hyperspace website section featuring ambient radial glow, masked cyber grid backdrop, animated compass indicator, and customizable shortcuts.
-
-Designed as a drop-in replacement for Next.js `not-found.tsx` or standalone missing route pages.
-
-<AgentVariants slug="not-found" />
-
-export const usageDefault = `import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "hyperspace";
-
-export default function NotFound() {
-  return (
-    <NotFoundSection
-      variant={variant}
-      code="404"
-      badge="Error 404 • Page Not Found"
-      title="Lost in Hyperspace?"
-      description="The page you are looking for doesn't exist, was relocated, or is temporarily unavailable in this documentation."
-      primaryAction={{
-        label: "Explore Documentation",
-        href: "#",
-      }}
-      secondaryAction={{
-        label: "Back to Home",
-        href: "/",
-      }}
-    />
-  );
-}`;
+A full-page 404 section in six designs, with a shortcuts list.
 
 export const usageAnimatedBeam = `import { useState } from "react";
-import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { AnimatedBeamNotFoundSection } from "@/components/custom/blocks/NotFoundAnimatedBeamBlock";
 import { Activity, BookOpen, LayoutGrid, Sparkles } from "lucide-react";
 
 export default function NotFound() {
@@ -100,8 +70,7 @@ export default function NotFound() {
       )}
 
       <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <NotFoundSection
-          variant="animated-beam-border"
+        <AnimatedBeamNotFoundSection
           code="404"
           badge="CAD SPEC // 0x404 ROUTE EXCEPTION"
           title="Lost in the Digital Architecture?"
@@ -118,7 +87,7 @@ export default function NotFound() {
 }`;
 
 export const usageQuantumHologram = `import { useState } from "react";
-import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { QuantumHologramNotFoundSection } from "@/components/custom/blocks/NotFoundQuantumHologramBlock";
 import { Activity, BookOpen, Cpu, LayoutGrid } from "lucide-react";
 
 export default function NotFound() {
@@ -177,8 +146,7 @@ export default function NotFound() {
       )}
 
       <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <NotFoundSection
-          variant="quantum-hologram"
+        <QuantumHologramNotFoundSection
           code="404"
           badge="QUANTUM ROUTE ANOMALY // 0x404"
           title="Lost in the Quantum Singularity?"
@@ -195,7 +163,7 @@ export default function NotFound() {
 }`;
 
 export const usageHyperspace = `import { useState } from "react";
-import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { HyperspaceNotFoundSection } from "@/components/custom/blocks/NotFoundHyperspaceBlock";
 import { BookOpen, LayoutGrid } from "lucide-react";
 
 export default function NotFound() {
@@ -242,8 +210,7 @@ export default function NotFound() {
       )}
 
       <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <NotFoundSection
-          variant="hyperspace"
+        <HyperspaceNotFoundSection
           code="404"
           badge="Error 404 • Page Not Found"
           title="Lost in Hyperspace?"
@@ -260,7 +227,7 @@ export default function NotFound() {
 }`;
 
 export const usageSpatialPortal = `import { useState } from "react";
-import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { KineticWireframeNotFoundSection } from "@/components/custom/blocks/NotFoundKineticWireframeBlock";
 
 export default function NotFound() {
   const [notice, setNotice] = useState<string | null>(null);
@@ -291,15 +258,12 @@ export default function NotFound() {
       )}
 
       <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <NotFoundSection
-          variant="spatial-portal"
+        <KineticWireframeNotFoundSection
           code="404"
           title="Page Not Found"
           description="The page you are looking for doesn't exist, has been relocated, or is temporarily unavailable."
-          showShortcuts={true}
           primaryAction={primaryAction}
           secondaryAction={secondaryAction}
-          shortcuts={undefined}
           className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
         />
       </div>
@@ -308,7 +272,7 @@ export default function NotFound() {
 }`;
 
 export const usageAuroraGlass = `import { useState } from "react";
-import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { AuroraGlassNotFoundSection } from "@/components/custom/blocks/NotFoundAuroraGlassBlock";
 
 export default function NotFound() {
   const [notice, setNotice] = useState<string | null>(null);
@@ -339,15 +303,12 @@ export default function NotFound() {
       )}
 
       <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <NotFoundSection
-          variant="aurora-glass"
+        <AuroraGlassNotFoundSection
           code="404"
           title="Lost Beyond the Horizon"
           description="The coordinate you were navigating to has drifted into uncharted space or never existed. Let's guide you back to safety."
-          showShortcuts={true}
           primaryAction={primaryAction}
           secondaryAction={secondaryAction}
-          shortcuts={undefined}
           className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
         />
       </div>
@@ -355,49 +316,13 @@ export default function NotFound() {
   );
 }`;
 
-export const usageComponentWall = `import { useState } from "react";
-import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
-import { BookOpen, Home } from "lucide-react";
+export const usageComponentWall = `import { ComponentWallNotFoundSection } from "@/components/custom/blocks/NotFoundComponentWallBlock";
 
 export default function NotFound() {
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const showNotice = (msg: string) => {
-    setNotice(msg);
-    setTimeout(() => setNotice(null), 2500);
-  };
-
-  const primaryAction = {
-    label: "Explore Documentation",
-    href: "#",
-    icon: <BookOpen className="h-4 w-4" />,
-    onClick: () => showNotice("Action triggered: Exploring Documentation..."),
-  };
-
-  const secondaryAction = {
-    label: "Back to Home",
-    href: "/",
-    icon: <Home className="h-4 w-4" />,
-    onClick: () => showNotice("Action triggered: Back to Home..."),
-  };
-
   return (
     <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
-      {notice && (
-        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
-          {notice}
-        </div>
-      )}
-
       <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <NotFoundSection
-          variant="component-wall"
-          showShortcuts={true}
-          primaryAction={primaryAction}
-          secondaryAction={secondaryAction}
-          shortcuts={undefined}
-          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
-        />
+        <ComponentWallNotFoundSection className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch" />
       </div>
     </div>
   );
@@ -408,44 +333,29 @@ export default function NotFound() {
   columns={1}
   colorControl={true}
   minHeight={580}
-  installation={<Installation name="not-found" usage="below" />}
+  installation={<Installation name="not-found-component-wall" usage="below" />}
   examples={[
     {
       title: "Component Wall Mosaic 404",
-      propNotes: [
-        {
-          prop: "variant",
-          value: '"component-wall"',
-          effect:
-            "activates clean monumental 404 mosaic formed by rounded screenshot and graphic cards from the component library.",
-        },
-      ],
       props: {
         variant: "component-wall",
       },
       usage: usageComponentWall,
-      code: extractCode("src/components/custom/blocks/NotFoundBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/NotFoundComponentWallBlock.tsx"),
     },
   ]}
 />
-
-## Examples
 
 <ExampleShowcase
   name="not-found"
   columns={1}
   colorControl={true}
   minHeight={580}
-  installation={<Installation name="not-found" usage="below" />}
+  installation={<Installation name="not-found-animated-beam" usage="below" />}
   examples={[
     {
       title: "Architectural CAD Blueprint 404 (Zero Shadow)",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"animated-beam-border"',
-          effect: "activates zero-shadow architectural modular CAD blueprint layout with clean modular grid division and precision drafting details.",
-        },
         {
           prop: "code",
           value: '"404"',
@@ -474,16 +384,21 @@ export default function NotFound() {
         showShortcuts: true,
       },
       usage: usageAnimatedBeam,
-      code: extractCode("src/components/custom/blocks/NotFoundBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/NotFoundAnimatedBeamBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="not-found"
+  columns={1}
+  colorControl={true}
+  minHeight={580}
+  installation={<Installation name="not-found-hyperspace" usage="below" />}
+  examples={[
     {
       title: "Hyperspace 404 Section",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"hyperspace"',
-          effect: "classic celestial cosmic grid backdrop with ambient radial glow and rotating compass.",
-        },
         {
           prop: "code",
           value: '"404"',
@@ -512,16 +427,21 @@ export default function NotFound() {
         showShortcuts: true,
       },
       usage: usageHyperspace,
-      code: extractCode("src/components/custom/blocks/NotFoundBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/NotFoundHyperspaceBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="not-found"
+  columns={1}
+  colorControl={true}
+  minHeight={580}
+  installation={<Installation name="not-found-quantum-hologram" usage="below" />}
+  examples={[
     {
       title: "Quantum Hologram 404 (Advanced Animated)",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"quantum-hologram"',
-          effect: "activates 3D gyroscopic orbital singularity with chromatic glitch aberration and quantum radar telemetry.",
-        },
         {
           prop: "code",
           value: '"404"',
@@ -550,17 +470,21 @@ export default function NotFound() {
         showShortcuts: true,
       },
       usage: usageQuantumHologram,
-      code: extractCode("src/components/custom/blocks/NotFoundBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/NotFoundQuantumHologramBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="not-found"
+  columns={1}
+  colorControl={true}
+  minHeight={580}
+  installation={<Installation name="not-found-kinetic-wireframe" usage="below" />}
+  examples={[
     {
       title: "Infinite Horizon Animated Color 404",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"spatial-portal"',
-          effect:
-            "activates full-background 3D perspective moving grid runway with chromatic color-animated 404 and mirror reflection.",
-        },
         {
           prop: "code",
           value: '"404"',
@@ -590,17 +514,21 @@ export default function NotFound() {
         },
       },
       usage: usageSpatialPortal,
-      code: extractCode("src/components/custom/blocks/NotFoundBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/NotFoundKineticWireframeBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="not-found"
+  columns={1}
+  colorControl={true}
+  minHeight={580}
+  installation={<Installation name="not-found-aurora-glass" usage="below" />}
+  examples={[
     {
       title: "Aurora Celestial Singularity 404 (Ultra Animated)",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"aurora-glass"',
-          effect:
-            "activates clean cinematic celestial singularity with concentric spacetime gravitational ripples, volumetric aurora light beams, and an animated portal inside the 0.",
-        },
         {
           prop: "code",
           value: '"404"',
@@ -630,43 +558,45 @@ export default function NotFound() {
         },
       },
       usage: usageAuroraGlass,
-      code: extractCode("src/components/custom/blocks/NotFoundBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/NotFoundAuroraGlassBlock.tsx"),
     },
   ]}
 />
 
-## Features
+## About Shadcn 404 Page
 
-Discover the key capabilities of the `NotFoundSection` component:
+**What it is.** A full-page "page not found" screen in six designs, each its own item: `HyperspaceNotFoundSection`, `QuantumHologramNotFoundSection`, `KineticWireframeNotFoundSection` (the infinite horizon), `AuroraGlassNotFoundSection`, `ComponentWallNotFoundSection` and the `AnimatedBeamNotFoundSection` CAD blueprint. Most show a big code, a badge, a title, a description, a primary and secondary action; the hyperspace, blueprint and hologram designs also show a list of shortcuts. The wall is decoration only.
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Hyperspace Warp Streaks & Animated '0' Portal">
-    <p>Clean full-bleed spatial scene with sweeping hyperspace laser light streaks, horizon laser beam, and a dimensional multi-orbit vortex portal inside the central zero.</p>
-  </InfoCard>
-  <InfoCard title="Infinite Horizon 3D Grid & Color 404">
-    <p>Full-section infinite moving 3D perspective cyber grid runway, glowing horizon laser beam, inverted mirror floor reflection, and flowing chromatic 404 typography.</p>
-  </InfoCard>
-  <InfoCard title="Animated Conic Laser Border & Halo">
-    <p>360° rotating high-speed conic gradient beam border paired with a diffuse outer glow halo for a futuristic cyberpunk visual presence.</p>
-  </InfoCard>
-  <InfoCard title="Shifting Multi-Color Typography">
-    <p>Floating 404 heading with animated chromatic color wave transition and real-time diffuse projection reflections.</p>
-  </InfoCard>
-  <InfoCard title="Ambient Radial Glow & Cyber Grid">
-    <p>Dual glowing radial light sources with a subtle masked 24px cyber grid overlay for a cosmic depth effect.</p>
-  </InfoCard>
-  <InfoCard title="100% Screen & Device Responsive">
-    <p>Adaptive fluid clamp typography and flexible touch-friendly action buttons that fit effortlessly on 320px mobile up to 4K displays.</p>
-  </InfoCard>
-  <InfoCard title="Diagnostic Telemetry Bar">
-    <p>High-tech monospace route drop monitor with real-time pulsing signal beacon indicating network coordinates status.</p>
-  </InfoCard>
-  <InfoCard title="Theme Accent Color Switching">
-    <p>Full live CSS variable integration (`--primary`), allowing interactive accent palette switching across light and dark modes.</p>
-  </InfoCard>
-</div>
+**How it is built.** Plain React and CSS with theme tokens, and `lucide-react` icons, and no animation library. The accent follows `color` or your theme's primary. Set `primaryAction`, `secondaryAction` and `shortcuts` to point at your own routes.
+
+**When to use it.** Use it as the missing-route page of a site, where you want the dead end to still feel designed. Show `shortcuts` to send visitors back to the pages they most likely wanted.
+
+## For AI agents
+
+<AgentBrief name="not-found">
+
+**When to use**
+
+- A site's not-found page (`not-found.tsx` in Next.js or a catch-all route)
+- A dead-end screen that should offer shortcuts back into the site
+
+**When not to use**
+
+- A server or application failure: use <DocLink to="error">Error</DocLink>
+- A small empty state inside a page: use <DocLink to="alert">Alert</DocLink>
+
+**Agent notes**
+
+- Six items: ask the user which design they want, then install only that one. `not-found-hyperspace` renders `HyperspaceNotFoundSection`, `not-found-animated-beam` renders `AnimatedBeamNotFoundSection`, `not-found-quantum-hologram` renders `QuantumHologramNotFoundSection`, `not-found-kinetic-wireframe` renders `KineticWireframeNotFoundSection`, `not-found-aurora-glass` renders `AuroraGlassNotFoundSection` and `not-found-component-wall` renders `ComponentWallNotFoundSection`. Each is a named export of `@/components/custom/blocks/NotFound<Design>Block`.
+- The old `not-found` item and `NotFoundSection` with `variant` still work, but they install all six designs. Do not use them in new code.
+- `primaryAction` and `secondaryAction` take `NotFoundAction`. `shortcuts` takes `ShortcutItem[]` and `showShortcuts` hides the list, on the hyperspace, blueprint and hologram designs only. The wall takes no copy props.
+- Use `color` for the accent and `code` to change the "404".
+
+</AgentBrief>
 
 ## Props Reference
+
+The designs share the props below. `shortcutsTitle`, `shortcuts` and `showShortcuts` exist only on the hyperspace, blueprint and hologram designs, and the component wall takes just `color` and `className`. The old `NotFoundSection` takes all of them plus the deprecated `variant`.
 
 <div className="overflow-x-auto">
   <table>
@@ -679,12 +609,6 @@ Discover the key capabilities of the `NotFoundSection` component:
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td><code>variant</code></td>
-        <td><code>"hyperspace" | "animated-beam-border" | "quantum-hologram" | "spatial-portal" | "aurora-glass" | "component-wall"</code></td>
-        <td><code>"hyperspace"</code></td>
-        <td>Visual style variant: component wall screenshot mosaic, classic cosmic hyperspace, architectural CAD blueprint, quantum orbital hologram, kinetic animated radar with color 404, or modern aurora spatial glass card.</td>
-      </tr>
       <tr>
         <td><code>color</code></td>
         <td><code>string</code></td>
@@ -755,6 +679,27 @@ Discover the key capabilities of the `NotFoundSection` component:
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use <DocLink to="error">Error</DocLink> for server failures so the two pages match.
+- Keep a <DocLink to="navbar">Navbar</DocLink> and <DocLink to="footer">Footer</DocLink> around it so visitors can leave the dead end.
+- Link `shortcuts` to your most visited pages, such as docs or pricing.
+
+## Which 404 design should I pick?
+
+Use hyperspace for a space-flight feel, aurora glass for a soft glass look, the component wall for a mosaic of your UI, quantum hologram for a hologram, kinetic wireframe for an infinite horizon and animated beam for a CAD blueprint. Each is its own item, so you install only the one you use. The old `not-found` item still installs all six.
+
+## How do I use it as not-found.tsx?
+
+Render the design you installed from `not-found.tsx` and set the actions' `href` to your home and docs routes. The block imports nothing from `next/*`.
+
+## How do I change the 404 text and buttons?
+
+Pass `code`, `badge`, `title` and `description` for the words, and `primaryAction` and `secondaryAction` for the buttons.
+
+## Can I turn off the shortcuts list?
+
+Yes. Pass `showShortcuts={false}`, or pass your own `shortcuts` and `shortcutsTitle`.
 
 <DocsJsonLd slug="not-found" />
+<FaqJsonLd slug="not-found" />

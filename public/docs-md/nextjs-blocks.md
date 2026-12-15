@@ -18,46 +18,46 @@ built from Avara UI's own components, so installing one also installs its pieces
 
 **Hero Sections**
 
-- [Component Wall](https://avaraui.com/docs-md/nextjs-component-wall.md): A landing hero for a component library: the copy in the middle — headline, install command, actions and a line of trust — between two walls of…
-- [Portfolio Showcase](https://avaraui.com/docs-md/nextjs-portfolio-showcase.md): An infinite, draggable masonry canvas for creative agencies, design studios and freelance portfolios.
-- [Flavour Carousel](https://avaraui.com/docs-md/nextjs-flavour-carousel.md): A product hero for anything that comes in flavours — a matcha latte here, but ice cream, juice or a candle would do.
-- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Every hero section in the library, on one page. Each is its own registry item with its own preview, install command and props — pick the one that…
+- [Component Wall](https://avaraui.com/docs-md/nextjs-component-wall.md): A landing hero with two endless walls of screenshots and a copyable install line.
+- [Portfolio Showcase](https://avaraui.com/docs-md/nextjs-portfolio-showcase.md): An endless, draggable masonry canvas for portfolios, with a project modal.
+- [Flavour Carousel](https://avaraui.com/docs-md/nextjs-flavour-carousel.md): A product hero where flavour tiles turn a ring around one cup.
+- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero.
 
 **Marketing Sections**
 
-- [Bento Showcase](https://avaraui.com/docs-md/nextjs-bento-showcase.md): A six-card marketing bento grid for agency and services landing pages: a hero with a live chat, a laptop of case studies, one line that says what you…
-- [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): A collection of 4 animated high-impact Counter and Stats Sections designed for modern landing pages, SaaS platforms, agency portfolios, and…
-- [CTA Section](https://avaraui.com/docs-md/nextjs-cta-section.md): A conversion-focused call-to-action block with four layouts, chosen with `variant`: Brand Pillars, Concentric Portal, Mobile App Showcase and Offer…
-- [Data Flow](https://avaraui.com/docs-md/nextjs-data-flow.md): A section that shows where the data comes from and what comes out: source cards on the left feed one node in the middle, which fans out to result…
-- [FAQ Section](https://avaraui.com/docs-md/nextjs-faq-section.md): An animated, editorial FAQ section designed for modern landing pages, SaaS platforms, and digital agencies.
-- [Platform Grid](https://avaraui.com/docs-md/nextjs-platform-grid.md): Everything a product offers, as one hairline grid: small tiles with an icon and a name, and a few 2×2 features that show a piece of the product on a…
-- [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): A collection of highly-converting, responsive pricing sections.
-- [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): A high-converting Review / Testimonial website section featuring a 3D WebGL rotating background globe marquee or an interactive 3D stacked portrait…
-- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A sign-up section in three layouts. Portraits puts four readers' faces around a centred form on a soft panel and lets them drift with the pointer. (Motion build available)
-- [Waitlist](https://avaraui.com/docs-md/nextjs-waitlist.md): A pre-launch sign-up in three layouts. Card is a compact card with the field over the button.
+- [Bento Showcase](https://avaraui.com/docs-md/nextjs-bento-showcase.md): A six-card marketing bento grid for agency and services landing pages.
+- [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): An animated stats section in four designs, that counts up when scrolled into view.
+- [CTA Section](https://avaraui.com/docs-md/nextjs-cta-section.md): A closing call-to-action section in four layouts, chosen with the `variant` prop.
+- [Data Flow](https://avaraui.com/docs-md/nextjs-data-flow.md): A section that draws sources, a core and results, joined by connectors measured from the cards.
+- [FAQ Section](https://avaraui.com/docs-md/nextjs-faq-section.md): An animated FAQ section with an expandable question accordion, in two layouts.
+- [Platform Grid](https://avaraui.com/docs-md/nextjs-platform-grid.md): A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
+- [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
+- [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): A testimonials section in five layouts, from a marquee to a stacked carousel.
+- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, built from the library's own pieces. (Motion build available)
+- [Waitlist](https://avaraui.com/docs-md/nextjs-waitlist.md): A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you.
 
 **Headers & Footers**
 
-- [Footer](https://avaraui.com/docs-md/nextjs-footer.md): A collection of 9 production-ready, high-capacity, fully responsive Footer components designed for modern web applications, SaaS platforms,…
-- [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): A highly responsive, production-ready Navigation Bar. It manages pure CSS dropdowns for complex desktop menus, and uses CSS transitions to smoothly…
-- [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): A powerful, composable sidebar component that automatically manages mobile flyout states and desktop collapse logic.
+- [Footer](https://avaraui.com/docs-md/nextjs-footer.md): A responsive footer in nine designs, chosen with the `variant` prop.
+- [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): A responsive navigation bar in seven designs, with a slide-out menu on mobile.
+- [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
 
 **Pages & App Screens**
 
 - [Auth Forms](https://avaraui.com/docs-md/nextjs-auth-forms.md): Login and register forms for React, in a passwordless step-by-step flow, a minimal form, glass over a photo, or a split layout with drifting ribbons.
 - [Book Appointment](https://avaraui.com/docs-md/nextjs-book-appointment.md): A complete booking page: a portrait and introduction beside a day and time booker, then a services price list.
-- [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, the activity…
-- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components designed with unique layout…
-- [Profile Page](https://avaraui.com/docs-md/nextjs-profile-page.md): A person as a page: an aurora backdrop, frosted panels in four shapes, and a 24-hour dial that shows when they are at work, live, in their own time…
-- [Support Dashboard](https://avaraui.com/docs-md/nextjs-support-dashboard.md): A complete, production-ready Helpdesk and Support Dashboard interface.
+- [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home in three looks, driven entirely by props.
+- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): An e-commerce product page section in four layouts, with a synced image gallery.
+- [Profile Page](https://avaraui.com/docs-md/nextjs-profile-page.md): A person as a page: frosted panels over an aurora backdrop, in three surface styles.
+- [Support Dashboard](https://avaraui.com/docs-md/nextjs-support-dashboard.md): A helpdesk dashboard with a chat view and a table view over the same tickets.
 
 **More Sections**
 
 - [Arc Process](https://avaraui.com/docs-md/nextjs-arc-process.md): Three ways to show a process on a website: a scroll-driven `ArcProcess`, a vertical `ProcessTimeline` with a filling beam, and a tabbed…
-- [Error](https://avaraui.com/docs-md/nextjs-error.md): A full-page, responsive Cyberpunk Diagnostic Terminal, Modern Animated Orbital Radar, Interactive Service Pipeline Topology, Quantum Glitch Bento…
-- [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): A responsive, full-page 404 Hyperspace website section featuring ambient radial glow, masked cyber grid backdrop, animated compass indicator, and…
+- [Error](https://avaraui.com/docs-md/nextjs-error.md): A full-page error section in five designs, for error boundaries and maintenance pages.
+- [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): A full-page 404 section in six designs, with a shortcuts list.
 - [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement in which hovering a highlighted phrase drops a growing stack of tilted photos under the cursor, then lets them fall away when…
-- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): A dual-row scroll-driven destination showcase. As the user scrolls down the page, two parallel rows of destination cards travel in opposite… (Motion build available)
+- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two rows of destination cards that scroll in opposite directions as the page scrolls. (Motion build available)
 
 ## What is a shadcn block?
 

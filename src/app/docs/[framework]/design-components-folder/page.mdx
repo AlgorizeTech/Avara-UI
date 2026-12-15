@@ -99,7 +99,7 @@ export default function Showcase() {
 
 - `DesignComponentsFolder` installs via `design-components-folder`; `DesignFolderCards` installs via `design-folder-cards`
 - Leave `color` unset to inherit the active `--primary` theme token
-- The eight cards and the "Design Components" wordmark are fixed; `DesignFolderCards` takes `images` (up to eight URLs), `imageComponent`, `color` and `className`
+- `DesignComponentsFolder` takes `cards` (up to eight `FolderCard`); the shipped ones sit in `DEFAULT_FOLDER_CARDS` at the top of its file. The "Design Components" wordmark is fixed; `DesignFolderCards` takes `images` (up to eight URLs), `imageComponent`, `color` and `className`
 - Card links point at `/docs/nextjs/<slug>`: pass `disableLinks` or your own `linkComponent` in an app that has no such routes
 
 </AgentBrief>
@@ -190,6 +190,23 @@ export default function Showcase() {
       </tr>
       <tr>
         <td>
+          <code>DesignComponentsFolder</code>
+        </td>
+        <td>
+          <code>cards</code>
+        </td>
+        <td>
+          <code>FolderCard[]</code>
+        </td>
+        <td>
+          <code>DEFAULT_FOLDER_CARDS</code>
+        </td>
+        <td>
+          Up to eight cards: <code>id</code>, <code>href</code>, <code>title</code>, <code>subtitle</code>, <code>file</code>, <code>tone</code> and a <code>preview</code> node.
+        </td>
+      </tr>
+      <tr>
+        <td>
           <code>DesignFolderCards</code>
         </td>
         <td>
@@ -262,11 +279,11 @@ Pass `color` as `indigo`, `rose`, `emerald`, `zinc` or any CSS color. The compon
 
 ## Why do the cards in DesignComponentsFolder link to /docs/nextjs pages?
 
-Each card's `href` is hard-coded to a docs path such as `/docs/nextjs/calendar`. In an app without those routes, set `disableLinks` so the cards render `#` and cancel the click. In Next.js, pass `linkComponent={Link}` from `next/link` to keep client-side navigation.
+Each default card's `href` is a docs path such as `/docs/nextjs/calendar`, set in `DEFAULT_FOLDER_CARDS`; pass your own `cards` to change it. In an app without those routes, set `disableLinks` so the cards render `#` and cancel the click. In Next.js, pass `linkComponent={Link}` from `next/link` to keep client-side navigation.
 
 ## Can I change the cards or the wordmark in DesignComponentsFolder?
 
-Not through props. The eight cards are written into `DesignComponentsFolder` and the "Design Components" wordmark into `DesignFolderScene`, files you own after install, so edit them there.
+Yes: pass `cards`, an array of up to eight `{ id, href, title, subtitle, file, tone, preview }`, where `preview` is the picture inside the little window. The shipped cards are `DEFAULT_FOLDER_CARDS` at the top of `DesignComponentsFolder`, so change one entry there. The "Design Components" wordmark is in `DesignFolderScene`, a file you own after install.
 
 ## What is the difference between DesignComponentsFolder and DesignFolderCards?
 

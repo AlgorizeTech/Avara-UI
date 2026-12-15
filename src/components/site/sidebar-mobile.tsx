@@ -35,6 +35,7 @@ interface MenuItem {
   slug?: string;
   href?: string;
   badge?: string;
+  previews?: number;
   children?: MenuItem[];
 }
 
@@ -48,6 +49,7 @@ const transformNavigation = (): MenuItem[] => {
         label: child.label,
         slug: child.slug,
         badge: child.badge,
+        previews: child.previews,
       };
     }),
   }));
@@ -138,16 +140,25 @@ const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean; onClose: () => vo
                     href={child.href || docsHref(framework, child.slug || "")}
                     onClick={onClose}
                     className={cn(
-                      'flex items-center min-h-8 py-[0.35rem] pr-2 rounded-md text-[13px] transition-colors',
+                      'flex min-w-0 flex-1 items-center min-h-8 py-[0.35rem] pr-2 rounded-md text-[13px] transition-colors',
                       isChildActive
                         ? 'text-primary font-medium'
                         : 'text-foreground/55 hover:text-foreground'
                     )}
                     aria-current={isChildActive ? 'page' : undefined}
                   >
-                    {child.label}
+                    <span className="truncate">{child.label}</span>
+                    {child.badge && <span className={BADGE}>{child.badge}</span>}
                   </Link>
-                  {child.badge && <span className={BADGE}>{child.badge}</span>}
+                  {child.previews && (
+                    <span
+                      className="shrink-0 pr-2 text-[11px] tabular-nums text-foreground/40"
+                      title={`${child.previews} previews`}
+                      aria-label={`${child.previews} previews`}
+                    >
+                      {child.previews}
+                    </span>
+                  )}
                 </div>
               </li>
             );

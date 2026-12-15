@@ -6,9 +6,7 @@ url: https://avaraui.com/docs/nextjs/data-flow
 
 # Shadcn Data Flow
 
-A section that shows where the data comes from and what comes out: source cards on the left feed one node in the middle, which fans out to result cards on the right. The connectors are real curves measured from the cards, so they hold at any width. When the section scrolls into view they draw themselves in, and a dash keeps moving along every line.
-
-`DataFlow` is built on [Flowchart](https://avaraui.com/docs/nextjs/flowchart) and [Apple Select](https://avaraui.com/docs/nextjs/apple-select), which install alongside. Every card is a named part — `Source`, `Core`, `Output` — so the content is entirely yours. The example fills its output cards with [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and [Button](https://avaraui.com/docs/nextjs/button), which you add as you need them.
+A section that draws sources, a core and results, joined by connectors measured from the cards.
 
 ## Installation
 
@@ -162,27 +160,31 @@ export default function Intelligence() {
 }
 ```
 
-## How the lines are drawn
+## About Shadcn Data Flow
 
-The section measures its cards after layout and lays a cubic curve from each source's right edge to the core's left edge, and from the core's right edge to each output's left edge. A `ResizeObserver` re-measures whenever the board changes size, so the lines follow the layout instead of being drawn for one width. Below `lg` the columns stack and the curves would have to cross the cards, so they are hidden and short dashed spines mark the flow instead.
+**What it is.** `DataFlow` shows where data comes from and what comes out: source cards on the left feed one core node in the middle, which fans out to result cards on the right. Every card is a named part (`Source`, `Core`, `Output`), so the content is yours, and any number of sources and outputs works.
 
-Each curve is a `FlowConnection` from [Flowchart](https://avaraui.com/docs/nextjs/flowchart), in the fluid layout this section added to it: `dashed` gives the resting line its pattern, `flowDash` sets the moving dash, `glow={false}` keeps it flat, and the draw-in on mount is the same one the fixed canvas uses. The moving dash follows the theme's primary colour; pass `accent` to pin it.
+**How it is built.** It is built on [Flowchart](https://avaraui.com/docs/nextjs/flowchart) and [Apple Select](https://avaraui.com/docs/nextjs/apple-select), which install with it, and uses no animation library. One timeline plays when the section first appears (sources, lines, core, lines, outputs); afterwards only a dash travels along each line, and it holds still under `prefers-reduced-motion`.
 
-```tsx
-<DataFlow accent="#f26522" heading="Turning Signals into Ideas">
-  …
-</DataFlow>
-```
+**When to use it.** Use it for an integrations, "how it works" or AI pipeline section on a landing page, where the point is the flow from inputs to results.
 
-## Features
+## For AI agents
 
-Flowchart draws the connectors and Apple Select picks out the intro's phrases; both install with this item. The example's output cards use Star Rating and Button — add whichever pieces your own cards need.
+**When to use**
 
-A single timeline plays when the section first appears: sources, lines, core, lines, outputs. After that the only motion is the dash travelling along each line — and it holds still under prefers-reduced-motion.
+- A "sources to result" diagram on a product or integrations page
+- An AI or data-pipeline explainer with cards on both sides of a core
 
-Curves are measured from the cards, not drawn for one width. Resize the window, add a fourth source, make an output taller — the connectors move with them.
+**When not to use**
 
-Any number of sources and outputs, in any order; output cards take whatever you put inside. Cards render opaque on the server and only animate once the page is live.
+- A canvas of draggable nodes: use [Flowchart](https://avaraui.com/docs/nextjs/flowchart)
+- A linear set of steps: use [Arc Process](https://avaraui.com/docs/nextjs/arc-process)
+
+**Agent notes**
+
+- Import `{ DataFlow }` and its parts from `@/components/custom/blocks/DataFlowBlock`. It is one registry item that also installs Flowchart and Apple Select.
+- Put `Source`, `Core` and `Output` as children. `heading` is required; `intro` plus `highlights` picks out phrases in it; `accent` pins the dash colour.
+- Below `lg` the columns stack and the curves are replaced by short dashed spines.
 
 ## Props Reference
 
@@ -224,6 +226,40 @@ Any number of sources and outputs, in any order; output cards take whatever you 
 ### DataFlow.Pill, DataFlow.Tag, DataFlow.Row
 
 Plain styled elements that take `className` and children: a solid black pill, a hairline chip, and a quiet grey row with its contents spaced apart. Use them inside `Output` so the cards share one vocabulary.
+
+## Works with other components
+
+- It is built on [Flowchart](https://avaraui.com/docs/nextjs/flowchart); use that directly for a fixed canvas with draggable nodes.
+- Fill output cards with [Star Rating](https://avaraui.com/docs/nextjs/star-rating) or [Button](https://avaraui.com/docs/nextjs/button) as the example does.
+- Follow it with [Platform Grid](https://avaraui.com/docs/nextjs/platform-grid) to list everything the product connects to.
+
+## How the lines are drawn
+
+The section measures its cards after layout and lays a cubic curve from each source's right edge to the core's left edge, and from the core's right edge to each output's left edge. A `ResizeObserver` re-measures whenever the board changes size, so the lines follow the layout instead of being drawn for one width. Below `lg` the columns stack and the curves would have to cross the cards, so they are hidden and short dashed spines mark the flow instead.
+
+Each curve is a `FlowConnection` from [Flowchart](https://avaraui.com/docs/nextjs/flowchart), in the fluid layout this section added to it: `dashed` gives the resting line its pattern, `flowDash` sets the moving dash, `glow={false}` keeps it flat, and the draw-in on mount is the same one the fixed canvas uses. The moving dash follows the theme's primary colour; pass `accent` to pin it.
+
+```tsx
+<DataFlow accent="#f26522" heading="Turning Signals into Ideas">
+  …
+</DataFlow>
+```
+
+## How many sources and outputs can I add?
+
+Any number, in any order. Output cards take whatever you put inside, and the connectors move with them when you add a source or make an output taller.
+
+## What happens on a phone?
+
+Below the `lg` breakpoint the columns stack and the curves would have to cross the cards, so they are hidden and short dashed spines mark the flow instead.
+
+## How do I stop the moving dash?
+
+It stops by itself under `prefers-reduced-motion`. To keep the lines flat otherwise, the connectors accept `glow={false}`; pass `accent` to pin the colour.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

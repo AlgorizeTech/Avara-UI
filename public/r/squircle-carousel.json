@@ -3,7 +3,7 @@
   "name": "squircle-carousel",
   "title": "Squircle Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
+  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

@@ -1,46 +1,36 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ArrowUpRightIcon, XIcon, type IconComponent } from "@/components/custom/ui/animated-icons";
+import { ArrowUpRightIcon, XIcon } from "@/components/custom/ui/animated-icons";
 import { arriveIn, prefersReducedMotion, useHoverPill } from "@/lib/animate";
 import React, {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import {
+  DISMISS_DISTANCE,
+  DISMISS_VELOCITY,
+  FOCUS,
+  FOCUSABLE,
+  SETTLE,
+  SETTLE_CLASS,
+  WELL,
+  WELL_HOVER,
+  isSheet,
+  useControllable,
+  useIsoLayoutEffect,
+} from "@/components/custom/ui/overlay";
+import { pillClass, type PillButtonProps } from "@/components/custom/ui/pill-button";
+import { PillTabs, type PillTab, type PillTabsProps } from "@/components/custom/ui/pill-tabs";
 
 // ==========================================
 // SHARED
 // ==========================================
-const WELL = "bg-[#F7F7F6] dark:bg-background/50";
-const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const SETTLE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const SETTLE_CLASS = "ease-[cubic-bezier(0.22,1,0.36,1)]";
-
-/** Layout reads must land before paint, but useLayoutEffect warns on the server. */
-const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-/** One value that is either owned by the parent (controlled) or by the component. */
-function useControllable<T>(value: T | undefined, initial: T, onChange?: (next: T) => void) {
-  const [inner, setInner] = useState(initial);
-  const controlled = value !== undefined;
-  const set = useCallback(
-    (next: T) => {
-      if (!controlled) setInner(next);
-      onChange?.(next);
-    },
-    [controlled, onChange],
-  );
-  return [controlled ? value : inner, set] as const;
-}
-
 type DrawerContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -96,21 +86,6 @@ export const Drawer = ({ open, defaultOpen = false, onOpenChange, side = "right"
 // ==========================================
 // BUTTONS (trigger and close)
 // ==========================================
-type PillButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** `plain` adds no styling, so you can bring your own button. */
-  variant?: "primary" | "soft" | "plain";
-};
-
-const pillClass = (variant: NonNullable<PillButtonProps["variant"]>) =>
-  variant === "plain"
-    ? ""
-    : cn(
-        "inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-medium transition-[background-color,opacity,transform] duration-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55",
-        SETTLE_CLASS,
-        FOCUS,
-        variant === "soft" ? cn("text-foreground", WELL, WELL_HOVER) : "bg-primary text-primary-foreground hover:opacity-90",
-      );
-
 /** Opens the drawer. */
 export const DrawerTrigger = React.forwardRef<HTMLButtonElement, PillButtonProps>(
   ({ className, variant = "primary", type = "button", onClick, ...props }, ref) => {
@@ -163,13 +138,6 @@ DrawerClose.displayName = "DrawerClose";
 // On a wide screen the panel floats in from `side` out of a blur. Under 640 px
 // it is a bottom sheet with a handle: pull it down, or flick it, to dismiss.
 // ==========================================
-const DISMISS_DISTANCE = 110;
-const DISMISS_VELOCITY = 0.6;
-const isSheet = () => !window.matchMedia("(min-width: 640px)").matches;
-
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 export const DrawerContent = ({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) => {
   const { open, setOpen, side, titleId, descriptionId, triggerRef } = useDrawer();
   const [present, setPresent] = useState(open);
@@ -443,115 +411,15 @@ export const DrawerFooter = ({ className, ...props }: React.HTMLAttributes<HTMLD
 // ==========================================
 // TABS (one pill slides to the active tab; a fainter one follows the pointer)
 // ==========================================
-export type DrawerTab = {
-  value: string;
-  label: string;
-  icon?: IconComponent;
-  /** A small count after the label. */
-  count?: number;
-};
+// ==========================================
+// TABS (the shared pill tabs, with the drawer's side margins)
+// ==========================================
+export type DrawerTab = PillTab;
+export type DrawerTabsProps = PillTabsProps;
 
-export type DrawerTabsProps = {
-  tabs: DrawerTab[];
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  className?: string;
-};
-
-export const DrawerTabs = ({ tabs, value, defaultValue, onValueChange, className }: DrawerTabsProps) => {
-  const [active, setActive] = useControllable(value, defaultValue ?? tabs[0]?.value ?? "", onValueChange);
-  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
-  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [rect, setRect] = useState<{ left: number; width: number } | null>(null);
-  const [ready, setReady] = useState(false);
-  const id = useId();
-
-  const measure = useCallback(() => {
-    const el = refs.current[active];
-    if (el) setRect({ left: el.offsetLeft, width: el.offsetWidth });
-  }, [active]);
-
-  useIsoLayoutEffect(() => {
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [measure, tabs.length]);
-
-  // The pill appears in place on first paint; only later moves glide.
-  useEffect(() => {
-    if (!rect || ready) return;
-    const frame = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, [rect, ready]);
-
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    const index = tabs.findIndex((t) => t.value === active);
-    let next = -1;
-    if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = tabs.length - 1;
-    if (next < 0) return;
-    e.preventDefault();
-    setActive(tabs[next].value);
-    refs.current[tabs[next].value]?.focus();
-  };
-
-  return (
-    <div
-      role="tablist"
-      data-arrive=""
-      onKeyDown={onKeyDown}
-      {...containerProps}
-      className={cn(
-        "relative mx-6 mb-2 flex shrink-0 gap-0.5 rounded-full p-1 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-        WELL,
-        className,
-      )}
-    >
-      <span
-        ref={pillRef}
-        aria-hidden
-        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
-      />
-      <span
-        aria-hidden
-        style={{ left: rect?.left ?? 0, width: rect?.width ?? 0, opacity: rect ? 1 : 0, transitionProperty: ready ? "left,width" : "none" }}
-        className="pointer-events-none absolute bottom-1 top-1 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-      />
-      {tabs.map((tab) => {
-        const selected = tab.value === active;
-        const Icon = tab.icon;
-        return (
-          <button
-            key={tab.value}
-            ref={(node) => {
-              refs.current[tab.value] = node;
-            }}
-            id={`${id}-${tab.value}`}
-            role="tab"
-            type="button"
-            data-pill=""
-            aria-selected={selected}
-            tabIndex={selected ? 0 : -1}
-            onClick={() => setActive(tab.value)}
-            className={cn(
-              "relative z-10 flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors duration-500",
-              SETTLE_CLASS,
-              FOCUS,
-              selected ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {Icon && <Icon className="size-4 shrink-0" />}
-            {tab.label}
-            {tab.count !== undefined && <span className="text-xs tabular-nums text-muted-foreground">{tab.count}</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
-};
+export const DrawerTabs = ({ className, ...props }: DrawerTabsProps) => (
+  <PillTabs className={cn("mx-6 mb-2", className)} {...props} />
+);
 
 // ==========================================
 // SECTION AND ITEM (one highlight slides to the row under the pointer)

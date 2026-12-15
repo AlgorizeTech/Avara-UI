@@ -6,9 +6,7 @@ url: https://avaraui.com/docs/nextjs/bento-showcase
 
 # Shadcn Bento Showcase
 
-A six-card marketing bento grid for agency and services landing pages: a hero with a live chat, a laptop of case studies, one line that says what you do, figures that scroll up, the plans on a phone, and a strip of the team that scrolls left. Flat cards, pastels on white in light mode and the same hues deepened on black in dark mode.
-
-`BentoShowcase` is built from library pieces: the moving cards are [Marquee](https://avaraui.com/docs/reactjs/marquee), the conversation is [Chat Bubble](https://avaraui.com/docs/reactjs/chat-bubble), the rating is [Star Rating](https://avaraui.com/docs/reactjs/star-rating), the device is [Mobile Mockup](https://avaraui.com/docs/reactjs/mobile-mockup) and the call to action is [Button](https://avaraui.com/docs/reactjs/button). Each card is a named part — `Hero`, `CaseStudies`, `Headline`, `Stats`, `Phone`, `Team` — so a page can leave one out, reorder them, or add its own with `BentoShowcase.Card`.
+A six-card marketing bento grid for agency and services landing pages.
 
 ## Installation
 
@@ -118,33 +116,31 @@ export default function Showcase() {
 }
 ```
 
-## Your own card
+## About Shadcn Bento Showcase
 
-Every part renders through `BentoShowcase.Card`, and so can yours. It takes a `tone`, an optional top-right `label`, and the grid placement as ordinary Tailwind — the grid is `3fr 2fr 3fr` across, rows of `15rem`, at `lg`; two columns at `md`.
+**What it is.** A bento grid of six named parts: `Hero` with a live chat, `CaseStudies` on a laptop, a `Headline`, scrolling `Stats`, a `Phone` with plans and a `Team` strip. Leave a part out, reorder them or add your own with `BentoShowcase.Card`. Cards come in the tones `cream`, `ice`, `lilac`, `sky`, `butter` and `ink`.
 
-```tsx
-<BentoShowcase>
-  <BentoShowcase.Card tone="butter" label="Office hours" className="min-h-[15rem] p-6 lg:col-start-2 lg:row-start-1">
-    <p className="text-[1.6rem] font-semibold tracking-tight">24/7</p>
-    <p className="mt-1 text-sm text-current/60">Someone always picks up.</p>
-  </BentoShowcase.Card>
-  {/* …the rest */}
-</BentoShowcase>
-```
+**How it is built.** Composed from [Marquee](https://avaraui.com/docs/reactjs/marquee), [Chat Bubble](https://avaraui.com/docs/reactjs/chat-bubble), [Star Rating](https://avaraui.com/docs/reactjs/star-rating), [Mobile Mockup](https://avaraui.com/docs/reactjs/mobile-mockup) and [Button](https://avaraui.com/docs/reactjs/button), which install with it, and no animation library. It follows your theme with no prop: pastels on white in light mode and the same hues deepened on black in dark mode. Both marquees pause under the pointer and stay still under `prefers-reduced-motion`.
 
-The built-in parts carry their own placement (`Hero` is column 1, rows 1–2; `Phone` is column 3, rows 2–3, and so on). Pass `className` with your own `lg:col-start-*` / `lg:row-start-*` to move one — later utilities win.
+**When to use it.** Use it as the services or proof section of an agency or studio landing page. It is three columns at `lg`, two at `md` and one on phones.
 
-## Features
+## For AI agents
 
-Marquee for both scrolling cards, Chat Bubble for the conversation, Star Rating for the rating, Mobile Mockup for the device and Button for the call to action. Install this one item and all five come with it.
+**When to use**
 
-The figures scroll up and the team scrolls left; the chat pops in once. Both marquees pause under the pointer and stay put under prefers-reduced-motion, with the content still readable.
+- An agency or services landing page that needs a visual overview in one block
+- A marketing bento with a chat, case studies, figures, plans and a team strip
 
-Six named parts you can drop, reorder or replace, and a plain Card for anything else. Headlines are children, so the serif phrase is an em tag, not a prop.
+**When not to use**
 
-Follows the site theme with no prop: a white ground and pastel cards in light mode, a black ground and the same hues deepened in dark mode. The chat, the phone screen and the call bar switch with it; the laptop, the yellow accents and the ornaments stay as they are.
+- A grid of many equal tiles with icons: use [Platform Grid](https://avaraui.com/docs/reactjs/platform-grid)
+- A list of product screenshots: use [Component Wall](https://avaraui.com/docs/reactjs/component-wall)
 
- 3-2-3 columns at lg, two at md, one on phones. The tilted phone and both marquees keep their own height when the grid rows go away.
+**Agent notes**
+
+- Import `{ BentoShowcase }` and its parts from `@/components/custom/blocks/BentoShowcaseBlock`. It is one registry item that installs five other pieces with it.
+- Children are the parts; headlines are children, so the serif phrase is an `<em>`, not a prop.
+- Move a built-in part by passing `className` with your own `lg:col-start-*` or `lg:row-start-*`; later utilities win.
 
 ## Props Reference
 
@@ -212,6 +208,44 @@ Follows the site theme with no prop: a white ground and pastel cards in light mo
 | `photos` | `&#123; src, alt? &#125;[]` | — | Portraits that scroll left as ellipses, alternating high and low. |
 | `stat` | `&#123; value, caption &#125;` | — | A figure repeated in a disc after every other photo. |
 | `speed` | `number` | `36` | Seconds per loop. |
+
+## Works with other components
+
+- Follow it with [Pricing](https://avaraui.com/docs/reactjs/pricing) or [CTA Section](https://avaraui.com/docs/reactjs/cta-section).
+- Use [Platform Grid](https://avaraui.com/docs/reactjs/platform-grid) for a denser catalogue of tools.
+- Several parts are [Marquee](https://avaraui.com/docs/reactjs/marquee) and [Chat Bubble](https://avaraui.com/docs/reactjs/chat-bubble) that you can also use alone.
+
+## Your own card
+
+Every part renders through `BentoShowcase.Card`, and so can yours. It takes a `tone`, an optional top-right `label`, and the grid placement as ordinary Tailwind — the grid is `3fr 2fr 3fr` across, rows of `15rem`, at `lg`; two columns at `md`.
+
+```tsx
+<BentoShowcase>
+  <BentoShowcase.Card tone="butter" label="Office hours" className="min-h-[15rem] p-6 lg:col-start-2 lg:row-start-1">
+    <p className="text-[1.6rem] font-semibold tracking-tight">24/7</p>
+    <p className="mt-1 text-sm text-current/60">Someone always picks up.</p>
+  </BentoShowcase.Card>
+  {/* …the rest */}
+</BentoShowcase>
+```
+
+The built-in parts carry their own placement (`Hero` is column 1, rows 1–2; `Phone` is column 3, rows 2–3, and so on). Pass `className` with your own `lg:col-start-*` / `lg:row-start-*` to move one — later utilities win.
+
+## How do I add my own card?
+
+Render `BentoShowcase.Card` with a `tone`, an optional top-right `label` and your own grid placement as Tailwind classes. It uses `3fr 2fr 3fr` columns and `15rem` rows at `lg`.
+
+## Can I drop or reorder cards?
+
+Yes. Each part is a child, so leave one out, change the order or move it with `className`.
+
+## What does reduced motion change?
+
+The figures and the team strip stay put and the content is still readable. The chat appears without its pop-in.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

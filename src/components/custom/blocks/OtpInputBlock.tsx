@@ -6,6 +6,7 @@ import {
   useEffect,
   useId,
   useImperativeHandle,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -35,6 +36,61 @@ export type OtpVariant = "default" | "underline";
 export type OtpChannel = "email" | "phone";
 type Status = "idle" | "checking" | "success" | "error";
 
+/** Every line of text the card shows. Change one with the `copy` prop; the rest keep their defaults. */
+export interface OtpCopy {
+  /** The heading above the boxes, per channel. */
+  title: Record<OtpChannel, string>;
+  /** The line under the heading, before the destination. */
+  subtitle: (length: number) => string;
+  /** The screen-reader label of the code input. */
+  inputLabel: (length: number) => string;
+  checking: string;
+  checked: string;
+  wrongCode: string;
+  resendIn: string;
+  nothingArrived: string;
+  resend: string;
+  resent: string;
+  /** The confirmation screen's heading. */
+  doneTitle: string;
+  /** The confirmation screen's line, per channel. */
+  doneText: Record<OtpChannel, string>;
+  confirmedAt: string;
+  verified: string;
+  trustTitle: string;
+  trustOn: string;
+  trustOff: string;
+}
+
+/** The copy and the sample destinations the card uses until you pass your own. */
+const DEFAULT_COPY: OtpCopy = {
+  title: { email: "Check your inbox", phone: "Check your phone" },
+  subtitle: (length) => `Enter the ${length} digit code sent to`,
+  inputLabel: (length) => `${length} digit verification code`,
+  checking: "Verifying",
+  checked: "Code confirmed",
+  wrongCode: "That code isn't right. Try again.",
+  resendIn: "Nothing arrived? Resend in",
+  nothingArrived: "Nothing arrived?",
+  resend: "Send a new code",
+  resent: "New code sent",
+  doneTitle: "You're all set",
+  doneText: {
+    email: "Your email is confirmed. Welcome back.",
+    phone: "Your number is confirmed. Welcome back.",
+  },
+  confirmedAt: "Confirmed at",
+  verified: "Verified",
+  trustTitle: "Trust this device",
+  trustOn: "No codes here for 30 days",
+  trustOff: "Ask for a code every time",
+};
+
+const DEFAULT_DESTINATION: Record<OtpChannel, string> = {
+  email: "jordan@lumen.app",
+  phone: "+1 415 555 0182",
+};
+
 export interface OtpInputProps {
   /** The look of the boxes: soft rounded boxes, or a baseline rule under each digit. Default `"default"`. */
   variant?: OtpVariant;
@@ -62,6 +118,8 @@ export interface OtpInputProps {
   onContinue?: () => void;
   /** Label of the confirmation's main button. Default `"Continue"`. */
   continueLabel?: string;
+  /** Replaces any of the card's text (see `OtpCopy`). Missing keys keep their defaults. */
+  copy?: Partial<OtpCopy>;
   /** Called when the Trust this device switch changes. */
   onRememberDevice?: (remember: boolean) => void;
   /** Focus the boxes when the card scrolls into view. Default false; turn it on for a page that is only this step. */
@@ -394,10 +452,11 @@ const Confirmation = forwardRef<
     where: string;
     at: Date | null;
     continueLabel: string;
+    copy: OtpCopy;
     onContinue?: () => void;
     onRemember?: (remember: boolean) => void;
   }
->(function Confirmation({ channel, where, at, continueLabel, onContinue, onRemember }, ref) {
+>(function Confirmation({ channel, where, at, continueLabel, copy, onContinue, onRemember }, ref) {
   const id = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -444,10 +503,10 @@ const Confirmation = forwardRef<
         className="ui-otp-c mt-4 text-2xl font-semibold tracking-tight outline-none"
         style={delay(1)}
       >
-        You&apos;re all set
+        {copy.doneTitle}
       </h3>
       <p className="ui-otp-c mt-1.5 text-sm text-muted-foreground" style={delay(2)}>
-        {channel === "email" ? "Your email" : "Your number"} is confirmed. Welcome back.
+        {copy.doneText[channel]}
       </p>
 
       {/* One grouped panel: what was verified, and whether to trust this device. */}
@@ -467,12 +526,12 @@ const Confirmation = forwardRef<
           </span>
           <span className="min-w-0 flex-1 leading-tight">
             <span className="block truncate text-sm font-medium">{where}</span>
-            <span className="mt-0.5 block whitespace-nowrap text-xs text-muted-foreground">Confirmed at {time}</span>
+            <span className="mt-0.5 block whitespace-nowrap text-xs text-muted-foreground">{copy.confirmedAt} {time}</span>
           </span>
           <span className="ui-otp-chip flex shrink-0 items-center gap-1 rounded-full bg-[#269a5a]/10 px-2 py-1 text-xs font-medium text-[#269a5a]">
             <CircleCheckIcon className="size-3.5" />
             {/* A narrow card keeps the check and drops the word, so the address has room. */}
-            <span className="@max-[18rem]:sr-only">Verified</span>
+            <span className="@max-[18rem]:sr-only">{copy.verified}</span>
           </span>
         </div>
         <div className="mx-3 h-px bg-foreground/[0.07]" aria-hidden />
@@ -482,17 +541,17 @@ const Confirmation = forwardRef<
           </span>
           <span className="min-w-0 flex-1 leading-tight">
             <span id={`${id}-trust`} className="block text-sm font-medium">
-              Trust this device
+              {copy.trustTitle}
             </span>
             <span className="mt-0.5 block text-xs text-muted-foreground">
               <Swap id={remember ? "on" : "off"}>
-                {remember ? "No codes here for 30 days" : "Ask for a code every time"}
+                {remember ? copy.trustOn : copy.trustOff}
               </Swap>
             </span>
           </span>
           <Toggle
             on={remember}
-            label="Trust this device"
+            label={copy.trustTitle}
             onChange={() => {
               setRemember(!remember);
               onRemember?.(!remember);
@@ -535,6 +594,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
     onResend,
     onContinue,
     continueLabel = "Continue",
+    copy: copyProp,
     onRememberDevice,
     autoFocus = false,
     className,
@@ -542,6 +602,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
   ref,
 ) {
   const length = Math.max(3, Math.min(8, Math.round(lengthProp)));
+  const copy = useMemo(() => ({ ...DEFAULT_COPY, ...copyProp }), [copyProp]);
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => root.current as HTMLDivElement);
@@ -632,7 +693,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
         return;
       }
       setStatus("error");
-      setError("That code isn't right. Try again.");
+      setError(copy.wrongCode);
       if (!prefersReducedMotion()) {
         row.current?.animate(
           [0, -10, 10, -8, 8, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
@@ -646,7 +707,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
         later(reset, still ? 0 : length * 40 + 300);
       }, still ? 1200 : 1100);
     },
-    [verify, onVerified, length, later, reset],
+    [verify, onVerified, length, later, reset, copy.wrongCode],
   );
 
   const onChange = (raw: string) => {
@@ -683,7 +744,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
     later(() => setSent(false), 2200);
   };
 
-  const shown = destination ?? (channel === "email" ? "jordan@lumen.app" : "+1 415 555 0182");
+  const shown = destination ?? DEFAULT_DESTINATION[channel];
   const where = maskDestination ? (channel === "email" ? maskEmail(shown) : maskPhone(shown)) : shown;
 
   const first = split && length >= 4 ? Math.ceil(length / 2) : length;
@@ -704,8 +765,8 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
   );
 
   const HeadIcon = channel === "email" ? MailCheckIcon : SmartphoneNfcIcon;
-  const title = channel === "email" ? "Check your inbox" : "Check your phone";
-  const sub = `Enter the ${length} digit code sent to`;
+  const title = copy.title[channel];
+  const sub = copy.subtitle(length);
   const mm = Math.floor(Math.max(0, left) / 60);
   const ss = String(Math.max(0, left) % 60).padStart(2, "0");
   const rise = (d: number) => ({ "data-in": "rise", style: { "--d": `${d}s` } as CSSProperties });
@@ -775,7 +836,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
                 maxLength={length}
                 readOnly={status !== "idle"}
                 disabled={done}
-                aria-label={`${length} digit verification code`}
+                aria-label={copy.inputLabel(length)}
                 aria-describedby={`${id}-sub${error ? ` ${id}-error` : ""}`}
                 aria-invalid={status === "error" || undefined}
                 className="absolute inset-0 z-10 size-full cursor-text opacity-0"
@@ -794,11 +855,11 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
                 {status === "checking" ? (
                   <span className="flex items-center gap-2 text-muted-foreground">
                     <LoaderCircleIcon className="size-4 animate-spin motion-reduce:animate-none" animated={false} />
-                    Verifying
+                    {copy.checking}
                   </span>
                 ) : status === "success" ? (
                   <span className="flex items-center gap-2 font-medium" style={{ color: GOOD }}>
-                    Code confirmed
+                    {copy.checked}
                   </span>
                 ) : error ? (
                   <span id={`${id}-error`} className="flex items-center gap-2 text-destructive">
@@ -817,18 +878,18 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
                   {sent ? (
                     <span className="flex items-center gap-1.5 font-medium" style={{ color: GOOD }}>
                       <CircleCheckIcon className="size-4" animateOnMount />
-                      New code sent
+                      {copy.resent}
                     </span>
                   ) : left > 0 ? (
                     <span>
-                      Nothing arrived? Resend in{" "}
+                      {copy.resendIn}{" "}
                       <span className="font-medium tabular-nums text-foreground">
                         {mm}:{ss}
                       </span>
                     </span>
                   ) : (
                     <span className="flex items-center gap-1">
-                      Nothing arrived?
+                      {copy.nothingArrived}
                       <button
                         type="button"
                         onClick={resend}
@@ -839,7 +900,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
                           className={cn("size-3.5", spin && "animate-spin motion-reduce:animate-none")}
                           animated={!spin}
                         />
-                        Send a new code
+                        {copy.resend}
                       </button>
                     </span>
                   )}
@@ -855,6 +916,7 @@ export const OtpInput = forwardRef<HTMLDivElement, OtpInputProps>(function OtpIn
               where={where}
               at={verifiedAt}
               continueLabel={continueLabel}
+              copy={copy}
               onContinue={onContinue}
               onRemember={onRememberDevice}
             />

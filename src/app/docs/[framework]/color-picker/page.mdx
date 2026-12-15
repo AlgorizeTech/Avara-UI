@@ -28,18 +28,17 @@ export default function TagColor() {
   return <ColorPicker variant="palette" value={color} onChange={setColor} />;
 }`;
 
-export const usageGradient = `import { ColorPicker } from "@/components/custom/color-picker";
+export const usageGradient = `import { GradientPicker } from "@/components/custom/gradient-picker";
 import { useState } from "react";
 
 export default function Backdrop() {
   const [css, setCss] = useState("linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)");
 
-  return (
-    <ColorPicker variant="gradient" value={css} onChange={setCss} />
-  );
+  return <GradientPicker value={css} onChange={setCss} />;
 }`;
 
 export const colorPickerCode = extractCode("src/components/custom/color-picker.tsx");
+export const gradientPickerCode = extractCode("src/components/custom/gradient-picker.tsx");
 
 <ExampleShowcase minHeight={560}
   headingLevel={2}
@@ -80,21 +79,31 @@ export const colorPickerCode = extractCode("src/components/custom/color-picker.t
       usage: usagePalette,
       code: colorPickerCode,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={560}
+  headingLevel={2}
+  name="color-picker"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="gradient-picker" usage="below" />}
+  examples={[
     {
       title: "Gradient",
       description: "Drag stops along a bar, edit each one with the same area and hue slider, then copy the CSS.",
       propNotes: [
         {
           lead: "Use",
-          prop: "variant",
-          value: '"gradient"',
-          effect: "for a two to four stop gradient. onChange receives the CSS string.",
+          prop: "onChange",
+          value: "(css)",
+          effect: "receives the gradient as a CSS string.",
         },
       ],
       props: { variant: "gradient" },
       ground: "stone",
       usage: usageGradient,
-      code: colorPickerCode,
+      code: gradientPickerCode,
     },
   ]}
 />
@@ -124,7 +133,7 @@ export const colorPickerCode = extractCode("src/components/custom/color-picker.t
 **When to use**
 
 - A single colour field that should stay small until used (`variant="studio"` or `"palette"`)
-- A CSS gradient editor with two to four stops (`variant="gradient"`)
+- A CSS gradient editor with two to four stops (`GradientPicker`, the `gradient-picker` item)
 
 **When not to use**
 
@@ -133,7 +142,8 @@ export const colorPickerCode = extractCode("src/components/custom/color-picker.t
 
 **Agent notes**
 
-- Named export: `import { ColorPicker } from "@/components/custom/color-picker"`.
+- Named exports: `import { ColorPicker } from "@/components/custom/color-picker"` and `import { GradientPicker } from "@/components/custom/gradient-picker"`. `ColorPicker variant="gradient"` still works but is deprecated and ships the gradient editor too; use `GradientPicker`.
+- Ask which style the user wants, then install only that item: `color-picker` for studio and palette, `gradient-picker` for the gradient editor.
 - `value` and `onChange` are strings. In `studio` and `palette` they are colours in `format` (`#rrggbb`, or `#rrggbbaa` below full opacity). In `gradient` they are a CSS gradient such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`. Only `#hex` stops are read back from a gradient `value`.
 - The HEX / RGB / HSL switch is display and copy only. It never changes what `onChange` receives.
 - `swatches`, `showAlpha` apply to `studio` only. `showEyeDropper` applies to `studio` and `palette`. `format` has no effect on `gradient`.
@@ -165,7 +175,7 @@ export const colorPickerCode = extractCode("src/components/custom/color-picker.t
         <td>
           <code>"studio"</code>
         </td>
-        <td>Which picker opens.</td>
+        <td>Which picker opens. <code>"gradient"</code> still works but is deprecated: use <code>GradientPicker</code>.</td>
       </tr>
       <tr>
         <td>

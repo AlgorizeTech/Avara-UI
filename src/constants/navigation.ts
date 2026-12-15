@@ -30,6 +30,8 @@ export type NavigationChild = {
    * looking for, and neither word appears in the label or the slug.
    */
   keywords?: string[];
+  /** Separate installations the page offers; set only when there are two or more. */
+  previews?: number;
   children?: NavigationChild[];
 };
 
@@ -71,15 +73,23 @@ const badgeClock =
 export const isFreshlyAdded = (date?: string) =>
   !!date && badgeClock - Date.parse(date) < BADGE_DAYS * 24 * 60 * 60 * 1000;
 
-const expireNewBadges = (items: NavigationItem[]): NavigationItem[] =>
+/** Page slug -> live preview count, stamped at build time by next.config.ts. */
+const previewCounts: Record<string, number> = JSON.parse(
+  process.env.NEXT_PUBLIC_PREVIEW_COUNTS || "{}",
+);
+
+const resolveEntries = (items: NavigationItem[]): NavigationItem[] =>
   items.map((group) => ({
     ...group,
-    children: group.children.map((child) =>
-      (child.badge === "New" && child.addedOn && !isFreshlyAdded(child.addedOn)) ||
-      (child.badge === "Updated" && child.updatedOn && !isFreshlyAdded(child.updatedOn))
-        ? { ...child, badge: undefined }
-        : child,
-    ),
+    children: group.children.map((child) => {
+      const expired =
+        (child.badge === "New" && child.addedOn && !isFreshlyAdded(child.addedOn)) ||
+        (child.badge === "Updated" && child.updatedOn && !isFreshlyAdded(child.updatedOn));
+      const previews = child.slug ? previewCounts[child.slug] : undefined;
+      return expired || previews
+        ? { ...child, ...(expired && { badge: undefined }), previews }
+        : child;
+    }),
   }));
 
 const rawNavigation: NavigationItem[] = [
@@ -113,22 +123,30 @@ const rawNavigation: NavigationItem[] = [
   {
     label: "Ui Components",
     children: [
-      { label: "Accordion", slug: "accordion" },
-      { label: "Action Button", slug: "action-buttons" },
+      {
+        label: "Accordion",
+        slug: "accordion",
+        keywords: ["accordion", "faq", "collapsible list", "brand logo", "brand reveal", "logo showcase", "client logos"],
+      },
+      { label: "Action Button", slug: "action-buttons", keywords: ["action button", "async button", "waitlist", "hold to confirm", "star button", "follow button", "split button", "add to cart", "payment button", "download button", "slide to confirm"] },
       { label: "Agent Graph", slug: "agent-graph" },
       { label: "Ai-Chat", slug: "ai-chat" },
       { label: "Alert", slug: "alert" },
       { label: "Animated List", slug: "animated-list" },
       { label: "Animated Number", slug: "animated-number" },
       { label: "Animated Timeline", slug: "animated-timeline" },
-      { label: "Animated Typography", slug: "animated-typography" },
+      {
+        label: "Animated Typography",
+        slug: "animated-typography",
+        keywords: ["rotating text", "rotating words", "word rotator", "typewriter", "text entrance", "letter animation", "kinetic typography", "text effects"],
+      },
       { label: "Api Playground", slug: "api-playground" },
       { label: "Apple Select", slug: "apple-select" },
       { label: "Audio Player", slug: "audio-player" },
       {
         label: "Avatar Stack",
         slug: "avatar-stack",
-        keywords: ["avatar", "avatars", "faces", "group", "stack", "overlap", "social proof", "people"],
+        keywords: ["avatar", "avatars", "avatar group", "shift", "faces", "group", "stack", "overlap", "social proof", "people"],
       },
       { label: "Book Flip", slug: "book-flip" },
       {
@@ -142,25 +160,33 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["brand bridge", "integrations", "hub", "logos", "wires", "comets", "particles", "connect"],
       },
       { label: "Breadcrumb", slug: "breadcrumb" },
-      { label: "Buttons", slug: "button" },
+      { label: "Buttons", slug: "button", keywords: ["control tile", "parameter tile", "shards control", "slide button", "sliding icon button", "text roll button", "icon button", "icon spin button", "icon bounce button", "animated border button", "spinning border button", "border beam button", "laser border button"] },
       {
         label: "Calendar",
         slug: "calendar",
-        keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
+        keywords: ["calendar picker", "date grid", "react-day-picker", "day picker", "cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
       },
-      { label: "Card", slug: "card" },
+      {
+        label: "Card",
+        slug: "card",
+        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched"],
+      },
       {
         label: "Card Stack",
         slug: "card-stack",
-        keywords: ["card stack", "cards", "swipe", "drag", "stack", "discard", "deck", "layered"],
+        keywords: ["card stack", "cards", "swipe", "drag", "stack", "discard", "deck", "layered", "card fan", "fan", "looping carousel", "autoplay cards"],
       },
       {
         label: "Carousel",
         slug: "carousel",
-        keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel"],
+        keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel", "image carousel", "thumbnail carousel", "hero carousel", "fan carousel", "fluid glass slider", "glass slider", "image slider"],
       },
       { label: "Cart", slug: "cart" },
-      { label: "Chart", slug: "chart" },
+      {
+        label: "Chart",
+        slug: "chart",
+        keywords: ["chart", "bar", "line", "pie", "donut", "stacked bar", "multi-area", "area", "radar", "metrics overview", "traffic sources", "visitors by country", "gauge", "analytics"],
+      },
       { label: "Chat", slug: "chat" },
       { label: "Chat Bubble", slug: "chat-bubble" },
       {
@@ -183,6 +209,10 @@ const rawNavigation: NavigationItem[] = [
           "cmd k",
           "quick actions",
           "shortcut",
+          "nested palette",
+          "ask ai",
+          "ai search",
+          "sub menu",
         ],
       },
       { label: "Components Folder", slug: "design-components-folder" },
@@ -190,7 +220,22 @@ const rawNavigation: NavigationItem[] = [
       { label: "Conversation Timeline", slug: "conversation-timeline" },
       { label: "Copy Button", slug: "copy-button" },
       { label: "Counter", slug: "counter" },
-      { label: "Cursor Animation", slug: "cursor-animation" },
+      {
+        label: "Cursor Animation",
+        slug: "cursor-animation",
+        keywords: [
+          "cursor",
+          "pointer",
+          "image trail",
+          "label cursor",
+          "disc cursor",
+          "pixel trail",
+          "name tag",
+          "magnetic",
+          "glow trail",
+          "custom cursor",
+        ],
+      },
       { label: "Data Grid", slug: "data-grid" },
       { label: "Data Table", slug: "data-table", badge: "New", addedOn: "2026-12-13" },
       { label: "Date Picker", slug: "date-picker" },
@@ -208,6 +253,9 @@ const rawNavigation: NavigationItem[] = [
           "pinterest",
           "dribbble",
           "pushpin",
+          "roadmap",
+          "corkboard",
+          "milestones",
         ],
       },
       { label: "Dialog", slug: "dialog" },
@@ -248,7 +296,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Gallery",
         slug: "gallery",
-        keywords: ["gallery", "orbit", "reel", "pill carousel", "arc carousel", "cards", "3d", "revolving"],
+        keywords: ["gallery", "orbit", "reel", "pill carousel", "arc carousel", "video sphere", "cards", "3d", "revolving"],
       },
       {
         label: "Glass Panel",
@@ -308,7 +356,13 @@ const rawNavigation: NavigationItem[] = [
       { label: "Network Graph", slug: "network-graph", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "OTP Input", slug: "otp-input", badge: "Updated", updatedOn: "2026-12-08", keywords: ["otp", "one time code", "verification", "2fa", "sms", "email code", "verify"] },
       { label: "Pagination", slug: "pagination", badge: "Updated", updatedOn: "2026-12-08" },
-      { label: "Particle Canvas", slug: "particle-canvas", badge: "Updated", updatedOn: "2026-12-08" },
+      {
+        label: "Particle Canvas",
+        slug: "particle-canvas",
+        badge: "Updated",
+        updatedOn: "2026-12-08",
+        keywords: ["particle", "particles", "text particles", "repel", "wordmark", "wordmark glow", "glow", "big text", "footer wordmark"],
+      },
       { label: "Playable Piano", slug: "piano" },
       { label: "Popover", slug: "popover", badge: "Updated", updatedOn: "2026-12-08" },
       {
@@ -338,6 +392,10 @@ const rawNavigation: NavigationItem[] = [
           "showcase card",
           "hero card",
           "drift card",
+          "ribbon logos",
+          "cross ribbon",
+          "brand logos",
+          "trusted by",
         ],
       },
       { label: "Scroll Area", slug: "scroll-area", badge: "Updated", updatedOn: "2026-12-08" },
@@ -363,6 +421,10 @@ const rawNavigation: NavigationItem[] = [
         label: "Secure Envelope",
         slug: "secure-envelope", badge: "Updated", updatedOn: "2026-12-09",
         keywords: [
+          "voucher envelope",
+          "folder envelope",
+          "smart card envelope",
+          "train ticket",
           "secure envelope",
           "envelope",
           "confidential folder",
@@ -570,6 +632,8 @@ const rawNavigation: NavigationItem[] = [
         keywords: [
           "faq",
           "faq section",
+          "two column faq",
+          "support card",
           "frequently asked questions",
           "accordion",
           "questions",
@@ -597,6 +661,11 @@ const rawNavigation: NavigationItem[] = [
           "terminal",
           "aurora glass",
           "maintenance",
+          "error terminal",
+          "orbital radar",
+          "service pipeline",
+          "quantum glitch",
+          "prismatic glass",
         ],
       },
       {
@@ -611,6 +680,12 @@ const rawNavigation: NavigationItem[] = [
           "hyperspace",
           "missing route",
           "page not found",
+          "animated beam",
+          "quantum hologram",
+          "kinetic wireframe",
+          "aurora glass",
+          "component wall",
+          "blueprint",
         ],
       },
       {
@@ -655,6 +730,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Pricing Section",
         slug: "pricing",
+        keywords: ["pricing", "plans", "price cards", "pricing table", "pricing slider", "quote builder", "comparison", "typographic", "dot pattern", "scale", "plans pro", "seats", "billing"],
       },
       { label: "Product Details", slug: "product-details" },
       {
@@ -663,8 +739,16 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["profile", "user profile", "member", "team", "bento", "glass", "glassmorphism"],
       },
       { label: "Orbital Timeline", slug: "radial-orbital-timeline", badge: "New", addedOn: "2026-12-08" },
-      { label: "Review Section", slug: "reviews" },
-      { label: "Sidebar Section", slug: "sidebar" },
+      {
+        label: "Review Section",
+        slug: "reviews",
+        keywords: ["reviews", "testimonials", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
+      },
+      {
+        label: "Sidebar Section",
+        slug: "sidebar",
+        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher"],
+      },
       { label: "Support Dashboard", slug: "support-dashboard" },
       {
         label: "Newsletter",
@@ -737,5 +821,5 @@ const rawNavigation: NavigationItem[] = [
   },
 ];
 
-/** The sidebar tree with time-limited badges already resolved. */
-export const navigation: NavigationItem[] = expireNewBadges(rawNavigation);
+/** The sidebar tree with time-limited badges and preview counts resolved. */
+export const navigation: NavigationItem[] = resolveEntries(rawNavigation);

@@ -1,52 +1,12 @@
 ---
 title: "Shadcn Profile Page"
-description: "Shadcn Profile Page. A person as a page: an aurora backdrop, frosted panels in four shapes, and a 24-hour dial that shows when they are at work, live."
+description: "A person as a page: frosted panels over an aurora backdrop, in three surface styles. Free shadcn/ui Profile Page for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/profile-page
 ---
 
 # Shadcn Profile Page
 
-A person as a page: an aurora backdrop, frosted panels in four shapes, and a 24-hour dial that shows when they are at work, live, in their own time zone.
-
-The page is built from primitives. `ProfilePage` is the backdrop and a 12-column grid; `GlassPanel`, from [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel), which installs alongside, takes a `shape` that encodes hierarchy (`slab`, `tile`, `disc` or `capsule`); `WorkdayDial` is the one element that moves, driven by the `useLocalTime` hook. The example also uses a [Verify Badge](https://avaraui.com/docs/nextjs/verify-badge) beside the name and a row of [Social Links](https://avaraui.com/docs/nextjs/social-links) under the contact details.
-
-## For AI agents
-
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 3 options as live previews: https://avaraui.com/view/profile-page
-
-**When to use it.** A person as a page: a bento of panels with a 24-hour dial showing when they work, live in their own time zone. Three treatments of the same page.
-
-**Gotchas:**
-
-- All three are looks of the one `profile-page` item: install it once and set `variant` from the index (the default glass look needs no `variant`).
-
-### The 3 variants
-
-1. **Glass profile page** (`glass`): An aurora backdrop with frosted panels in four shapes and a live 24-hour working-hours dial.
-   - Live: https://avaraui.com/view/profile-page/glass
-   - Best for: a team member or founder page that should feel soft and atmospheric
-   - Avoid if: you want flat, ordinary cards with no blur
-   - Traits: aurora backdrop, frosted panels, 24-hour dial, uses the `profile-page` item
-   - Install: `npx shadcn@latest add @avara-ui/profile-page`
-   - Docs: https://avaraui.com/docs/nextjs/profile-page#profile-page
-2. **Solid profile page** (`solid`): The same page with no glass: white cards, an ordinary shadow and a flat ground.
-   - Live: https://avaraui.com/view/profile-page/solid
-   - Best for: a clean, conventional page where blur effects would be distracting
-   - Avoid if: you want the aurora and glass atmosphere
-   - Traits: no glass, ordinary shadow, no aurora, uses the `profile-page` item
-   - Install: `npx shadcn@latest add @avara-ui/profile-page`
-   - Set these props: `{"variant":"solid"}`
-   - Docs: https://avaraui.com/docs/nextjs/profile-page#solid
-3. **Liquid glass profile page** (`liquid-glass`): Fluid SVG displacement refraction, specular highlights and a deep backdrop blur behind the bento grid.
-   - Live: https://avaraui.com/view/profile-page/liquid-glass
-   - Best for: a showpiece profile where a rich glass effect is part of the brand
-   - Avoid if: you want a quiet, conventional page
-   - Traits: liquid glass, SVG displacement refraction, specular highlights, uses the `profile-page` item
-   - Install: `npx shadcn@latest add @avara-ui/profile-page`
-   - Set these props: `{"variant":"liquid-glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/profile-page#liquid-glass
+A person as a page: frosted panels over an aurora backdrop, in three surface styles.
 
 ## Installation
 
@@ -1091,47 +1051,67 @@ export default function ProfileExample() {
 }
 ```
 
-## Building your own
+## About Shadcn Profile Page
 
-The page above is a composition, not a component with forty props. Start from three panels and add what your data has.
+**What it is.** A profile page built from primitives: `ProfilePage` is the aurora backdrop and a 12-column grid, `GlassPanel` takes a `shape` (`slab`, `tile`, `disc` or `capsule`) that encodes hierarchy, and `WorkdayDial` is a 24-hour ring showing when the person is at work, live, in their own time zone. The surface comes in three styles: `glass`, `solid` and `liquid-glass`.
 
-```tsx
-import { GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-import { ProfilePage, WorkdayDial } from "@/components/custom/blocks/ProfilePageBlock";
+**How it is built.** Plain React and CSS with theme tokens, composed from [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel), [Verify Badge](https://avaraui.com/docs/nextjs/verify-badge) and [Social Links](https://avaraui.com/docs/nextjs/social-links), which install with it. The dial's time comes from `Intl.DateTimeFormat` through the `useLocalTime` hook, with no library. Arcs, buttons and bars use `primary` and `ring`, so a theme preset repaints the page. Nothing animates on load, and the dial marker holds still under `prefers-reduced-motion`.
 
-export default function Minimal() {
-  return (
-    <ProfilePage className="rounded-[36px]" aurora={["#f9a8d4", "#a5b4fc", "#fde68a"]}>
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h1 className="text-3xl font-semibold tracking-tight">Farah Haque</h1>
-        <p className="mt-2 text-foreground/60">UI engineer at Brightmoor</p>
-      </GlassPanel>
+**When to use it.** Use it for a team member, creator, freelancer or customer profile page. It is a composition rather than a component with forty props: start from three panels and add what your data has.
 
-      <GlassPanel shape="slab" className="p-6 lg:col-span-4">
-        <WorkdayDial timeZone="Asia/Dhaka" start={10} end={18} place="Dhaka" name="Farah" />
-      </GlassPanel>
+## For AI agents
 
-      <GlassPanel shape="disc" className="grid place-items-center lg:col-span-2">
-        <p className="text-3xl font-semibold tabular-nums">116</p>
-      </GlassPanel>
-    </ProfilePage>
-  );
-}
-```
+**When to use**
 
-Grid spans are plain Tailwind: the grid is `grid-cols-1 md:grid-cols-6 lg:grid-cols-12`, so `lg:col-span-8` is two thirds of the page on desktop and full width on a phone. The three-disc row in the example is a nested `grid grid-cols-3` inside one cell, which keeps the discs square at every width.
+- A public profile or team-member page with contact details, a bio and a live local time
+- A bento-style personal page over an aurora backdrop
 
-## Features
+**When not to use**
 
-Every panel shares a single recipe. Slab, tile, disc and capsule differ only in corners, so the page reads as one material rather than a kit of cards.
+- A small profile summary inside a list or menu: use [Profile Card](https://avaraui.com/docs/nextjs/profile-card)
+- An account settings form: use [Form](https://avaraui.com/docs/nextjs/form)
 
-The 24-hour ring shows the working window and where the day is right now, computed in the person's own time zone with Intl.DateTimeFormat — no library.
+**Agent notes**
 
-Panels are translucent white over the aurora in light mode and over near-black in dark mode. The blobs dim, the text flips, nothing else has to change.
+- Import `{ ProfilePage, WorkdayDial }` from `@/components/custom/blocks/ProfilePageBlock` and `GlassPanel` from `@/components/custom/blocks/GlassPanelBlock`. Ask the user which surface (`glass`, `solid` or `liquid-glass`) they want first.
+- `WorkdayDial` needs the person's `timeZone`. Pass `var(--primary)` into `aurora` so the backdrop follows your theme.
+- Put children in a 12-column grid with ordinary Tailwind column classes.
 
-The dial's arc and marker, the Follow button, the progress bars and the avatar are all written against `primary` and `ring`, so the page follows your theme preset — and the colour picker above — with no prop. Pass `var(--primary)` into `aurora` and the backdrop follows too.
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-Nothing animates on load. The only motion is the marker on the dial and a lift on panels you mark interactive — and both hold still under prefers-reduced-motion.
+All 3 options as live previews: https://avaraui.com/view/profile-page
+
+**When to use it.** A person as a page: a bento of panels with a 24-hour dial showing when they work, live in their own time zone. Three treatments of the same page.
+
+**Gotchas:**
+
+- All three are looks of the one `profile-page` item: install it once and set `variant` from the index (the default glass look needs no `variant`).
+
+### The 3 variants
+
+1. **Glass profile page** (`glass`): An aurora backdrop with frosted panels in four shapes and a live 24-hour working-hours dial.
+   - Live: https://avaraui.com/view/profile-page/glass
+   - Best for: a team member or founder page that should feel soft and atmospheric
+   - Avoid if: you want flat, ordinary cards with no blur
+   - Traits: aurora backdrop, frosted panels, 24-hour dial, uses the `profile-page` item
+   - Install: `npx shadcn@latest add @avara-ui/profile-page`
+   - Docs: https://avaraui.com/docs/nextjs/profile-page#profile-page
+2. **Solid profile page** (`solid`): The same page with no glass: white cards, an ordinary shadow and a flat ground.
+   - Live: https://avaraui.com/view/profile-page/solid
+   - Best for: a clean, conventional page where blur effects would be distracting
+   - Avoid if: you want the aurora and glass atmosphere
+   - Traits: no glass, ordinary shadow, no aurora, uses the `profile-page` item
+   - Install: `npx shadcn@latest add @avara-ui/profile-page`
+   - Set these props: `{"variant":"solid"}`
+   - Docs: https://avaraui.com/docs/nextjs/profile-page#solid
+3. **Liquid glass profile page** (`liquid-glass`): Fluid SVG displacement refraction, specular highlights and a deep backdrop blur behind the bento grid.
+   - Live: https://avaraui.com/view/profile-page/liquid-glass
+   - Best for: a showpiece profile where a rich glass effect is part of the brand
+   - Avoid if: you want a quiet, conventional page
+   - Traits: liquid glass, SVG displacement refraction, specular highlights, uses the `profile-page` item
+   - Install: `npx shadcn@latest add @avara-ui/profile-page`
+   - Set these props: `{"variant":"liquid-glass"}`
+   - Docs: https://avaraui.com/docs/nextjs/profile-page#liquid-glass
 
 ## Props Reference
 
@@ -1166,6 +1146,58 @@ Installed alongside the page in `profile-page-hooks.ts`: `import { useLocalTime 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `timeZone` | `string` | — | IANA zone to read the clock in. Returns `&#123; hour, label, offsetFromViewer &#125; \| null`: `hour` is fractional (14.5 for 14:30), `label` the readable clock, `offsetFromViewer` how many hours that zone runs ahead of the viewer's own. It is `null` until the first client read, so server and client render the same markup. |
+
+## Works with other components
+
+- The panels are [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel); use it directly for glass surfaces elsewhere.
+- Add a [Verify Badge](https://avaraui.com/docs/nextjs/verify-badge) beside the name and [Social Links](https://avaraui.com/docs/nextjs/social-links) under the contact details.
+- Use [Profile Card](https://avaraui.com/docs/nextjs/profile-card) for a compact version of the same person.
+
+## Building your own
+
+The page above is a composition, not a component with forty props. Start from three panels and add what your data has.
+
+```tsx
+import { GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
+import { ProfilePage, WorkdayDial } from "@/components/custom/blocks/ProfilePageBlock";
+
+export default function Minimal() {
+  return (
+    <ProfilePage className="rounded-[36px]" aurora={["#f9a8d4", "#a5b4fc", "#fde68a"]}>
+      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
+        <h1 className="text-3xl font-semibold tracking-tight">Farah Haque</h1>
+        <p className="mt-2 text-foreground/60">UI engineer at Brightmoor</p>
+      </GlassPanel>
+
+      <GlassPanel shape="slab" className="p-6 lg:col-span-4">
+        <WorkdayDial timeZone="Asia/Dhaka" start={10} end={18} place="Dhaka" name="Farah" />
+      </GlassPanel>
+
+      <GlassPanel shape="disc" className="grid place-items-center lg:col-span-2">
+        <p className="text-3xl font-semibold tabular-nums">116</p>
+      </GlassPanel>
+    </ProfilePage>
+  );
+}
+```
+
+Grid spans are plain Tailwind: the grid is `grid-cols-1 md:grid-cols-6 lg:grid-cols-12`, so `lg:col-span-8` is two thirds of the page on desktop and full width on a phone. The three-disc row in the example is a nested `grid grid-cols-3` inside one cell, which keeps the discs square at every width.
+
+## How does the working-hours dial know the time?
+
+`WorkdayDial` takes the person's `timeZone` and computes the local time with `Intl.DateTimeFormat` through the `useLocalTime` hook. There is no date library.
+
+## What do the panel shapes mean?
+
+`slab`, `tile`, `disc` and `capsule` differ only in their corners, so the page reads as one material. Use them to rank content by importance.
+
+## How do I change the backdrop colours?
+
+Pass `aurora` to `ProfilePage`, three colours. Pass `var(--primary)` to make the backdrop follow your theme preset.
+
+## Does it work in dark mode?
+
+Yes. Panels are translucent white over the aurora in light mode and over near-black in dark mode, with no extra prop.
 
 ---
 

@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("pricing");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Pricing Section
 
-A collection of highly-converting, responsive pricing sections. Whether you need traditional tiered subscription cards, a detailed comparison table, or an interactive quote builder, these components are designed to maximize conversions.
-
-`Pricing.tsx` exports nine independent layouts — `PricingCards`, `PricingScale`, `PricingDotPattern`, `PricingPlansPro`, `PricingBuilder`, `PricingTable`, `PricingSlider`, `PricingTypographic` and `PricingPlans` — that share one color engine. Pick the layout that matches your funnel, then use the theme control above the gallery to see the accent cascade through badges, gradients, glows and buttons.
-
-<AgentVariants slug="pricing" />
+Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
 
 export const pricingData = `const data: PricingData = {
   tabs: [
@@ -126,7 +123,7 @@ export const pricingData = `const data: PricingData = {
   ],
 };`;
 
-export const usageCards = `import { PricingCards, type PricingData } from "@/components/custom/blocks/Pricing";
+export const usageCards = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
 
 ${pricingData}
 
@@ -147,8 +144,7 @@ export default function Pricing() {
 }`;
 
 
-
-export const usageElegant = `import { PricingCards, type PricingData } from "@/components/custom/blocks/Pricing";
+export const usageElegant = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
 
 ${pricingData}
 
@@ -169,7 +165,7 @@ export default function ElegantPricing() {
   );
 }`;
 
-export const usageMinimal = `import { PricingCards, type PricingData } from "@/components/custom/blocks/Pricing";
+export const usageMinimal = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
 
 ${pricingData}
 
@@ -190,7 +186,7 @@ export default function MinimalPricing() {
   );
 }`;
 
-export const usageBordered = `import { PricingCards, type PricingData } from "@/components/custom/blocks/Pricing";
+export const usageBordered = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
 
 ${pricingData}
 
@@ -211,7 +207,7 @@ export default function BorderedPricing() {
   );
 }`;
 
-export const usageBuilder = `import { PricingBuilder, type PricingBuilderModule } from "@/components/custom/blocks/Pricing";
+export const usageBuilder = `import { PricingBuilder, type PricingBuilderModule } from "@/components/custom/blocks/PricingBuilderBlock";
 
 const modules: PricingBuilderModule[] = [
   { id: "auth", name: "User Authentication", price: 15 },
@@ -232,7 +228,6 @@ export default function QuoteBuilder() {
         }}
       >
         <PricingBuilder
-          variant="builder"
           title="Custom Quote Builder"
           subtitle="Select only the modules you need for your project."
           basePrice={29}
@@ -247,7 +242,7 @@ export default function QuoteBuilder() {
   );
 }`;
 
-export const usageTable = `import { PricingTable, type PricingTableData } from "@/components/custom/blocks/Pricing";
+export const usageTable = `import { PricingTable, type PricingTableData } from "@/components/custom/blocks/PricingTableBlock";
 
 const data: PricingTableData = {
   plans: [
@@ -297,13 +292,13 @@ export default function ComparePlans() {
         className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
         style={{ backgroundColor: "transparent" }}
       >
-        <PricingTable variant="table" data={data} color="primary" counting={true} />
+        <PricingTable data={data} color="primary" counting={true} />
       </div>
     </div>
   );
 }`;
 
-export const usageSlider = `import { PricingSlider } from "@/components/custom/blocks/Pricing";
+export const usageSlider = `import { PricingSlider } from "@/components/custom/blocks/PricingSliderBlock";
 
 export default function UsagePricing() {
   return (
@@ -316,7 +311,6 @@ export default function UsagePricing() {
         }}
       >
         <PricingSlider
-          variant="slider"
           title="Usage Based Pricing"
           subtitle="Scale your pricing as your traffic grows."
           basePrice={29}
@@ -332,7 +326,7 @@ export default function UsagePricing() {
   );
 }`;
 
-export const usageTypographic = `import { PricingTypographic } from "@/components/custom/blocks/Pricing";
+export const usageTypographic = `import { PricingTypographic } from "@/components/custom/blocks/PricingTypographicBlock";
 
 // One flat array — \`billingCycle\` splits it into the monthly/yearly toggle.
 const packages = [
@@ -420,7 +414,6 @@ export default function PricingMenu() {
         style={{ backgroundColor: "transparent" }}
       >
         <PricingTypographic
-          variant="typographic"
           packages={packages}
           color="primary"
           counting={true}
@@ -430,7 +423,7 @@ export default function PricingMenu() {
   );
 }`;
 
-export const usagePlans = `import { PricingPlans } from "@/components/custom/blocks/Pricing";
+export const usagePlans = `import { PricingPlans } from "@/components/custom/blocks/PricingPlansBlock";
 
 export default function InteractiveChecklistPricing() {
   return (
@@ -439,7 +432,7 @@ export default function InteractiveChecklistPricing() {
         className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
         style={{ backgroundColor: "transparent" }}
       >
-        <PricingPlans variant="plans" color="primary" counting={true} />
+        <PricingPlans color="primary" counting={true} />
       </div>
     </div>
   );
@@ -481,7 +474,7 @@ export const dotPatternData = `const dotPatternPlans: DotPatternPlanItem[] = [
   },
 ];`;
 
-export const usageDotPattern = `import { PricingDotPattern, type DotPatternPlanItem } from "@/components/custom/blocks/Pricing";
+export const usageDotPattern = `import { PricingDotPattern, type DotPatternPlanItem } from "@/components/custom/blocks/PricingDotPatternBlock";
 
 ${dotPatternData}
 
@@ -497,7 +490,6 @@ export default function DotPatternPricing() {
         }}
       >
         <PricingDotPattern
-          variant="dot-pattern"
           plans={dotPatternPlans}
           color="primary"
           counting={true}
@@ -588,7 +580,7 @@ export const scaleData = `const scalePlansData: PricingScaleProps["plans"] = {
   ],
 };`;
 
-export const usageScale = `import { PricingScale, type PricingScaleProps } from "@/components/custom/blocks/Pricing";
+export const usageScale = `import { PricingScale, type PricingScaleProps } from "@/components/custom/blocks/PricingScaleBlock";
 
 ${scaleData}
 
@@ -603,7 +595,7 @@ export default function ScalablePricing() {
             "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
         }}
       >
-        <PricingScale variant="scale" plans={scalePlansData} color="primary" counting={true} />
+        <PricingScale plans={scalePlansData} color="primary" counting={true} />
       </div>
     </div>
   );
@@ -654,7 +646,7 @@ export const plansProData = `const plansProItems: PlansProItem[] = [
   },
 ];`;
 
-export const usagePlansPro = `import { PricingPlansPro, type PlansProItem } from "@/components/custom/blocks/Pricing";
+export const usagePlansPro = `import { PricingPlansPro, type PlansProItem } from "@/components/custom/blocks/PricingPlansProBlock";
 
 ${plansProData}
 
@@ -669,7 +661,6 @@ export default function WorkspacePlanSelector() {
         }}
       >
         <PricingPlansPro
-          variant="plans-pro"
           title="Choose Your Workspace"
           plans={plansProItems}
           defaultSelectedPlanId="scale"
@@ -685,7 +676,7 @@ export default function WorkspacePlanSelector() {
   name="pricing"
   colorControl
   columns={1}
-  installation={<Installation name="pricing" usage="below" />}
+  installation={<Installation name="pricing-plans-pro" usage="below" />}
   examples={[
     {
       title: "Selectable workspace plans",
@@ -713,18 +704,16 @@ export default function WorkspacePlanSelector() {
       ],
       props: { layout: "plans-pro", variant: "plans-pro", counting: true },
       usage: usagePlansPro,
-      code: extractCode("src/components/custom/blocks/Pricing.tsx"),
+      code: extractCode("src/components/custom/blocks/PricingPlansProBlock.tsx"),
     },
   ]}
 />
-
-## Examples
 
 <ExampleShowcase minHeight={480}
   name="pricing"
   colorControl
   columns={1}
-  installation={<Installation name="pricing" usage="below" />}
+  installation={<Installation name="pricing-cards" usage="below" />}
   examples={[
     {
       title: "Tiered cards",
@@ -752,51 +741,7 @@ export default function WorkspacePlanSelector() {
       ],
       props: { layout: "cards", variant: "default", counting: true },
       usage: usageCards,
-      code: extractCode("src/components/custom/blocks/Pricing.tsx"),
-    },
-    {
-      title: "Dot matrix cards",
-      subheading: "Minimalist cards with top dot-matrix pattern, corner frame accents, and featured glow state.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"dot-pattern"',
-          effect:
-            "for minimalist cards with a dot-matrix header pattern and corner angle brackets.",
-        },
-        {
-          lead: "Render",
-          prop: "PricingDotPattern",
-          effect:
-            "with `plans` — each a `badgeTag`, `price`, `period`, `description` and `features` under a `featuresTitle`. `featured` gives that card the glow.",
-        },
-      ],
-      props: { layout: "dot-pattern", variant: "dot-pattern", counting: true },
-      usage: usageDotPattern,
-      code: extractCode("src/components/custom/blocks/Pricing.tsx"),
-    },
-    {
-      title: "Scale cards",
-      subheading: "Modern dual-card layout with launch & scale plans, monthly/annual toggle, and bottom strategy call CTA.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"scale"',
-          effect:
-            "for the dual-panel launch & scale cards with a bottom strategy-call banner.",
-        },
-        {
-          lead: "Render",
-          prop: "PricingScale",
-          effect:
-            "with `plans` as `{ monthly, annually }` — two plans each. A plan's `popularBadgeText` and `featuresTitle` label the highlighted card and its list; `footerTitle`, `footerSubtitle` and `footerCtaText` / `footerCtaHref` write the strategy-call strip.",
-        },
-      ],
-      props: { layout: "scale", variant: "scale", counting: true },
-      usage: usageScale,
-      code: extractCode("src/components/custom/blocks/Pricing.tsx"),
+      code: extractCode("src/components/custom/blocks/PricingCardsBlock.tsx"),
     },
     {
       title: "Elegant cards",
@@ -846,6 +791,77 @@ export default function WorkspacePlanSelector() {
       props: { layout: "cards", variant: "bordered", counting: true },
       usage: usageBordered,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-dot-pattern" usage="below" />}
+  examples={[
+    {
+      title: "Dot matrix cards",
+      subheading: "Minimalist cards with top dot-matrix pattern, corner frame accents, and featured glow state.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"dot-pattern"',
+          effect:
+            "for minimalist cards with a dot-matrix header pattern and corner angle brackets.",
+        },
+        {
+          lead: "Render",
+          prop: "PricingDotPattern",
+          effect:
+            "with `plans` — each a `badgeTag`, `price`, `period`, `description` and `features` under a `featuresTitle`. `featured` gives that card the glow.",
+        },
+      ],
+      props: { layout: "dot-pattern", variant: "dot-pattern", counting: true },
+      usage: usageDotPattern,
+      code: extractCode("src/components/custom/blocks/PricingDotPatternBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-scale" usage="below" />}
+  examples={[
+    {
+      title: "Scale cards",
+      subheading: "Modern dual-card layout with launch & scale plans, monthly/annual toggle, and bottom strategy call CTA.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"scale"',
+          effect:
+            "for the dual-panel launch & scale cards with a bottom strategy-call banner.",
+        },
+        {
+          lead: "Render",
+          prop: "PricingScale",
+          effect:
+            "with `plans` as `{ monthly, annually }` — two plans each. A plan's `popularBadgeText` and `featuresTitle` label the highlighted card and its list; `footerTitle`, `footerSubtitle` and `footerCtaText` / `footerCtaHref` write the strategy-call strip.",
+        },
+      ],
+      props: { layout: "scale", variant: "scale", counting: true },
+      usage: usageScale,
+      code: extractCode("src/components/custom/blocks/PricingScaleBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-builder" usage="below" />}
+  examples={[
     {
       title: "Quote builder",
       propNotes: [
@@ -865,6 +881,15 @@ export default function WorkspacePlanSelector() {
       props: { layout: "builder", variant: "builder", counting: true },
       usage: usageBuilder,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-table" usage="below" />}
+  examples={[
     {
       title: "Comparison table",
       propNotes: [
@@ -884,6 +909,15 @@ export default function WorkspacePlanSelector() {
       props: { layout: "table", variant: "table", counting: true },
       usage: usageTable,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-slider" usage="below" />}
+  examples={[
     {
       title: "Usage slider",
       propNotes: [
@@ -903,6 +937,15 @@ export default function WorkspacePlanSelector() {
       props: { layout: "slider", variant: "slider", counting: true },
       usage: usageSlider,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-typographic" usage="below" />}
+  examples={[
     {
       title: "Typographic menu",
       propNotes: [
@@ -922,6 +965,15 @@ export default function WorkspacePlanSelector() {
       props: { layout: "typographic", variant: "typographic", counting: true },
       usage: usageTypographic,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-plans" usage="below" />}
+  examples={[
     {
       title: "Interactive service checklist",
       propNotes: [
@@ -940,10 +992,42 @@ export default function WorkspacePlanSelector() {
       ],
       props: { layout: "plans", variant: "plans", counting: true },
       usage: usagePlans,
-      code: extractCode("src/components/custom/blocks/Pricing.tsx"),
+      code: extractCode("src/components/custom/blocks/PricingPlansBlock.tsx"),
     },
   ]}
 />
+
+## About Shadcn Pricing Section
+
+**What it is.** Nine independent layouts, each its own item: `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant`, `minimal` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
+
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. It installs with the library's Button, Tilted Card and Toggle Group. Links render through `linkComponent`, which defaults to `<a>`, and the accent is set in `ui/pricing-theme.ts`, which installs alongside.
+
+**When to use it.** Use `PricingCards` for classic tiers, `PricingTable` when plans differ by many features, `PricingSlider` for usage-based pricing and `PricingBuilder` or `PricingPlans` when buyers assemble a quote from modules or services. Pick `PricingTypographic` for an editorial price menu.
+
+## For AI agents
+
+<AgentBrief name="pricing">
+
+**When to use**
+
+- A landing-page pricing section with two to four plans (`PricingCards`, `PricingScale`, `PricingDotPattern`, `PricingPlansPro`)
+- A feature-by-feature comparison (`PricingTable`) or usage-based pricing (`PricingSlider`)
+- A quote builder or a service checklist (`PricingBuilder`, `PricingPlans`)
+
+**When not to use**
+
+- A checkout or payment form: use <DocLink to="form">Form</DocLink>
+- A short list of benefits with no prices: use <DocLink to="platform-grid">Platform Grid</DocLink>
+
+**Agent notes**
+
+- Nine registry items, one per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
+- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | minimal | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
+- The old `Pricing` file still re-exports every layout (and the old `variant` values) for one release. Do not use it in new code.
+- Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
+
+</AgentBrief>
 
 ## Props Reference: PricingCards
 
@@ -980,14 +1064,14 @@ export default function WorkspacePlanSelector() {
         </td>
         <td>
           <code>
-            "default" | "dot-pattern" | "scale" | "elegant" | "minimal" | "bordered"
+            "default" | "elegant" | "minimal" | "bordered"
           </code>
         </td>
         <td>
           <code>"default"</code>
         </td>
         <td>
-          Applies structural card layouts. <code>dot-pattern</code> renders dot-matrix header cards, <code>scale</code> renders dual-panel scaling cards, <code>bordered</code> uses neo-brutalist edges, and <code>elegant</code> uses soft border-top accents.
+          The card skin. <code>bordered</code> uses neo-brutalist edges, <code>elegant</code> uses soft border-top accents and <code>minimal</code> drops the card surface. The old <code>dot-pattern</code>, <code>scale</code> and <code>plans-pro</code> values still work through the deprecated <code>Pricing</code> file; use <code>PricingDotPattern</code>, <code>PricingScale</code> or <code>PricingPlansPro</code> instead.
         </td>
       </tr>
       <tr>
@@ -1392,6 +1476,27 @@ export default function WorkspacePlanSelector() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Follow it with an <DocLink to="accordion">Accordion</DocLink> FAQ that answers billing questions.
+- Put a <DocLink to="cta-section">CTA Section</DocLink> or <DocLink to="reviews">Review Section</DocLink> beneath it to close on trust.
+- Open the page with a <DocLink to="hero">Hero</DocLink> that links down to the plans.
+
+## Which pricing layout do I install?
+
+Each layout is its own item (`pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
+
+## How do I change the accent colour?
+
+The layouts share one colour engine, so the `color` prop (default `"primary"`) reaches badges, gradients, glows and buttons. Without it they use your theme's primary.
+
+## How do I link the plan buttons?
+
+Pass `linkComponent={Link}` with `Link` from `next/link` for client-side navigation; the default is a plain `<a>`. `PricingPlans` also takes `ctaText` and `ctaHref` for its booking button.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="pricing" />
+<FaqJsonLd slug="pricing" />

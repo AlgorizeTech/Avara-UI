@@ -1,8 +1,8 @@
 import type { PageVariants } from "./types";
 
 /**
- * Color Picker: 3 styles of one registry item (`color-picker`), chosen with the
- * `variant` prop. All three rest as the same short pill and open in the page
+ * Color Picker: 3 styles over 2 registry items: `color-picker` (studio, palette, chosen with
+ * `variant`) and `gradient-picker`. All three rest as the same short pill and open in the page
  * flow. Claims come from src/app/docs/[framework]/color-picker/page.mdx.
  */
 export const colorPicker: PageVariants = {
@@ -16,7 +16,7 @@ export const colorPicker: PageVariants = {
     },
   ],
   gotchas: [
-    "All three are looks of the one `color-picker` item: install it once and set `variant` from the index.",
+    "Studio and palette are looks of the one `color-picker` item (set `variant`). The gradient editor is its own `gradient-picker` item: install only the one the user picked.",
     "`onChange` receives a colour string in `format` for studio and palette, and a CSS gradient string for gradient. The HEX / RGB / HSL switch inside the panel only changes what is shown and copied.",
     "It opens in the page flow and pushes content down. Wrap it in a Popover to float it.",
   ],
@@ -54,7 +54,7 @@ export const colorPicker: PageVariants = {
       bestFor: ["backdrops, banners and button fills that use a gradient"],
       avoidIf: ["you only need a single flat colour"],
       traits: ["draggable stops", "linear, radial and conic", "angle slider", "outputs a CSS gradient string"],
-      item: "color-picker",
+      item: "gradient-picker",
       demo: "color-picker",
       example: "Gradient",
       props: { variant: "gradient" },

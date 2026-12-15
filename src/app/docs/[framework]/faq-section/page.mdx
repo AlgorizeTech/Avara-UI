@@ -11,11 +11,7 @@ export const metadata = docsPageMetadata("faq-section", {
 
 # Shadcn FAQ Section
 
-An animated, editorial FAQ section designed for modern landing pages, SaaS platforms, and digital agencies. Pairs a centered section header with an interactive nature photography canvas that dynamically morphs its height and width and crossfades photos with each active question, alongside a keyboard-accessible, smooth accordion list.
-
-Built with pure CSS keyframes and transitions — zero third-party animation library runtime dependencies, guaranteed 60fps performance, and full adaptive styling for both Light and Dark themes.
-
-<AgentVariants slug="faq-section" />
+An animated FAQ section with an expandable question accordion, in two layouts.
 
 export const usageDefault = `"use client";
 
@@ -38,16 +34,13 @@ export default function FAQExample() {
 
 export const usageTwoColumn = `"use client";
 
-import { FAQSection } from "@/components/custom/blocks/FAQSectionBlock";
+import { TwoColumnFAQSection } from "@/components/custom/blocks/FAQTwoColumnBlock";
 
 export default function TwoColumnFAQExample() {
   return (
-    <FAQSection
-      variant="two-column"
-      eyebrow="Common Queries"
+    <TwoColumnFAQSection
       title="Questions people ask before they install."
       description="Short answers on licensing, theming and where the components run. If yours isn't here, we read every message."
-      showGlows
       className="border-0 shadow-none bg-transparent px-2 sm:px-6"
     />
   );
@@ -94,17 +87,24 @@ export default function TwoColumnFAQExample() {
       code: extractCode("src/components/custom/blocks/FAQSectionBlock.tsx"),
       minHeight: 650,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="faq-section"
+  columns={1}
+  installation={<Installation name="faq-two-column" usage="below" />}
+  examples={[
     {
       title: "2. Two-Column Support FAQ",
       subheading:
         "A two-column section: sticky heading and a support team contact card on the left, the expandable questions accordion on the right.",
       propNotes: [
         {
-          lead: "Set",
-          prop: "variant",
-          value: '"two-column"',
+          lead: "Use",
+          prop: "TwoColumnFAQSection",
           effect:
-            "to switch to a sticky two-column layout with support team contact card.",
+            "for a sticky two-column layout with a support team contact card.",
         },
         {
           prop: "title",
@@ -120,11 +120,41 @@ export default function TwoColumnFAQExample() {
         variant: "two-column",
       },
       usage: usageTwoColumn,
-      code: extractCode("src/components/custom/blocks/FAQSectionBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/FAQTwoColumnBlock.tsx"),
       minHeight: 510,
     },
   ]}
 />
+
+## About Shadcn FAQ Section
+
+**What it is.** A full FAQ section for a landing page, in two layouts that install separately. The `canvas` layout (`faq-section`) pairs a centred header with a photography canvas that resizes and crossfades to match the open question. The two-column layout (`faq-two-column`) puts a sticky headline and a support team card beside the question list.
+
+**How it is built.** Plain React and CSS transitions with theme tokens, plus `lucide-react` icons, and no animation library. Each question is a button with `aria-expanded`. Questions come from the `items` prop and fall back to a built-in set.
+
+**When to use it.** Use `faq-section` on a marketing page where the FAQ should feel part of the design and you have photos for each answer. Use `faq-two-column` for a support or help page with many questions and a person to contact.
+
+## For AI agents
+
+<AgentBrief name="faq-section">
+
+**When to use**
+
+- A landing-page FAQ with a header and an expandable question list (`faq-section`)
+- A support or help page with many questions and a contact card (`faq-two-column`)
+
+**When not to use**
+
+- A bare list of disclosures with no section chrome: use <DocLink to="accordion">Accordion</DocLink>
+- A single show/hide toggle: use <DocLink to="collapsible">Collapsible</DocLink>
+
+**Agent notes**
+
+- Two registry items. `faq-section`: import `{ FAQSection, type FAQItem }` from `@/components/custom/blocks/FAQSectionBlock`. `faq-two-column`: import `{ TwoColumnFAQSection }` from `@/components/custom/blocks/FAQTwoColumnBlock`.
+- Ask the user which layout they want, then install only that item. The canvas needs a photo for every item in `items`; the two-column takes text-only items plus `supportTeam` and `supportEmail`.
+- `FAQSection variant="two-column"` still works but is deprecated: use `TwoColumnFAQSection`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -145,7 +175,7 @@ export default function TwoColumnFAQExample() {
         <td><code>variant</code></td>
         <td><code>"canvas" | "two-column"</code></td>
         <td><code>"canvas"</code></td>
-        <td>Layout presentation: <code>"canvas"</code> displays the centered nature canvas layout; <code>"two-column"</code> displays the sticky heading &amp; support card layout.</td>
+        <td>Deprecated. <code>"canvas"</code> is the nature canvas layout. <code>"two-column"</code> forwards to <code>TwoColumnFAQSection</code>, which is its own item now.</td>
       </tr>
       <tr>
         <td><code>eyebrow</code></td>
@@ -265,6 +295,76 @@ export default function TwoColumnFAQExample() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+### TwoColumnFAQSection
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>TwoColumnFAQItem[]</code></td>
+        <td>built-in questions</td>
+        <td>Text-only questions: <code>id</code>, <code>question</code>, <code>answer</code> and an optional <code>category</code>. No photo fields.</td>
+      </tr>
+      <tr>
+        <td><code>supportTeam</code></td>
+        <td><code>{"{ name: string; src: string }[]"}</code></td>
+        <td>three sample people</td>
+        <td>Avatars in the contact card. Pass an empty array to hide the card.</td>
+      </tr>
+      <tr>
+        <td><code>supportEmail</code></td>
+        <td><code>string</code></td>
+        <td><code>"hello@example.com"</code></td>
+        <td>Address the contact link opens.</td>
+      </tr>
+      <tr>
+        <td><code>title</code>, <code>description</code></td>
+        <td><code>string</code></td>
+        <td>sample copy</td>
+        <td>The sticky headline and the text under it.</td>
+      </tr>
+      <tr>
+        <td><code>defaultActiveId</code>, <code>id</code>, <code>className</code></td>
+        <td><code>string</code></td>
+        <td></td>
+        <td>The question open on first render, the section id, and extra classes for the root.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- Use <DocLink to="accordion">Accordion</DocLink> when you only need the disclosure list, without the header and canvas.
+- Pair with <DocLink to="newsletter">Newsletter</DocLink> or <DocLink to="cta-section">CTA Section</DocLink> as the closing band under the questions.
+- For a single independent toggle, use <DocLink to="collapsible">Collapsible</DocLink>.
+
+## Which FAQ layout should I use?
+
+Install `faq-section` when each answer has a photo to show, and `faq-two-column` when you want a sticky headline and a support card beside a long list. Install only the one you use.
+
+## How do I use my own questions?
+
+Pass `items` as an array of `FAQItem` (with photo fields) to `FAQSection`, or `TwoColumnFAQItem` (text only) to `TwoColumnFAQSection`. Both types are exported from their block. Without `items` each shows its built-in questions.
+
+## How do I show the support team in the two-column layout?
+
+On `TwoColumnFAQSection`, pass `supportTeam` as `{ name, src }` entries for the avatars and `supportEmail` for the contact address.
+
+## Can I use it without Next.js?
+
+Yes. The block imports only React, `lucide-react` and local files, and uses a plain `<img>`, so it works in Vite and any other React setup.
+
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 <DocsJsonLd slug="faq-section" />
+<FaqJsonLd slug="faq-section" />

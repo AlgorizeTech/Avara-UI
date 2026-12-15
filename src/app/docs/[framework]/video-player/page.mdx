@@ -8,20 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Video Player
 
-An embeddable, hardware-accelerated video hero for landing pages and high-conversion sections. Features a glassmorphism CTA, automatic dark/light mode responsiveness, and full keyboard accessibility.
-
-Four independent components live on this page, and each installs on its own:
-
-- **`VideoPlayer`** — the poster hero. `playbackMode` opens the video in a **modal**, swaps it **inline** into the card, or renders it **directly** on load; `source` puts either a YouTube embed or a native HTML5 `<video>` behind it. No player library.
-- **`NativePlayer`** — a plain `<video>` with Avara's own floating control bar: chapters, hover time, speed, captions, picture-in-picture and keyboard shortcuts. No player library.
-- **`PlyrPlayer`** — [Plyr](https://plyr.io) driving HTML5 files, YouTube and Vimeo behind one skinnable control bar.
-- **`JwPlayer`** — [JW Player](https://jwplayer.com) with colour skin presets, for teams already on JW's platform.
-
-Reach for the first unless you need adaptive streaming, DRM or a shared control bar across providers — it adds no player dependency at all. Looking for audio? The <DocLink to="audio-player">Audio Player</DocLink> has its own page.
-
-## YouTube & native video
-
-Click the CTA in any preview to start playback. In `modal` mode `Esc` closes the dialog and focus returns to the play button.
+Four video players for landing pages and docs: a poster hero, a native player, Plyr and JW Player.
 
 export const usageDefault = `import { VideoPlayer } from "@/components/custom/blocks/VideoPlayerBlock";
 
@@ -106,6 +93,7 @@ export default function NativeModalHero() {
 }`;
 
 <ExampleShowcase minHeight={330}
+  headingLevel={2}
   name="video-player"
   columns={1}
   installation={<Installation name="video-player" usage="below" />}
@@ -238,10 +226,6 @@ export default function NativeModalHero() {
   ]}
 />
 
-## Plyr player
-
-[Plyr](https://plyr.io) puts one accessible control bar in front of HTML5 files, YouTube and Vimeo, so all three look and behave identically. It installs the `plyr` package and is imported dynamically inside an effect, which keeps the component server-renderable.
-
 export const usagePlyrHtml5 = `import { PlyrPlayer } from "@/components/custom/blocks/VideoPlayerPlyrBlock";
 
 export default function PlyrHero() {
@@ -331,10 +315,6 @@ export default function PlyrYouTubeHero() {
   ]}
 />
 
-## Native player
-
-`NativePlayer` is the house-styled player for a self-hosted file. The control bar floats on the frame, blurs away while the video plays untouched and returns on pointer, focus or pause. The timeline thickens on hover, shows the time (and chapter) under the pointer, and splits into segments at each chapter. No player library is installed.
-
 export const usageNativePlayer = `import { NativePlayer } from "@/components/custom/blocks/VideoPlayerNativeBlock";
 
 export default function NativeHero() {
@@ -392,10 +372,6 @@ export default function NativeHero() {
     },
   ]}
 />
-
-## JW Player
-
-[JW Player](https://jwplayer.com) is a licensed, remotely hosted library rather than an npm package, so `JwPlayer` loads it from a `libraryUrl` you supply and falls back to a native `<video>` if it is unavailable. The previews below run on JW's public documentation library — see the setup note under Installation before shipping.
 
 export const usageJwDefault = `import { JwPlayer } from "@/components/custom/blocks/VideoPlayerJwBlock";
 
@@ -513,7 +489,7 @@ export default function BrandedJwHero() {
   ]}
 />
 
-### JW Player setup
+## JW Player setup
 
 `JwPlayer` has no npm dependency: JW ships a licensed library from its own CDN, and the component loads it at runtime.
 
@@ -522,6 +498,17 @@ export default function BrandedJwHero() {
 3. Leave `libraryUrl` unset only while evaluating. The default is JW's public documentation library, which carries JW's branding and can be rotated or rate-limited without notice.
 
 If the library fails to load, the component renders a native `<video>` with the poster and a visible warning rather than a black box — so a licence problem degrades instead of breaking the page.
+
+## Which player should I use?
+
+Each of the four components installs on its own:
+
+- **`VideoPlayer`** — the poster hero. `playbackMode` opens the video in a **modal**, swaps it **inline** into the card, or renders it **directly** on load; `source` puts either a YouTube embed or a native HTML5 `<video>` behind it. No player library.
+- **`NativePlayer`** — a plain `<video>` with Avara's own floating control bar: chapters, hover time, speed, captions, picture-in-picture and keyboard shortcuts. No player library.
+- **`PlyrPlayer`** — [Plyr](https://plyr.io) driving HTML5 files, YouTube and Vimeo behind one skinnable control bar.
+- **`JwPlayer`** — [JW Player](https://jwplayer.com) with colour skin presets, for teams already on JW's platform.
+
+Reach for the first unless you need adaptive streaming, DRM or a shared control bar across providers — it adds no player dependency at all. Looking for audio? The <DocLink to="audio-player">Audio Player</DocLink> has its own page.
 
 ## About Shadcn Video Player
 

@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Calendar
 
-Two calendars on one page, installed separately: `CalendarDashboard`, an interactive calendar dashboard with Month/Week/Day views, event creation/editing modals, filtering, and `default`, `minimal`, `glass`, and `liquid-glass` surfaces; and `CashCalendar`, a month view that totals the sales and dues logged against each day.
+Three calendars on one page, installed separately: `Calendar`, a plain date grid for forms; `CalendarDashboard`, an interactive calendar dashboard with Month/Week/Day views, event creation/editing modals, filtering, and `default`, `minimal`, `glass`, and `liquid-glass` surfaces; and `CashCalendar`, a month view that totals the sales and dues logged against each day.
 
 export const calendarData = `const now = new Date();
 const y = now.getFullYear();
@@ -104,6 +104,26 @@ export default function LiquidGlassCalendar() {
           mockNotes={notes}
         />
       </div>
+    </div>
+  );
+}`;
+
+export const usagePicker = `"use client";
+
+import { useState } from "react";
+import { Calendar } from "@/components/custom/blocks/CalendarPickerBlock";
+
+export default function CalendarPickerDemo() {
+  const [date, setDate] = useState<Date | undefined>(() => new Date());
+
+  return (
+    <div className="flex w-full justify-center">
+      <Calendar
+        mode="single"
+        selected={date}
+        onSelect={setDate}
+        className="rounded-xl border"
+      />
     </div>
   );
 }`;
@@ -284,13 +304,42 @@ export default function SalesCalendar() {
   ]}
 />
 
+<ExampleShowcase
+  headingLevel={2}
+  name="calendar-picker"
+  columns={1}
+  colorControl={false}
+  installation={<Installation name="calendar-picker" usage="below" />}
+  examples={[
+    {
+      title: "Calendar picker",
+      ground: "stone",
+      minHeight: 380,
+      description: "A plain date grid for forms, popovers and cards.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "mode",
+          value: '"single"',
+          effect: "with `selected` and `onSelect`; `\"range\"` and `\"multiple\"` work too, as in react-day-picker.",
+        },
+      ],
+      props: {},
+      usage: usagePicker,
+      code: extractCode("src/components/custom/blocks/CalendarPickerBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Calendar
 
 **What it is.** `CalendarDashboard` is a self-contained scheduling workspace. It has Month, Week and Day views, a sidebar that filters events by type (Pentest, Kick-Off) and platform (Google Meet, Slack, Discord), an add and edit event form, and a CSV export, in `default`, `minimal`, `glass` and `liquid-glass` variants.
 
-**How it is built.** It is a client component built on `react-day-picker`. Events live in its own state, seeded once from `mockEvents`, and nothing is saved or sent anywhere. The `color` prop themes the active accents, and the root copies the `dark` class from the page.
+**How it is built.** It is a client component with its own grid and state. Events live in its own state, seeded once from `mockEvents`, and nothing is saved or sent anywhere. The `color` prop themes the active accents, and the root copies the `dark` class from the page.
 
 **When to use it.** Use `CalendarDashboard` for a full event-management view or a scheduling demo.
+
+**Calendar picker.** `Calendar` (the `calendar-picker` item) is the shadcn date grid: a `react-day-picker` calendar in theme tokens, for choosing a day or range in a form, popover or card. It has no events.
 
 **Cash Calendar.** `CashCalendar` shows where money lands across a month. Each day tile lists its sales and its dues, each behind a green or red dot, with the faces of the customers behind them. A day of only sales is soft green, only dues soft red, and a mixed day blends the two in the ratio of the amounts. The busiest day is filled with the accent colour, a rail adds up each week, and a switch narrows everything to sales or dues. A **sale** is money billed and collected; a **due** is a balance still to be collected. It is a separate install (`cash-calendar`) with its own props, so a project that only needs the event dashboard never receives it. It needs only the <DocLink to="date-picker">Date Picker</DocLink> and the shared animated icons, lays itself out from the width of its container (a drawer behind a menu button on a phone) and keeps entries in its own state, seeded once from `defaultEntries`.
 
@@ -303,6 +352,7 @@ export default function SalesCalendar() {
 **When to use**
 
 - Full-featured event scheduling dashboards with Month/Week/Day views and built-in event modals (`default`, `minimal`, `glass`, `liquid-glass`)
+- `Calendar` (`calendar-picker`): a plain date grid to pick a day or range, no events
 - `CashCalendar`: a month view of sales and dues per day, with weekly totals, customer faces, a day detail popover and an add and edit form
 
 **When not to use**
@@ -320,6 +370,7 @@ export default function SalesCalendar() {
 - There is no `onChange` or save callback: added, edited and deleted events and notes exist only in component state
 - Keep `mockEvents` outside the component or memoised. A new object on every render re-seeds the events and discards what the user added
 - `className` is applied to the outer element, so you can cap its width there. Its default look is a white card on a soft shadow, so give it a stone ground such as `bg-[#F5F5F4]` to make the shadow read
+- `Calendar` and `CalendarDayButton` live in their own item: `import { Calendar } from "@/components/custom/blocks/CalendarPickerBlock"`, installed with `calendar-picker`. The old import from `blocks/Calendar` still works for one release (a deprecated re-export, so installing `calendar` also installs `calendar-picker`); new code should install `calendar-picker` alone when it only needs the grid
 - `CashCalendar` is a second registry item: `import { CashCalendar } from "@/components/custom/blocks/CashCalendar"` (also the default export). Install it with its own `cash-calendar` command; installing `calendar` does not add it
 - Cash entries are `{ id, date, type, party, amount, note?, avatar? }`. `date` is a zero-padded local `"YYYY-MM-DD"` (unlike the un-padded `mockEvents` keys), `type` is `"sales" | "due"` and `amount` is a plain number in major units (`1200`, not cents)
 - `defaultEntries` only seeds the first render. Added, edited and removed entries live in component state and are reported through `onEntriesChange`. Keep the seed array outside the component or memoised
@@ -451,6 +502,47 @@ export default function SalesCalendar() {
           Accent for the Add button, active states and focus rings. The
           default is the theme primary; pass any CSS colour to change it.
         </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Calendar (calendar-picker)
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>mode</code>, <code>selected</code>, <code>onSelect</code></td>
+        <td><code>react-day-picker props</code></td>
+        <td>none</td>
+        <td>Every react-day-picker prop is passed through: <code>"single"</code>, <code>"multiple"</code> or <code>"range"</code> selection, <code>disabled</code>, <code>numberOfMonths</code>.</td>
+      </tr>
+      <tr>
+        <td><code>captionLayout</code></td>
+        <td><code>"label" | "dropdown"</code></td>
+        <td><code>"label"</code></td>
+        <td>A plain month title, or month and year dropdowns.</td>
+      </tr>
+      <tr>
+        <td><code>buttonVariant</code></td>
+        <td><code>Button variant</code></td>
+        <td><code>"ghost"</code></td>
+        <td>Style of the previous and next buttons.</td>
+      </tr>
+      <tr>
+        <td><code>showOutsideDays</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows the days of the neighbouring months.</td>
       </tr>
     </tbody>
   </table>
