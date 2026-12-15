@@ -1537,9 +1537,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "ribbon-drift": {
     description:
-      "A dynamic showcase component featuring dual floating infinite marquee ribbons with two variants: 3D illustration hero card with frosted promo, and criss-crossing brand logo ribbons over a warm yellow backdrop.",
+      "A hero showcase card with two angled infinite marquee ribbons, a drifting ambient gradient, central 3D artwork and a frosted promo card. Use it for sign-in side panels and launch heroes.",
     categories: ["marketing", "media", "data-display"],
-    docs: "Default export: RibbonDriftBlock. Also exports RibbonLogos, CrossRibbonLogos, RibbonDriftCard, and the RibbonDriftProps & RibbonLogosProps types. Supports variant='default' (3D illustration with frosted promo card) and variant='cross-logos' (dual counter-angled infinite brand marquee ribbons with leading brand SVGs).",
+    docs: "Default export: RibbonDriftBlock (also RibbonDriftCard) and the RibbonDriftProps and RibbonDriftColor types. Pass `ribbonsTop` and `ribbonsBottom` (string[]), `promo`, `image`, `badge`, `logo`, `brandName`, `speed` (seconds per pass, default 48) and `color`. Deprecated: variant=\"cross-logos\" forwards to RibbonLogos, which this item re-exports (with CrossRibbonLogos and the brand icons) and therefore installs too; use the ribbon-logos item for it.",
+  },
+  "ribbon-logos": {
+    description:
+      "Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient. Use it for a trusted-by strip with presence.",
+    categories: ["marketing", "media", "data-display"],
+    docs: "Named exports: RibbonLogos (also CrossRibbonLogos), eleven brand icons (GoogleBrandIcon and others), defaultRibbonLogosTop, defaultRibbonLogosBottom and the RibbonBrandItem and RibbonLogosProps types. Pass `logosTop` and `logosBottom` ({ name, logo, href? }[]), `title`, `bgColor`, `angle`, `speed` (seconds per pass, default 48), `pauseOnHover`, `color` and `rounded`. Ribbons pause on hover and stand still under prefers-reduced-motion.",
+  },
+  "ui-ribbon-kit": {
+    description:
+      "The accent colour map, corner radius helper and ribbon keyframes shared by the ribbon-drift and ribbon-logos items.",
+    categories: ["marketing", "media"],
+    docs: "Named exports: colorMap, formatRadius, ribbonKeyframes and the RibbonDriftColor type. Not used on its own.",
   },
   "brand-bridge": {
     description:
