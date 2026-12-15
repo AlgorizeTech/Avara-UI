@@ -347,7 +347,7 @@ export default function Page() {
 
 **How it is built.** The deck blurs in and deals out on load, cards settle into place with a spring, the top card tilts as you drag it, and a card leaving the deck blurs away into the stack's soft edge instead of being cut off. Arrow keys step the deck while the stack has focus. The GSAP build (`card-stack`) installs `gsap` and skips the motion under `prefers-reduced-motion`; the Motion build (`card-stack-motion`) installs `motion`. Neither imports `next/*`.
 
-**Two items.** `CardStack` is the swipe and step deck. `CardFan` (the `card-fan` item) shows three cards at once, the front one large between two tilted ones, loops forever and advances on a timer with `autoPlay`. Both share one card shell in `ui/card-stack-kit`.
+**Two items.** `CardStack` is the swipe and step deck. `CardFan` (the `card-fan` item) shows three cards at once, the front one large between two tilted ones, loops forever and advances on a timer with `autoPlay`. In the GSAP build both share one card shell in `ui/card-stack-kit`.
 
 **When to use it.** Use `CardStack` for swipeable onboarding decks, notification stacks, and card reviews, and `CardFan` for a looping showcase of a few items. For a photo deck with 3D pointer tilt, use <DocLink to="memories-card">Memories Card</DocLink>; for scroll-driven card stacks, use <DocLink to="scroll-stack">Scroll Stack</DocLink>.
 

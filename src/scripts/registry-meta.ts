@@ -365,12 +365,6 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display"],
     docs: "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type.",
   },
-  "ui-card-stack-motion-kit": {
-    description:
-      "The Motion card engine behind the card stack and card fan items: the card with its drag, the counter, the done panel and the reveal recipe. Installs with the Motion builds; you rarely add it yourself.",
-    categories: ["data-display"],
-    docs: "Not used on its own: the Motion card-stack-motion and card-fan-motion items import it. Named exports: StackCardItem, Counter, DonePanel, BLUR_FROM, BLUR_TO and revealTransition.",
-  },
   wallet: {
     description:
       "An interactive fintech cardholder wallet component featuring 3 serially staggered cards, curved pocket scoop, bottom thumb cutout, and light/dark mode styling.",
@@ -1559,12 +1553,6 @@ export const META: Record<string, ItemMeta> = {
       "The GSAP composer parts behind ai-chat and ai-chat-workspace: attachment chips with the rocket upload indicator, the effort slider, the Premium and Pro flourishes, the listening wave and the motion CSS. Installs with them; you rarely add it yourself.",
     categories: ["communication"],
     docs: "Not used on its own. Named exports include AttachmentChips, AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS, ListeningWave and MOTION_CSS.",
-  },
-  "ui-ai-composer-motion-kit": {
-    description:
-      "The Motion composer parts behind ai-chat-motion: attachment chip, rocket upload indicator, effort slider, tier flourishes and the listening wave. Installs with it; you rarely add it yourself.",
-    categories: ["communication"],
-    docs: "Not used on its own. Named exports include AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS and ListeningWave.",
   },
   "ai-chat-workspace": {
     title: "AI Chat Workspace",

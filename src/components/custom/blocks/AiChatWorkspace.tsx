@@ -6,7 +6,6 @@ import {
 import {
   cn,
 } from "@/lib/utils";
-import gsap from "gsap";
 import {
   AtomIcon as Atom,
   AudioLinesIcon as AudioLines,
@@ -90,10 +89,10 @@ import {
 } from "@/components/custom/ui/ai-composer-kit";
 import {
   ComposerLookContext,
-  ModelTier,
-  PendingAttachment,
+  type ModelTier,
+  type PendingAttachment,
   SURFACE_SHADOW,
-  Theme,
+  type Theme,
   WELL,
   formatBytes,
   useVoiceInput,

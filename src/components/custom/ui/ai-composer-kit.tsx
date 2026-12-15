@@ -7,13 +7,11 @@ import {
   CrownIcon as Crown,
   FileTextIcon as FileText,
   ImageIcon,
-  MicIcon as Mic,
   RocketIcon as Rocket,
   XIcon as X,
   ZapIcon as Zap,
 } from "@/components/custom/ui/animated-icons";
 import {
-  createContext,
   createRef,
   useCallback,
   useContext,
@@ -28,13 +26,13 @@ import { useSurface } from "@/components/custom/blocks/glass-panel-context";
 import { MOTION_EASE, springEase, springLinear } from "@/components/custom/blocks/motion-curves";
 
 import {
-  ComposerEffort,
+  type ComposerEffort,
   ComposerLookContext,
-  ModelTier,
-  PendingAttachment,
+  type ModelTier,
+  type PendingAttachment,
   SURFACE_SHADOW,
-  Theme,
-  UploadStatus,
+  type Theme,
+  type UploadStatus,
   WELL,
   formatBytes,
 } from "@/components/custom/ui/ai-composer-base";

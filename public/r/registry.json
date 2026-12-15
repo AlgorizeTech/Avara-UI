@@ -290,9 +290,7 @@
       "categories": [
         "communication"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-ai-composer-base.json",
         "https://avaraui.com/r/ui-ai-composer-kit.json",
@@ -333,7 +331,6 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/ui-ai-composer-base.json",
-        "https://avaraui.com/r/ui-ai-composer-motion-kit.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
@@ -366,9 +363,7 @@
       "categories": [
         "communication"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/conversation-timeline.json",
         "https://avaraui.com/r/dialog.json",
@@ -1514,7 +1509,6 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
-        "https://avaraui.com/r/ui-card-stack-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -1590,9 +1584,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/card-fan-motion.json",
         "https://avaraui.com/r/ui-animated-icons.json",
-        "https://avaraui.com/r/ui-card-stack-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -9483,37 +9475,6 @@
       "docs": "Not used on its own. Named exports include AttachmentChips, AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS, ListeningWave and MOTION_CSS."
     },
     {
-      "name": "ui-ai-composer-motion-kit",
-      "type": "registry:ui",
-      "title": "UI AI Composer Motion Kit",
-      "author": "AlgorizeTech",
-      "description": "The Motion composer parts behind ai-chat-motion: attachment chip, rocket upload indicator, effort slider, tier flourishes and the listening wave. Installs with it; you rarely add it yourself.",
-      "categories": [
-        "communication"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/ui-ai-composer-base.json",
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/ui/ai-composer-motion-kit.tsx",
-          "type": "registry:ui",
-          "target": "components/custom/ui/ai-composer-motion-kit.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/glass-panel-context.ts",
-          "type": "registry:ui",
-          "target": "components/custom/blocks/glass-panel-context.ts"
-        }
-      ],
-      "docs": "Not used on its own. Named exports include AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS and ListeningWave."
-    },
-    {
       "name": "ui-animated-icons",
       "type": "registry:ui",
       "title": "UI Animated Icons",
@@ -9804,36 +9765,6 @@
         }
       ],
       "docs": "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type."
-    },
-    {
-      "name": "ui-card-stack-motion-kit",
-      "type": "registry:ui",
-      "title": "UI Card Stack Motion Kit",
-      "author": "AlgorizeTech",
-      "description": "The Motion card engine behind the card stack and card fan items: the card with its drag, the counter, the done panel and the reveal recipe. Installs with the Motion builds; you rarely add it yourself.",
-      "categories": [
-        "data-display"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/ui/card-stack-motion-kit.tsx",
-          "type": "registry:ui",
-          "target": "components/custom/ui/card-stack-motion-kit.tsx"
-        },
-        {
-          "path": "src/components/custom/ui/card-stack-base.ts",
-          "type": "registry:ui",
-          "target": "components/custom/ui/card-stack-base.ts"
-        }
-      ],
-      "docs": "Not used on its own: the Motion card-stack-motion and card-fan-motion items import it. Named exports: StackCardItem, Counter, DonePanel, BLUR_FROM, BLUR_TO and revealTransition."
     },
     {
       "name": "ui-chart-kit",

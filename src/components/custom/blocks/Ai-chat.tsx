@@ -6,7 +6,6 @@ import {
 import {
   useHoverPill,
 } from "@/lib/animate";
-import gsap from "gsap";
 import {
   BotIcon as Bot,
   CalendarIcon as Calendar,
@@ -76,10 +75,10 @@ import {
   TierBadge,
 } from "@/components/custom/ui/ai-composer-kit";
 import {
-  ModelTier,
-  PendingAttachment,
+  type ModelTier,
+  type PendingAttachment,
   SURFACE_SHADOW,
-  Theme,
+  type Theme,
   WELL,
   formatBytes,
   useVoiceInput,
