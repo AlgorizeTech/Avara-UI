@@ -162,7 +162,11 @@ const rawNavigation: NavigationItem[] = [
         slug: "calendar",
         keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
       },
-      { label: "Card", slug: "card" },
+      {
+        label: "Card",
+        slug: "card",
+        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched"],
+      },
       {
         label: "Card Stack",
         slug: "card-stack",
