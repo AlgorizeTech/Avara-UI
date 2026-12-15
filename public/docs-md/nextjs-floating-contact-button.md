@@ -35,6 +35,15 @@ A launcher that opens a conversation with quick replies, a typing indicator and 
 
 import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
 
+// Replace these with your own photos: the component ships none.
+const face = (v: string, file: string) =>
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/" + v + "/" + file;
+const TEAM = [
+  face("v1790145139", "pexels-photo-1036623-1790145143487.jpg"),
+  face("v1790145142", "pexels-photo-2043590-1790145143488.jpg"),
+  face("v1790145139", "pexels-photo-1587009-1790145143488.jpg"),
+];
+
 export default function SupportWidget() {
   return (
     <div className="relative min-h-[660px] w-full overflow-hidden">
@@ -43,6 +52,8 @@ export default function SupportWidget() {
         position="bottom-right"
         containerMode="absolute"
         defaultOpen
+        avatarUrl={TEAM[0]}
+        team={TEAM}
         onSendMessage={(message) => console.log("Send to your inbox:", message)}
       />
     </div>
@@ -57,10 +68,25 @@ A list of ways to reach you, each a row with an icon, a note and a link.
 - `channels` are the rows. A row with `href` is a link, otherwise a button that calls `onSelect`.
 
 ```tsx
-import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
+import { FloatingContactButtonBlock, type ContactChannel } from "@/components/custom/blocks/FloatingContactButtonBlock";
+
+// Replace the photos and the rows with your own: the component ships none.
+const face = (v: string, file: string) =>
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/" + v + "/" + file;
+const TEAM = [
+  face("v1790145139", "pexels-photo-1036623-1790145143487.jpg"),
+  face("v1790145142", "pexels-photo-2043590-1790145143488.jpg"),
+  face("v1790145139", "pexels-photo-1587009-1790145143488.jpg"),
+];
+
+const CHANNELS: ContactChannel[] = [
+  { id: "chat", label: "Chat with us", description: "Replies in about 2 minutes", icon: "chat" },
+  { id: "mail", label: "Email support", description: "hello@acme.com", icon: "mail", href: "mailto:hello@acme.com" },
+  { id: "call", label: "Call sales", description: "Mon to Fri, 9 to 6", icon: "phone", href: "tel:+15550100" },
+  { id: "demo", label: "Book a demo", description: "A 20 minute walkthrough", icon: "calendar", href: "#" },
+];
 
 export default function ContactMenu() {
-  // Pass channels={[{ id, label, description, icon, href }]} to replace the default list.
   return (
     <div className="relative min-h-[660px] w-full overflow-hidden">
       <FloatingContactButtonBlock
@@ -68,6 +94,9 @@ export default function ContactMenu() {
         position="bottom-right"
         containerMode="absolute"
         defaultOpen
+        avatarUrl={TEAM[0]}
+        team={TEAM}
+        channels={CHANNELS}
       />
     </div>
   );
@@ -139,14 +168,14 @@ All 2 options as live previews: https://avaraui.com/view/floating-contact-button
 | `FloatingContactButtonBlock` | `position` | `<code>"bottom-right" \| "bottom-left"` | `"bottom-right"` | The corner it anchors to. |
 | `FloatingContactButtonBlock` | `containerMode` | `<code>"fixed" \| "absolute"` | `"fixed"` | Anchor to the viewport or to the nearest positioned parent. |
 | `FloatingContactButtonBlock` | `title / subtitle` | `string` | by variant | The panel heading and the line under it. |
-| `FloatingContactButtonBlock` | `avatarUrl` | `string` | a team photo | The agent in the chat header. |
-| `FloatingContactButtonBlock` | `team` | `string[]` | three photos | Faces on the closed launcher. |
+| `FloatingContactButtonBlock` | `avatarUrl` | `string` | none | The agent photo in the chat header. Without it the header shows a chat icon. |
+| `FloatingContactButtonBlock` | `team` | `string[]` | none | Up to three face photos on the closed launcher. |
 | `FloatingContactButtonBlock` | `launcherLabel` | `string` | by variant | Text on the closed launcher. |
 | `FloatingContactButtonBlock` | `defaultOpen` | `boolean` | `false` | Start with the panel open. |
 | `FloatingContactButtonBlock` | `initialMessages` | `ChatMessage[]` | a greeting | The thread the visitor sees first. |
 | `FloatingContactButtonBlock` | `suggestions` | `string[]` | three quick replies | Chips under the greeting. They go away after the first message. |
 | `FloatingContactButtonBlock` | `autoReply` | `string \| false` | a thank-you | The simulated reply, or `false` for none. |
-| `FloatingContactButtonBlock` | `channels` | `ContactChannel[]` | chat, email, call, demo | Rows of the menu variant: `id`, `label`, `description`, `icon`, `href`, `onSelect`. |
+| `FloatingContactButtonBlock` | `channels` | `ContactChannel[]` | one chat row | Rows of the menu variant: `id`, `label`, `description`, `icon`, `href`, `onSelect`. |
 | `FloatingContactButtonBlock` | `onSendMessage` | `(message: string) => void` | - | Called with each message the visitor sends. |
 
 ## Works with other components

@@ -41,7 +41,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Media & Carousels**
 
-- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. (Motion build available)
+- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. (Motion build available)
 
 **Apps & Messaging**
 

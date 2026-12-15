@@ -40,7 +40,7 @@ different animation library.
 
 **Media & Carousels**
 
-- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. (Motion build available)
+- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. (Motion build available)
 - [Gallery](https://avaraui.com/docs-md/nextjs-gallery.md): A media gallery with five interactive layouts, from 3D orbit rings and video spheres to a circular reel dial. (Motion build available)
 
 **Apps & Messaging**

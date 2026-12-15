@@ -202,6 +202,7 @@ All 2 options as live previews: https://avaraui.com/view/otp-input
 | `onResend` | `() => void \| Promise<void>` | `undefined` | Called when a new code is asked for. The button spins until it resolves. |
 | `onContinue` | `() => void` | `undefined` | Called by the confirmation's button. |
 | `continueLabel` | `string` | `"Continue"` | Label of that button. |
+| `copy` | `Partial<OtpCopy>` | built-in text | Replaces any line of text (titles, status, resend, confirmation). Missing keys keep their default. |
 | `onRememberDevice` | `(remember: boolean) => void` | `undefined` | Called when the Trust this device switch changes. It starts on. |
 | `autoFocus` | `boolean` | `false` | Focus the boxes when the card scrolls into view. |
 | `className` | `string` | `undefined` | Extra classes on the card. |
