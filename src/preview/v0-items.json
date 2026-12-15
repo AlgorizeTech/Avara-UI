@@ -193,11 +193,14 @@
   },
   "button": {
     "4-side-spinning-glowing-line-animated-button": "Button — 4-Side Spinning Glowing Line Animated Button",
-    "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles",
     "interactive-sliding-icon-text-motion-variants": "Button — Interactive Sliding Icon & Text Motion Variants",
     "icon-only": "Button — Icon only",
     "social-login": "Button — Social login",
-    "auth-glass-liquid-glass-scenic-ribbon-buttons": "Button — Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons"
+    "auth-glass-liquid-glass-scenic-ribbon-buttons": "Button — Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons",
+    "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles",
+    "slide-button-icon-background-and-text": "Button — Slide Button: icon, background and text",
+    "icon-button-expand-rotate-bounce-and-spin": "Button — Icon Button: expand, rotate, bounce and spin",
+    "animated-border-button-six-border-effects": "Button — Animated Border Button: six border effects"
   },
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",
@@ -243,7 +246,8 @@
     "radial-carousel": "Carousel — Radial carousel",
     "fluid-glass-slider": "Carousel — Fluid glass slider",
     "image-carousel": "Carousel — Image carousel",
-    "hero-carousel": "Carousel — Hero carousel"
+    "hero-carousel": "Carousel — Hero carousel",
+    "thumbnail-carousel": "Carousel — Thumbnail carousel"
   },
   "carousel-3d": {
     "3d-carousel": "Carousel 3D — 3D carousel"

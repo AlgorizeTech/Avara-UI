@@ -3,7 +3,7 @@
   "name": "honeycomb-carousel",
   "title": "Honeycomb Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
+  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

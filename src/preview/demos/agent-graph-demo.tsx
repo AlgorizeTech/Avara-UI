@@ -5,6 +5,7 @@ import {
   type AgentGraphNode,
   type AgentGraphVariant,
 } from "@/components/custom/blocks/AgentGraphBlock";
+import { EDITORIAL_SCRIPT, ENGINEERING_SCRIPT } from "@/components/custom/blocks/agent-graph-script";
 
 const AGENT_GRAPH_DATA: AgentGraphNode = {
   id: "lead",
@@ -251,7 +252,7 @@ export default function AgentGraphDemo({
         <AgentGraph
           key={`${triggerKey}-${variant}-${shade}`}
           data={graphData}
-          variant={variant}
+          script={variant === "editorial" ? EDITORIAL_SCRIPT : ENGINEERING_SCRIPT}
           shade={shade}
         />
       </div>

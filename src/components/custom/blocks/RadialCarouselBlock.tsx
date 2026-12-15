@@ -1,0 +1,691 @@
+"use client";
+
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  HandIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useBlurReveal } from "@/lib/animate";
+import {
+  SOFT,
+  SURFACE_SHADOW,
+  RAISED_SHADOW,
+  FOCUS,
+  ROUND_BUTTON,
+  type ImgSrc,
+  DotRail,
+} from "../ui/carousel-kit";
+
+export type FanCarouselItem = {
+  img: ImgSrc;
+  title: string;
+  price?: string;
+  rating?: number | string;
+  category?: string;
+  des?: string;
+};
+
+export type RadialCarouselItem = FanCarouselItem;
+
+export type FanCarouselProps = {
+  items?: FanCarouselItem[];
+  autoPlay?: boolean;
+  autoPlayInterval?: number;
+  stepAngle?: number;
+  showArrows?: boolean;
+  showDots?: boolean;
+  className?: string;
+  /**
+   * The element used for images. Defaults to a plain `img`, so this component
+   * works in any React app with no adaptation. In Next.js, pass `next/image`
+   * to keep automatic optimisation: `imageComponent={Image}`.
+   */
+  imageComponent?: React.ElementType;
+};
+
+export type RadialCarouselProps = FanCarouselProps;
+
+const defaultRadialItems: FanCarouselItem[] = [
+  {
+    title: "Misty Pine Forest",
+    category: "Nature",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+  },
+  {
+    title: "Lush River Valley",
+    category: "Wilderness",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
+  },
+  {
+    title: "Autumn Woodland Path",
+    category: "Landscape",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+  },
+  {
+    title: "Cascading Waterfalls",
+    category: "Sanctuary",
+    rating: "4.7",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
+  },
+  {
+    title: "Emerald Mountain Peak",
+    category: "Expedition",
+    rating: "5.0",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+  {
+    title: "Serene Alpine Lake",
+    category: "Reflections",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
+  },
+  {
+    title: "Sunset Coastal Shore",
+    category: "Ocean",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
+  },
+  {
+    title: "Northern Wilderness",
+    category: "Aurora",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1517411032315-54ef2cb783bb-1790146212209.jpg",
+  },
+  {
+    title: "Golden Desert Dunes",
+    category: "Landscape",
+    rating: "4.6",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg",
+  },
+  {
+    title: "Grand Canyon River",
+    category: "Sanctuary",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
+  },
+  {
+    title: "Alpine Cloud Ridge",
+    category: "Expedition",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+  },
+  {
+    title: "Tropical Lagoon Bay",
+    category: "Paradise",
+    rating: "5.0",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
+  },
+  {
+    title: "Mist Forest Ridge",
+    category: "Wilderness",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790148863/photo-1542273917363-3b1817f69a2d-1790148865110.jpg",
+  },
+  {
+    title: "Glacial Ice Valley",
+    category: "Arctic",
+    rating: "5.0",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1483728642387-6c3bdd6c93e5-1790146212206.jpg",
+  },
+  {
+    title: "Sunlit Birch Grove",
+    category: "Forest",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg",
+  },
+  {
+    title: "Starlight Mountain Peak",
+    category: "Cosmos",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg",
+  },
+  {
+    title: "Volcanic Obsidian Coast",
+    category: "Geothermal",
+    rating: "4.7",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1500382017468-9049fed747ef-1790146212206.jpg",
+  },
+  {
+    title: "Deep Canyon Oasis",
+    category: "Sanctuary",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+  },
+];
+
+export function RadialCarousel({
+  items = defaultRadialItems,
+  autoPlay = false,
+  autoPlayInterval = 3500,
+  stepAngle,
+  showArrows = false,
+  showDots = false,
+  className = "",
+  imageComponent: Image = "img",
+}: RadialCarouselProps) {
+  const [current, setCurrent] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStartX, setDragStartX] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
+  // `autoPlay` sets the starting state; the hub button toggles it from there.
+  // A new `autoPlay` value resets it, adjusted while rendering rather than in
+  // an effect.
+  const [isPlaying, setIsPlaying] = useState(autoPlay);
+  const [prevAutoPlay, setPrevAutoPlay] = useState(autoPlay);
+  if (autoPlay !== prevAutoPlay) {
+    setPrevAutoPlay(autoPlay);
+    setIsPlaying(autoPlay);
+  }
+
+  const displayItems = React.useMemo(() => {
+    if (!items || !items.length) return [];
+    if (items.length >= 10) return items;
+    const repeats = Math.ceil(12 / items.length);
+    return Array.from({ length: repeats }, () => items).flat();
+  }, [items]);
+
+  const total = displayItems.length;
+  const angleStep = stepAngle ?? (total > 0 ? 360 / total : 20);
+
+  const prevSlide = useCallback(() => {
+    setCurrent((prev) => prev - 1);
+  }, []);
+
+  const nextSlide = useCallback(() => {
+    setCurrent((prev) => prev + 1);
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying || total <= 1 || isDragging) return;
+    const interval = setInterval(nextSlide, autoPlayInterval);
+    return () => clearInterval(interval);
+  }, [isPlaying, autoPlayInterval, nextSlide, total, current, isDragging]);
+
+  if (!total) return null;
+
+  const dragAngle = dragOffset / 7; // Sensitivity factor: 7px = 1 degree
+
+  const handleMouseDown = (e: React.MouseEvent | React.TouchEvent, isCardCenter: boolean) => {
+    if (!isCardCenter) return;
+    setIsDragging(true);
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    setDragStartX(clientX);
+    setDragOffset(0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!isDragging) return;
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    setDragOffset(clientX - dragStartX);
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    const stepShift = Math.round(dragAngle / angleStep);
+    if (stepShift !== 0) {
+      setCurrent((prev) => prev - stepShift);
+    }
+    setDragOffset(0);
+  };
+
+  const positiveModulo = (n: number, m: number) => ((n % m) + m) % m;
+
+  const wheelRotation = -current * angleStep + dragAngle;
+  const activeIndex = positiveModulo(current, items.length);
+
+  return (
+    <div
+      ref={rootRef}
+      data-reveal-root=""
+      onMouseMove={handleMouseMove}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseUp}
+      onTouchMove={handleMouseMove}
+      onTouchEnd={handleMouseUp}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Image carousel"
+      className={`relative w-full max-w-full overflow-hidden py-4 flex flex-col items-center justify-center select-none ${className}`}
+    >
+      <p className="sr-only" aria-live={isPlaying ? "off" : "polite"}>
+        {items[activeIndex]?.title}
+      </p>
+
+      <div className="relative w-full max-w-3xl h-[360px] sm:h-[540px] md:h-[660px]">
+        {/* The axle: a zero-size point every card pivots around. It sits below
+            the stage's middle because the top card is lifted and scaled up
+            while the bottom cards shrink, so the wheel is taller above it. */}
+        <div className="absolute left-1/2 top-[calc(50%+25px)] sm:top-[calc(50%+37px)] md:top-[calc(50%+45px)] w-0 h-0">
+          {displayItems.map((item, index) => {
+            const cardBaseAngle = index * angleStep;
+            const totalAngle = cardBaseAngle + wheelRotation;
+
+            let normAngle = positiveModulo(totalAngle, 360);
+            if (normAngle > 180) normAngle -= 360;
+
+            const distRatio = Math.abs(normAngle) / 180;
+            const isCenter = Math.abs(normAngle) < 1.5;
+
+            const zIndex = Math.round(60 - distRatio * 40);
+            const scale = isCenter ? 1.05 : Math.max(0.8, 1 - distRatio * 0.2);
+            const translateY = isCenter ? -10 : 0;
+            // Cards stay opaque and wash toward the page colour with distance,
+            // so overlapping cards never show through each other.
+            const fade = isCenter ? 0 : Math.min(0.62, 0.12 + distRatio * 0.55);
+            const saturation = isCenter ? 1 : 1 - distRatio * 0.45;
+
+            return (
+              <div
+                key={index}
+                onMouseDown={(e) => handleMouseDown(e, isCenter)}
+                onTouchStart={(e) => handleMouseDown(e, isCenter)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (!isCenter) return; // Clicks on non-active background cards do NOTHING!
+                  if (Math.abs(dragOffset) > 5) return;
+                  nextSlide();
+                }}
+                style={{
+                  top: 0,
+                  left: 0,
+                  // Pivoting 18% of the card height below its bottom edge
+                  // leaves an open ring at the centre for the hub.
+                  transformOrigin: "50% 118%",
+                  transform: `translate(-50%, -118%) rotate(${totalAngle}deg) translateY(${translateY}px) scale(${scale})`,
+                  zIndex,
+                  filter: `saturate(${saturation})`,
+                }}
+                className={`absolute w-[104px] sm:w-[160px] md:w-[200px] h-[140px] sm:h-[216px] md:h-[272px] rounded-[14px] sm:rounded-[18px] md:rounded-[22px] overflow-hidden cursor-grab active:cursor-grabbing ${
+                  isDragging
+                    ? "transition-none"
+                    : "transition-[transform,filter,box-shadow] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                } ${isCenter ? RAISED_SHADOW : SURFACE_SHADOW}`}
+              >
+                <div className="relative w-full h-full">
+                  <Image
+                    src={item.img}
+                    alt={item.title}
+                    width={600}
+                    height={800}
+                    className="w-full h-full object-cover pointer-events-none"
+                  />
+
+                  <div
+                    aria-hidden
+                    style={{ opacity: fade }}
+                    className="absolute inset-0 bg-background transition-opacity duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                  />
+
+                  <div
+                    aria-hidden={!isCenter}
+                    className={`absolute inset-0 flex flex-col justify-end p-2.5 sm:p-4 md:p-5 text-white bg-gradient-to-t from-black/80 via-black/25 via-45% to-transparent transition-opacity duration-500 motion-reduce:transition-none ${
+                      isCenter ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
+                    <h3 className="font-serif font-medium text-[13px] sm:text-lg md:text-[22px] leading-[1.1] tracking-[-0.01em] text-balance line-clamp-2 [text-shadow:0_1px_12px_rgb(0_0_0/0.35)]">
+                      {item.title}
+                    </h3>
+
+                    <div className="flex items-center justify-between gap-2 mt-1.5 sm:mt-2 text-[10px] sm:text-xs md:text-[13px] text-white/75">
+                      {item.price ? (
+                        <span className="font-medium text-white/90 tabular-nums">{item.price}</span>
+                      ) : item.category ? (
+                        <span className="truncate">{item.category}</span>
+                      ) : (
+                        <span />
+                      )}
+
+                      {item.rating && (
+                        <span className="flex items-center gap-1 shrink-0 font-medium text-white tabular-nums">
+                          <span aria-hidden className="text-amber-300">★</span>
+                          {item.rating}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          {/* Hub: centred on the axle (the wheel's exact centre); starts and
+              stops autoplay. */}
+          <button
+            type="button"
+            onClick={() => setIsPlaying((p) => !p)}
+            onMouseDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            aria-label={isPlaying ? "Pause autoplay" : "Play autoplay"}
+            className={`absolute left-0 top-0 z-[70] -translate-x-1/2 -translate-y-1/2 size-11 sm:size-16 md:size-[76px] rounded-full bg-card text-foreground ${SURFACE_SHADOW} grid place-items-center cursor-pointer transition-[scale,background-color] duration-500 ${SOFT} hover:scale-105 hover:bg-[#F7F7F6] dark:hover:bg-background/70 active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`}
+          >
+            {isPlaying ? (
+              <PauseIcon aria-hidden className="block size-4 sm:size-5 md:size-6" fill="currentColor" strokeWidth={0} />
+            ) : (
+              <PlayIcon aria-hidden className="block size-4 sm:size-5 md:size-6" fill="currentColor" strokeWidth={0} />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {(showArrows || showDots) && (
+        <div data-reveal="" className="flex items-center gap-4 mt-2 z-10">
+          {showArrows && (
+            <button
+              type="button"
+              onClick={prevSlide}
+              className={`size-10 ${ROUND_BUTTON}`}
+              aria-label="Previous card"
+            >
+              <ArrowLeftIcon className="size-4" />
+            </button>
+          )}
+
+          {showDots && (
+            <DotRail
+              count={items.length}
+              active={activeIndex}
+              onSelect={(idx) => {
+                let diff = idx - activeIndex;
+                if (diff > Math.floor(items.length / 2)) diff -= items.length;
+                if (diff < -Math.floor(items.length / 2)) diff += items.length;
+                setCurrent((c) => c + diff);
+              }}
+              className="max-w-[200px]"
+            />
+          )}
+
+          {showArrows && (
+            <button
+              type="button"
+              onClick={nextSlide}
+              className={`size-10 ${ROUND_BUTTON}`}
+              aria-label="Next card"
+            >
+              <ArrowRightIcon className="size-4" />
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const defaultFanDeckItems: FanCarouselItem[] = [
+  {
+    title: "FUTURE UI",
+    price: "$145.00",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
+  },
+  {
+    title: "NIKE AIR RETRO",
+    price: "$199.99",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1542291026-7eec264c27ff-1790148865109.jpg",
+  },
+  {
+    title: "RAMEN BOWL",
+    price: "$18.50",
+    rating: "4.7",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148864/photo-1569718212165-3a8278d5f624-1790148865111.jpg",
+  },
+  {
+    title: "SKATEBOARD PRO",
+    price: "$129.00",
+    rating: "4.6",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790224415/photo-1501785888041-af3ef285b470-1790146212207-1790224416318.jpg",
+  },
+  {
+    title: "CYBER CITY",
+    price: "$210.00",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1518709268805-4e9042af9f23-1790146212209.jpg",
+  },
+  {
+    title: "NEON SOUNDS",
+    price: "$85.00",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
+  },
+  {
+    title: "PEAK RETREAT",
+    price: "$399.00",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+  },
+];
+
+export function FanCarousel({
+  items = defaultFanDeckItems,
+  autoPlay = false,
+  autoPlayInterval = 3500,
+  stepAngle,
+  showArrows = false,
+  showDots = false,
+  className = "",
+  imageComponent: Image = "img",
+}: FanCarouselProps) {
+  const [current, setCurrent] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStartX, setDragStartX] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
+
+  const displayItems = React.useMemo(() => {
+    if (!items || !items.length) return [];
+    if (items.length >= 10) return items;
+    const repeats = Math.ceil(12 / items.length);
+    return Array.from({ length: repeats }, () => items).flat();
+  }, [items]);
+
+  const total = displayItems.length;
+  const angleStep = stepAngle ?? (total > 0 ? 360 / total : 20);
+
+  const prevSlide = useCallback(() => {
+    setCurrent((prev) => prev - 1);
+  }, []);
+
+  const nextSlide = useCallback(() => {
+    setCurrent((prev) => prev + 1);
+  }, []);
+
+  useEffect(() => {
+    if (!autoPlay || total <= 1 || isDragging) return;
+    const interval = setInterval(nextSlide, autoPlayInterval);
+    return () => clearInterval(interval);
+  }, [autoPlay, autoPlayInterval, nextSlide, total, current, isDragging]);
+
+  if (!total) return null;
+
+  const dragAngle = dragOffset / 7; // Sensitivity factor: 7px = 1 degree
+
+  const handleMouseDown = (e: React.MouseEvent | React.TouchEvent, isCardCenter: boolean) => {
+    if (!isCardCenter) return;
+    setIsDragging(true);
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    setDragStartX(clientX);
+    setDragOffset(0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!isDragging) return;
+    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+    setDragOffset(clientX - dragStartX);
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+    const stepShift = Math.round(dragAngle / angleStep);
+    if (stepShift !== 0) {
+      setCurrent((prev) => prev - stepShift);
+    }
+    setDragOffset(0);
+  };
+
+  const positiveModulo = (n: number, m: number) => ((n % m) + m) % m;
+
+  const wheelRotation = -current * angleStep + dragAngle;
+
+  return (
+    <div
+      ref={rootRef}
+      data-reveal-root=""
+      onMouseMove={handleMouseMove}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseUp}
+      onTouchMove={handleMouseMove}
+      onTouchEnd={handleMouseUp}
+      className={`relative w-full max-w-full overflow-hidden py-4 flex flex-col items-center justify-center select-none ${className}`}
+    >
+      {/* Hand Gesture Hint Badge */}
+      <div
+        data-reveal=""
+        className={`absolute top-2 right-4 z-20 flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[11px] font-medium text-foreground pointer-events-none ${SURFACE_SHADOW}`}
+      >
+        <HandIcon animated={false} className="size-3.5 text-amber-500 motion-safe:animate-pulse" />
+        <span>Drag active card</span>
+      </div>
+
+      {/* 360 Degree Fan Wheel Container */}
+      <div className="relative w-full max-w-3xl h-[520px] sm:h-[600px] md:h-[680px] flex items-center justify-center">
+        {displayItems.map((item, index) => {
+          const cardBaseAngle = index * angleStep;
+          const totalAngle = cardBaseAngle + wheelRotation;
+
+          let normAngle = positiveModulo(totalAngle, 360);
+          if (normAngle > 180) normAngle -= 360;
+
+          const distRatio = Math.abs(normAngle) / 180;
+          const isCenter = Math.abs(normAngle) < 1.5;
+
+          const zIndex = Math.round(60 - distRatio * 40);
+          const scale = isCenter ? 1.05 : Math.max(0.72, 1 - distRatio * 0.28);
+          const translateY = isCenter ? -10 : 0;
+          const opacity = isCenter ? 1 : Math.max(0.7, 1 - distRatio * 0.32);
+          const brightness = isCenter ? 1 : Math.max(0.55, 1 - distRatio * 0.42);
+
+          return (
+            <div
+              key={index}
+              onMouseDown={(e) => handleMouseDown(e, isCenter)}
+              onTouchStart={(e) => handleMouseDown(e, isCenter)}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!isCenter) return; // Clicks on non-active background cards do NOTHING!
+                if (Math.abs(dragOffset) > 5) return;
+                nextSlide();
+              }}
+              style={{
+                top: "50%",
+                left: "50%",
+                transformOrigin: "50% 105%",
+                transform: `translate(-50%, -100%) rotate(${totalAngle}deg) translateY(${translateY}px) scale(${scale})`,
+                zIndex,
+                opacity,
+                filter: `brightness(${brightness})`,
+                transition: isDragging
+                  ? "none"
+                  : "transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s cubic-bezier(0.16, 1, 0.3, 1)",
+              }}
+              className={`absolute w-[110px] sm:w-[170px] md:w-[220px] h-[150px] sm:h-[230px] md:h-[300px] rounded-[14px] sm:rounded-[20px] md:rounded-[24px] overflow-hidden cursor-grab active:cursor-grabbing motion-reduce:!transition-none ${
+                isCenter ? RAISED_SHADOW : SURFACE_SHADOW
+              }`}
+            >
+              <div className="relative w-full h-full">
+                <Image
+                  src={item.img}
+                  alt={item.title}
+                  width={600}
+                  height={800}
+                  className="w-full h-full object-cover pointer-events-none"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+
+                <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3.5 md:p-5 flex flex-col justify-end text-white">
+                  <h3 className="text-[11px] sm:text-base md:text-lg font-extrabold tracking-wide uppercase drop-shadow-md line-clamp-1">
+                    {item.title}
+                  </h3>
+
+                  <div className="flex items-center justify-between mt-0.5 text-[9px] sm:text-xs md:text-sm">
+                    {item.price ? (
+                      <span className="font-semibold text-zinc-200">{item.price}</span>
+                    ) : item.category ? (
+                      <span className="text-[8px] sm:text-[10px] md:text-xs uppercase font-semibold text-zinc-300 px-1.5 py-0.5 rounded-full bg-white/10 backdrop-blur-sm truncate max-w-[60px] sm:max-w-none">
+                        {item.category}
+                      </span>
+                    ) : null}
+
+                    {item.rating && (
+                      <div className="flex items-center gap-0.5 bg-black/50 backdrop-blur-md px-1 sm:px-1.5 py-0.5 rounded-full text-[9px] sm:text-xs font-semibold text-amber-400">
+                        <span>★</span>
+                        <span className="text-white">{item.rating}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Center Pivot Hub: rotates the wheel one card */}
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Rotate wheel"
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] size-9 sm:size-11 rounded-full bg-card ${SURFACE_SHADOW} grid place-items-center cursor-pointer transition-[scale,background-color] duration-500 ${SOFT} hover:scale-110 hover:bg-[#F7F7F6] dark:hover:bg-background/70 active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`}
+        >
+          <span aria-hidden className="size-3 sm:size-4 rounded-full bg-foreground/50" />
+        </button>
+      </div>
+
+      {showArrows && (
+        <div data-reveal="" className="mt-4 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous slide"
+            className={`size-10 ${ROUND_BUTTON}`}
+          >
+            <ArrowLeftIcon className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next slide"
+            className={`size-10 ${ROUND_BUTTON}`}
+          >
+            <ArrowRightIcon className="size-4" />
+          </button>
+        </div>
+      )}
+
+      {showDots && (
+        <div data-reveal="" className="mt-3 flex justify-center">
+          <DotRail
+            count={total}
+            active={positiveModulo(current, total)}
+            onSelect={setCurrent}
+            className="max-w-[320px]"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+   FLUID GLASS SLIDER COMPONENT (Liquid Distortion Slider)
+   ============================================================================ */

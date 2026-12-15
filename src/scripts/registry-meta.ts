@@ -495,7 +495,37 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
     categories: ["actions", "forms"],
-    docs: "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed.",
+    docs: "Default export. `variant` picks a surface (default | destructive | outline | secondary | ghost | link, plus the pricing, auth, glass, scenic and ribbon surfaces) or one of the animated looks; `size` is default | sm | lg; `loading` shows a spinner and disables it. The slide-*, icon and border variants, and `shards-control`, are deprecated here: they render through slide-button, icon-button, animated-border-button and shards-control, which install with it. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed.",
+  },
+  "shards-control": {
+    description:
+      "A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+    categories: ["actions", "forms"],
+    docs: "Named and default export: ShardsControl and the ShardsControlProps, ShardsEffect and ShardsEffectMode types. `controlType` is color | select | slider | toggle (select by default); `label` names the tile; `value` and `options` feed the select, `min`, `max` and `step` the slider, `checked` and `onCheckedChange` the toggle, `colorHex` and `onColorChange` the colour picker; `onValueChange` reports a select or slider change. `effect` is none | sparkle | orbit | beacon | shimmer, `effectMode` is once | continuous and `effectActive` says when a continuous effect runs. `color` sets the accent. Continuous effects stand still under reduced motion.",
+  },
+  "ui-button-kit": {
+    description:
+      "The spinner, size classes, base pill classes and click-ripple hook shared by the button, slide-button and the other animated button items. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own. Exports Loader2, ButtonSize, RIPPLE_COLOR, BASE_PLAIN, BASE_CLIPPED, BASE_WIPE, buttonSizeClasses and useButtonRipples. The ripple keyframes are injected into document.head once, on mount.",
+  },
+  "icon-button": {
+    description:
+      "A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
+    categories: ["actions"],
+    docs: "Named and default export: IconButton and the IconButtonProps and IconButtonEffect types. `effect` is expand | rotate | bounce | spin (expand by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are the icon slots, and the icon is what moves. `color` sets the accent. Other button attributes pass through. Installs ui-button-kit.",
+  },
+  "animated-border-button": {
+    description:
+      "A pill button with an animated border: a spinning conic beam, a travelling beam, a chasing light, a laser line, an expanding ring or a radar ping. Use it for the one call to action that should draw the eye.",
+    categories: ["actions"],
+    docs: "Named and default export: AnimatedBorderButton and the AnimatedBorderButtonProps and AnimatedBorderButtonEffect types. `effect` is spin-border | border-beam | border-chase | laser-border | border-expand | radar-ping (spin-border by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. Other button attributes pass through. Installs ui-button-kit.",
+  },
+  "slide-button": {
+    description:
+      "A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+    categories: ["actions"],
+    docs: "Named and default export: SlideButton and the SlideButtonProps and SlideButtonEffect types. `effect` is icon | icon-loop | bg | bg-top | bg-bottom | bg-right | text | text-down | text-bounce (icon by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. `text-bounce` splits string children into letters. Other button attributes pass through. `icon-loop` moves without hover and holds still under reduced motion. Installs ui-button-kit.",
   },
   card: {
     usageDependencies: ["product-card"],
@@ -581,7 +611,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A one-time-code card with no confirm button: the last digit starts the check, a right code glides into a verified confirmation, a wrong one shakes and clears. Boxed or underlined. Use it for email or SMS verification steps.",
     categories: ["forms", "authentication"],
-    docs: "Named exports: OtpInput, OtpInputProps, OtpVariant, OtpChannel. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
+    docs: "Named exports: OtpInput, OtpInputProps, OtpCopy, OtpVariant, OtpChannel. `copy` (Partial<OtpCopy>) replaces any line of text; the defaults sit in DEFAULT_COPY at the top of the file. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
   },
   folder: {
     description:
@@ -1152,7 +1182,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A hierarchical multi-agent orchestration tree showing live status pills, token budgets, tool integrations, and handoff trails.",
     categories: ["data-display"],
-    docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
+    docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. The live animation is data: pass `script` (an AgentScript: `initial`, `steps` of { delay, beam, update }, `approved`) from agent-graph-script.ts, which exports ENGINEERING_SCRIPT and EDITORIAL_SCRIPT; without a script the graph is static and `liveAnimation` does nothing. `variant` is deprecated and only selects one of the two scripts. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
   },
   footer: {
     description:
@@ -1615,6 +1645,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["communication"],
     docs: "Named exports: Mailbox (also the default), plus MailboxMessage, MailboxLabel, MailboxAttachment, MailboxFolder, MailboxTone and MailboxProps types. Pass `initialMessages` (read once); `onChange` gets the full list after every change and `onSend` the message a compose or reply produced. No variants: it uses theme tokens and its layout follows its own container width (one pane, then list plus reader from 48rem, then the sidebar from 64rem). Compose is the Dialog block, which installs alongside it. Honours prefers-reduced-motion.",
   },
+  "ui-rich-composer": {
+    description:
+      "A Gmail-style message box: a toolbar over an editable area (bold, italic, underline, strike, size, colour, alignment, lists, quote, link, emoji, undo) with attachments, and the sanitiser that keeps only that formatting. Installs with the mailbox; you can also use it alone for comment boxes and notes.",
+    categories: ["communication"],
+    docs: "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles.",
+  },
   email: {
     description:
       "Deprecated: replaced by the mailbox item. A thin EmailApp wrapper that maps the old Email data onto Mailbox and ignores variant and color.",
@@ -1773,7 +1809,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating contact launcher that opens a chat panel with quick replies or a menu of contact channels. Use it for support and sales entry points on marketing sites.",
     categories: ["communication", "marketing"],
-    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` and `launcherLabel` brand it. Messages are local: connect your own backend. Colours follow the theme's primary.",
+    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary.",
   },
   "theme-switcher": {
     description:
@@ -1785,7 +1821,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An animated folder that opens to fan out component preview cards. Use it on portfolio and feature pages to reveal a collection on interaction.",
     categories: ["media", "marketing"],
-    docs: "Named export: DesignComponentsFolder. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
+    docs: "Named exports: DesignComponentsFolder, DEFAULT_FOLDER_CARDS and the FolderCard and FolderCardTone types. `cards` (up to eight { id, href, title, subtitle, file, tone, preview }) replaces the shipped cards; the default links point at this site's docs, so pass your own or set `disableLinks`. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
   },
   "memories-card": {
     description:
@@ -1874,9 +1910,45 @@ export const META: Record<string, ItemMeta> = {
   },
   carousel: {
     description:
-      "Five carousels in one file: a plain image slider, a hero with a thumbnail queue, a thumbnail-rail gallery, a 3D radial wheel and a fluid glass slider, chosen with the `variant` prop. Reach for it for product shots, galleries and landing-page heroes.",
+      "Deprecated: the original all-in-one carousel file. It re-exports the five slider items (image-carousel, carousel-hero, thumbnail-carousel, radial-carousel, fluid-glass-slider) and keeps the default `Carousel` with its `variant` prop working for one release. Install the one you use instead.",
     categories: ["media", "navigation"],
-    docs: "Named exports: ImageCarousel, HeroCarousel, CustomCarousel, RadialCarousel, FanCarousel, FluidGlassSlider, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass). Slide data differs by look: `images` for image, `slides` for hero and glass, `items` for thumbnails and radial. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Surfaces use a soft shadow, controls are animated icons and content blurs in as slides change.",
+    docs: "Named exports: ImageCarousel, HeroCarousel (now CarouselHero in carousel-hero), CustomCarousel (now ThumbnailCarousel in thumbnail-carousel), RadialCarousel, FanCarousel, FluidGlassSlider and their types, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass | fluid). Import the per-design files in new code.",
+  },
+  "image-carousel": {
+    description:
+      "A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: ImageCarousel and the ImageCarouselProps type. `images` is a flat array of URL strings (or Next.js StaticImageData with `imageComponent`); `autoPlay` (off by default) advances every `autoPlayInterval` ms (3000); `showArrows` and `showDots` are on by default; `rootClassName` replaces the default root classes, height included. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Shares ui/carousel-kit and ui-animated-icons, which install with it.",
+  },
+  "carousel-hero": {
+    description:
+      "A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: CarouselHero, CarouselHeroProps, CarouselHeroSlide (also exported as HeroCarousel, HeroCarouselProps and HeroSlide from the deprecated carousel item). `slides` is { img, title?, des? }[]; `autoPlay` (off by default) uses `autoPlayInterval` (3000); `rootClassName`, `textContainerClassName`, `titleClassName` and `descriptionClassName` restyle it. The image is a CSS background, so give URL strings. Not the same as hero-carousel, the photo hero with a card queue. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "thumbnail-carousel": {
+    description:
+      "One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: ThumbnailCarousel, ThumbnailCarouselProps, ThumbnailCarouselItem (also exported as CustomCarousel, CustomCarouselProps and CustomItem from the deprecated carousel item). `items` is { img, title?, des? }[] (not `images`); `imageButtonPosition` is bottom (default) | left | right; autoplay is on by default every `interval` ms (5000), `autoPlay={false}` turns it off. The main image is a CSS background, so give URL strings. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "radial-carousel": {
+    description:
+      "Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: RadialCarousel, FanCarousel and the RadialCarouselProps, RadialCarouselItem, FanCarouselProps and FanCarouselItem types. `items` is { title, category, rating, img, price? }[]; `stepAngle` sets the rotation between cards (default 360 / items.length); `autoPlay` (off) uses `autoPlayInterval` (3500). FanCarousel takes the same props and lays the cards in a fan. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "fluid-glass-slider": {
+    description:
+      "A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: FluidGlassSlider, FluidGlassSliderProps, FluidGlassSlide. `slides` is { id, image, title, subtitle }[] (it has sample slides by default); `className` sizes it. Autoplay is fixed at 5000 ms and the previous and next buttons disable at the ends. CSS and the Web Animations API only; installs ui-animated-icons.",
+  },
+  "ui-carousel-kit": {
+    description:
+      "The surface constants, the sliding dot rail, the cross-fading backdrop and the active-item measuring hook shared by the image, hero, thumbnail, radial and fluid glass carousels. Installs with them; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: the carousel items import it. Exports SOFT, SURFACE_SHADOW, TRAY_SHADOW, RAISED_SHADOW, TRAY, FOCUS, ROUND_BUTTON, PILL_SLIDE, the ImgSrc type and srcOf, useActiveBox, DotRail and Backdrop.",
   },
   "carousel-3d": {
     description:
@@ -1906,7 +1978,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
     categories: ["media", "marketing"],
-    docs: "Named exports: CurvedCarousel, CurvedCarouselCard. `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content.",
+    docs: "Named exports: CurvedCarousel, CurvedCarouselCard. `layout` is arc-sweep (default) | infinite-marquee (`variant` is the deprecated old name). `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content.",
   },
   dock: {
     description:

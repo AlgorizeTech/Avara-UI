@@ -10,7 +10,7 @@ import { extractCode, extractMotionCode } from "@/lib/code";
 
 ## Carousels
 
-export const usageFluid = `import { FluidGlassSlider, type FluidGlassSlide } from "@/components/custom/carousel";
+export const usageFluid = `import { FluidGlassSlider, type FluidGlassSlide } from "@/components/custom/blocks/FluidGlassSliderBlock";
 
 const customSlides: FluidGlassSlide[] = [
   {
@@ -42,7 +42,7 @@ export default function FluidGlassSliderDemo() {
   );
 }`;
 
-export const usageImage = `import { ImageCarousel } from "@/components/custom/carousel";
+export const usageImage = `import { ImageCarousel } from "@/components/custom/blocks/ImageCarouselBlock";
 
 const sampleImages = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
@@ -60,7 +60,7 @@ export default function ImageCarouselDemo() {
   );
 }`;
 
-export const usageRadial = `import { RadialCarousel, type RadialCarouselItem } from "@/components/custom/carousel";
+export const usageRadial = `import { RadialCarousel, type RadialCarouselItem } from "@/components/custom/blocks/RadialCarouselBlock";
 
 const items: RadialCarouselItem[] = [
   {
@@ -181,9 +181,9 @@ export default function RadialCarouselDemo() {
   );
 }`;
 
-export const usageHero = `import { HeroCarousel, type HeroSlide } from "@/components/custom/carousel";
+export const usageHero = `import { CarouselHero, type CarouselHeroSlide } from "@/components/custom/blocks/CarouselHeroBlock";
 
-const sampleSlides: HeroSlide[] = [
+const sampleSlides: CarouselHeroSlide[] = [
   {
     img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
     title: "Tropical Paradise",
@@ -201,10 +201,40 @@ const sampleSlides: HeroSlide[] = [
   },
 ];
 
-export default function HeroCarouselDemo() {
+export default function CarouselHeroDemo() {
   return (
     <div className="w-full">
-      <HeroCarousel slides={sampleSlides} autoPlay={true} />
+      <CarouselHero slides={sampleSlides} autoPlay={true} />
+    </div>
+  );
+}`;
+
+export const usageThumbnails = `import { ThumbnailCarousel, type ThumbnailCarouselItem } from "@/components/custom/blocks/ThumbnailCarouselBlock";
+
+const sampleSlides: ThumbnailCarouselItem[] = [
+  {
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
+    title: "Tropical Paradise",
+    des: "Discover pristine beaches and crystal-clear waters.",
+  },
+  {
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+    title: "Peak Adventures",
+    des: "Challenge yourself with epic mountain trails.",
+  },
+  {
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+    title: "Mountain Retreat",
+    des: "Escape to the serene heights and breathe fresh air.",
+  },
+];
+
+export default function ThumbnailCarouselDemo() {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <ThumbnailCarousel items={sampleSlides} />
+      </div>
     </div>
   );
 }`;
@@ -421,7 +451,7 @@ export default function CurvedCarouselDemo() {
     <div className="w-full">
       <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
         <CurvedCarousel
-          variant="arc-sweep"
+          layout="arc-sweep"
           autoPlay={true}
           speed={1}
           color="primary"
@@ -587,7 +617,7 @@ export default function InfiniteMarqueeDemo() {
     <div className="w-full">
       <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
         <CurvedCarousel
-          variant="infinite-marquee"
+          layout="infinite-marquee"
           autoPlay={true}
           speed={1}
           color="primary"
@@ -707,7 +737,7 @@ export default function CascadeCarouselDemo() {
   name="carousel"
   colorControl={false}
   columns={1}
-  installation={<Installation name="carousel" usage="below" />}
+  installation={<Installation name="radial-carousel" usage="below" />}
   examples={[
     {
       title: "Radial carousel",
@@ -725,7 +755,7 @@ export default function CascadeCarouselDemo() {
       ],
       props: { carouselType: "radial" },
       usage: usageRadial,
-      code: extractCode("src/components/custom/carousel.tsx"),
+      code: extractCode("src/components/custom/blocks/RadialCarouselBlock.tsx"),
     },
   ]}
 />
@@ -734,7 +764,7 @@ export default function CascadeCarouselDemo() {
   name="carousel"
   colorControl={false}
   columns={1}
-  installation={<Installation name="carousel" usage="below" />}
+  installation={<Installation name="fluid-glass-slider" usage="below" />}
   examples={[
     {
       title: "Fluid glass slider",
@@ -748,7 +778,7 @@ export default function CascadeCarouselDemo() {
       ],
       props: { carouselType: "fluid" },
       usage: usageFluid,
-      code: extractCode("src/components/custom/carousel.tsx"),
+      code: extractCode("src/components/custom/blocks/FluidGlassSliderBlock.tsx"),
     },
   ]}
 />
@@ -815,13 +845,13 @@ export default function CascadeCarouselDemo() {
       propNotes: [
         {
           lead: "Use",
-          prop: "variant",
+          prop: "layout",
           value: '"infinite-marquee"',
           effect:
             "for a continuous right-to-left marquee arranged on a 3D concave arc.",
         },
       ],
-      props: { variant: "infinite-marquee" },
+      props: { layout: "infinite-marquee" },
       usage: usageInfiniteMarquee,
       code: extractCode("src/components/custom/blocks/CurvedCarouselBlock.tsx"),
     },
@@ -854,7 +884,7 @@ export default function CascadeCarouselDemo() {
   name="carousel"
   colorControl={false}
   columns={1}
-  installation={<Installation name="carousel" usage="below" />}
+  installation={<Installation name="image-carousel" usage="below" />}
   examples={[
     {
       title: "Image carousel",
@@ -878,7 +908,7 @@ export default function CascadeCarouselDemo() {
       ],
       props: { carouselType: "image" },
       usage: usageImage,
-      code: extractCode("src/components/custom/carousel.tsx"),
+      code: extractCode("src/components/custom/blocks/ImageCarouselBlock.tsx"),
     },
   ]}
 />
@@ -887,11 +917,11 @@ export default function CascadeCarouselDemo() {
   name="carousel"
   colorControl={false}
   columns={1}
-  installation={<Installation name="carousel" usage="below" />}
+  installation={<Installation name="carousel-hero" usage="below" />}
   examples={[
     {
       title: "Hero carousel",
-      description: "`HeroCarousel` overlays copy on a full-bleed image — click any image card to set it as the background.",
+      description: "`CarouselHero` overlays copy on a full-bleed image — click any image card to set it as the background.",
       propNotes: [
         {
           lead: "Pass",
@@ -901,7 +931,35 @@ export default function CascadeCarouselDemo() {
       ],
       props: { carouselType: "hero" },
       usage: usageHero,
-      code: extractCode("src/components/custom/carousel.tsx"),
+      code: extractCode("src/components/custom/blocks/CarouselHeroBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={460}
+  name="carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="thumbnail-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Thumbnail carousel",
+      ground: "stone",
+      description: "`ThumbnailCarousel` shows one large image with copy over it and a rail of thumbnails that slides to the active one.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "items",
+          effect: "as `{ img, title, des }[]`, not `images`.",
+        },
+        {
+          prop: "imageButtonPosition",
+          effect: "moves the thumbnail rail to the `\"bottom\"` (default), `\"left\"` or `\"right\"`.",
+        },
+      ],
+      props: { carouselType: "thumbnails" },
+      usage: usageThumbnails,
+      code: extractCode("src/components/custom/blocks/ThumbnailCarouselBlock.tsx"),
     },
   ]}
 />
@@ -918,7 +976,7 @@ export default function CascadeCarouselDemo() {
       propNotes: [
         {
           lead: "Use",
-          prop: "variant",
+          prop: "layout",
           value: '"arc-sweep"',
           effect:
             "to lay the cards along a 3D curved arc with a continuous left-to-right sway. It is the default.",
@@ -928,7 +986,7 @@ export default function CascadeCarouselDemo() {
           effect: "tints the soft shadow under each card. `\"primary\"` follows your theme.",
         },
       ],
-      props: { variant: "arc-sweep" },
+      props: { layout: "arc-sweep" },
       usage: usageArcSweep,
       code: extractCode("src/components/custom/blocks/CurvedCarouselBlock.tsx"),
     },
@@ -984,9 +1042,9 @@ export default function CascadeCarouselDemo() {
 
 ## About Shadcn Carousel
 
-**What it is.** **Shadcn Carousel** bundles five interactive slider modes in `carousel.tsx` (`RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`) alongside six standalone carousels: the fanned `ThreeDCarousel` (`carousel-3d`), the `CurvedCarousel` arc (`curved-carousel`), the `SquircleCarousel` (`squircle-carousel`), and three lifted from the hero sections with their copy trimmed to a caption: the `OrbitCarousel` (`orbit-carousel`), `HoneycombCarousel` (`honeycomb-carousel`) and `CascadeCarousel` (`cascade-carousel`).
+**What it is.** **Shadcn Carousel** is a family of carousels, one install each. Five are interactive sliders: `ImageCarousel` (`image-carousel`), `CarouselHero` (`carousel-hero`), `ThumbnailCarousel` (`thumbnail-carousel`), `RadialCarousel` (`radial-carousel`, with the `FanCarousel` deck) and `FluidGlassSlider` (`fluid-glass-slider`). Six more are standalone: the fanned `ThreeDCarousel` (`carousel-3d`), the `CurvedCarousel` arc (`curved-carousel`), the `SquircleCarousel` (`squircle-carousel`), and three lifted from the hero sections with their copy trimmed to a caption: the `OrbitCarousel` (`orbit-carousel`), `HoneycombCarousel` (`honeycomb-carousel`) and `CascadeCarousel` (`cascade-carousel`).
 
-**How it is built.** Use the default `Carousel` with a `variant` prop (`"image"` by default, then `"hero"`, `"thumbnails"`, `"radial"` or `"glass"`), or import a carousel by name. Surfaces are lit by a soft shadow rather than a border, controls use animated icons, and content blurs in as slides change. `carousel.tsx` is CSS and React state only and installs `ui-animated-icons`. `ThreeDCarousel` ships a GSAP build (`carousel-3d`, `gsap`) and a Motion build (`carousel-3d-motion`, `motion`). `CurvedCarousel` updates CSS transforms from a timer and `SquircleCarousel` draws on a canvas. The orbit, honeycomb and cascade carousels use CSS transitions and the Web Animations API. None of those five needs an animation library. Nothing imports `next/*`; images render through a plain `img` unless you pass `imageComponent`.
+**How it is built.** Import the carousel you installed by name; the old default `Carousel` with a `variant` prop still works for one release (deprecated). Surfaces are lit by a soft shadow rather than a border, controls use animated icons, and content blurs in as slides change. The five sliders are CSS and React state only and share one small file, `ui/carousel-kit`, which installs with them along with `ui-animated-icons`. `ThreeDCarousel` ships a GSAP build (`carousel-3d`, `gsap`) and a Motion build (`carousel-3d-motion`, `motion`). `CurvedCarousel` updates CSS transforms from a timer and `SquircleCarousel` draws on a canvas. The orbit, honeycomb and cascade carousels use CSS transitions and the Web Animations API. None of those five needs an animation library. Nothing imports `next/*`; images render through a plain `img` unless you pass `imageComponent`.
 
 **When to use it.** Use it for hero sliders, product image galleries with thumbnails, 360-degree radial wheels, fanned 3D card decks, curved arc strips and tactile photography showcases. Reach for `ImageCarousel` when you only need images with arrows and dots.
 
@@ -1006,14 +1064,14 @@ export default function CascadeCarouselDemo() {
 
 **Agent notes**
 
-- Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`, `carousel-3d` for `ThreeDCarousel`, `curved-carousel` for `CurvedCarousel`, or `squircle-carousel` for `SquircleCarousel`, `orbit-carousel`, `honeycomb-carousel` or `cascade-carousel` for the matching component.
-- On `CustomCarousel`, set `imageButtonPosition` to `"bottom"`, `"left"`, or `"right"` and pass `items` (not `images`). Its autoplay is on by default, and the interval prop is `interval`, not `autoPlayInterval`.
-- `ImageCarousel`, `HeroCarousel`, `CustomCarousel` and `RadialCarousel` take `imageComponent`; pass `next/image` there in Next.js. `StaticImageData` objects only work with it, and `HeroCarousel` and `CustomCarousel` paint the main image as a CSS background, so give them URL strings.
+- Ask which look the user wants, then install only that item: `image-carousel`, `carousel-hero`, `thumbnail-carousel`, `radial-carousel` or `fluid-glass-slider` (the old `carousel` item installs all five and is deprecated). Also `carousel-3d` for `ThreeDCarousel`, `curved-carousel` for `CurvedCarousel`, or `squircle-carousel` for `SquircleCarousel`, `orbit-carousel`, `honeycomb-carousel` or `cascade-carousel` for the matching component.
+- On `ThumbnailCarousel`, set `imageButtonPosition` to `"bottom"`, `"left"`, or `"right"` and pass `items` (not `images`). Its autoplay is on by default, and the interval prop is `interval`, not `autoPlayInterval`.
+- `ImageCarousel`, `CarouselHero`, `ThumbnailCarousel` and `RadialCarousel` take `imageComponent`; pass `next/image` there in Next.js. `StaticImageData` objects only work with it, and `CarouselHero` and `ThumbnailCarousel` paint the main image as a CSS background, so give them URL strings.
 - `ImageCarousel` and `ThreeDCarousel` wrap around at the ends; `FluidGlassSlider` disables its buttons at the first and last slide.
 - `FluidGlassSlider` autoplays every 5 seconds with no prop to change that, and always shows a "Fluid Glass" heading.
 - `ThreeDCarousel` listens for the left and right arrow keys on the whole window, so avoid mounting two on one page.
-- `ImageCarousel` and `HeroCarousel` size from their own default classes; override them with `rootClassName`, not `className`.
-- `CurvedCarousel` takes `items` as `{ id, title, code, image }` and `variant` as `"arc-sweep"` (sway, the default) or `"infinite-marquee"`. `color` tints the card shadow, not a border. It is display-only: no drag, click or hover, and it holds still under reduced motion.
+- `ImageCarousel` and `CarouselHero` size from their own default classes; override them with `rootClassName`, not `className`.
+- `CurvedCarousel` takes `items` as `{ id, title, code, image }` and `layout` as `"arc-sweep"` (sway, the default) or `"infinite-marquee"` (`variant` still works, deprecated). `color` tints the card shadow, not a border. It is display-only: no drag, click or hover, and it holds still under reduced motion.
 - `OrbitCarousel` and `HoneycombCarousel` take `items` as `{ image, title, subtitle?, alt? }`, `interval` in ms (`0` turns autoplay off) and `onChange`. `CascadeCarousel` takes `items` as `{ image, title? }`, `columns` (2, 3 or 4) and `speed`. All three pause on hover and stay still under reduced motion.
 - `SquircleCarousel` takes `items` as `{ id, title, imageUrl }` plus `rows`, `gridGap` and `fadeWidthPercent`. Prefer landscape images (`1200x800` or larger) so tiles stay crisp.
 
@@ -1021,7 +1079,7 @@ export default function CascadeCarouselDemo() {
 
 ## Props Reference
 
-### Unified Carousel (Default Export)
+### Carousel (deprecated default export)
 
 <div className="overflow-x-auto">
   <table>
@@ -1048,13 +1106,13 @@ export default function CascadeCarouselDemo() {
       </tr>
       <tr>
         <td><code>slides</code></td>
-        <td><code>HeroSlide[] | FluidGlassSlide[]</code></td>
+        <td><code>CarouselHeroSlide[] | FluidGlassSlide[]</code></td>
         <td><code>[]</code></td>
         <td>Array of slide objects (for <code>"hero"</code> or <code>"glass"</code> variants).</td>
       </tr>
       <tr>
         <td><code>items</code></td>
-        <td><code>RadialCarouselItem[] | CustomItem[]</code></td>
+        <td><code>RadialCarouselItem[] | ThumbnailCarouselItem[]</code></td>
         <td><code>[]</code></td>
         <td>Array of item objects (for <code>"radial"</code> or <code>"thumbnails"</code> variants).</td>
       </tr>
@@ -1233,7 +1291,7 @@ export default function CascadeCarouselDemo() {
   </table>
 </div>
 
-### HeroCarousel
+### CarouselHero
 
 <div className="overflow-x-auto">
   <table>
@@ -1248,7 +1306,7 @@ export default function CascadeCarouselDemo() {
     <tbody>
       <tr>
         <td><code>slides</code></td>
-        <td><code>HeroSlide[]</code></td>
+        <td><code>CarouselHeroSlide[]</code></td>
         <td><code>[]</code></td>
         <td>Array of full-bleed hero slides with <code>{`{ img, title, des }`}</code>.</td>
       </tr>
@@ -1268,7 +1326,7 @@ export default function CascadeCarouselDemo() {
   </table>
 </div>
 
-### CustomCarousel (Thumbnails)
+### ThumbnailCarousel
 
 <div className="overflow-x-auto">
   <table>
@@ -1283,7 +1341,7 @@ export default function CascadeCarouselDemo() {
     <tbody>
       <tr>
         <td><code>items</code></td>
-        <td><code>CustomItem[]</code></td>
+        <td><code>ThumbnailCarouselItem[]</code></td>
         <td><code>[]</code></td>
         <td>Array of thumbnail slides with <code>{`{ img, title, des }`}</code>.</td>
       </tr>
@@ -1436,10 +1494,16 @@ export default function CascadeCarouselDemo() {
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
+        <td><code>layout</code></td>
         <td><code>"arc-sweep" | "infinite-marquee"</code></td>
         <td><code>"arc-sweep"</code></td>
         <td>Selects the 3D layout and motion: a left-to-right sway, or a continuous right-to-left marquee on a concave arc.</td>
+      </tr>
+      <tr>
+        <td><code>variant</code></td>
+        <td><code>"arc-sweep" | "infinite-marquee"</code></td>
+        <td><code>undefined</code></td>
+        <td>Deprecated. The old name of <code>layout</code>; <code>layout</code> wins when both are set.</td>
       </tr>
       <tr>
         <td><code>items</code></td>
@@ -1663,19 +1727,19 @@ export default function CascadeCarouselDemo() {
 
 ## Which carousel do I install?
 
-Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`; it adds `ui-animated-icons`. Install `carousel-3d` for the fanned `ThreeDCarousel` deck, which adds `gsap` (`carousel-3d-motion` is the same deck on `motion`; add one build, not both). Install `curved-carousel` for the curved arc and `squircle-carousel` for the masked tile carousel; neither needs an animation library.
+Install `image-carousel` for arrows, dots and swipe over plain images, `carousel-hero` for copy over a full-bleed image, `thumbnail-carousel` for one image with a thumbnail rail, `radial-carousel` for the 3D wheel (and the `FanCarousel` deck) and `fluid-glass-slider` for the glass banner; each adds only `ui/carousel-kit` and `ui-animated-icons`, and the old all-in-one `carousel` item still installs all five. Install `carousel-3d` for the fanned `ThreeDCarousel` deck, which adds `gsap` (`carousel-3d-motion` is the same deck on `motion`; add one build, not both). Install `curved-carousel` for the curved arc and `squircle-carousel` for the masked tile carousel; neither needs an animation library.
 
-## How do I position the thumbnail strip on `CustomCarousel`?
+## How do I position the thumbnail strip on `ThumbnailCarousel`?
 
 Set `imageButtonPosition` to `"bottom"` (the default), `"left"` or `"right"`, and pass your slides through `items` rather than `images`. Each item is `{ img, title, des }`. The carousel autoplays every 5 seconds by default; change that with `interval`, or pass `autoPlay={false}`.
 
 ## How do I use next/image with ImageCarousel?
 
-Pass `imageComponent={Image}` with `Image` from `next/image`. Without it, `ImageCarousel` renders a plain `img`, so the file also runs in Vite. `StaticImageData` imports only work with `imageComponent`. `HeroCarousel` and `CustomCarousel` use their image as a CSS background, so give them URL strings.
+Pass `imageComponent={Image}` with `Image` from `next/image`. Without it, `ImageCarousel` renders a plain `img`, so the file also runs in Vite. `StaticImageData` imports only work with `imageComponent`. `CarouselHero` and `ThumbnailCarousel` use their image as a CSS background, so give them URL strings.
 
 ## Which carousels autoplay by default?
 
-`CustomCarousel` (5000 ms `interval`), `ThreeDCarousel` (`autoPlay`, 4000 ms) and `FluidGlassSlider` (fixed 5000 ms) start playing. `ImageCarousel` (3000 ms), `HeroCarousel` (3000 ms) and `RadialCarousel` (3500 ms) stay still until you set `autoPlay`. `ThreeDCarousel` pauses while the pointer is over it.
+`ThumbnailCarousel` (5000 ms `interval`), `ThreeDCarousel` (`autoPlay`, 4000 ms) and `FluidGlassSlider` (fixed 5000 ms) start playing. `ImageCarousel` (3000 ms), `CarouselHero` (3000 ms) and `RadialCarousel` (3500 ms) stay still until you set `autoPlay`. `ThreeDCarousel` pauses while the pointer is over it.
 
 ## How do the ThreeDCarousel drag and keyboard controls work?
 

@@ -160,7 +160,7 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["brand bridge", "integrations", "hub", "logos", "wires", "comets", "particles", "connect"],
       },
       { label: "Breadcrumb", slug: "breadcrumb" },
-      { label: "Buttons", slug: "button" },
+      { label: "Buttons", slug: "button", keywords: ["control tile", "parameter tile", "shards control", "slide button", "sliding icon button", "text roll button", "icon button", "icon spin button", "icon bounce button", "animated border button", "spinning border button", "border beam button", "laser border button"] },
       {
         label: "Calendar",
         slug: "calendar",
@@ -179,7 +179,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Carousel",
         slug: "carousel",
-        keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel"],
+        keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel", "image carousel", "thumbnail carousel", "hero carousel", "fan carousel", "fluid glass slider", "glass slider", "image slider"],
       },
       { label: "Cart", slug: "cart" },
       {
