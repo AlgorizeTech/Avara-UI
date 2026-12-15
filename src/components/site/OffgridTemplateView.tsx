@@ -26,7 +26,7 @@ import { geistMono, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 const OFFGRID_HERO_IMAGE =
-  "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85";
+  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&crop=faces,top&w=1800&h=1100&q=85";
 
 const OFFGRID_MANIFESTO_PORTRAIT =
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797228814/1-1797228813070.avif";
@@ -52,78 +52,78 @@ interface OffgridCollectionItem {
 const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
   {
     id: "outerwear",
-    label: "T-shirts & Outerwear",
+    label: "Jackets & Knitwear",
     count: 12,
-    featuredTitle: "Concrete Shell",
-    collabTop: "HEAVYWEIGHT",
-    collabBottom: "UTILITY DROP",
+    featuredTitle: "Tundra Parka",
+    collabTop: "WEATHERPROOF",
+    collabBottom: "FIELD SERIES",
     leftImage:
       "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
-    leftAlt: "Oversized heavyweight streetwear tee",
+    leftAlt: "Structured merino knitwear pullover",
     rightImage:
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-    rightAlt: "Charcoal streetwear outerwear look",
-    quote: "Heavyweight silhouettes built for the concrete.",
+    rightAlt: "Slate weatherproof outer jacket look",
+    quote: "Technical shells tailored for urban winters.",
     descriptionLines: [
-      "Boxy 320gsm jersey tees paired with weatherproof nylon shells,",
-      "cropped puffers, and layered utility jackets made for daily rotation.",
+      "Dense 320gsm merino knits paired with stormproof nylon coats,",
+      "cropped vests, and modular utility layers made for daily travel.",
     ],
   },
   {
     id: "denim",
-    label: "Denim",
+    label: "Pants",
     count: 3,
-    featuredTitle: "Raw Selvedge",
-    collabTop: "WASHED INDIGO",
-    collabBottom: "CARPENTER CUT",
+    featuredTitle: "Cordura Pant",
+    collabTop: "RINSED SLATE",
+    collabBottom: "RELAXED FIT",
     leftImage:
       "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
-    leftAlt: "Heavyweight raw denim texture",
+    leftAlt: "Heavyweight rinsed canvas texture",
     rightImage:
       "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",
-    rightAlt: "Relaxed fit streetwear denim silhouette",
-    quote: "Faded by the streets, shaped by every mile.",
+    rightAlt: "Tapered technical trouser silhouette",
+    quote: "Tested on long trails, shaped for daily pace.",
     descriptionLines: [
-      "Relaxed carpenter cuts and 14oz raw selvedge denim finished with",
-      "custom matte hardware, double-knee panels, and vintage stone washes.",
+      "Tapered cargo trousers and 14oz organic canvas woven with",
+      "custom alloy rivets, articulated knees, and subtle garment dyes.",
     ],
   },
   {
     id: "footwear",
-    label: "Footwear",
+    label: "Sneakers",
     count: 8,
-    featuredTitle: "Storm Runner",
-    collabTop: "STORM RUNNER",
-    collabBottom: "CUFFED CARGO",
+    featuredTitle: "Apex Runner",
+    collabTop: "APEX RUNNER",
+    collabBottom: "TECH TROUSER",
     leftImage:
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
-    leftAlt: "Storm Runner technical streetwear sneaker",
+    leftAlt: "Apex Runner low-profile trail sneaker",
     rightImage:
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-    rightAlt: "Storm Runner paired with cuffed cargo pants",
-    quote: "Originality is louder than the crowd.",
+    rightAlt: "Apex Runner paired with tailored tech trousers",
+    quote: "Precision speaks clearer than the hype.",
     descriptionLines: [
-      "Discover concrete collection from oversized tees with bold statements, outerwear",
-      "built for movement and expression, minimalist accessories.",
+      "Explore modular essentials from structured coats with clean lines, knitwear",
+      "built for comfort and endurance, refined daily gear.",
     ],
   },
   {
     id: "accessories",
-    label: "Accessories",
+    label: "Leatherware",
     count: 10,
-    featuredTitle: "Monolith Tote",
-    collabTop: "MATTE HARDWARE",
-    collabBottom: "CARRYALL",
+    featuredTitle: "Voyager Sling",
+    collabTop: "BRUSHED ALLOY",
+    collabBottom: "DAYPACK",
     leftImage:
       "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85",
-    leftAlt: "Structured matte black leather tote",
+    leftAlt: "Structured matte black leather sling",
     rightImage:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
-    rightAlt: "Minimalist everyday streetwear accessories",
-    quote: "Quiet details that complete the uniform.",
+    rightAlt: "Minimalist everyday travel accessories",
+    quote: "Subtle hardware that anchors the system.",
     descriptionLines: [
-      "Structured leather carryalls, brushed steel chains, and tonal headwear",
-      "engineered to anchor every fit without saying too much.",
+      "Weatherproof ballistic packs, milled steel clasps, and tonal caps",
+      "designed to elevate every outfit without extra weight.",
     ],
   },
 ];
@@ -140,27 +140,27 @@ const OFFGRID_COLLECTIVE_CARDS: OffgridCollectiveCard[] = [
     id: "collective-1",
     image:
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
-    alt: "OFFGRID beige utility overshirt look",
+    alt: "OUTPOST sand technical overshirt look",
   },
   {
     id: "collective-2",
-    title: "Owner Club ’26",
+    title: "Studio Pass ’26",
     image:
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
-    alt: "Owner Club heavyweight taupe hoodie",
+    alt: "Studio Pass heavyweight stone hoodie",
   },
   {
     id: "collective-3",
     image:
       "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85",
-    alt: "Washed charcoal crewneck sweatshirt",
+    alt: "Brushed graphite crewneck pullover",
   },
   {
     id: "collective-4",
-    title: "Night Shift ’26",
+    title: "After Hours ’26",
     image:
       "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85",
-    alt: "OFFGRID nocturnal streetwear capsule",
+    alt: "OUTPOST midnight utility capsule",
   },
 ];
 
@@ -179,50 +179,50 @@ interface OffgridStoryItem {
 const OFFGRID_STORIES: OffgridStoryItem[] = [
   {
     id: "story-1",
-    quote: "Offgrid is a brand that understands youth culture.",
-    author: "— Aiden K., New York",
+    quote: "Offgrid is a studio that respects modern craft.",
+    author: "— Lucas M., Chicago",
     cardTop: "OFFGRID",
-    cardBottom: "OWNERS' CLUB",
+    cardBottom: "FOUNDERS LAB",
     thumbImage:
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85",
-    thumbAlt: "OFFGRID Owners Club heavyweight hoodie",
+      "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=85",
+    thumbAlt: "OFFGRID Founders Lab heavyweight pullover",
     featureImage:
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85",
-    featureAlt: "Aiden K. wearing OFFGRID heavyweight hoodie in New York",
+    featureAlt: "Lucas M. wearing OFFGRID technical hoodie in Chicago",
   },
   {
     id: "story-2",
-    quote: "Every piece feels built for late nights and real movement.",
-    author: "— Maya R., London",
-    cardTop: "LONDON",
-    cardBottom: "ARCHIVE 04",
+    quote: "Every layer feels made for long flights and brisk trails.",
+    author: "— Clara B., Berlin",
+    cardTop: "BERLIN",
+    cardBottom: "SERIES 04",
     thumbImage:
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
-    thumbAlt: "OFFGRID London Archive utility look",
+    thumbAlt: "OUTPOST Berlin Series utility look",
     featureImage:
       "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85",
-    featureAlt: "Maya R. editorial portrait in London",
+    featureAlt: "Clara B. editorial portrait in Berlin",
   },
   {
     id: "story-3",
-    quote: "Clean silhouettes, heavy fabrics, zero noise.",
-    author: "— Kenji T., Tokyo",
-    cardTop: "TOKYO",
-    cardBottom: "NIGHT SHIFT",
+    quote: "Sharp proportions, dense textiles, pure calm.",
+    author: "— Sora H., Seoul",
+    cardTop: "SEOUL",
+    cardBottom: "DAWN EDITION",
     thumbImage:
       "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=85",
-    thumbAlt: "OFFGRID Tokyo capsule sweatshirt",
+    thumbAlt: "OUTPOST Seoul capsule sweatshirt",
     featureImage:
       "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85",
-    featureAlt: "Kenji T. streetwear editorial in Tokyo",
+    featureAlt: "Sora H. outerwear editorial in Seoul",
   },
 ];
 
 const OFFGRID_NAV_LINKS = [
-  { label: "Black Friday", href: "#offgrid-hero" },
-  { label: "Men", href: "#offgrid-hero" },
-  { label: "Women", href: "#offgrid-hero" },
-  { label: "Explore", href: "#offgrid-hero" },
+  { label: "New Arrivals", href: "#offgrid-hero" },
+  { label: "Top", href: "#offgrid-hero" },
+  { label: "Layer", href: "#offgrid-hero" },
+  { label: "Journal", href: "#offgrid-hero" },
 ];
 
 function findOffgridScrollParent(el: HTMLElement): HTMLElement | Window {
@@ -241,10 +241,53 @@ function findOffgridScrollParent(el: HTMLElement): HTMLElement | Window {
   return window;
 }
 
+function smoothScrollToOffgridTarget(
+  e: React.MouseEvent<HTMLElement>,
+  targetId: string,
+  durationMs = 1050,
+) {
+  e.preventDefault();
+  const target = document.getElementById(targetId);
+  if (!target) return;
+
+  const scrollParent = findOffgridScrollParent(target);
+  const startY =
+    scrollParent === window
+      ? window.scrollY
+      : (scrollParent as HTMLElement).scrollTop;
+  const parentTop =
+    scrollParent === window
+      ? 0
+      : (scrollParent as HTMLElement).getBoundingClientRect().top;
+  const deltaY = target.getBoundingClientRect().top - parentTop;
+  const startTime = performance.now();
+
+  const easeInOutCubic = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const step = (now: number) => {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / durationMs);
+    const nextY = startY + deltaY * easeInOutCubic(progress);
+
+    if (scrollParent === window) {
+      window.scrollTo(0, nextY);
+    } else {
+      (scrollParent as HTMLElement).scrollTop = nextY;
+    }
+
+    if (progress < 1) {
+      window.requestAnimationFrame(step);
+    }
+  };
+
+  window.requestAnimationFrame(step);
+}
+
 function useRevealBelow(
   ref: React.RefObject<HTMLElement | null>,
   prefersReducedMotion: boolean,
-  threshold = 0.86,
+  threshold = 0.78,
 ) {
   const [revealed, setRevealed] = useState(prefersReducedMotion);
 
@@ -262,17 +305,27 @@ function useRevealBelow(
 
     const check = () => {
       rafId = 0;
-      const vh =
-        scrollParent instanceof Window
-          ? window.innerHeight
-          : scrollParent.clientHeight;
       const parentTop =
         scrollParent instanceof Window
           ? 0
           : scrollParent.getBoundingClientRect().top;
+      const visibleBottom =
+        scrollParent instanceof Window
+          ? window.innerHeight
+          : Math.min(
+              scrollParent.clientHeight,
+              window.innerHeight - parentTop,
+            );
+      const vh = Math.max(240, visibleBottom);
       const relTop = el.getBoundingClientRect().top - parentTop;
+      const atScrollBottom =
+        scrollParent instanceof Window
+          ? window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 4
+          : scrollParent.scrollTop + scrollParent.clientHeight >=
+            scrollParent.scrollHeight - 4;
 
-      if (relTop <= vh * threshold) {
+      if (relTop <= vh * threshold || (atScrollBottom && relTop < vh)) {
         setRevealed(true);
       } else if (relTop >= vh * 0.98) {
         setRevealed(false);
@@ -291,6 +344,14 @@ function useRevealBelow(
       window.addEventListener("scroll", onScroll, { passive: true });
     }
     window.addEventListener("resize", onScroll, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(onScroll)
+        : null;
+    resizeObserver?.observe(el);
+    if (scrollParent instanceof HTMLElement) {
+      resizeObserver?.observe(scrollParent);
+    }
 
     return () => {
       scrollParent.removeEventListener("scroll", onScroll);
@@ -298,6 +359,7 @@ function useRevealBelow(
         window.removeEventListener("scroll", onScroll);
       }
       window.removeEventListener("resize", onScroll);
+      resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [ref, prefersReducedMotion, threshold]);
@@ -403,6 +465,7 @@ function OffgridLandingPreview({
   const footerWordmarkInView = useRevealBelow(
     footerWordmarkRef,
     prefersReducedMotion,
+    0.95,
   );
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
@@ -515,6 +578,14 @@ function OffgridLandingPreview({
       window.addEventListener("scroll", onScroll, { passive: true });
     }
     window.addEventListener("resize", onScroll, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(onScroll)
+        : null;
+    resizeObserver?.observe(el);
+    if (scrollParent instanceof HTMLElement) {
+      resizeObserver?.observe(scrollParent);
+    }
 
     return () => {
       scrollParent.removeEventListener("scroll", onScroll);
@@ -522,6 +593,7 @@ function OffgridLandingPreview({
         window.removeEventListener("scroll", onScroll);
       }
       window.removeEventListener("resize", onScroll);
+      resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [prefersReducedMotion, manifestoScrollProgress, collectionsScrollProgress]);
@@ -539,12 +611,11 @@ function OffgridLandingPreview({
   return (
     <div
       className={cn(
-        "@container min-h-full w-full transition-colors",
+        "@container relative min-h-full w-full overflow-x-clip transition-colors",
         inter.className,
         isDark ? "bg-[#0d0d0f] text-white" : "bg-white text-[#111111]",
       )}
     >
-      <div className="@container relative min-h-full w-full overflow-x-clip @[700px]:mx-auto @[700px]:max-w-[380px] @[1024px]:max-w-none">
       {/* Top Announcement Bar */}
       <div
         onMouseEnter={() => setPromoPaused(true)}
@@ -570,14 +641,14 @@ function OffgridLandingPreview({
             className="will-change-transform"
           >
             <span>
-              Sign up now and enjoy a discount of up to 35% on your first
-              purchase!{" "}
+              Join us today and unlock a member saving of up to 35% on your
+              order!{" "}
             </span>
             <a
               href="#offgrid-collections"
               className="font-semibold text-white underline-offset-2 hover:underline"
             >
-              Shop Now
+              View All
             </a>
           </motion.div>
         </AnimatePresence>
@@ -662,7 +733,7 @@ function OffgridLandingPreview({
                   : "text-[#111111]/85 hover:text-primary",
               )}
             >
-              Search
+              Lookup
             </motion.a>
             <motion.a
               href="#offgrid-hero"
@@ -680,7 +751,7 @@ function OffgridLandingPreview({
                   : "text-[#111111]/85 hover:text-primary",
               )}
             >
-              Account
+              Profile
             </motion.a>
             <motion.button
               type="button"
@@ -699,7 +770,7 @@ function OffgridLandingPreview({
                   : "text-[#111111]/90 hover:text-primary",
               )}
             >
-              Cart ({cartCount})
+              Tote ({cartCount})
             </motion.button>
           </div>
         </div>
@@ -734,14 +805,14 @@ function OffgridLandingPreview({
                   onClick={() => setMenuOpen(false)}
                   className="text-[12px] opacity-80"
                 >
-                  Search
+                  Lookup
                 </a>
                 <a
                   href="#offgrid-hero"
                   onClick={() => setMenuOpen(false)}
                   className="text-[12px] opacity-80"
                 >
-                  Account
+                  Profile
                 </a>
               </div>
             </div>
@@ -754,12 +825,12 @@ function OffgridLandingPreview({
         id="offgrid-hero"
         className="px-2 pb-3 @sm:px-3 @md:px-4 @md:pb-6"
       >
-        <div className="relative mx-auto flex min-h-[390px] w-full max-w-[1440px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#161618] p-4 text-white @sm:min-h-[460px] @sm:p-6 @md:min-h-[540px] @md:rounded-[20px] @md:p-8 @4xl:min-h-[640px] @4xl:p-10">
+        <div className="relative mx-auto flex min-h-[390px] w-full max-w-[1440px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#161618] p-4 text-white @sm:min-h-[420px] @sm:p-5 @md:min-h-[450px] @md:rounded-[18px] @md:p-6 @4xl:min-h-[640px] @4xl:rounded-[20px] @4xl:p-10">
           {/* Background Editorial Streetwear Image */}
           <img
             src={OFFGRID_HERO_IMAGE}
             alt="OFFGRID streetwear editorial portrait"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-top"
           />
           <div
             aria-hidden="true"
@@ -768,16 +839,16 @@ function OffgridLandingPreview({
 
           {/* Top Row: Editorial Manifesto + Scroll Down */}
           <div className="relative z-10 flex flex-col items-start justify-between gap-3 @sm:flex-row @sm:gap-4">
-            <p className="max-w-[290px] text-[1rem] leading-[1.2] font-medium tracking-[-0.025em] text-white @sm:max-w-[340px] @sm:text-[1.2rem] @md:max-w-[390px] @md:text-[1.4rem] @4xl:max-w-[420px] @4xl:text-[1.65rem]">
+            <p className="max-w-[290px] text-[1rem] leading-[1.2] font-medium tracking-[-0.025em] text-white @sm:max-w-[320px] @sm:text-[1.1rem] @md:max-w-[340px] @md:text-[1.15rem] @4xl:max-w-[420px] @4xl:text-[1.65rem]">
               {[
-                { key: "line-1", content: "Late nights, loud music, and the" },
-                { key: "line-2", content: "restless spirit of a generation that" },
+                { key: "line-1", content: "High roofs, cold winds, and the" },
+                { key: "line-2", content: "fearless pulse of a culture that" },
                 {
                   key: "line-3",
                   content: (
                     <>
-                      <span className="font-normal italic">refuses</span> to be
-                      defined.
+                      <span className="font-normal italic">dares</span> to stand
+                      apart.
                     </>
                   ),
                 },
@@ -803,6 +874,7 @@ function OffgridLandingPreview({
 
             <a
               href="#offgrid-manifesto"
+              onClick={(e) => smoothScrollToOffgridTarget(e, "offgrid-manifesto")}
               className="inline-flex shrink-0 items-center gap-2 text-[10px] font-medium tracking-[-0.01em] text-white/90 transition-opacity hover:opacity-100 @md:text-[11.5px]"
             >
               <motion.span
@@ -810,7 +882,7 @@ function OffgridLandingPreview({
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               >
-                Scroll down
+                Slide below
               </motion.span>
               <motion.span
                 initial={prefersReducedMotion ? false : { y: -28, opacity: 0 }}
@@ -840,7 +912,7 @@ function OffgridLandingPreview({
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                STREETWEAR CLOTHING.
+                TECHNICAL OUTERWEAR.
               </motion.span>
               <motion.span
                 initial={prefersReducedMotion ? false : { opacity: 0, y: -32 }}
@@ -852,10 +924,13 @@ function OffgridLandingPreview({
                 }}
                 className="hidden @sm:inline"
               >
-                COPYRIGHT © 2026
+                EDITION NO. 2026
               </motion.span>
               <motion.a
                 href="#offgrid-manifesto"
+                onClick={(e) =>
+                  smoothScrollToOffgridTarget(e, "offgrid-manifesto")
+                }
                 initial={prefersReducedMotion ? false : { opacity: 0, x: 64 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{
@@ -865,7 +940,7 @@ function OffgridLandingPreview({
                 }}
                 className="group inline-flex items-center gap-1 transition-colors hover:text-white"
               >
-                <span>EXPLORE NOW</span>
+                <span>BROWSE DROP</span>
                 <ArrowUpRight
                   className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={2}
@@ -886,7 +961,7 @@ function OffgridLandingPreview({
                 }}
                 className="w-full whitespace-nowrap text-[clamp(2.05rem,11.2cqi,9.1rem)] leading-[0.88] font-bold tracking-[-0.045em] text-white select-none"
               >
-                Own the Moment.
+                Shape the Pace.
               </motion.h1>
             </div>
           </div>
@@ -904,26 +979,26 @@ function OffgridLandingPreview({
           <div
             ref={manifestoEyebrowRef}
             className={cn(
-              "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
+              "flex items-center justify-between gap-2 text-[8px] tracking-[0.06em] uppercase @sm:gap-3 @sm:text-[9.5px] @sm:tracking-[0.1em] @md:gap-4 @md:text-[10.5px] @md:tracking-[0.14em] @4xl:text-[12px]",
               geistMono.className,
             )}
           >
-            <span className="shrink-0">DON&apos;T CHASE TRENDS.</span>
+            <span className="shrink-0">LEAVE NOISE BEHIND.</span>
             <motion.span
               aria-hidden="true"
-              initial={prefersReducedMotion ? false : { width: 36 }}
+              initial={prefersReducedMotion ? false : { width: 12 }}
               animate={
                 prefersReducedMotion || manifestoEyebrowInView
                   ? { width: "100%" }
-                  : { width: 36 }
+                  : { width: 12 }
               }
               transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
-                "h-[1px] min-w-[36px] shrink",
+                "h-[1px] min-w-[12px] shrink @md:min-w-[36px]",
                 isDark ? "bg-white/15" : "bg-black/12",
               )}
             />
-            <span className="shrink-0">MAKE YOUR OWN.</span>
+            <span className="shrink-0">SET YOUR PACE.</span>
           </div>
 
           {/* Main 2-Column Editorial Grid */}
@@ -955,7 +1030,7 @@ function OffgridLandingPreview({
 
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 @md:p-5">
                   <span className="text-[13px] font-medium tracking-[-0.02em] text-white @md:text-[15px]">
-                    Initial &rsquo;26
+                    Capsule &rsquo;26
                   </span>
                   <a
                     href="#offgrid-manifesto"
@@ -970,23 +1045,23 @@ function OffgridLandingPreview({
 
             {/* Right Column: Indented Statement + Split Bottom Row */}
             <div className="flex flex-col justify-between gap-8 @lg:col-span-8">
-              <h2 className="text-[1.22rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.55rem] @md:text-[2.1rem] @4xl:text-[2.55rem]">
+              <h2 className="text-[1.22rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.3rem] @md:text-[1.35rem] @4xl:text-[2.55rem]">
                 {[
                   {
                     key: "m-line-1",
-                    text: "Built for people who live",
+                    text: "Made for those who move",
                     clip: manifestoLine1Clip,
-                    className: "@md:ml-[28%]",
+                    className: "@md:ml-[22%] @4xl:ml-[28%]",
                   },
                   {
                     key: "m-line-2",
-                    text: "without waiting for permission —",
+                    text: "beyond limits and convention —",
                     clip: manifestoLine2Clip,
                     className: "",
                   },
                   {
                     key: "m-line-3",
-                    text: "who dress to express, not impress.",
+                    text: "who build to inspire, not imitate.",
                     clip: manifestoLine3Clip,
                     className: "font-normal italic",
                   },
@@ -1041,16 +1116,16 @@ function OffgridLandingPreview({
                       delay: 0.05,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-[12.5px] font-semibold italic tracking-[-0.01em] @md:text-[14px]"
+                    className="text-[12px] font-semibold italic tracking-[-0.01em] @md:text-[11px] @4xl:text-[14px]"
                   >
-                    Not lost — just moving differently.
+                    Not distant — just charting ahead.
                   </motion.p>
-                  <p className="mt-3 max-w-[330px] text-[12.5px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[13.5px]">
+                  <p className="mt-3 max-w-[330px] text-[11.5px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[10px] @4xl:text-[13.5px]">
                     {[
-                      "From street corners, underground shows, unfinished",
-                      "art, and stories written in the dark. Our fashion",
-                      "designed for those who stand between chaos and",
-                      "creativity — and choose both.",
+                      "From rooftop studios, midnight trains, unscripted",
+                      "sketches, and ideas born in motion. Each garment",
+                      "crafted for makers who balance calm focus and",
+                      "ambition — and master both.",
                     ].map((line, idx) => (
                       <motion.span
                         key={line}
@@ -1095,7 +1170,7 @@ function OffgridLandingPreview({
                         : "bg-primary text-white hover:brightness-110",
                     )}
                   >
-                    <span>Explore the Lookbook</span>
+                    <span>Preview the Archive</span>
                     <ArrowUpRight
                       className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.9}
@@ -1150,7 +1225,7 @@ function OffgridLandingPreview({
                 transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                 className="inline-block text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[1.08] font-medium tracking-[-0.04em]"
               >
-                We are
+                This is
               </motion.span>
             </span>
             <motion.span
@@ -1170,7 +1245,7 @@ function OffgridLandingPreview({
                 geistMono.className,
               )}
             >
-              (BRAND MANIFESTO)
+              (CORE PHILOSOPHY)
             </motion.span>
             <span className="inline-block overflow-hidden pb-1.5">
               <motion.span
@@ -1187,7 +1262,7 @@ function OffgridLandingPreview({
                 }}
                 className="inline-block text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[1.08] font-medium tracking-[-0.04em]"
               >
-                Offgrid Youth.
+                Offgrid Craft.
               </motion.span>
             </span>
           </div>
@@ -1205,55 +1280,50 @@ function OffgridLandingPreview({
           <div
             ref={collectionsEyebrowRef}
             className={cn(
-              "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
+              "flex items-center justify-between gap-2 text-[8px] tracking-[0.05em] uppercase @sm:gap-3 @sm:text-[9.5px] @sm:tracking-[0.1em] @md:gap-4 @md:text-[10.5px] @md:tracking-[0.14em] @4xl:text-[12px]",
               geistMono.className,
             )}
           >
-            <span className="shrink-0">(COLLECTIONS INTRO)</span>
+            <span className="shrink-0">(SEASONAL ARCHIVE)</span>
             <motion.span
               aria-hidden="true"
-              initial={prefersReducedMotion ? false : { width: 36 }}
+              initial={prefersReducedMotion ? false : { width: 12 }}
               animate={
                 prefersReducedMotion || collectionsEyebrowInView
                   ? { width: "100%" }
-                  : { width: 36 }
+                  : { width: 12 }
               }
               transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-              className="h-[1px] min-w-[36px] shrink"
+              className="h-[1px] min-w-[8px] shrink @md:min-w-[36px]"
             />
-            <span className="shrink-0">ONES WHO REFUSE — TO FIT IN.</span>
+            <span className="shrink-0">MADE FOR PEOPLE — ON THE MOVE.</span>
           </div>
 
           {/* Indented Statement */}
-          <h2 className="mt-4 text-[1.25rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.55rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.65rem]">
+          <h2 className="mt-4 text-[1.25rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.35rem] @md:mt-5 @md:text-[1.4rem] @4xl:text-[2.65rem]">
             {/* Mobile balanced lines */}
             <span className="block @md:hidden">
               {[
                 {
                   key: "cm-line-1",
-                  content: "Inspired by city nights, raw",
+                  content: "Shaped by alpine wind, steel",
                   clip: collectionsLine1Clip,
                 },
                 {
                   key: "cm-line-2",
-                  content: "energy, and the quiet rebellion",
+                  content: "craft, and the steady",
                   clip: collectionsLine1Clip,
                 },
                 {
                   key: "cm-line-3",
-                  content: (
-                    <>
-                      of today&apos;s youth.{" "}
-                      <span className="font-normal italic">Made to be</span>
-                    </>
-                  ),
+                  content: "resolve of today's makers.",
                   clip: collectionsLine2Clip,
                 },
                 {
                   key: "cm-line-4",
                   content: (
                     <span className="font-normal italic">
-                      worn hard, lived in,
+                      Built to endure long, tested
                     </span>
                   ),
                   clip: collectionsLine3Clip,
@@ -1261,7 +1331,7 @@ function OffgridLandingPreview({
                 {
                   key: "cm-line-5",
                   content: (
-                    <span className="font-normal italic">and remembered.</span>
+                    <span className="font-normal italic">well, and carried.</span>
                   ),
                   clip: collectionsLine3Clip,
                 },
@@ -1296,17 +1366,17 @@ function OffgridLandingPreview({
               {[
                 {
                   key: "c-line-1",
-                  content: "Inspired by city nights, raw energy, and the",
+                  content: "Shaped by alpine wind, steel craft, and the",
                   clip: collectionsLine1Clip,
-                  className: "@md:ml-[24%]",
+                  className: "@md:ml-[18%] @4xl:ml-[24%]",
                 },
                 {
                   key: "c-line-2",
                   content: (
                     <>
-                      quiet rebellion of today&apos;s youth.{" "}
+                      steady resolve of today&apos;s makers.{" "}
                       <span className="font-normal italic">
-                        Made to be worn hard,
+                        Built to endure long,
                       </span>
                     </>
                   ),
@@ -1317,7 +1387,7 @@ function OffgridLandingPreview({
                   key: "c-line-3",
                   content: (
                     <span className="font-normal italic">
-                      lived in, and remembered.
+                      tested well, and carried.
                     </span>
                   ),
                   clip: collectionsLine3Clip,
@@ -1418,7 +1488,7 @@ function OffgridLandingPreview({
                     <div className="flex items-baseline gap-2.5">
                       <span
                         className={cn(
-                          "text-[1.05rem] font-medium tracking-[-0.02em] transition-opacity @md:text-[1.25rem]",
+                          "text-[1rem] font-medium tracking-[-0.02em] transition-opacity @md:text-[1.05rem] @4xl:text-[1.25rem]",
                           isActive
                             ? "opacity-100"
                             : "opacity-80 group-hover:opacity-100",
@@ -1458,13 +1528,13 @@ function OffgridLandingPreview({
                           setCartCount((c) => c + 1);
                         }}
                         className={cn(
-                          "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
+                          "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-[10px] font-medium tracking-[-0.01em] transition-colors @md:px-3 @md:py-1.5 @md:text-[9.5px] @4xl:gap-2 @4xl:px-4 @4xl:py-2 @4xl:text-[11px]",
                           isDark
                             ? "border border-white/25 bg-primary text-white hover:brightness-110"
                             : "bg-primary text-white hover:brightness-110",
                         )}
                       >
-                        <span>Shop the Collection</span>
+                        <span>View the Selection</span>
                         <ArrowUpRight className="size-3" strokeWidth={1.9} />
                       </motion.button>
                     ) : (
@@ -1509,12 +1579,12 @@ function OffgridLandingPreview({
                     initial={
                       prefersReducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     animate={
                       prefersReducedMotion || collectionsCardsInView
                         ? { opacity: 1, x: 0 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     exit={
                       prefersReducedMotion
@@ -1522,7 +1592,7 @@ function OffgridLandingPreview({
                         : { opacity: 0, x: -180 }
                     }
                     transition={{
-                      duration: 0.45,
+                      duration: 0.72,
                       delay: 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
@@ -1555,12 +1625,12 @@ function OffgridLandingPreview({
                     initial={
                       prefersReducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     animate={
                       prefersReducedMotion || collectionsCardsInView
                         ? { opacity: 1, x: 0 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     exit={
                       prefersReducedMotion
@@ -1568,8 +1638,8 @@ function OffgridLandingPreview({
                         : { opacity: 0, x: -180 }
                     }
                     transition={{
-                      duration: 0.45,
-                      delay: 0.14,
+                      duration: 0.72,
+                      delay: 0.16,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#18181b] @md:rounded-[16px]"
@@ -1671,9 +1741,9 @@ function OffgridLandingPreview({
             <div className="@md:col-span-5 @lg:col-span-6">
               <h2
                 ref={collectiveHeadingRef}
-                className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.75rem]"
+                className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.6rem] @md:text-[1.75rem] @4xl:text-[2.75rem]"
               >
-                {["Find your style —", "find your frequency."].map(
+                {["Trust your pace —", "build your direction."].map(
                   (line, idx) => (
                     <motion.span
                       key={line}
@@ -1722,14 +1792,14 @@ function OffgridLandingPreview({
                   }}
                   className="block"
                 >
-                  (YOUTH COLLECTIVE)
+                  (MAKER COMMUNITY)
                 </motion.span>
               </p>
-              <p className="mt-2.5 max-w-[310px] text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @md:text-[11.5px]">
+              <p className="mt-2.5 max-w-[310px] text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @md:text-[9.5px] @4xl:text-[11.5px]">
                 {[
-                  "Musicians, skaters, designers, photographers, dreamers,",
-                  "and rebels. Don't be an NPC, let's become the part of the",
-                  "youth story.",
+                  "Painters, riders, editors, makers, poets, writers,",
+                  "and pioneers. Skip the script, let's shape this bold",
+                  "next chapter.",
                 ].map((line, idx) => (
                   <span key={line} className="block overflow-hidden pb-0.5">
                     <motion.span
@@ -1770,13 +1840,13 @@ function OffgridLandingPreview({
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className={cn(
-                  "group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
+                  "group inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:px-3 @md:py-1.5 @md:text-[9.5px] @4xl:px-4 @4xl:py-2 @4xl:text-[11px]",
                   isDark
                     ? "border-white/25 text-white hover:border-primary hover:bg-primary hover:text-white"
                     : "border-black/25 text-[#111111] hover:border-primary hover:bg-primary hover:text-white",
                 )}
               >
-                <span>View More</span>
+                <span>Read More</span>
                 <ArrowUpRight
                   className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.8}
@@ -1961,7 +2031,7 @@ function OffgridLandingPreview({
                 geistMono.className,
               )}
             >
-              COMFORT IN EXPRESSION.
+              FREEDOM IN MOVEMENT.
             </span>
           </div>
         </div>
@@ -2011,7 +2081,7 @@ function OffgridLandingPreview({
                     }}
                     className="block"
                   >
-                    (TAKE PART IN THE STORY)
+                    (JOIN US IN THE FIELD)
                   </motion.span>
                 </p>
                 <motion.div
@@ -2043,7 +2113,7 @@ function OffgridLandingPreview({
                         : { opacity: 0, y: -6 }
                     }
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-4 max-w-[540px] text-[1.6rem] leading-[1.04] font-medium tracking-[-0.04em] @sm:text-[1.95rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.95rem]"
+                    className="mt-4 max-w-[540px] text-[1.6rem] leading-[1.04] font-medium tracking-[-0.04em] @sm:text-[1.65rem] @md:mt-5 @md:text-[1.75rem] @4xl:text-[2.95rem]"
                   >
                     <Quote
                       aria-hidden="true"
@@ -2189,13 +2259,13 @@ function OffgridLandingPreview({
                     }}
                     className="text-[10px] leading-[1.3] font-semibold italic tracking-[-0.01em] @sm:text-[11px] @md:text-[11.5px]"
                   >
-                    Not just clothing — but style language.
+                    Not mere apparel — but daily toolkit.
                   </motion.p>
                   <p className="mt-2 text-[9.5px] leading-[1.45] tracking-[-0.01em] opacity-75 @sm:mt-2.5 @sm:text-[10.5px] @sm:leading-[1.5] @md:text-[11px]">
                     {[
-                      "Concrete collection from oversized tees with bold",
-                      "statements, outerwear built for movement and",
-                      "expression, minimalist accessories.",
+                      "Modular garments from tailored coats with crisp",
+                      "tailoring, knitwear made for warmth and",
+                      "endurance, functional carryalls.",
                     ].map((line, idx) => (
                       <motion.span
                         key={line}
@@ -2242,7 +2312,7 @@ function OffgridLandingPreview({
                         : "bg-primary text-white hover:brightness-110",
                     )}
                   >
-                    <span>Be a Collective</span>
+                    <span>Join the Club</span>
                     <ArrowUpRight
                       className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.9}
@@ -2318,12 +2388,12 @@ function OffgridLandingPreview({
                   geistMono.className,
                 )}
               >
-                (YOUR STYLE — YOUR FREQUENCY)
+                (YOUR CRAFT — YOUR DIRECTION)
               </motion.p>
-              <h2 className="mt-3 text-[1.45rem] leading-[1.08] font-medium tracking-[-0.035em] text-white @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.6rem]">
+              <h2 className="mt-3 text-[1.45rem] leading-[1.08] font-medium tracking-[-0.035em] text-white @sm:text-[1.65rem] @md:text-[1.8rem] @4xl:text-[2.6rem]">
                 {[
-                  "Join the community and",
-                  "become part of the story.",
+                  "Enter the network and",
+                  "help shape our next drop.",
                 ].map((line, idx) => (
                   <motion.span
                     key={line}
@@ -2379,16 +2449,16 @@ function OffgridLandingPreview({
                     if (subscribed) setSubscribed(false);
                   }}
                   placeholder={
-                    subscribed ? "You're on the list." : "Your email address"
+                    subscribed ? "Spot is reserved." : "Enter your email"
                   }
-                  aria-label="Your email address"
+                  aria-label="Enter your email"
                   className="min-w-0 flex-1 bg-transparent text-[11px] text-white placeholder:text-white/45 focus:outline-none @md:text-[12px]"
                 />
                 <button
                   type="submit"
                   className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] text-[#09090b] transition-colors hover:bg-primary hover:text-white @md:px-5 @md:text-[11px]"
                 >
-                  <span>{subscribed ? "Subscribed" : "Subscribe"}</span>
+                  <span>{subscribed ? "Confirmed" : "Join List"}</span>
                   <ArrowUpRight
                     className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     strokeWidth={1.9}
@@ -2420,14 +2490,14 @@ function OffgridLandingPreview({
                   geistMono.className,
                 )}
               >
-                (NAVIGATION)
+                (DIRECTORY)
               </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
                 {[
-                  { label: "Black Friday", href: "#offgrid-hero", arrow: false },
-                  { label: "Men", href: "#offgrid-collections", arrow: false },
-                  { label: "Women", href: "#offgrid-collections", arrow: false },
-                  { label: "Explore", href: "#offgrid-collective", arrow: true },
+                  { label: "New Arrivals", href: "#offgrid-hero", arrow: false },
+                  { label: "Top", href: "#offgrid-collections", arrow: false },
+                  { label: "Layer", href: "#offgrid-collections", arrow: false },
+                  { label: "Journal", href: "#offgrid-collective", arrow: true },
                 ].map((link, idx) => (
                   <li key={link.label} className="overflow-hidden">
                     <motion.a
@@ -2474,13 +2544,13 @@ function OffgridLandingPreview({
                   geistMono.className,
                 )}
               >
-                (CUSTOMER CARE)
+                (CLIENT SUPPORT)
               </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
                 {[
-                  "Shipping & Returns",
-                  "Terms & Conditions",
-                  "Privacy Policy",
+                  "Delivery & Refunds",
+                  "Service & Warranty",
+                  "Legal Notice",
                 ].map((label, idx) => (
                   <li key={label} className="overflow-hidden">
                     <motion.a
@@ -2521,12 +2591,12 @@ function OffgridLandingPreview({
                   geistMono.className,
                 )}
               >
-                (CONTACT US)
+                (REACH OUT)
               </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
                 {[
-                  { label: "hello@offgrid.store", href: "mailto:hello@offgrid.store" },
-                  { label: "+1234 567890", href: "tel:+1234567890" },
+                  { label: "team@offgrid.store", href: "mailto:team@offgrid.store" },
+                  { label: "+1987 654321", href: "tel:+1987654321" },
                 ].map((item, idx) => (
                   <li key={item.label} className="overflow-hidden">
                     <motion.a
@@ -2567,10 +2637,10 @@ function OffgridLandingPreview({
                   geistMono.className,
                 )}
               >
-                (SOCIAL MEDIA)
+                (FOLLOW ALONG)
               </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
-                {["Instagram", "Facebook", "Twitter (X)", "Youtube"].map(
+                {["Dribbble", "LinkedIn", "Threads (X)", "Vimeo"].map(
                   (social, idx) => (
                     <li key={social} className="overflow-hidden">
                       <motion.a
@@ -2615,67 +2685,71 @@ function OffgridLandingPreview({
                   : { y: "105%", opacity: 0.35 }
               }
               transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="flex w-full items-start justify-center text-center text-[clamp(3.8rem,22.5cqi,20.5rem)] leading-[0.76] font-extrabold tracking-[-0.045em] text-white uppercase"
+              className="w-full"
             >
-              {["O", "F", "F", "G", "R", "I", "D"].map((char, idx) => (
-                <span key={`${char}-${idx}`} className="relative inline-block">
-                  <span className="invisible">{char}</span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 100 84"
-                    className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 775 152"
+                className="h-auto w-full overflow-visible"
+              >
+                <text
+                  x="6"
+                  y="56%"
+                  dominantBaseline="central"
+                  textLength="708"
+                  lengthAdjust="spacing"
+                  fill="#ffffff"
+                  fillOpacity="0.94"
+                  stroke="rgba(255,255,255,0.22)"
+                  strokeWidth="2"
+                  fontSize="182"
+                  fontWeight="800"
+                  style={{ fontFamily: inter.style.fontFamily }}
+                >
+                  OFFGRID
+                </text>
+                <text
+                  x="724"
+                  y="28%"
+                  dominantBaseline="central"
+                  fill="#ffffff"
+                  fillOpacity="0.94"
+                  fontSize="58"
+                  fontWeight="700"
+                  style={{ fontFamily: inter.style.fontFamily }}
+                >
+                  ®
+                </text>
+                {!prefersReducedMotion && (
+                  <motion.text
+                    x="6"
+                    y="56%"
+                    dominantBaseline="central"
+                    textLength="708"
+                    lengthAdjust="spacing"
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    strokeDasharray="90 220"
+                    animate={{ strokeDashoffset: [0, -310] }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    fontSize="182"
+                    fontWeight="800"
+                    style={{ fontFamily: inter.style.fontFamily }}
                   >
-                    <text
-                      x="50%"
-                      y="52%"
-                      dominantBaseline="central"
-                      textAnchor="middle"
-                      fill="#ffffff"
-                      fillOpacity="0.92"
-                      stroke="rgba(255,255,255,0.22)"
-                      strokeWidth="1.5"
-                      fontSize="94"
-                      fontWeight="800"
-                      className={inter.className}
-                    >
-                      {char}
-                    </text>
-                    {!prefersReducedMotion && (
-                      <motion.text
-                        x="50%"
-                        y="52%"
-                        dominantBaseline="central"
-                        textAnchor="middle"
-                        fill="none"
-                        stroke="#ffffff"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        strokeDasharray="60 135"
-                        animate={{ strokeDashoffset: [0, -195] }}
-                        transition={{
-                          duration: 2.2,
-                          delay: idx * 0.14,
-                          repeat: Infinity,
-                          ease: "linear",
-                        }}
-                        fontSize="94"
-                        fontWeight="800"
-                        className={inter.className}
-                      >
-                        {char}
-                      </motion.text>
-                    )}
-                  </svg>
-                </span>
-              ))}
-              <span className="mt-[0.04em] ml-[0.02em] text-[0.34em] leading-none font-bold">
-                ®
-              </span>
+                    OFFGRID
+                  </motion.text>
+                )}
+              </svg>
             </motion.div>
           </div>
         </div>
       </footer>
-      </div>
     </div>
   );
 }
