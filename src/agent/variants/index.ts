@@ -25,6 +25,7 @@ import { videoPlayer } from "./video-player";
 import { waitlist } from "./waitlist";
 import { tabs } from "./tabs";
 import { accordion } from "./accordion";
+import { chart } from "./chart";
 import { gallery } from "./gallery";
 import { imageCompare } from "./image-compare";
 import { toast } from "./toast";
@@ -111,6 +112,7 @@ export const pageVariants: PageVariants[] = [
   loader,
   tabs,
   accordion,
+  chart,
   gallery,
   imageCompare,
   toast,

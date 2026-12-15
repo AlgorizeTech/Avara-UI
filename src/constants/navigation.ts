@@ -170,7 +170,11 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel"],
       },
       { label: "Cart", slug: "cart" },
-      { label: "Chart", slug: "chart" },
+      {
+        label: "Chart",
+        slug: "chart",
+        keywords: ["chart", "bar", "line", "pie", "donut", "stacked bar", "multi-area", "area", "radar", "metrics overview", "traffic sources", "visitors by country", "gauge", "analytics"],
+      },
       { label: "Chat", slug: "chat" },
       { label: "Chat Bubble", slug: "chat-bubble" },
       {

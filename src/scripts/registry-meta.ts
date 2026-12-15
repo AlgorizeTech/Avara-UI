@@ -716,9 +716,45 @@ export const META: Record<string, ItemMeta> = {
   },
   chart: {
     description:
-      "A dependency-free set of animated charts: bar, line, area, pie, donut, radar and more, each with hover tooltips. Use it for dashboard visuals without pulling in a charting library.",
+      "Animated bar, line, pie, donut, donut-with-legend and stacked-bar charts over one data array, with hover tooltips and no charting library. Use it for dashboard visuals.",
     categories: ["data-display"],
-    docs: "Named exports: ChartBlock, TrafficSourcesChart, VisitorsByCountryChart, MetricsOverviewChart. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar | traffic-sources | visitors-by-country | metrics-overview | multi-area | radar). `multi-area` and `radar` take `labels` plus `series` ({ label, values[] }) instead, and radar an optional dashed `baseline`. Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Use a real charting library for analytical work.",
+    docs: "Named exports: ChartBlock and the ChartDataPoint, ChartSeries, ChartColor, ChartType and ChartBlockProps types. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar). Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Deprecated: ChartBlock still accepts `type` traffic-sources | visitors-by-country | metrics-overview | multi-area | radar and forwards to series-chart, radar-chart, metrics-overview-chart, traffic-sources-chart and visitors-by-country-chart (so this item installs them too), and re-exports TrafficSourcesChart, VisitorsByCountryChart and MetricsOverviewChart. Import those from their own files in new code.",
+  },
+  "series-chart": {
+    description:
+      "Several series stacked as areas over shared labels, with a crosshair tooltip and a legend that toggles series. Use it for traffic or orders split by channel.",
+    categories: ["data-display"],
+    docs: "Named exports: SeriesChart and the SeriesChartProps, ChartSeries and ChartColor types. Pass `labels` and `series` ({ label, values[] }, one value per label, the first series on top). `color` is the accent, `height` defaults to 240, `showGrid`, `valuePrefix`, `valueSuffix`, `title` and `caption` are optional. It draws its own card.",
+  },
+  "radar-chart": {
+    description:
+      "A radar over shared axes with one tab per series and an optional dashed baseline. Use it to compare versions or scores across several measures.",
+    categories: ["data-display"],
+    docs: "Named exports: RadarChart and the RadarChartProps, ChartSeries and ChartColor types. Pass `labels` (the axes) and `series` ({ id?, label, values[] }, one tab each, the last opens first); `baseline` is a series drawn dashed, and axes where a version falls behind it are flagged. `color`, `title` and `caption` are optional. It draws its own card.",
+  },
+  "metrics-overview-chart": {
+    description:
+      "A tabbed overview of several metrics, each as columns or a trend, with total, average and change. Use it for the headline chart of a dashboard.",
+    categories: ["data-display"],
+    docs: "Named exports: MetricsOverviewChart, defaultOverviewMetrics and the MetricTabItem, MetricTabPoint and MetricsOverviewChartProps types. Pass `metrics` ({ id, label, icon?, currency?, change?, points: { label, value }[] }), `title`, `compareCaption`, `periodLabel`, `defaultMetricId` and `color`. Icons come from the ui-animated-icons item, which installs alongside. It draws its own card.",
+  },
+  "traffic-sources-chart": {
+    description:
+      "A semicircular tick gauge of visitor channels with a ranked legend and a sign-up conversion rate. Use it to show where traffic comes from.",
+    categories: ["data-display"],
+    docs: "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card.",
+  },
+  "visitors-by-country-chart": {
+    description:
+      "A proportional barcode of visitor share with ISO country badges and a ranked list. Use it to show where visitors are.",
+    categories: ["data-display"],
+    docs: "Named exports: VisitorsByCountryChart and the VisitorsByCountryChartProps type. Pass `data` ({ label, value, code }[], `code` is the 2-letter ISO code; a sample set is used when omitted), `showCodes`, `colors`, `color`, `title` and `caption`. It draws its own card.",
+  },
+  "ui-chart-kit": {
+    description:
+      "The shared plumbing behind the chart items: colour ramps, number formats, curve and scale maths, reveal hooks, tooltip, tabs, card, share legend and the axis chart core.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the chart items import it. Named exports include Cartesian, ChartCard, SegmentedTabs, Tooltip, LegendList, makeShares, getThemeColor and the ChartDataPoint, ChartSeries and ChartColor types.",
   },
   timeline: {
     description:

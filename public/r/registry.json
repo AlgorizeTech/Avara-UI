@@ -1471,14 +1471,19 @@
       "type": "registry:component",
       "title": "Chart",
       "author": "AlgorizeTech",
-      "description": "A dependency-free set of animated charts: bar, line, area, pie, donut, radar and more, each with hover tooltips. Use it for dashboard visuals without pulling in a charting library.",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This item holds 6 of them as looks of one component (bar, line, pie, donut, donut-legend, stacked-bar). Skip the question if the user already named one. Animated bar, line, pie, donut, donut-with-legend and stacked-bar charts over one data array, with hover tooltips and no charting library. Use it for dashboard visuals.",
       "categories": [
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/metrics-overview-chart.json",
+        "https://avaraui.com/r/radar-chart.json",
+        "https://avaraui.com/r/series-chart.json",
+        "https://avaraui.com/r/traffic-sources-chart.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils",
+        "https://avaraui.com/r/visitors-by-country-chart.json"
       ],
       "files": [
         {
@@ -1492,7 +1497,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ChartBlock, TrafficSourcesChart, VisitorsByCountryChart, MetricsOverviewChart. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar | traffic-sources | visitors-by-country | metrics-overview | multi-area | radar). `multi-area` and `radar` take `labels` plus `series` ({ label, values[] }) instead, and radar an optional dashed `baseline`. Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Use a real charting library for analytical work."
+      "docs": "Named exports: ChartBlock and the ChartDataPoint, ChartSeries, ChartColor, ChartType and ChartBlockProps types. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar). Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Deprecated: ChartBlock still accepts `type` traffic-sources | visitors-by-country | metrics-overview | multi-area | radar and forwards to series-chart, radar-chart, metrics-overview-chart, traffic-sources-chart and visitors-by-country-chart (so this item installs them too), and re-exports TrafficSourcesChart, VisitorsByCountryChart and MetricsOverviewChart. Import those from their own files in new code."
     },
     {
       "name": "chart-tokens",
@@ -4381,6 +4386,30 @@
       "docs": "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onSelect` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens."
     },
     {
+      "name": "metrics-overview-chart",
+      "type": "registry:component",
+      "title": "Metrics Overview Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Metrics overview tabs. Skip the question if the user already named one. A tabbed overview of several metrics, each as columns or a trend, with total, average and change. Use it for the headline chart of a dashboard.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MetricsOverviewChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MetricsOverviewChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MetricsOverviewChart, defaultOverviewMetrics and the MetricTabItem, MetricTabPoint and MetricsOverviewChartProps types. Pass `metrics` ({ id, label, icon?, currency?, change?, points: { label, value }[] }), `title`, `compareCaption`, `periodLabel`, `defaultMetricId` and `color`. Icons come from the ui-animated-icons item, which installs alongside. It draws its own card."
+    },
+    {
       "name": "mobile-mockup",
       "type": "registry:component",
       "title": "Mobile Mockup",
@@ -5533,6 +5562,29 @@
       "docs": "Named export: QuantityStepper (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (pill) | soft | vertical | card (a quantity card with an `n of max` chip and a meter). `min` and `max` clamp the value and disable the buttons at each end; `initialValue` is where it starts, `label` captions it, `color` takes a theme name, a hex code or `inherit`, and `onChange(value)` fires on each change. The count is internal; there is no controlled `value` prop."
     },
     {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Radar chart. Skip the question if the user already named one. A radar over shared axes with one tab per series and an optional dashed baseline. Use it to compare versions or scores across several measures.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RadarChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RadarChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: RadarChart and the RadarChartProps, ChartSeries and ChartColor types. Pass `labels` (the axes) and `series` ({ id?, label, values[] }, one tab each, the last opens first); `baseline` is a series drawn dashed, and axes where a version falls behind it are flagged. `color`, `title` and `caption` are optional. It draws its own card."
+    },
+    {
       "name": "radial-orbit",
       "type": "registry:component",
       "title": "Radial Orbit",
@@ -6054,6 +6106,34 @@
         }
       ],
       "docs": "Named export: SelectionFrame (also exports the FrameHandles and FrameLine types). Wrap any child; it is measured live with a ResizeObserver. `handles` is square | circle, `line` is solid | dashed | long, `dash` overrides the [dash, gap] pair, `animated` marches dashed/long strokes and pops the handles in, `color` is any CSS colour (Figma blue default), `radius` and `padding` are pixels, and `inline={false}` makes it block-level. Respects prefers-reduced-motion."
+    },
+    {
+      "name": "series-chart",
+      "type": "registry:component",
+      "title": "Series Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Multi-area chart. Skip the question if the user already named one. Several series stacked as areas over shared labels, with a crosshair tooltip and a legend that toggles series. Use it for traffic or orders split by channel.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SeriesChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SeriesChartBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SeriesChart and the SeriesChartProps, ChartSeries and ChartColor types. Pass `labels` and `series` ({ label, values[] }, one value per label, the first series on top). `color` is the accent, `height` defaults to 240, `showGrid`, `valuePrefix`, `valueSuffix`, `title` and `caption` are optional. It draws its own card."
     },
     {
       "name": "sidebar",
@@ -7202,6 +7282,29 @@
       "docs": "Motion build of `top-destinations` — same props, markup and install path; install one or the other. Named exports: TopDestinations, TopDestinationsCard, DEFAULT_DESTINATIONS (plus DestinationItem type). Accepts items array or row1Items/row2Items, scrollOffset, and scrollerRef."
     },
     {
+      "name": "traffic-sources-chart",
+      "type": "registry:component",
+      "title": "Traffic Sources Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Traffic sources gauge. Skip the question if the user already named one. A semicircular tick gauge of visitor channels with a ranked legend and a sign-up conversion rate. Use it to show where traffic comes from.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TrafficSourcesChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TrafficSourcesChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card."
+    },
+    {
       "name": "ui-accordion",
       "type": "registry:ui",
       "title": "UI Accordion",
@@ -7426,6 +7529,34 @@
         }
       ],
       "docs": "NOTE: installs to components/ui/card.tsx and will overwrite a shadcn `card` already present. Review before installing into an existing project."
+    },
+    {
+      "name": "ui-chart-kit",
+      "type": "registry:ui",
+      "title": "UI Chart Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared plumbing behind the chart items: colour ramps, number formats, curve and scale maths, reveal hooks, tooltip, tabs, card, share legend and the axis chart core.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/chart-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/chart-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: the chart items import it. Named exports include Cartesian, ChartCard, SegmentedTabs, Tooltip, LegendList, makeShares, getThemeColor and the ChartDataPoint, ChartSeries and ChartColor types."
     },
     {
       "name": "ui-code-renderer",
@@ -8200,6 +8331,28 @@
         }
       ],
       "docs": "Named exports: VideoReviews, VideoReview. Reviews take { id, name, role, quote, videoSrc, posterUrl?, avatarUrl?, rating? }. Tiles never resize: hover, keyboard focus or a tap plays that tile's video and blurs its quote away, one at a time, and pauses off screen. Videos start muted with a mute toggle on the playing tile. Missing avatars fall back to initials. Depends on the animated icon set."
+    },
+    {
+      "name": "visitors-by-country-chart",
+      "type": "registry:component",
+      "title": "Visitors By Country Chart",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 chart variants: https://avaraui.com/view/chart. This is the Visitors by country. Skip the question if the user already named one. A proportional barcode of visitor share with ISO country badges and a ranked list. Use it to show where visitors are.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-chart-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VisitorsByCountryChartBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VisitorsByCountryChartBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: VisitorsByCountryChart and the VisitorsByCountryChartProps type. Pass `data` ({ label, value, code }[], `code` is the 2-letter ISO code; a sample set is used when omitted), `showCodes`, `colors`, `color`, `title` and `caption`. It draws its own card."
     },
     {
       "name": "voice-note",
