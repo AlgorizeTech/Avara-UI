@@ -12,6 +12,7 @@ import {
   type ButtonSize,
 } from "@/components/custom/ui/button-kit";
 import { getButtonAccentStyle } from "./button-theme";
+import { AnimatedBorderButton, AnimatedBorderButtonBase, type AnimatedBorderButtonEffect } from "./AnimatedBorderButtonBlock";
 import { IconButton, type IconButtonEffect } from "./IconButtonBlock";
 import { SlideButton, type SlideButtonEffect } from "./SlideButtonBlock";
 import { ShardsControl, type ShardsEffect, type ShardsEffectMode } from "./ShardsControlBlock";
@@ -465,31 +466,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
       );
     }
 
-    // Variant: Border Expand (Outset border outline expansion)
-    if (variant === "border-expand") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max px-5 py-2.5 transition-all duration-300 hover:ring-2 hover:ring-primary/30 hover:ring-offset-2 hover:ring-offset-background",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-        </button>
-      );
-    }
-
     // Variant: Curtain Reveal (Vertical split curtain wipe)
     if (variant === "curtain-reveal") {
       return (
@@ -583,60 +559,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && <span>{iconLeft}</span>}
-            {children}
-            {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-        </button>
-      );
-    }
-
-    // Variant: Border Beam (Continuous traveling border light beam)
-    if (variant === "border-beam") {
-      return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
-          <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_70%,var(--primary,#3b82f6)_100%)] animate-[spin_3s_linear_infinite]" />
-          <button
-            className={cn(
-              baseClasses,
-              sizeClasses[size],
-              "relative z-10 w-max h-auto bg-background",
-              className,
-            )}
-            onClick={createRipple}
-            disabled={loading}
-            ref={ref}
-            {...props}
-          >
-            <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-              {loading && <Loader2 className="h-4 w-4" />}
-              {!loading && iconLeft && <span>{iconLeft}</span>}
-              {children}
-              {!loading && iconRight && <span>{iconRight}</span>}
-            </span>
-          </button>
-        </div>
-      );
-    }
-
-    // Variant: Radar Ping (Continuous radar pulse ping)
-    if (variant === "radar-ping") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max px-5 py-2.5 bg-primary text-primary-foreground",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="absolute inset-0 rounded-full keep-rounded bg-primary animate-ping opacity-30 pointer-events-none" />
           <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
@@ -1029,34 +951,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {!loading && iconRight && <span>{iconRight}</span>}
           </span>
         </button>
-      );
-    }
-
-    // Variant: Laser Border (Continuous high-voltage glowing laser outline)
-    if (variant === "laser-border") {
-      return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
-          <div className="absolute inset-0 bg-[conic-gradient(from_0deg,#ef4444,#f59e0b,#10b981,#3b82f6,#ef4444)] animate-[spin_1.5s_linear_infinite]" />
-          <button
-            className={cn(
-              baseClasses,
-              sizeClasses[size],
-              "relative z-10 w-max h-auto bg-black text-white dark:bg-black",
-              className,
-            )}
-            onClick={createRipple}
-            disabled={loading}
-            ref={ref}
-            {...props}
-          >
-            <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-              {loading && <Loader2 className="h-4 w-4" />}
-              {!loading && iconLeft && <span>{iconLeft}</span>}
-              {children}
-              {!loading && iconRight && <span>{iconRight}</span>}
-            </span>
-          </button>
-        </div>
       );
     }
 
@@ -1758,60 +1652,20 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
       );
     }
 
+    // Every look not handled above is the animated border's default.
     return (
-      <div className="relative isolate inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden bg-muted transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-primary shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
-        {/* Conic Spinning Beam layer that spins evenly over the 2px border frame */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350%] aspect-square bg-[conic-gradient(from_0deg,transparent_65%,var(--primary,#3b82f6)_88%,var(--primary,#3b82f6)_100%)] group-hover:opacity-0 animate-[spin_3s_linear_infinite] opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-        {/* Single Unified Liquid Fill Wave Layer (matches liquid-fill variant) */}
-        <span className="pointer-events-none absolute inset-0 z-10 translate-y-full rounded-t-full bg-primary transition-transform duration-700 ease-out group-hover:translate-y-0" />
-
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative w-full h-full overflow-hidden rounded-full keep-rounded bg-card text-foreground border-0 shadow-none",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="relative z-20 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && (
-              <span className="flex items-center justify-center">{iconLeft}</span>
-            )}
-            {children}
-            {!loading && iconRight && (
-              <span className="flex items-center justify-center">
-                {iconRight}
-              </span>
-            )}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      </div>
+      <AnimatedBorderButtonBase
+        ref={ref}
+        className={className}
+        size={size}
+        loading={loading}
+        onClick={onClick}
+        iconLeft={iconLeft}
+        iconRight={iconRight}
+        {...props}
+      >
+        {children}
+      </AnimatedBorderButtonBase>
     );
   },
 );
@@ -1846,6 +1700,15 @@ const ICON_EFFECTS: Partial<Record<ButtonVariant, IconButtonEffect>> = {
   "icon-spin": "spin",
 };
 
+const BORDER_EFFECTS: Partial<Record<ButtonVariant, AnimatedBorderButtonEffect>> = {
+  "spin-border": "spin-border",
+  "border-beam": "border-beam",
+  "border-chase": "border-chase",
+  "laser-border": "laser-border",
+  "border-expand": "border-expand",
+  "radar-ping": "radar-ping",
+};
+
 /** What a routed variant gets: the button props without the ones only `variant` or `shards-control` read. */
 function routedProps(props: ButtonProps) {
   const {
@@ -1858,6 +1721,8 @@ function routedProps(props: ButtonProps) {
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const slide = props.variant && SLIDE_EFFECTS[props.variant];
   if (slide) return <SlideButton ref={ref} effect={slide} {...routedProps(props)} />;
+  const border = props.variant && BORDER_EFFECTS[props.variant];
+  if (border) return <AnimatedBorderButton ref={ref} effect={border} {...routedProps(props)} />;
   const icon = props.variant && ICON_EFFECTS[props.variant];
   if (icon) return <IconButton ref={ref} effect={icon} {...routedProps(props)} />;
 

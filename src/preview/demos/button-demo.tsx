@@ -3,6 +3,7 @@
 import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button";
 import SlideButton from "@/components/custom/blocks/SlideButtonBlock";
 import IconButton from "@/components/custom/blocks/IconButtonBlock";
+import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock";
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 import {
   AppleIcon,
@@ -115,7 +116,7 @@ export default function ButtonDemo({
   layout = "basic",
   color = "primary",
 }: {
-  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass" | "slide-button" | "icon-button";
+  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass" | "slide-button" | "icon-button" | "animated-border";
   color?: string;
 }) {
   const themeStyle = getButtonThemeStyle(color);
@@ -328,6 +329,31 @@ export default function ButtonDemo({
             <IconButton effect="spin" iconLeft={<SettingsIcon animated={false} />}>
               Icon Spin
             </IconButton>
+          </div>
+        </Stage>
+      )}
+
+      {layout === "animated-border" && (
+        <Stage className="max-w-3xl">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <AnimatedBorderButton effect="spin-border" iconRight={<ArrowRightIcon />}>
+              Spinning Border
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="border-beam" iconRight={<DownloadIcon />}>
+              Border Beam
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="border-chase" iconRight={<ArrowRightIcon />}>
+              Border Chase
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="laser-border" iconRight={<ArrowRightIcon />}>
+              Laser Border
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="border-expand" iconRight={<CheckIcon />}>
+              Border Expand
+            </AnimatedBorderButton>
+            <AnimatedBorderButton effect="radar-ping" iconRight={<DownloadIcon />}>
+              Radar Ping
+            </AnimatedBorderButton>
           </div>
         </Stage>
       )}

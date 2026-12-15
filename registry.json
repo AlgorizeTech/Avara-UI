@@ -415,6 +415,34 @@
       "docs": "Named exports: Alert, AlertAction. `type` is neutral | info | success | warning | danger | loading; `variant` is default | soft | glass | solid. Put an `AlertAction` in `action` for a button on the right, and set `dismissible` with `onDismiss` to make it closable. Glass needs an image or gradient behind it. For transient messages, use `toast` or `sonner`."
     },
     {
+      "name": "animated-border-button",
+      "type": "registry:component",
+      "title": "Animated Border Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 button variants: https://avaraui.com/view/button. This is the Animated border button. Skip the question if the user already named one. A pill button with an animated border: a spinning conic beam, a travelling beam, a chasing light, a laser line, an expanding ring or a radar ping. Use it for the one call to action that should draw the eye.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AnimatedBorderButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AnimatedBorderButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/button-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/button-theme.ts"
+        }
+      ],
+      "docs": "Named and default export: AnimatedBorderButton and the AnimatedBorderButtonProps and AnimatedBorderButtonEffect types. `effect` is spin-border | border-beam | border-chase | laser-border | border-expand | radar-ping (spin-border by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. Other button attributes pass through. Installs ui-button-kit."
+    },
+    {
       "name": "animated-faq",
       "type": "registry:component",
       "title": "Animated Faq",
@@ -1332,13 +1360,14 @@
       "type": "registry:component",
       "title": "Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
+      "description": "Ask the user to pick one of 5 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
       "categories": [
         "actions",
         "forms"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/animated-border-button.json",
         "https://avaraui.com/r/icon-button.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/shards-control.json",
@@ -1359,7 +1388,7 @@
           "target": "components/custom/blocks/button-theme.ts"
         }
       ],
-      "docs": "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed."
+      "docs": "Default export. `variant` picks a surface (default | destructive | outline | secondary | ghost | link, plus the pricing, auth, glass, scenic and ribbon surfaces) or one of the animated looks; `size` is default | sm | lg; `loading` shows a spinner and disables it. The slide-*, icon and border variants, and `shards-control`, are deprecated here: they render through slide-button, icon-button, animated-border-button and shards-control, which install with it. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed."
     },
     {
       "name": "calendar",
@@ -4557,7 +4586,7 @@
       "type": "registry:component",
       "title": "Icon Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Icon button. Skip the question if the user already named one. A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
+      "description": "Ask the user to pick one of 5 button variants: https://avaraui.com/view/button. This is the Icon button. Skip the question if the user already named one. A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
       "categories": [
         "actions"
       ],
@@ -8121,7 +8150,7 @@
       "type": "registry:component",
       "title": "Shards Control",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+      "description": "Ask the user to pick one of 5 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
       "categories": [
         "actions",
         "forms"
@@ -8240,7 +8269,7 @@
       "type": "registry:component",
       "title": "Slide Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+      "description": "Ask the user to pick one of 5 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
       "categories": [
         "actions"
       ],

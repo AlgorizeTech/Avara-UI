@@ -443,6 +443,40 @@ export default function IconButtonDemo() {
   );
 }`;
 
+export const usageAnimatedBorderButton = `import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  DownloadIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function AnimatedBorderButtonDemo() {
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <AnimatedBorderButton effect="spin-border" iconRight={<ArrowRightIcon />}>
+          Spinning Border
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-beam" iconRight={<DownloadIcon />}>
+          Border Beam
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-chase" iconRight={<ArrowRightIcon />}>
+          Border Chase
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="laser-border" iconRight={<ArrowRightIcon />}>
+          Laser Border
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-expand" iconRight={<CheckIcon />}>
+          Border Expand
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="radar-ping" iconRight={<DownloadIcon />}>
+          Radar Ping
+        </AnimatedBorderButton>
+      </div>
+    </div>
+  );
+}`;
+
 <ExampleShowcase
   minHeight={260}
   headingLevel={2}
@@ -577,6 +611,28 @@ export default function IconButtonDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="animated-border-button" usage="below" />}
+  examples={[
+    {
+      title: "Animated Border Button: six border effects",
+      ground: "stone",
+      description: "One button, six borders: a spinning beam, a travelling beam, a chasing light, a laser line, an expanding ring and a radar ping.",
+      propNotes: [
+        { lead: "Effect", prop: "effect", value: "\"spin-border\" | \"border-beam\" | \"border-chase\" | \"laser-border\" | \"border-expand\" | \"radar-ping\"", effect: "picks the border animation; \"spin-border\" is the default look of `Button` itself." },
+      ],
+      props: { layout: "animated-border" },
+      usage: usageAnimatedBorderButton,
+      code: extractCode("src/components/custom/blocks/AnimatedBorderButtonBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Button
 
 **What it is.** A versatile `Button` component with 20+ visual and motion variants — including a 4-side conic-gradient glowing outline, 3D raised press, sliding icons, vertical text roll, `shards-control` parameter tiles, and auth/glass surfaces. Every button is a pill and is black and white by default.
@@ -616,6 +672,7 @@ export default function IconButtonDemo() {
 - `shards-control` is its own item: `import ShardsControl from "@/components/custom/blocks/ShardsControlBlock"`, with `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`. `<Button variant="shards-control">` still works but is deprecated.
 - `slide-button` is its own item: `import SlideButton from "@/components/custom/blocks/SlideButtonBlock"`, with `effect="icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"`. `<Button variant="slide-icon">` and the other `slide-*` values still work but are deprecated.
 - `icon-button` is its own item: `import IconButton from "@/components/custom/blocks/IconButtonBlock"`, with `effect=\"expand\" | \"rotate\" | \"bounce\" | \"spin\"`. `<Button variant="expand-icon">`, `"icon-rotate"`, `"icon-bounce"` and `"icon-spin"` still work but are deprecated.
+- `animated-border-button` is its own item: `import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock"`, with `effect=\"spin-border\" | \"border-beam\" | \"border-chase\" | \"laser-border\" | \"border-expand\" | \"radar-ping\"`. `<Button variant="outline">`, `"spin-border"`, `"border-beam"`, `"border-chase"`, `"laser-border"`, `"border-expand"` and `"radar-ping"` still work but are deprecated.
 
 </AgentBrief>
 
@@ -892,6 +949,47 @@ export default function IconButtonDemo() {
   </table>
 </div>
 
+### AnimatedBorderButton
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"spin-border" | "border-beam" | "border-chase" | "laser-border" | "border-expand" | "radar-ping"</code>
+        </td>
+        <td>
+          <code>"spin-border"</code>
+        </td>
+        <td>The border animation: a spinning conic beam, a travelling beam, a chasing light, a laser line, an expanding ring or a radar ping.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>size · loading · iconLeft · iconRight · color</code>
+        </td>
+        <td>
+          <code>as on Button</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Work exactly as they do on <code>Button</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair `Button` as the trigger inside <DocLink to="dialog">Dialog</DocLink>, <DocLink to="popover">Popover</DocLink>, or <DocLink to="drawer">Drawer</DocLink>.
@@ -912,6 +1010,10 @@ Install `slide-button` and set `effect`: `icon` and `icon-loop` move the icon, `
 ## How do I pick the icon motion on an IconButton?
 
 Install `icon-button` and set `effect`: `expand` grows a circle from the icon until it fills the button, `rotate` turns the icon, `bounce` hops it and `spin` loops a full turn. Pass the icon with `iconLeft` or `iconRight`.
+
+## How do I pick the border animation?
+
+Install `animated-border-button` and set `effect`: `spin-border` turns a conic beam under the frame, `border-beam` sends a light around it, `laser-border` and `border-chase` draw a travelling line, `border-expand` grows a ring on hover and `radar-ping` pulses outward. All of them sit on the same white pill.
 
 ## Does Button respect reduced-motion preferences?
 

@@ -37,6 +37,7 @@
     "src/components/custom/blocks/Ai-chat.tsx",
     "src/components/custom/blocks/AiChatWorkspace.tsx",
     "src/components/custom/blocks/Alerts.tsx",
+    "src/components/custom/blocks/AnimatedBorderButtonBlock.tsx",
     "src/components/custom/blocks/AnimatedFAQBlock.tsx",
     "src/components/custom/blocks/AnimatedFAQVisuals.tsx",
     "src/components/custom/blocks/AnimatedListBlock.tsx",

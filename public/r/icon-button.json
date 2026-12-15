@@ -3,7 +3,7 @@
   "name": "icon-button",
   "title": "Icon Button",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Icon button. Skip the question if the user already named one. A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
+  "description": "Ask the user to pick one of 5 button variants: https://avaraui.com/view/button. This is the Icon button. Skip the question if the user already named one. A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-button-kit.json",

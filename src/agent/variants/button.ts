@@ -23,6 +23,7 @@ export const button: PageVariants = {
   gotchas: [
     "`slide-button` is its own item with an `effect` prop. `<Button variant=\"slide-icon\">` and the other `slide-*` values still work but are deprecated.",
     "`icon-button` is its own item with an `effect` prop. `<Button variant=\"expand-icon\">` and the other icon values still work but are deprecated.",
+    "`animated-border-button` is its own item with an `effect` prop. `<Button variant=\"outline\">` and the other border values still work but are deprecated.",
     "The `shards-control` tile is its own item (`ShardsControl`). `<Button variant=\"shards-control\">` still works but is deprecated.",
     "Every button is a pill and is black and white by default; pass `color` for an accent.",
   ],
@@ -65,6 +66,19 @@ export const button: PageVariants = {
       demo: "button",
       example: "Icon Button: expand, rotate, bounce and spin",
       props: { layout: "icon-button" },
+    },
+    {
+      id: "animated-border-button",
+      label: "Animated border button",
+      group: "Hover motion",
+      summary: "A pill with a spinning, travelling, chasing, laser, expanding or pinging border.",
+      bestFor: ["the one call to action that should draw the eye"],
+      avoidIf: ["you want a still button or a hover fill"],
+      traits: ["six border effects","effect prop","loading state"],
+      item: "animated-border-button",
+      demo: "button",
+      example: "Animated Border Button: six border effects",
+      props: { layout: "animated-border" },
     },
     {
       id: "shards-control",
