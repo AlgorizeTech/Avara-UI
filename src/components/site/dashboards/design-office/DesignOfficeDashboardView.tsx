@@ -16,6 +16,7 @@ import { AverageSalesSection } from "./sections/AverageSalesSection";
 import { RecentActivitySection } from "./sections/RecentActivitySection";
 import { TopProductsSection } from "./sections/TopProductsSection";
 import { TotalVisitorSection } from "./sections/TotalVisitorSection";
+import { ProductsPageView } from "./pages/ProductsPageView";
 
 function DesignOfficeDashboardPreview() {
   const [activeNav, setActiveNav] = useState("dashboard");
@@ -64,32 +65,41 @@ function DesignOfficeDashboardPreview() {
         />
 
         <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5 [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8] hover:[&::-webkit-scrollbar-thumb]:bg-[#a1a1aa]">
-          {/* 4-Column KPI Summary Row */}
-          <KpiCardsSection
-            periodMultiplier={periodMultiplier * channelMultiplier}
-            searchQuery={searchQuery}
-          />
+          {activeNav === "product" ? (
+            <ProductsPageView
+              searchQuery={searchQuery}
+              periodMultiplier={periodMultiplier * channelMultiplier}
+            />
+          ) : (
+            <>
+              {/* 4-Column KPI Summary Row */}
+              <KpiCardsSection
+                periodMultiplier={periodMultiplier * channelMultiplier}
+                searchQuery={searchQuery}
+              />
 
-          {/* Lower Asymmetric Grid */}
-          <div className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12">
-            {/* Left Column: Channel Performance + Recent Activity */}
-            <div className="flex flex-col gap-3.5 @3xl:col-span-4">
-              <ChannelPerformanceSection selectedChannel={selectedChannel} />
-              <RecentActivitySection searchQuery={searchQuery} />
-            </div>
+              {/* Lower Asymmetric Grid */}
+              <div className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12">
+                {/* Left Column: Channel Performance + Recent Activity */}
+                <div className="flex flex-col gap-3.5 @3xl:col-span-4">
+                  <ChannelPerformanceSection selectedChannel={selectedChannel} />
+                  <RecentActivitySection searchQuery={searchQuery} />
+                </div>
 
-            {/* Right Column: Average Sales + Top 3 Product / Total Visitor */}
-            <div className="flex flex-col gap-3.5 @3xl:col-span-8">
-              <AverageSalesSection channelMultiplier={channelMultiplier} />
-              <div className="grid grid-cols-1 gap-3.5 @xl:grid-cols-2">
-                <TopProductsSection channelMultiplier={channelMultiplier} />
-                <TotalVisitorSection
-                  channelMultiplier={channelMultiplier}
-                  selectedChannel={selectedChannel}
-                />
+                {/* Right Column: Average Sales + Top 3 Product / Total Visitor */}
+                <div className="flex flex-col gap-3.5 @3xl:col-span-8">
+                  <AverageSalesSection channelMultiplier={channelMultiplier} />
+                  <div className="grid grid-cols-1 gap-3.5 @xl:grid-cols-2">
+                    <TopProductsSection channelMultiplier={channelMultiplier} />
+                    <TotalVisitorSection
+                      channelMultiplier={channelMultiplier}
+                      selectedChannel={selectedChannel}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
+            </>
+          )}
         </main>
       </div>
     </div>

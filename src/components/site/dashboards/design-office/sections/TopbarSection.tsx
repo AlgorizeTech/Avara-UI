@@ -124,9 +124,12 @@ export function TopbarSection({
   };
 
   return (
-    <header className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#f0f0f3] bg-white px-4 py-3 @md:px-5">
+    <header
+      ref={controlsRef}
+      className="relative z-20 flex items-center justify-between gap-1.5 border-b border-[#f0f0f3] bg-white px-3 py-2.5 @sm:gap-2 @md:px-5 @md:py-3"
+    >
       {/* Left: Mobile Menu + Search */}
-      <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <div className="flex min-w-0 flex-1 items-center gap-1.5 @sm:gap-2.5">
         <button
           type="button"
           onClick={onOpenMobileMenu}
@@ -136,7 +139,7 @@ export function TopbarSection({
           <Menu className="size-4" />
         </button>
 
-        <div className="relative w-full max-w-[210px]">
+        <div className="relative min-w-[72px] w-full max-w-[210px]">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-[#9ca3af]" />
           <input
             type="text"
@@ -159,17 +162,20 @@ export function TopbarSection({
       </div>
 
       {/* Right: Team Avatars + Period + Filter + Bell + Export */}
-      <div ref={controlsRef} className="relative flex flex-wrap items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5 @md:gap-2">
         {/* Overlapping Avatars + Invite */}
-        <div className="relative hidden items-center @md:flex">
+        <div className="flex items-center">
           <div className="flex -space-x-2">
-            {team.slice(0, 5).map((member, idx) => (
+            {team.slice(0, 4).map((member, idx) => (
               <img
                 key={`${member.name}-${idx}`}
                 src={member.src}
                 alt={member.name}
                 title={member.name}
-                className="size-6 rounded-full object-cover ring-2 ring-white"
+                className={cn(
+                  "size-6 rounded-full object-cover ring-2 ring-white",
+                  idx >= 2 && "hidden @sm:block",
+                )}
               />
             ))}
           </div>
@@ -192,7 +198,7 @@ export function TopbarSection({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -4, scale: 0.98 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute right-0 top-9 z-30 w-[284px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_14px_34px_-10px_rgba(16,24,40,0.16)]"
+                className="absolute left-2 right-2 top-12 z-30 mx-auto max-w-[300px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_14px_34px_-10px_rgba(16,24,40,0.16)] @md:left-auto @md:right-5 @md:mx-0 @md:w-[284px]"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-3.5 py-2.5">
@@ -372,221 +378,228 @@ export function TopbarSection({
           </AnimatePresence>
         </div>
 
-        {/* Period Dropdown */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "period" ? null : "period"))
-            }
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11px] font-medium text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
-          >
-            <Calendar className="size-3 text-[#71717a]" />
-            <span>{currentPeriod.label}</span>
-            <ChevronDown className="size-3 text-[#71717a]" />
-          </button>
+        <div className="flex items-center gap-1.5 @md:gap-2">
+          {/* Period Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() =>
+                setOpenMenu((prev) => (prev === "period" ? null : "period"))
+              }
+              aria-label={`Period: ${currentPeriod.label}`}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] @sm:gap-1.5 @sm:px-2.5 @sm:text-[11px] cursor-pointer"
+            >
+              <Calendar className="size-3 text-[#71717a]" />
+              <span className="hidden @md:inline">{currentPeriod.label}</span>
+              <ChevronDown className="size-3 text-[#71717a]" />
+            </button>
 
-          {openMenu === "period" && (
-            <div className="absolute right-0 top-9 z-30 w-40 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
-              {data.topbar.periods.map((period) => {
-                const active = period.id === currentPeriod.id;
-                return (
-                  <button
-                    key={period.id}
-                    type="button"
-                    onClick={() => {
-                      onPeriodChange(period.id);
-                      setOpenMenu(null);
-                    }}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] cursor-pointer",
-                      active
-                        ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                        : "text-[#52525b] hover:bg-[#fafafa]",
-                    )}
-                  >
-                    <span>{period.label}</span>
-                    {active && <Check className="size-3 text-[#111827]" />}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Filter Button */}
-        <div className="relative hidden @sm:inline-flex">
-          <button
-            type="button"
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "filter" ? null : "filter"))
-            }
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11px] font-medium text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
-          >
-            <SlidersHorizontal className="size-3 text-[#71717a]" />
-            <span>{data.topbar.filterLabel}</span>
-          </button>
-
-          {openMenu === "filter" && (
-            <div className="absolute right-0 top-9 z-30 w-40 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
-              {data.topbar.channelFilters.map((ch) => {
-                const active = ch === selectedChannel;
-                return (
-                  <button
-                    key={ch}
-                    type="button"
-                    onClick={() => {
-                      onChannelChange(ch);
-                      setOpenMenu(null);
-                    }}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] cursor-pointer",
-                      active
-                        ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                        : "text-[#52525b] hover:bg-[#fafafa]",
-                    )}
-                  >
-                    <span>{ch}</span>
-                    {active && <Check className="size-3 text-[#111827]" />}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Notification Bell */}
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() =>
-              setOpenMenu((prev) =>
-                prev === "notifications" ? null : "notifications",
-              )
-            }
-            aria-label="Notifications"
-            className="relative flex size-8 items-center justify-center rounded-lg border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
-          >
-            <Bell className="size-3.5" />
-            {unreadCount > 0 && (
-              <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#ef4444]" />
+            {openMenu === "period" && (
+              <div className="absolute right-0 top-9 z-30 w-40 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                {data.topbar.periods.map((period) => {
+                  const active = period.id === currentPeriod.id;
+                  return (
+                    <button
+                      key={period.id}
+                      type="button"
+                      onClick={() => {
+                        onPeriodChange(period.id);
+                        setOpenMenu(null);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] cursor-pointer",
+                        active
+                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
+                          : "text-[#52525b] hover:bg-[#fafafa]",
+                      )}
+                    >
+                      <span>{period.label}</span>
+                      {active && <Check className="size-3 text-[#111827]" />}
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </button>
+          </div>
 
-          <AnimatePresence>
-            {openMenu === "notifications" && (
-              <motion.div
-                initial={{ opacity: 0, y: -6, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -4, scale: 0.98 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute right-0 top-10 z-30 w-[310px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_14px_34px_-10px_rgba(16,24,40,0.16)]"
-              >
-                {/* Header */}
-                <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-3.5 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[12px] font-semibold text-[#111827]">
-                      {data.topbar.notificationsTitle}
-                    </span>
-                    {unreadCount > 0 && (
-                      <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#18181b] px-1.5 text-[9.5px] font-semibold leading-none tabular-nums text-white">
-                        {unreadCount}
+          {/* Filter Button */}
+          <div className="relative inline-flex">
+            <button
+              type="button"
+              onClick={() =>
+                setOpenMenu((prev) => (prev === "filter" ? null : "filter"))
+              }
+              aria-label={data.topbar.filterLabel}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] @sm:gap-1.5 @sm:px-2.5 @sm:text-[11px] cursor-pointer"
+            >
+              <SlidersHorizontal className="size-3 text-[#71717a]" />
+              <span className="hidden @md:inline">{data.topbar.filterLabel}</span>
+            </button>
+
+            {openMenu === "filter" && (
+              <div className="absolute right-0 top-9 z-30 w-40 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                {data.topbar.channelFilters.map((ch) => {
+                  const active = ch === selectedChannel;
+                  return (
+                    <button
+                      key={ch}
+                      type="button"
+                      onClick={() => {
+                        onChannelChange(ch);
+                        setOpenMenu(null);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] cursor-pointer",
+                        active
+                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
+                          : "text-[#52525b] hover:bg-[#fafafa]",
+                      )}
+                    >
+                      <span>{ch}</span>
+                      {active && <Check className="size-3 text-[#111827]" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Notification Bell */}
+          <div>
+            <button
+              type="button"
+              onClick={() =>
+                setOpenMenu((prev) =>
+                  prev === "notifications" ? null : "notifications",
+                )
+              }
+              aria-label="Notifications"
+              className="relative flex size-8 items-center justify-center rounded-lg border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+            >
+              <Bell className="size-3.5" />
+              {unreadCount > 0 && (
+                <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#ef4444]" />
+              )}
+            </button>
+
+            <AnimatePresence>
+              {openMenu === "notifications" && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-2 right-2 top-12 z-30 mx-auto max-w-[310px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_14px_34px_-10px_rgba(16,24,40,0.16)] @md:left-auto @md:right-5 @md:mx-0 @md:w-[310px]"
+                >
+                  {/* Header */}
+                  <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-3.5 py-2.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[12px] font-semibold text-[#111827]">
+                        {data.topbar.notificationsTitle}
+                      </span>
+                      {unreadCount > 0 && (
+                        <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#18181b] px-1.5 text-[9.5px] font-semibold leading-none tabular-nums text-white">
+                          {unreadCount}
+                        </span>
+                      )}
+                    </div>
+                    {unreadCount > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const all: Record<string, boolean> = {};
+                          data.topbar.notifications.forEach((n) => {
+                            all[n.id] = true;
+                          });
+                          setReadIds(all);
+                        }}
+                        className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#52525b] hover:text-[#111827] cursor-pointer"
+                      >
+                        <CheckCheck className="size-3" />
+                        <span>{data.topbar.markReadLabel}</span>
+                      </button>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#16a34a]">
+                        <CheckCheck className="size-3" />
+                        <span>{data.topbar.markedAllLabel}</span>
                       </span>
                     )}
                   </div>
-                  {unreadCount > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const all: Record<string, boolean> = {};
-                        data.topbar.notifications.forEach((n) => {
-                          all[n.id] = true;
-                        });
-                        setReadIds(all);
-                      }}
-                      className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#52525b] hover:text-[#111827] cursor-pointer"
-                    >
-                      <CheckCheck className="size-3" />
-                      <span>{data.topbar.markReadLabel}</span>
-                    </button>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#16a34a]">
-                      <CheckCheck className="size-3" />
-                      <span>{data.topbar.markedAllLabel}</span>
-                    </span>
-                  )}
-                </div>
 
-                {/* Items */}
-                <ul className="divide-y divide-[#f4f4f5] p-1.5">
-                  {data.topbar.notifications.map((n) => {
-                    const isRead = Boolean(readIds[n.id]);
-                    const meta = NOTIF_META[n.type] ?? NOTIF_META.order;
-                    const NotifIcon = meta.icon;
-                    return (
-                      <li key={n.id}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setReadIds((prev) => ({ ...prev, [n.id]: true }))
-                          }
-                          className={cn(
-                            "flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#fafafa] cursor-pointer",
-                            !isRead && "bg-[#fbfbfd]",
-                          )}
-                        >
-                          <span
+                  {/* Items */}
+                  <ul className="divide-y divide-[#f4f4f5] p-1.5">
+                    {data.topbar.notifications.map((n) => {
+                      const isRead = Boolean(readIds[n.id]);
+                      const meta = NOTIF_META[n.type] ?? NOTIF_META.order;
+                      const NotifIcon = meta.icon;
+                      return (
+                        <li key={n.id}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setReadIds((prev) => ({ ...prev, [n.id]: true }))
+                            }
                             className={cn(
-                              "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg",
-                              meta.bg,
-                              meta.fg,
+                              "flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#fafafa] cursor-pointer",
+                              !isRead && "bg-[#fbfbfd]",
                             )}
                           >
-                            <NotifIcon className="size-3.5" />
-                          </span>
+                            <span
+                              className={cn(
+                                "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg",
+                                meta.bg,
+                                meta.fg,
+                              )}
+                            >
+                              <NotifIcon className="size-3.5" />
+                            </span>
 
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-2">
-                              <p
-                                className={cn(
-                                  "text-[11.5px] leading-snug text-[#111827]",
-                                  !isRead ? "font-semibold" : "font-medium",
-                                )}
-                              >
-                                {n.title}
-                              </p>
-                              <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
-                                <span className="text-[9.5px] text-[#9ca3af] tabular-nums">
-                                  {n.time}
-                                </span>
-                                {!isRead && (
-                                  <span className="size-1.5 rounded-full bg-[#3b82f6]" />
-                                )}
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-start justify-between gap-2">
+                                <p
+                                  className={cn(
+                                    "text-[11.5px] leading-snug text-[#111827]",
+                                    !isRead ? "font-semibold" : "font-medium",
+                                  )}
+                                >
+                                  {n.title}
+                                </p>
+                                <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                                  <span className="text-[9.5px] text-[#9ca3af] tabular-nums">
+                                    {n.time}
+                                  </span>
+                                  {!isRead && (
+                                    <span className="size-1.5 rounded-full bg-[#3b82f6]" />
+                                  )}
+                                </div>
                               </div>
+                              <p className="mt-0.5 text-[10.5px] text-[#71717a]">
+                                {n.detail}
+                              </p>
                             </div>
-                            <p className="mt-0.5 text-[10.5px] text-[#71717a]">
-                              {n.detail}
-                            </p>
-                          </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
-        {/* Export Button */}
-        <button
-          type="button"
-          onClick={handleExport}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
-        >
-          <Upload className="size-3" />
-          <span>{exported ? data.topbar.exportedLabel : data.topbar.exportLabel}</span>
-        </button>
+          {/* Export Button */}
+          <button
+            type="button"
+            onClick={handleExport}
+            aria-label={data.topbar.exportLabel}
+            className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#18181b] px-2.5 text-[10.5px] font-medium text-white hover:bg-[#27272a] @md:gap-1.5 @md:px-3 @md:text-[11px] cursor-pointer"
+          >
+            <Upload className="size-3" />
+            <span className="hidden @md:inline">
+              {exported ? data.topbar.exportedLabel : data.topbar.exportLabel}
+            </span>
+          </button>
+        </div>
       </div>
     </header>
   );

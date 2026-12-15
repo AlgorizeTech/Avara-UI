@@ -324,5 +324,203 @@
         ]
       }
     ]
+  },
+  "productsPage": {
+    "title": "Products",
+    "subtitle": "Manage inventory, pricing, stock health, and top-performing SKUs.",
+    "addLabel": "Add Product",
+    "categories": ["All", "Outerwear", "Footwear", "Apparel", "Accessories"],
+    "statuses": ["All Status", "In Stock", "Low Stock", "Out of Stock"],
+    "sortOptions": [
+      { "id": "featured", "label": "Featured" },
+      { "id": "price-desc", "label": "Price: High to Low" },
+      { "id": "price-asc", "label": "Price: Low to High" },
+      { "id": "sales-desc", "label": "Best Selling" }
+    ],
+    "kpis": [
+      {
+        "id": "prod-total",
+        "title": "TOTAL PRODUCTS",
+        "icon": "box",
+        "value": 148,
+        "delta": "8.4%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "prod-instock",
+        "title": "IN STOCK",
+        "icon": "check",
+        "value": 124,
+        "delta": "4.2%",
+        "trend": "up",
+        "note": "83.7% available"
+      },
+      {
+        "id": "prod-low",
+        "title": "LOW STOCK",
+        "icon": "alert",
+        "value": 16,
+        "delta": "2.1%",
+        "trend": "down",
+        "note": "Needs restock"
+      },
+      {
+        "id": "prod-value",
+        "title": "INVENTORY VALUE",
+        "icon": "dollar",
+        "value": 64820,
+        "prefix": "$",
+        "delta": "6.5%",
+        "trend": "up",
+        "note": "Active catalog"
+      }
+    ],
+    "items": [
+      {
+        "id": "PRD-101",
+        "sku": "DO-JKT-01",
+        "name": "Meridian Wool Overcoat",
+        "category": "Outerwear",
+        "price": 320,
+        "stock": 42,
+        "sales": 184,
+        "status": "In Stock",
+        "rating": 4.9,
+        "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-102",
+        "sku": "DO-JKT-02",
+        "name": "Obsidian Field Jacket",
+        "category": "Outerwear",
+        "price": 280,
+        "stock": 9,
+        "sales": 156,
+        "status": "Low Stock",
+        "rating": 4.8,
+        "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-103",
+        "sku": "DO-FTW-01",
+        "name": "Aero Runner Low",
+        "category": "Footwear",
+        "price": 195,
+        "stock": 64,
+        "sales": 240,
+        "status": "In Stock",
+        "rating": 4.9,
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-104",
+        "sku": "DO-APL-01",
+        "name": "Heavyweight Studio Tee",
+        "category": "Apparel",
+        "price": 68,
+        "stock": 118,
+        "sales": 312,
+        "status": "In Stock",
+        "rating": 4.7,
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-105",
+        "sku": "DO-ACC-01",
+        "name": "Monolith Leather Tote",
+        "category": "Accessories",
+        "price": 240,
+        "stock": 0,
+        "sales": 98,
+        "status": "Out of Stock",
+        "rating": 4.8,
+        "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-106",
+        "sku": "DO-FTW-02",
+        "name": "Minimalist Court Sneaker",
+        "category": "Footwear",
+        "price": 175,
+        "stock": 31,
+        "sales": 192,
+        "status": "In Stock",
+        "rating": 4.6,
+        "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-107",
+        "sku": "DO-APL-02",
+        "name": "Boxy Loopback Hoodie",
+        "category": "Apparel",
+        "price": 135,
+        "stock": 7,
+        "sales": 215,
+        "status": "Low Stock",
+        "rating": 4.9,
+        "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-108",
+        "sku": "DO-ACC-02",
+        "name": "Chrono Matte Watch",
+        "category": "Accessories",
+        "price": 290,
+        "stock": 19,
+        "sales": 88,
+        "status": "In Stock",
+        "rating": 4.8,
+        "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-109",
+        "sku": "DO-JKT-03",
+        "name": "Technical Shell Parka",
+        "category": "Outerwear",
+        "price": 345,
+        "stock": 22,
+        "sales": 127,
+        "status": "In Stock",
+        "rating": 4.7,
+        "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-110",
+        "sku": "DO-APL-03",
+        "name": "Pleated Tailored Trouser",
+        "category": "Apparel",
+        "price": 160,
+        "stock": 44,
+        "sales": 141,
+        "status": "In Stock",
+        "rating": 4.6,
+        "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-111",
+        "sku": "DO-FTW-03",
+        "name": "Suede Chelsea Boot",
+        "category": "Footwear",
+        "price": 265,
+        "stock": 6,
+        "sales": 79,
+        "status": "Low Stock",
+        "rating": 4.8,
+        "image": "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=160&q=80"
+      },
+      {
+        "id": "PRD-112",
+        "sku": "DO-ACC-03",
+        "name": "Polarized Studio Frames",
+        "category": "Accessories",
+        "price": 145,
+        "stock": 0,
+        "sales": 112,
+        "status": "Out of Stock",
+        "rating": 4.5,
+        "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=160&q=80"
+      }
+    ]
   }
 }
