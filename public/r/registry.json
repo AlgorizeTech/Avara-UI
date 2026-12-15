@@ -1332,7 +1332,7 @@
       "type": "registry:component",
       "title": "Button",
       "author": "AlgorizeTech",
-      "description": "A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
+      "description": "Ask the user to pick one of 2 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
       "categories": [
         "actions",
         "forms"
@@ -1340,6 +1340,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/icons.json",
+        "https://avaraui.com/r/shards-control.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -1353,11 +1354,6 @@
           "path": "src/components/custom/blocks/button-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/button-theme.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
       "docs": "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed."
@@ -8088,6 +8084,40 @@
         }
       ],
       "docs": "Named exports: SeriesChart and the SeriesChartProps, ChartSeries and ChartColor types. Pass `labels` and `series` ({ label, values[] }, one value per label, the first series on top). `color` is the accent, `height` defaults to 240, `showGrid`, `valuePrefix`, `valueSuffix`, `title` and `caption` are optional. It draws its own card."
+    },
+    {
+      "name": "shards-control",
+      "type": "registry:component",
+      "title": "Shards Control",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ShardsControlBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ShardsControlBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/button-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/button-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: ShardsControl and the ShardsControlProps, ShardsEffect and ShardsEffectMode types. `controlType` is color | select | slider | toggle (select by default); `label` names the tile; `value` and `options` feed the select, `min`, `max` and `step` the slider, `checked` and `onCheckedChange` the toggle, `colorHex` and `onColorChange` the colour picker; `onValueChange` reports a select or slider change. `effect` is none | sparkle | orbit | beacon | shimmer, `effectMode` is once | continuous and `effectActive` says when a continuous effect runs. `color` sets the accent. Continuous effects stand still under reduced motion."
     },
     {
       "name": "sidebar",

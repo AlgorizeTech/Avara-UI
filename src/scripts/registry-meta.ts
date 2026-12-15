@@ -497,6 +497,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["actions", "forms"],
     docs: "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed.",
   },
+  "shards-control": {
+    description:
+      "A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+    categories: ["actions", "forms"],
+    docs: "Named and default export: ShardsControl and the ShardsControlProps, ShardsEffect and ShardsEffectMode types. `controlType` is color | select | slider | toggle (select by default); `label` names the tile; `value` and `options` feed the select, `min`, `max` and `step` the slider, `checked` and `onCheckedChange` the toggle, `colorHex` and `onColorChange` the colour picker; `onValueChange` reports a select or slider change. `effect` is none | sparkle | orbit | beacon | shimmer, `effectMode` is once | continuous and `effectActive` says when a continuous effect runs. `color` sets the accent. Continuous effects stand still under reduced motion.",
+  },
   card: {
     usageDependencies: ["product-card"],
     description:

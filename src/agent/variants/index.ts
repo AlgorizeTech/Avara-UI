@@ -35,6 +35,7 @@ import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
 import { actionButtons } from "./action-buttons";
+import { button } from "./button";
 import { cardStack } from "./card-stack";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./world-map";
@@ -130,6 +131,7 @@ export const pageVariants: PageVariants[] = [
   calendar,
   colorPicker,
   actionButtons,
+  button,
   cardStack,
   aiChat,
   dataMaps,
