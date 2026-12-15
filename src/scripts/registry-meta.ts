@@ -1482,6 +1482,24 @@ export const META: Record<string, ItemMeta> = {
     categories: ["overlays"],
     docs: "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes.",
   },
+  "ui-overlay": {
+    description:
+      "The well and focus classes, settle curve, controlled-state hook, bottom-sheet test and dismiss thresholds shared by overlay items such as the drawer. Installs with them; you rarely add it yourself.",
+    categories: ["overlays"],
+    docs: "Not used on its own: drawer imports it. Exports WELL, WELL_HOVER, FOCUS, SETTLE, SETTLE_CLASS, FOCUSABLE, DISMISS_DISTANCE, DISMISS_VELOCITY, isSheet, useControllable and useIsoLayoutEffect.",
+  },
+  "ui-pill-button": {
+    description:
+      "The rounded primary, soft or plain button used by overlay triggers and close buttons. Installs with the drawer; you rarely add it yourself.",
+    categories: ["overlays"],
+    docs: "Not used on its own: drawer imports it. Exports pillClass(variant) and the PillButtonProps type (variant is primary, soft or plain).",
+  },
+  "ui-pill-tabs": {
+    description:
+      "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer and the scroll area tabs; you rarely add it yourself.",
+    categories: ["navigation", "overlays"],
+    docs: "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs.",
+  },
   popover: {
     description:
       "A soft floating panel that blurs in from its trigger, with a sliding hover highlight, logo-ready rows and tabs. Use it for account menus, integration lists and small inboxes.",

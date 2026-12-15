@@ -3117,6 +3117,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pill-tabs.json",
         "utils"
       ],
       "files": [
@@ -3124,6 +3125,16 @@
           "path": "src/components/custom/blocks/Drawer.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/Drawer.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/components/custom/ui/pill-button.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pill-button.ts"
         },
         {
           "path": "src/lib/animate.ts",
@@ -10304,6 +10315,40 @@
         }
       ],
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
+    },
+    {
+      "name": "ui-pill-tabs",
+      "type": "registry:ui",
+      "title": "UI Pill Tabs",
+      "author": "AlgorizeTech",
+      "description": "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer and the scroll area tabs; you rarely add it yourself.",
+      "categories": [
+        "navigation",
+        "overlays"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/pill-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/pill-tabs.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs."
     },
     {
       "name": "ui-pin-board",
