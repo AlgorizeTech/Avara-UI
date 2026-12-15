@@ -1332,13 +1332,14 @@
       "type": "registry:component",
       "title": "Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
+      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Button. Skip the question if the user already named one. A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
       "categories": [
         "actions",
         "forms"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/icon-button.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/shards-control.json",
         "https://avaraui.com/r/slide-button.json",
@@ -4550,6 +4551,34 @@
         }
       ],
       "docs": "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Features 8-image progressive card stacking on hover, alternating physical card tilts, smooth modal zoom-in, responsive layout, and theme color accent."
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:component",
+      "title": "Icon Button",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Icon button. Skip the question if the user already named one. A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-button-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/IconButtonBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/IconButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/button-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/button-theme.ts"
+        }
+      ],
+      "docs": "Named and default export: IconButton and the IconButtonProps and IconButtonEffect types. `effect` is expand | rotate | bounce | spin (expand by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are the icon slots, and the icon is what moves. `color` sets the accent. Other button attributes pass through. Installs ui-button-kit."
     },
     {
       "name": "icons",
@@ -8092,7 +8121,7 @@
       "type": "registry:component",
       "title": "Shards Control",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Control tile. Skip the question if the user already named one. A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
       "categories": [
         "actions",
         "forms"
@@ -8211,7 +8240,7 @@
       "type": "registry:component",
       "title": "Slide Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+      "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
       "categories": [
         "actions"
       ],

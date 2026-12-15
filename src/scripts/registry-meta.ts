@@ -509,6 +509,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["actions"],
     docs: "Not used on its own. Exports Loader2, ButtonSize, RIPPLE_COLOR, BASE_PLAIN, BASE_CLIPPED, BASE_WIPE, buttonSizeClasses and useButtonRipples. The ripple keyframes are injected into document.head once, on mount.",
   },
+  "icon-button": {
+    description:
+      "A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
+    categories: ["actions"],
+    docs: "Named and default export: IconButton and the IconButtonProps and IconButtonEffect types. `effect` is expand | rotate | bounce | spin (expand by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are the icon slots, and the icon is what moves. `color` sets the accent. Other button attributes pass through. Installs ui-button-kit.",
+  },
   "slide-button": {
     description:
       "A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",

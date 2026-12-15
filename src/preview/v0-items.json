@@ -197,7 +197,8 @@
     "icon-only": "Button — Icon only",
     "social-login": "Button — Social login",
     "auth-glass-liquid-glass-scenic-ribbon-buttons": "Button — Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons",
-    "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles"
+    "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles",
+    "slide-button-icon-background-and-text": "Button — Slide Button: icon, background and text"
   },
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",

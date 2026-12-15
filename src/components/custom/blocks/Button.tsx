@@ -5,7 +5,6 @@ import React from "react";
 import { ArrowRightIcon } from "@/components/custom/ui/animated-icons";
 import {
   BASE_PLAIN,
-  BASE_WIPE,
   Loader2,
   RIPPLE_COLOR,
   buttonSizeClasses,
@@ -13,6 +12,7 @@ import {
   type ButtonSize,
 } from "@/components/custom/ui/button-kit";
 import { getButtonAccentStyle } from "./button-theme";
+import { IconButton, type IconButtonEffect } from "./IconButtonBlock";
 import { SlideButton, type SlideButtonEffect } from "./SlideButtonBlock";
 import { ShardsControl, type ShardsEffect, type ShardsEffectMode } from "./ShardsControlBlock";
 
@@ -247,8 +247,7 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const iconOnly = !children && Boolean(iconLeft || iconRight);
     const combinedStyle = style;
 
-    const baseClasses =
-      variant === "expand-icon" ? BASE_WIPE : BASE_PLAIN;
+    const baseClasses = BASE_PLAIN;
 
     const sizeClasses = buttonSizeClasses(iconOnly);
 
@@ -317,88 +316,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
                   {iconRight ?? <ArrowRightIcon animated={false} className="w-4 h-4 stroke-[2] transition-transform duration-200 group-hover:translate-x-1" />}
                 </span>
               )
-            )}
-          </span>
-
-          {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
-              {ripples.map((ripple) => (
-                <span
-                  key={ripple.id}
-                  className={cn(
-                    "absolute rounded-full keep-rounded animate-ripple",
-                    rippleColor,
-                  )}
-                  style={{
-                    left: ripple.x,
-                    top: ripple.y,
-                    width: ripple.size,
-                    height: ripple.size,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </button>
-      );
-    }
-
-    // Variant: Expand Icon Color Fill (Ultra-slow 1.6s radial background expansion)
-    if (variant === "expand-icon") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max overflow-hidden transition-all duration-700",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          {/* Content Wrapper (Highest Z-index z-50 to guarantee text stays strictly on top of all bg layers) */}
-          <span className="relative z-50 flex items-center justify-center gap-3">
-            {iconLeft && (
-              <span className="relative flex items-center justify-center h-7 w-7 rounded-full keep-rounded text-primary-foreground z-30 shrink-0 shadow-sm">
-                {/* Layer 1: Initial Icon BG (Fades out on hover) */}
-                <span className="absolute inset-0 rounded-full keep-rounded bg-primary/20 transition-opacity duration-700 ease-in-out group-hover:opacity-0 pointer-events-none z-0" />
-
-                {/* Layer 2: Hover Icon Circle BG (Fades in to theme primary-foreground on hover) */}
-                <span className="absolute inset-0 rounded-full keep-rounded bg-primary-foreground opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 pointer-events-none z-10" />
-
-                {/* Layer 3: Ultra-Slow 1.6s Radial Primary Layer (Scales out slowly from icon center to fill entire button) */}
-                <span className="absolute inset-0 rounded-full keep-rounded bg-primary transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[30] pointer-events-none -z-10" />
-
-                {/* Icon Symbol: text-primary-foreground initially, text-primary on hover */}
-                <span className="relative z-20 flex items-center justify-center text-primary-foreground group-hover:text-primary transition-colors duration-700">
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : iconLeft}
-                </span>
-              </span>
-            )}
-
-            {/* Main Label Text (Elevated Z-Index z-50; transitions to primary-foreground on hover) */}
-            <span className="relative z-50 transition-colors duration-700 text-foreground group-hover:!text-primary-foreground font-semibold">
-              {children}
-            </span>
-
-            {iconRight && !iconLeft && (
-              <span className="relative flex items-center justify-center h-7 w-7 rounded-full keep-rounded text-primary-foreground z-30 shrink-0 shadow-sm">
-                {/* Layer 1: Initial Icon BG (Fades out on hover) */}
-                <span className="absolute inset-0 rounded-full keep-rounded bg-primary/20 transition-opacity duration-700 ease-in-out group-hover:opacity-0 pointer-events-none z-0" />
-
-                {/* Layer 2: Hover Icon Circle BG (Fades in to theme primary-foreground on hover) */}
-                <span className="absolute inset-0 rounded-full keep-rounded bg-primary-foreground opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 pointer-events-none z-10" />
-
-                {/* Layer 3: Ultra-Slow 1.6s Radial Primary Layer (Scales out slowly from icon center to fill entire button) */}
-                <span className="absolute inset-0 rounded-full keep-rounded bg-primary transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[30] pointer-events-none -z-10" />
-
-                {/* Icon Symbol: text-primary-foreground initially, text-primary on hover */}
-                <span className="relative z-20 flex items-center justify-center text-primary-foreground group-hover:text-primary transition-colors duration-700">
-                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : iconRight}
-                </span>
-              </span>
             )}
           </span>
 
@@ -568,105 +485,6 @@ const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
             {!loading && iconRight && <span>{iconRight}</span>}
-          </span>
-        </button>
-      );
-    }
-
-    // Variant: Icon Rotate (Icon 360 spin on hover)
-    if (variant === "icon-rotate") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && (
-              <span className="transition-transform duration-500 group-hover:rotate-180">
-                {iconLeft}
-              </span>
-            )}
-            {children}
-            {!loading && iconRight && (
-              <span className="transition-transform duration-500 group-hover:rotate-180">
-                {iconRight}
-              </span>
-            )}
-          </span>
-        </button>
-      );
-    }
-
-    // Variant: Icon Bounce (Icon spring bounce on hover)
-    if (variant === "icon-bounce") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && (
-              <span className="transition-transform duration-300 group-hover:-translate-y-1">
-                {iconLeft}
-              </span>
-            )}
-            {children}
-            {!loading && iconRight && (
-              <span className="transition-transform duration-300 group-hover:translate-x-1.5">
-                {iconRight}
-              </span>
-            )}
-          </span>
-        </button>
-      );
-    }
-
-    // Variant: Icon Spin (Infinite smooth spin on hover)
-    if (variant === "icon-spin") {
-      return (
-        <button
-          className={cn(
-            baseClasses,
-            sizeClasses[size],
-            "relative z-10 w-max px-5 py-2.5",
-            className,
-          )}
-          onClick={createRipple}
-          disabled={loading}
-          ref={ref}
-          {...props}
-        >
-          <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
-            {loading && <Loader2 className="h-4 w-4" />}
-            {!loading && iconLeft && (
-              <span className="group-hover:animate-spin">
-                {iconLeft}
-              </span>
-            )}
-            {children}
-            {!loading && iconRight && (
-              <span className="group-hover:animate-spin">
-                {iconRight}
-              </span>
-            )}
           </span>
         </button>
       );
@@ -2021,6 +1839,13 @@ const SLIDE_EFFECTS: Partial<Record<ButtonVariant, SlideButtonEffect>> = {
   "slide-text-bounce": "text-bounce",
 };
 
+const ICON_EFFECTS: Partial<Record<ButtonVariant, IconButtonEffect>> = {
+  "expand-icon": "expand",
+  "icon-rotate": "rotate",
+  "icon-bounce": "bounce",
+  "icon-spin": "spin",
+};
+
 /** What a routed variant gets: the button props without the ones only `variant` or `shards-control` read. */
 function routedProps(props: ButtonProps) {
   const {
@@ -2033,6 +1858,8 @@ function routedProps(props: ButtonProps) {
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const slide = props.variant && SLIDE_EFFECTS[props.variant];
   if (slide) return <SlideButton ref={ref} effect={slide} {...routedProps(props)} />;
+  const icon = props.variant && ICON_EFFECTS[props.variant];
+  if (icon) return <IconButton ref={ref} effect={icon} {...routedProps(props)} />;
 
   // Deprecated variant: the tile moved to the `shards-control` item, which draws exactly what this did.
   if (props.variant === "shards-control") {

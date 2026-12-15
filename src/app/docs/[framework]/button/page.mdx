@@ -416,6 +416,33 @@ export default function SlideButtonDemo() {
   );
 }`;
 
+export const usageIconButton = `import IconButton from "@/components/custom/blocks/IconButtonBlock";
+import {
+  ArrowRightIcon,
+  SettingsIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function IconButtonDemo() {
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <IconButton effect="expand" iconLeft={<ArrowRightIcon animated={false} />}>
+          Radial Expand
+        </IconButton>
+        <IconButton effect="rotate" iconLeft={<SettingsIcon animated={false} />}>
+          Icon Rotate
+        </IconButton>
+        <IconButton effect="bounce" iconRight={<ArrowRightIcon animated={false} />}>
+          Icon Bounce
+        </IconButton>
+        <IconButton effect="spin" iconLeft={<SettingsIcon animated={false} />}>
+          Icon Spin
+        </IconButton>
+      </div>
+    </div>
+  );
+}`;
+
 <ExampleShowcase
   minHeight={260}
   headingLevel={2}
@@ -528,6 +555,28 @@ export default function SlideButtonDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="button"
+  colorControl
+  columns={1}
+  installation={<Installation name="icon-button" usage="below" />}
+  examples={[
+    {
+      title: "Icon Button: expand, rotate, bounce and spin",
+      ground: "stone",
+      description: "One button, four icon motions on hover.",
+      propNotes: [
+        { lead: "Effect", prop: "effect", value: "\"expand\" | \"rotate\" | \"bounce\" | \"spin\"", effect: "\"expand\" fills the whole button from the icon's centre; the others rotate, bounce or spin the icon." },
+      ],
+      props: { layout: "icon-button" },
+      usage: usageIconButton,
+      code: extractCode("src/components/custom/blocks/IconButtonBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Button
 
 **What it is.** A versatile `Button` component with 20+ visual and motion variants — including a 4-side conic-gradient glowing outline, 3D raised press, sliding icons, vertical text roll, `shards-control` parameter tiles, and auth/glass surfaces. Every button is a pill and is black and white by default.
@@ -566,6 +615,7 @@ export default function SlideButtonDemo() {
 - Pass `loading` for the built-in spinner and disabled state; omit `children` and pass `iconLeft` for an icon-only square button
 - `shards-control` is its own item: `import ShardsControl from "@/components/custom/blocks/ShardsControlBlock"`, with `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`. `<Button variant="shards-control">` still works but is deprecated.
 - `slide-button` is its own item: `import SlideButton from "@/components/custom/blocks/SlideButtonBlock"`, with `effect="icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"`. `<Button variant="slide-icon">` and the other `slide-*` values still work but are deprecated.
+- `icon-button` is its own item: `import IconButton from "@/components/custom/blocks/IconButtonBlock"`, with `effect=\"expand\" | \"rotate\" | \"bounce\" | \"spin\"`. `<Button variant="expand-icon">`, `"icon-rotate"`, `"icon-bounce"` and `"icon-spin"` still work but are deprecated.
 
 </AgentBrief>
 
@@ -801,6 +851,47 @@ export default function SlideButtonDemo() {
   </table>
 </div>
 
+### IconButton
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>effect</code>
+        </td>
+        <td>
+          <code>"expand" | "rotate" | "bounce" | "spin"</code>
+        </td>
+        <td>
+          <code>"expand"</code>
+        </td>
+        <td>What the icon does on hover: fill the button from its centre, rotate, bounce or spin.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>size · loading · iconLeft · iconRight · color</code>
+        </td>
+        <td>
+          <code>as on Button</code>
+        </td>
+        <td>
+          <code>—</code>
+        </td>
+        <td>Work exactly as they do on <code>Button</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair `Button` as the trigger inside <DocLink to="dialog">Dialog</DocLink>, <DocLink to="popover">Popover</DocLink>, or <DocLink to="drawer">Drawer</DocLink>.
@@ -817,6 +908,10 @@ Install `shards-control` and render `<ShardsControl />` with a `controlType` (`"
 ## How do I choose what a SlideButton slides?
 
 Install `slide-button` and set `effect`: `icon` and `icon-loop` move the icon, `bg`, `bg-top`, `bg-bottom` and `bg-right` wipe the background in from a side, and `text`, `text-down` and `text-bounce` roll the label. Each effect keeps its own hover motion; `icon-loop` runs without hover and holds still under reduced motion.
+
+## How do I pick the icon motion on an IconButton?
+
+Install `icon-button` and set `effect`: `expand` grows a circle from the icon until it fills the button, `rotate` turns the icon, `bounce` hops it and `spin` loops a full turn. Pass the icon with `iconLeft` or `iconRight`.
 
 ## Does Button respect reduced-motion preferences?
 

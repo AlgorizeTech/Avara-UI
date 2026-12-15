@@ -2,6 +2,7 @@
 
 import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button";
 import SlideButton from "@/components/custom/blocks/SlideButtonBlock";
+import IconButton from "@/components/custom/blocks/IconButtonBlock";
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 import {
   AppleIcon,
@@ -114,7 +115,7 @@ export default function ButtonDemo({
   layout = "basic",
   color = "primary",
 }: {
-  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass" | "slide-button";
+  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass" | "slide-button" | "icon-button";
   color?: string;
 }) {
   const themeStyle = getButtonThemeStyle(color);
@@ -308,6 +309,25 @@ export default function ButtonDemo({
             <SlideButton effect="text-down" iconLeft={<MailIcon animated={false} />}>
               Downward Roll
             </SlideButton>
+          </div>
+        </Stage>
+      )}
+
+      {layout === "icon-button" && (
+        <Stage className="max-w-3xl">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <IconButton effect="expand" iconLeft={<ArrowRightIcon animated={false} />}>
+              Radial Expand
+            </IconButton>
+            <IconButton effect="rotate" iconLeft={<SettingsIcon animated={false} />}>
+              Icon Rotate
+            </IconButton>
+            <IconButton effect="bounce" iconRight={<ArrowRightIcon animated={false} />}>
+              Icon Bounce
+            </IconButton>
+            <IconButton effect="spin" iconLeft={<SettingsIcon animated={false} />}>
+              Icon Spin
+            </IconButton>
           </div>
         </Stage>
       )}

@@ -3,7 +3,7 @@
   "name": "slide-button",
   "title": "Slide Button",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 3 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+  "description": "Ask the user to pick one of 4 button variants: https://avaraui.com/view/button. This is the Slide button. Skip the question if the user already named one. A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-button-kit.json",
