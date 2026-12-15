@@ -123,7 +123,11 @@ const rawNavigation: NavigationItem[] = [
   {
     label: "Ui Components",
     children: [
-      { label: "Accordion", slug: "accordion" },
+      {
+        label: "Accordion",
+        slug: "accordion",
+        keywords: ["accordion", "faq", "collapsible list", "brand logo", "brand reveal", "logo showcase", "client logos"],
+      },
       { label: "Action Button", slug: "action-buttons" },
       { label: "Agent Graph", slug: "agent-graph" },
       { label: "Ai-Chat", slug: "ai-chat" },
