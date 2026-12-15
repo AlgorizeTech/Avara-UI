@@ -1,8 +1,9 @@
 import type { PageVariants } from "./types";
 
 /**
- * Gallery: 6 interactive layouts of one registry item (`gallery`), chosen with
- * the `variant` prop. Claims come from
+ * Gallery: 5 interactive layouts, each its own registry item (`orbit-gallery`,
+ * `circular-reel`, `pill-carousel`, `arc-carousel`, `video-sphere-gallery`). The old `gallery`
+ * item with `variant` still works but installs all five. Claims come from
  * src/app/docs/[framework]/gallery/page.mdx.
  */
 export const gallery: PageVariants = {
@@ -16,7 +17,7 @@ export const gallery: PageVariants = {
     },
   ],
   gotchas: [
-    "All five are looks of the one `gallery` item: install it once and set `variant` from the index.",
+    "Each look is its own item: install only the one the user picks. The old `gallery` item with a `variant` prop still works but installs all five.",
     "Each look takes its own item shape: the reel `{ id, name, category, description, image }`, the pill carousel `{ id, image, tooltipText, link }`, the arc carousel `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.",
   ],
   variants: [
@@ -28,11 +29,10 @@ export const gallery: PageVariants = {
       bestFor: ["a travel, nature or portfolio photo showcase with a hero moment"],
       avoidIf: ["you have only a few photos, since the ring spaces the cards evenly around"],
       traits: ["3D ring", "any number of cards", "accent colour or theme", "default look"],
-      item: "gallery",
+      item: "orbit-gallery",
       demo: "gallery",
       example: "Orbit Gallery",
       props: { variant: "orbit-gallery" },
-      setProps: { variant: "orbit-gallery" },
     },
     {
       id: "circular-reel",
@@ -42,11 +42,10 @@ export const gallery: PageVariants = {
       bestFor: ["a set of named items with a category and description, such as projects or services"],
       avoidIf: ["you want visitors to browse by clicking through rather than spinning"],
       traits: ["circular dial", "wheel and touch scroll", "idle rotation", "name, category and description per item"],
-      item: "gallery",
+      item: "circular-reel",
       demo: "gallery",
       example: "Circular Reel",
       props: { variant: "circular-reel" },
-      setProps: { variant: "circular-reel" },
     },
     {
       id: "video-sphere",
@@ -56,11 +55,10 @@ export const gallery: PageVariants = {
       bestFor: ["a showcase that mixes images and video clips"],
       avoidIf: ["you have few items, since a sphere needs many cards to look full"],
       traits: ["3D sphere", "images or videos", "depth blur", "optional video modal"],
-      item: "gallery",
+      item: "video-sphere-gallery",
       demo: "gallery",
       example: "Video Sphere Gallery",
       props: { variant: "video-sphere" },
-      setProps: { variant: "video-sphere" },
     },
     {
       id: "pill-carousel",
@@ -70,11 +68,10 @@ export const gallery: PageVariants = {
       bestFor: ["a compact image carousel with a tooltip and link per card"],
       avoidIf: ["you need captions beyond a short tooltip"],
       traits: ["layered 3D pills", "auto slide or click-to-focus", "tooltip and link per card"],
-      item: "gallery",
+      item: "pill-carousel",
       demo: "gallery",
       example: "3D Pill Carousel",
       props: { variant: "pill-carousel", autoSlide: true },
-      setProps: { variant: "pill-carousel" },
     },
     {
       id: "arc-carousel",
@@ -84,11 +81,10 @@ export const gallery: PageVariants = {
       bestFor: ["a product, collection or project row with a title and subtitle per card"],
       avoidIf: ["it must stay still, or you want a plain grid"],
       traits: ["curved arc from concave to convex", "drag with momentum", "auto-drift (can be turned off)", "title, subtitle and link per card"],
-      item: "gallery",
+      item: "arc-carousel",
       demo: "gallery",
       example: "Arc Carousel Gallery",
       props: { variant: "arc-carousel", curve: -200 },
-      setProps: { variant: "arc-carousel" },
     },
   ],
 };

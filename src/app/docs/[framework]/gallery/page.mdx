@@ -22,7 +22,7 @@ export const nextAndReact = (code) => ({
 export const usage = `"use client";
 
 import Link from "next/link";
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
+import { OrbitGallery } from "@/components/custom/blocks/OrbitGalleryBlock";
 
 // Landscapes from Unsplash, free to use.
 const IMAGES = [
@@ -46,8 +46,7 @@ const IMAGES = [
 export default function OrbitGalleryExample() {
   return (
     <div className="w-full my-4 sm:my-6 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="orbit-gallery"
+      <OrbitGallery
         images={IMAGES}
         duration={36}
         className="w-full py-12 sm:py-16 lg:py-20"
@@ -59,7 +58,7 @@ export default function OrbitGalleryExample() {
 
 export const reelUsage = `"use client";
 
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
+import { CircularReelSection } from "@/components/custom/blocks/CircularReelBlock";
 
 const REEL_ITEMS = [
   {
@@ -137,9 +136,8 @@ const REEL_ITEMS = [
 export default function CircularReelExample() {
   return (
     <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="circular-reel"
-        reelItems={REEL_ITEMS}
+      <CircularReelSection
+        items={REEL_ITEMS}
         idleRotationSpeed={5}
         scrollSensitivity={0.06}
         ringThickness={37}
@@ -152,7 +150,7 @@ export default function CircularReelExample() {
 
 export const pillUsage = `"use client";
 
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
+import { PillCarouselSection } from "@/components/custom/blocks/PillCarouselBlock";
 
 const PILL_ITEMS = [
   {
@@ -205,9 +203,8 @@ const PILL_ITEMS = [
 export default function ThreeDPillCarouselExample() {
   return (
     <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="pill-carousel"
-        pillItems={PILL_ITEMS}
+      <PillCarouselSection
+        items={PILL_ITEMS}
         autoSlide={true}
         cardBorderRadius={200}
         activeBorderWidth={6}
@@ -222,7 +219,7 @@ export default function ThreeDPillCarouselExample() {
 
 export const arcUsage = `"use client";
 
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
+import { ArcCarouselSection } from "@/components/custom/blocks/ArcCarouselBlock";
 
 const ARC_ITEMS = [
   {
@@ -290,9 +287,8 @@ const ARC_ITEMS = [
 export default function ArcCarouselGalleryExample() {
   return (
     <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="arc-carousel"
-        arcItems={ARC_ITEMS}
+      <ArcCarouselSection
+        items={ARC_ITEMS}
         curve={-200}
         cardSize={220}
         autoScrollSpeed={0.22}
@@ -306,7 +302,7 @@ export default function ArcCarouselGalleryExample() {
 
 export const videoSphereUsage = `"use client";
 
-import { Gallery, type VideoSphereItem } from "@/components/custom/blocks/GalleryBlock";
+import { VideoSphereSection, type VideoSphereItem } from "@/components/custom/blocks/VideoSphereGalleryBlock";
 
 const SPHERE_ITEMS: VideoSphereItem[] = [
   {
@@ -419,9 +415,8 @@ const SPHERE_ITEMS: VideoSphereItem[] = [
 export default function VideoSphereGalleryExample() {
   return (
     <div className="w-full -my-2 overflow-hidden rounded-2xl">
-      <Gallery
-        variant="video-sphere"
-        sphereItems={SPHERE_ITEMS}
+      <VideoSphereSection
+        items={SPHERE_ITEMS}
         radius={280}
         itemCount={35}
         autoRotateSpeed={0.0015}
@@ -440,17 +435,12 @@ export default function VideoSphereGalleryExample() {
   colorControl
   columns={1}
   minHeight={460}
-  installation={<Installation name="gallery" usage="below" />}
+  installation={<Installation name="orbit-gallery" usage="below" />}
   examples={[
     {
       title: "Orbit Gallery",
       description: "Revolving 3D circular photo orbit ring with upright cards and smooth hover pause.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"orbit-gallery"',
-          effect: "is the revolving 3D photo ring (the default).",
-        },
         {
           prop: "images",
           effect: "are the cards on the ring, in orbit order. Any count works; they stay evenly spaced.",
@@ -463,37 +453,47 @@ export default function VideoSphereGalleryExample() {
       ],
       props: { variant: "orbit-gallery" },
       usage: nextAndReact(usage),
-      code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
+      code: extractMotionCode("src/components/custom/blocks/OrbitGalleryBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="gallery"
+  colorControl
+  columns={1}
+  minHeight={460}
+  installation={<Installation name="circular-reel" usage="below" />}
+  examples={[
     {
       title: "Circular Reel",
       description: "A scroll-driven circular dial: each item sits on a segmented ring that turns with scroll and idles in a slow passive rotation.",
       propNotes: [
         {
-          prop: "variant",
-          value: '"circular-reel"',
-          effect: "switches to the circular dial spinner.",
-        },
-        {
-          prop: "reelItems",
+          prop: "items",
           effect: "are the items, as `{ id, name, category, description, image }`.",
         },
       ],
       props: { variant: "circular-reel" },
       usage: nextAndReact(reelUsage),
-      code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
+      code: extractMotionCode("src/components/custom/blocks/CircularReelBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="gallery"
+  colorControl
+  columns={1}
+  minHeight={460}
+  installation={<Installation name="pill-carousel" usage="below" />}
+  examples={[
     {
       title: "3D Pill Carousel",
       description: "Layered diagonal pill-shaped cards with 3D depth, click-to-focus and keyboard navigation.",
       propNotes: [
         {
-          prop: "variant",
-          value: '"pill-carousel"',
-          effect: "switches to the layered pill carousel.",
-        },
-        {
-          prop: "pillItems",
+          prop: "items",
           effect: "are the items, as `{ id, image, tooltipText, link }`.",
         },
         {
@@ -504,19 +504,24 @@ export default function VideoSphereGalleryExample() {
       ],
       props: { variant: "pill-carousel", autoSlide: true },
       usage: nextAndReact(pillUsage),
-      code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
+      code: extractMotionCode("src/components/custom/blocks/PillCarouselBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="gallery"
+  colorControl
+  columns={1}
+  minHeight={460}
+  installation={<Installation name="arc-carousel" usage="below" />}
+  examples={[
     {
       title: "Arc Carousel Gallery",
       description: "A curved 3D carousel along a concave arc that drifts on its own and spins with momentum when dragged.",
       propNotes: [
         {
-          prop: "variant",
-          value: '"arc-carousel"',
-          effect: "switches to the curved arc carousel.",
-        },
-        {
-          prop: "arcItems",
+          prop: "items",
           effect: "are the items, as `{ id, image, title, subtitle, link }`.",
         },
         {
@@ -527,19 +532,24 @@ export default function VideoSphereGalleryExample() {
       ],
       props: { variant: "arc-carousel", curve: -200 },
       usage: nextAndReact(arcUsage),
-      code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
+      code: extractMotionCode("src/components/custom/blocks/ArcCarouselBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="gallery"
+  colorControl
+  columns={1}
+  minHeight={460}
+  installation={<Installation name="video-sphere-gallery" usage="below" />}
+  examples={[
     {
       title: "Video Sphere Gallery",
       description: "Videos and images drift along a rotating sphere with drag navigation, depth-based blur and a popup preview.",
       propNotes: [
         {
-          prop: "variant",
-          value: '"video-sphere"',
-          effect: "switches to the 3D video sphere.",
-        },
-        {
-          prop: "sphereItems",
+          prop: "items",
           effect: "are the items, as `{ id, type, src, poster, title, description, link }`, where `type` is `\"image\"` or `\"video\"`.",
         },
         {
@@ -550,16 +560,16 @@ export default function VideoSphereGalleryExample() {
       ],
       props: { variant: "video-sphere" },
       usage: nextAndReact(videoSphereUsage),
-      code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
+      code: extractMotionCode("src/components/custom/blocks/VideoSphereGalleryBlock.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Gallery
 
-**What it is.** **Shadcn Gallery** (`Gallery`) is a multi-mode media showcase offering five 3D and interactive layouts: `orbit-gallery`, `circular-reel`, `pill-carousel`, `arc-carousel`, and `video-sphere`.
+**What it is.** Five media galleries, each its own item: `OrbitGallery` (a 3D photo ring), `CircularReelSection` (a scroll-driven dial), `PillCarouselSection` (layered 3D pills), `ArcCarouselSection` (a curved arc) and `VideoSphereSection` (a drifting video sphere). Each takes its own typed `items`. The old `Gallery` with a `variant` prop still works and installs all five.
 
-**How it is built.** Each mode renders from dedicated item props (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, `sphereItems`) with drag momentum, hover pause, optional `link` navigation on pill and arc cards, and a video popup modal on the sphere. The default build uses GSAP; `gallery-motion` is the same API on Motion.
+**How it is built.** Each gallery renders from its own item shape, with drag momentum, hover pause, optional `link` navigation on pill and arc cards, and a video popup modal on the sphere. The default build uses GSAP; every item has a Motion twin with the same API.
 
 **When to use it.** Use it for creative agency portfolios, product lookbooks, interactive media walls, and editorial visual storytelling.
 
@@ -579,15 +589,19 @@ export default function VideoSphereGalleryExample() {
 
 **Agent notes**
 
-- `Gallery` switches layout via `variant`: `"orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "video-sphere"`.
-- `variant` defaults to `"orbit"`; `"orbit-gallery"`, `"arc-carousel-gallery"` and `"video-sphere-gallery"` are accepted aliases.
+- Ask which gallery the user wants, then install only that item: `orbit-gallery` (`OrbitGallery`), `circular-reel` (`CircularReelSection`), `pill-carousel` (`PillCarouselSection`), `arc-carousel` (`ArcCarouselSection`) or `video-sphere-gallery` (`VideoSphereSection`).
+- Each takes its own `items` (`images` for the orbit): the reel `{ id, name, category, description, image }`, the pill `{ id, image, tooltipText, link }`, the arc `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.
 - There is no `linkComponent` prop. Pill and arc items open their `link` string with `window.open` or `window.location`, so a router `Link` is not used.
-- Install `gallery` (GSAP) or `gallery-motion` (Motion), not both.
-- Each variant reads its corresponding typed item array (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, or `sphereItems`).
+- Install the GSAP item or its `-motion` twin (`orbit-gallery-motion`, and so on), not both.
+- `gallery` is the deprecated all-in-one wrapper (`variant`, `reelItems`, `pillItems`, `arcItems`, `sphereItems`); do not use it in new code.
 
 </AgentBrief>
 
 ## Props Reference
+
+Every gallery also takes the usual `<section>` attributes (`className`, `style`, event handlers). The deprecated `Gallery` takes all of these with a `variant` prop and the item lists under their old names (`reelItems`, `pillItems`, `arcItems`, `sphereItems`).
+
+### OrbitGallery
 
 <div className="overflow-x-auto my-4">
   <table>
@@ -601,16 +615,10 @@ export default function VideoSphereGalleryExample() {
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>"orbit" | "orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery"</code></td>
-        <td><code>"orbit"</code></td>
-        <td>Selects the revolving 3D circular photo orbit ring, 3D video sphere gallery, circular reel dial spinner, 3D pill carousel, or 3D curved arc carousel gallery.</td>
-      </tr>
-      <tr>
         <td><code>images</code></td>
         <td><code>string[]</code></td>
         <td>15 landscapes</td>
-        <td>The cards on the ring for the <code>"orbit"</code> variant.</td>
+        <td>The cards on the ring.</td>
       </tr>
       <tr>
         <td><code>duration</code></td>
@@ -619,34 +627,45 @@ export default function VideoSphereGalleryExample() {
         <td>Seconds per revolution on the orbit ring.</td>
       </tr>
       <tr>
-        <td><code>gap</code></td>
-        <td><code>number</code></td>
-        <td><code>12</code></td>
-        <td>Gap in pixels between cards in the arc carousel.</td>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour.</td>
       </tr>
+    </tbody>
+  </table>
+</div>
+
+### CircularReelSection
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
       <tr>
-        <td><code>autoPlay</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Controls automatic card swaps or idle rotation in every variant except <code>"orbit"</code>, which is driven by <code>duration</code>.</td>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
       </tr>
+    </thead>
+    <tbody>
       <tr>
-        <td><code>reelItems</code></td>
+        <td><code>items</code></td>
         <td><code>CircularReelItem[]</code></td>
         <td>10 landscapes</td>
-        <td>The items positioned along the ring for the <code>"circular-reel"</code> variant.</td>
+        <td>The items positioned along the ring.</td>
       </tr>
       <tr>
         <td><code>idleRotationSpeed</code></td>
         <td><code>number</code></td>
         <td><code>5</code></td>
-        <td>Degrees per second of passive idle rotation in the circular reel.</td>
+        <td>Degrees per second of passive idle rotation.</td>
       </tr>
       <tr>
         <td><code>scrollSensitivity</code></td>
         <td><code>number</code></td>
         <td><code>0.06</code></td>
-        <td>Scroll and wheel sensitivity factor in the circular reel.</td>
+        <td>Scroll and wheel sensitivity factor.</td>
       </tr>
       <tr>
         <td><code>ringThickness</code></td>
@@ -661,22 +680,51 @@ export default function VideoSphereGalleryExample() {
         <td>Applies a grayscale filter to the reel images.</td>
       </tr>
       <tr>
-        <td><code>pillItems</code></td>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Controls the automatic preview swaps and idle rotation.</td>
+      </tr>
+      <tr>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### PillCarouselSection
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
         <td><code>PillCarouselItem[]</code></td>
         <td>5 landscapes</td>
-        <td>The items ({`{ id, image, tooltipText, link }`}) for the <code>"pill-carousel"</code> variant.</td>
+        <td>The items ({`{ id, image, tooltipText, link }`}).</td>
       </tr>
       <tr>
         <td><code>autoSlide</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Controls automatic sliding in the <code>"pill-carousel"</code> variant. When <code>true</code>, cards slide automatically and can also be clicked; set to <code>false</code> to disable auto-sliding and navigate by clicking only.</td>
+        <td>Controls automatic sliding. When <code>true</code>, cards slide automatically and can also be clicked; set to <code>false</code> to disable auto-sliding and navigate by clicking only.</td>
       </tr>
       <tr>
         <td><code>cardBorderRadius</code></td>
         <td><code>number</code></td>
         <td><code>200</code></td>
-        <td>Border radius in pixels for the pill-shaped cards in the 3D pill carousel.</td>
+        <td>Border radius in pixels for the pill-shaped cards.</td>
       </tr>
       <tr>
         <td><code>activeBorderWidth</code></td>
@@ -688,13 +736,54 @@ export default function VideoSphereGalleryExample() {
         <td><code>autoPlayInterval</code></td>
         <td><code>number</code></td>
         <td><code>3000</code></td>
-        <td>Milliseconds between automatic transitions in the 3D pill carousel when <code>autoSlide</code> is <code>true</code>.</td>
+        <td>Milliseconds between automatic transitions when <code>autoSlide</code> is <code>true</code>.</td>
       </tr>
       <tr>
-        <td><code>arcItems</code></td>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Controls automatic card swaps.</td>
+      </tr>
+      <tr>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### ArcCarouselSection
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
         <td><code>ArcCarouselItem[]</code></td>
         <td>10 scenes</td>
-        <td>The items ({`{ id, image, title, subtitle, link }`}) for the <code>"arc-carousel"</code> variant.</td>
+        <td>The items ({`{ id, image, title, subtitle, link }`}).</td>
+      </tr>
+      <tr>
+        <td><code>autoSlide</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Whether the arc drifts on its own.</td>
+      </tr>
+      <tr>
+        <td><code>gap</code></td>
+        <td><code>number</code></td>
+        <td><code>12</code></td>
+        <td>Gap in pixels between cards.</td>
       </tr>
       <tr>
         <td><code>curve</code></td>
@@ -706,13 +795,13 @@ export default function VideoSphereGalleryExample() {
         <td><code>cardSize</code></td>
         <td><code>number</code></td>
         <td><code>220</code></td>
-        <td>Width in pixels of each card in the arc carousel.</td>
+        <td>Width in pixels of each card.</td>
       </tr>
       <tr>
         <td><code>cardHeight</code></td>
         <td><code>number</code></td>
         <td><code>cardSize * 1.32</code></td>
-        <td>Height in pixels of each card in the arc carousel.</td>
+        <td>Height in pixels of each card.</td>
       </tr>
       <tr>
         <td><code>perspective</code></td>
@@ -739,10 +828,39 @@ export default function VideoSphereGalleryExample() {
         <td>Friction momentum coefficient (<code>0</code> to <code>1</code>) for smooth coasting after pointer release.</td>
       </tr>
       <tr>
-        <td><code>sphereItems</code></td>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### VideoSphereSection
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
         <td><code>VideoSphereItem[]</code></td>
         <td>15 default cards</td>
-        <td>The items ({`{ id, src, poster, title, description, link }`}) for the <code>"video-sphere"</code> variant.</td>
+        <td>The items ({`{ id, src, poster, title, description, link }`}).</td>
+      </tr>
+      <tr>
+        <td><code>autoRotate</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Whether the sphere drifts on its own.</td>
       </tr>
       <tr>
         <td><code>radius</code></td>
@@ -793,20 +911,21 @@ export default function VideoSphereGalleryExample() {
         <td>Max number of front-facing videos actively playing at once for performance optimization.</td>
       </tr>
       <tr>
-        <td><code>color</code></td>
-        <td><code>string</code></td>
-        <td>theme primary</td>
-        <td>Accent colour — a preset name or any CSS colour.</td>
-      </tr>
-      <tr>
         <td><code>onCardClick</code></td>
         <td><code>{"(item: any, index: number) => void"}</code></td>
         <td><code>undefined</code></td>
-        <td>Called when a card is clicked in the <code>"video-sphere"</code> variant.</td>
+        <td>Called when a card is clicked.</td>
+      </tr>
+      <tr>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td>theme primary</td>
+        <td>Accent colour: a preset name (indigo, rose, emerald, zinc) or any CSS colour.</td>
       </tr>
     </tbody>
   </table>
 </div>
+
 
 ## Works with other components
 
@@ -815,25 +934,25 @@ export default function VideoSphereGalleryExample() {
 - <DocLink to="carousel">Carousel</DocLink> covers standard hero and thumbnail sliders.
 - <DocLink to="image-viewer">Image Viewer</DocLink> is for product photos with hover zoom, thumbnails, a carousel and a zoom lightbox.
 
-## Which Gallery variant should I use for my content?
+## Which Gallery should I use for my content?
 
-Set `variant` to `"orbit"` for a ring of photos, `"circular-reel"` for a scroll dial, `"pill-carousel"`, `"arc-carousel"`, or `"video-sphere"`. Each variant reads its own item prop, such as `images`, `reelItems`, `pillItems`, `arcItems` or `sphereItems`.
+Use `OrbitGallery` for a ring of photos, `CircularReelSection` for a scroll dial, `PillCarouselSection`, `ArcCarouselSection` or `VideoSphereSection`. Each reads its own `items` (`images` for the orbit).
 
 ## Can the Gallery video sphere mix images and videos?
 
-Yes. Each `sphereItems` entry has a `src` and an optional `type` of `"image"` or `"video"`. When `type` is omitted, anything without an image file extension is treated as video. Clicking a card opens a preview modal while `enablePopup` is true, and Escape closes it.
+Yes. Each `items` entry of `VideoSphereSection` has a `src` and an optional `type` of `"image"` or `"video"`. When `type` is omitted, anything without an image file extension is treated as video. Clicking a card opens a preview modal while `enablePopup` is true, and Escape closes it.
 
 ## How do I make a Gallery card open a link?
 
-Add a `link` string to a `pillItems` or `arcItems` entry. Clicking the card opens it in a new tab with `window.open`. There is no `linkComponent` prop, so client-side routing is not available. For custom behaviour in the video sphere, use `onCardClick` instead.
+Add a `link` string to a `PillCarouselSection` or `ArcCarouselSection` item. Clicking the card opens it in a new tab with `window.open`. There is no `linkComponent` prop, so client-side routing is not available. For custom behaviour in the video sphere, use `onCardClick` instead.
 
 ## How do I stop the Gallery from moving on its own?
 
-Set `autoPlay={false}` for the reel, pill, arc and sphere variants. The pill carousel also has `autoSlide` and `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
+Set `autoPlay={false}` on the reel, pill or arc, or `autoRotate={false}` on the sphere. The pill carousel and arc also have `autoSlide`, and the pill carousel `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
 
 ## Can I use the keyboard with Gallery, and does it need Next.js?
 
-The pill carousel listens for the arrow keys on the window, and Escape closes the sphere's video preview; other variants are pointer-driven. Gallery has no `next/*` imports, so it runs in Vite. Install `gallery` (GSAP) or `gallery-motion` (Motion), each with `lucide-react`.
+The pill carousel listens for the arrow keys on the window, and Escape closes the sphere's video preview; the other galleries are pointer-driven. None imports `next/*`, so they run in Vite. Install the GSAP item or its `-motion` twin, each with `lucide-react`.
 
 <DocsJsonLd slug="gallery" />
 <FaqJsonLd slug="gallery" />

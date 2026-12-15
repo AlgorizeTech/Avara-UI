@@ -1137,9 +1137,50 @@ export const META: Record<string, ItemMeta> = {
   gallery: {
     title: "Gallery",
     description:
-      "A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
     categories: ["media", "scroll", "layout"],
-    docs: "Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options.",
+    docs: "Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs.",
+  },
+  "orbit-gallery": {
+    title: "Orbit Gallery",
+    description:
+      "Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit.",
+  },
+  "circular-reel": {
+    title: "Circular Reel",
+    description:
+      "A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "pill-carousel": {
+    title: "Pill Carousel",
+    description:
+      "Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "arc-carousel": {
+    title: "Arc Carousel",
+    description:
+      "Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "video-sphere-gallery": {
+    title: "Video Sphere Gallery",
+    description:
+      "Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "ui-gallery-kit": {
+    description:
+      "The accent-colour helpers and the OrbitHighlight type shared by the five gallery items. Installs with them; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Named exports: galleryAccentStyle, reelAccentStyle, OrbitHighlight. Uses parseColor, relLuminance and ensureContrast from lib/accent.",
   },
   "bento-cascade-hero": {
     title: "Bento Cascade Hero",

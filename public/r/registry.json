@@ -621,6 +621,74 @@
       "docs": "Named export: AppleSelect. `text` is the full string and `selection` is a `[start, end]` character range (end exclusive, like String.slice) or an array of them for several phrases. The range is fixed by the author, not draggable. `color` takes any CSS colour, `handles={false}` drops the lollipops, and `animate` fades the highlight in on mount. Renders a <p> by default; `as=\"span\"` sets it inline inside your own paragraph. Other HTML attributes are forwarded to it."
     },
     {
+      "name": "arc-carousel",
+      "type": "registry:component",
+      "title": "Arc Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Arc carousel. Skip the question if the user already named one. Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ArcCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ArcCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "arc-carousel-motion",
+      "type": "registry:component",
+      "title": "Arc Carousel (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Arc carousel. Skip the question if the user already named one. Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/ArcCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ArcCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `arc-carousel` — same props, markup and install path; install one or the other. Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
       "name": "arc-process",
       "type": "registry:component",
       "title": "Arc Process",
@@ -1661,6 +1729,78 @@
         }
       ],
       "docs": "Named export: CircularProgress (plus getThemeStyles from counter-theme.ts, which installs alongside). `value` is a percentage, clamped to 0-100 for the ring; `suffix` (e.g. \"%\") sits beside the figure, `label` captions it and `color` takes a theme name, a hex code or `inherit`. Display-only."
+    },
+    {
+      "name": "circular-reel",
+      "type": "registry:component",
+      "title": "Circular Reel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Circular reel. Skip the question if the user already named one. A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CircularReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CircularReelBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "circular-reel-motion",
+      "type": "registry:component",
+      "title": "Circular Reel (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Circular reel. Skip the question if the user already named one. A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/CircularReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CircularReelBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `circular-reel` — same props, markup and install path; install one or the other. Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit."
     },
     {
       "name": "circular-text",
@@ -3521,52 +3661,76 @@
       "type": "registry:component",
       "title": "Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/arc-carousel.json",
+        "https://avaraui.com/r/circular-reel.json",
+        "https://avaraui.com/r/orbit-gallery.json",
+        "https://avaraui.com/r/pill-carousel.json",
+        "https://avaraui.com/r/video-sphere-gallery.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/GalleryBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/GalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options."
+      "docs": "Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs."
     },
     {
       "name": "gallery-motion",
       "type": "registry:component",
       "title": "Gallery (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/arc-carousel.json",
+        "https://avaraui.com/r/circular-reel.json",
+        "https://avaraui.com/r/orbit-gallery.json",
+        "https://avaraui.com/r/pill-carousel.json",
+        "https://avaraui.com/r/video-sphere-gallery.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/motion/GalleryBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/GalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Motion build of `gallery` — same props, markup and install path; install one or the other. Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options."
+      "docs": "Motion build of `gallery` — same props, markup and install path; install one or the other. Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs."
     },
     {
       "name": "glass-folder-cards",
@@ -5474,6 +5638,74 @@
       "docs": "Named export: OrbitCarousel. `items` take { image, title, subtitle?, alt? }; fewer than eight are repeated so the ring closes. `interval` is the autoplay gap in ms (0 turns it off); it pauses on hover and stays still under reduced motion. `onChange` reports the front item. Renders a plain <img>."
     },
     {
+      "name": "orbit-gallery",
+      "type": "registry:component",
+      "title": "Orbit Gallery",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Orbit gallery. Skip the question if the user already named one. Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/OrbitGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/OrbitGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit."
+    },
+    {
+      "name": "orbit-gallery-motion",
+      "type": "registry:component",
+      "title": "Orbit Gallery (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Orbit gallery. Skip the question if the user already named one. Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/OrbitGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/OrbitGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `orbit-gallery` — same props, markup and install path; install one or the other. Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit."
+    },
+    {
       "name": "otp-input",
       "type": "registry:component",
       "title": "OTP Input",
@@ -5583,6 +5815,74 @@
         }
       ],
       "docs": "Named export: Piano. Supports `defaultVolume` (0 to 1), `defaultShowKeys` (boolean), and `className`. Synthesizes real acoustic piano notes using native Web Audio API."
+    },
+    {
+      "name": "pill-carousel",
+      "type": "registry:component",
+      "title": "Pill Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the 3D pill carousel. Skip the question if the user already named one. Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PillCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PillCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "pill-carousel-motion",
+      "type": "registry:component",
+      "title": "Pill Carousel (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the 3D pill carousel. Skip the question if the user already named one. Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/PillCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PillCarouselBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `pill-carousel` — same props, markup and install path; install one or the other. Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit."
     },
     {
       "name": "pixel-trail-cursor",
@@ -9713,6 +10013,78 @@
         }
       ],
       "docs": "Named exports: VideoReviews, VideoReview. Reviews take { id, name, role, quote, videoSrc, posterUrl?, avatarUrl?, rating? }. Tiles never resize: hover, keyboard focus or a tap plays that tile's video and blurs its quote away, one at a time, and pauses off screen. Videos start muted with a mute toggle on the playing tile. Missing avatars fall back to initials. Depends on the animated icon set."
+    },
+    {
+      "name": "video-sphere-gallery",
+      "type": "registry:component",
+      "title": "Video Sphere Gallery",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Video sphere. Skip the question if the user already named one. Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VideoSphereGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VideoSphereGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit."
+    },
+    {
+      "name": "video-sphere-gallery-motion",
+      "type": "registry:component",
+      "title": "Video Sphere Gallery (Motion)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This is the Video sphere. Skip the question if the user already named one. Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+      "categories": [
+        "media",
+        "scroll",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/VideoSphereGalleryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VideoSphereGalleryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/gallery-kit.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/gallery-kit.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        }
+      ],
+      "docs": "Motion build of `video-sphere-gallery` — same props, markup and install path; install one or the other. Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit."
     },
     {
       "name": "visitors-by-country-chart",

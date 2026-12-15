@@ -296,7 +296,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Gallery",
         slug: "gallery",
-        keywords: ["gallery", "orbit", "reel", "pill carousel", "arc carousel", "cards", "3d", "revolving"],
+        keywords: ["gallery", "orbit", "reel", "pill carousel", "arc carousel", "video sphere", "cards", "3d", "revolving"],
       },
       {
         label: "Glass Panel",
