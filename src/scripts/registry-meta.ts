@@ -1387,6 +1387,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media", "commerce", "data-display"],
     docs: "Named export: ImageViewer. Accepts `variant` (5 variants: gallery, lens, carousel, mosaic, viewer), `images` (URLs or `{ src, alt }`), `defaultImage`, `enableLightbox`, `zoomLevel` and `lensShape` (circle or square) for the lens variant, `onImageChange`, `className`. The lightbox supports keyboard (Esc, arrows, + - 0), swipe, drag to pan and focus return.",
   },
+  "ui-image-stage": {
+    description:
+      "The parts of the image viewer: a zoomable and pannable photo stage, a thumbnail rail with a sliding ring, and the full-screen zoom lightbox. Installs with the image viewer item; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: image-viewer imports it. Named exports: Stage (wheel, drag, pinch and double-click zoom), Filmstrip (thumbnails with one sliding ring), Lightbox (full-screen zoom with keyboard, swipe and focus return), plus the shared surface tokens and the useIntro and useImageSwap motion hooks.",
+  },
   flowchart: {
     description:
       "A node-and-connector flow diagram with highlightable paths and GSAP transitions. Use it to explain a pipeline or decision flow.",

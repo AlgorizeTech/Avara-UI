@@ -4575,6 +4575,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-image-stage.json",
         "utils"
       ],
       "files": [
@@ -10043,6 +10044,34 @@
         }
       ],
       "docs": "Named exports: GraphFace, GraphLink, accentVars, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP and the GraphStatus type. Render GRAPH_KEYFRAMES in a <style> tag once per graph; GraphLink draws a connector inside an <svg> and expects pathLength-based dashes from those keyframes."
+    },
+    {
+      "name": "ui-image-stage",
+      "type": "registry:ui",
+      "title": "UI Image Stage",
+      "author": "AlgorizeTech",
+      "description": "The parts of the image viewer: a zoomable and pannable photo stage, a thumbnail rail with a sliding ring, and the full-screen zoom lightbox. Installs with the image viewer item; you rarely add it yourself.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/image-stage.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/image-stage.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: image-viewer imports it. Named exports: Stage (wheel, drag, pinch and double-click zoom), Filmstrip (thumbnails with one sliding ring), Lightbox (full-screen zoom with keyboard, swipe and focus return), plus the shared surface tokens and the useIntro and useImageSwap motion hooks."
     },
     {
       "name": "ui-liquid-fill",
