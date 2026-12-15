@@ -2049,31 +2049,29 @@
       "type": "registry:component",
       "title": "Cursor Animation",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This item holds 7 of them as looks of one component (image-trail, pixel-trail, glow-trail, label, cursor, name-tag, magnetic). Skip the question if the user already named one. Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
+      "description": "Deprecated all-in-one wrapper for the seven cursor effects. Install image-trail-cursor, label-cursor, disc-cursor, pixel-trail-cursor, name-tag-cursor, magnetic-cursor or glow-trail-cursor instead.",
       "categories": [
         "utilities",
         "marketing"
       ],
-      "dependencies": [
-        "gsap"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/disc-cursor.json",
+        "https://avaraui.com/r/glow-trail-cursor.json",
+        "https://avaraui.com/r/image-trail-cursor.json",
+        "https://avaraui.com/r/label-cursor.json",
+        "https://avaraui.com/r/magnetic-cursor.json",
+        "https://avaraui.com/r/name-tag-cursor.json",
+        "https://avaraui.com/r/pixel-trail-cursor.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/CursorAnimationBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CursorAnimationBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: CursorAnimation. `variant` is image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label` tune the trail, `name` the tag, `columns` the pixel grid width. `label` reads `data-cursor-label`; `cursor` is a spring-follow dot reading `data-cursor-grow`; `magnetic` reads `data-cursor-magnet`. Custom cursors yield to elements that set their own cursor. Wrap a region rather than the page. Pointer-only — no effect on touch."
+      "docs": "Named and default export: CursorAnimation, which renders the matching effect from `variant` (image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label`, `name` and `columns` pass through). It also re-exports ImageTrailCursor, LabelCursor, DiscCursor, PixelTrailCursor, NameTagCursor, MagneticCursor and GlowTrailCursor, and therefore installs all seven. Import the per-effect files in new code."
     },
     {
       "name": "curved-carousel",
@@ -2430,6 +2428,36 @@
         }
       ],
       "docs": "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose Tabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`."
+    },
+    {
+      "name": "disc-cursor",
+      "type": "registry:component",
+      "title": "Disc Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Frosted disc. Skip the question if the user already named one. A spring-follow dot that inverts what is under it and scales up over any element marked data-cursor-grow. Use it as a custom cursor that grows over headings and links.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DiscCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DiscCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: DiscCursor and the DiscCursorProps type. Put `data-cursor-grow` on any element inside it. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor."
     },
     {
       "name": "dispatch-map",
@@ -3375,6 +3403,37 @@
       "docs": "Named exports: GlassBackdrop, GlassPanel (plus SurfaceVariant, GlassShape types); useSurface is exported from glass-panel-context.ts, which installs alongside. `GlassBackdrop` washes three `aurora` colours behind a 12-column grid (`gridClassName` for row heights and gaps) and sets `variant` (glass | solid) for every `GlassPanel` inside; panels take `shape` (slab, tile, disc, capsule), `interactive`, and Tailwind column spans."
     },
     {
+      "name": "glow-trail-cursor",
+      "type": "registry:component",
+      "title": "Glow Trail Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Glow trail. Skip the question if the user already named one. A tapering comet of soft dots chases the pointer, each following the one before it, and fades to nothing. Use it on dark, atmospheric heroes.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/GlowTrailCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/GlowTrailCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: GlowTrailCursor and the GlowTrailCursorProps type. Pass `children` to replace the demo content and `className` for the root."
+    },
+    {
       "name": "guest-morph",
       "type": "registry:component",
       "title": "Guest Morph",
@@ -3763,6 +3822,37 @@
       "docs": "Named export: ImageCompare. `variant` is elastic (rope divider that bows and swings back) or plain (straight). `beforeImage` (left) and `afterImage` (right) take URLs, with `beforeLabel` / `afterLabel` for the switch and alt text, and `initialPosition` as a 0-100 percentage of the frame showing the before image. Both images should share an aspect ratio. It fills the width of its parent."
     },
     {
+      "name": "image-trail-cursor",
+      "type": "registry:component",
+      "title": "Image Trail Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Image trail. Skip the question if the user already named one. Photos blur in along the pointer's path, drift along its heading and fade away, behind a soft pointer arrow. Use it on portfolio and agency heroes.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ImageTrailCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ImageTrailCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: ImageTrailCursor and the ImageTrailCursorProps type. Pass `images` (string[], eight bundled photos by default), `distance` (px of pointer travel between photos, default 96), `label` (pill text beside the pointer, default \"Explore\", empty hides it), `children` (replaces the demo content) and `className`. GSAP moves everything; mouse and pen only, and under prefers-reduced-motion the system cursor stays."
+    },
+    {
       "name": "image-viewer",
       "type": "registry:component",
       "title": "Image Viewer",
@@ -4086,6 +4176,37 @@
       "docs": "Named exports: Kbd (one key; size sm | md | lg, pressed), Shortcut (keys=\"mod+shift+k\" or an array; platform auto | mac | windows, listen presses the caps while real keys are held, animate) and ShortcutList (items of { label, keys }, title, platform, onPlatformChange). Display only: wire the real key handler yourself. Respects prefers-reduced-motion."
     },
     {
+      "name": "label-cursor",
+      "type": "registry:component",
+      "title": "Label Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Label pill. Skip the question if the user already named one. A soft pointer that opens into a pill naming whatever you hover. Use it for View, Play or Drag captions over cards and media.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/LabelCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/LabelCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: LabelCursor and the LabelCursorProps type. Put `data-cursor-label=\"View project\"` on any element inside it; the nearest ancestor with the attribute wins. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor."
+    },
+    {
       "name": "liquid-fill-button",
       "type": "registry:component",
       "title": "Liquid Fill Button",
@@ -4294,6 +4415,36 @@
         }
       ],
       "docs": "Named exports: MagicBento, MagicBentoCard. Cards take `icon`, `title`, `description`, `category`, `highlight` and children for a visual; span cards with your own `col-span-*` / `row-span-*`. Pass `filters` ({ value, label }[], value `all` shows everything) to MagicBento for the pill switch. Ask the user whether they want it."
+    },
+    {
+      "name": "magnetic-cursor",
+      "type": "registry:component",
+      "title": "Magnetic Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Magnetic. Skip the question if the user already named one. A dot that opens into a frame around any element marked data-cursor-magnet and pulls that element toward the pointer. Use it on buttons and links.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MagneticCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MagneticCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: MagneticCursor and the MagneticCursorProps type. Put `data-cursor-magnet` on any element inside it; the element leans about a third of the way toward the pointer and springs back. Pass `children` and `className`."
     },
     {
       "name": "mailbox",
@@ -4640,6 +4791,38 @@
         }
       ],
       "docs": "Named export: ModernScrollStack (also default export), DEFAULT_MODERN_SCROLL_STACK_ITEMS, ModernScrollStackItem, and ModernScrollStackProps."
+    },
+    {
+      "name": "name-tag-cursor",
+      "type": "registry:component",
+      "title": "Name Tag Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Name tag. Skip the question if the user already named one. A pointer with a name tag that trails a beat behind, like a shared editor. Use it on collaboration pages.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-cursor-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NameTagCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NameTagCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: NameTagCursor and the NameTagCursorProps type. Pass `name` (tag text, default \"Maya\"), `children` and `className`. Installs ui-animated-icons for the demo content."
     },
     {
       "name": "navbar",
@@ -5185,6 +5368,36 @@
         }
       ],
       "docs": "Named export: Piano. Supports `defaultVolume` (0 to 1), `defaultShowKeys` (boolean), and `className`. Synthesizes real acoustic piano notes using native Web Audio API."
+    },
+    {
+      "name": "pixel-trail-cursor",
+      "type": "registry:component",
+      "title": "Pixel Trail Cursor",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This is the Pixel trail. Skip the question if the user already named one. Hard squares in the theme colour strike under the pointer and dissolve behind it in a blur. Use it on a playful or retro card or hero.",
+      "categories": [
+        "utilities",
+        "marketing"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-cursor-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PixelTrailCursorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PixelTrailCursorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named and default export: PixelTrailCursor and the PixelTrailCursorProps type. Pass `columns` (squares across the frame, default 20; rows follow the height and the grid coarsens past 4200 cells), `children` and `className`."
     },
     {
       "name": "platform-grid",
@@ -8198,6 +8411,35 @@
         }
       ],
       "docs": "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki."
+    },
+    {
+      "name": "ui-cursor-stage",
+      "type": "registry:ui",
+      "title": "UI Cursor Stage",
+      "author": "AlgorizeTech",
+      "description": "The rounded stage, pointer watcher and arrow shared by the seven cursor items.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/cursor-stage.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/cursor-stage.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own."
     },
     {
       "name": "ui-error-kit",

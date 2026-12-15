@@ -1704,9 +1704,64 @@ export const META: Record<string, ItemMeta> = {
   },
   "cursor-animation": {
     description:
-      "Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
+      "Deprecated all-in-one wrapper for the seven cursor effects. Install image-trail-cursor, label-cursor, disc-cursor, pixel-trail-cursor, name-tag-cursor, magnetic-cursor or glow-trail-cursor instead.",
     categories: ["utilities", "marketing"],
-    docs: "Named export: CursorAnimation. `variant` is image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label` tune the trail, `name` the tag, `columns` the pixel grid width. `label` reads `data-cursor-label`; `cursor` is a spring-follow dot reading `data-cursor-grow`; `magnetic` reads `data-cursor-magnet`. Custom cursors yield to elements that set their own cursor. Wrap a region rather than the page. Pointer-only — no effect on touch.",
+    docs: "Named and default export: CursorAnimation, which renders the matching effect from `variant` (image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label`, `name` and `columns` pass through). It also re-exports ImageTrailCursor, LabelCursor, DiscCursor, PixelTrailCursor, NameTagCursor, MagneticCursor and GlowTrailCursor, and therefore installs all seven. Import the per-effect files in new code.",
+  },
+  "image-trail-cursor": {
+    title: "Image Trail Cursor",
+    description:
+      "Photos blur in along the pointer's path, drift along its heading and fade away, behind a soft pointer arrow. Use it on portfolio and agency heroes.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: ImageTrailCursor and the ImageTrailCursorProps type. Pass `images` (string[], eight bundled photos by default), `distance` (px of pointer travel between photos, default 96), `label` (pill text beside the pointer, default \"Explore\", empty hides it), `children` (replaces the demo content) and `className`. GSAP moves everything; mouse and pen only, and under prefers-reduced-motion the system cursor stays.",
+  },
+  "label-cursor": {
+    title: "Label Cursor",
+    description:
+      "A soft pointer that opens into a pill naming whatever you hover. Use it for View, Play or Drag captions over cards and media.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: LabelCursor and the LabelCursorProps type. Put `data-cursor-label=\"View project\"` on any element inside it; the nearest ancestor with the attribute wins. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor.",
+  },
+  "disc-cursor": {
+    title: "Disc Cursor",
+    description:
+      "A spring-follow dot that inverts what is under it and scales up over any element marked data-cursor-grow. Use it as a custom cursor that grows over headings and links.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: DiscCursor and the DiscCursorProps type. Put `data-cursor-grow` on any element inside it. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor.",
+  },
+  "pixel-trail-cursor": {
+    title: "Pixel Trail Cursor",
+    description:
+      "Hard squares in the theme colour strike under the pointer and dissolve behind it in a blur. Use it on a playful or retro card or hero.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: PixelTrailCursor and the PixelTrailCursorProps type. Pass `columns` (squares across the frame, default 20; rows follow the height and the grid coarsens past 4200 cells), `children` and `className`.",
+  },
+  "name-tag-cursor": {
+    title: "Name Tag Cursor",
+    description:
+      "A pointer with a name tag that trails a beat behind, like a shared editor. Use it on collaboration pages.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: NameTagCursor and the NameTagCursorProps type. Pass `name` (tag text, default \"Maya\"), `children` and `className`. Installs ui-animated-icons for the demo content.",
+  },
+  "magnetic-cursor": {
+    title: "Magnetic Cursor",
+    description:
+      "A dot that opens into a frame around any element marked data-cursor-magnet and pulls that element toward the pointer. Use it on buttons and links.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: MagneticCursor and the MagneticCursorProps type. Put `data-cursor-magnet` on any element inside it; the element leans about a third of the way toward the pointer and springs back. Pass `children` and `className`.",
+  },
+  "glow-trail-cursor": {
+    title: "Glow Trail Cursor",
+    description:
+      "A tapering comet of soft dots chases the pointer, each following the one before it, and fades to nothing. Use it on dark, atmospheric heroes.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: GlowTrailCursor and the GlowTrailCursorProps type. Pass `children` to replace the demo content and `className` for the root.",
+  },
+  "ui-cursor-stage": {
+    description:
+      "The rounded stage, pointer watcher and arrow shared by the seven cursor items.",
+    categories: ["utilities"],
+    docs: "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own.",
   },
   "ui-fluid-glass-slider": {
     description:
