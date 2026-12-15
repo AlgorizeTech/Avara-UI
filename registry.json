@@ -115,16 +115,16 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/add-to-cart-button-motion.json",
-        "https://avaraui.com/r/async-button-motion.json",
-        "https://avaraui.com/r/follow-button-motion.json",
-        "https://avaraui.com/r/hold-to-confirm-motion.json",
-        "https://avaraui.com/r/interactive-button-motion.json",
-        "https://avaraui.com/r/payment-button-motion.json",
-        "https://avaraui.com/r/slide-to-confirm-motion.json",
-        "https://avaraui.com/r/split-button-motion.json",
-        "https://avaraui.com/r/star-button-motion.json",
-        "https://avaraui.com/r/waitlist-button-motion.json"
+        "https://avaraui.com/r/add-to-cart-button.json",
+        "https://avaraui.com/r/async-button.json",
+        "https://avaraui.com/r/follow-button.json",
+        "https://avaraui.com/r/hold-to-confirm.json",
+        "https://avaraui.com/r/interactive-button.json",
+        "https://avaraui.com/r/payment-button.json",
+        "https://avaraui.com/r/slide-to-confirm.json",
+        "https://avaraui.com/r/split-button.json",
+        "https://avaraui.com/r/star-button.json",
+        "https://avaraui.com/r/waitlist-button.json"
       ],
       "files": [
         {
@@ -4233,7 +4233,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -4676,7 +4675,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -6158,7 +6156,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -6166,6 +6163,11 @@
           "path": "src/components/custom/blocks/motion/PaymentButtonBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/PaymentButtonBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/action-button-base.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/action-button-base.ts"
         }
       ],
       "docs": "Motion build of `payment-button` — same props, markup and install path; install one or the other. Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit."
@@ -7985,7 +7987,6 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-action-button-motion-kit.json",
         "utils"
       ],
       "files": [
@@ -9348,35 +9349,6 @@
         }
       ],
       "docs": "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass."
-    },
-    {
-      "name": "ui-action-button-motion-kit",
-      "type": "registry:ui",
-      "title": "UI Action Button Motion Kit",
-      "author": "AlgorizeTech",
-      "description": "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
-      "categories": [
-        "actions"
-      ],
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/ui/action-button-motion-kit.tsx",
-          "type": "registry:ui",
-          "target": "components/custom/ui/action-button-motion-kit.tsx"
-        },
-        {
-          "path": "src/components/custom/ui/action-button-base.ts",
-          "type": "registry:ui",
-          "target": "components/custom/ui/action-button-base.ts"
-        }
-      ],
-      "docs": "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button)."
     },
     {
       "name": "ui-animated-icons",

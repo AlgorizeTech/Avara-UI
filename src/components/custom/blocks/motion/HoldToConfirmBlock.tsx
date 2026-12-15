@@ -17,7 +17,31 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/components/custom/ui/action-button-base";
-import { SlideSwap } from "@/components/custom/ui/action-button-motion-kit";
+
+function SlideSwap({
+  children,
+  reduce,
+  className,
+}: {
+  children: React.ReactNode;
+  reduce: boolean;
+  className?: string;
+}) {
+  return (
+    <motion.span
+      initial={{ opacity: 0, y: reduce ? 0 : 4 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: EASE_OUT } }}
+      exit={{
+        opacity: 0,
+        y: reduce ? 0 : -4,
+        transition: { duration: 0.14, ease: EASE_OUT },
+      }}
+      className={cn("col-start-1 row-start-1", className)}
+    >
+      {children}
+    </motion.span>
+  );
+}
 
 /* -------------------------------------------------------------------------- */
 /* 3. HoldToConfirm                                                           */

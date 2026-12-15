@@ -472,12 +472,6 @@ export const META: Record<string, ItemMeta> = {
     categories: ["actions"],
     docs: "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass.",
   },
-  "ui-action-button-motion-kit": {
-    description:
-      "The two small shared swap components behind the Motion action button items. Installs with them; you rarely add it yourself.",
-    categories: ["actions"],
-    docs: "Not used on its own: the Motion action button items import it. Named exports: SlideSwap (shared by hold-to-confirm and slide-to-confirm) and PaymentSwap (shared by payment-button and interactive-button).",
-  },
   button: {
     usageDependencies: ["icons"],
     description:

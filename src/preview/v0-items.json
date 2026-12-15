@@ -14,6 +14,10 @@
     "join-waitlist": "Action Buttons — Join Waitlist",
     "deploy-cart": "Action Buttons — Deploy & Cart",
     "save-changes-pay": "Action Buttons — Save Changes & Pay",
+    "hold-to-confirm": "Action Buttons — Hold to Confirm",
+    "add-to-cart": "Action Buttons — Add to Cart",
+    "payment-button": "Action Buttons — Payment Button",
+    "follow-button": "Action Buttons — Follow Button",
     "liquid-fill": "Action Buttons — Liquid Fill"
   },
   "action-buttons-motion": {
@@ -23,6 +27,10 @@
     "join-waitlist": "Action Buttons — Join Waitlist",
     "deploy-cart": "Action Buttons — Deploy & Cart",
     "save-changes-pay": "Action Buttons — Save Changes & Pay",
+    "hold-to-confirm": "Action Buttons — Hold to Confirm",
+    "add-to-cart": "Action Buttons — Add to Cart",
+    "payment-button": "Action Buttons — Payment Button",
+    "follow-button": "Action Buttons — Follow Button",
     "liquid-fill": "Action Buttons — Liquid Fill"
   },
   "agent-graph": {

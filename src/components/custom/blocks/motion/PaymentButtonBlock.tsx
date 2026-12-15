@@ -14,7 +14,30 @@ import {
   Lock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { PaymentSwap } from "@/components/custom/ui/action-button-motion-kit";
+import { EASE_OUT } from "@/components/custom/ui/action-button-base";
+
+function PaymentSwap({
+  children,
+  reduceMotion,
+}: {
+  children: React.ReactNode;
+  reduceMotion: boolean;
+}) {
+  return (
+    <motion.span
+      initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+      animate={{ opacity: 1, y: 0, transition: { duration: 0.24, ease: EASE_OUT } }}
+      exit={{
+        opacity: 0,
+        y: reduceMotion ? 0 : -4,
+        transition: { duration: 0.14, ease: EASE_OUT },
+      }}
+      className="col-start-1 row-start-1 flex items-center justify-center gap-2 whitespace-nowrap"
+    >
+      {children}
+    </motion.span>
+  );
+}
 
 /* -------------------------------------------------------------------------- */
 /* 9. PaymentButton                                                           */
