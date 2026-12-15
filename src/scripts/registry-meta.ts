@@ -1081,9 +1081,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "avatar-stack": {
     description:
-      "A row of overlapping faces that folds the rest into a +N disc and takes a trailing action. Use it as the social-proof cue under a headline or beside a count.",
+      "A row of overlapping faces built from an avatars array: zoom or spread on hover, a name tooltip, a +N disc for the rest and a trailing action. Use it as the social-proof cue under a headline or beside a count.",
     categories: ["data-display"],
-    docs: "Named export: AvatarStack. `avatars` are { src, alt? }; `size` sm | md | lg; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips.",
+    docs: "Named export: AvatarStack (default). `avatars` are { src, alt?, name?, designation? }; `variant` default | zoom | spread; `type` default | tooltip | tooltip-arrow; `size` sm | md | lg | xl; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips. `variant=\"shift\"` still works and installs avatar-group too; use avatar-group directly for that style.",
+  },
+  "avatar-group": {
+    description:
+      "A composable group of overlapping faces that lift on a spring when hovered, with one tooltip that glides between them. Use it for active viewers and team rows where you place each face yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: AvatarGroup and AvatarGroupTooltipArrow; Avatar and AvatarGroupTooltip come from the avatar-stack-kit item. Place <Avatar> children inside <AvatarGroup>, each with an <img> and an optional <AvatarGroupTooltip designation>. `translate` is the lift (default -30%), `invertOverlap` keeps earlier faces on top, `showTooltip` turns the tooltip off, `transition` tunes the spring.",
+  },
+  "ui-avatar-stack-kit": {
+    description:
+      "The round Avatar and AvatarGroupTooltip parts shared by the avatar-stack and avatar-group items. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: Avatar, AvatarGroupTooltip, SIZES, ENTRANCE_CSS and the AvatarStackSize and AvatarProps types.",
   },
   "fashion-hero": {
     description:

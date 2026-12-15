@@ -142,6 +142,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `radio-button`: 4 variants. All live: https://avaraui.com/view/radio-button
 - `secure-envelope`: 6 variants. All live: https://avaraui.com/view/secure-envelope
 - `command-palette`: 3 variants. All live: https://avaraui.com/view/command-palette
+- `avatar-stack`: 2 variants. All live: https://avaraui.com/view/avatar-stack
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar

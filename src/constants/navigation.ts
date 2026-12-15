@@ -142,7 +142,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Avatar Stack",
         slug: "avatar-stack",
-        keywords: ["avatar", "avatars", "faces", "group", "stack", "overlap", "social proof", "people"],
+        keywords: ["avatar", "avatars", "avatar group", "shift", "faces", "group", "stack", "overlap", "social proof", "people"],
       },
       { label: "Book Flip", slug: "book-flip" },
       {

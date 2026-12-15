@@ -75,6 +75,7 @@ import { profileCard } from "./profile-card";
 import { radioButton } from "./radio-button";
 import { secureEnvelope } from "./secure-envelope";
 import { commandPalette } from "./command-palette";
+import { avatarStack } from "./avatar-stack";
 import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
@@ -162,6 +163,7 @@ export const pageVariants: PageVariants[] = [
   radioButton,
   secureEnvelope,
   commandPalette,
+  avatarStack,
   fallingTags,
   memoriesCard,
   menubar,
@@ -214,9 +216,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Its two examples are scroll-pacing profiles of one cinematic layout (default or slow
   // transition), a setting rather than two designs (audited 2026-11-10).
   "scroll-split-cards",
-  // Its examples differ by hover behaviour (zoom or spread), tooltip type (none, plain, arrow),
-  // size and an action slot, all props of one row of faces (audited 2026-11-10).
-  "avatar-stack",
   // Its examples are states of one picker (an error, disabled past dates, a time column), all props
   // (audited 2026-11-10).
   "date-picker",
