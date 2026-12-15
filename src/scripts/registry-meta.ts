@@ -581,7 +581,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A one-time-code card with no confirm button: the last digit starts the check, a right code glides into a verified confirmation, a wrong one shakes and clears. Boxed or underlined. Use it for email or SMS verification steps.",
     categories: ["forms", "authentication"],
-    docs: "Named exports: OtpInput, OtpInputProps, OtpVariant, OtpChannel. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
+    docs: "Named exports: OtpInput, OtpInputProps, OtpCopy, OtpVariant, OtpChannel. `copy` (Partial<OtpCopy>) replaces any line of text; the defaults sit in DEFAULT_COPY at the top of the file. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
   },
   folder: {
     description:
