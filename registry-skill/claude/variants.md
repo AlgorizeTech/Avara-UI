@@ -123,6 +123,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `terminal`: 3 variants. All live: https://avaraui.com/view/terminal
 - `counter`: 8 variants. All live: https://avaraui.com/view/counter
 - `designs-toolkit`: 2 variants. All live: https://avaraui.com/view/designs-toolkit
+- `animated-typography`: 3 variants. All live: https://avaraui.com/view/animated-typography
 - `glass-panel`: 2 variants. All live: https://avaraui.com/view/glass-panel
 - `otp-input`: 2 variants. All live: https://avaraui.com/view/otp-input
 - `progress`: 2 variants. All live: https://avaraui.com/view/progress

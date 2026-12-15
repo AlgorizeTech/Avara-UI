@@ -1605,9 +1605,27 @@ export const META: Record<string, ItemMeta> = {
   },
   "animated-typography": {
     description:
-      "Headings and paragraphs that animate in with scramble, typewriter, rotating-word, blur and reveal effects. Use it for section titles that should draw the eye once.",
+      "Headings and paragraphs that animate in with one effect: scramble, colour reveal, wave, flip, spring, spotlight, split, underline, blur rise or colour wipe. Use it for section titles that should draw the eye once. Also forwards the old rotating-word and entrance values to rotating-text and text-entrance, so it installs those too.",
     categories: ["typography", "marketing"],
-    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. `char-rise`, `wave` and `spin-in` animate per letter, `blur-in-up` per word (`renderWord(word, index)` swaps what a word renders as).",
+    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. `variant` is one of ten effects (matrix-scramble, color-reveal, wavy-float, 3d-perspective-flip, elastic-spring, spotlight-reveal, split-stagger, underline-draw, blur-rise, color-wipe); blur-rise and color-wipe take rich `children` in place of `text`. `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies: CSS and timers only. Deprecated: variant=\"letter-bounce\" | \"typewriter\" | \"word-flip\" | \"blur-swap\" forwards to RotatingText and variant=\"char-rise\" | \"wave\" | \"spin-in\" | \"blur-in-up\" to TextEntrance (with words, interval, prefixPosition, index and renderWord); use the rotating-text and text-entrance items for them.",
+  },
+  "rotating-text": {
+    description:
+      "A line of text where one word is swapped for the next on a timer: letters bounce, a caret types and deletes, words flip or blur through. Use it for \"Build beautiful ...\" value propositions.",
+    categories: ["typography", "marketing"],
+    docs: "Named exports: RotatingText, RotatingTextProps, RotatingTextEffect, PrefixPosition. `effect` is letter-bounce, typewriter, word-flip or blur-swap. `words` are cycled between `titlePrefix` and `titleSuffix`, one every `interval` ms (2400; the typewriter holds a finished word 1800), or `index` shows words[index] when something else keeps time; plain strings animate letter by letter, other nodes move whole. `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes; the default for the typewriter). Also takes as, color, align, size, delay, speed, bare and play. Installs ui-typography-frame.",
+  },
+  "text-entrance": {
+    description:
+      "Text that enters once, letter by letter or word by word, from a small rise, a wave, a spin or a blur. Use it for a headline that arrives as the page loads.",
+    categories: ["typography", "marketing"],
+    docs: "Named exports: TextEntrance, TextEntranceProps, TextEntranceEffect. `effect` is char-rise (letters fade up over half a second), wave, spin-in (letters scale up while turning) or blur-in-up (words lift out of a blur). `renderWord(word, index)` swaps what a word renders as on blur-in-up while keeping its entrance. Also takes as, color, align, size, delay, speed, bare and play (false renders the text at rest). Springs are solved once into CSS linear() easings; no runtime dependencies. Installs ui-typography-frame.",
+  },
+  "ui-typography-frame": {
+    description:
+      "The tag, colour, size and screen-reader copy that the animated-typography, rotating-text and text-entrance items render into. Installs with them; you rarely add it yourself.",
+    categories: ["typography"],
+    docs: "Named exports: TypographyFrame, TypographyBaseProps, TypographyTag, TypographyColor, TypographyAlign.",
   },
   "text-animation": {
     description:

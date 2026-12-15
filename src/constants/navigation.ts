@@ -135,7 +135,11 @@ const rawNavigation: NavigationItem[] = [
       { label: "Animated List", slug: "animated-list" },
       { label: "Animated Number", slug: "animated-number" },
       { label: "Animated Timeline", slug: "animated-timeline" },
-      { label: "Animated Typography", slug: "animated-typography" },
+      {
+        label: "Animated Typography",
+        slug: "animated-typography",
+        keywords: ["rotating text", "rotating words", "word rotator", "typewriter", "text entrance", "letter animation", "kinetic typography", "text effects"],
+      },
       { label: "Api Playground", slug: "api-playground" },
       { label: "Apple Select", slug: "apple-select" },
       { label: "Audio Player", slug: "audio-player" },

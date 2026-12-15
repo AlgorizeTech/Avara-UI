@@ -54,6 +54,7 @@ import { splitFlap } from "./split-flap";
 import { terminal } from "./terminal";
 import { counter } from "./counter";
 import { designsToolkit } from "./designs-toolkit";
+import { animatedTypography } from "./animated-typography";
 import { glassPanel } from "./glass-panel";
 import { otpInput } from "./otp-input";
 import { progress } from "./progress";
@@ -144,6 +145,7 @@ export const pageVariants: PageVariants[] = [
   terminal,
   counter,
   designsToolkit,
+  animatedTypography,
   glassPanel,
   otpInput,
   progress,
