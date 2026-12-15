@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-review-swap",
+  "title": "UI Review Swap",
+  "author": "AlgorizeTech",
+  "description": "The blur swap motion shared by the stacked and logo review carousels: keyframes, easing curves and the useWaitSwap hook.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/custom/ui/review-swap.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\n\n/** Shared by the reviews items that swap text or images with a blur: the stacked carousel and the logo carousel. */\nexport const EASE_OUT = \"cubic-bezier(0, 0, 0.58, 1)\";\nexport const EXPO_OUT = \"cubic-bezier(0.16, 1, 0.3, 1)\";\n\n// How each swapping piece of text or image comes in (CSS) and goes out (WAAPI).\nexport const SWAP_KEYFRAMES = `\n\t@keyframes reviews-rating-in { from { opacity: 0; translate: 0 8px; filter: blur(4px); } }\n\t@keyframes reviews-name-in { from { opacity: 0; translate: 0 12px; filter: blur(4px); } }\n\t@keyframes reviews-role-in { from { opacity: 0; translate: 0 10px; filter: blur(4px); } }\n\t@keyframes reviews-quote-in { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }\n\t@keyframes reviews-logo-quote-in { from { opacity: 0; translate: 0 28px; } }\n\t@keyframes reviews-logo-image-in { from { opacity: 0; scale: 1.08; } }\n`;\n\nexport type SwapMotion = {\n\t/** Values the element rests at once it has come in. */\n\trest: Record<string, string>;\n\t/** Values the leaving element animates to. */\n\texit: Record<string, string>;\n\t/** ms */\n\tduration: number;\n\t/** ms, applied to the way out as well as the way in */\n\tdelay?: number;\n\teasing: string;\n};\n\n/** From the element's current computed values to `to`, as WAAPI keyframes. */\nfunction fromCurrent(el: Element, to: Record<string, string>) {\n\tconst style = getComputedStyle(el);\n\tconst frames: Record<string, string[]> = {};\n\tfor (const key of Object.keys(to)) {\n\t\tframes[key] = [style.getPropertyValue(key), to[key]];\n\t}\n\treturn frames;\n}\n\n/**\n * One element swapped in \"wait\" order: when `itemKey` changes, the element on\n * screen animates out from wherever it is, and only once that ends is the\n * latest item rendered (it comes in with its own CSS animation). If the key\n * comes back mid-exit, the element settles back to rest from where it got to.\n * `ref` must be attached to the swapped element.\n */\nexport function useWaitSwap<T, E extends HTMLElement>(\n\tref: React.RefObject<E | null>,\n\titem: T,\n\titemKey: string,\n\tmotion: SwapMotion,\n) {\n\tconst [shownKey, setShownKey] = useState(itemKey);\n\tconst leaving = shownKey !== itemKey;\n\n\t// The leaving element keeps showing the item it had; otherwise it follows\n\t// the current one. Held in state (synced during render while not leaving)\n\t// so render never reads a ref.\n\tconst [lastShown, setLastShown] = useState(item);\n\tif (!leaving && lastShown !== item) setLastShown(item);\n\tconst latestKey = useRef(itemKey);\n\tconst motionRef = useRef(motion);\n\tuseEffect(() => {\n\t\tlatestKey.current = itemKey;\n\t\tmotionRef.current = motion;\n\t});\n\n\tuseEffect(() => {\n\t\tif (!leaving) return;\n\t\tconst el = ref.current;\n\t\tif (!el) {\n\t\t\tsetShownKey(latestKey.current);\n\t\t\treturn;\n\t\t}\n\t\tconst { exit, duration, delay = 0, easing } = motionRef.current;\n\t\tlet done = false;\n\t\tconst animation = el.animate(fromCurrent(el, exit), {\n\t\t\tduration,\n\t\t\tdelay,\n\t\t\teasing,\n\t\t\tfill: \"both\",\n\t\t});\n\t\tanimation.finished\n\t\t\t.then(() => {\n\t\t\t\tdone = true;\n\t\t\t\tsetShownKey(latestKey.current);\n\t\t\t})\n\t\t\t.catch(() => {});\n\t\treturn () => {\n\t\t\tif (done) return;\n\t\t\t// The key came back before the exit finished: settle back from here.\n\t\t\tconst { rest } = motionRef.current;\n\t\t\tel.animate(fromCurrent(el, rest), {\n\t\t\t\tduration,\n\t\t\t\tdelay,\n\t\t\t\teasing,\n\t\t\t\tfill: \"backwards\",\n\t\t\t});\n\t\t\tanimation.cancel();\n\t\t};\n\t}, [leaving, ref]);\n\n\treturn { shown: leaving ? lastShown : item, shownKey };\n}\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/review-swap.tsx"
+    }
+  ],
+  "docs": "Named exports: EASE_OUT, EXPO_OUT, SWAP_KEYFRAMES, SwapMotion and useWaitSwap. Not used on its own: reviews-stacked and reviews-logo-carousel import it.",
+  "categories": [
+    "marketing",
+    "data-display"
+  ],
+  "type": "registry:ui"
+}

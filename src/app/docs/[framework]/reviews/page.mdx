@@ -11,36 +11,35 @@ import { extractCode } from "@/lib/code";
 
 A testimonials section in five layouts, from a marquee to a stacked carousel.
 
-export const usageStackedCarousel = `import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
+export const usageStackedCarousel = `import { ReviewsStacked } from "@/components/custom/blocks/ReviewsStackedBlock";
 
 export default function StackedCarouselDemo() {
-  return <ReviewsBlock variant="stacked-carousel" />;
+  return <ReviewsStacked />;
 }`;
 
-export const usageVerticalMarquee = `import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
+export const usageVerticalMarquee = `import { ReviewsMarquee } from "@/components/custom/blocks/ReviewsMarqueeBlock";
 
 export default function VerticalMarqueeDemo() {
-  return <ReviewsBlock variant="up-down-vertical-marquee" />;
+  return <ReviewsMarquee />;
 }`;
 
-export const usageLogoCarousel = `import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
+export const usageLogoCarousel = `import { ReviewsLogoCarousel } from "@/components/custom/blocks/ReviewsLogoCarouselBlock";
 
 export default function LogoCarouselDemo() {
-  return <ReviewsBlock variant="logo-carousel" />;
+  return <ReviewsLogoCarousel />;
 }`;
 
-export const usageTestimonialLoom = `import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
+export const usageTestimonialLoom = `import { ReviewsLoom } from "@/components/custom/blocks/ReviewsLoomBlock";
 
 export default function TestimonialLoomDemo() {
-  return <ReviewsBlock variant="testimonial-loom" />;
+  return <ReviewsLoom />;
 }`;
 
-export const usageTestimonialSwitcher = `import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
+export const usageTestimonialSwitcher = `import { ReviewsSwitcher } from "@/components/custom/blocks/ReviewsSwitcherBlock";
 
 export default function TestimonialSwitcherDemo() {
   return (
-    <ReviewsBlock
-      variant="interactive-testimonial-switcher"
+    <ReviewsSwitcher
       title="Voices of Our Happy Partners"
       subtitle="Our clients come to us for reliability and stay with us for results. Here's what they have to say about their experience working with our dedicated developers and delivery teams."
     />
@@ -53,68 +52,127 @@ export default function TestimonialSwitcherDemo() {
     { name: "marqueeSpeed", label: "Marquee Duration (Seconds)", min: 40, max: 200, step: 5, defaultValue: 100 },
   ]}
   columns={1}
-  installation={<Installation name="reviews" usage="below" />}
+  installation={<Installation name="reviews-switcher" usage="below" />}
   examples={[
     {
       title: "Interactive Testimonial Switcher",
       propNotes: [
         {
-          lead: "Spotlight Switcher & Video Lightbox",
-          prop: "variant",
-          value: '"interactive-testimonial-switcher"',
-          effect:
-            "renders an active spotlight card with bottom-aligned thumbnail swapper, dynamic quote updates, and video playback badge.",
+          lead: "Render",
+          prop: "ReviewsSwitcher",
+          effect: "with `reviews`; a review with `videoUrl` opens a play modal from its thumbnail.",
         },
       ],
       props: { variant: "interactive-testimonial-switcher" },
       usage: usageTestimonialSwitcher,
-      code: extractCode("src/components/custom/blocks/ReviewsBlock.tsx"),
-    },
-    {
-      title: "Testimonial Loom Pro (Envelope Carousel)",
-      propNotes: [
-        {
-          lead: "4-Stage Envelope Choreography",
-          prop: "variant",
-          value: '"testimonial-loom"',
-          effect:
-            "opens the 3D top envelope flap, extracts the ruled testimonial letter card upward out of the pocket, and settles it onto the front of the envelope with a rubber postmark and mini-envelope thumbnail selector.",
-        },
-      ],
-      props: { variant: "testimonial-loom" },
-      usage: usageTestimonialLoom,
-      code: extractCode("src/components/custom/blocks/ReviewsBlock.tsx"),
-    },
-    {
-      title: "UpDown Vertical Marquee",
-      propNotes: [{ lead: "Features", prop: "up-down-vertical-marquee", value: "UpDown Vertical Marquee", effect: "renders 4 infinite vertical marquee columns scrolling up and down with hover pause." }],
-      props: { variant: "up-down-vertical-marquee" },
-      usage: usageVerticalMarquee,
-    },
-    {
-      title: "3D Stacked Cards Carousel with Rolling Motion & Arrows",
-      propNotes: [{ lead: "Features", prop: "stacked-carousel", value: "3D Stacked Carousel", effect: "renders 3 stacked portrait cards with smooth rolling rotation motion and arrow navigation." }],
-      props: { variant: "stacked-carousel" },
-      usage: usageStackedCarousel,
-    },
-    {
-      title: "Interactive Brand Logo Carousel",
-      propNotes: [{ lead: "Features", prop: "logo-carousel", value: "Logo Carousel", effect: "renders interactive company logo tabs with split testimonial quote card and author portrait." }],
-      props: { variant: "logo-carousel" },
-      usage: usageLogoCarousel,
-      code: extractCode("src/components/custom/blocks/ReviewsBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/ReviewsSwitcherBlock.tsx"),
     },
   ]}
 />
 
+<ExampleShowcase minHeight={470}
+  name="reviews"
+  controls={[
+    { name: "marqueeSpeed", label: "Marquee Duration (Seconds)", min: 40, max: 200, step: 5, defaultValue: 100 },
+  ]}
+  columns={1}
+  installation={<Installation name="reviews-loom" usage="below" />}
+  examples={[
+    {
+      title: "Testimonial Loom Pro (Envelope Carousel)",
+      propNotes: [
+        {
+          lead: "Render",
+          prop: "ReviewsLoom",
+          effect: "with `reviews`. `autoSlide` turns the letters over on a timer.",
+        },
+      ],
+      props: { variant: "testimonial-loom" },
+      usage: usageTestimonialLoom,
+      code: extractCode("src/components/custom/blocks/ReviewsLoomBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={470}
+  name="reviews"
+  controls={[
+    { name: "marqueeSpeed", label: "Marquee Duration (Seconds)", min: 40, max: 200, step: 5, defaultValue: 100 },
+  ]}
+  columns={1}
+  installation={<Installation name="reviews-marquee" usage="below" />}
+  examples={[
+    {
+      title: "UpDown Vertical Marquee",
+      propNotes: [
+        {
+          lead: "Render",
+          prop: "ReviewsMarquee",
+          effect: "with `reviews`. `marqueeSpeed` is the seconds for one loop.",
+        },
+      ],
+      props: { variant: "up-down-vertical-marquee" },
+      usage: usageVerticalMarquee,
+      code: extractCode("src/components/custom/blocks/ReviewsMarqueeBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={470}
+  name="reviews"
+  controls={[
+    { name: "marqueeSpeed", label: "Marquee Duration (Seconds)", min: 40, max: 200, step: 5, defaultValue: 100 },
+  ]}
+  columns={1}
+  installation={<Installation name="reviews-stacked" usage="below" />}
+  examples={[
+    {
+      title: "3D Stacked Cards Carousel with Rolling Motion & Arrows",
+      propNotes: [
+        {
+          lead: "Render",
+          prop: "ReviewsStacked",
+          effect: "with `reviews`. `autoSlide` and `autoSlideInterval` (ms) set the timer.",
+        },
+      ],
+      props: { variant: "stacked-carousel" },
+      usage: usageStackedCarousel,
+      code: extractCode("src/components/custom/blocks/ReviewsStackedBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={470}
+  name="reviews"
+  controls={[
+    { name: "marqueeSpeed", label: "Marquee Duration (Seconds)", min: 40, max: 200, step: 5, defaultValue: 100 },
+  ]}
+  columns={1}
+  installation={<Installation name="reviews-logo-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Interactive Brand Logo Carousel",
+      propNotes: [
+        {
+          lead: "Render",
+          prop: "ReviewsLogoCarousel",
+          effect: "with `reviews`; each review's `logo` and `company` make its tab.",
+        },
+      ],
+      props: { variant: "logo-carousel" },
+      usage: usageLogoCarousel,
+      code: extractCode("src/components/custom/blocks/ReviewsLogoCarouselBlock.tsx"),
+    },
+  ]}
+/>
 
 ## About Shadcn Review Section
 
-**What it is.** A review and testimonial section with five layouts chosen by `variant`: `interactive-testimonial-switcher`, `testimonial-loom`, `stacked-carousel`, `logo-carousel` and `up-down-vertical-marquee`. Pass `reviews` as `ReviewItem[]` with a name, role, avatar, rating and quote; set `title` and `subtitle` for the heading.
+**What it is.** A review and testimonial section in five components, one per layout: `ReviewsSwitcher`, `ReviewsLoom`, `ReviewsMarquee`, `ReviewsStacked` and `ReviewsLogoCarousel`. Pass `reviews` as `ReviewItem[]` with a name, role, avatar, rating and quote; set `title` and `subtitle` for the heading.
 
 **How it is built.** Plain React and CSS with theme tokens, `lucide-react` icons and the library's Star Rating, and no animation library. The carousels use CSS transitions and the optional `autoSlide` timer; the marquee moves four columns, two up and two down, and pauses on hover.
 
-**When to use it.** Use it for social proof near the end of a landing page. Pick the marquee for a lively wall of short quotes, `stacked-carousel` or `logo-carousel` for a few longer quotes, and `interactive-testimonial-switcher` when some reviews are videos.
+**When to use it.** Use it for social proof near the end of a landing page. Pick the marquee for a lively wall of short quotes, the stacked or logo carousel for a few longer quotes, and the switcher when some reviews are videos.
 
 ## For AI agents
 
@@ -123,7 +181,7 @@ export default function TestimonialSwitcherDemo() {
 **When to use**
 
 - Client testimonials and social proof on a landing page or agency site
-- A wall of short reviews (`up-down-vertical-marquee`) or a few featured quotes with portraits or logos
+- A wall of short reviews (`ReviewsMarquee`) or a few featured quotes with portraits or logos
 
 **When not to use**
 
@@ -132,9 +190,10 @@ export default function TestimonialSwitcherDemo() {
 
 **Agent notes**
 
-- Import `{ ReviewsBlock }` from `@/components/custom/blocks/ReviewsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Five registry items, one per layout: ask the user which one they want, then install only that item. Import it from its own file: `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each from `@/components/custom/blocks/<Name>Block`.
+- `ReviewsBlock` with `variant` still works and forwards to these, but it makes `reviews` install all five. Do not use it in new code.
 - `reviews` takes `ReviewItem[]`. Without it the block shows built-in sample reviews, so replace them.
-- `autoSlide` and `autoSlideInterval` control the carousels; `marqueeSpeed` the marquee.
+- `autoSlide` is read by `ReviewsStacked` and `ReviewsLoom`, `autoSlideInterval` by `ReviewsStacked`, and `marqueeSpeed` by `ReviewsMarquee`, `ReviewsLogoCarousel` and `ReviewsLoom`. `ReviewsSwitcher` has none of them.
 
 </AgentBrief>
 
@@ -153,9 +212,9 @@ export default function TestimonialSwitcherDemo() {
     <tbody>
       <tr>
         <td><code>variant</code></td>
-        <td><code>"interactive-testimonial-switcher" | "testimonial-loom" | "up-down-vertical-marquee" | "stacked-carousel" | "logo-carousel"</code></td>
+        <td><code>ReviewsVariant</code></td>
         <td><code>"up-down-vertical-marquee"</code></td>
-        <td>Determines the visual review layout style (interactive spotlight switcher with video badge, 4-stage interactive envelope loom, infinite up/down vertical marquee, 3D stacked cards, or brand logo carousel).</td>
+        <td>Only on the deprecated <code>ReviewsBlock</code>, which renders the matching component below. The five components have no <code>variant</code>.</td>
       </tr>
       <tr>
         <td><code>title</code></td>
@@ -205,7 +264,7 @@ export default function TestimonialSwitcherDemo() {
 
 ## Which review layout should I pick?
 
-Use `up-down-vertical-marquee` for many short quotes, `stacked-carousel` for three portrait cards, `logo-carousel` for quotes tied to company logos, and `interactive-testimonial-switcher` or `testimonial-loom` for a featured quote with a thumbnail switcher. All are the one `reviews` item.
+Use `ReviewsMarquee` for many short quotes, `ReviewsStacked` for three portrait cards, `ReviewsLogoCarousel` for quotes tied to company logos, and `ReviewsSwitcher` or `ReviewsLoom` for a featured quote with a thumbnail switcher. Each is its own item, so install only the one you use.
 
 ## How do I use my own reviews?
 
@@ -213,7 +272,7 @@ Pass `reviews` as an array of `ReviewItem`. Each has a name, role, avatar, ratin
 
 ## Can the carousels move on their own?
 
-Yes. Set `autoSlide` and optionally `autoSlideInterval` in milliseconds. The arrow buttons always work.
+Yes. Set `autoSlide` (`ReviewsStacked`, `ReviewsLoom`) and optionally `autoSlideInterval` in milliseconds (`ReviewsStacked`). The arrow buttons always work.
 
 ## Can I use it without Next.js?
 

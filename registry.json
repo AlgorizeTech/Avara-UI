@@ -5837,7 +5837,112 @@
       "type": "registry:component",
       "title": "Reviews",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This item holds 5 of them as looks of one component (interactive-testimonial-switcher, testimonial-loom, stacked-carousel, logo-carousel, up-down-marquee). Skip the question if the user already named one. A high-converting Review and Testimonial section with a 3D rotating background globe, smooth right-to-left marquee cards, and client rating badges.",
+      "description": "Deprecated: the original all-in-one reviews file. It forwards ReviewsBlock's variant values to the five reviews items (reviews-marquee, reviews-stacked, reviews-logo-carousel, reviews-loom, reviews-switcher) and re-exports them, so old imports keep working for one release. Install the one you use instead.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/reviews-logo-carousel.json",
+        "https://avaraui.com/r/reviews-loom.json",
+        "https://avaraui.com/r/reviews-marquee.json",
+        "https://avaraui.com/r/reviews-stacked.json",
+        "https://avaraui.com/r/reviews-switcher.json",
+        "https://avaraui.com/r/ui-review-item.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsBlock (default), ReviewsMarquee, ReviewsStacked, ReviewsLogoCarousel, ReviewsLoom, ReviewsSwitcher and the ReviewItem, ReviewsVariant and ReviewsProps types. `variant` is up-down-vertical-marquee (default) | stacked-carousel | logo-carousel | testimonial-loom | interactive-testimonial-switcher | testimonial-switcher; both switcher values render ReviewsSwitcher. Import the per-layout files in new code."
+    },
+    {
+      "name": "reviews-logo-carousel",
+      "type": "registry:component",
+      "title": "Reviews Logo Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive brand logo carousel. Skip the question if the user already named one. A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-swap.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsLogoCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsLogoCarouselBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsLogoCarousel and the ReviewsLogoCarouselProps and ReviewItem types. Pass `reviews` (each with `company` and an optional `logo` node), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. No animation library."
+    },
+    {
+      "name": "reviews-loom",
+      "type": "registry:component",
+      "title": "Reviews Loom",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Testimonial loom (envelope carousel). Skip the question if the user already named one. A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsLoomBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsLoomBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsLoom and the ReviewsLoomProps and ReviewItem types. Pass `reviews` (each can add `highlight`), `autoSlide` (default true), `marqueeSpeed` (default 100) and `className`. Four envelope stages play in turn and a mini envelope per review picks one. No animation library."
+    },
+    {
+      "name": "reviews-marquee",
+      "type": "registry:component",
+      "title": "Reviews Marquee",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Up-down vertical marquee. Skip the question if the user already named one. Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsMarqueeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsMarqueeBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsMarquee and the ReviewsMarqueeProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content }[]; sample reviews when omitted), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. Columns pause on hover. No animation library."
+    },
+    {
+      "name": "reviews-stacked",
+      "type": "registry:component",
+      "title": "Reviews Stacked",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the 3D stacked cards carousel. Skip the question if the user already named one. Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
       "categories": [
         "marketing",
         "data-display"
@@ -5847,20 +5952,49 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-swap.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/ReviewsBlock.tsx",
+          "path": "src/components/custom/blocks/ReviewsStackedBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ReviewsBlock.tsx"
+          "target": "components/custom/blocks/ReviewsStackedBlock.tsx"
         },
         {
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
         }
-      ]
+      ],
+      "docs": "Named exports: ReviewsStacked and the ReviewsStackedProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 4000) and `className`. Motion is a spring-driven CSS transform; no animation library."
+    },
+    {
+      "name": "reviews-switcher",
+      "type": "registry:component",
+      "title": "Reviews Switcher",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive Testimonial Switcher. Skip the question if the user already named one. A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsSwitcherBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsSwitcherBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library."
     },
     {
       "name": "ribbon-drift",
@@ -7939,6 +8073,53 @@
         }
       ],
       "docs": "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable."
+    },
+    {
+      "name": "ui-review-item",
+      "type": "registry:ui",
+      "title": "UI Review Item",
+      "author": "AlgorizeTech",
+      "description": "The review shape, its sample data, the review card and the section heading shared by the reviews items.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/star-rating.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/review-item.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/review-item.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewItem, DEFAULT_REVIEWS, ReviewCard and ReviewsHeading. Not used on its own: the reviews-* items import it."
+    },
+    {
+      "name": "ui-review-swap",
+      "type": "registry:ui",
+      "title": "UI Review Swap",
+      "author": "AlgorizeTech",
+      "description": "The blur swap motion shared by the stacked and logo review carousels: keyframes, easing curves and the useWaitSwap hook.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/review-swap.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/review-swap.tsx"
+        }
+      ],
+      "docs": "Named exports: EASE_OUT, EXPO_OUT, SWAP_KEYFRAMES, SwapMotion and useWaitSwap. Not used on its own: reviews-stacked and reviews-logo-carousel import it."
     },
     {
       "name": "ui-sheet",

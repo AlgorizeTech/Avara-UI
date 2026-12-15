@@ -688,7 +688,11 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["profile", "user profile", "member", "team", "bento", "glass", "glassmorphism"],
       },
       { label: "Orbital Timeline", slug: "radial-orbital-timeline", badge: "New", addedOn: "2026-12-08" },
-      { label: "Review Section", slug: "reviews" },
+      {
+        label: "Review Section",
+        slug: "reviews",
+        keywords: ["reviews", "testimonials", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
+      },
       {
         label: "Sidebar Section",
         slug: "sidebar",

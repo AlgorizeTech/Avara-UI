@@ -1809,8 +1809,51 @@ export const META: Record<string, ItemMeta> = {
   },
   reviews: {
     description:
-      "A high-converting Review and Testimonial section with a 3D rotating background globe, smooth right-to-left marquee cards, and client rating badges.",
+      "Deprecated: the original all-in-one reviews file. It forwards ReviewsBlock's variant values to the five reviews items (reviews-marquee, reviews-stacked, reviews-logo-carousel, reviews-loom, reviews-switcher) and re-exports them, so old imports keep working for one release. Install the one you use instead.",
     categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsBlock (default), ReviewsMarquee, ReviewsStacked, ReviewsLogoCarousel, ReviewsLoom, ReviewsSwitcher and the ReviewItem, ReviewsVariant and ReviewsProps types. `variant` is up-down-vertical-marquee (default) | stacked-carousel | logo-carousel | testimonial-loom | interactive-testimonial-switcher | testimonial-switcher; both switcher values render ReviewsSwitcher. Import the per-layout files in new code.",
+  },
+  "reviews-marquee": {
+    description:
+      "Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsMarquee and the ReviewsMarqueeProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content }[]; sample reviews when omitted), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. Columns pause on hover. No animation library.",
+  },
+  "reviews-stacked": {
+    description:
+      "Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsStacked and the ReviewsStackedProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 4000) and `className`. Motion is a spring-driven CSS transform; no animation library.",
+  },
+  "reviews-logo-carousel": {
+    description:
+      "A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsLogoCarousel and the ReviewsLogoCarouselProps and ReviewItem types. Pass `reviews` (each with `company` and an optional `logo` node), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. No animation library.",
+  },
+  "reviews-loom": {
+    description:
+      "A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsLoom and the ReviewsLoomProps and ReviewItem types. Pass `reviews` (each can add `highlight`), `autoSlide` (default true), `marqueeSpeed` (default 100) and `className`. Four envelope stages play in turn and a mini envelope per review picks one. No animation library.",
+  },
+  "reviews-switcher": {
+    description:
+      "A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library.",
+  },
+  "ui-review-item": {
+    description:
+      "The review shape, its sample data, the review card and the section heading shared by the reviews items.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewItem, DEFAULT_REVIEWS, ReviewCard and ReviewsHeading. Not used on its own: the reviews-* items import it.",
+  },
+  "ui-review-swap": {
+    description:
+      "The blur swap motion shared by the stacked and logo review carousels: keyframes, easing curves and the useWaitSwap hook.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: EASE_OUT, EXPO_OUT, SWAP_KEYFRAMES, SwapMotion and useWaitSwap. Not used on its own: reviews-stacked and reviews-logo-carousel import it.",
   },
   "particle-canvas": {
     description:
