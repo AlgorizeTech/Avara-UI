@@ -195,6 +195,9 @@
     "calendar-dashboard": "Calendar — Calendar dashboard",
     "liquid-glass": "Calendar — Liquid Glass"
   },
+  "calendar-picker": {
+    "calendar-picker": "Calendar Picker"
+  },
   "cash-calendar": {
     "cash-calendar": "Cash Calendar"
   },

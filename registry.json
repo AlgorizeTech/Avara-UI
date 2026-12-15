@@ -7424,6 +7424,11 @@
           "target": "components/custom/blocks/SelectBlock.tsx"
         },
         {
+          "path": "src/components/custom/blocks/internal/SelectChips.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/internal/SelectChips.tsx"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
