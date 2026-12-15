@@ -10,7 +10,6 @@ import {
   LifeBuoy,
   RefreshCw,
   Cpu,
-  Terminal,
 } from "lucide-react";
 import {
   useErrorActions,

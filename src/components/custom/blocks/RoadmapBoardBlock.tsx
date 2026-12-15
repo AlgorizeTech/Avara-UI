@@ -16,14 +16,13 @@ import {
   ShieldCheckIcon,
 } from "@/components/custom/ui/animated-icons";
 import {
-  ToolkitItem,
-  FooterNote,
   SOFT,
   NO_MOTION,
   reveal,
   pinDrop,
   usePostMount,
 } from "@/components/custom/ui/pin-board";
+import type { ToolkitItem, FooterNote } from "@/components/custom/ui/pin-board";
 
 export interface RoadmapBoardProps
   extends React.HTMLAttributes<HTMLDivElement> {

@@ -11,7 +11,6 @@ import {
   Sparkles,
   ArrowRight,
   Activity,
-  Search,
   Cpu,
   Radio,
   Zap,

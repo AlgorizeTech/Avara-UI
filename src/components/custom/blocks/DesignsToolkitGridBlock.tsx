@@ -22,13 +22,13 @@ import {
   ZapIcon,
 } from "@/components/custom/ui/animated-icons";
 import {
-  ToolkitItem,
   SOFT,
   NO_MOTION,
   reveal,
   pinDrop,
   usePostMount,
 } from "@/components/custom/ui/pin-board";
+import type { ToolkitItem } from "@/components/custom/ui/pin-board";
 
 export interface DesignsToolkitGridProps
   extends React.HTMLAttributes<HTMLDivElement> {

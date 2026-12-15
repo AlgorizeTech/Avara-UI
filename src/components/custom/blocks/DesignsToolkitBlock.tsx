@@ -5,7 +5,6 @@
  * or `RoadmapBoard` from `RoadmapBoardBlock` (item `roadmap-board`). This wrapper keeps the old
  * `variant` prop working and installs both.
  */
-import React from "react";
 import {
   DesignsToolkitGrid,
   type DesignsToolkitGridProps,
