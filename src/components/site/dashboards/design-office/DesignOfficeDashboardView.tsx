@@ -21,6 +21,7 @@ import { OrdersInvoicesPageView } from "./pages/OrdersInvoicesPageView";
 import { SalesAnalyticsPageView } from "./pages/SalesAnalyticsPageView";
 import { CustomerInsightsPageView } from "./pages/CustomerInsightsPageView";
 import { ReportsPageView } from "./pages/ReportsPageView";
+import { TeamMembersPageView } from "./pages/TeamMembersPageView";
 
 function DesignOfficeDashboardPreview() {
   const [activeNav, setActiveNav] = useState("dashboard");
@@ -94,6 +95,8 @@ function DesignOfficeDashboardPreview() {
               searchQuery={searchQuery}
               periodMultiplier={periodMultiplier * channelMultiplier}
             />
+          ) : activeNav === "members" ? (
+            <TeamMembersPageView searchQuery={searchQuery} />
           ) : (
             <>
               {/* 4-Column KPI Summary Row */}

@@ -1221,5 +1221,140 @@
         ]
       }
     ]
+  },
+  "teamMembersPage": {
+    "title": "Team Members",
+    "subtitle": "Manage workspace members, roles, permissions, and pending invitations.",
+    "inviteLabel": "Invite Member",
+    "roles": ["All", "Admin", "Designer", "Developer", "Marketing"],
+    "statuses": ["All Status", "Active", "Away", "Invited"],
+    "kpis": [
+      {
+        "id": "tm-total",
+        "title": "TOTAL MEMBERS",
+        "icon": "users",
+        "value": 12,
+        "delta": "16.7%",
+        "trend": "up",
+        "note": "+2 this month"
+      },
+      {
+        "id": "tm-online",
+        "title": "ACTIVE NOW",
+        "icon": "check",
+        "value": 8,
+        "delta": "12.0%",
+        "trend": "up",
+        "note": "Online in workspace"
+      },
+      {
+        "id": "tm-admins",
+        "title": "ADMINS & LEADS",
+        "icon": "shield",
+        "value": 4,
+        "delta": "0.0%",
+        "trend": "up",
+        "note": "Full access"
+      },
+      {
+        "id": "tm-pending",
+        "title": "PENDING INVITES",
+        "icon": "mail",
+        "value": 2,
+        "delta": "1.0%",
+        "trend": "down",
+        "note": "Awaiting reply"
+      }
+    ],
+    "members": [
+      {
+        "id": "MEM-01",
+        "name": "Jhon Deo",
+        "email": "jhondeo@gmail.com",
+        "role": "Admin",
+        "department": "Executive",
+        "status": "Active",
+        "lastActive": "Online now",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
+        "permissions": ["Manage Billing", "Edit Products", "Export Reports", "Invite Users"]
+      },
+      {
+        "id": "MEM-02",
+        "name": "Maya Lin",
+        "email": "maya.lin@designoffice.io",
+        "role": "Designer",
+        "department": "Brand & UI",
+        "status": "Active",
+        "lastActive": "Online now",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products", "Export Reports"]
+      },
+      {
+        "id": "MEM-03",
+        "name": "Alex Rivera",
+        "email": "alex.r@designoffice.io",
+        "role": "Marketing",
+        "department": "Growth",
+        "status": "Active",
+        "lastActive": "4 mins ago",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Export Reports", "Invite Users"]
+      },
+      {
+        "id": "MEM-04",
+        "name": "Nora Patel",
+        "email": "nora.patel@designoffice.io",
+        "role": "Admin",
+        "department": "Product",
+        "status": "Active",
+        "lastActive": "12 mins ago",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Manage Billing", "Edit Products", "Export Reports", "Invite Users"]
+      },
+      {
+        "id": "MEM-05",
+        "name": "Liam Chen",
+        "email": "liam.chen@designoffice.io",
+        "role": "Developer",
+        "department": "Analytics",
+        "status": "Away",
+        "lastActive": "42 mins ago",
+        "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products", "Export Reports"]
+      },
+      {
+        "id": "MEM-06",
+        "name": "Chloe Turner",
+        "email": "chloe.t@designoffice.io",
+        "role": "Designer",
+        "department": "Design Systems",
+        "status": "Active",
+        "lastActive": "Online now",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products"]
+      },
+      {
+        "id": "MEM-07",
+        "name": "Lucas Meyer",
+        "email": "lucas.m@designoffice.io",
+        "role": "Developer",
+        "department": "Frontend",
+        "status": "Invited",
+        "lastActive": "Invite sent 2h ago",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products"]
+      },
+      {
+        "id": "MEM-08",
+        "name": "Elena Rostova",
+        "email": "elena.r@designoffice.io",
+        "role": "Marketing",
+        "department": "Campaigns",
+        "status": "Invited",
+        "lastActive": "Invite sent 1d ago",
+        "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Export Reports"]
+      }
+    ]
   }
 }
