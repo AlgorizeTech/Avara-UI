@@ -330,7 +330,13 @@ const rawNavigation: NavigationItem[] = [
       { label: "Network Graph", slug: "network-graph", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "OTP Input", slug: "otp-input", badge: "Updated", updatedOn: "2026-12-08", keywords: ["otp", "one time code", "verification", "2fa", "sms", "email code", "verify"] },
       { label: "Pagination", slug: "pagination", badge: "Updated", updatedOn: "2026-12-08" },
-      { label: "Particle Canvas", slug: "particle-canvas", badge: "Updated", updatedOn: "2026-12-08" },
+      {
+        label: "Particle Canvas",
+        slug: "particle-canvas",
+        badge: "Updated",
+        updatedOn: "2026-12-08",
+        keywords: ["particle", "particles", "text particles", "repel", "wordmark", "wordmark glow", "glow", "big text", "footer wordmark"],
+      },
       { label: "Playable Piano", slug: "piano" },
       { label: "Popover", slug: "popover", badge: "Updated", updatedOn: "2026-12-08" },
       {

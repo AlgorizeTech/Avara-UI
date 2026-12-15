@@ -271,6 +271,7 @@
     "src/components/custom/blocks/WalletPotsBlock.tsx",
     "src/components/custom/blocks/WalletStackBlock.tsx",
     "src/components/custom/blocks/WizardBlock.tsx",
+    "src/components/custom/blocks/WordmarkGlowCanvasBlock.tsx",
     "src/components/custom/blocks/animated-faq-data.ts",
     "src/components/custom/blocks/animated-timeline-theme.ts",
     "src/components/custom/blocks/animated-typography-theme.ts",

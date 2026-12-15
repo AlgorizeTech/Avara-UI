@@ -1,15 +1,16 @@
 import type { PageVariants } from "./types";
 
 /**
- * Particle canvas: 2 looks of one registry item (`particle-canvas`), chosen
- * with the `variant` prop. Claims come from
+ * Particle canvas: 2 looks, each its own registry item (`particle-canvas` for
+ * the repel particles, `wordmark-glow-canvas` for the wordmark). The old
+ * `variant="wordmark-glow"` still works but installs both. Claims come from
  * src/app/docs/[framework]/particle-canvas/page.mdx.
  */
 export const particleCanvas: PageVariants = {
   slug: "particle-canvas",
   intro: "A 2D canvas that turns text into thousands of interactive particles in your theme colour, in two looks: particles that scatter from the pointer, or a bottom-aligned wordmark banner with a glow.",
   gotchas: [
-    "Both are looks of the one `particle-canvas` item: install it once and set `variant` from the index.",
+    "Each look is its own item (`particle-canvas` renders `ParticleCanvas`, `wordmark-glow-canvas` renders `WordmarkGlowCanvas`): install only the one the user picks. The old `variant=\"wordmark-glow\"` on `ParticleCanvas` still works but installs both.",
     "The text comes from the `content` prop in both looks.",
   ],
   variants: [
@@ -24,7 +25,6 @@ export const particleCanvas: PageVariants = {
       demo: "particle-canvas",
       example: "Text Particle Repel",
       props: { variant: "repel", content: "AlgorizeTech" },
-      setProps: { variant: "repel" },
     },
     {
       id: "wordmark-glow",
@@ -33,11 +33,10 @@ export const particleCanvas: PageVariants = {
       bestFor: ["a large wordmark along the bottom of a page or footer area"],
       avoidIf: ["you want the text itself to break apart under the pointer"],
       traits: ["bottom-aligned banner", "scroll-triggered spring letters", "theme-colour letters", "glow only inside the letters", "light follows the pointer"],
-      item: "particle-canvas",
+      item: "wordmark-glow-canvas",
       demo: "particle-canvas",
       example: "Wordmark Glow Canvas",
       props: { variant: "wordmark-glow", content: "AlgorizeTech" },
-      setProps: { variant: "wordmark-glow" },
     },
   ],
 };

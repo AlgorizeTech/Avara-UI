@@ -1857,9 +1857,15 @@ export const META: Record<string, ItemMeta> = {
   },
   "particle-canvas": {
     description:
-      "A high-performance text canvas component with organic repulsion physics and wordmark glow variants featuring cursor tracking and scroll-driven rising animations.",
+      "A text-to-particle canvas: your text rasterised into thousands of dots that scatter from the pointer and spring back. Use it for a hero word that reacts to the cursor or touch.",
     categories: ["media", "data-display"],
-    docs: "Named exports: ParticleCanvas, WordmarkGlowCanvas. Default export: ParticleCanvas. Variants: repel | wordmark-glow. Features 2D particle physics, cursor repulsion, scroll-timeline rising letters, and pointer-following radial glow.",
+    docs: "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it.",
+  },
+  "wordmark-glow-canvas": {
+    description:
+      "A giant bottom-anchored wordmark in the theme colour whose letters rise on scroll, with a glow inside the letters that follows the pointer. Use it along the bottom of a page or footer.",
+    categories: ["media", "data-display"],
+    docs: "Named exports: WordmarkGlowCanvas and the WordmarkGlowProps type. Props: content (default \"AlgorizeTech\"), color (a preset name, hex or CSS colour; default the theme primary), className and style. DOM text, not a canvas: the text scales to the container width between 16px and 340px, letters spring in one by one on scroll and stand still under prefers-reduced-motion.",
   },
   "split-flap": {
     title: "Split-Flap Display",

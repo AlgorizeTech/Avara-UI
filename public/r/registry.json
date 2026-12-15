@@ -4782,14 +4782,15 @@
       "type": "registry:component",
       "title": "Particle Canvas",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 particle canvas variants: https://avaraui.com/view/particle-canvas. This item holds 2 of them as looks of one component (repel, wordmark-glow). Skip the question if the user already named one. A high-performance text canvas component with organic repulsion physics and wordmark glow variants featuring cursor tracking and scroll-driven rising animations.",
+      "description": "Ask the user to pick one of 2 particle canvas variants: https://avaraui.com/view/particle-canvas. This is the Text particle repel. Skip the question if the user already named one. A text-to-particle canvas: your text rasterised into thousands of dots that scatter from the pointer and spring back. Use it for a hero word that reacts to the cursor or touch.",
       "categories": [
         "media",
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "https://avaraui.com/r/wordmark-glow-canvas.json"
       ],
       "files": [
         {
@@ -4801,14 +4802,9 @@
           "path": "src/lib/accent.ts",
           "type": "registry:component",
           "target": "lib/accent.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ParticleCanvas, WordmarkGlowCanvas. Default export: ParticleCanvas. Variants: repel | wordmark-glow. Features 2D particle physics, cursor repulsion, scroll-timeline rising letters, and pointer-following radial glow."
+      "docs": "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it."
     },
     {
       "name": "piano",
@@ -8830,6 +8826,39 @@
         }
       ],
       "docs": "Named exports (Wizard takes `variant`: card | focus): Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, WizardInput, WizardTextarea, WizardOptionGroup, WizardOption, WizardNavigation, WizardSuccess, useWizard. Wizard owns the step state; each WizardStep (a form) takes `index`, `label` and an optional async `onNext`; gate Continue with `disabled` on WizardNavigation. `onComplete` fires when Continue is pressed on the last step. Unlike `stepper`, this manages navigation for you."
+    },
+    {
+      "name": "wordmark-glow-canvas",
+      "type": "registry:component",
+      "title": "Wordmark Glow Canvas",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 particle canvas variants: https://avaraui.com/view/particle-canvas. This is the Wordmark glow. Skip the question if the user already named one. A giant bottom-anchored wordmark in the theme colour whose letters rise on scroll, with a glow inside the letters that follows the pointer. Use it along the bottom of a page or footer.",
+      "categories": [
+        "media",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WordmarkGlowCanvasBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WordmarkGlowCanvasBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: WordmarkGlowCanvas and the WordmarkGlowProps type. Props: content (default \"AlgorizeTech\"), color (a preset name, hex or CSS colour; default the theme primary), className and style. DOM text, not a canvas: the text scales to the container width between 16px and 340px, letters spring in one by one on scroll and stand still under prefers-reduced-motion."
     },
     {
       "name": "world-map",
