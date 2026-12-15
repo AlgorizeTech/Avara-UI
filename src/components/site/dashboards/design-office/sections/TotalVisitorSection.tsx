@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowUpRight, ChevronDown, Eye, Users } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, ChevronDown, Eye, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CountUpNumber } from "../CountUpNumber";
 import data from "../data.json";
 
 const INTENSITY_CLASSES: Record<number, string> = {
@@ -12,14 +13,58 @@ const INTENSITY_CLASSES: Record<number, string> = {
   4: "bg-[#27272a] text-white",
 };
 
-export function TotalVisitorSection() {
-  const { title, period, value, delta, deltaLabel, channels, days, slots } =
-    data.totalVisitor;
+export function TotalVisitorSection({
+  channelMultiplier = 1,
+  selectedChannel = "All Channels",
+}: {
+  channelMultiplier?: number;
+  selectedChannel?: string;
+}) {
+  const {
+    title,
+    period,
+    periodOptions,
+    visitorCount,
+    delta,
+    deltaLabel,
+    channels,
+    days,
+    slots,
+  } = data.totalVisitor;
+
+  const [selectedPeriod, setSelectedPeriod] = useState(period);
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const [selectedCell, setSelectedCell] = useState<{
     row: number;
     col: number;
   }>({ row: 0, col: 2 });
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
+
+  const currentOpt =
+    periodOptions.find((p) => p.label === selectedPeriod) ?? periodOptions[0];
+
+  const visibleChannels =
+    selectedChannel === "All Channels"
+      ? channels
+      : channels.filter((ch) =>
+          ch.name.toLowerCase().startsWith(selectedChannel.toLowerCase()),
+        );
+  const displayChannels =
+    visibleChannels.length > 0 ? visibleChannels : channels;
 
   return (
     <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
@@ -30,13 +75,42 @@ export function TotalVisitorSection() {
           <span>{title}</span>
         </span>
         <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
-          >
-            <span>{period}</span>
-            <ChevronDown className="size-3 text-[#71717a]" />
-          </button>
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+            >
+              <span>{currentOpt.label}</span>
+              <ChevronDown className="size-3 text-[#71717a]" />
+            </button>
+            {open && (
+              <div className="absolute right-0 top-7 z-30 w-28 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                {periodOptions.map((opt) => {
+                  const active = opt.label === currentOpt.label;
+                  return (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => {
+                        setSelectedPeriod(opt.label);
+                        setOpen(false);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
+                        active
+                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
+                          : "text-[#52525b] hover:bg-[#fafafa]",
+                      )}
+                    >
+                      <span>{opt.label}</span>
+                      {active && <Check className="size-3 text-[#111827]" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             aria-label="Open visitor analytics"
@@ -50,7 +124,11 @@ export function TotalVisitorSection() {
       {/* Main Count */}
       <div className="mt-2.5 flex items-center gap-2">
         <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
-          {value}
+          <CountUpNumber
+            value={Math.round(
+              visitorCount * currentOpt.multiplier * channelMultiplier,
+            )}
+          />
         </span>
         <span className="inline-flex items-center gap-0.5 rounded bg-[#ecfdf3] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#16a34a]">
           <ArrowUpRight className="size-2.5" />
@@ -61,11 +139,16 @@ export function TotalVisitorSection() {
 
       {/* Channel Rows */}
       <ul className="mt-2.5 space-y-1 text-[10.5px]">
-        {channels.map((ch) => (
+        {displayChannels.map((ch) => (
           <li key={ch.name} className="flex items-center justify-between">
             <span className="text-[#71717a]">{ch.name}</span>
             <span className="flex items-center gap-1.5 font-medium text-[#111827] tabular-nums">
-              <span>{ch.value}</span>
+              <span>
+                <CountUpNumber
+                  value={Math.round(ch.count * currentOpt.multiplier)}
+                  suffix=" people"
+                />
+              </span>
               <span
                 className={cn(
                   "size-2 rounded-full",

@@ -1,15 +1,21 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowLeft,
   Bell,
   Calendar,
   Check,
+  CheckCheck,
   ChevronDown,
   Menu,
   Plus,
   Search,
+  ShoppingBag,
   SlidersHorizontal,
+  Target,
+  TrendingUp,
   Upload,
   X,
 } from "lucide-react";
@@ -26,7 +32,17 @@ interface TopbarSectionProps {
   onOpenMobileMenu: () => void;
 }
 
+const NOTIF_META: Record<
+  string,
+  { icon: React.ComponentType<{ className?: string }>; bg: string; fg: string }
+> = {
+  order: { icon: ShoppingBag, bg: "bg-[#f4f4f5]", fg: "text-[#18181b]" },
+  traffic: { icon: TrendingUp, bg: "bg-[#ecfdf3]", fg: "text-[#16a34a]" },
+  goal: { icon: Target, bg: "bg-[#eff6ff]", fg: "text-[#2563eb]" },
+};
+
 type OpenMenu = "invite" | "period" | "filter" | "notifications" | null;
+type InviteStep = "list" | "avatar" | "details";
 
 export function TopbarSection({
   searchQuery,
@@ -39,12 +55,19 @@ export function TopbarSection({
 }: TopbarSectionProps) {
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const [team, setTeam] = useState(data.topbar.teamAvatars);
-  const [inviteName, setInviteName] = useState("");
-  const [unreadCount, setUnreadCount] = useState(
-    data.topbar.notifications.length,
+  const [inviteStep, setInviteStep] = useState<InviteStep>("list");
+  const [selectedAvatar, setSelectedAvatar] = useState(
+    data.topbar.avatarPresets[0] ?? data.user.avatar,
   );
+  const [inviteName, setInviteName] = useState("");
+  const [inviteRole, setInviteRole] = useState("");
+  const [readIds, setReadIds] = useState<Record<string, boolean>>({});
   const [exported, setExported] = useState(false);
   const controlsRef = useRef<HTMLDivElement>(null);
+
+  const unreadCount = data.topbar.notifications.filter(
+    (n) => !readIds[n.id],
+  ).length;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -71,11 +94,13 @@ export function TopbarSection({
       ...prev,
       {
         name: trimmed,
-        src: data.user.avatar,
+        role: inviteRole.trim() || "Team Member",
+        src: selectedAvatar,
       },
     ]);
     setInviteName("");
-    setOpenMenu(null);
+    setInviteRole("");
+    setInviteStep("list");
   };
 
   const handleExport = () => {
@@ -150,52 +175,201 @@ export function TopbarSection({
           </div>
           <button
             type="button"
-            onClick={() =>
-              setOpenMenu((prev) => (prev === "invite" ? null : "invite"))
-            }
+            onClick={() => {
+              setInviteStep("list");
+              setOpenMenu((prev) => (prev === "invite" ? null : "invite"));
+            }}
             aria-label="Invite team member"
             className="-ml-1.5 flex size-6 items-center justify-center rounded-full bg-[#18181b] text-white ring-2 ring-white hover:bg-[#27272a] cursor-pointer"
           >
             <Plus className="size-3" />
           </button>
 
-          {openMenu === "invite" && (
-            <div className="absolute right-0 top-9 z-30 w-56 rounded-xl border border-[#e4e4e7] bg-white p-2.5 shadow-lg">
-              <p className="text-[10.5px] font-semibold text-[#111827]">
-                Team ({team.length})
-              </p>
-              <div className="mt-1.5 max-h-24 space-y-1 overflow-y-auto">
-                {team.map((m, idx) => (
-                  <div
-                    key={`${m.name}-${idx}`}
-                    className="flex items-center gap-2 text-[11px] text-[#3f3f46]"
-                  >
-                    <img
-                      src={m.src}
-                      alt={m.name}
-                      className="size-4 rounded-full object-cover"
-                    />
-                    <span className="truncate">{m.name}</span>
+          <AnimatePresence>
+            {openMenu === "invite" && (
+              <motion.div
+                initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute right-0 top-9 z-30 w-[284px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_14px_34px_-10px_rgba(16,24,40,0.16)]"
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-3.5 py-2.5">
+                  <div className="flex items-center gap-2">
+                    {inviteStep !== "list" && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setInviteStep(
+                            inviteStep === "details" ? "avatar" : "list",
+                          )
+                        }
+                        aria-label="Go back"
+                        className="rounded-md p-0.5 text-[#52525b] hover:bg-[#ececef] hover:text-[#111827] cursor-pointer"
+                      >
+                        <ArrowLeft className="size-3.5" />
+                      </button>
+                    )}
+                    <span className="text-[12px] font-semibold text-[#111827]">
+                      {inviteStep === "list"
+                        ? "Team Members"
+                        : inviteStep === "avatar"
+                          ? "Choose Avatar"
+                          : "Member Details"}
+                    </span>
+                    {inviteStep === "list" && (
+                      <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#18181b] px-1.5 text-[9.5px] font-semibold leading-none tabular-nums text-white">
+                        {team.length}
+                      </span>
+                    )}
                   </div>
-                ))}
-              </div>
-              <form onSubmit={handleAddMember} className="mt-2 flex gap-1">
-                <input
-                  type="text"
-                  value={inviteName}
-                  onChange={(e) => setInviteName(e.target.value)}
-                  placeholder={data.topbar.invitePlaceholder}
-                  className="h-7 min-w-0 flex-1 rounded-md border border-[#e4e4e7] px-2 text-[11px] outline-none focus:border-[#18181b]"
-                />
-                <button
-                  type="submit"
-                  className="h-7 rounded-md bg-[#18181b] px-2 text-[10.5px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
-                >
-                  Add
-                </button>
-              </form>
-            </div>
-          )}
+                  {inviteStep === "list" ? (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#16a34a]">
+                      <span className="size-1.5 rounded-full bg-[#10b981]" />
+                      <span>Online</span>
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-medium text-[#71717a] tabular-nums">
+                      Step {inviteStep === "avatar" ? "1" : "2"} of 2
+                    </span>
+                  )}
+                </div>
+
+                {/* Step 0: Member List */}
+                {inviteStep === "list" && (
+                  <>
+                    <div className="max-h-44 divide-y divide-[#f4f4f5] overflow-y-auto p-1.5">
+                      {team.map((m, idx) => (
+                        <div
+                          key={`${m.name}-${idx}`}
+                          className="flex items-center justify-between gap-2.5 rounded-xl px-2.5 py-2 hover:bg-[#fafafa]"
+                        >
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <img
+                              src={m.src}
+                              alt={m.name}
+                              className="size-7 shrink-0 rounded-full object-cover ring-1 ring-[#ececef]"
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-[11.5px] font-medium text-[#111827]">
+                                {m.name}
+                              </p>
+                              <p className="truncate text-[10px] text-[#71717a]">
+                                {m.role}
+                              </p>
+                            </div>
+                          </div>
+                          <span className="size-1.5 shrink-0 rounded-full bg-[#10b981]" />
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="border-t border-[#f0f0f3] bg-[#fafafa] p-2.5">
+                      <button
+                        type="button"
+                        onClick={() => setInviteStep("avatar")}
+                        className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#18181b] text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                      >
+                        <Plus className="size-3.5" />
+                        <span>Invite Member</span>
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {/* Step 1: Choose Avatar */}
+                {inviteStep === "avatar" && (
+                  <div className="p-3">
+                    <p className="text-[10.5px] text-[#71717a]">
+                      Pick an avatar for the new teammate:
+                    </p>
+                    <div className="mt-2.5 grid grid-cols-4 gap-2">
+                      {data.topbar.avatarPresets.map((avatarUrl) => {
+                        const isSelected = selectedAvatar === avatarUrl;
+                        return (
+                          <button
+                            key={avatarUrl}
+                            type="button"
+                            onClick={() => setSelectedAvatar(avatarUrl)}
+                            className={cn(
+                              "relative flex items-center justify-center rounded-xl p-1 transition-all cursor-pointer",
+                              isSelected
+                                ? "bg-[#f4f4f5] ring-2 ring-[#18181b]"
+                                : "hover:bg-[#fafafa] ring-1 ring-[#ececef]",
+                            )}
+                          >
+                            <img
+                              src={avatarUrl}
+                              alt="Avatar preset"
+                              className="size-11 rounded-full object-cover"
+                            />
+                            {isSelected && (
+                              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[#18181b] text-white ring-2 ring-white">
+                                <Check className="size-2.5" />
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setInviteStep("details")}
+                      className="mt-3 flex h-8 w-full items-center justify-center rounded-lg bg-[#18181b] text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
+
+                {/* Step 2: Enter Name & Role */}
+                {inviteStep === "details" && (
+                  <form onSubmit={handleAddMember} className="p-3 space-y-2.5">
+                    <div className="flex items-center gap-2.5 rounded-xl border border-[#f0f0f3] bg-[#fafafa] p-2">
+                      <img
+                        src={selectedAvatar}
+                        alt="Selected avatar"
+                        className="size-9 rounded-full object-cover ring-1 ring-[#e4e4e7]"
+                      />
+                      <div className="min-w-0">
+                        <p className="truncate text-[11.5px] font-medium text-[#111827]">
+                          {inviteName.trim() || "New Member"}
+                        </p>
+                        <p className="truncate text-[10px] text-[#71717a]">
+                          {inviteRole.trim() || "Team Member"}
+                        </p>
+                      </div>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={inviteName}
+                      onChange={(e) => setInviteName(e.target.value)}
+                      placeholder={data.topbar.invitePlaceholder}
+                      autoFocus
+                      className="h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11px] text-[#111827] placeholder:text-[#9ca3af] outline-none focus:border-[#18181b]"
+                    />
+                    <input
+                      type="text"
+                      value={inviteRole}
+                      onChange={(e) => setInviteRole(e.target.value)}
+                      placeholder={data.topbar.rolePlaceholder}
+                      className="h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11px] text-[#111827] placeholder:text-[#9ca3af] outline-none focus:border-[#18181b]"
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={!inviteName.trim()}
+                      className="flex h-8 w-full items-center justify-center rounded-lg bg-[#18181b] text-[11px] font-medium text-white hover:bg-[#27272a] disabled:opacity-45 cursor-pointer"
+                    >
+                      Add Member
+                    </button>
+                  </form>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Period Dropdown */}
@@ -299,44 +473,109 @@ export function TopbarSection({
             )}
           </button>
 
-          {openMenu === "notifications" && (
-            <div className="absolute right-0 top-9 z-30 w-64 rounded-xl border border-[#e4e4e7] bg-white p-2.5 shadow-lg">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-[#111827]">
-                  {data.topbar.notificationsTitle}
-                </span>
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setUnreadCount(0)}
-                    className="text-[10px] font-medium text-[#3b82f6] hover:underline cursor-pointer"
-                  >
-                    {data.topbar.markReadLabel}
-                  </button>
-                )}
-              </div>
-              <ul className="mt-2 space-y-1.5">
-                {data.topbar.notifications.map((n) => (
-                  <li
-                    key={n.id}
-                    className="rounded-lg bg-[#fafafa] px-2.5 py-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-[11px] font-medium text-[#111827]">
-                        {n.title}
-                      </p>
-                      <span className="shrink-0 text-[9.5px] text-[#9ca3af]">
-                        {n.time}
+          <AnimatePresence>
+            {openMenu === "notifications" && (
+              <motion.div
+                initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute right-0 top-10 z-30 w-[310px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_14px_34px_-10px_rgba(16,24,40,0.16)]"
+              >
+                {/* Header */}
+                <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-3.5 py-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[12px] font-semibold text-[#111827]">
+                      {data.topbar.notificationsTitle}
+                    </span>
+                    {unreadCount > 0 && (
+                      <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#18181b] px-1.5 text-[9.5px] font-semibold leading-none tabular-nums text-white">
+                        {unreadCount}
                       </span>
-                    </div>
-                    <p className="mt-0.5 text-[10px] text-[#71717a]">
-                      {n.detail}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+                    )}
+                  </div>
+                  {unreadCount > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const all: Record<string, boolean> = {};
+                        data.topbar.notifications.forEach((n) => {
+                          all[n.id] = true;
+                        });
+                        setReadIds(all);
+                      }}
+                      className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#52525b] hover:text-[#111827] cursor-pointer"
+                    >
+                      <CheckCheck className="size-3" />
+                      <span>{data.topbar.markReadLabel}</span>
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#16a34a]">
+                      <CheckCheck className="size-3" />
+                      <span>{data.topbar.markedAllLabel}</span>
+                    </span>
+                  )}
+                </div>
+
+                {/* Items */}
+                <ul className="divide-y divide-[#f4f4f5] p-1.5">
+                  {data.topbar.notifications.map((n) => {
+                    const isRead = Boolean(readIds[n.id]);
+                    const meta = NOTIF_META[n.type] ?? NOTIF_META.order;
+                    const NotifIcon = meta.icon;
+                    return (
+                      <li key={n.id}>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setReadIds((prev) => ({ ...prev, [n.id]: true }))
+                          }
+                          className={cn(
+                            "flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#fafafa] cursor-pointer",
+                            !isRead && "bg-[#fbfbfd]",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg",
+                              meta.bg,
+                              meta.fg,
+                            )}
+                          >
+                            <NotifIcon className="size-3.5" />
+                          </span>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <p
+                                className={cn(
+                                  "text-[11.5px] leading-snug text-[#111827]",
+                                  !isRead ? "font-semibold" : "font-medium",
+                                )}
+                              >
+                                {n.title}
+                              </p>
+                              <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                                <span className="text-[9.5px] text-[#9ca3af] tabular-nums">
+                                  {n.time}
+                                </span>
+                                {!isRead && (
+                                  <span className="size-1.5 rounded-full bg-[#3b82f6]" />
+                                )}
+                              </div>
+                            </div>
+                            <p className="mt-0.5 text-[10.5px] text-[#71717a]">
+                              {n.detail}
+                            </p>
+                          </div>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Export Button */}

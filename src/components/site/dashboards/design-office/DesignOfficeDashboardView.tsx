@@ -30,6 +30,11 @@ function DesignOfficeDashboardPreview() {
 
   const periodMultiplier =
     data.topbar.periods.find((p) => p.id === selectedPeriod)?.multiplier ?? 1;
+  const channelProfile =
+    data.topbar.channelProfiles[
+      selectedChannel as keyof typeof data.topbar.channelProfiles
+    ] ?? data.topbar.channelProfiles["All Channels"];
+  const channelMultiplier = channelProfile.multiplier;
 
   return (
     <div
@@ -61,7 +66,7 @@ function DesignOfficeDashboardPreview() {
         <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5">
           {/* 4-Column KPI Summary Row */}
           <KpiCardsSection
-            periodMultiplier={periodMultiplier}
+            periodMultiplier={periodMultiplier * channelMultiplier}
             searchQuery={searchQuery}
           />
 
@@ -75,10 +80,13 @@ function DesignOfficeDashboardPreview() {
 
             {/* Right Column: Average Sales + Top 3 Product / Total Visitor */}
             <div className="flex flex-col gap-3.5 @3xl:col-span-8">
-              <AverageSalesSection />
+              <AverageSalesSection channelMultiplier={channelMultiplier} />
               <div className="grid grid-cols-1 gap-3.5 @xl:grid-cols-2">
-                <TopProductsSection />
-                <TotalVisitorSection />
+                <TopProductsSection channelMultiplier={channelMultiplier} />
+                <TotalVisitorSection
+                  channelMultiplier={channelMultiplier}
+                  selectedChannel={selectedChannel}
+                />
               </div>
             </div>
           </div>

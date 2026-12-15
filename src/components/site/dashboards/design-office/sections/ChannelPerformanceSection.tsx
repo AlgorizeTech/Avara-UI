@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import { motion } from "motion/react";
 import { ArrowUpRight, PieChart } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CountUpNumber } from "../CountUpNumber";
 import data from "../data.json";
 
 export function ChannelPerformanceSection({
@@ -10,8 +12,13 @@ export function ChannelPerformanceSection({
 }: {
   selectedChannel?: string;
 }) {
-  const { title, totalValue, totalLabel, filledSegments, totalSegments, channels } =
+  const { title, totalLabel, totalSegments, channels } =
     data.channelPerformance;
+
+  const profile =
+    data.topbar.channelProfiles[
+      selectedChannel as keyof typeof data.topbar.channelProfiles
+    ] ?? data.topbar.channelProfiles["All Channels"];
 
   const filteredChannels =
     selectedChannel === "All Channels"
@@ -23,7 +30,6 @@ export function ChannelPerformanceSection({
     filteredChannels.length > 0 ? filteredChannels : channels;
 
   const segments = Array.from({ length: totalSegments }, (_, index) => {
-    // Semicircle from 180deg (left) to 0deg (right)
     const angle = Math.PI - (index / (totalSegments - 1)) * Math.PI;
     const cx = 140;
     const cy = 128;
@@ -37,7 +43,7 @@ export function ChannelPerformanceSection({
       y1: cy - rInner * sin,
       x2: cx + rOuter * cos,
       y2: cy - rOuter * sin,
-      filled: index < filledSegments,
+      filled: index < profile.gaugeFilled,
     };
   });
 
@@ -56,13 +62,20 @@ export function ChannelPerformanceSection({
       <div className="relative mx-auto mt-3 w-full max-w-[250px]">
         <svg viewBox="0 0 280 142" className="block w-full" aria-hidden>
           {segments.map((seg) => (
-            <line
+            <motion.line
               key={seg.index}
               x1={seg.x1}
               y1={seg.y1}
               x2={seg.x2}
               y2={seg.y2}
-              stroke={seg.filled ? "#27272a" : "#e4e4e7"}
+              initial={false}
+              animate={{
+                stroke: seg.filled ? "#27272a" : "#e4e4e7",
+              }}
+              transition={{
+                duration: 0.3,
+                delay: seg.index * 0.015,
+              }}
               strokeWidth="8"
               strokeLinecap="round"
             />
@@ -70,7 +83,7 @@ export function ChannelPerformanceSection({
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-2 flex flex-col items-center text-center">
           <span className="text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#111827] tabular-nums">
-            {totalValue}
+            <CountUpNumber value={profile.totalSold} />
           </span>
           <span className="mt-1 text-[10px] text-[#71717a]">{totalLabel}</span>
         </div>
@@ -97,7 +110,7 @@ export function ChannelPerformanceSection({
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex shrink-0 items-center gap-3">
                 <span
                   className={cn(
                     "text-[10.5px] font-semibold tabular-nums",

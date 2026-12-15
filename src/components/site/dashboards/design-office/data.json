@@ -58,26 +58,47 @@
     ],
     "filterLabel": "Filter by",
     "channelFilters": ["All Channels", "Website", "Marketplace", "Store"],
+    "channelProfiles": {
+      "All Channels": { "multiplier": 1, "gaugeFilled": 13, "totalSold": 1240 },
+      "Website": { "multiplier": 0.42, "gaugeFilled": 16, "totalSold": 486 },
+      "Marketplace": { "multiplier": 0.38, "gaugeFilled": 14, "totalSold": 512 },
+      "Store": { "multiplier": 0.2, "gaugeFilled": 9, "totalSold": 242 }
+    },
     "exportLabel": "Export",
     "exportedLabel": "Exported",
-    "invitePlaceholder": "Add teammate name...",
+    "invitePlaceholder": "Enter teammate name...",
+    "rolePlaceholder": "Role (e.g. Designer)",
+    "avatarPresets": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80",
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80"
+    ],
     "notificationsTitle": "Notifications",
     "markReadLabel": "Mark all read",
+    "markedAllLabel": "Marked all",
     "notifications": [
       {
         "id": "n1",
+        "type": "order",
         "title": "New order #4821 placed",
         "detail": "Red Jacket (Qty: 2) · $1,500",
         "time": "5m ago"
       },
       {
         "id": "n2",
+        "type": "traffic",
         "title": "Website traffic +1.8% up",
         "detail": "250 active visitors right now",
         "time": "18m ago"
       },
       {
         "id": "n3",
+        "type": "goal",
         "title": "Monthly revenue goal 91% reached",
         "detail": "Net Sales: $600.67 today",
         "time": "1h ago"
@@ -86,18 +107,22 @@
     "teamAvatars": [
       {
         "name": "Maya Lin",
+        "role": "Lead Designer",
         "src": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
       },
       {
         "name": "Alex Rivera",
+        "role": "Growth Lead",
         "src": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
       },
       {
         "name": "Nora Patel",
+        "role": "Product Manager",
         "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
       },
       {
         "name": "Liam Chen",
+        "role": "Data Analyst",
         "src": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80"
       }
     ]
@@ -107,8 +132,8 @@
       "id": "total-sales",
       "title": "TOTAL SALES",
       "icon": "tag",
-      "value": "$1,256.940",
-      "inlineBadge": "+$456",
+      "value": "$84,520",
+      "inlineBadge": "+$320",
       "delta": "12%",
       "trend": "up",
       "note": "vs last month"
@@ -117,7 +142,7 @@
       "id": "total-order",
       "title": "TOTAL ORDER",
       "icon": "list",
-      "value": "6,432",
+      "value": "482",
       "unit": "Orders",
       "delta": "1.8%",
       "trend": "down",
@@ -127,7 +152,7 @@
       "id": "total-customer",
       "title": "TOTAL CUSTOMER",
       "icon": "users",
-      "value": "173,247",
+      "value": "12,480",
       "unit": "People",
       "delta": "1.8%",
       "trend": "up",
@@ -137,7 +162,7 @@
       "id": "interaction",
       "title": "INTERACTION",
       "icon": "headphones",
-      "value": "3,247",
+      "value": "648",
       "delta": "2.8%",
       "trend": "down",
       "note": "vs last month"
@@ -145,43 +170,50 @@
   ],
   "channelPerformance": {
     "title": "CHANNEL PERFORMANCE",
-    "totalValue": "16,432",
+    "totalValue": "1,240",
     "totalLabel": "Product Sales",
     "filledSegments": 13,
     "totalSegments": 22,
     "channels": [
       {
         "name": "Website",
-        "sold": "5.762 Product Sold",
+        "sold": "486 Product Sold",
         "delta": "+1.8%",
         "trend": "up",
-        "amount": "$1,378.975"
+        "amount": "$42,650"
       },
       {
         "name": "Marketplace",
-        "sold": "6.843 Products Sold",
+        "sold": "512 Products Sold",
         "delta": "-2.8%",
         "trend": "down",
-        "amount": "$778,975"
+        "amount": "$28,420"
       },
       {
         "name": "Store",
-        "sold": "2.123 Products Sold",
+        "sold": "242 Products Sold",
         "delta": "-2.8%",
         "trend": "down",
-        "amount": "$778,975"
+        "amount": "$13,450"
       }
     ]
   },
   "averageSales": {
     "title": "AVERAGE SALES",
-    "headlineValue": "$1,389.652",
+    "headlineAmount": 1389652,
+    "headlineValue": "$1,389,652",
     "delta": "1.8%",
     "revenueLabel": "Revenue",
     "targetLabel": "Target",
     "netSalesLabel": "Net Sales :",
+    "netSalesAmount": 600.67,
     "netSalesValue": "$600.67",
     "filters": ["All Product", "All Categories", "2025"],
+    "filterOptions": [
+      ["All Product", "Jackets", "Footwear", "Accessories"],
+      ["All Categories", "Apparel", "Outerwear", "Limited Drop"],
+      ["2026", "2025", "2024", "2023"]
+    ],
     "defaultActiveIndex": 3,
     "series": [
       { "month": "Jan", "tooltipTitle": "January 2025", "revenue": 19500, "target": 18200 },
@@ -204,7 +236,7 @@
             "name": "Red Jacket",
             "meta": "Qty : 2",
             "time": "5 minutes ago",
-            "price": "$1,500",
+            "price": "$320",
             "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=160&q=80"
           }
         ]
@@ -217,7 +249,7 @@
             "name": "Black Jacket",
             "meta": "Qty : 4",
             "time": "18 minutes ago",
-            "price": "$2,100",
+            "price": "$480",
             "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=160&q=80"
           }
         ]
@@ -227,8 +259,14 @@
   "topProducts": {
     "title": "TOP 3 PRODUCT",
     "period": "Daily",
+    "periodOptions": [
+      { "label": "Daily", "multiplier": 1, "maxScale": 200, "summaryPrefix": "Today's Total Sales :" },
+      { "label": "Weekly", "multiplier": 4.2, "maxScale": 900, "summaryPrefix": "Weekly Total Sales :" },
+      { "label": "Monthly", "multiplier": 14.5, "maxScale": 3000, "summaryPrefix": "Monthly Total Sales :" }
+    ],
     "summaryLabel": "Today's Total Sales :",
-    "summaryValue": "318 units",
+    "summaryCount": 142,
+    "summaryValue": "142 units",
     "maxScale": 200,
     "items": [
       { "name": "Shoes", "value": 180, "tone": "dark" },
@@ -239,13 +277,19 @@
   "totalVisitor": {
     "title": "TOTAL VISITOR",
     "period": "Daily",
-    "value": "3,247",
+    "periodOptions": [
+      { "label": "Daily", "multiplier": 1 },
+      { "label": "Weekly", "multiplier": 5.4 },
+      { "label": "Monthly", "multiplier": 21.8 }
+    ],
+    "visitorCount": 648,
+    "value": "648",
     "delta": "1.8%",
     "deltaLabel": "Visitor",
     "channels": [
-      { "name": "Marketplace :", "value": "300 people", "status": "down" },
-      { "name": "Website :", "value": "250 people", "status": "up" },
-      { "name": "Store :", "value": "400 people", "status": "up" }
+      { "name": "Marketplace :", "count": 180, "value": "180 people", "status": "down" },
+      { "name": "Website :", "count": 210, "value": "210 people", "status": "up" },
+      { "name": "Store :", "count": 258, "value": "258 people", "status": "up" }
     ],
     "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
     "slots": [

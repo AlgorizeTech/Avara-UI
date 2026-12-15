@@ -1,14 +1,49 @@
 "use client";
 
-import React from "react";
-import { BarChart3, Box, ChevronDown } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
+import { BarChart3, Box, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CountUpNumber } from "../CountUpNumber";
 import data from "../data.json";
 
-export function TopProductsSection() {
-  const { title, period, summaryLabel, summaryValue, maxScale, items } =
+export function TopProductsSection({
+  channelMultiplier = 1,
+}: {
+  channelMultiplier?: number;
+}) {
+  const { title, period, periodOptions, summaryCount, items } =
     data.topProducts;
-  const ticks = [200, 160, 120, 80, 40, 0];
+
+  const [selectedPeriod, setSelectedPeriod] = useState(period);
+  const [open, setOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
+  }, []);
+
+  const currentOpt =
+    periodOptions.find((p) => p.label === selectedPeriod) ?? periodOptions[0];
+
+  const maxAxis = currentOpt.maxScale;
+  const ticks = [
+    maxAxis,
+    Math.round(maxAxis * 0.8),
+    Math.round(maxAxis * 0.6),
+    Math.round(maxAxis * 0.4),
+    Math.round(maxAxis * 0.2),
+    0,
+  ];
 
   return (
     <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
@@ -19,13 +54,42 @@ export function TopProductsSection() {
           <span>{title}</span>
         </span>
         <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
-          >
-            <span>{period}</span>
-            <ChevronDown className="size-3 text-[#71717a]" />
-          </button>
+          <div ref={dropdownRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setOpen((prev) => !prev)}
+              className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+            >
+              <span>{currentOpt.label}</span>
+              <ChevronDown className="size-3 text-[#71717a]" />
+            </button>
+            {open && (
+              <div className="absolute right-0 top-7 z-30 w-28 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                {periodOptions.map((opt) => {
+                  const active = opt.label === currentOpt.label;
+                  return (
+                    <button
+                      key={opt.label}
+                      type="button"
+                      onClick={() => {
+                        setSelectedPeriod(opt.label);
+                        setOpen(false);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
+                        active
+                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
+                          : "text-[#52525b] hover:bg-[#fafafa]",
+                      )}
+                    >
+                      <span>{opt.label}</span>
+                      {active && <Check className="size-3 text-[#111827]" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
           <button
             type="button"
             aria-label="Product chart options"
@@ -39,9 +103,16 @@ export function TopProductsSection() {
 
       {/* Summary Line */}
       <div className="mt-2.5 flex items-center justify-between text-[10.5px]">
-        <span className="text-[#71717a]">{summaryLabel}</span>
+        <span className="text-[#71717a]">{currentOpt.summaryPrefix}</span>
         <span className="flex items-center gap-1.5 font-semibold text-[#111827] tabular-nums">
-          <span>{summaryValue}</span>
+          <span>
+            <CountUpNumber
+              value={Math.round(
+                summaryCount * currentOpt.multiplier * channelMultiplier,
+              )}
+              suffix=" units"
+            />
+          </span>
           <span className="size-2 rounded-full bg-[#16a34a]" />
         </span>
       </div>
@@ -58,27 +129,35 @@ export function TopProductsSection() {
         {/* Bars */}
         <div className="flex flex-1 items-end gap-2">
           {items.map((item) => {
-            const heightPct = Math.round((item.value / maxScale) * 100);
+            const scaledVal = Math.round(
+              item.value * currentOpt.multiplier * channelMultiplier,
+            );
+            const barRatio = Math.min(
+              100,
+              Math.max(14, Math.round((scaledVal / maxAxis) * 100)),
+            );
             return (
               <div key={item.name} className="flex flex-1 flex-col items-center">
                 <div className="flex h-[136px] w-full items-end">
-                  <div
+                  <motion.div
+                    initial={false}
+                    animate={{ height: `${barRatio}%` }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     className={cn(
-                      "relative flex w-full items-end rounded-lg p-2 transition-all",
+                      "relative flex w-full items-end rounded-lg p-2",
                       item.tone === "dark" && "bg-[#3f3f46] text-white",
                       item.tone === "medium" && "bg-[#b4b4bc] text-[#18181b]",
                       item.tone === "light" && "bg-[#dcdce0] text-[#18181b]",
                     )}
                     style={{
-                      height: `${heightPct}%`,
                       backgroundImage:
                         "repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 3px, transparent 3px, transparent 7px)",
                     }}
                   >
                     <span className="text-[11px] font-semibold tabular-nums">
-                      {item.value}
+                      <CountUpNumber value={scaledVal} />
                     </span>
-                  </div>
+                  </motion.div>
                 </div>
                 <span className="mt-1.5 text-[10.5px] text-[#71717a]">
                   {item.name}

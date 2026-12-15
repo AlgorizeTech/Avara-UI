@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -19,20 +20,78 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
   headphones: Headphones,
 };
 
-function formatScaledValue(raw: string, multiplier: number) {
-  if (multiplier === 1) return raw;
+function parseMetricFormat(raw: string, multiplier: number) {
   const hasDollar = raw.startsWith("$");
   const hasDotThousands = /^\$?\d{1,3},\d{3}\.\d{3}$/.test(raw);
   const numeric = Number(raw.replace(/[^0-9]/g, ""));
-  if (!Number.isFinite(numeric) || numeric === 0) return raw;
-  const scaled = Math.round(numeric * multiplier);
+  const target =
+    Number.isFinite(numeric) && numeric > 0
+      ? Math.round(numeric * multiplier)
+      : 0;
+  return { hasDollar, hasDotThousands, target };
+}
+
+function formatMetricNumber(
+  value: number,
+  hasDollar: boolean,
+  hasDotThousands: boolean,
+) {
+  const rounded = Math.max(0, Math.round(value));
   if (hasDotThousands) {
-    const str = String(scaled).padStart(4, "0");
+    const str = String(rounded).padStart(4, "0");
     const head = str.slice(0, -3).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     const tail = str.slice(-3);
     return `${hasDollar ? "$" : ""}${head}.${tail}`;
   }
-  return `${hasDollar ? "$" : ""}${scaled.toLocaleString("en-US")}`;
+  return `${hasDollar ? "$" : ""}${rounded.toLocaleString("en-US")}`;
+}
+
+function KpiCountUp({
+  raw,
+  multiplier,
+}: {
+  raw: string;
+  multiplier: number;
+}) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const { hasDollar, hasDotThousands, target } = parseMetricFormat(
+    raw,
+    multiplier,
+  );
+  const [displayNum, setDisplayNum] = useState(
+    prefersReducedMotion ? target : 0,
+  );
+  const prevTargetRef = useRef(prefersReducedMotion ? target : 0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      prevTargetRef.current = target;
+      return;
+    }
+
+    const from = prevTargetRef.current;
+    const to = target;
+    prevTargetRef.current = to;
+
+    const startTime = performance.now();
+    const duration = 900;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayNum(from + (to - from) * eased);
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [target, prefersReducedMotion]);
+
+  const shown = prefersReducedMotion ? target : displayNum;
+  return <>{formatMetricNumber(shown, hasDollar, hasDotThousands)}</>;
 }
 
 export function KpiCardsSection({
@@ -60,7 +119,7 @@ export function KpiCardsSection({
       {items.map((kpi) => {
         const Icon = KPI_ICON_MAP[kpi.icon] ?? Tag;
         const isUp = kpi.trend === "up";
-        const displayValue = formatScaledValue(kpi.value, periodMultiplier);
+
         return (
           <article
             key={kpi.id}
@@ -78,7 +137,7 @@ export function KpiCardsSection({
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-wrap items-baseline gap-1.5">
                   <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
-                    {displayValue}
+                    <KpiCountUp raw={kpi.value} multiplier={periodMultiplier} />
                   </span>
                   {"inlineBadge" in kpi && kpi.inlineBadge && (
                     <span className="rounded-md bg-[#e9f9ef] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#16a34a]">
