@@ -1287,6 +1287,146 @@ function BoldoraHeroPreview({
           )}
         </AnimatePresence>
       </section>
+
+      {/* Editorial Typography Marquee & Awards Section */}
+      <section
+        id="awards"
+        className={cn(
+          "relative w-full overflow-hidden border-t",
+          isLight
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141416] text-white",
+        )}
+      >
+        {/* Top Satin Partner Strip */}
+        <div
+          className={cn(
+            "flex items-center justify-center gap-8 border-b px-5 py-5 @md:gap-12",
+            isLight
+              ? "border-black/[0.06] bg-[#f8f7f4]"
+              : "border-white/[0.06] bg-[#070708]",
+          )}
+        >
+          {["ALOR", "BLOC", "Avenlog"].map((partner) => (
+            <span
+              key={partner}
+              className={cn(
+                "text-[11px] font-bold tracking-[0.14em] uppercase opacity-75",
+                oswald.className,
+              )}
+            >
+              {partner}
+            </span>
+          ))}
+        </div>
+
+        {/* Giant Outlined + Solid Accent Typography Band */}
+        <div className="overflow-hidden py-7 @md:py-10">
+          <div
+            className={cn(
+              "flex items-center justify-center gap-4 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @md:gap-7",
+              "text-[clamp(2.8rem,9.2cqw,6.6rem)]",
+              oswald.className,
+            )}
+          >
+            <span
+              className="select-none text-transparent"
+              style={{
+                WebkitTextStroke: isLight
+                  ? "1px rgba(9,9,11,0.18)"
+                  : "1px rgba(255,255,255,0.18)",
+              }}
+            >
+              marketing
+            </span>
+            <span
+              style={{ color: "var(--primary)" }}
+              className="select-none"
+            >
+              agency.
+            </span>
+            <span
+              className="select-none text-transparent"
+              style={{
+                WebkitTextStroke: isLight
+                  ? "1px rgba(9,9,11,0.18)"
+                  : "1px rgba(255,255,255,0.18)",
+              }}
+            >
+              advertisement
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom 2-Column Awards & Recognition */}
+        <div className="mx-auto max-w-[1140px] px-5 pb-14 pt-4 @md:px-14 @md:pb-20 @md:pt-6">
+          <div className="grid grid-cols-1 items-start gap-8 @2xl:grid-cols-12">
+            {/* Left: Label + Condensed Headline */}
+            <div className="@2xl:col-span-6">
+              <span
+                style={{ color: "var(--primary)" }}
+                className="inline-flex items-center gap-2 text-[10.5px] font-medium tracking-[0.02em]"
+              >
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{ backgroundColor: "var(--primary)" }}
+                />
+                <span>awards &amp; recognition</span>
+              </span>
+
+              <h2
+                className={cn(
+                  "mt-3 max-w-[440px] text-[24px] font-medium leading-[1.14] tracking-[-0.02em] @sm:text-[28px] @lg:text-[32px]",
+                  oswald.className,
+                )}
+              >
+                Recognized for Excellence{" "}
+                <span className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}>
+                  Our work is trusted and awarded by leaders.
+                </span>
+              </h2>
+            </div>
+
+            {/* Right: Copy + Get Started Pill */}
+            <div className="@2xl:col-span-6 @2xl:pl-8 @2xl:pt-6">
+              <p
+                className={cn(
+                  "max-w-[340px] text-[11px] leading-[1.65]",
+                  isLight ? "text-black/65" : "text-white/60",
+                )}
+              >
+                We combine strategy, creativity, and technology to help bold
+                brands express their value through sharp visuals, high-impact
+                campaigns, and measurable growth.
+              </p>
+
+              <div className="mt-5 flex items-center gap-2.5">
+                <span
+                  className={cn(
+                    "text-[10.5px] font-medium",
+                    isLight ? "text-black/80" : "text-white/85",
+                  )}
+                >
+                  Get started
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStartedPulse((prev) => !prev)}
+                  aria-label="Get started from awards section"
+                  className={cn(
+                    "group inline-flex h-7 w-12 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer",
+                    isLight
+                      ? "border-black/30 text-black hover:border-transparent hover:bg-black hover:text-white"
+                      : "border-white/35 text-white hover:border-transparent hover:bg-white hover:text-black",
+                  )}
+                >
+                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -1389,6 +1529,14 @@ export function BoldoraTemplateView() {
             title: "Case Study Showcase",
             description:
               "Silky satin CASE STUDY header with 2×2 project grid (Tarbid, Osciloc, Anarisk, Flowpay) and interactive case study modal.",
+          },
+          {
+            id: "home",
+            number: "07",
+            path: "/#awards",
+            title: "Awards & Recognition",
+            description:
+              "Partner strip, outlined marketing agency. advertisement typography band, and recognition statement.",
           },
         ],
       }}
