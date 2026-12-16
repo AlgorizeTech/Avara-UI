@@ -9,6 +9,7 @@ import {
   TemplatePage,
   type TemplatePreviewTab,
 } from "@/components/site/TemplatePage";
+import { downloadDesignOfficeProject } from "@/lib/build-design-office-zip";
 import data from "./data.json";
 import { SidebarSection } from "./sections/SidebarSection";
 import { TopbarSection } from "./sections/TopbarSection";
@@ -283,7 +284,11 @@ const DESIGN_OFFICE_PAGES: TemplatePreviewTab[] = [
   },
 ];
 
-export function DesignOfficeDashboardView() {
+export function DesignOfficeDashboardView({
+  starterFiles,
+}: {
+  starterFiles?: Record<string, string>;
+}) {
   return (
     <TemplatePage
       category={data.meta.category}
@@ -306,10 +311,147 @@ export function DesignOfficeDashboardView() {
           { name: "React", version: "19", iconKey: "react" },
           { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
           { name: "TypeScript", version: "5", iconKey: "typescript" },
+          { name: "Motion", iconKey: "motion" },
           { name: "MDX", version: "3", iconKey: "mdx" },
         ],
         features: data.meta.features,
       }}
+      pagesOverview={{
+        subtitle:
+          "A complete 8-section, 9-view workspace dashboard built for light and dark themes.",
+        items: [
+          {
+            id: "dashboard",
+            number: "01",
+            path: "/",
+            title: "Dashboard Overview",
+            description:
+              "4 KPI summary cards, Channel Performance bar, interactive Average Sales chart, Recent Activity, Top 3 Product bars, and Total Visitor heatmap.",
+          },
+          {
+            id: "product",
+            number: "02",
+            path: "/products",
+            title: "Products",
+            description:
+              "Full inventory catalog with status & sort filters, bulk selection & delete, pagination, and Add Product modal.",
+          },
+          {
+            id: "order",
+            number: "03",
+            path: "/orders",
+            title: "Orders & Invoices",
+            description:
+              "Order management table with payment & sort filters, bulk actions, and printable invoice preview modal.",
+          },
+          {
+            id: "analytics",
+            number: "04",
+            path: "/analytics",
+            title: "Sales Analytics",
+            description:
+              "Interactive Revenue, Profit & Orders chart, conversion funnel, and regional breakdown heatmap.",
+          },
+          {
+            id: "customer",
+            number: "05",
+            path: "/customers",
+            title: "Customer Insights",
+            description:
+              "Customer segments, retention metrics, feedback ratings, and customer detail modal.",
+          },
+          {
+            id: "reports",
+            number: "06",
+            path: "/reports",
+            title: "Reports",
+            description:
+              "Custom report generator, format selector, scheduled exports, and live report preview modal.",
+          },
+          {
+            id: "setting",
+            number: "07",
+            path: "/settings",
+            title: "Settings",
+            description:
+              "Profile, workspace, billing, notifications, and security configuration tabs.",
+          },
+          {
+            id: "members",
+            number: "08",
+            path: "/members",
+            title: "Team Members",
+            description:
+              "Team directory with role & status filters, member quick actions, and invite member modal.",
+          },
+          {
+            id: "help",
+            number: "09",
+            path: "/help",
+            title: "Help Center",
+            description:
+              "Topic cards, searchable FAQ accordion, and priority support ticket submission form.",
+          },
+        ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this dashboard included.",
+        options: [
+          {
+            label: "This dashboard",
+            badge: "Single license",
+            price: "$160",
+            description:
+              "The Design Office dashboard on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 16 & React 19 source code",
+              "All 8 dashboard sections & 8 sidebar pages",
+              "Centralized data.json with Light & Dark themes",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this dashboard",
+            ],
+            ctaLabel: "Buy for $160",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$200",
+            description:
+              "This dashboard, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This dashboard",
+              "Every future dashboard & website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your brand, metrics, and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              src/components/dashboard/data.json
+            </code>
+            .
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
+      }}
+      onDownload={
+        starterFiles
+          ? (opts) => downloadDesignOfficeProject(starterFiles, opts)
+          : undefined
+      }
     />
   );
 }
