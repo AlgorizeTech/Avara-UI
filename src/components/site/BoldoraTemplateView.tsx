@@ -1,0 +1,843 @@
+"use client";
+
+import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Oswald, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  ArrowRight,
+  Globe,
+  Phone,
+  Plus,
+  X as CloseIcon,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import {
+  TemplatePage,
+  type TemplatePreviewTab,
+} from "@/components/site/TemplatePage";
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const NAV_ITEMS = ["HOME", "PAGE", "PORTFOLIO", "BLOG", "CONTACT"] as const;
+
+const SERVICES = [
+  {
+    id: "digital-media",
+    label: "DIGITAL MEDIA",
+    tagline: "High-converting paid acquisition, social campaigns & media buying.",
+  },
+  {
+    id: "branding",
+    label: "BRANDING",
+    tagline:
+      "Elevate your brand with Boldora agency — everything from strategy to advertising & scale.",
+  },
+  {
+    id: "art-direction",
+    label: "ART DIRECTION",
+    tagline:
+      "Editorial visual systems, 3D motion direction & campaign storytelling.",
+  },
+  {
+    id: "web-development",
+    label: "WEB DEVELOPMENT",
+    tagline:
+      "Custom interactive websites, commerce experiences & high-speed builds.",
+  },
+] as const;
+
+const CUSTOMER_AVATARS = [
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+];
+
+function LeftRibbonFlowerBadge() {
+  return (
+    <svg
+      viewBox="0 0 110 110"
+      className="size-12 @sm:size-15 @lg:size-18"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="boldora-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fde047" />
+          <stop offset="55%" stopColor="#facc15" />
+          <stop offset="100%" stopColor="#ca8a04" />
+        </linearGradient>
+        <linearGradient id="boldora-cream" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fffbeb" />
+          <stop offset="100%" stopColor="#fde68a" />
+        </linearGradient>
+        <linearGradient id="boldora-petal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e9d5ff" />
+          <stop offset="100%" stopColor="#a855f7" />
+        </linearGradient>
+      </defs>
+      {/* Back cream ring */}
+      <circle
+        cx="46"
+        cy="42"
+        r="20"
+        fill="none"
+        stroke="url(#boldora-cream)"
+        strokeWidth="12"
+      />
+      {/* Bottom golden ring */}
+      <circle
+        cx="64"
+        cy="66"
+        r="19"
+        fill="none"
+        stroke="url(#boldora-gold)"
+        strokeWidth="11"
+      />
+      {/* Left pastel ribbon fold */}
+      <path
+        d="M22 68 C26 52, 42 54, 48 64 C42 78, 28 84, 18 76 Z"
+        fill="#f5d0fe"
+      />
+      <path
+        d="M32 62 C38 56, 46 60, 48 68 L36 78 C30 74, 28 66, 32 62 Z"
+        fill="#fb7185"
+        opacity="0.85"
+      />
+      {/* Top-right 3D flower */}
+      <g transform="translate(62 34)">
+        <ellipse cx="0" cy="-12" rx="6.5" ry="9" fill="url(#boldora-petal)" />
+        <ellipse
+          cx="11"
+          cy="-4"
+          rx="6.5"
+          ry="9"
+          transform="rotate(72 11 -4)"
+          fill="url(#boldora-petal)"
+        />
+        <ellipse
+          cx="7"
+          cy="10"
+          rx="6.5"
+          ry="9"
+          transform="rotate(144 7 10)"
+          fill="url(#boldora-petal)"
+        />
+        <ellipse
+          cx="-7"
+          cy="10"
+          rx="6.5"
+          ry="9"
+          transform="rotate(216 -7 10)"
+          fill="url(#boldora-petal)"
+        />
+        <ellipse
+          cx="-11"
+          cy="-4"
+          rx="6.5"
+          ry="9"
+          transform="rotate(288 -11 -4)"
+          fill="url(#boldora-petal)"
+        />
+        <circle cx="0" cy="0" r="5.5" fill="#fbbf24" />
+      </g>
+    </svg>
+  );
+}
+
+function RightMemojiBadge() {
+  return (
+    <svg
+      viewBox="0 0 96 104"
+      className="size-11 @sm:size-14 @lg:size-16"
+      aria-hidden
+    >
+      <defs>
+        <radialGradient id="boldora-skin" cx="45%" cy="38%" r="60%">
+          <stop offset="0%" stopColor="#fde2c8" />
+          <stop offset="100%" stopColor="#e6b08a" />
+        </radialGradient>
+        <linearGradient id="boldora-hair" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#27272a" />
+          <stop offset="100%" stopColor="#09090b" />
+        </linearGradient>
+      </defs>
+      {/* Head */}
+      <ellipse cx="48" cy="50" rx="26" ry="30" fill="url(#boldora-skin)" />
+      {/* Ears */}
+      <circle cx="21" cy="52" r="5.5" fill="#eab895" />
+      <circle cx="75" cy="52" r="5.5" fill="#eab895" />
+      {/* Hair */}
+      <path
+        d="M22 44 C22 20, 74 18, 74 44 C70 32, 60 28, 48 30 C36 28, 26 33, 22 44 Z"
+        fill="url(#boldora-hair)"
+      />
+      <path
+        d="M28 28 C34 15, 64 15, 68 30 C58 24, 38 24, 28 28 Z"
+        fill="#18181b"
+      />
+      {/* Brows & Eyes */}
+      <path
+        d="M33 43 Q38 40 43 43"
+        fill="none"
+        stroke="#18181b"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M53 43 Q58 40 63 43"
+        fill="none"
+        stroke="#18181b"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <circle cx="38" cy="49" r="3" fill="#18181b" />
+      <circle cx="58" cy="49" r="3" fill="#18181b" />
+      <circle cx="39" cy="48" r="1" fill="#ffffff" />
+      <circle cx="59" cy="48" r="1" fill="#ffffff" />
+      {/* Smile */}
+      <path
+        d="M39 60 Q48 68 57 60"
+        fill="#ffffff"
+        stroke="#c97a63"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {/* Peace hand */}
+      <g transform="translate(56 64)">
+        <rect x="6" y="10" width="14" height="16" rx="7" fill="#f3c5a2" />
+        <rect
+          x="5"
+          y="-2"
+          width="5.5"
+          height="16"
+          rx="2.75"
+          transform="rotate(-10 5 -2)"
+          fill="#fde2c8"
+        />
+        <rect
+          x="13"
+          y="-3"
+          width="5.5"
+          height="16"
+          rx="2.75"
+          transform="rotate(12 13 -3)"
+          fill="#fde2c8"
+        />
+      </g>
+    </svg>
+  );
+}
+
+function BoldoraHeroPreview({
+  theme,
+}: {
+  theme: "light" | "dark";
+  onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
+}) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const isLight = theme === "light";
+
+  const [activeNav, setActiveNav] = useState<(typeof NAV_ITEMS)[number]>("HOME");
+  const [activeService, setActiveService] = useState<string>("branding");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [customerCount, setCustomerCount] = useState(18);
+  const [startedPulse, setStartedPulse] = useState(false);
+
+  const selectedService =
+    SERVICES.find((s) => s.id === activeService) ?? SERVICES[1];
+
+  return (
+    <div
+      className={cn(
+        "@container relative min-h-[540px] w-full overflow-hidden antialiased transition-colors duration-300",
+        "[[data-color-mode='default']_&]:[--primary:#FF4D24]",
+        isLight
+          ? "bg-[#f8f7f4] text-[#09090b]"
+          : "bg-[#070708] text-white",
+        plusJakartaSans.className,
+      )}
+    >
+      {/* Layered Diagonal Geometric Architectural Facets */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          className={cn(
+            "absolute -right-24 -top-20 h-[135%] w-[62%] -rotate-[26deg]",
+            isLight
+              ? "bg-gradient-to-br from-black/[0.03] via-black/[0.06] to-transparent border-l border-black/[0.06]"
+              : "bg-gradient-to-br from-white/[0.05] via-white/[0.015] to-transparent border-l border-white/[0.05]",
+          )}
+        />
+        <div
+          className={cn(
+            "absolute right-[10%] top-[12%] h-[115%] w-[36%] -rotate-[26deg]",
+            isLight
+              ? "bg-gradient-to-b from-black/[0.04] to-transparent border-l border-black/[0.05]"
+              : "bg-gradient-to-b from-white/[0.04] via-black/40 to-transparent border-l border-white/[0.05]",
+          )}
+        />
+        <div
+          className={cn(
+            "absolute -bottom-24 right-[-6%] h-[72%] w-[44%] -rotate-[26deg]",
+            isLight
+              ? "bg-gradient-to-tl from-black/[0.05] to-transparent border-l border-black/[0.05]"
+              : "bg-gradient-to-tl from-white/[0.04] to-transparent border-l border-white/[0.04]",
+          )}
+        />
+        <div
+          className="absolute left-1/2 top-1/2 h-[340px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[110px]"
+          style={{
+            background: isLight
+              ? "radial-gradient(circle, rgba(255,77,36,0.16), transparent 70%)"
+              : "radial-gradient(circle, rgba(254,240,138,0.12), transparent 70%)",
+          }}
+        />
+      </div>
+
+      {/* Top Navigation Bar */}
+      <header className="relative z-20 mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-4 @md:px-10 @md:py-5">
+        {/* Left: Brand Mark */}
+        <a
+          href="#boldora-home"
+          onClick={(e) => {
+            e.preventDefault();
+            setActiveNav("HOME");
+          }}
+          className="flex items-center gap-2"
+        >
+          <svg
+            viewBox="0 0 28 24"
+            className="size-5 shrink-0"
+            style={{ color: "var(--primary)" }}
+            aria-hidden
+          >
+            <path
+              d="M14 2L26 22H18.5L14 14L9.5 22H2L14 2Z"
+              fill="currentColor"
+            />
+            <path
+              d="M14 10L18 18H10L14 10Z"
+              fill="currentColor"
+              opacity="0.55"
+            />
+          </svg>
+          <span className="text-[15px] font-bold tracking-[-0.02em]">
+            Boldora
+          </span>
+        </a>
+
+        {/* Center: Uppercase Nav Links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-6 @3xl:flex"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeNav === item;
+            return (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setActiveNav(item)}
+                style={isActive ? { color: "var(--primary)" } : undefined}
+                className={cn(
+                  "text-[10.5px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer",
+                  !isActive &&
+                    (isLight
+                      ? "text-black/70 hover:text-black"
+                      : "text-white/75 hover:text-white"),
+                )}
+              >
+                {item}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right: Phone + Pill Hamburger Menu */}
+        <div className="flex items-center gap-3 @md:gap-4">
+          <a
+            href="tel:+17045550127"
+            onClick={(e) => e.preventDefault()}
+            className={cn(
+              "hidden items-center gap-1.5 text-[11px] font-medium tabular-nums @sm:inline-flex",
+              isLight
+                ? "text-black/75 hover:text-black"
+                : "text-white/80 hover:text-white",
+            )}
+          >
+            <Phone className="size-3 opacity-75" />
+            <span>+(704) 555-0127</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            className={cn(
+              "flex h-7 w-11 flex-col items-center justify-center gap-1 rounded-full border transition-colors cursor-pointer",
+              isLight
+                ? "border-black/25 hover:border-black/60"
+                : "border-white/30 hover:border-white/70",
+            )}
+          >
+            <span className="h-[1.5px] w-4 rounded-full bg-current" />
+            <span className="h-[1.5px] w-4 rounded-full bg-current" />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile / Quick Drawer Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className={cn(
+              "absolute inset-x-4 top-16 z-30 mx-auto max-w-[360px] rounded-2xl border p-4 shadow-2xl backdrop-blur-md @md:left-auto @md:right-10 @md:w-[260px]",
+              isLight
+                ? "border-black/10 bg-white/95 text-black"
+                : "border-white/15 bg-[#121215]/95 text-white",
+            )}
+          >
+            <div className="flex items-center justify-between pb-2.5 border-b border-current/10">
+              <span className="text-[11px] font-semibold tracking-[0.08em] uppercase opacity-60">
+                Navigation
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+                className="rounded-md p-1 opacity-70 hover:opacity-100 cursor-pointer"
+              >
+                <CloseIcon className="size-3.5" />
+              </button>
+            </div>
+            <ul className="mt-2 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeNav === item;
+                return (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveNav(item);
+                        setMobileMenuOpen(false);
+                      }}
+                      style={isActive ? { color: "var(--primary)" } : undefined}
+                      className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[11.5px] font-medium tracking-[0.06em] uppercase hover:bg-current/5 cursor-pointer"
+                    >
+                      <span>{item}</span>
+                      {isActive && (
+                        <span
+                          className="size-1.5 rounded-full"
+                          style={{ backgroundColor: "var(--primary)" }}
+                        />
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main Hero Canvas */}
+      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-5 pb-8 pt-6 @md:px-10 @md:pb-10 @md:pt-10">
+        {/* Top Row: Sub-headline Left + Get Started Pill Right */}
+        <div className="flex flex-wrap items-end justify-between gap-4 @md:px-16 @lg:px-20">
+          <motion.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className={cn(
+              "text-[18px] font-normal leading-[1.12] tracking-[-0.01em] @sm:text-[21px] @lg:text-[24px]",
+              oswald.className,
+              isLight ? "text-black/85" : "text-white/90",
+            )}
+          >
+            We specialize in building
+            <br />
+            Website &amp;
+          </motion.p>
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.45,
+              delay: 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="flex items-center gap-2.5"
+          >
+            <span
+              className={cn(
+                "text-[11px] font-medium",
+                isLight ? "text-black/75" : "text-white/80",
+              )}
+            >
+              {startedPulse ? "Let’s launch" : "Get started"}
+            </span>
+            <button
+              type="button"
+              onClick={() => setStartedPulse((prev) => !prev)}
+              aria-label="Get started"
+              className={cn(
+                "group inline-flex h-8 w-14 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer",
+                isLight
+                  ? "border-black/35 text-black hover:border-transparent hover:text-white"
+                  : "border-white/35 text-white hover:border-transparent hover:text-white",
+              )}
+              style={
+                startedPulse
+                  ? {
+                      backgroundColor: "var(--primary)",
+                      borderColor: "var(--primary)",
+                      color: "#ffffff",
+                    }
+                  : undefined
+              }
+            >
+              <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
+          </motion.div>
+        </div>
+
+        {/* Centerpiece: Massive Condensed Display Headline + Side Badges */}
+        <div className="relative mb-3 mt-1 flex items-center justify-center @md:mb-4 @md:mt-1.5 @md:px-14 @lg:px-20">
+          {/* Soft Reddish Radial Glow Behind Title */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-6 top-1/2 h-32 -translate-y-1/2 rounded-full blur-3xl @md:h-44"
+            style={{
+              background: isLight
+                ? "radial-gradient(ellipse at center, color-mix(in srgb, var(--primary) 18%, transparent) 0%, transparent 72%)"
+                : "radial-gradient(ellipse at center, color-mix(in srgb, var(--primary) 28%, transparent) 0%, rgba(255, 77, 36, 0.08) 45%, transparent 75%)",
+            }}
+          />
+
+          {/* Left 3D Ribbon/Flower */}
+          <div className="pointer-events-none absolute -left-2 top-0 z-20 @md:left-0 @md:top-1 @lg:left-1">
+            <LeftRibbonFlowerBadge />
+          </div>
+
+          {/* Giant Display Title */}
+          <motion.h1
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.55,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={cn(
+              "relative z-10 select-none whitespace-nowrap text-center font-medium leading-[0.82] tracking-[-0.03em] [text-box-trim:trim-both] [text-box-edge:cap_text]",
+              "text-[clamp(2.8rem,13.4cqw,10rem)]",
+              oswald.className,
+              isLight
+                ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#09090b] bg-clip-text text-transparent"
+                : "bg-gradient-to-r from-[#fffdf5] via-[#fef08a] to-[#ffffff] bg-clip-text text-transparent",
+            )}
+          >
+            Digital Marketing
+          </motion.h1>
+
+          {/* Right 3D Character Sticker */}
+          <div className="pointer-events-none absolute -right-2 top-0 z-20 @md:right-0 @md:top-1 @lg:right-1">
+            <RightMemojiBadge />
+          </div>
+        </div>
+
+        {/* Bottom 3-Column Strip */}
+        <div className="mt-5 grid grid-cols-1 items-end gap-6 @md:mt-7 @2xl:grid-cols-12 @md:px-16 @lg:px-20">
+          {/* Bottom Left: Overlapping Avatars + + Button + 18k+ */}
+          <div className="flex items-center gap-3 @2xl:col-span-4">
+            <div className="flex items-center -space-x-2">
+              {CUSTOMER_AVATARS.map((src, i) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`Client ${i + 1}`}
+                  className={cn(
+                    "size-9 rounded-full object-cover ring-2",
+                    isLight ? "ring-[#f8f7f4]" : "ring-[#070708]",
+                  )}
+                />
+              ))}
+              <button
+                type="button"
+                onClick={() => setCustomerCount((c) => c + 1)}
+                aria-label="Add customer highlight"
+                style={{ backgroundColor: "var(--primary)" }}
+                className={cn(
+                  "flex size-9 items-center justify-center rounded-full text-white ring-2 transition-transform hover:scale-105 cursor-pointer",
+                  isLight ? "ring-[#f8f7f4]" : "ring-[#070708]",
+                )}
+              >
+                <Plus className="size-4" />
+              </button>
+            </div>
+            <div>
+              <p
+                className={cn(
+                  "text-[19px] font-semibold leading-none tabular-nums",
+                  oswald.className,
+                )}
+              >
+                {customerCount}k+
+              </p>
+              <p
+                className={cn(
+                  "mt-1 text-[10px]",
+                  isLight ? "text-black/60" : "text-white/60",
+                )}
+              >
+                customers worldwide
+              </p>
+            </div>
+          </div>
+
+          {/* Bottom Center: Agency Copy */}
+          <div className="@2xl:col-span-4">
+            <p
+              className={cn(
+                "max-w-[235px] text-[11px] leading-[1.55]",
+                isLight ? "text-black/70" : "text-white/70",
+              )}
+            >
+              {selectedService.tagline}
+            </p>
+          </div>
+
+          {/* Bottom Right: Interactive Vertical Service List */}
+          <div className="flex flex-col @2xl:col-span-4 @2xl:items-end">
+            <ul className="space-y-1">
+              {SERVICES.map((srv) => {
+                const isActive = srv.id === activeService;
+                return (
+                  <li key={srv.id}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveService(srv.id)}
+                      className={cn(
+                        "flex items-center gap-2 text-[10.5px] tracking-[0.07em] uppercase transition-colors cursor-pointer",
+                        isActive
+                          ? isLight
+                            ? "font-semibold text-black"
+                            : "font-semibold text-white"
+                          : isLight
+                            ? "text-black/45 hover:text-black/80"
+                            : "text-white/50 hover:text-white/85",
+                      )}
+                    >
+                      <span
+                        className="size-1.5 rounded-full transition-opacity"
+                        style={{
+                          backgroundColor: "var(--primary)",
+                          opacity: isActive ? 1 : 0,
+                        }}
+                      />
+                      <span>{srv.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </main>
+
+      {/* Far-Right Vertical Social Rail */}
+      <aside
+        aria-label="Social links"
+        className="absolute right-2.5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-3 @md:flex"
+      >
+        <button
+          type="button"
+          aria-label="Facebook"
+          className="text-[11px] font-semibold opacity-55 transition-opacity hover:opacity-100 cursor-pointer"
+        >
+          f
+        </button>
+        <button
+          type="button"
+          aria-label="Website"
+          className="opacity-55 transition-opacity hover:opacity-100 cursor-pointer"
+        >
+          <Globe className="size-3" />
+        </button>
+        <button
+          type="button"
+          aria-label="X"
+          style={{ backgroundColor: "var(--primary)" }}
+          className="flex size-5 items-center justify-center rounded-full text-[9px] font-bold text-white shadow-sm transition-transform hover:scale-110 cursor-pointer"
+        >
+          𝕏
+        </button>
+        <button
+          type="button"
+          aria-label="Instagram"
+          className="opacity-55 transition-opacity hover:opacity-100 cursor-pointer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-3"
+            aria-hidden
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+        </button>
+      </aside>
+    </div>
+  );
+}
+
+const BOLDORA_PAGES: TemplatePreviewTab[] = [
+  {
+    id: "home",
+    label: "Home",
+    path: "/",
+    render: (theme, onToggleTheme) => (
+      <BoldoraHeroPreview theme={theme} onToggleTheme={onToggleTheme} />
+    ),
+  },
+];
+
+export function BoldoraTemplateView() {
+  return (
+    <TemplatePage
+      category="Creative Agency"
+      tier="Free"
+      isNew
+      title="Boldora"
+      description="A bold, high-contrast digital marketing & creative agency template featuring condensed display typography, floating 3D-style accents, geometric dark facets, and an interactive service switcher."
+      demoDomain="https://boldora.avaraui.com"
+      defaultPrimaryColor="#FF4D24"
+      defaultFont={{
+        className: cn(plusJakartaSans.className, oswald.className),
+        fontFamily: plusJakartaSans.style.fontFamily,
+        headingFontFamily: oswald.style.fontFamily,
+      }}
+      pages={BOLDORA_PAGES}
+      whatYouGet={{
+        description:
+          "The full source code of the Boldora agency hero template in the preview, built with Next.js 16, React 19, and Tailwind CSS v4.",
+        techStack: [
+          { name: "Next.js", version: "16", iconKey: "nextjs" },
+          { name: "React", version: "19", iconKey: "react" },
+          { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
+          { name: "TypeScript", version: "5", iconKey: "typescript" },
+          { name: "Motion", iconKey: "motion" },
+          { name: "MDX", iconKey: "mdx" },
+        ],
+        features: [
+          "Full-bleed obsidian geometric backdrop with light & dark mode support",
+          "Giant condensed Oswald display typography with warm cream gradient",
+          "Floating 3D-style SVG ribbon & character accents with motion-safe float",
+          "Interactive service switcher (Digital Media, Branding, Art Direction, Web Development)",
+          "Overlapping customer avatars counter & vertical right-edge social rail",
+          "Theme Color picker support wired to --primary",
+        ],
+      }}
+      pagesOverview={{
+        subtitle:
+          "A high-impact agency hero layout crafted for creative studios and digital marketing teams.",
+        items: [
+          {
+            id: "home",
+            number: "01",
+            path: "/#navbar",
+            title: "Agency Navbar",
+            description:
+              "Geometric triangle brand mark, uppercase nav links with active accent highlight, phone link, and pill drawer trigger.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#hero",
+            title: "Display Hero & 3D Accents",
+            description:
+              "Condensed sub-headline, oval Get started CTA, giant Digital Marketing display headline, and floating 3D SVG stickers.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#footer-strip",
+            title: "Metrics & Service Switcher",
+            description:
+              "18k+ customer avatars stack, dynamic agency copy, interactive service list, and vertical social rail.",
+          },
+        ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$40",
+            description:
+              "The Boldora agency template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 16 & React 19 source code",
+              "Obsidian geometric hero in light & dark modes",
+              "Custom 3D-style SVG accents & interactive service list",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $40",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$80",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your brand, services, and colors in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              BoldoraTemplateView.tsx
+            </code>
+            .
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
+      }}
+    />
+  );
+}
