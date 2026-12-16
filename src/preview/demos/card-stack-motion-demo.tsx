@@ -14,6 +14,7 @@ import {
   CardStack,
   type CardStackItem,
 } from "@/components/custom/blocks/motion/CardStackBlock";
+import { CardFan } from "@/components/custom/blocks/motion/CardFanBlock";
 
 // Exact replica of the MakerHunt brand mark from the reference design
 function MakerHuntLogo() {
@@ -166,9 +167,8 @@ export default function CardStackDemo({
   if (example === "fan") {
     return (
       <Stage wide>
-        <CardStack
+        <CardFan
           items={ARRIVALS}
-          layout="fan"
           showHeader={showHeader ?? true}
           showNavigation={showNavigation ?? true}
         />

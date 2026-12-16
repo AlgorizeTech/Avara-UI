@@ -10,7 +10,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 Animated action buttons: slide to confirm, hold to delete, star, add to cart, waitlist and payment.
 
-export const usageSlide = `import { SlideToConfirm } from "@/components/custom/blocks/ActionButtons";
+export const usageSlide = `import { SlideToConfirm } from "@/components/custom/blocks/SlideToConfirmBlock";
 
 export default function Demo() {
   return (
@@ -23,7 +23,7 @@ export default function Demo() {
   );
 }`;
 
-export const usageStar = `import { StarButton } from "@/components/custom/blocks/ActionButtons";
+export const usageStar = `import { StarButton } from "@/components/custom/blocks/StarButtonBlock";
 
 export default function Demo() {
   return (
@@ -34,7 +34,8 @@ export default function Demo() {
   );
 }`;
 
-export const usageDownload = `import { InteractiveButton, HoldToConfirm } from "@/components/custom/blocks/ActionButtons";
+export const usageDownload = `import { InteractiveButton } from "@/components/custom/blocks/InteractiveButtonBlock";
+import { HoldToConfirm } from "@/components/custom/blocks/HoldToConfirmBlock";
 
 export default function Demo() {
   return (
@@ -58,7 +59,7 @@ export default function Demo() {
   );
 }`;
 
-export const usageWaitlist = `import { WaitlistButton } from "@/components/custom/blocks/ActionButtons";
+export const usageWaitlist = `import { WaitlistButton } from "@/components/custom/blocks/WaitlistButtonBlock";
 
 export default function Demo() {
   return (
@@ -73,7 +74,8 @@ export default function Demo() {
   );
 }`;
 
-export const usageDeploy = `import { SplitButton, AddToCart } from "@/components/custom/blocks/ActionButtons";
+export const usageDeploy = `import { SplitButton } from "@/components/custom/blocks/SplitButtonBlock";
+import { AddToCart } from "@/components/custom/blocks/AddToCartButtonBlock";
 
 export default function Demo() {
   return (
@@ -85,7 +87,8 @@ export default function Demo() {
   );
 }`;
 
-export const usageSave = `import { AsyncButton, PaymentButton } from "@/components/custom/blocks/ActionButtons";
+export const usageSave = `import { AsyncButton } from "@/components/custom/blocks/AsyncButtonBlock";
+import { PaymentButton } from "@/components/custom/blocks/PaymentButtonBlock";
 
 export default function Demo() {
   return (
@@ -130,14 +133,59 @@ export default function Demo() {
   );
 }`;
 
-export const actionButtonsCode = extractMotionCode("src/components/custom/blocks/ActionButtons.tsx");
+export const usageHold = `import { HoldToConfirm } from "@/components/custom/blocks/HoldToConfirmBlock";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+      <HoldToConfirm
+        action={() => new Promise((r) => setTimeout(r, 900))}
+        resetAfter={2000}
+      />
+    </div>
+  );
+}`;
+
+export const usageCart = `import { AddToCart } from "@/components/custom/blocks/AddToCartButtonBlock";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+      <AddToCart price="$48.00" max={9} />
+    </div>
+  );
+}`;
+
+export const usagePayment = `import { PaymentButton } from "@/components/custom/blocks/PaymentButtonBlock";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+      <PaymentButton
+        amount="$49.00"
+        action={() => new Promise((r) => setTimeout(r, 1200))}
+        resetAfter={2200}
+      />
+    </div>
+  );
+}`;
+
+export const usageFollow = `import { FollowButton } from "@/components/custom/blocks/FollowButtonBlock";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+      <FollowButton name="Ada Lovelace" />
+    </div>
+  );
+}`;
 
 <ExampleShowcase minHeight={260}
   headingLevel={2}
   name="action-buttons"
   colorControl
   columns={1}
-  installation={<Installation name="action-buttons" usage="below" />}
+  installation={<Installation name="slide-to-confirm" usage="below" />}
   examples={[
     {
       title: "Slide to Deploy",
@@ -147,8 +195,18 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       ],
       props: { group: "slide-to-deploy" },
       usage: usageSlide,
-      code: actionButtonsCode,
+      code: extractMotionCode("src/components/custom/blocks/SlideToConfirmBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="star-button" usage="below" />}
+  examples={[
     {
       title: "Star & Upvote",
       description: "Split counter buttons with a spring icon twirl, gold star or upvote triangle fill, and carry-animated odometer digits.",
@@ -157,8 +215,18 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       ],
       props: { group: "star-upvote" },
       usage: usageStar,
-      code: actionButtonsCode,
+      code: extractMotionCode("src/components/custom/blocks/StarButtonBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<><Installation name="interactive-button" usage="below" /><Installation name="hold-to-confirm" usage="below" showSetupPath={false} /></>}
+  examples={[
     {
       title: "Download & Delete",
       description: "A download button with a live progress sweep, beside a press-and-hold delete with a hinged trash lid and linear fill.",
@@ -168,8 +236,18 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       ],
       props: { group: "download-delete" },
       usage: usageDownload,
-      code: actionButtonsCode,
+      code: extractMotionCode("src/components/custom/blocks/InteractiveButtonBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="waitlist-button" usage="below" />}
+  examples={[
     {
       title: "Join Waitlist",
       description: "A button that expands into an inline email form and rolls the returned queue position with an odometer.",
@@ -178,8 +256,18 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       ],
       props: { group: "join-waitlist" },
       usage: usageWaitlist,
-      code: actionButtonsCode,
+      code: extractMotionCode("src/components/custom/blocks/WaitlistButtonBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<><Installation name="split-button" usage="below" /><Installation name="add-to-cart-button" usage="below" showSetupPath={false} /></>}
+  examples={[
     {
       title: "Deploy & Cart",
       description: "A split deploy button with an animated mode menu, and an add-to-cart button that drops a parcel into the basket and becomes a quantity stepper.",
@@ -189,8 +277,18 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       ],
       props: { group: "deploy-cart" },
       usage: usageDeploy,
-      code: actionButtonsCode,
+      code: extractMotionCode("src/components/custom/blocks/SplitButtonBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<><Installation name="async-button" usage="below" /><Installation name="payment-button" usage="below" showSetupPath={false} /></>}
+  examples={[
     {
       title: "Save Changes & Pay",
       description: "An async save button with a delayed spinner and checkmark, and a checkout button that moves through processing to paid.",
@@ -200,8 +298,98 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       ],
       props: { group: "save-pay" },
       usage: usageSave,
-      code: actionButtonsCode,
+      code: extractMotionCode("src/components/custom/blocks/AsyncButtonBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="hold-to-confirm" usage="below" />}
+  examples={[
+    {
+      title: "Hold to Confirm",
+      description: "A press-and-hold delete with a hinged trash lid and a linear fill. Releasing early shows `Keep holding`.",
+      propNotes: [
+        { lead: "Hold to Confirm", prop: "HoldToConfirm", value: "holdDuration", effect: "sets how many milliseconds the button must be held; the trash lid lifts and the background fills over that time." },
+      ],
+      props: { group: "hold-to-confirm" },
+      usage: usageHold,
+      code: extractMotionCode("src/components/custom/blocks/HoldToConfirmBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="add-to-cart-button" usage="below" />}
+  examples={[
+    {
+      title: "Add to Cart",
+      description: "An add-to-cart button that drops a parcel into the basket and becomes a rolling quantity stepper.",
+      propNotes: [
+        { lead: "Add to Cart", prop: "AddToCart", value: "price, max", effect: "shows the price on the button and caps the stepper at `max`." },
+      ],
+      props: { group: "add-to-cart" },
+      usage: usageCart,
+      code: extractMotionCode("src/components/custom/blocks/AddToCartButtonBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="payment-button" usage="below" />}
+  examples={[
+    {
+      title: "Payment Button",
+      description: "A checkout button that moves from idle through processing to paid, and shakes into a failed state when the payment is rejected.",
+      propNotes: [
+        { lead: "Payment Button", prop: "PaymentButton", value: "amount, action", effect: "runs the payment and moves through idle → processing → paid (or shakes on failed)." },
+      ],
+      props: { group: "payment" },
+      usage: usagePayment,
+      code: extractMotionCode("src/components/custom/blocks/PaymentButtonBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="follow-button" usage="below" />}
+  examples={[
+    {
+      title: "Follow Button",
+      description: "A follow button whose icon morphs between follow and following, with an `Unfollow` label on hover.",
+      propNotes: [
+        { lead: "Follow Button", prop: "FollowButton", value: "defaultFollowing, onFollowingChange", effect: "seeds the state and reports each toggle; the handler may return a promise." },
+      ],
+      props: { group: "follow" },
+      usage: usageFollow,
+      code: extractMotionCode("src/components/custom/blocks/FollowButtonBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={260}
+  headingLevel={2}
+  name="action-buttons"
+  colorControl
+  columns={1}
+  installation={<Installation name="liquid-fill-button" usage="below" />}
+  examples={[
     {
       title: "Liquid Fill",
       description: "Success and delete buttons that show a spinner, then pour liquid into the button with a jar-like bounce and a drawn check. Installed on its own as the Liquid Fill Button.",
@@ -217,9 +405,9 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
 
 ## About Action Buttons
 
-**What it is.** Ten stateful buttons for the moments a plain button can't carry: confirming a risky action, saving, paying, joining a waitlist, adding to a cart. They are named exports of one file. Each runs the promise you pass as `action` and moves through idle, pending, done and failed states on its own.
+**What it is.** Ten stateful buttons for the moments a plain button can't carry: confirming a risky action, saving, paying, joining a waitlist, adding to a cart. Each is its own install, so you take only the one you use. Each runs the promise you pass as `action` and moves through idle, pending, done and failed states on its own.
 
-**How it is built.** CSS handles the fixed-value motion and GSAP handles the pointer, drag and physics effects. A Motion build ships the same file on Motion instead. Colours come from your theme tokens, and the animation reads `prefers-reduced-motion`.
+**How it is built.** CSS handles the fixed-value motion and GSAP handles the pointer, drag and physics effects. A Motion build of each ships on Motion instead. Colours come from your theme tokens, and the animation reads `prefers-reduced-motion`.
 
 **When to use it.** Reach for these when an action takes time, can fail or can't be undone. For a button that only navigates, a plain shadcn button is enough.
 
@@ -240,10 +428,11 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
 
 **Agent notes**
 
-- Import the named exports from `@/components/custom/blocks/ActionButtons`; there is no default export.
+- Ask which button the user wants, then install only that item: `async-button`, `waitlist-button`, `hold-to-confirm`, `star-button`, `follow-button`, `split-button`, `add-to-cart-button`, `payment-button`, `interactive-button` or `slide-to-confirm`. The old `action-buttons` item still works but installs all ten.
+- Import from the item's file, for example `import { SlideToConfirm } from "@/components/custom/blocks/SlideToConfirmBlock"`; there is no default export. The files are `AsyncButtonBlock`, `WaitlistButtonBlock`, `HoldToConfirmBlock`, `StarButtonBlock`, `FollowButtonBlock`, `SplitButtonBlock`, `AddToCartButtonBlock` (exports `AddToCart`), `PaymentButtonBlock`, `InteractiveButtonBlock` and `SlideToConfirmBlock`.
 - `action` must return a promise. On the confirm, hold, waitlist and payment buttons a rejected promise shows the failed state, so don't swallow errors inside it.
 - `SlideToConfirm`, `HoldToConfirm` and `PaymentButton` stay on their done state until you set `resetAfter` (milliseconds). `AsyncButton` and `InteractiveButton` use `successDuration` instead.
-- Install the GSAP build (`action-buttons`) or the Motion build (`action-buttons-motion`), not both.
+- Install the GSAP build (for example `slide-to-confirm`) or its Motion build (`slide-to-confirm-motion`), not both.
 
 </AgentBrief>
 
@@ -903,7 +1092,7 @@ Yes. Pass an async `action` and the button shows its own pending, done and faile
 
 ## Should I use the GSAP or the Motion build?
 
-Either one. Both have the same props, the same file and the same install path, so pick the library your project already ships. GSAP is the default (`action-buttons`) and `action-buttons-motion` is the Motion twin. Install one, not both.
+Either one. Both have the same props, the same file and the same install path, so pick the library your project already ships. GSAP is the default (for example `slide-to-confirm`) and `slide-to-confirm-motion` is its Motion twin. Install one, not both.
 
 ## Are the buttons accessible?
 

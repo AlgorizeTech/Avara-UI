@@ -12,12 +12,11 @@ An always-open `CommandPalette` with searchable commands, nested drill-down menu
 
 export const usageLinear = `"use client";
 
-import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock";
+import { CommandPaletteLinear } from "@/components/custom/blocks/CommandPaletteLinearBlock";
 
 export default function QuickActions() {
   return (
-    <CommandPalette
-      variant="linear"
+    <CommandPaletteLinear
       placeholder="Search pages, projects and actions"
       onSelect={(item) => console.log("Selected:", item.id)}
     />
@@ -28,10 +27,10 @@ export const usageNested = `"use client";
 
 import { useState } from "react";
 import {
-  CommandPalette,
+  CommandPaletteNested,
   DEFAULT_NESTED_PALETTE_STATE,
   type NestedPaletteState,
-} from "@/components/custom/blocks/CommandPaletteBlock";
+} from "@/components/custom/blocks/CommandPaletteNestedBlock";
 
 export default function IssueActions() {
   const [issue, setIssue] = useState<NestedPaletteState>(
@@ -39,8 +38,7 @@ export default function IssueActions() {
   );
 
   return (
-    <CommandPalette
-      variant="nested"
+    <CommandPaletteNested
       contextId="AVA-214"
       contextTitle="Rewrite the welcome email"
       nestedState={issue}
@@ -51,12 +49,11 @@ export default function IssueActions() {
 
 export const usageAi = `"use client";
 
-import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock";
+import { CommandPaletteAi } from "@/components/custom/blocks/CommandPaletteAiBlock";
 
 export default function HelpSearch() {
   return (
-    <CommandPalette
-      variant="ai"
+    <CommandPaletteAi
       placeholder="Search or ask a question"
       onSelect={(item) => console.log("Selected:", item.id)}
     />
@@ -67,7 +64,7 @@ export default function HelpSearch() {
   name="command-palette"
   colorControl={false}
   columns={1}
-  installation={<Installation name="command-palette" usage="below" />}
+  installation={<Installation name="command-palette-linear" usage="below" />}
   examples={[
     {
       title: "Linear",
@@ -82,18 +79,21 @@ export default function HelpSearch() {
       props: { variant: "linear" },
       ground: "stone",
       usage: usageLinear,
-      code: extractCode("src/components/custom/blocks/CommandPaletteBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/CommandPaletteLinearBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={560}
+  name="command-palette"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="command-palette-nested" usage="below" />}
+  examples={[
     {
       title: "Nested",
       description: "Actions for one record, with Status, Assignee, Priority and Project sub-menus.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"nested"',
-          effect: "for drill-down sub-menus. Backspace goes back.",
-        },
         {
           prop: "nestedState",
           effect: "holds the current values, so keep it in state.",
@@ -102,28 +102,38 @@ export default function HelpSearch() {
       props: { variant: "nested" },
       ground: "stone",
       usage: usageNested,
+      code: extractCode("src/components/custom/blocks/CommandPaletteNestedBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={560}
+  name="command-palette"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="command-palette-ai" usage="below" />}
+  examples={[
     {
       title: "Ask AI",
       description: "Suggested questions, then a streamed answer with citations and sources.",
       propNotes: [
         {
-          lead: "Use",
-          prop: "variant",
-          value: '"ai"',
-          effect: "for Ask AI. Answers come from a built-in knowledge base, not a model.",
+          lead: "Pass",
+          prop: "onSelect",
+          effect: "to react when a page or source is chosen. Answers come from a built-in knowledge base, not a model.",
         },
       ],
       props: { variant: "ai" },
       ground: "stone",
       usage: usageAi,
+      code: extractCode("src/components/custom/blocks/CommandPaletteAiBlock.tsx"),
     },
   ]}
 />
 
 ## About Command Palette
 
-**What it is.** `CommandPalette` is a command list that sits open in your layout, in three `variant` presets: `linear` (grouped commands), `nested` (sub-menus for one record) and `ai` (suggested questions and streamed answers with sources).
+**What it is.** A command list that sits open in your layout, in three components, each its own item: `CommandPaletteLinear` (grouped commands), `CommandPaletteNested` (sub-menus for one record) and `CommandPaletteAi` (suggested questions and streamed answers with sources).
 
 **How it is built.** One tray with a search field, a list and a row of key hints. A single pill slides to the active row, whether the pointer or the arrow keys moved it, and rows blur in from the top down. The icons are the animated set, and nothing needs an animation library.
 
@@ -143,15 +153,18 @@ export default function HelpSearch() {
 
 **Agent notes**
 
-- Named export: `import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock"`
+- Three items: ask the user which palette they want, then install only that one. `command-palette-linear` renders `CommandPaletteLinear`, `command-palette-nested` renders `CommandPaletteNested` and `command-palette-ai` renders `CommandPaletteAi`. Each is a named export of `@/components/custom/blocks/CommandPalette<Kind>Block`
+- The old `command-palette` item and `CommandPalette` with `variant` still work, but they install all three. Do not use them in new code
 - The palette is always open. It has no trigger, backdrop or shortcut, so wrap it in your own dialog and `Ctrl+K` listener to overlay it
-- Pass `groups` to supply your own commands; only `variant="linear"` reads it
-- Pass `contextId` and `contextTitle` with `variant="nested"` to name the record
-- `variant="ai"` does not call a model. Answers are canned entries matched by keyword, so connect your own backend for real answers
+- Pass `groups` to supply your own commands; only `CommandPaletteLinear` reads it
+- Pass `contextId` and `contextTitle` to `CommandPaletteNested` to name the record
+- `CommandPaletteAi` does not call a model. Answers are canned entries matched by keyword, so connect your own backend for real answers
 
 </AgentBrief>
 
 ## Props Reference
+
+All three palettes take `placeholder`, `onSelect`, `className` and the standard `div` props. `groups` belongs to `CommandPaletteLinear`, and `contextId`, `contextTitle`, `nestedState` and `onNestedStateChange` to `CommandPaletteNested`. The old `CommandPalette` takes all of them plus the deprecated `variant`.
 
 <div className="overflow-x-auto">
   <table>
@@ -165,22 +178,16 @@ export default function HelpSearch() {
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>{`"linear" | "nested" | "ai"`}</code></td>
-        <td><code>{`"linear"`}</code></td>
-        <td>The palette: grouped commands, drill-down sub-menus for one record, or Ask AI.</td>
-      </tr>
-      <tr>
         <td><code>placeholder</code></td>
         <td><code>string</code></td>
-        <td>By variant</td>
+        <td>One per palette</td>
         <td>Placeholder in the search field.</td>
       </tr>
       <tr>
         <td><code>groups</code></td>
         <td><code>CommandPaletteGroupType[]</code></td>
         <td><code>DEFAULT_COMMAND_PALETTE_GROUPS</code></td>
-        <td>Grouped commands for <code>linear</code>. Each item takes <code>id</code> and <code>label</code>, plus optional <code>icon</code>, <code>tag</code>, <code>shortcuts</code>, <code>keywords</code>, <code>onSelect</code> and <code>disabled</code>.</td>
+        <td>Grouped commands for <code>CommandPaletteLinear</code>. Each item takes <code>id</code> and <code>label</code>, plus optional <code>icon</code>, <code>tag</code>, <code>shortcuts</code>, <code>keywords</code>, <code>onSelect</code> and <code>disabled</code>.</td>
       </tr>
       <tr>
         <td><code>onSelect</code></td>
@@ -192,25 +199,25 @@ export default function HelpSearch() {
         <td><code>contextId</code></td>
         <td><code>string</code></td>
         <td><code>{`"AVA-214"`}</code></td>
-        <td><code>nested</code>: the record's identifier, shown beside the search field.</td>
+        <td><code>CommandPaletteNested</code>: the record's identifier, shown beside the search field.</td>
       </tr>
       <tr>
         <td><code>contextTitle</code></td>
         <td><code>string</code></td>
         <td><code>{`"Rewrite the welcome email"`}</code></td>
-        <td><code>nested</code>: the heading of the first group.</td>
+        <td><code>CommandPaletteNested</code>: the heading of the first group.</td>
       </tr>
       <tr>
         <td><code>nestedState</code></td>
         <td><code>NestedPaletteState</code></td>
         <td><code>DEFAULT_NESTED_PALETTE_STATE</code></td>
-        <td><code>nested</code>: current <code>status</code>, <code>assignee</code>, <code>priority</code> and <code>project</code>. When set, it takes precedence over the palette's own copy.</td>
+        <td><code>CommandPaletteNested</code>: current <code>status</code>, <code>assignee</code>, <code>priority</code> and <code>project</code>. When set, it takes precedence over the palette's own copy.</td>
       </tr>
       <tr>
         <td><code>onNestedStateChange</code></td>
         <td><code>{`(next: NestedPaletteState) => void`}</code></td>
         <td><code>undefined</code></td>
-        <td><code>nested</code>: called with the new state when an option is chosen.</td>
+        <td><code>CommandPaletteNested</code>: called with the new state when an option is chosen.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
@@ -224,11 +231,11 @@ export default function HelpSearch() {
 
 ## Works with other components
 
-- Put `CommandPalette` in a <DocLink to="sidebar">Sidebar</DocLink> or on an app home as a launcher.
+- Put a command palette in a <DocLink to="sidebar">Sidebar</DocLink> or on an app home as a launcher.
 - Show shortcut hints elsewhere with <DocLink to="kbd">Kbd</DocLink>.
-- Pair `variant="ai"` with <DocLink to="ai-chat">AI Chat</DocLink> for a full conversation after the first answer.
+- Pair `CommandPaletteAi` with <DocLink to="ai-chat">AI Chat</DocLink> for a full conversation after the first answer.
 
-## How do I open CommandPalette with Ctrl+K?
+## How do I open a command palette with Ctrl+K?
 
 It is always open, so it has no trigger and no shortcut. Render it inside your own dialog, listen for `Ctrl+K` or `⌘K` yourself and toggle the dialog. The palette then sits in the overlay like any other content.
 
@@ -240,9 +247,9 @@ Pass `groups`, an array of `{ heading, items }`. Each item takes `id` and `label
 
 Pass both `nestedState` and `onNestedStateChange`, and store the value in React state, starting from `DEFAULT_NESTED_PALETTE_STATE`. Without `nestedState` the palette keeps its own copy, which is lost on unmount.
 
-## Does the Ask AI variant call a real AI model?
+## Does the Ask AI palette call a real AI model?
 
-No. `variant="ai"` is a front-end demo. It matches your question against a built-in `AI_KNOWLEDGE_BASE` by keyword, shows a skeleton for about a second, then types the canned answer with citations. Unmatched questions get a support fallback. Wire your own backend to it if you need real answers.
+No. `CommandPaletteAi` is a front-end demo. It matches your question against a built-in `AI_KNOWLEDGE_BASE` by keyword, shows a skeleton for about a second, then types the canned answer with citations. Unmatched questions get a support fallback. Wire your own backend to it if you need real answers.
 
 <DocsJsonLd slug="command-palette" />
 <FaqJsonLd slug="command-palette" />

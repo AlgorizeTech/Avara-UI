@@ -1,16 +1,17 @@
 import type { PageVariants } from "./types";
 
 /**
- * Carousel: five looks of one registry item (`carousel`, chosen with the
- * `variant` prop) plus three standalone items: the 3D deck (`carousel-3d`),
- * the curved arc (`curved-carousel`, two motions chosen with `variant`) and
+ * Carousel: five items for the sliders (`image-carousel`, `carousel-hero`, `thumbnail-carousel`,
+ * `radial-carousel`, `fluid-glass-slider`; the old `carousel` item installs all five and is
+ * deprecated) plus standalone items: the 3D deck (`carousel-3d`),
+ * the curved arc (`curved-carousel`, two motions chosen with `layout`) and
  * the squircle tiles (`squircle-carousel`) and three photo carousels lifted from hero sections (`orbit-carousel`, `honeycomb-carousel`, `cascade-carousel`). Claims come from
  * src/app/docs/[framework]/carousel/page.mdx.
  */
 export const carousel: PageVariants = {
   slug: "carousel",
   intro:
-    "Image and content carousels. Five looks (radial wheel, fluid glass, image, hero, thumbnails) ship in one `carousel` item; the 3D coverflow deck, the curved arc, the squircle tiles and the orbit, honeycomb and cascade photo carousels are their own items.",
+    "Image and content carousels. Five sliders (radial wheel, fluid glass, image, hero, thumbnails) are one item each; the 3D coverflow deck, the curved arc, the squircle tiles and the orbit, honeycomb and cascade photo carousels are their own items.",
   whenNot: [
     {
       use: "Marquee",
@@ -19,10 +20,10 @@ export const carousel: PageVariants = {
     },
   ],
   gotchas: [
-    "The five looks share one `carousel` item: install it once and set `variant` (`radial`, `glass`, `image`, `hero` or `thumbnails`) from the index.",
-    "The slide data differs by look: `items` for radial and thumbnails, `slides` for glass and hero, `images` for image.",
+    "Each slider is its own item (`radial-carousel`, `fluid-glass-slider`, `image-carousel`, `carousel-hero`, `thumbnail-carousel`): install only the one the user picks. The old all-in-one `carousel` item is deprecated.",
+    "The slide data differs by item: `items` for radial and thumbnails, `slides` for glass and hero, `images` for image.",
     "The 3D deck is a separate `carousel-3d` item with its own `ThreeDCarousel` API.",
-    "The curved arc is a separate `curved-carousel` item: install it once and set `variant` to `arc-sweep` or `infinite-marquee`. It is display-only.",
+    "The curved arc is a separate `curved-carousel` item: install it once and set `layout` to `arc-sweep` or `infinite-marquee` (`variant` is the deprecated old name). It is display-only.",
     "The orbit, honeycomb and cascade carousels are separate items (`orbit-carousel`, `honeycomb-carousel`, `cascade-carousel`) that take photographs with a short caption; they pause on hover and stay still under reduced motion.",
     "The squircle tiles are a separate `squircle-carousel` item with its own `SquircleCarousel` API.",
   ],
@@ -35,11 +36,10 @@ export const carousel: PageVariants = {
       bestFor: ["a featured-items showcase that should feel dimensional"],
       avoidIf: ["you need a simple strip of images or a text-over-image banner"],
       traits: ["360-degree wheel", "drag momentum", "hub play/pause"],
-      item: "carousel",
+      item: "radial-carousel",
       demo: "carousel",
       example: "Radial carousel",
       props: { carouselType: "radial" },
-      setProps: { variant: "radial" },
     },
     {
       id: "three-d-deck",
@@ -64,8 +64,8 @@ export const carousel: PageVariants = {
       item: "curved-carousel",
       demo: "curved-carousel",
       example: "Arc sway deck",
-      props: { variant: "arc-sweep" },
-      setProps: { variant: "arc-sweep" },
+      props: { layout: "arc-sweep" },
+      setProps: { layout: "arc-sweep" },
     },
     {
       id: "infinite-marquee",
@@ -78,8 +78,8 @@ export const carousel: PageVariants = {
       item: "curved-carousel",
       demo: "curved-carousel",
       example: "Concave arc marquee",
-      props: { variant: "infinite-marquee" },
-      setProps: { variant: "infinite-marquee" },
+      props: { layout: "infinite-marquee" },
+      setProps: { layout: "infinite-marquee" },
     },
     {
       id: "squircle",
@@ -137,11 +137,10 @@ export const carousel: PageVariants = {
       bestFor: ["a premium landing-page banner with big imagery"],
       avoidIf: ["you want a plain, low-effect image rotator"],
       traits: ["liquid glass distortion", "cursor tracking", "progress bar"],
-      item: "carousel",
+      item: "fluid-glass-slider",
       demo: "carousel",
       example: "Fluid glass slider",
       props: { carouselType: "fluid" },
-      setProps: { variant: "glass" },
     },
     {
       id: "image",
@@ -151,11 +150,10 @@ export const carousel: PageVariants = {
       bestFor: ["a product or photo gallery that should just work"],
       avoidIf: ["you want copy over the image or a thumbnail rail"],
       traits: ["arrows and dots", "swipe", "autoplay"],
-      item: "carousel",
+      item: "image-carousel",
       demo: "carousel",
       example: "Image carousel",
       props: { carouselType: "image" },
-      setProps: { variant: "image" },
     },
     {
       id: "hero",
@@ -165,11 +163,23 @@ export const carousel: PageVariants = {
       bestFor: ["a landing-page hero with headline copy per slide"],
       avoidIf: ["you only have images with no text"],
       traits: ["full-bleed background", "copy overlay", "clickable cards"],
-      item: "carousel",
+      item: "carousel-hero",
       demo: "carousel",
       example: "Hero carousel",
       props: { carouselType: "hero" },
-      setProps: { variant: "hero" },
+    },
+    {
+      id: "thumbnails",
+      label: "Thumbnail carousel",
+      group: "Full-bleed",
+      summary: "One large image with copy over it and a rail of thumbnails that slides to the active one.",
+      bestFor: ["a product or destination gallery where people jump to a slide"],
+      avoidIf: ["you have no captions or want arrows and dots only"],
+      traits: ["thumbnail rail", "copy overlay", "rail left, right or bottom"],
+      item: "thumbnail-carousel",
+      demo: "carousel",
+      example: "Thumbnail carousel",
+      props: { carouselType: "thumbnails" },
     },
   ],
 };

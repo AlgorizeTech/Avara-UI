@@ -1,12 +1,12 @@
 ---
 title: "Portfolio Showcase"
-description: "An infinite, draggable masonry canvas for creative agencies, design studios and freelance portfolios. Free shadcn/ui block for React and Tailwind CSS."
+description: "An endless, draggable masonry canvas for portfolios, with a project modal. Free shadcn/ui Portfolio Showcase block for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/portfolio-showcase
 ---
 
 # Portfolio Showcase
 
-An infinite, draggable masonry canvas for creative agencies, design studios and freelance portfolios. It wraps endlessly in every direction, drifts on its own as a camera glides from card to card, and opens a project modal when a card is clicked.
+An endless, draggable masonry canvas for portfolios, with a project modal.
 
 ## Installation
 
@@ -182,17 +182,31 @@ export default function PortfolioShowcaseExample() {
 }
 ```
 
-## Features
+## About Shadcn Portfolio Showcase
 
-Discover the key capabilities that make Portfolio Showcase the ultimate display engine for creative work.
+**What it is.** An infinite masonry canvas for design studios, agencies and freelancers. Cards wrap around in every direction, it drifts on its own as a camera glides from card to card, and clicking a card opens a project modal with client, year, tags and specs. `variant` chooses `masonry-portfolio` or `fullscreen`.
 
-Cards seamlessly wrap around all 4 screen boundaries with zero stutter or boundaries, creating an uninterrupted endless browsing experience.
+**How it is built.** Plain React and CSS with theme tokens, built with the library's Button and Modal, and no animation library. Dragging has momentum, so mouse flings and touch swipes decelerate like a physical surface. Self-driven drift is skipped under `prefers-reduced-motion`.
 
-Natural kinetic friction and velocity tracking respond to mouse flings and touch swipes, smoothly decelerating like a physical surface.
+**When to use it.** Use it as the work section of a portfolio, where browsing should feel like exploring a wall. Pass `items` as `PortfolioItem[]` and tune `columns`, `gap` and `zoom`.
 
-Configurable column offsets produce an asymmetric waterfall composition that highlights projects without rigid row constraints.
+## For AI agents
 
-Clicking any work card pops open an accessible, responsive presentation dialog with client specs, deliverables, and live project triggers.
+**When to use**
+
+- A creative portfolio or agency work section with many projects
+- A browsable image canvas that opens a detail dialog per project
+
+**When not to use**
+
+- A simple image grid: use [Masonry Grid](https://avaraui.com/docs/nextjs/masonry-grid)
+- A single gallery lightbox: use [Image Viewer](https://avaraui.com/docs/nextjs/image-viewer)
+
+**Agent notes**
+
+- Import `{ PortfolioShowcase }` from `@/components/custom/blocks/PortfolioShowcaseBlock`. It is one registry item; pick the look with `variant`.
+- `items` takes `PortfolioItem[]` (`title` and `image` required). Without it the block uses `DEFAULT_PORTFOLIO_ITEMS`, so replace them.
+- `drift` and `draggable` turn the camera and dragging on or off; `order` is `"serial"` or `"shuffle"`.
 
 ## Props Reference
 
@@ -212,6 +226,28 @@ Clicking any work card pops open an accessible, responsive presentation dialog w
 | `itemModal` | `boolean` | `true` | When true, clicking any card launches the comprehensive project details dialog. |
 | `cardShadow` | `boolean` | `true` | Renders subtle realistic drop shadows beneath each project card. |
 | `highlightFocus` | `boolean` | `false` | Reserved. Currently has no effect. |
+
+## Works with other components
+
+- Pair with [Masonry Grid](https://avaraui.com/docs/nextjs/masonry-grid) when you want a static grid instead of an endless canvas.
+- The project dialog is [Modal](https://avaraui.com/docs/nextjs/modal).
+- Follow it with [CTA Section](https://avaraui.com/docs/nextjs/cta-section) to turn browsing into an enquiry.
+
+## Can I turn off the automatic drift?
+
+Yes. Set `drift={false}`. It is also skipped under `prefers-reduced-motion`.
+
+## Can visitors drag the canvas?
+
+Yes. `draggable` is on by default, and the motion keeps a little momentum after a mouse fling or a touch swipe.
+
+## What does the project dialog show?
+
+The item's `title`, `category`, `client`, `year`, `description`, `tags`, `specs` and an `href` link, when you provide them.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

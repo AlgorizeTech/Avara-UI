@@ -4,8 +4,8 @@
     "tray": "Accordion — Tray",
     "bracket-frame": "Accordion — Bracket frame",
     "lift-card": "Accordion — Lift card",
-    "brand-reveal": "Accordion — Brand reveal",
-    "multiple-open": "Accordion — Multiple open"
+    "multiple-open": "Accordion — Multiple open",
+    "brand-reveal": "Accordion — Brand reveal"
   },
   "action-buttons": {
     "slide-to-deploy": "Action Buttons — Slide to Deploy",
@@ -14,6 +14,10 @@
     "join-waitlist": "Action Buttons — Join Waitlist",
     "deploy-cart": "Action Buttons — Deploy & Cart",
     "save-changes-pay": "Action Buttons — Save Changes & Pay",
+    "hold-to-confirm": "Action Buttons — Hold to Confirm",
+    "add-to-cart": "Action Buttons — Add to Cart",
+    "payment-button": "Action Buttons — Payment Button",
+    "follow-button": "Action Buttons — Follow Button",
     "liquid-fill": "Action Buttons — Liquid Fill"
   },
   "action-buttons-motion": {
@@ -23,6 +27,10 @@
     "join-waitlist": "Action Buttons — Join Waitlist",
     "deploy-cart": "Action Buttons — Deploy & Cart",
     "save-changes-pay": "Action Buttons — Save Changes & Pay",
+    "hold-to-confirm": "Action Buttons — Hold to Confirm",
+    "add-to-cart": "Action Buttons — Add to Cart",
+    "payment-button": "Action Buttons — Payment Button",
+    "follow-button": "Action Buttons — Follow Button",
     "liquid-fill": "Action Buttons — Liquid Fill"
   },
   "agent-graph": {
@@ -79,20 +87,20 @@
   },
   "animated-typography": {
     "spotlight-focus-reveal": "Animated Typography — Spotlight Focus Reveal",
-    "blur-swap": "Animated Typography — Blur Swap",
     "color-reveal-staggered-sweep": "Animated Typography — Color Reveal Staggered Sweep",
     "split-stagger-entrance": "Animated Typography — Split Stagger Entrance",
     "matrix-scramble-decryption": "Animated Typography — Matrix Scramble Decryption",
-    "typewriter": "Animated Typography — Typewriter",
-    "typewriter-fixed-prefix": "Animated Typography — Typewriter, Fixed Prefix",
-    "letter-bounce-word-rotator": "Animated Typography — Letter Bounce Word Rotator",
-    "word-flip": "Animated Typography — Word Flip",
     "blur-rise": "Animated Typography — Blur Rise",
     "color-wipe": "Animated Typography — Color Wipe",
     "wavy-float-sine-wave": "Animated Typography — Wavy Float Sine Wave",
     "3d-perspective-flip": "Animated Typography — 3D Perspective Flip",
     "elastic-spring-overshoot": "Animated Typography — Elastic Spring Overshoot",
     "underline-stroke-draw": "Animated Typography — Underline Stroke Draw",
+    "blur-swap": "Animated Typography — Blur Swap",
+    "typewriter": "Animated Typography — Typewriter",
+    "typewriter-fixed-prefix": "Animated Typography — Typewriter, Fixed Prefix",
+    "letter-bounce-word-rotator": "Animated Typography — Letter Bounce Word Rotator",
+    "word-flip": "Animated Typography — Word Flip",
     "char-rise": "Animated Typography — Char Rise",
     "wave": "Animated Typography — Wave",
     "spin-in": "Animated Typography — Spin In",
@@ -185,11 +193,14 @@
   },
   "button": {
     "4-side-spinning-glowing-line-animated-button": "Button — 4-Side Spinning Glowing Line Animated Button",
-    "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles",
     "interactive-sliding-icon-text-motion-variants": "Button — Interactive Sliding Icon & Text Motion Variants",
     "icon-only": "Button — Icon only",
     "social-login": "Button — Social login",
-    "auth-glass-liquid-glass-scenic-ribbon-buttons": "Button — Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons"
+    "auth-glass-liquid-glass-scenic-ribbon-buttons": "Button — Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons",
+    "parameter-control-panel-tiles": "Button — Parameter Control Panel Tiles",
+    "slide-button-icon-background-and-text": "Button — Slide Button: icon, background and text",
+    "icon-button-expand-rotate-bounce-and-spin": "Button — Icon Button: expand, rotate, bounce and spin",
+    "animated-border-button-six-border-effects": "Button — Animated Border Button: six border effects"
   },
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",
@@ -198,21 +209,24 @@
   "cash-calendar": {
     "cash-calendar": "Cash Calendar"
   },
+  "calendar-picker": {
+    "calendar-picker": "Calendar Picker"
+  },
   "card": {
     "teaser-card": "Card — Teaser card",
     "blog-post-cards": "Card — Blog post cards",
     "notched-cards": "Card — Notched cards",
     "blog-cards": "Card — Blog cards",
     "author-cards": "Card — Author cards",
-    "e-commerce-product-cards": "Card — E-commerce Product Cards",
     "3d-product-card": "Card — 3D product card",
     "shop-tiles": "Card — Shop tiles",
     "folder-cards": "Card — Folder cards",
     "quote-tiles": "Card — Quote tiles",
-    "platform-grid": "Card — Platform grid",
     "stat-grid": "Card — Stat grid",
     "standard-card": "Card — Standard Card",
-    "boarding-pass": "Card — Boarding pass"
+    "boarding-pass": "Card — Boarding pass",
+    "e-commerce-product-cards": "Card — E-commerce Product Cards",
+    "platform-grid": "Card — Platform grid"
   },
   "card-stack": {
     "swipe-to-discard": "Card Stack — Swipe to Discard",
@@ -232,7 +246,8 @@
     "radial-carousel": "Carousel — Radial carousel",
     "fluid-glass-slider": "Carousel — Fluid glass slider",
     "image-carousel": "Carousel — Image carousel",
-    "hero-carousel": "Carousel — Hero carousel"
+    "hero-carousel": "Carousel — Hero carousel",
+    "thumbnail-carousel": "Carousel — Thumbnail carousel"
   },
   "carousel-3d": {
     "3d-carousel": "Carousel 3D — 3D carousel"
@@ -819,11 +834,11 @@
   "pricing": {
     "selectable-workspace-plans": "Pricing — Selectable workspace plans",
     "tiered-cards": "Pricing — Tiered cards",
-    "dot-matrix-cards": "Pricing — Dot matrix cards",
-    "scale-cards": "Pricing — Scale cards",
     "elegant-cards": "Pricing — Elegant cards",
     "minimal-cards": "Pricing — Minimal cards",
     "bordered-cards": "Pricing — Bordered cards",
+    "dot-matrix-cards": "Pricing — Dot matrix cards",
+    "scale-cards": "Pricing — Scale cards",
     "quote-builder": "Pricing — Quote builder",
     "comparison-table": "Pricing — Comparison table",
     "usage-slider": "Pricing — Usage slider",
@@ -895,8 +910,8 @@
     "interactive-brand-logo-carousel": "Reviews — Interactive Brand Logo Carousel"
   },
   "ribbon-drift": {
-    "cross-ribbon-logos": "Ribbon Drift — Cross Ribbon Logos",
-    "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card"
+    "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card",
+    "cross-ribbon-logos": "Ribbon Drift — Cross Ribbon Logos"
   },
   "scroll-area": {
     "hover-pill-list": "Scroll Area — Hover pill list",
@@ -974,13 +989,13 @@
     "static": "Skeleton — Static"
   },
   "social-links": {
-    "share-menu": "Social Links — Share menu",
     "brand-colours": "Social Links — Brand colours",
     "icons": "Social Links — Icons",
-    "share-bubble": "Social Links — Share bubble",
-    "share-fan": "Social Links — Share fan",
     "share-dialog": "Social Links — Share dialog",
-    "link-in-bio-profile": "Social Links — Link-in-bio profile"
+    "link-in-bio-profile": "Social Links — Link-in-bio profile",
+    "share-menu": "Social Links — Share menu",
+    "share-bubble": "Social Links — Share bubble",
+    "share-fan": "Social Links — Share fan"
   },
   "sonner": {
     "sonner": "Sonner",

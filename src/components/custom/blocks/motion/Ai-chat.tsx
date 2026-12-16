@@ -1,7 +1,11 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { useHoverPill } from "@/lib/animate";
+import {
+  cn,
+} from "@/lib/utils";
+import {
+  useHoverPill,
+} from "@/lib/animate";
 import {
   AnimatePresence,
   motion,
@@ -53,14 +57,33 @@ import {
 // ==========================================
 // VARIANT & COLOR CONFIGURATION
 // ==========================================
+/**
+ * `"compact"` is deprecated: it is `size="compact"` now, and still works for one release.
+ */
 export type AIChatVariant = "default" | "minimal" | "glass" | "compact" | "liquid-glass";
+
+/** `"compact"` drops the history sidebar and shows a hero prompt until the first message. */
+export type AIChatSize = "default" | "compact";
 
 import {
   LiquidGlassBackground,
   LiquidGlassSvgFilter,
   formatRadius,
 } from "@/components/custom/ui/liquid-glass";
-import { SurfaceContext, useSurface } from "@/components/custom/blocks/glass-panel-context";
+import {
+  SurfaceContext,
+  useSurface,
+} from "@/components/custom/blocks/glass-panel-context";
+import {
+  type ModelTier,
+  type PendingAttachment,
+  SURFACE_SHADOW,
+  type Theme,
+  type UploadStatus,
+  WELL,
+  formatBytes,
+  useVoiceInput,
+} from "@/components/custom/ui/ai-composer-base";
 export { LiquidGlassSvgFilter };
 
 // We use (string & {}) to preserve IDE autocomplete for the predefined types
@@ -77,10 +100,7 @@ export type AIChatColor =
 // Calm, soft, premium: surfaces are lit by shadow and tone, never outlined.
 // ==========================================
 /** The one fixed gray: whatever sits inside a card (inputs, replies, chips, the sidebar). */
-const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
-const SURFACE_SHADOW =
-  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
 const TRAY_SHADOW =
   "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
@@ -274,7 +294,6 @@ export type ChatModel = {
   pro?: boolean;
 };
 
-type ModelTier = "premium" | "pro";
 
 const modelTier = (model: ChatModel): ModelTier | undefined =>
   model.premium ? "premium" : model.pro ? "pro" : undefined;
@@ -323,13 +342,7 @@ export type UploadHandler = (
   signal: AbortSignal,
 ) => Promise<void>;
 
-type UploadStatus = "uploading" | "done" | "error";
 
-type PendingAttachment = MessageAttachment & {
-  file: File;
-  progress: number;
-  status: UploadStatus;
-};
 
 const defaultModels: ChatModel[] = [
   {
@@ -416,11 +429,6 @@ const defaultTools: ComposerTool[] = [
 /** `@Label` as it is written into the prompt. */
 const mentionFor = (tool: ComposerTool) => `@${tool.label}`;
 
-const formatBytes = (bytes: number) => {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-};
 
 /**
  * Stand-in for a network upload: eases to 100% over one to three seconds
@@ -874,7 +882,8 @@ export default function AIChat({
   initialMessages = [],
   variant = "default",
   color = "primary",
-  showSidebar = variant !== "compact",
+  size = "default",
+  showSidebar: showSidebarProp,
   heroTitle = "What can I help you with?",
   heroSubtitle,
   models = defaultModels,
@@ -894,9 +903,11 @@ export default function AIChat({
   chatHistory?: readonly ChatThread[];
   initialMessages?: readonly Message[];
   variant?: AIChatVariant;
+  /** Layout: `"compact"` has no history sidebar and a hero prompt. Defaults to `"default"`. */
+  size?: AIChatSize;
   color?: AIChatColor;
   /**
-   * Renders the thread history beside the conversation. Off for `compact`,
+   * Renders the thread history beside the conversation. Off for `size="compact"`,
    * on for every other variant; pass `false` to drop it from any shell.
    */
   showSidebar?: boolean;
@@ -930,6 +941,8 @@ export default function AIChat({
   rounded?: string | number;
   className?: string;
 }) {
+  const compact = size === "compact" || variant === "compact";
+  const showSidebar = showSidebarProp ?? !compact;
   const isCustomHex = color.startsWith("#");
 
   // 1. If it's a custom hex, we generate opacity variants and inject them into the DOM
@@ -2343,8 +2356,6 @@ export default function AIChat({
 // ==========================================
 // COMPOSER PIECES
 // ==========================================
-type Theme = Record<string, string>;
-
 /**
  * The upload indicator: a rocket that launches from the left, rides the
  * progress along the track with a flickering exhaust, then blasts off the end
@@ -3327,171 +3338,4 @@ function MenuItem({
       />
     </button>
   );
-}
-
-// ==========================================
-// VOICE INPUT
-// ==========================================
-type SpeechResultEvent = {
-  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }>;
-};
-
-type SpeechRecognitionLike = {
-  continuous: boolean;
-  interimResults: boolean;
-  lang: string;
-  onresult: ((e: SpeechResultEvent) => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-};
-
-const getSpeechRecognition = () => {
-  if (typeof window === "undefined") return null;
-  const w = window as unknown as {
-    SpeechRecognition?: new () => SpeechRecognitionLike;
-    webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-  };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
-};
-
-/**
- * Microphone for the composer. Opens the mic for a live level meter (driving
- * `barsRef` each frame), and runs the Web Speech API alongside it for the
- * transcript. Either half degrades on its own: no analyser → idle wave, no
- * recognition → the wave still shows so the user knows the button did something.
- */
-function useVoiceInput(
-  onTranscript: (text: string) => void,
-  getCurrentText: () => string,
-) {
-  const [isListening, setIsListening] = useState(false);
-  const [hasLiveAudio, setHasLiveAudio] = useState(false);
-  const barsRef = useRef<(HTMLSpanElement | null)[]>([]);
-
-  const wantListening = useRef(false);
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const baseTextRef = useRef("");
-
-  const supportsDictation =
-    typeof window !== "undefined" && getSpeechRecognition() !== null;
-
-  const stop = useCallback(() => {
-    wantListening.current = false;
-    setIsListening(false);
-    setHasLiveAudio(false);
-
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    rafRef.current = null;
-    recognitionRef.current?.stop();
-    recognitionRef.current = null;
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
-    audioCtxRef.current?.close().catch(() => {});
-    audioCtxRef.current = null;
-  }, []);
-
-  const start = useCallback(async () => {
-    wantListening.current = true;
-    setIsListening(true);
-    baseTextRef.current = getCurrentText();
-
-    // 1. Transcript
-    const SR = getSpeechRecognition();
-    if (SR) {
-      const rec = new SR();
-      rec.continuous = true;
-      rec.interimResults = true;
-      rec.lang =
-        typeof navigator !== "undefined" ? navigator.language : "en-US";
-      rec.onresult = (e) => {
-        let finalText = "";
-        let interim = "";
-        for (let i = 0; i < e.results.length; i++) {
-          const res = e.results[i];
-          if (res.isFinal) finalText += res[0].transcript;
-          else interim += res[0].transcript;
-        }
-        const base = baseTextRef.current;
-        const joiner = base && !/\s$/.test(base) ? " " : "";
-        onTranscript(`${base}${joiner}${finalText}${interim}`.trimStart());
-      };
-      // Chrome ends the session after a pause; keep going until the user stops.
-      rec.onend = () => {
-        if (wantListening.current && recognitionRef.current === rec) {
-          try {
-            rec.start();
-          } catch {
-            /* already restarting */
-          }
-        }
-      };
-      rec.onerror = () => {};
-      recognitionRef.current = rec;
-      try {
-        rec.start();
-      } catch {
-        recognitionRef.current = null;
-      }
-    }
-
-    // 2. Level meter
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (!wantListening.current) {
-        stream.getTracks().forEach((t) => t.stop());
-        return;
-      }
-      const ctx = new AudioContext();
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 64;
-      analyser.smoothingTimeConstant = 0.75;
-      ctx.createMediaStreamSource(stream).connect(analyser);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-
-      streamRef.current = stream;
-      audioCtxRef.current = ctx;
-      setHasLiveAudio(true);
-
-      const draw = () => {
-        analyser.getByteFrequencyData(data);
-        const bars = barsRef.current;
-        const n = bars.length;
-        for (let i = 0; i < n; i++) {
-          const bar = bars[i];
-          if (!bar) continue;
-          // Mirror around the centre so the wave is symmetrical like a voice meter.
-          const dist = Math.abs(i - (n - 1) / 2) / ((n - 1) / 2);
-          const bin = Math.floor(dist * (data.length - 1));
-          const v = data[bin] / 255;
-          bar.style.transform = `scaleY(${(0.15 + v * 0.85).toFixed(3)})`;
-        }
-        rafRef.current = requestAnimationFrame(draw);
-      };
-      draw();
-    } catch {
-      // Mic denied or unavailable — the idle wave stands in.
-      setHasLiveAudio(false);
-    }
-  }, [getCurrentText, onTranscript]);
-
-  const toggle = useCallback(() => {
-    if (wantListening.current) stop();
-    else void start();
-  }, [start, stop]);
-
-  useEffect(() => stop, [stop]);
-
-  return {
-    isListening,
-    hasLiveAudio,
-    supportsDictation,
-    barsRef,
-    toggle,
-    stop,
-  };
 }

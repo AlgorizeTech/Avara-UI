@@ -949,7 +949,7 @@ export default function FolderCards() {
 
 export const usageProjectShowcase = `"use client";
 
-import { ProjectCard } from "@/components/custom/blocks/CardBlock";
+import { ProjectCard } from "@/components/custom/blocks/ProjectCardBlock";
 
 export default function ProjectShowcaseCardDemo() {
   return (
@@ -1033,21 +1033,6 @@ export default function ProjectShowcaseCardDemo() {
       minHeight: 260,
     },
     {
-      title: "E-commerce Product Cards",
-      ground: "stone",
-      description: "Four reusable product cards for online stores and flash deal showcases.",
-      propNotes: [
-        {
-          prop: "variant",
-          value: '"standard" | "compact" | "horizontal"',
-          effect: "controls layout orientation and sizing across ProductCard variations.",
-        },
-      ],
-      props: { variant: "bordered", layout: "ecommerce" },
-      usage: usageEcommerce,
-      code: extractCode("src/components/custom/blocks/ProductCardBlock.tsx"),
-    },
-    {
       title: "3D product card",
       ground: "stone",
       description: "An online-store product card that tilts toward the pointer. The product photo sits on its own depth layers above the card, with colour and size pickers, a price with its discount and an add-to-bag action.",
@@ -1090,24 +1075,6 @@ export default function ProjectShowcaseCardDemo() {
       minHeight: 420,
     },
     {
-      title: "Platform grid",
-      ground: "stone",
-      description: "A full-width two-column card: a visual preview on the left, and on the right the specifications, tags, action buttons and a copyable install command.",
-      propNotes: [
-        {
-          lead: "Two-column grid",
-          prop: "layout",
-          value: '"project-showcase"',
-          effect:
-            "splits the card into an image preview on the left and full project details, specifications, actions, and install bar on the right.",
-        },
-      ],
-      props: { variant: "bordered", layout: "project-showcase" },
-      minHeight: 400,
-      usage: usageProjectShowcase,
-      code: extractCode("src/components/custom/blocks/CardBlock.tsx"),
-    },
-    {
       title: "Stat grid",
       ground: "stone",
       description: "`CardHeader` stacks its children by default; override that to line a title up against an icon.",
@@ -1134,7 +1101,7 @@ export default function ProjectShowcaseCardDemo() {
       ],
       props: { variant: "bordered", layout: "standard" },
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/CardBlock.tsx"),
+      code: extractCode("src/components/custom/ui/card-parts.tsx"),
     },
     {
       title: "Boarding pass",
@@ -1156,11 +1123,62 @@ export default function ProjectShowcaseCardDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={260}
+  name="card"
+  columns={1}
+  installation={<Installation name="product-card" usage="below" />}
+  examples={[
+    {
+      title: "E-commerce Product Cards",
+      ground: "stone",
+      description: "Four reusable product cards for online stores and flash deal showcases.",
+      propNotes: [
+        {
+          prop: "variant",
+          value: '"standard" | "compact" | "horizontal"',
+          effect: "controls layout orientation and sizing across ProductCard variations.",
+        },
+      ],
+      props: { variant: "bordered", layout: "ecommerce" },
+      usage: usageEcommerce,
+      code: extractCode("src/components/custom/blocks/ProductCardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={260}
+  name="card"
+  columns={1}
+  installation={<Installation name="project-card" usage="below" />}
+  examples={[
+    {
+      title: "Platform grid",
+      ground: "stone",
+      description: "A full-width two-column card: a visual preview on the left, and on the right the specifications, tags, action buttons and a copyable install command.",
+      propNotes: [
+        {
+          lead: "Two-column grid",
+          prop: "layout",
+          value: '"project-showcase"',
+          effect:
+            "splits the card into an image preview on the left and full project details, specifications, actions, and install bar on the right.",
+        },
+      ],
+      props: { variant: "bordered", layout: "project-showcase" },
+      minHeight: 400,
+      usage: usageProjectShowcase,
+      code: extractCode("src/components/custom/blocks/ProjectCardBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Card
 
 **What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, and dashboard tiles.
 
-**How it is built.** `Card` is a plain `div` styled with theme tokens (`bg-card`, `text-card-foreground`). It is lit by a soft shadow and a tonal step rather than a border, in three `variant` surfaces, with an optional `interactive` hover lift. Each card and its `CardHeader`, `CardContent` and `CardFooter` blur in once as the card scrolls into view, and stand still under `prefers-reduced-motion`. `ProductCard` lives in `ProductCardBlock`, and `ProjectCard` is exported from `CardBlock`. Motion uses CSS transitions and the Web Animations API, nothing imports `next/*`, and the icons come from `ui-animated-icons`.
+**How it is built.** `Card` (in `ui/card-parts`, re-exported by `CardBlock`) is a plain `div` styled with theme tokens (`bg-card`, `text-card-foreground`). It is lit by a soft shadow and a tonal step rather than a border, in three `variant` surfaces, with an optional `interactive` hover lift. Each card and its `CardHeader`, `CardContent` and `CardFooter` blur in once as the card scrolls into view, and stand still under `prefers-reduced-motion`. `ProductCard` lives in `ProductCardBlock` (`product-card`) and `ProjectCard` in `ProjectCardBlock` (`project-card`). Motion uses CSS transitions and the Web Animations API, nothing imports `next/*`, and the icons come from `ui-animated-icons`.
 
 **When to use it.** Use `Card` whenever related metadata, media, and actions belong in a distinct surface. For stacked/draggable decks or 3D tilt cards, see <DocLink to="card-stack">Card Stack</DocLink> or <DocLink to="tilted-card">Tilted Card</DocLink>.
 
@@ -1180,7 +1198,8 @@ export default function ProjectShowcaseCardDemo() {
 
 **Agent notes**
 
-- Named exports: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` and `ProjectCard` from `@/components/custom/blocks/CardBlock`; `ProductCard` from `@/components/custom/blocks/ProductCardBlock`
+- Three items: ask the user which they want, then install only that one. `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent` and `CardFooter` come from `@/components/custom/blocks/CardBlock` (`card`); `ProductCard` from `@/components/custom/blocks/ProductCardBlock` (`product-card`); `ProjectCard` from `@/components/custom/blocks/ProjectCardBlock` (`project-card`).
+- `CardBlock` still re-exports `ProjectCard` and `ProductCard` for one release, which makes `card` install both. Do not use those re-exports in new code.
 - `Card` variants are `"bordered"` (default), `"default"` and `"flat"`; add `"dark"` to `className` to pin an individual card to the dark tokens
 - `Card` renders a `div` and `interactive` only changes its styling. Add `onClick`, `role` and `tabIndex` yourself, or wrap it in a link, for a real clickable card
 - `ProductCard` shows its Add, Buy Now, Quick View and heart buttons only when you pass `onAddToCart`, `onBuyNow`, `onQuickView` and `onFavoriteToggle`

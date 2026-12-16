@@ -6,9 +6,7 @@ url: https://avaraui.com/docs/nextjs/top-destinations
 
 # Shadcn Top Destinations
 
-A dual-row scroll-driven destination showcase. As the user scrolls down the page, two parallel rows of destination cards travel in opposite directions in a scroll-scrubbed animation, built with GSAP ScrollTrigger or Motion.
-
-Each card features full-bleed photography, subtle vertical typography by default, smooth hover scaling, and an interactive bordered overlay revealing place counts, tags, and an "Explore" action.
+Two rows of destination cards that scroll in opposite directions as the page scrolls.
 
 ## Installation
 
@@ -226,15 +224,31 @@ export default function DestinationsShowcase() {
 }
 ```
 
-## Features
+## About Shadcn Top Destinations
 
-Row 1 and Row 2 glide in opposite directions as the viewport scrolls, creating an immersive cinematic depth effect.
+**What it is.** A scroll-driven showcase of two rows of destination cards that travel in opposite directions while you scroll. Each card has full-bleed photography and a vertical title; on hover it frames itself and shows a place count, tags and an Explore action. Pass one `items` array to split across both rows, or `row1Items` and `row2Items` explicitly.
 
-Hovering over any card dims the background, smoothly frames the destination with a frosted border, and displays place count and explore CTA.
+**How it is built.** The default build uses GSAP ScrollTrigger, and a Motion twin (`top-destinations-motion`) installs to the same path. An item may not use both. Under `prefers-reduced-motion` the scroll scrubbing is skipped and the rows stay where they are.
 
-Pass a single unified `items` array to automatically split across rows, or supply `row1Items` and `row2Items` explicitly.
+**When to use it.** Use it in a travel, tourism or portfolio page for a cinematic scroll moment. It needs enough page height to scrub, so place it in a normal scrolling page rather than a short frame.
 
-Automatically respects user motion preferences, gracefully falling back to a clean horizontal carousel without jarring animations.
+## For AI agents
+
+**When to use**
+
+- A travel or tourism landing page that highlights places
+- Any set of photo cards that should drift in opposite directions on scroll
+
+**When not to use**
+
+- A set of cards the visitor swipes: use [Carousel](https://avaraui.com/docs/nextjs/carousel)
+- Static gallery content: use [Masonry Grid](https://avaraui.com/docs/nextjs/masonry-grid)
+
+**Agent notes**
+
+- Import `{ TopDestinations }` from `@/components/custom/blocks/TopDestinationsBlock`. The default build needs `gsap`; for the Motion library install `top-destinations-motion` instead, never both.
+- `items` takes `DestinationItem[]`; the block falls back to `DEFAULT_DESTINATIONS`. Use `row1Items` and `row2Items` to control each row.
+- Needs enough page scroll to scrub the rows.
 
 ## Props Reference
 
@@ -250,6 +264,28 @@ Automatically respects user motion preferences, gracefully falling back to a cle
 | `scrollOffset` | `number` | `450` | Horizontal travel distance in pixels as the section traverses the viewport. |
 | `scrollerRef` | `RefObject<HTMLElement>` | `undefined` | Custom scroll parent element driving the scrub (useful inside sandboxes and modals). |
 | `onExplore` | `(item) => void` | `undefined` | Click handler triggered when a user explores a specific destination. |
+
+## Works with other components
+
+- Follow it with [CTA Section](https://avaraui.com/docs/nextjs/cta-section) to turn interest into a booking.
+- Pair with [Hero](https://avaraui.com/docs/nextjs/hero) above for a travel landing page.
+- Use [Carousel](https://avaraui.com/docs/nextjs/carousel) when visitors should swipe through the cards.
+
+## Is there a Motion version instead of GSAP?
+
+Yes. Install `top-destinations-motion`, which writes to the same path and uses the Motion library. The examples show both in tabs.
+
+## How do I control which cards go in which row?
+
+Pass `row1Items` and `row2Items`. With a single `items` array the block splits it across the two rows.
+
+## What happens under reduced motion?
+
+The scroll-scrubbed motion is skipped and the rows stay in place.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

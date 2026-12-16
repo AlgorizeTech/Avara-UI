@@ -25,40 +25,6 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/avatar-stack
 ```
 
-## Avatar Group (Shift on hover)
-
-Overlapping faces that shift upward on a spring when hovered, with a tooltip that glides between them.
-
-- `variant="shift"` lifts the hovered face on a spring and glides the tooltip between faces.
-- `max=4` is how many faces show before the rest fold into a +N disc. `onMoreClick` handles a click on it.
-
-```tsx
-import { AvatarStack } from "@/components/custom/blocks/AvatarStackBlock";
-
-const PEOPLE = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg", alt: "Ana Watson", designation: "Founder & CEO" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg", alt: "Tom Hardy", designation: "Co-Founder & CTO" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg", alt: "Mara Jade", designation: "Managing Director" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg", alt: "Leo Silva", designation: "Chairman & Co-Founder" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg", alt: "June Carter", designation: "President & Co-Founder" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145141/pexels-photo-6311475-1790145143489.jpg", alt: "Sam Wilson", designation: "Chief Executive Officer" },
-];
-
-export default function AvatarGroupDemo() {
-  return (
-    <div className="flex min-h-[220px] w-full items-center justify-center px-6">
-      <AvatarStack
-        avatars={PEOPLE}
-        variant="shift"
-        size="xl"
-        max={4}
-        showTooltip={true}
-      />
-    </div>
-  );
-}
-```
-
 ## Without tooltip
 
 A clean row of overlapping faces that zoom on hover, with no tooltip.
@@ -234,9 +200,9 @@ export default function SizesDemo() {
 
 ## About Shadcn Avatar Stack
 
-**What it is.** `AvatarStack` shows a row of overlapping avatars from an `avatars` array, folds the extra ones into a `+N` disc, and can end with a `+` action button. `AvatarGroup` is the composable version, where you place `Avatar` children yourself.
+**What it is.** `AvatarStack` shows a row of overlapping avatars from an `avatars` array, folds the extra ones into a `+N` disc, and can end with a `+` action button. The shift-on-hover style is its own item, `avatar-group`, where you place `Avatar` children yourself.
 
-**How it is built.** `variant` picks the hover style: `shift` lifts a face with a spring, `spread` fans the row apart, and `default` and `zoom` scale the hovered face up. `type` controls the tooltip, and `ringClassName` sets the gap colour between faces. It uses Radix Avatar and the Tooltip item from this library.
+**How it is built.** `variant` picks the hover style: `spread` fans the row apart, and `default` and `zoom` scale the hovered face up. `AvatarGroup` lifts a face with a spring. `type` controls the tooltip, and `ringClassName` sets the gap colour between faces. It uses Radix Avatar and the Tooltip item from this library.
 
 **When to use it.** Use it for collaborator rows, social proof under a hero headline, active viewer indicators and team assignment pills.
 
@@ -254,11 +220,41 @@ export default function SizesDemo() {
 
 **Agent notes**
 
-- Named exports `AvatarStack` (also the default export), `AvatarGroup`, `Avatar`, `AvatarGroupTooltip`, `AvatarImage` and `AvatarFallback` from `@/components/custom/blocks/AvatarStackBlock`.
-- `AvatarStack` takes `avatars` (`{ src, alt?, name?, designation?, role?, tooltip?, fallback? }[]`), `variant` (`"default" | "shift" | "zoom" | "spread"`), `type` (`"default" | "tooltip" | "tooltip-arrow"`), `size` (`"sm" | "md" | "lg" | "xl"`), `max`, `onMoreClick`, `action` and `ringClassName`.
+- Two items, so ask which and install only that one: `avatar-stack` (an `avatars` array, zoom or spread on hover) or `avatar-group` (composable faces that lift on a spring, with a gliding tooltip). The old `avatar-stack` item still works with `variant="shift"` but installs both.
+- `avatar-stack` exports `AvatarStack` (also the default) from `@/components/custom/blocks/AvatarStackBlock`; `avatar-group` exports `AvatarGroup` from `@/components/custom/blocks/AvatarGroupBlock`, and `Avatar` and `AvatarGroupTooltip` come from `@/components/custom/ui/avatar-stack-kit`.
+- `AvatarStack` takes `avatars` (`{ src, alt?, name?, designation?, role?, tooltip?, fallback? }[]`), `variant` (`"default" | "zoom" | "spread"`; `"shift"` is deprecated, use `avatar-group`), `type` (`"default" | "tooltip" | "tooltip-arrow"`), `size` (`"sm" | "md" | "lg" | "xl"`), `max`, `onMoreClick`, `action` and `ringClassName`.
 - `max` folds the rest into a `+N` disc; `onMoreClick(restCount, hiddenAvatars, event)` runs when it is clicked. Without `max`, every avatar shows.
 - Set `ringClassName` (default `ring-background`) to the surface behind the stack so the gaps match.
 - Give each avatar a unique `src`, because the stack uses it as the React key.
+
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/avatar-stack
+
+**When to use it.** A row of overlapping faces with hover tooltips. Find out whether the faces come from a list or are composed by hand, and how the row should react to the pointer.
+
+**Gotchas:**
+
+- `avatar-stack` renders `AvatarStack` from an `avatars` array (`variant` default, zoom or spread); `avatar-group` renders `AvatarGroup` with `Avatar` children you place yourself.
+- Give each avatar a unique `src`, because `AvatarStack` uses it as the React key.
+- Set `ringClassName` (stack) or the `Avatar` ring class (group) to the surface behind the row so the gaps match.
+
+### The 2 variants
+
+1. **Avatar stack (zoom or spread)** (`stack`): A row built from an avatars array; the hovered face zooms, or the row fans apart, with a name tooltip and a +N disc.
+   - Live: https://avaraui.com/view/avatar-stack/stack
+   - Best for: social proof under a hero headline; a collaborator row from data
+   - Avoid if: you want the faces to lift on a spring with a gliding tooltip; you need custom children inside each face
+   - Traits: avatars array, zoom or spread, +N disc, action button
+   - Install: `npx shadcn@latest add @avara-ui/avatar-stack`
+   - Docs: https://avaraui.com/docs/nextjs/avatar-stack#with-tooltip-zoom-on-hover
+2. **Avatar group (shift on hover)** (`group`): Composable faces that lift on a spring when hovered, with one tooltip that glides between them.
+   - Live: https://avaraui.com/view/avatar-stack/group
+   - Best for: active viewer indicators; a team row where each face has its own tooltip
+   - Avoid if: you just have an array of people and want the smallest setup
+   - Traits: compound parts, spring shift, gliding tooltip
+   - Install: `npx shadcn@latest add @avara-ui/avatar-group`
+   - Docs: https://avaraui.com/docs/nextjs/avatar-stack#avatar-group-shift-on-hover
 
 ## Props Reference
 
@@ -277,7 +273,7 @@ export default function SizesDemo() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `avatars` | `&#123; src: string; alt?: string; name?: string; tooltip?: string; designation?: string; role?: string; fallback?: string &#125;[]` | Required | The list of faces in order. Hover tooltips display the avatar's name/alt, and optionally `designation`/`role` beneath it if provided. |
-| `variant` | `"default" \| "shift" \| "zoom" \| "spread"` | `"default"` | Presentation style: `shift` (animate-ui spring shift upward with pointer tooltip), `zoom` (scale up on hover with fixed gap), or `spread` (smoothly fan out to the right and elevate on hover). |
+| `variant` | `"default" \| "zoom" \| "spread" \| "shift"` | `"default"` | Presentation style: `shift` (deprecated, installs `avatar-group` too), `zoom` (scale up on hover with fixed gap), or `spread` (smoothly fan out to the right and elevate on hover). |
 | `type` | `"default" \| "tooltip" \| "tooltip-arrow"` | `"tooltip-arrow"` | Tooltip presentation type for `zoom` and `spread` variants: `default` (no tooltip), `tooltip` (clean floating tooltip), or `tooltip-arrow` (tooltip with anchored pointer arrow). |
 | `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Avatar diameter: `sm` (28px), `md` (36px), `lg` (44px), or `xl` (48px). |
 | `max` | `number` | `—` | Maximum faces shown before the rest fold into a `+N` count disc. If omitted, all avatars in the list are displayed. |
@@ -312,7 +308,7 @@ Pass `action`. A function becomes the button's click handler, `{ onClick, label 
 
 ## What is the difference between the shift, zoom and spread variants of AvatarStack?
 
-`shift` lifts the hovered face upward with a spring, using `AvatarGroup`. `spread` fans the whole row apart on hover and raises the hovered face. `default` and `zoom` scale the hovered face up by about 15% with no spread. `spread` and `shift` also default `translate` to `-30%`.
+`shift` lifts the hovered face upward with a spring; it is now the separate `avatar-group` item, and `variant="shift"` forwards to it. `spread` fans the whole row apart on hover and raises the hovered face. `default` and `zoom` scale the hovered face up by about 15% with no spread. `spread` and `shift` also default `translate` to `-30%`.
 
 ## How do I show names and roles in AvatarStack tooltips?
 

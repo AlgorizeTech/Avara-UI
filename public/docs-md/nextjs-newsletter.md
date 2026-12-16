@@ -1,132 +1,12 @@
 ---
 title: "Shadcn Newsletter"
-description: "Shadcn Newsletter block. A sign-up section in three layouts."
+description: "A newsletter sign-up section in three layouts, built from the library's own pieces. Free shadcn/ui Newsletter block with GSAP and Motion builds."
 url: https://avaraui.com/docs/nextjs/newsletter
 ---
 
 # Shadcn Newsletter
 
-A sign-up section in three layouts. **Portraits** puts four readers' faces around a centred form on a soft panel and lets them drift with the pointer. **Spotlight** is the same form with a glow under the cursor and a ticker of who just joined. **Issues** places the form beside a fanned stack of recent issues, the top one on a tilting card. Every layout follows your site's colour scheme, and the form turns into a thank-you when your promise resolves.
-
-`Newsletter` is built from library pieces: the field is [Input](https://avaraui.com/docs/nextjs/input), the action is [Button](https://avaraui.com/docs/nextjs/button), the ticker is [Marquee](https://avaraui.com/docs/nextjs/marquee) and the top issue sits on a [Tilted Card](https://avaraui.com/docs/nextjs/tilted-card). Every piece of copy is a named part — `Heading`, `Intro`, `Form`, `Proof`, `Ticker`, `Issues` — so the words are yours.
-
-## For AI agents
-
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 3 options as live previews: https://avaraui.com/view/newsletter
-
-**When to use it.** An email sign-up section in three layouts: faces around the form, a pointer glow with a ticker of recent sign-ups, or the latest issues fanned beside the form.
-
-**When to use something else:**
-
-- [Waitlist](https://avaraui.com/docs/nextjs/waitlist): for a pre-launch sign-up that gives a place in line rather than a subscription.
-
-**Gotchas:**
-
-- All three are layouts of the one `newsletter` item: install it once and set `variant` from the index.
-
-### The 3 variants
-
-1. **Portraits** (`portraits`): Four readers' faces around a centred form on a soft panel, drifting with the pointer; the button becomes a thank-you.
-   - Live: https://avaraui.com/view/newsletter/portraits
-   - Best for: a newsletter with a community feel, where showing real readers builds trust
-   - Avoid if: you have no portraits of readers to show
-   - Traits: four drifting portraits, centred form, thank-you animation, avatar proof line
-   - Install: `npx shadcn@latest add @avara-ui/newsletter`
-   - Set these props: `{"variant":"portraits"}`
-   - Docs: https://avaraui.com/docs/nextjs/newsletter#portraits
-2. **Spotlight** (`spotlight`): A glow in the accent colour follows the pointer, with a ticker of who just joined running along the foot.
-   - Live: https://avaraui.com/view/newsletter/spotlight
-   - Best for: a product or community that wants live social proof next to the sign-up
-   - Avoid if: you have no recent sign-ups to show in the ticker
-   - Traits: pointer-following glow, who-just-joined ticker, light and dark mode
-   - Install: `npx shadcn@latest add @avara-ui/newsletter`
-   - Set these props: `{"variant":"spotlight"}`
-   - Docs: https://avaraui.com/docs/nextjs/newsletter#spotlight
-3. **Issues** (`issues`): Copy and form on the left, the latest three issues fanned on the right; the stack spreads on hover.
-   - Live: https://avaraui.com/view/newsletter/issues
-   - Best for: a publication with past issues to show before asking for the sign-up
-   - Avoid if: you have no issues yet to display
-   - Traits: two columns, three fanned issue cards, tilting front card, white ground
-   - Install: `npx shadcn@latest add @avara-ui/newsletter`
-   - Set these props: `{"variant":"issues"}`
-   - Docs: https://avaraui.com/docs/nextjs/newsletter#issues
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/newsletter.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/newsletter
-```
-
-Or the Motion build (same props, same file — install one):
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/newsletter-motion.json
-```
-
-## Portraits
-
-Four faces around the form, drifting with the pointer. Type an address and press Subscribe — the pill becomes a thank-you with a check that draws itself.
-
-- `portraits` are up to four `{ src, alt }` faces placed in the corners at `md` and up, each moving a little with the pointer at its own depth. Below `md` they gather in a row over the heading.
-- Return a promise from `onSubscribe` and the button stays busy until it settles — resolve to show the thank-you, throw to stay on the form so you can show your own error.
-- `Proof` stacks up to five `avatars` with a plus and takes the line as children.
-
-```tsx
-"use client";
-
-import { Newsletter } from "@/components/custom/blocks/NewsletterBlock";
-
-// Faces from Pexels, free to use.
-const FACES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg",
-];
-
-const PORTRAITS = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg", alt: "A subscriber" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg", alt: "A subscriber" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg", alt: "A subscriber" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg", alt: "A subscriber" },
-];
-
-export default function Signup() {
-  return (
-    <Newsletter
-      variant="portraits"
-      portraits={PORTRAITS}
-      reveal="immediate"
-      className="max-w-5xl rounded-[28px]"
-    >
-      <Newsletter.Heading>24,000 makers read this every week</Newsletter.Heading>
-      <Newsletter.Intro>
-        One concise weekly note on product thinking, design and building with care. Free to read, and one click to leave.
-      </Newsletter.Intro>
-      <Newsletter.Form
-        onSubscribe={async (email) => {
-          await fetch("/api/subscribe", { method: "POST", body: JSON.stringify({ email }) });
-        }}
-      />
-      <Newsletter.Proof avatars={FACES}>Read by teams at Fernway, Quillo and Brightpath</Newsletter.Proof>
-    </Newsletter>
-  );
-}
-```
-
-## Examples
+A newsletter sign-up section in three layouts, built from the library's own pieces.
 
 ## Installation
 
@@ -254,15 +134,73 @@ export default function Signup() {
 }
 ```
 
-## Features
+## About Shadcn Newsletter
 
-Input for the field, Button for the action, Marquee for the ticker, Tilted Card for the top issue. Install this one item and all four come with it.
+**What it is.** A sign-up section with three layouts chosen by `variant`. `portraits` puts four readers' faces around a centred form, `spotlight` adds a glow under the cursor and a ticker of who just joined, and `issues` places the form beside a fanned stack of recent issues. The form turns into a thank-you when your `onSubscribe` promise resolves.
 
-The button stays busy while your promise runs, then the pill becomes a thank-you with a check that draws itself. A rejection returns to the form for your own message.
+**How it is built.** It is composed from [Input](https://avaraui.com/docs/nextjs/input), [Button](https://avaraui.com/docs/nextjs/button), [Marquee](https://avaraui.com/docs/nextjs/marquee) and [Tilted Card](https://avaraui.com/docs/nextjs/tilted-card), so installing it pulls those in. The reveal and pointer motion use GSAP, and a Motion twin (`newsletter-motion`) installs to the same path. Colours come from theme tokens, and `prefers-reduced-motion` renders the finished state.
 
-Heading, intro, form and proof rise in once. After that the faces drift, the glow follows and the stack spreads only when you move. Reduced motion renders the finished state.
+**When to use it.** Use it where a page should collect emails: above a footer, at the end of a blog or on a launch page. Every piece of copy is a named part (`Heading`, `Intro`, `Form`, `Proof`, `Ticker`, `Issues`), so the words are yours.
 
-A real email field with a label, a submit button with a busy state, a status region for the thank-you, and faces that are decorative unless you give them alt text.
+## For AI agents
+
+**When to use**
+
+- A newsletter or mailing-list sign-up band on a marketing page
+- A sign-up with social proof: faces, a ticker of joiners or a stack of past issues
+
+**When not to use**
+
+- A pre-launch list with a countdown and place in line: use [Waitlist](https://avaraui.com/docs/nextjs/waitlist)
+- A general login or registration form: use [Auth Forms](https://avaraui.com/docs/nextjs/auth-forms)
+
+**Agent notes**
+
+- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- `onSubscribe(email)` may return a promise. Resolve it for the thank-you, reject it to return to the form with your message.
+- Uses GSAP. For the Motion library install `newsletter-motion` instead; never both.
+- `portraits`, `ticker` and `issues` take your own images and entries; the defaults are placeholders.
+
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 3 options as live previews: https://avaraui.com/view/newsletter
+
+**When to use it.** An email sign-up section in three layouts: faces around the form, a pointer glow with a ticker of recent sign-ups, or the latest issues fanned beside the form.
+
+**When to use something else:**
+
+- [Waitlist](https://avaraui.com/docs/nextjs/waitlist): for a pre-launch sign-up that gives a place in line rather than a subscription.
+
+**Gotchas:**
+
+- All three are layouts of the one `newsletter` item: install it once and set `variant` from the index.
+
+### The 3 variants
+
+1. **Portraits** (`portraits`): Four readers' faces around a centred form on a soft panel, drifting with the pointer; the button becomes a thank-you.
+   - Live: https://avaraui.com/view/newsletter/portraits
+   - Best for: a newsletter with a community feel, where showing real readers builds trust
+   - Avoid if: you have no portraits of readers to show
+   - Traits: four drifting portraits, centred form, thank-you animation, avatar proof line
+   - Install: `npx shadcn@latest add @avara-ui/newsletter`
+   - Set these props: `{"variant":"portraits"}`
+   - Docs: https://avaraui.com/docs/nextjs/newsletter#portraits
+2. **Spotlight** (`spotlight`): A glow in the accent colour follows the pointer, with a ticker of who just joined running along the foot.
+   - Live: https://avaraui.com/view/newsletter/spotlight
+   - Best for: a product or community that wants live social proof next to the sign-up
+   - Avoid if: you have no recent sign-ups to show in the ticker
+   - Traits: pointer-following glow, who-just-joined ticker, light and dark mode
+   - Install: `npx shadcn@latest add @avara-ui/newsletter`
+   - Set these props: `{"variant":"spotlight"}`
+   - Docs: https://avaraui.com/docs/nextjs/newsletter#spotlight
+3. **Issues** (`issues`): Copy and form on the left, the latest three issues fanned on the right; the stack spreads on hover.
+   - Live: https://avaraui.com/view/newsletter/issues
+   - Best for: a publication with past issues to show before asking for the sign-up
+   - Avoid if: you have no issues yet to display
+   - Traits: two columns, three fanned issue cards, tilting front card, white ground
+   - Install: `npx shadcn@latest add @avara-ui/newsletter`
+   - Set these props: `{"variant":"issues"}`
+   - Docs: https://avaraui.com/docs/nextjs/newsletter#issues
 
 ## Props Reference
 
@@ -294,6 +232,28 @@ A real email field with a label, a submit button with a busy state, a status reg
 | `Issues` | `items` | `&#123; title: string; date: string; excerpt: string; cover?: string; tag?: string &#125;[]` | The first is the card in front, the next two sit behind (`issues`). |
 
 `Heading` and `Intro` take children and any heading / paragraph props.
+
+## Works with other components
+
+- Place it above [Footer](https://avaraui.com/docs/nextjs/footer) to end a page on a sign-up.
+- Use [Waitlist](https://avaraui.com/docs/nextjs/waitlist) instead when the product has not launched and you want a countdown.
+- Its field and action are [Input](https://avaraui.com/docs/nextjs/input) and [Button](https://avaraui.com/docs/nextjs/button), so they follow the same theme.
+
+## Which newsletter layout should I pick?
+
+Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
+
+## How do I handle the submit?
+
+Pass `onSubscribe`, a function that receives the email and may return a promise. While it runs the button shows a busy state; when it resolves the form becomes a thank-you.
+
+## Is there a Motion version instead of GSAP?
+
+Yes. Install `newsletter-motion`, which writes to the same path and uses the Motion library. The docs examples show both in tabs.
+
+## Does it respect reduced motion?
+
+Yes. With `prefers-reduced-motion` set it renders the finished state, with no reveal, drift or stack spread.
 
 ---
 

@@ -2,6 +2,7 @@
 
 import AIChat, {
   AIChatColor,
+  AIChatSize,
   AIChatVariant,
   EffortLevel,
 } from "@/components/custom/blocks/Ai-chat";
@@ -38,27 +39,31 @@ const sampleInitialMessages = [
 
 export default function AIChatDemo({
   variant = "default",
+  size = "default",
   color = "primary",
   defaultEffort = "medium",
 }: {
   variant?: AIChatVariant;
+  size?: AIChatSize;
   color?: AIChatColor | string;
   defaultEffort?: EffortLevel;
 }) {
   const isGlassLike = variant === "glass" || variant === "liquid-glass";
   // A white, shadowed shell sits on the soft stone stage so its shadow and tone read.
+  const compact = size === "compact" || variant === "compact";
   const staged = variant === "default" || variant === "compact";
   const chat = (
     <AIChat
-      key={`${variant}-${color}-${defaultEffort}`}
+      key={`${variant}-${size}-${color}-${defaultEffort}`}
       variant={variant}
+      size={size}
       color={color}
       defaultEffort={defaultEffort}
       // Start below the paid tiers so picking Lumen Plus or Lumen Ultra shows its flourish.
       defaultModelId="lumen-flash"
       // Compact opens on its hero — a title and the prompt bar — so it gets no seed data.
-      chatHistory={variant === "compact" ? [] : sampleChatHistory}
-      initialMessages={variant === "compact" ? [] : sampleInitialMessages}
+      chatHistory={compact ? [] : sampleChatHistory}
+      initialMessages={compact ? [] : sampleInitialMessages}
     />
   );
   if (staged) {

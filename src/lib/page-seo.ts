@@ -85,7 +85,6 @@ const DESCRIPTIONS: Record<string, string> = {
   counter: "Four animated counters, each its own component: a scale picker, a countdown, a quantity stepper and circular progress.",
   "date-picker": "A dependency-free, animated date picker with a month and year jump, disabled past dates and a date-and-time mode.",
   drawer: "A panel that floats in from the edge and becomes a draggable bottom sheet on phones, with tabs and rows that slide a soft highlight.",
-  email: "An interactive email client dashboard in default, minimal, glass and liquid-glass styles.",
   "file-upload": "A file upload dropzone in three designs, an upload queue with progress and retry, and a folder drop target.",
   hero: "Hero sections for landing pages: honeycomb, carousel, fashion, support, collage, bento cascade, word-bounce, typing and split-marquee heroes.",
   loader: "Soft, blurred loading indicators: spinner, orbit, dots, pulse, bar, shimmer text and a step-by-step status tray.",

@@ -15,57 +15,30 @@ Move your cursor or touch across the canvas to push particles away; they scatter
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/particle-canvas.json
+npx shadcn@latest add https://avaraui.com/r/wordmark-glow-canvas.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/particle-canvas
+npx shadcn@latest add @avara-ui/wordmark-glow-canvas
 ```
 
-## Text Particle Repel
-
-Your text rasterised into thousands of dots that scatter away from the pointer and spring back.
-
-- Use `variant="repel"` runs the particle physics where dots scatter from the pointer and return to their text positions.
-- `content="AlgorizeTech"` is the text turned into particles.
-
-```tsx
-import { ParticleCanvas } from "@/components/custom/blocks/ParticleCanvasBlock";
-
-export default function ParticleCanvasDemo() {
-  return (
-    <div className="relative w-full h-[650px] min-h-max bg-background rounded-xl overflow-hidden flex items-center justify-center border border-border transition-colors">
-      <ParticleCanvas
-        variant="repel"
-        content="AlgorizeTech"
-        particleSize={2.5}
-        particleGap={5}
-        speed={1}
-        className="w-full h-full min-h-[650px]"
-      />
-    </div>
-  );
-}
-```
-
-## Wordmark Glow Canvas
+### Wordmark Glow Canvas
 
 A giant bottom-anchored wordmark whose letters rise with a slow spring bounce on scroll, where the theme colour lights up inside the letters around the pointer and nowhere else.
 
-- Use `variant="wordmark-glow"` renders the compact wordmark banner in the theme colour, with staggered blur-in letters that light up inside the glyphs under the cursor.
+- Render `WordmarkGlowCanvas` for the compact wordmark banner in the theme colour, with staggered blur-in letters that light up inside the glyphs under the cursor.
 - `content="AlgorizeTech"` is the wordmark text across the bottom of the container.
 
 ```tsx
-import { ParticleCanvas } from "@/components/custom/blocks/ParticleCanvasBlock";
+import { WordmarkGlowCanvas } from "@/components/custom/blocks/WordmarkGlowCanvasBlock";
 
 export default function WordmarkGlowDemo() {
   return (
     <div className="relative w-full h-[260px] min-h-max bg-background rounded-xl overflow-hidden flex items-end justify-center border border-border transition-colors">
-      <ParticleCanvas
-        variant="wordmark-glow"
+      <WordmarkGlowCanvas
         content="AlgorizeTech"
         className="w-full h-full min-h-[260px]"
       />
@@ -96,10 +69,11 @@ export default function WordmarkGlowDemo() {
 
 **Agent notes**
 
-- `ParticleCanvas` accepts `content` (string), `variant` (`"repel" | "wordmark-glow"`), `particleSize`, `particleGap`, `speed`, and `className`.
+- Two items: ask the user which look they want, then install only that one. `ParticleCanvas` (`particle-canvas`, from `@/components/custom/blocks/ParticleCanvasBlock`) accepts `content` (string), `particleSize`, `particleGap`, `speed`, and `className`. `WordmarkGlowCanvas` (`wordmark-glow-canvas`, from `@/components/custom/blocks/WordmarkGlowCanvasBlock`) accepts `content`, `color`, `className` and `style`.
+- `variant="wordmark-glow"` on `ParticleCanvas` still works and forwards to `WordmarkGlowCanvas`, but it makes `particle-canvas` install the wordmark item too. Do not use it in new code.
 - Wrap `ParticleCanvas` in a sized container (for example `h-[650px]` or `h-[260px]`); the canvas fills 100% of its parent.
 - Particle size and gap are overridden below a 1024px container width; the colour follows the theme's `--primary` variable unless `color` is set.
-- `variant="wordmark-glow"` only reads `content`, `color`, `className` and `style`; `particleSize`, `particleGap`, `speed` and `interactive` apply to `repel` only.
+- `WordmarkGlowCanvas` only reads `content`, `color`, `className` and `style`; `particleSize`, `particleGap`, `speed` and `interactive` apply to `ParticleCanvas` only.
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -109,7 +83,7 @@ All 2 options as live previews: https://avaraui.com/view/particle-canvas
 
 **Gotchas:**
 
-- Both are looks of the one `particle-canvas` item: install it once and set `variant` from the index.
+- Each look is its own item (`particle-canvas` renders `ParticleCanvas`, `wordmark-glow-canvas` renders `WordmarkGlowCanvas`): install only the one the user picks. The old `variant="wordmark-glow"` on `ParticleCanvas` still works but installs both.
 - The text comes from the `content` prop in both looks.
 
 ### The 2 variants
@@ -120,15 +94,13 @@ All 2 options as live previews: https://avaraui.com/view/particle-canvas
    - Avoid if: you want a quiet, static wordmark
    - Traits: thousands of particles, pointer repulsion, touch support
    - Install: `npx shadcn@latest add @avara-ui/particle-canvas`
-   - Set these props: `{"variant":"repel"}`
    - Docs: https://avaraui.com/docs/nextjs/particle-canvas#text-particle-repel
 2. **Wordmark glow** (`wordmark-glow`): A bottom-aligned wordmark whose letters spring in on scroll, with a glow inside them that follows the cursor.
    - Live: https://avaraui.com/view/particle-canvas/wordmark-glow
    - Best for: a large wordmark along the bottom of a page or footer area
    - Avoid if: you want the text itself to break apart under the pointer
    - Traits: bottom-aligned banner, scroll-triggered spring letters, theme-colour letters, glow only inside the letters, light follows the pointer
-   - Install: `npx shadcn@latest add @avara-ui/particle-canvas`
-   - Set these props: `{"variant":"wordmark-glow"}`
+   - Install: `npx shadcn@latest add @avara-ui/wordmark-glow-canvas`
    - Docs: https://avaraui.com/docs/nextjs/particle-canvas#wordmark-glow-canvas
 
 ## Props Reference

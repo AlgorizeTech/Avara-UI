@@ -3,7 +3,7 @@
   "name": "orbit-carousel",
   "title": "Orbit Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
+  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

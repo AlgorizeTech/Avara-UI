@@ -13,429 +13,52 @@ An animated Button component with a spinning conic-gradient border, click ripple
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/button.json
+npx shadcn@latest add https://avaraui.com/r/animated-border-button.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/button
+npx shadcn@latest add @avara-ui/animated-border-button
 ```
 
-## 4-Side Spinning Glowing Line Animated Button
+## Animated Border Button: six border effects
 
-- Feature `variant="outline"` renders a continuous spinning conic-gradient glowing line with solid white/black bg and hover theme fill.
+One button, six borders: a spinning beam, a travelling beam, a chasing light, a laser line, an expanding ring and a radar ping.
 
-```tsx
-import Button from "@/components/custom/blocks/Button";
-import { ArrowRightIcon, BellIcon, DownloadIcon } from "@/components/custom/ui/animated-icons";
-
-export default function GlowingBorderButtonDemo() {
-  return (
-    <div className="mx-auto w-full max-w-3xl">
-      <div className="flex flex-wrap items-center justify-center gap-8 py-4">
-        {/* 1. Single Conic Spinning Border */}
-        <Button variant="outline" iconRight={<ArrowRightIcon />}>
-          Spinning Border
-        </Button>
-
-        {/* 2. Smooth Aura Beacon Pulse */}
-        <Button variant="beacon-radar-pulse" iconRight={<DownloadIcon />}>
-          Beacon Pulse
-        </Button>
-
-        {/* 3. Glossy Shine Sweep */}
-        <Button variant="shine-sweep" iconLeft={<BellIcon />}>
-          Shine Sweep
-        </Button>
-      </div>
-    </div>
-  );
-}
-```
-
-## Parameter Control Panel Tiles
-
-White pill tiles with a soft shadow for parameter panels: colour pickers, selects, sliders and toggles.
-
-- Shards Control `variant="shards-control"` renders a white, shadowed control tile supporting `controlType='color' | 'select' | 'slider' | 'toggle'`.
-- Effect `effect="sparkle" | "orbit" | "beacon" | "shimmer"` plays when the tile lands on something: a slider reaching full, a toggle switching on, or a new select / colour pick. Any tile can take any effect; the colour tile tints its effect with the picked colour.
-- Mode `effectMode="once" | "continuous"` `once` plays a single time per landing; `continuous` loops while the tile stays active and fades out when it no longer is. Override when it counts as active with `effectActive`. Skipped under `prefers-reduced-motion`.
+- Effect `effect="spin-border" | "border-beam" | "border-chase" | "laser-border" | "border-expand" | "radar-ping"` picks the border animation; "spin-border" is the default look of `Button` itself.
 
 ```tsx
-import { useState } from "react";
-import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button";
-
-const EFFECT_MODES: Record<string, ShardsEffectMode> = {
-  "One time": "once",
-  Continuous: "continuous",
-};
-
-export default function ControlButtonsDemo() {
-  const [effectMode, setEffectMode] = useState<ShardsEffectMode>("once");
-
-  return (
-    <div className="mx-auto w-full max-w-6xl">
-    <div className="grid grid-cols-1 gap-3.5 pb-80 font-sans sm:grid-cols-2 lg:grid-cols-5 xl:gap-4">
-      {/* 0. Effect mode picker: one-time plays or continuous loops */}
-      <Button
-        variant="shards-control"
-        controlType="select"
-        label="Animation"
-        value="One time"
-        options={Object.keys(EFFECT_MODES)}
-        onValueChange={(label) => setEffectMode(EFFECT_MODES[label])}
-        className="sm:col-span-2 lg:col-span-1"
-      />
-
-      {/* 1. Color Picker Button - shimmer on every pick, tinted with the colour */}
-      <Button
-        variant="shards-control"
-        controlType="color"
-        label="Shards"
-        colorHex="#a855f7"
-        effect="shimmer"
-        effectMode={effectMode}
-      />
-
-      {/* 2. Dropdown Select Button - beams orbit the edge on a new pick */}
-      <Button
-        variant="shards-control"
-        controlType="select"
-        label="Placement"
-        value="Full"
-        options={["Full", "Center", "Top", "Bottom"]}
-        effect="orbit"
-        effectMode={effectMode}
-      />
-
-      {/* 3. Range Slider Button - sparkles when dragged to full */}
-      <Button
-        variant="shards-control"
-        controlType="slider"
-        label="Scale"
-        value={1}
-        min={0}
-        max={3}
-        step={0.1}
-        effect="sparkle"
-        effectMode={effectMode}
-      />
-
-      {/* 4. Toggle Switch Button - beacon pings when switched on */}
-      <Button
-        variant="shards-control"
-        controlType="toggle"
-        label="Hold to Gather"
-        checked={true}
-        effect="beacon"
-        effectMode={effectMode}
-      />
-    </div>
-    </div>
-  );
-}
-```
-
-## Interactive Sliding Icon & Text Motion Variants
-
-- Icon Expand `variant="expand-icon"` radial color expansion fills button from icon center.
-- Icon Slide `variant="slide-icon"` rounded icon slides out to right while new icon enters from left.
-- Icon Loop `variant="slide-icon-loop"` same rounded icon, but the arrow keeps travelling right and re-entering from the left on its own — no hover needed. Holds still under `prefers-reduced-motion`.
-- 3D Press `variant="3d"` a raised face over a darker edge and a ground shadow; the face sinks toward the edge on hover and all the way down on press. Colours come from the button accent, black by default.
-- Background Wipe `variant="slide-bg"` background wipes horizontally from left to right.
-- Text Roll Motion `variant="slide-text" | "slide-text-down" | "slide-text-bounce"` vertical text sliding and hero spring character bounce.
-
-```tsx
-import Button from "@/components/custom/blocks/Button";
+import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock";
 import {
   ArrowRightIcon,
   CheckIcon,
   DownloadIcon,
-  MailIcon,
-  PlusIcon,
-  SettingsIcon,
-  Share2Icon,
-  StarIcon,
 } from "@/components/custom/ui/animated-icons";
 
-export default function MotionButtonDemo() {
-  return (
-    <div className="mx-auto w-full max-w-4xl">
-      <div className="flex flex-col gap-8">
-        <section className="w-full">
-          <p className="mb-3 text-xs text-muted-foreground">Icon motion</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button variant="expand-icon" iconLeft={<ArrowRightIcon animated={false} />}>
-              Radial Expand
-            </Button>
-            <Button variant="slide-icon" iconRight={<ArrowRightIcon animated={false} />}>
-              Sliding Icon
-            </Button>
-            <Button variant="slide-icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
-              Looping Icon
-            </Button>
-            <Button variant="icon-rotate" iconLeft={<SettingsIcon animated={false} />}>
-              Icon Rotate
-            </Button>
-            <Button variant="icon-bounce" iconRight={<ArrowRightIcon animated={false} />}>
-              Icon Bounce
-            </Button>
-            <Button variant="icon-spin" iconLeft={<SettingsIcon animated={false} />}>
-              Icon Spin
-            </Button>
-          </div>
-        </section>
-
-        <section className="w-full">
-          <p className="mb-3 text-xs text-muted-foreground">Press and depth</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button variant="3d" iconRight={<ArrowRightIcon />}>
-              3D Press
-            </Button>
-            <Button variant="scale-up" iconRight={<StarIcon />}>
-              Scale Pop
-            </Button>
-            <Button variant="border-expand" iconRight={<CheckIcon />}>
-              Border Expand
-            </Button>
-          </div>
-        </section>
-
-        <section className="w-full">
-          <p className="mb-3 text-xs text-muted-foreground">Background fills</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button variant="slide-bg" iconRight={<DownloadIcon />}>
-              Background Wipe
-            </Button>
-            <Button variant="slide-bg-top" iconLeft={<MailIcon />}>
-              Slide Top
-            </Button>
-            <Button variant="slide-bg-bottom" iconRight={<ArrowRightIcon />}>
-              Slide Bottom
-            </Button>
-            <Button variant="slide-bg-right" iconLeft={<SettingsIcon />}>
-              Slide Right
-            </Button>
-            <Button variant="skew-slide" iconLeft={<PlusIcon />}>
-              Skew Slide
-            </Button>
-            <Button variant="curtain-reveal" iconRight={<Share2Icon />}>
-              Curtain Reveal
-            </Button>
-            <Button variant="liquid-fill" iconLeft={<MailIcon />}>
-              Liquid Fill
-            </Button>
-          </div>
-        </section>
-
-        <section className="w-full">
-          <p className="mb-3 text-xs text-muted-foreground">Text roll</p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button variant="slide-text-bounce">Spring Bounce</Button>
-            <Button variant="slide-text" iconRight={<ArrowRightIcon animated={false} />}>
-              Upward Roll
-            </Button>
-            <Button variant="slide-text-down" iconLeft={<MailIcon animated={false} />}>
-              Downward Roll
-            </Button>
-          </div>
-        </section>
-      </div>
-    </div>
-  );
-}
-```
-
-## Icon only
-
-Omit the children and the button collapses to a square icon target. Give it an `aria-label`.
-
-```tsx
-import Button from "@/components/custom/blocks/Button";
-import {
-  SearchIcon,
-  BellIcon,
-  MailIcon,
-  PhoneIcon,
-  SettingsIcon,
-  PlusIcon,
-  MinusIcon,
-  XIcon,
-} from "@/components/custom/ui/animated-icons";
-
-export default function IconOnlyButtonDemo() {
-  return (
-    <div className="mx-auto w-full max-w-xl">
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Search" iconLeft={<SearchIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Notifications" iconLeft={<BellIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Mail" iconLeft={<MailIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Call" iconLeft={<PhoneIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Settings" iconLeft={<SettingsIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Add" iconLeft={<PlusIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Remove" iconLeft={<MinusIcon />} />
-        </div>
-        <div className="inline-flex">
-          <Button variant="auth-social" aria-label="Close" iconLeft={<XIcon />} />
-        </div>
-      </div>
-    </div>
-  );
-}
-```
-
-## Social login
-
-Brand SVGs from the bundled icon set as leading icons.
-
-```tsx
-import Button from "@/components/custom/blocks/Button";
-import { MailIcon } from "@/components/custom/ui/animated-icons";
-import {
-  GoogleIcon,
-  GitHubIcon,
-  FacebookIcon,
-  XIcon2,
-  AppleIcon,
-  MicrosoftIcon,
-  SlackIcon,
-  LinkedInIcon,
-} from "@/components/custom/blocks/Icons";
-
-export default function SocialButtonDemo() {
+export default function AnimatedBorderButtonDemo() {
   return (
     <div className="mx-auto w-full max-w-3xl">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<MailIcon />}>
-            Login with Email
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<GoogleIcon />}>
-            Continue with Google
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<GitHubIcon />}>
-            Continue with GitHub
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<FacebookIcon />}>
-            Login with Facebook
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<XIcon2 />}>
-            Login with X
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<AppleIcon />}>
-            Login with Apple
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<MicrosoftIcon />}>
-            Login with Microsoft
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<SlackIcon />}>
-            Login with Slack
-          </Button>
-        </div>
-        <div className="inline-flex w-full sm:w-auto">
-          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<LinkedInIcon />}>
-            Login with LinkedIn
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
-}
-```
-
-## Auth, Glass, Liquid-Glass, Scenic & Ribbon Buttons
-
-Dedicated button surfaces used across Auth Forms (Default, Split, Minimal, Frosted Glass, Liquid Glass, Scenic Onboarding, and Ribbon Drift) — available standalone for any glassmorphic or multi-step UI.
-
-- Auth Social `variant="auth-social"` white card button with a soft shadow, for GitHub/Google social sign-in.
-- Frosted Glass Social `variant="glass-social"` soft gray well button with a hover step, for frosted cards.
-- Liquid Glass Primary `variant="liquid-glass-primary"` primary refractive glass CTA with specular top highlight and ambient glow.
-- Liquid Glass Social `variant="liquid-glass-social"` translucent white/12 refractive glass button with inset highlight for dark/image backdrops.
-- Scenic Primary & Secondary `variant="scenic-primary" | "scenic-secondary" | "scenic-option"` pill action, secondary pill, and 52px social/email option buttons from Scenic auth flows.
-- Ribbon Drift `variant="ribbon-primary" | "ribbon-social"` full-pill gradient-hover primary CTA and a white social button from Ribbon Drift.
-
-```tsx
-import Button from "@/components/custom/blocks/Button";
-import { AppleIcon, GitHubIcon, GoogleIcon } from "@/components/custom/blocks/Icons";
-
-export default function AuthAndGlassButtonsDemo() {
-  return (
-    <div className="mx-auto w-full max-w-4xl">
-      <div className="flex flex-wrap items-center justify-center gap-4">
-        <div className="inline-flex">
-          <Button variant="auth-social" iconLeft={<GitHubIcon />}>
-            Auth Social
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="glass-social" iconLeft={<GoogleIcon />}>
-            Glass Social
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="liquid-glass-primary" showArrow>
-            Liquid Glass Primary
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="liquid-glass-social" iconLeft={<GoogleIcon />}>
-            Liquid Glass Social
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="scenic-primary" showArrow>
-            Scenic Primary
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="scenic-secondary">
-            Scenic Secondary
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="scenic-option" iconLeft={<AppleIcon />}>
-            Scenic Option
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="ribbon-primary" showArrow>
-            Ribbon Primary
-          </Button>
-        </div>
-        <div className="inline-flex">
-          <Button variant="ribbon-social" iconLeft={<GoogleIcon />}>
-            Ribbon Social
-          </Button>
-        </div>
+        <AnimatedBorderButton effect="spin-border" iconRight={<ArrowRightIcon />}>
+          Spinning Border
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-beam" iconRight={<DownloadIcon />}>
+          Border Beam
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-chase" iconRight={<ArrowRightIcon />}>
+          Border Chase
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="laser-border" iconRight={<ArrowRightIcon />}>
+          Laser Border
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="border-expand" iconRight={<CheckIcon />}>
+          Border Expand
+        </AnimatedBorderButton>
+        <AnimatedBorderButton effect="radar-ping" iconRight={<DownloadIcon />}>
+          Radar Ping
+        </AnimatedBorderButton>
       </div>
     </div>
   );
@@ -476,23 +99,112 @@ export default function AuthAndGlassButtonsDemo() {
 
 - Default export: `import Button from "@/components/custom/blocks/Button"`
 - Pass `loading` for the built-in spinner and disabled state; omit `children` and pass `iconLeft` for an icon-only square button
-- `shards-control` tiles accept `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`
+- `shards-control` is its own item: `import ShardsControl from "@/components/custom/blocks/ShardsControlBlock"`, with `controlType="color" | "select" | "slider" | "toggle"` and `effect="sparkle" | "orbit" | "beacon" | "shimmer"`. `<Button variant="shards-control">` still works but is deprecated.
+- `slide-button` is its own item: `import SlideButton from "@/components/custom/blocks/SlideButtonBlock"`, with `effect="icon" | "icon-loop" | "bg" | "bg-top" | "bg-bottom" | "bg-right" | "text" | "text-down" | "text-bounce"`. `<Button variant="slide-icon">` and the other `slide-*` values still work but are deprecated.
+- `icon-button` is its own item: `import IconButton from "@/components/custom/blocks/IconButtonBlock"`, with `effect=\"expand\" | \"rotate\" | \"bounce\" | \"spin\"`. `<Button variant="expand-icon">`, `"icon-rotate"`, `"icon-bounce"` and `"icon-spin"` still work but are deprecated.
+- `animated-border-button` is its own item: `import AnimatedBorderButton from "@/components/custom/blocks/AnimatedBorderButtonBlock"`, with `effect=\"spin-border\" | \"border-beam\" | \"border-chase\" | \"laser-border\" | \"border-expand\" | \"radar-ping\"`. `<Button variant="outline">`, `"spin-border"`, `"border-beam"`, `"border-chase"`, `"laser-border"`, `"border-expand"` and `"radar-ping"` still work but are deprecated.
+
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 5 options as live previews: https://avaraui.com/view/button
+
+**When to use it.** Pill buttons for triggers and calls to action, and a parameter tile for settings panels.
+
+**When to use something else:**
+
+- [Action Button](https://avaraui.com/docs/reactjs/action-buttons): for an async action with pending, done and failed states, or a confirm gesture.
+- [Copy Button](https://avaraui.com/docs/reactjs/copy-button): for one-click clipboard copy with a copied confirmation.
+
+**Gotchas:**
+
+- `slide-button` is its own item with an `effect` prop. `<Button variant="slide-icon">` and the other `slide-*` values still work but are deprecated.
+- `icon-button` is its own item with an `effect` prop. `<Button variant="expand-icon">` and the other icon values still work but are deprecated.
+- `animated-border-button` is its own item with an `effect` prop. `<Button variant="outline">` and the other border values still work but are deprecated.
+- The `shards-control` tile is its own item (`ShardsControl`). `<Button variant="shards-control">` still works but is deprecated.
+- Every button is a pill and is black and white by default; pass `color` for an accent.
+
+### The 5 variants
+
+1. **Button** (`button`): A pill button with surfaces and animated looks picked by `variant`, a loading state and icon slots.
+   - Live: https://avaraui.com/view/button/button
+   - Best for: triggers, calls to action, social sign-in and icon-only toolbar actions
+   - Avoid if: you need a settings tile with a slider, select, toggle or colour picker
+   - Traits: variant prop, loading state, icon slots, click ripple
+   - Install: `npx shadcn@latest add @avara-ui/button`
+   - Docs: https://avaraui.com/docs/nextjs/button#4-side-spinning-glowing-line-animated-button
+2. **Slide button** (`slide-button`): A pill that slides its icon, a background wipe from any side, or its label on hover.
+   - Live: https://avaraui.com/view/button/slide-button
+   - Best for: calls to action that should move when pointed at
+   - Avoid if: you want a still button or an animated border
+   - Traits: nine slides, effect prop, loading state, icon slots
+   - Install: `npx shadcn@latest add @avara-ui/slide-button`
+   - Docs: https://avaraui.com/docs/nextjs/button#slide-button-icon-background-and-text
+3. **Icon button** (`icon-button`): A pill whose icon grows to fill the button, rotates, bounces or spins on hover.
+   - Live: https://avaraui.com/view/button/icon-button
+   - Best for: actions where the icon carries the meaning
+   - Avoid if: the button has no icon, or you want the label to move
+   - Traits: four icon motions, effect prop, loading state
+   - Install: `npx shadcn@latest add @avara-ui/icon-button`
+   - Docs: https://avaraui.com/docs/nextjs/button#icon-button-expand-rotate-bounce-and-spin
+4. **Animated border button** (`animated-border-button`): A pill with a spinning, travelling, chasing, laser, expanding or pinging border.
+   - Live: https://avaraui.com/view/button/animated-border-button
+   - Best for: the one call to action that should draw the eye
+   - Avoid if: you want a still button or a hover fill
+   - Traits: six border effects, effect prop, loading state
+   - Install: `npx shadcn@latest add @avara-ui/animated-border-button`
+   - Docs: https://avaraui.com/docs/nextjs/button#animated-border-button-six-border-effects
+5. **Control tile** (`shards-control`): A white, shadowed tile for a colour picker, select, slider or toggle, with a sparkle, orbit, beacon or shimmer effect.
+   - Live: https://avaraui.com/view/button/shards-control
+   - Best for: settings and configurator panels
+   - Avoid if: you want a plain clickable button
+   - Traits: four control types, landing effects, own state
+   - Install: `npx shadcn@latest add @avara-ui/shards-control`
+   - Docs: https://avaraui.com/docs/nextjs/button#parameter-control-panel-tiles
 
 ## Props Reference
+
+### Button
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"outline" \| "default" \| "secondary" \| "destructive" \| "ghost" \| "link" \| "slide-icon" \| "slide-icon-loop" \| "slide-text" \| "3d" \| "shards-control" \| "auth-social" \| "glass-social" \| "liquid-glass-primary" \| "liquid-glass-social" \| "scenic-primary" \| "scenic-secondary" \| "scenic-option" \| "ribbon-primary" \| "ribbon-social" \| ...` | `"outline"` | Choose between 4-side border glow, sliding/looping icon, vertical text roll, raised 3D press, parameter control tiles, Auth &amp; Glass surfaces (`"auth-social"`, `"glass-social"`, `"liquid-glass-primary"`, `"liquid-glass-social"`, `"scenic-primary"`, `"scenic-secondary"`, `"scenic-option"`, `"ribbon-primary"`, `"ribbon-social"`). |
-| `controlType` | `"color" \| "select" \| "slider" \| "toggle"` | `"select"` | Input type for `variant="shards-control"` (color picker, select dropdown, range slider, or toggle switch). |
-| `label` · `value` · `options` | `string \| number \| string[]` | `—` | Label title, active value, and option choices for control tiles. |
-| `effect` | `"none" \| "sparkle" \| "orbit" \| "beacon" \| "shimmer"` | `undefined` | Effect a control tile plays when a slider reaches full, a toggle switches on, or a select / colour pick changes. `sparkle` is a floor glow with twinkling specks, `orbit` runs two beams around the edge, `beacon` pings rings outward, `shimmer` wipes a bright band across. Unset keeps the built-in feedback (slider beacon at full, colour burst); `"none"` turns all of it off. |
-| `effectMode` | `"once" \| "continuous"` | `"once"` | `once` plays a single time per change; `continuous` loops while the tile is active. |
-| `effectActive` | `boolean` | `—` | Forces a `continuous` effect on or off. By default it runs while the slider is full, the toggle is on, or once a select / colour tile has been picked. |
 | `size` | `"default" \| "sm" \| "lg"` | `"default"` | Controls the padding and height of the button. |
 | `loading` | `boolean` | `false` | If true, replaces the leading icon with a spinner and disables user interaction. |
 | `iconLeft` | `React.ReactNode` | `undefined` | Renders an icon or element to the left of the text. |
 | `iconRight` | `React.ReactNode` | `undefined` | Renders an icon or element to the right of the text. |
 | `showArrow` | `boolean` | `false` | If true, automatically displays an interactive trailing arrow icon (`ArrowRightIcon`) without needing to supply `iconRight`. |
+
+### ShardsControl
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `controlType` | `"color" \| "select" \| "slider" \| "toggle"` | `"select"` | Which control the tile is: a colour picker, a select dropdown, a range slider or a toggle switch. |
+| `label` · `value` · `options` | `string \| number \| string[]` | `—` | Label title, active value and option choices of the tile. |
+| `effect` | `"none" \| "sparkle" \| "orbit" \| "beacon" \| "shimmer"` | `undefined` | Effect a control tile plays when a slider reaches full, a toggle switches on, or a select / colour pick changes. `sparkle` is a floor glow with twinkling specks, `orbit` runs two beams around the edge, `beacon` pings rings outward, `shimmer` wipes a bright band across. Unset keeps the built-in feedback (slider beacon at full, colour burst); `"none"` turns all of it off. |
+| `effectMode` | `"once" \| "continuous"` | `"once"` | `once` plays a single time per change; `continuous` loops while the tile is active. |
+| `effectActive` | `boolean` | `—` | Forces a `continuous` effect on or off. By default it runs while the slider is full, the toggle is on, or once a select / colour tile has been picked. |
+| `checked` · `colorHex` · `min` · `max` · `step` | `boolean \| string \| number` | `false` · `"#896abd"` · `0` · `10` · `0.1` | The toggle state, the picker colour and the slider range. Report changes with `onCheckedChange`, `onColorChange` and `onValueChange`. |
+
+### SlideButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `effect` | `"icon" \| "icon-loop" \| "bg" \| "bg-top" \| "bg-bottom" \| "bg-right" \| "text" \| "text-down" \| "text-bounce"` | `"icon"` | What slides on hover: the icon, a background fill from one side, or the label. |
+| `size · loading · iconLeft · iconRight · color` | `as on Button` | `—` | Work exactly as they do on `Button`. |
+
+### IconButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `effect` | `"expand" \| "rotate" \| "bounce" \| "spin"` | `"expand"` | What the icon does on hover: fill the button from its centre, rotate, bounce or spin. |
+| `size · loading · iconLeft · iconRight · color` | `as on Button` | `—` | Work exactly as they do on `Button`. |
+
+### AnimatedBorderButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `effect` | `"spin-border" \| "border-beam" \| "border-chase" \| "laser-border" \| "border-expand" \| "radar-ping"` | `"spin-border"` | The border animation: a spinning conic beam, a travelling beam, a chasing light, a laser line, an expanding ring or a radar ping. |
+| `size · loading · iconLeft · iconRight · color` | `as on Button` | `—` | Work exactly as they do on `Button`. |
 
 ## Works with other components
 
@@ -505,7 +217,19 @@ Pass your icon via `iconLeft` (or `iconRight`) and omit `children`. When no text
 
 ## How do the shards-control parameter tiles work?
 
-Set `variant="shards-control"` along with `controlType` (`"color"`, `"select"`, `"slider"`, or `"toggle"`). You can attach an interactive completion animation with `effect` (`"sparkle"`, `"orbit"`, `"beacon"`, or `"shimmer"`) and control whether it plays once or loops via `effectMode`.
+Install `shards-control` and render `<ShardsControl />` with a `controlType` (`"color"`, `"select"`, `"slider"`, or `"toggle"`). You can attach an interactive completion animation with `effect` (`"sparkle"`, `"orbit"`, `"beacon"`, or `"shimmer"`) and control whether it plays once or loops via `effectMode`.
+
+## How do I choose what a SlideButton slides?
+
+Install `slide-button` and set `effect`: `icon` and `icon-loop` move the icon, `bg`, `bg-top`, `bg-bottom` and `bg-right` wipe the background in from a side, and `text`, `text-down` and `text-bounce` roll the label. Each effect keeps its own hover motion; `icon-loop` runs without hover and holds still under reduced motion.
+
+## How do I pick the icon motion on an IconButton?
+
+Install `icon-button` and set `effect`: `expand` grows a circle from the icon until it fills the button, `rotate` turns the icon, `bounce` hops it and `spin` loops a full turn. Pass the icon with `iconLeft` or `iconRight`.
+
+## How do I pick the border animation?
+
+Install `animated-border-button` and set `effect`: `spin-border` turns a conic beam under the frame, `border-beam` sends a light around it, `laser-border` and `border-chase` draw a travelling line, `border-expand` grows a ring on hover and `radar-ping` pulses outward. All of them sit on the same white pill.
 
 ## Does Button respect reduced-motion preferences?
 

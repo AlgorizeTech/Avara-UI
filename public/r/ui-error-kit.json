@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-error-kit",
+  "title": "UI Error Kit",
+  "author": "AlgorizeTech",
+  "description": "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/custom/ui/error-kit.tsx",
+      "content": "\"use client\";\n\nimport type React from \"react\";\nimport { useState } from \"react\";\n\n/** One micro-service line on the error screens that show service health. */\nexport interface ServiceStatusItem {\n  name: string;\n  status: \"operational\" | \"degraded\" | \"outage\";\n  latency?: string;\n}\n\n/** The props every error design shares. Each design adds only what it reads. */\nexport interface ErrorSectionBaseProps extends React.HTMLAttributes<HTMLElement> {\n  /** Main heading. Each design has its own default. */\n  title?: string;\n  /** Explanatory message. Each design has its own default. */\n  description?: string;\n  /** Technical error stack or raw message to show in the trace viewer. */\n  errorDetails?: string;\n  /** Digest or incident ID. */\n  errorId?: string;\n  /** Called when the user clicks the retry / reboot action. */\n  onRetry?: () => void;\n  /** Called when the user clicks the home action. */\n  onHome?: () => void;\n  /** Called when the user clicks the support link. */\n  onSupport?: () => void;\n}\n\n/** The copy-to-clipboard and retry state every error design shares. */\nexport function useErrorActions({\n  errorId,\n  errorDetails,\n  onRetry,\n}: {\n  errorId: string;\n  errorDetails?: string;\n  onRetry?: () => void;\n}) {\n  const [copied, setCopied] = useState(false);\n  const [retrying, setRetrying] = useState(false);\n\n  const sampleDetails =\n    errorDetails ||\n    `[KernelRuntimeException]: Minified React error #301\n  at renderWithHooksAgain (react-dom.production.min.js:4133:61)\n  at updateFunctionComponent (react-dom.production.min.js:5523:21)\n  at performUnitOfWork (react-dom.production.min.js:6892:12)\n  thread_context: 0x8849bf | origin: avara.ui/runtime\n  incident_digest: \"${errorId}\"`;\n\n  const copyIncidentId = () => {\n    if (typeof navigator !== \"undefined\") {\n      navigator.clipboard.writeText(`${errorId}\\n${sampleDetails}`);\n      setCopied(true);\n      setTimeout(() => setCopied(false), 2000);\n    }\n  };\n\n  const handleRetry = () => {\n    setRetrying(true);\n    if (onRetry) {\n      onRetry();\n    }\n    setTimeout(() => setRetrying(false), 1200);\n  };\n\n  return { copied, retrying, sampleDetails, copyIncidentId, handleRetry };\n}\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/error-kit.tsx"
+    }
+  ],
+  "docs": "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
+  "categories": [
+    "marketing",
+    "feedback"
+  ],
+  "type": "registry:ui"
+}

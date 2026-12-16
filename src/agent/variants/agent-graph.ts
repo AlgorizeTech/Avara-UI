@@ -9,7 +9,7 @@ export const agentGraph: PageVariants = {
   intro:
     "A hierarchical multi-agent orchestration tree for visualizing AI agent workflows with live handoff beams, arrival glows, token meters, and interactive agent modals.",
   gotchas: [
-    "Both variants are looks of the one `agent-graph` item: install it once and set `variant` (`tree` or `editorial`) and `shade` (`true` or `false`).",
+    "Both variants are looks of the one `agent-graph` item: install it once and pass `script` (`ENGINEERING_SCRIPT` or `EDITORIAL_SCRIPT` from `agent-graph-script`, imported next to the component) and `shade` (`true` or `false`). `variant` is deprecated.",
     "On desktop viewports, worker agents fan out horizontally; on narrow screens, the tree collapses into an indented vertical hierarchy.",
   ],
   variants: [
@@ -25,7 +25,7 @@ export const agentGraph: PageVariants = {
       demo: "agent-graph",
       example: "Shaded Tree (Default)",
       props: { variant: "tree", shade: true },
-      setProps: { variant: "tree", shade: true },
+      setProps: { script: "ENGINEERING_SCRIPT", shade: true },
     },
     {
       id: "tree-flat",
@@ -39,7 +39,7 @@ export const agentGraph: PageVariants = {
       demo: "agent-graph",
       example: "Flat Tree (No Shade)",
       props: { variant: "tree", shade: false },
-      setProps: { variant: "tree", shade: false },
+      setProps: { script: "ENGINEERING_SCRIPT", shade: false },
     },
     {
       id: "editorial",
@@ -53,7 +53,7 @@ export const agentGraph: PageVariants = {
       demo: "agent-graph",
       example: "Editorial (2-Column)",
       props: { variant: "editorial", shade: true },
-      setProps: { variant: "editorial", shade: true },
+      setProps: { script: "EDITORIAL_SCRIPT", shade: true },
     },
   ],
 };

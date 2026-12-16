@@ -1,17 +1,16 @@
 "use client";
 
 
-import {
-  AddToCart,
-  AsyncButton,
-  HoldToConfirm,
-  InteractiveButton,
-  PaymentButton,
-  SlideToConfirm,
-  SplitButton,
-  StarButton,
-  WaitlistButton,
-} from "@/components/custom/blocks/ActionButtons";
+import { AddToCart } from "@/components/custom/blocks/AddToCartButtonBlock";
+import { AsyncButton } from "@/components/custom/blocks/AsyncButtonBlock";
+import { FollowButton } from "@/components/custom/blocks/FollowButtonBlock";
+import { HoldToConfirm } from "@/components/custom/blocks/HoldToConfirmBlock";
+import { InteractiveButton } from "@/components/custom/blocks/InteractiveButtonBlock";
+import { PaymentButton } from "@/components/custom/blocks/PaymentButtonBlock";
+import { SlideToConfirm } from "@/components/custom/blocks/SlideToConfirmBlock";
+import { SplitButton } from "@/components/custom/blocks/SplitButtonBlock";
+import { StarButton } from "@/components/custom/blocks/StarButtonBlock";
+import { WaitlistButton } from "@/components/custom/blocks/WaitlistButtonBlock";
 import { LiquidFillButton } from "@/components/custom/blocks/LiquidFillButton";
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 
@@ -61,6 +60,18 @@ const groups = {
       <AsyncButton action={() => wait(1200)}>Save changes</AsyncButton>
       <PaymentButton amount="$49.00" action={() => wait(1200)} resetAfter={2200} />
     </>
+  ),
+  "hold-to-confirm": () => (
+    <HoldToConfirm action={() => wait(900)} resetAfter={2000} />
+  ),
+  "add-to-cart": () => (
+    <AddToCart price="$48.00" max={9} />
+  ),
+  "payment": () => (
+    <PaymentButton amount="$49.00" action={() => wait(1200)} resetAfter={2200} />
+  ),
+  "follow": () => (
+    <FollowButton name="Ada Lovelace" />
   ),
   "liquid-fill": () => (
     <>

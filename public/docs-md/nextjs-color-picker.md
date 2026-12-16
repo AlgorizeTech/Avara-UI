@@ -13,66 +13,30 @@ A pill that blurs open into a full colour picker, in three styles: studio, palet
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/color-picker.json
+npx shadcn@latest add https://avaraui.com/r/gradient-picker.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/color-picker
-```
-
-## Studio
-
-A saturation and brightness area, hue and opacity sliders, a typed value you can copy, presets and the colours you used last.
-
-- Use `variant="studio"` for the full picker. It is the default.
-
-```tsx
-import { ColorPicker } from "@/components/custom/color-picker";
-import { useState } from "react";
-
-export default function BrandColor() {
-  const [color, setColor] = useState("#8b5cf6");
-
-  return <ColorPicker value={color} onChange={setColor} />;
-}
-```
-
-## Palette
-
-A grid of eight hue families in five tones, plus a neutral column, with a field for an exact value.
-
-- Use `variant="palette"` when people should pick a good colour fast, not mix one.
-
-```tsx
-import { ColorPicker } from "@/components/custom/color-picker";
-import { useState } from "react";
-
-export default function TagColor() {
-  const [color, setColor] = useState("#3b82f6");
-
-  return <ColorPicker variant="palette" value={color} onChange={setColor} />;
-}
+npx shadcn@latest add @avara-ui/gradient-picker
 ```
 
 ## Gradient
 
 Drag stops along a bar, edit each one with the same area and hue slider, then copy the CSS.
 
-- Use `variant="gradient"` for a two to four stop gradient. onChange receives the CSS string.
+- Use `onChange=(css)` receives the gradient as a CSS string.
 
 ```tsx
-import { ColorPicker } from "@/components/custom/color-picker";
+import { GradientPicker } from "@/components/custom/gradient-picker";
 import { useState } from "react";
 
 export default function Backdrop() {
   const [css, setCss] = useState("linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)");
 
-  return (
-    <ColorPicker variant="gradient" value={css} onChange={setCss} />
-  );
+  return <GradientPicker value={css} onChange={setCss} />;
 }
 ```
 
@@ -99,7 +63,7 @@ export default function Backdrop() {
 **When to use**
 
 - A single colour field that should stay small until used (`variant="studio"` or `"palette"`)
-- A CSS gradient editor with two to four stops (`variant="gradient"`)
+- A CSS gradient editor with two to four stops (`GradientPicker`, the `gradient-picker` item)
 
 **When not to use**
 
@@ -108,7 +72,8 @@ export default function Backdrop() {
 
 **Agent notes**
 
-- Named export: `import { ColorPicker } from "@/components/custom/color-picker"`.
+- Named exports: `import { ColorPicker } from "@/components/custom/color-picker"` and `import { GradientPicker } from "@/components/custom/gradient-picker"`. `ColorPicker variant="gradient"` still works but is deprecated and ships the gradient editor too; use `GradientPicker`.
+- Ask which style the user wants, then install only that item: `color-picker` for studio and palette, `gradient-picker` for the gradient editor.
 - `value` and `onChange` are strings. In `studio` and `palette` they are colours in `format` (`#rrggbb`, or `#rrggbbaa` below full opacity). In `gradient` they are a CSS gradient such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`. Only `#hex` stops are read back from a gradient `value`.
 - The HEX / RGB / HSL switch is display and copy only. It never changes what `onChange` receives.
 - `swatches`, `showAlpha` apply to `studio` only. `showEyeDropper` applies to `studio` and `palette`. `format` has no effect on `gradient`.
@@ -127,7 +92,7 @@ All 3 options as live previews: https://avaraui.com/view/color-picker
 
 **Gotchas:**
 
-- All three are looks of the one `color-picker` item: install it once and set `variant` from the index.
+- Studio and palette are looks of the one `color-picker` item (set `variant`). The gradient editor is its own `gradient-picker` item: install only the one the user picked.
 - `onChange` receives a colour string in `format` for studio and palette, and a CSS gradient string for gradient. The HEX / RGB / HSL switch inside the panel only changes what is shown and copied.
 - It opens in the page flow and pushes content down. Wrap it in a Popover to float it.
 
@@ -154,7 +119,7 @@ All 3 options as live previews: https://avaraui.com/view/color-picker
    - Best for: backdrops, banners and button fills that use a gradient
    - Avoid if: you only need a single flat colour
    - Traits: draggable stops, linear, radial and conic, angle slider, outputs a CSS gradient string
-   - Install: `npx shadcn@latest add @avara-ui/color-picker`
+   - Install: `npx shadcn@latest add @avara-ui/gradient-picker`
    - Set these props: `{"variant":"gradient"}`
    - Docs: https://avaraui.com/docs/nextjs/color-picker#gradient
 
@@ -162,7 +127,7 @@ All 3 options as live previews: https://avaraui.com/view/color-picker
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"studio" \| "palette" \| "gradient"` | `"studio"` | Which picker opens. |
+| `variant` | `"studio" \| "palette" \| "gradient"` | `"studio"` | Which picker opens. `"gradient"` still works but is deprecated: use `GradientPicker`. |
 | `value` | `string` | `undefined` | The colour, or the CSS gradient for `gradient`. Makes the picker controlled. |
 | `defaultValue` | `string` | `"#8b5cf6"` | The starting value when uncontrolled. `palette` starts on `#3b82f6` and `gradient` on violet to pink. |
 | `onChange` | `(value: string) => void` | `undefined` | Called on every change with the new value in `format`, or the CSS gradient. |

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-avatar-stack-kit",
+  "title": "UI Avatar Stack Kit",
+  "author": "AlgorizeTech",
+  "description": "The round Avatar and AvatarGroupTooltip parts shared by the avatar-stack and avatar-group items. Installs with them; you rarely add it yourself.",
+  "dependencies": [
+    "@radix-ui/react-avatar"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/ui/avatar-stack-kit.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport * as AvatarPrimitive from \"@radix-ui/react-avatar\";\n\nexport type AvatarStackSize = \"sm\" | \"md\" | \"lg\" | \"xl\";\n\nexport interface AvatarProps\n  extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root> {\n  src?: string;\n  alt?: string;\n  size?: AvatarStackSize;\n  /** Colour of the ring around the face — match the surface it sits on. */\n  ringClassName?: string;\n}\n\nexport const SIZES: Record<AvatarStackSize, { box: string; overlap: string; text: string }> = {\n  sm: { box: \"size-7\", overlap: \"-space-x-2\", text: \"text-[10px]\" },\n  md: { box: \"size-9\", overlap: \"-space-x-2.5\", text: \"text-[11px]\" },\n  lg: { box: \"size-11\", overlap: \"-space-x-3\", text: \"text-xs\" },\n  xl: { box: \"size-12\", overlap: \"-space-x-3\", text: \"text-xs\" },\n};\n\n/**\n * One face, the same disc the stack is built from. Powered by Radix Avatar Root so it\n * supports composable child components like AvatarImage & AvatarFallback, or shorthand src/alt.\n */\nexport const Avatar = React.forwardRef<\n  React.ElementRef<typeof AvatarPrimitive.Root>,\n  AvatarProps\n>(\n  (\n    {\n      src,\n      alt = \"\",\n      size = \"md\",\n      ringClassName = \"ring-card\",\n      className,\n      children,\n      ...props\n    },\n    ref,\n  ) => (\n    <AvatarPrimitive.Root\n      ref={ref}\n      data-slot=\"avatar\"\n      className={cn(\n        \"relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted ring-2 cursor-pointer transition-shadow\",\n        SIZES[size]?.box ?? \"size-9\",\n        ringClassName,\n        className,\n      )}\n      {...props}\n    >\n      {src ? (\n        <>\n          <AvatarPrimitive.Image\n            src={src}\n            alt={alt}\n            className=\"aspect-square h-full w-full object-cover\"\n          />\n          <AvatarPrimitive.Fallback className=\"bg-muted flex h-full w-full items-center justify-center rounded-full text-xs font-medium\">\n            {alt ? alt.slice(0, 2).toUpperCase() : \"\"}\n          </AvatarPrimitive.Fallback>\n        </>\n      ) : (\n        children\n      )}\n    </AvatarPrimitive.Root>\n  ),\n);\nAvatar.displayName = \"Avatar\";\n\n// ==========================================\n// AVATAR GROUP (Animate UI Variant)\n// Overlapping avatars that smoothly shift upward with spring physics on hover\n// and a single gliding tooltip that tracks between avatars without dipping.\n\nexport interface AvatarGroupTooltipProps {\n  className?: string;\n  children?: React.ReactNode;\n  /** Designation or subtitle displayed underneath the name. */\n  designation?: React.ReactNode;\n  /** Alias for designation. */\n  role?: React.ReactNode;\n  layout?: boolean | \"position\" | \"size\" | \"preserve-aspect\";\n}\n\n/**\n * Marker component placed inside an Avatar to declare its hover tooltip content and designation.\n */\nexport function AvatarGroupTooltip(_props: AvatarGroupTooltipProps) {\n  return null;\n}\nAvatarGroupTooltip.displayName = \"AvatarGroupTooltip\";\n\n// First-load intro (DESIGN.md): faces scale and blur in one after another, left to\n// right. Animates the individual `scale`/`opacity`/`filter` properties so it never\n// fights the hover `transform`, and the backwards fill leaves no resting filter.\nexport const ENTRANCE_CSS = `\n@keyframes avara-avatar-in { from { opacity: 0; scale: 0.5; filter: blur(6px); } }\n.avara-avatar-in > * { animation: avara-avatar-in 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }\n${Array.from({ length: 16 }, (_, i) => `.avara-avatar-in > :nth-child(${i + 1}) { animation-delay: ${i * 90}ms; }`).join(\" \")}\n.avara-avatar-in > :nth-child(n + 17) { animation-delay: 1440ms; }\n@media (prefers-reduced-motion: reduce) { .avara-avatar-in > * { animation: none; } }\n`;\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/avatar-stack-kit.tsx"
+    }
+  ],
+  "docs": "Named exports: Avatar, AvatarGroupTooltip, SIZES, ENTRANCE_CSS and the AvatarStackSize and AvatarProps types.",
+  "categories": [
+    "data-display"
+  ],
+  "type": "registry:ui"
+}

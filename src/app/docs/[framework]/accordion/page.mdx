@@ -105,9 +105,8 @@ export default function BracketFaq() {
   );
 }`;
 
-export const usageBrandReveal = `import { BrandLogoAccordion } from "@/components/custom/blocks/Accordion";
+export const usageBrandReveal = `import { BrandLogoAccordion } from "@/components/custom/blocks/BrandLogoAccordionBlock";
 
-// Alternatively use <Accordion variant="brand-reveal" />
 export default function BrandRevealShowcase() {
   return (
     <div className="mx-auto w-full max-w-4xl">
@@ -135,6 +134,7 @@ export default function MultipleOpenFaq() {
 }`;
 
 export const accordionCode = extractCode("src/components/custom/blocks/Accordion.tsx");
+export const brandCode = extractCode("src/components/custom/blocks/BrandLogoAccordionBlock.tsx");
 
 <ExampleShowcase
   headingLevel={2}
@@ -208,21 +208,6 @@ export const accordionCode = extractCode("src/components/custom/blocks/Accordion
       code: accordionCode,
     },
     {
-      title: "Brand reveal",
-      description: "Interactive horizontal brand logo showcase powered by `BrandLogoAccordion`.",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"brand-reveal"',
-          effect: "or `<BrandLogoAccordion />` directly.",
-        },
-      ],
-      props: { variant: "brand-reveal" },
-      usage: usageBrandReveal,
-      code: accordionCode,
-    },
-    {
       title: "Multiple open",
       description: "Ghost card stack configured with `type=\"multiple\"` so several panels can remain open together.",
       propNotes: [
@@ -237,6 +222,30 @@ export const accordionCode = extractCode("src/components/custom/blocks/Accordion
       ground: "stone",
       usage: usageMultipleOpen,
       code: accordionCode,
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  name="accordion"
+  columns={1}
+  minHeight={240}
+  colorControl
+  installation={<Installation name="brand-logo-accordion" usage="below" />}
+  examples={[
+    {
+      title: "Brand reveal",
+      description: "Interactive horizontal brand logo showcase powered by `BrandLogoAccordion`.",
+      propNotes: [
+        {
+          lead: "Render",
+          prop: "BrandLogoAccordion",
+          effect: "with `brands`, or leave it out for the sample set. `autoplay`, `autoplayInterval` and `pauseOnHover` run the timer.",
+        },
+      ],
+      props: { variant: "brand-reveal" },
+      usage: usageBrandReveal,
+      code: brandCode,
     },
   ]}
 />
@@ -256,7 +265,7 @@ export const accordionCode = extractCode("src/components/custom/blocks/Accordion
 **When to use**
 
 - FAQ sections, help centers, settings groups, and onboarding checklists
-- Brand/partner showcases via `variant="brand-reveal"` or `<BrandLogoAccordion />`
+- Brand/partner showcases with `<BrandLogoAccordion />`
 - Single-open (`type="single"`) or multi-open (`type="multiple"`) disclosure lists
 
 **When not to use**
@@ -266,7 +275,8 @@ export const accordionCode = extractCode("src/components/custom/blocks/Accordion
 
 **Agent notes**
 
-- Import named exports `{ Accordion, BrandLogoAccordion, type AccordionDataItem }` from `@/components/custom/blocks/Accordion`.
+- Two items: ask the user which they want, then install only that one. `{ Accordion, type AccordionDataItem }` come from `@/components/custom/blocks/Accordion` (`accordion`); `{ BrandLogoAccordion }` comes from `@/components/custom/blocks/BrandLogoAccordionBlock` (`brand-logo-accordion`).
+- `variant="brand-reveal"` on `Accordion` still works and forwards to `BrandLogoAccordion`, but it makes `accordion` install the brand item too. Do not use it in new code.
 - `accordionData` expects items of `{ value, title, icon, content }`, where `icon` is a key of the block's `ICON_MAP` (such as `"HelpCircle"`, `"CreditCard"`, `"Shield"`).
 - Use `animation="stack"` on at most one accordion per page, with 3+ items and `defaultValue` set.
 - No GSAP or Motion dependency is needed; animations use CSS keyframes and the Web Animations API.

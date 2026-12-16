@@ -84,6 +84,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "WalletBalanceBlock.tsx": "wallet-balance",
   "WalletPotsBlock.tsx": "wallet-pots",
   "FAQSectionBlock.tsx": "faq-section",
+  "FAQTwoColumnBlock.tsx": "faq-two-column",
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
   "ScrollSplitCardsBlock.tsx": "scroll-split-cards",
@@ -150,22 +151,159 @@ export const META: Record<string, ItemMeta> = {
   "not-found": {
     title: "Not Found",
     description:
-      "A responsive, full-page 404 Hyperspace website section with ambient radial glow, masked cyber grid backdrop, animated compass indicator, and customizable shortcuts.",
+      "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named export: NotFoundSection (also default export) and NotFoundSectionProps. Ready for drop-in use in Next.js not-found.tsx or standalone 404 routes.",
+    docs: "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code.",
+  },
+  "not-found-hyperspace": {
+    title: "Not Found Hyperspace",
+    description:
+      "A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-animated-beam": {
+    title: "Not Found Animated Beam",
+    description:
+      "A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-quantum-hologram": {
+    title: "Not Found Quantum Hologram",
+    description:
+      "A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-kinetic-wireframe": {
+    title: "Not Found Kinetic Wireframe",
+    description:
+      "A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-aurora-glass": {
+    title: "Not Found Aurora Glass",
+    description:
+      "A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+  },
+  "not-found-component-wall": {
+    title: "Not Found Component Wall",
+    description:
+      "A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types.",
+  },
+  "ui-not-found-types": {
+    description:
+      "The ShortcutItem and NotFoundAction types and the shared props used by the six not-found items.",
+    categories: ["marketing", "feedback"],
+    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundBaseProps, NotFoundShortcutProps and NotFoundWallProps. Not used on its own.",
   },
   error: {
     title: "Error",
     description:
-      "A responsive, animated Cyberpunk Diagnostic Terminal Error Website Section with full Light and Dark mode adaptive styling, diagnostic monitors, and live stacktrace inspection.",
+      "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named export: ErrorSection (also default export) and ErrorSectionProps. Designed to serve as a full-page 500, 404, or runtime error boundary with light & dark theme support, one-click incident copying, and reboot action triggers.",
+    docs: "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code.",
+  },
+  "error-terminal": {
+    title: "Error Terminal",
+    description:
+      "A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library.",
+  },
+  "error-modern-radar": {
+    title: "Error Modern Radar",
+    description:
+      "A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-service-pipeline": {
+    title: "Error Service Pipeline",
+    description:
+      "A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-quantum-glitch": {
+    title: "Error Quantum Glitch",
+    description:
+      "A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+  },
+  "error-prismatic-glass": {
+    title: "Error Prismatic Glass",
+    description:
+      "A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
+    categories: ["marketing", "layout", "feedback"],
+    docs: "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+  },
+  "ui-error-kit": {
+    description:
+      "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+    categories: ["marketing", "feedback"],
+    docs: "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
   },
   "secure-envelope": {
     description:
-      "An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
+      "Deprecated all-in-one wrapper for the envelope designs. Install voucher-envelope, folder-envelope, smart-card-envelope, train-ticket-envelope or boarding-pass-envelope, or build your own on envelope.",
     categories: ["data-display", "marketing", "actions"],
-    docs: "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated.",
+    docs: "Default and named export: SecureEnvelope (also ConfidentialFolder), which maps `cardDesign` and `data` onto the matching design. It re-exports Envelope and its parts, the five designs, their seal art, aliases and prop types, and therefore installs all of them. Import the per-design files in new code.",
+  },
+  envelope: {
+    title: "Envelope",
+    description:
+      "A tinted sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Compose it from sleeve, card and face parts to reveal a ticket, pass, dossier or invitation.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named exports: Envelope, useEnvelope, the parts EnvelopeSleeve, EnvelopeCard, EnvelopeFront, EnvelopeBack, EnvelopeBadge, EnvelopeEmblem, EnvelopeTitle, EnvelopeBarcode, EnvelopeLabel, EnvelopeStat, EnvelopeStatList, EnvelopeStamp, EnvelopeBand, EnvelopePerforation, EnvelopeLiveDot, and the types. `interactionMode` is step-flip (default, three clicks) or auto-flip; `color`, `fill`, `sleeveTint`, `initialPeek` (capped at 14% of the sleeve), `hoverPeek` (30%) and `cardVariant` (adaptive | ivory) shape it. CSS transforms only; reduced motion skips the movement.",
+  },
+  "voucher-envelope": {
+    title: "Voucher Envelope",
+    description:
+      "A reward voucher in a tinted sleeve with a classified crest. One click slides the card out and flips it to its terms.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: VoucherEnvelope, VOUCHER_DEFAULTS (the sample copy) and the VoucherEnvelopeProps type. Pass fields such as `sleeveTitle`, `frontTitle`, `highlightQuote`, `metrics` ({ label, value }[]), plus any `envelope` prop. Installs envelope and ui-envelope-seal.",
+  },
+  "folder-envelope": {
+    title: "Folder Envelope",
+    description:
+      "A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: FolderEnvelope, FOLDER_DEFAULTS and the FolderEnvelopeProps type. Pass fields such as `idNumber`, `tagline`, `stampBadge`, `dossierNumber`, `metrics`; `color` paints sleeve and card in one colour. Installs envelope and ui-envelope-seal.",
+  },
+  "smart-card-envelope": {
+    title: "Smart Card Envelope",
+    description:
+      "A biometric identity card in a key-vault sleeve, with a chip, an NFC glyph and a clearance badge. Three clicks: open, flip to the signature side, close.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: SmartCardEnvelope, SMART_CARD_DEFAULTS, the circuit, chip and NFC art (CyberNexusSeal, SmartChipGlyph, NfcContactlessGlyph, CyberCircuitWatermark) and the SmartCardEnvelopeProps type. Pass fields such as `holderName`, `roleTitle`, `authLevel`, `securityKey`, `hashSignature`. Installs envelope.",
+  },
+  "train-ticket-envelope": {
+    title: "Train Ticket Envelope",
+    description:
+      "A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: TrainTicketEnvelope, TRAIN_TICKET_DEFAULTS, the Hyperbolt art (HyperboltTrainLogo, TrainWatermark, HyperboltSleeveSeal) and the TrainTicketEnvelopeProps type. Pass fields such as `passengerName`, `routeText` (split at the dash or arrow), `departureTime`, `seatNumber`, `trainNumber`. Installs envelope.",
+  },
+  "boarding-pass-envelope": {
+    title: "Boarding Pass Envelope",
+    description:
+      "An airline boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named and default export: BoardingPassEnvelope, BOARDING_PASS_DEFAULTS, the aviation art (AviationRadarSeal, FlightWingsLogo, AirplaneWatermark) and the BoardingPassEnvelopeProps type. Pass fields such as `passengerName`, `flightRoute` (split into two airport codes) or `origin` and `destination`, `flightNumber`, `gate`, `seatNumber`. Installs envelope.",
+  },
+  "ui-envelope-seal": {
+    description:
+      "The classified security crest drawn by the voucher and folder envelope items.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: ClassifiedSeal and OrbitalSpirograph (the same drawing under its old name). Not used on its own.",
   },
   "scroll-split-cards": {
     description:
@@ -183,7 +321,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
     categories: ["marketing", "layout"],
-    docs: "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside.",
+    docs: "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside. The two-column layout is its own item, faq-two-column; `variant=\"two-column\"` still forwards to it (deprecated, one release), as do the TwoColumnFAQSection and DEFAULT_SUPPORT_TEAM re-exports.",
+  },
+  "faq-two-column": {
+    description:
+      "A two-column FAQ section: a sticky headline and support-team contact card on the left, an expandable question list on the right. Use it for help and support pages with many questions.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: TwoColumnFAQSection (also default), DEFAULT_SUPPORT_TEAM and the TwoColumnFAQItem type; sample data TWO_COLUMN_FAQ_ITEMS lives in faq-two-column-data.ts, which installs alongside. Items are text only ({ id, question, answer, category? }). `supportTeam` ({ name, src }[]) and `supportEmail` fill the contact card; pass an empty `supportTeam` to hide it. `defaultActiveId` sets the open question. No variants: it uses theme tokens.",
   },
   "animated-faq": {
     description:
@@ -199,9 +343,27 @@ export const META: Record<string, ItemMeta> = {
   },
   "card-stack": {
     description:
-      "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective.",
+      "A layered deck of cards featuring fluid drag-to-discard gestures, button-driven directional slide animations, and realistic depth perspective. For a looping three-card fan, use card-fan.",
     categories: ["data-display", "marketing", "actions"],
-    docs: "Named export: CardStack (also default). Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation.",
+    docs: "Named export: CardStack (also default) and the CardStackItem and CardStackProps types. Accepts items, visibleCards, swipeToDismiss, canDismissLastCard, loop, showHeader, and showNavigation. `layout=\"fan\"` (with `autoPlay` and `autoPlayInterval`) still works but is deprecated: it renders CardFan, which installs with this item. Installs ui-card-stack-kit.",
+  },
+  "card-fan": {
+    description:
+      "Three cards at once, the front one large between two smaller tilted ones. It loops forever, moves on by itself and pauses on hover and focus.",
+    categories: ["data-display", "marketing", "actions"],
+    docs: "Named export: CardFan (also default) and the CardFanProps type; CardStackItem is re-exported. Accepts items, title, defaultIndex, onCardChange, renderCard, cardClassName, showHeader, showNavigation, autoPlay (true) and autoPlayInterval (3200 ms). Click a side card or use the arrows to move; it has no swipe or dismiss props. Installs ui-card-stack-kit.",
+  },
+  "ui-card-stack-base": {
+    description:
+      "The card item type, card surface, round button, edge mask and intro timing shared by the card stack and card fan items, in both builds. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Not used on its own. Named exports: CardStackItem, CardLayout, ROUND_BUTTON, CARD_SURFACE, EDGE_MASK, INTRO_STAGGER and INTRO_COPY_DELAY.",
+  },
+  "ui-card-stack-kit": {
+    description:
+      "The GSAP card engine behind the card stack and card fan items: poses, the card with its drag, the deck that keeps leaving cards mounted, the counter and the done panel. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the GSAP card-stack and card-fan items import it. Named exports: CardDeck, Counter, DonePanel, reveal, stopReveal and the DeckEntry type.",
   },
   wallet: {
     description:
@@ -258,23 +420,119 @@ export const META: Record<string, ItemMeta> = {
   // ---- Curated in Phase 3. Verified against source. ----
   "action-buttons": {
     description:
-      "GSAP-powered interactive action buttons: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton (Star & Upvote), FollowButton, SplitButton, AddToCart, PaymentButton, and InteractiveButton.",
+      "The old all-in-one action buttons item, kept so existing installs keep working. It re-exports the ten buttons and installs all of them. For a new project install one button by name instead.",
     categories: ["actions", "forms"],
-    docs: "Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton.",
+    docs: "Deprecated wrapper. Named exports: AsyncButton, WaitlistButton, HoldToConfirm, SlideToConfirm, StarButton, FollowButton, SplitButton, AddToCart, PaymentButton, InteractiveButton, and their props types. Each lives in its own item (async-button, waitlist-button, hold-to-confirm, slide-to-confirm, star-button, follow-button, split-button, add-to-cart-button, payment-button, interactive-button), which installs with it.",
+  },
+  "async-button": {
+    description:
+      "A button that runs an async action: a spinner after a short delay, then a checkmark, then back. Use it for save, submit and refresh buttons.",
+    categories: ["actions", "forms"],
+    docs: "Named export: AsyncButton and the AsyncButtonProps type. `action` is `() => Promise<void>` and runs on click; `loadingDelay` (200 ms) holds the spinner back so fast actions skip it; `successDuration` (1500 ms) is how long the checkmark stays. Children are the idle label. Other button attributes pass through. Installs ui-action-button-kit.",
+  },
+  "waitlist-button": {
+    description:
+      "A button that expands into an inline email form and rolls the returned queue position in an odometer. Use it to join a waitlist without a modal.",
+    categories: ["actions", "forms"],
+    docs: "Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit.",
+  },
+  "hold-to-confirm": {
+    description:
+      "A press-and-hold button with a hinged trash lid and a linear fill. Use it to confirm a destructive action such as delete.",
+    categories: ["actions", "forms"],
+    docs: "Named export: HoldToConfirm and the HoldToConfirmProps type. `action` runs once the hold completes; `holdDuration` is the hold time in ms (1200); an early release shows `hintLabel`. `label`, `pendingLabel`, `doneLabel` and `errorLabel` set the copy. It stays on the done state until `resetAfter` (ms) is set. Installs ui-action-button-kit.",
+  },
+  "star-button": {
+    description:
+      "A split counter button with a spring star or upvote icon and an odometer count. Use it for stars, likes and upvotes, including a live GitHub star count.",
+    categories: ["actions", "forms"],
+    docs: "Named export: StarButton and the StarButtonProps type. `icon` is star | upvote; `count` seeds the odometer; `repo` (owner/name) fetches the live GitHub star count and turns the button into a link, `href` overrides the link. `pressed`, `defaultPressed` and `onPressedChange` control the pressed state. Installs ui-action-button-kit.",
+  },
+  "follow-button": {
+    description:
+      "A follow button whose icon morphs between follow and following, with an unfollow label on hover. Use it on profile cards and people lists.",
+    categories: ["actions", "forms"],
+    docs: "Named export: FollowButton and the FollowButtonProps type. `following`, `defaultFollowing` and `onFollowingChange` control the state (the handler may return a promise); `name` feeds the accessible label; `followLabel`, `followingLabel` and `unfollowLabel` set the copy. Installs ui-action-button-kit.",
+  },
+  "split-button": {
+    description:
+      "A primary action button joined to an animated menu of modes, such as deploy targets. Use it when one action has a few variants.",
+    categories: ["actions", "forms"],
+    docs: "Named exports: SplitButton and the SplitButtonProps and SplitOption types. `options` are { value, label, description?, icon? }; `defaultValue` picks the first mode; `onAction(value)` runs the chosen option and may return a promise, which shows the running and done icons. `menuLabel` labels the menu trigger. Installs ui-action-button-kit.",
+  },
+  "add-to-cart-button": {
+    description:
+      "An add-to-cart button that drops a parcel into a basket and becomes a rolling quantity stepper. Use it on product cards and listings.",
+    categories: ["commerce", "actions"],
+    docs: "Named export: AddToCart and the AddToCartProps type (the item is add-to-cart-button, the export keeps the name AddToCart). `price` and `label` set the copy; `quantity`, `defaultQuantity` and `onQuantityChange` control the count (the handler may return a promise); `max` caps the stepper. Installs ui-action-button-kit.",
+  },
+  "payment-button": {
+    description:
+      "A checkout button that moves from idle through processing to paid, and shakes into a failed state on error. Use it for pay and purchase actions.",
+    categories: ["commerce", "actions"],
+    docs: "Named export: PaymentButton and the PaymentButtonProps type. `amount` and `label` set the idle text; `action` runs the payment and a rejected promise shows the failed state for `failedDuration` ms. `processingLabel`, `paidLabel` and `failedLabel` set the copy. It stays on paid until `resetAfter` (ms) is set. Installs ui-action-button-kit.",
+  },
+  "interactive-button": {
+    description:
+      "A download-style button with a live progress sweep or an indeterminate creep. Use it for downloads, exports and uploads that can report progress.",
+    categories: ["actions", "forms"],
+    docs: "Named export: InteractiveButton and the InteractiveButtonProps type. `action(progress)` runs on click; call `progress(0 to 1)` for a live percentage, or never call it for an indeterminate sweep. Children are the idle label; `loadingLabel`, `successLabel` and `successDuration` (1600 ms) set the rest. Installs ui-action-button-kit.",
+  },
+  "slide-to-confirm": {
+    description:
+      "A draggable slide-to-confirm track with an ink sweep, a spring return and pending, done and error labels. Use it for risky actions such as deploy.",
+    categories: ["actions", "forms"],
+    docs: "Named export: SlideToConfirm and the SlideToConfirmProps type. `action` runs when the thumb passes `threshold` (0.9 of the track); a rejected promise shows `errorLabel`. `label`, `pendingLabel` and `doneLabel` set the copy. It stays on done until `resetAfter` (ms) is set. Keyboard and `disabled` are supported. Installs ui-action-button-kit.",
+  },
+  "ui-action-button-kit": {
+    description:
+      "The shared GSAP helpers behind the action button items: reduced-motion hook, presence swap, pop-in, slide slot, glide and tween helpers. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own: the GSAP action button items import it. Named exports include Presence, PopIn, SlideSlot, slideSwap, blurSwap, usePrefersReducedMotion, useGlide, useInViewOnce, shake, tweenTo, transition, gEase, paymentSlotClass and swapSlotClass.",
   },
   button: {
     usageDependencies: ["icons"],
     description:
       "A button with variants, sizes, loading state, and a click ripple effect. Reach for it as the default action element anywhere in an interface.",
     categories: ["actions", "forms"],
-    docs: "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed.",
+    docs: "Default export. `variant` picks a surface (default | destructive | outline | secondary | ghost | link, plus the pricing, auth, glass, scenic and ribbon surfaces) or one of the animated looks; `size` is default | sm | lg; `loading` shows a spinner and disables it. The slide-*, icon and border variants, and `shards-control`, are deprecated here: they render through slide-button, icon-button, animated-border-button and shards-control, which install with it. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed.",
+  },
+  "shards-control": {
+    description:
+      "A white, shadowed control tile for parameter panels: a colour picker, a select, a slider or a toggle, each with an optional sparkle, orbit, beacon or shimmer effect when it lands. Use it for settings and configurator panels.",
+    categories: ["actions", "forms"],
+    docs: "Named and default export: ShardsControl and the ShardsControlProps, ShardsEffect and ShardsEffectMode types. `controlType` is color | select | slider | toggle (select by default); `label` names the tile; `value` and `options` feed the select, `min`, `max` and `step` the slider, `checked` and `onCheckedChange` the toggle, `colorHex` and `onColorChange` the colour picker; `onValueChange` reports a select or slider change. `effect` is none | sparkle | orbit | beacon | shimmer, `effectMode` is once | continuous and `effectActive` says when a continuous effect runs. `color` sets the accent. Continuous effects stand still under reduced motion.",
+  },
+  "ui-button-kit": {
+    description:
+      "The spinner, size classes, base pill classes and click-ripple hook shared by the button, slide-button and the other animated button items. Installs with them; you rarely add it yourself.",
+    categories: ["actions"],
+    docs: "Not used on its own. Exports Loader2, ButtonSize, RIPPLE_COLOR, BASE_PLAIN, BASE_CLIPPED, BASE_WIPE, buttonSizeClasses and useButtonRipples. The ripple keyframes are injected into document.head once, on mount.",
+  },
+  "icon-button": {
+    description:
+      "A pill button whose icon moves on hover: it grows to fill the button from its centre, rotates, bounces or spins. Use it for actions where the icon carries the meaning.",
+    categories: ["actions"],
+    docs: "Named and default export: IconButton and the IconButtonProps and IconButtonEffect types. `effect` is expand | rotate | bounce | spin (expand by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are the icon slots, and the icon is what moves. `color` sets the accent. Other button attributes pass through. Installs ui-button-kit.",
+  },
+  "animated-border-button": {
+    description:
+      "A pill button with an animated border: a spinning conic beam, a travelling beam, a chasing light, a laser line, an expanding ring or a radar ping. Use it for the one call to action that should draw the eye.",
+    categories: ["actions"],
+    docs: "Named and default export: AnimatedBorderButton and the AnimatedBorderButtonProps and AnimatedBorderButtonEffect types. `effect` is spin-border | border-beam | border-chase | laser-border | border-expand | radar-ping (spin-border by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. Other button attributes pass through. Installs ui-button-kit.",
+  },
+  "slide-button": {
+    description:
+      "A pill button that slides something on hover: the icon, a background wipe from the left, top, bottom or right, or the label rolling up, down or in springy letters. Use it for calls to action that should move when pointed at.",
+    categories: ["actions"],
+    docs: "Named and default export: SlideButton and the SlideButtonProps and SlideButtonEffect types. `effect` is icon | icon-loop | bg | bg-top | bg-bottom | bg-right | text | text-down | text-bounce (icon by default). `size` is default | sm | lg; `loading` shows a spinner and disables it; `iconLeft` and `iconRight` are icon slots; `color` sets the accent. `text-bounce` splits string children into letters. Other button attributes pass through. `icon-loop` moves without hover and holds still under reduced motion. Installs ui-button-kit.",
   },
   card: {
     usageDependencies: ["product-card"],
     description:
       "A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
     categories: ["layout"],
-    docs: "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, ProjectCard (also ShowcaseCard). Compose primitives or use ProjectCard for rich two-column showcases.",
+    docs: "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter and the CardProps type; the code is in the ui-card-parts item, which installs alongside, and this file re-exports it. Deprecated: ProjectCard (also ShowcaseCard) and ProductCard are still re-exported for one release, so this item installs project-card and product-card too; import them from their own files in new code.",
   },
   tooltip: {
     description:
@@ -293,7 +551,19 @@ export const META: Record<string, ItemMeta> = {
       "Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
     categories: ["navigation", "marketing"],
     usageDependencies: ["dialog"],
-    docs: "Named exports: SocialLinks, SocialLinkList, SocialSharePopover, SocialShareFan, SocialCopyField (plus the SocialLink and SocialNetwork types). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. SocialSharePopover: `layout` list | row, `align`, `note`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+    docs: "Named exports: SocialLinks, SocialLinkList (plus the SocialLink and SocialNetwork types); SocialSharePopover, SocialShareFan and SocialCopyField are re-exported from social-share for one release (import them from SocialShareBlock in new code). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+  },
+  "social-share": {
+    description:
+      "Share buttons for a link: a bubble with a tail above any trigger (a list of apps or a row of icons), a round button that fans its links along an arc, and a read-only link field with a copy button. Use them on articles, photos, documents and videos.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: SocialSharePopover, SocialShareFan, SocialCopyField. `links` is { network, href, label?, handle? }[] (put the share-intent URL in `href`); `tone` is brand (default) | mono. SocialSharePopover: `layout` list | row, `align`, `note`, `defaultOpen`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false. Brand marks are inline SVG, so no icon package is needed. For a share dialog, compose SocialCopyField with SocialLinks from social-links inside a Dialog.",
+  },
+  "ui-social-links-base": {
+    description:
+      "The inline brand marks, the network list, the link types and the class tables shared by the social links and social share items. Installs with them; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: social-links and social-share import it. Exports the NETWORKS map, the SocialLink, SocialNetwork, SocialTone and LinkBehaviour types, and the class tables and helpers (BRAND, markColor, linkProps, keyOf).",
   },
   progress: {
     description:
@@ -319,6 +589,18 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "commerce"],
     docs: "Supports variant=('standard' | 'compact' | 'horizontal'), title, price, colors, badge, rating, onAddToCart, onBuyNow, and onQuickView.",
   },
+  "ui-card-parts": {
+    description:
+      "The Card surface and its parts (header, title, description, content, footer), plus the surface tokens that card-based items share.",
+    categories: ["layout"],
+    docs: "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardProps and the class tokens SURFACE_SHADOW, WELL, WELL_HOVER, SOFT and FOCUS. `variant` is bordered (default) | default | flat; `interactive` lifts on hover; `reveal` (default true) blurs the card in once on scroll. The card item re-exports it from CardBlock.",
+  },
+  "project-card": {
+    description:
+      "A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside.",
+  },
   "date-range-picker": {
     description:
       "A soft, animated start-to-end date picker: a pill field that opens a two-month calendar with a filled range band, gliding end pills and optional quick ranges. Use it for stays, reports and time off.",
@@ -329,7 +611,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A one-time-code card with no confirm button: the last digit starts the check, a right code glides into a verified confirmation, a wrong one shakes and clears. Boxed or underlined. Use it for email or SMS verification steps.",
     categories: ["forms", "authentication"],
-    docs: "Named exports: OtpInput, OtpInputProps, OtpVariant, OtpChannel. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
+    docs: "Named exports: OtpInput, OtpInputProps, OtpCopy, OtpVariant, OtpChannel. `copy` (Partial<OtpCopy>) replaces any line of text; the defaults sit in DEFAULT_COPY at the top of the file. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
   },
   folder: {
     description:
@@ -351,9 +633,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "time-picker": {
     description:
-      "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
+      "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. A standalone time field, with its own scrolling columns.",
     categories: ["dates", "forms"],
-    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on.",
+    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. The date pickers' optional time row is a separate stepper inside `date-picker`, not this component.",
   },
   "selection-frame": {
     description:
@@ -407,6 +689,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["forms"],
     docs: "Named exports: FormWrapper, FormField, FormError, FormInput, FormTextarea, FormChoices, FormSubmit, FormProgress, FormStep, FormSuccess. Layout, styling and motion only: bring your own state, via react-hook-form or otherwise (FormInput and FormTextarea forward the ref). FormField links its label, hint and error to its single child with id and aria attributes. FormSubmit takes `isSubmitting` and `loadingLabel`. FormStep blurs its children in when its key changes.",
   },
+  "ui-date-picker-kit": {
+    description:
+      "Date maths, the blur-in motion, the sliding active pill and the soft tray styles shared by the date-picker and date-range-picker items. Installs with them; you rarely add it yourself.",
+    categories: ["dates"],
+    docs: "Named exports: SOFT, WELL, WELL_HOVER, WELL_ACTIVE, FIELD_HOVER, FOCUS, TRAY_SHADOW, PILL_SHADOW, HOVER_PILL, DATE_PICKER_CSS, date helpers (startOfDay, addDays, addMonths, isSameDay, isSameMonth, dayKey), enter, useSwapIn, useActivePill, ActivePill.",
+  },
   "date-picker": {
     description:
       "A soft, animated single-date field with a popover or inline calendar, a month and year jump with a scrolling year list and an optional time row. Use it for one-off dates such as a deadline or birth date.",
@@ -415,9 +703,15 @@ export const META: Record<string, ItemMeta> = {
   },
   calendar: {
     description:
-      "A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
+      "A calendar dashboard with Month, Week and Day views, events, notes, filters and CSV export. Reach for it when dates need to be seen in context rather than just entered.",
     categories: ["dates"],
-    docs: "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`.",
+    docs: "Named export: CalendarDashboard (default); the file also exports LiquidGlassSvgFilter and the CalendarNote, CalendarNoteSeed and CalendarEvent types. `Calendar` and `CalendarDayButton` are deprecated re-exports of `calendar-picker`, kept for one release. Variants are default | minimal | glass | liquid-glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `dialog`, plus `calendar-picker` for the deprecated re-exports. For a plain date field, use `date-picker`.",
+  },
+  "calendar-picker": {
+    description:
+      "The shadcn date grid: a react-day-picker calendar styled with theme tokens, with a month and year dropdown option. Use it inside a form, popover or card to pick a day or a range.",
+    categories: ["forms", "dates"],
+    docs: "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`.",
   },
   "cash-calendar": {
     description:
@@ -547,7 +841,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A data-driven accordion taking an array of items, with five distinct variants and an optional stack entrance that deals the items into place. Use it for FAQs and any list of collapsible sections.",
     categories: ["layout"],
-    docs: "Named export: Accordion. Pass `accordionData` as { value, title, icon?, content } — content accepts a string array or a node. `type` is single | multiple; set `collapsible` to let the last open section close. Variants: default (open row lifts out as a card) | bordered (rail on the open row) | filled (open row inverts to primary) | elevated (cards, open one on a ring) | tray (one rounded tray, open row becomes a tile, animated SVG plus/minus chip) | tray (one rounded tray, open row becomes a tile, animated plus/minus chip) | inset (pill rows, answer in an inset well) | bracket (outlined rows, corner brackets open outward) | ghost (type and hairlines); default, tray, inset and bracket animate open and close with CSS keyframes that ship inside the component. `animation=\"stack\"` piles the items and deals them out on scroll-in via the Web Animations API; skipped under reduced motion. Wraps the `ui-accordion` Radix primitive. For a single section, `collapsible` is lighter.",
+    docs: "Named exports: Accordion, plus BrandLogoAccordion, DEFAULT_BRANDS and the BrandItem and BrandLogoAccordionProps types, which it only re-exports. Pass `accordionData` as { value, title, icon?, content } — content accepts a string array or a node. `type` is single | multiple; set `collapsible` to let the last open section close. Variants: default (open row lifts out as a card) | bordered (rail on the open row) | filled (open row inverts to primary) | elevated (cards, open one on a ring) | tray (one rounded tray, open row becomes a tile, animated SVG plus/minus chip) | tray (one rounded tray, open row becomes a tile, animated plus/minus chip) | inset (pill rows, answer in an inset well) | bracket (outlined rows, corner brackets open outward) | ghost (type and hairlines); default, tray, inset and bracket animate open and close with CSS keyframes that ship inside the component. `animation=\"stack\"` piles the items and deals them out on scroll-in via the Web Animations API; skipped under reduced motion. Wraps the `ui-accordion` Radix primitive. For a single section, `collapsible` is lighter. variant=\"brand-reveal\" is deprecated: it forwards to the brand-logo-accordion item (so this item installs it too); use BrandLogoAccordion from its own file in new code.",
+  },
+  "brand-logo-accordion": {
+    description:
+      "A horizontal brand logo reveal: hover or focus a logo and it opens into its caption and link, with optional autoplay. Use it to show clients or partners as a feature.",
+    categories: ["layout", "marketing"],
+    docs: "Named exports: BrandLogoAccordion, DEFAULT_BRANDS and the BrandItem and BrandLogoAccordionProps types. Pass `brands` ({ id, name, caption, index?, logo?, link?, linkText? }[]; `logo` is a node or the name of a built-in mark, and DEFAULT_BRANDS is the sample set). `title`, `defaultActiveId`, `height`, `autoplay`, `autoplayInterval` (ms), `pauseOnHover` and `onBrandChange` are optional. No animation library.",
   },
   "breadcrumb-flow": {
     description:
@@ -565,7 +865,19 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
     categories: ["navigation"],
-    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
+    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and, deprecated, the split flyout parts re-exported from navigation-menu-split (import them from NavigationMenuSplit in new code). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
+  },
+  "navigation-menu-split": {
+    description:
+      "A split flyout for the navigation menu: rows on the left swap a gray well on the right, and on phones each row expands in place. Goes inside a NavigationMenuContent.",
+    categories: ["navigation"],
+    docs: "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it.",
+  },
+  "ui-navigation-menu-base": {
+    description:
+      "The class strings, arrival motion, context and helpers shared by the navigation menu and its split flyout. Installs with them; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: navigation-menu and navigation-menu-split import it. Exports the styles table, the arrival motion constants, NavContext and useNav, and the visible and mergeRefs helpers.",
   },
   menubar: {
     description:
@@ -577,7 +889,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside.",
+    docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release).",
+  },
+  "sidebar-curved-wave": {
+    description:
+      "A slim icon rail with an S-curve wave at both ends, an elevated active tile, badges and tooltip labels. Use it as compact app navigation beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside.",
   },
   navbar: {
     description:
@@ -587,9 +905,36 @@ export const META: Record<string, ItemMeta> = {
   },
   "command-palette": {
     description:
-      "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
+      "Deprecated all-in-one wrapper for the three command palettes. Install command-palette-linear, command-palette-nested or command-palette-ai instead.",
     categories: ["navigation", "actions"],
-    docs: "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses.",
+    docs: "Default and named export: CommandPalette, which renders the matching palette from `variant` (linear | nested | ai). It also re-exports CommandPaletteLinear, CommandPaletteNested, CommandPaletteAi, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE and the types, and therefore installs all three. Import the per-palette files in new code.",
+  },
+  "command-palette-linear": {
+    title: "Command Palette Linear",
+    description:
+      "An always-open command palette with instant search, grouped commands and shortcut keycaps. It sits in your layout like a card, with no trigger or overlay.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts.",
+  },
+  "command-palette-nested": {
+    title: "Command Palette Nested",
+    description:
+      "An always-open command palette for one record, with drill-down Status, Assignee, Priority and Project sub-menus. Backspace or the back button returns.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts.",
+  },
+  "command-palette-ai": {
+    title: "Command Palette AI",
+    description:
+      "An always-open Ask AI palette: suggested questions, a skeleton, then a streamed answer with citations and sources. Answers come from a built-in knowledge base, not a model.",
+    categories: ["navigation", "actions"],
+    docs: "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
+  },
+  "ui-command-palette-parts": {
+    description:
+      "The tray shell, result list, search field, key hints and look constants shared by the three command palette items.",
+    categories: ["navigation", "actions"],
+    docs: "Named exports: Shell, ResultList, SearchField, Hints, KeyCap, Chip, BackButton, PALETTE_CSS, the surface constants and the CommandPaletteItemType, CommandPaletteVariant types. Not used on its own.",
   },
   "context-menu": {
     usageDependencies: ["ui-animated-icons"],
@@ -607,9 +952,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "color-picker": {
     description:
-      "A short pill that blurs open into a colour picker, in three styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents), a tone palette grid and a CSS gradient editor with draggable stops.",
+      "A short pill that blurs open into a colour picker, in two styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents) and a tone palette grid. For a CSS gradient editor, use gradient-picker.",
     categories: ["forms", "utilities"],
-    docs: "Named export: ColorPicker. `variant` is 'studio' (default), 'palette' or 'gradient'. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'), or a CSS gradient string for 'gradient'. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
+    docs: "Named export: ColorPicker. `variant` is 'studio' (default) or 'palette'; 'gradient' still works but is deprecated and renders GradientPicker from the gradient-picker item, which installs with it. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'). The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
+  },
+  "gradient-picker": {
+    description:
+      "A short pill that blurs open into a CSS gradient editor: two to four draggable stops, linear, radial or conic, an angle slider and one-click CSS copy.",
+    categories: ["forms", "utilities"],
+    docs: "Named export: GradientPicker and the GradientPickerProps type. `value` and `onChange` are a CSS gradient string such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`; `defaultValue` seeds it. `label` names the collapsed pill. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Installs ui-color-math.",
+  },
+  "ui-color-math": {
+    description:
+      "The colour model, parsing, drag sliders, motion CSS and pill shell shared by the colour-picker and gradient-picker items. Installs with them; you rarely add it yourself.",
+    categories: ["forms", "utilities"],
+    docs: "Not used on its own: the pickers import it. Named exports include the Hsva type, parseColor, formatColor, toHex, useColor, useDisclosure, Shell, Cell, ColorArea, HueSlider, TrackSlider, ColorField, Swatch and the ColorFormat, ColorPickerVariant and ColorPickerProps types.",
   },
   piano: {
     description:
@@ -703,9 +1060,45 @@ export const META: Record<string, ItemMeta> = {
   },
   chart: {
     description:
-      "A dependency-free set of animated charts: bar, line, area, pie, donut, radar and more, each with hover tooltips. Use it for dashboard visuals without pulling in a charting library.",
+      "Animated bar, line, pie, donut, donut-with-legend and stacked-bar charts over one data array, with hover tooltips and no charting library. Use it for dashboard visuals.",
     categories: ["data-display"],
-    docs: "Named exports: ChartBlock, TrafficSourcesChart, VisitorsByCountryChart, MetricsOverviewChart. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar | traffic-sources | visitors-by-country | metrics-overview | multi-area | radar). `multi-area` and `radar` take `labels` plus `series` ({ label, values[] }) instead, and radar an optional dashed `baseline`. Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Use a real charting library for analytical work.",
+    docs: "Named exports: ChartBlock and the ChartDataPoint, ChartSeries, ChartColor, ChartType and ChartBlockProps types. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar). Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Deprecated: ChartBlock still accepts `type` traffic-sources | visitors-by-country | metrics-overview | multi-area | radar and forwards to series-chart, radar-chart, metrics-overview-chart, traffic-sources-chart and visitors-by-country-chart (so this item installs them too), and re-exports TrafficSourcesChart, VisitorsByCountryChart and MetricsOverviewChart. Import those from their own files in new code.",
+  },
+  "series-chart": {
+    description:
+      "Several series stacked as areas over shared labels, with a crosshair tooltip and a legend that toggles series. Use it for traffic or orders split by channel.",
+    categories: ["data-display"],
+    docs: "Named exports: SeriesChart and the SeriesChartProps, ChartSeries and ChartColor types. Pass `labels` and `series` ({ label, values[] }, one value per label, the first series on top). `color` is the accent, `height` defaults to 240, `showGrid`, `valuePrefix`, `valueSuffix`, `title` and `caption` are optional. It draws its own card.",
+  },
+  "radar-chart": {
+    description:
+      "A radar over shared axes with one tab per series and an optional dashed baseline. Use it to compare versions or scores across several measures.",
+    categories: ["data-display"],
+    docs: "Named exports: RadarChart and the RadarChartProps, ChartSeries and ChartColor types. Pass `labels` (the axes) and `series` ({ id?, label, values[] }, one tab each, the last opens first); `baseline` is a series drawn dashed, and axes where a version falls behind it are flagged. `color`, `title` and `caption` are optional. It draws its own card.",
+  },
+  "metrics-overview-chart": {
+    description:
+      "A tabbed overview of several metrics, each as columns or a trend, with total, average and change. Use it for the headline chart of a dashboard.",
+    categories: ["data-display"],
+    docs: "Named exports: MetricsOverviewChart, defaultOverviewMetrics and the MetricTabItem, MetricTabPoint and MetricsOverviewChartProps types. Pass `metrics` ({ id, label, icon?, currency?, change?, points: { label, value }[] }), `title`, `compareCaption`, `periodLabel`, `defaultMetricId` and `color`. Icons come from the ui-animated-icons item, which installs alongside. It draws its own card.",
+  },
+  "traffic-sources-chart": {
+    description:
+      "A semicircular tick gauge of visitor channels with a ranked legend and a sign-up conversion rate. Use it to show where traffic comes from.",
+    categories: ["data-display"],
+    docs: "Named exports: TrafficSourcesChart and the TrafficSourcesChartProps type. Pass `data` ({ label, value, color? }[]; a sample set is used when omitted), `signUps` for the conversion rate, `colors`, `color`, `title` and `caption`. It draws its own card.",
+  },
+  "visitors-by-country-chart": {
+    description:
+      "A proportional barcode of visitor share with ISO country badges and a ranked list. Use it to show where visitors are.",
+    categories: ["data-display"],
+    docs: "Named exports: VisitorsByCountryChart and the VisitorsByCountryChartProps type. Pass `data` ({ label, value, code }[], `code` is the 2-letter ISO code; a sample set is used when omitted), `showCodes`, `colors`, `color`, `title` and `caption`. It draws its own card.",
+  },
+  "ui-chart-kit": {
+    description:
+      "The shared plumbing behind the chart items: colour ramps, number formats, curve and scale maths, reveal hooks, tooltip, tabs, card, share legend and the axis chart core.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the chart items import it. Named exports include Cartesian, ChartCard, SegmentedTabs, Tooltip, LegendList, makeShares, getThemeColor and the ChartDataPoint, ChartSeries and ChartColor types.",
   },
   timeline: {
     description:
@@ -789,7 +1182,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A hierarchical multi-agent orchestration tree showing live status pills, token budgets, tool integrations, and handoff trails.",
     categories: ["data-display"],
-    docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
+    docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. The live animation is data: pass `script` (an AgentScript: `initial`, `steps` of { delay, beam, update }, `approved`) from agent-graph-script.ts, which exports ENGINEERING_SCRIPT and EDITORIAL_SCRIPT; without a script the graph is static and `liveAnimation` does nothing. `variant` is deprecated and only selects one of the two scripts. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
   },
   footer: {
     description:
@@ -850,9 +1243,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "avatar-stack": {
     description:
-      "A row of overlapping faces that folds the rest into a +N disc and takes a trailing action. Use it as the social-proof cue under a headline or beside a count.",
+      "A row of overlapping faces built from an avatars array: zoom or spread on hover, a name tooltip, a +N disc for the rest and a trailing action. Use it as the social-proof cue under a headline or beside a count.",
     categories: ["data-display"],
-    docs: "Named export: AvatarStack. `avatars` are { src, alt? }; `size` sm | md | lg; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips.",
+    docs: "Named export: AvatarStack (default). `avatars` are { src, alt?, name?, designation? }; `variant` default | zoom | spread; `type` default | tooltip | tooltip-arrow; `size` sm | md | lg | xl; `max` faces before the +N disc; `ringClassName` is the gap colour; `action` renders last at face size; `spreadOnHover` fans the faces apart under the pointer; `liftOnHover` raises the hovered face above its neighbours; `showTooltip` controls hover tooltips. `variant=\"shift\"` still works and installs avatar-group too; use avatar-group directly for that style.",
+  },
+  "avatar-group": {
+    description:
+      "A composable group of overlapping faces that lift on a spring when hovered, with one tooltip that glides between them. Use it for active viewers and team rows where you place each face yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: AvatarGroup and AvatarGroupTooltipArrow; Avatar and AvatarGroupTooltip come from the avatar-stack-kit item. Place <Avatar> children inside <AvatarGroup>, each with an <img> and an optional <AvatarGroupTooltip designation>. `translate` is the lift (default -30%), `invertOverlap` keeps earlier faces on top, `showTooltip` turns the tooltip off, `transition` tunes the spring.",
+  },
+  "ui-avatar-stack-kit": {
+    description:
+      "The round Avatar and AvatarGroupTooltip parts shared by the avatar-stack and avatar-group items. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: Avatar, AvatarGroupTooltip, SIZES, ENTRANCE_CSS and the AvatarStackSize and AvatarProps types.",
   },
   "fashion-hero": {
     description:
@@ -894,9 +1299,50 @@ export const META: Record<string, ItemMeta> = {
   gallery: {
     title: "Gallery",
     description:
-      "A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "Deprecated wrapper: the five interactive galleries behind one `variant` prop. Installs all five; use orbit-gallery, circular-reel, pill-carousel, arc-carousel or video-sphere-gallery to take just one.",
     categories: ["media", "scroll", "layout"],
-    docs: "Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options.",
+    docs: "Deprecated wrapper. Named exports: Gallery (default; `variant` orbit | circular-reel | pill-carousel | arc-carousel | video-sphere, plus the old aliases), OrbitGallery (alias of Gallery), and every export of the five items (CircularReel, ThreeDPillCarousel, ArcCarouselGallery, VideoSphereGallery, the item types and DEFAULT_* data). Prefer the one-item-per-gallery installs.",
+  },
+  "orbit-gallery": {
+    title: "Orbit Gallery",
+    description:
+      "Photo cards revolving on a 3D circular ring, upright and paused on hover. Use it for a travel, nature or portfolio hero moment.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: OrbitGallery (default) and OrbitGalleryProps, DEFAULT_HIGHLIGHTS. `images` are the cards on the ring in orbit order (any count, evenly spaced); `duration` is the seconds for one revolution (36); `color` is a preset name or any CSS colour. Extra props go to the <section>. Installs ui-gallery-kit.",
+  },
+  "circular-reel": {
+    title: "Circular Reel",
+    description:
+      "A scroll-driven circular dial of segmented items that idles in a slow rotation and spins with the wheel or touch. Use it for named projects or services with a category and description.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: CircularReelSection (the dial in its section wrapper, what the docs example renders), CircularReel (the bare dial), the CircularReelItem and CircularReelProps types and DEFAULT_CIRCULAR_REEL_ITEMS. `items` are { id, name, category, description, image, href }; `idleRotationSpeed` (degrees per second), `scrollSensitivity`, `ringThickness` (10 to 60), `grayscale` and `autoPlay` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "pill-carousel": {
+    title: "Pill Carousel",
+    description:
+      "Layered pill-shaped cards in 3D that slide on their own; a click focuses one, ringed in your accent colour. Use it for a compact image carousel with a tooltip and link per card.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: PillCarouselSection (the carousel in its section wrapper, what the docs example renders), ThreeDPillCarousel (the bare carousel), the PillCarouselItem and PillCarouselProps types and DEFAULT_PILL_CAROUSEL_ITEMS. `items` are { id, image, tooltipText, link }; `autoSlide` (false changes cards only on click), `autoPlayInterval`, `cardBorderRadius`, `activeBorderWidth`, `activeBorderColor`, `transitionDuration`, `hoverScale`, `hoverBrightness` and the tooltip colours tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "arc-carousel": {
+    title: "Arc Carousel",
+    description:
+      "Cards on a curved 3D arc that drifts on its own and spins with momentum when dragged. Use it for a product, collection or project row with a title and subtitle per card.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: ArcCarouselSection (the arc in its section wrapper, what the docs example renders), ArcCarouselGallery (the bare arc), the ArcCarouselItem and ArcCarouselProps types and DEFAULT_ARC_CAROUSEL_ITEMS. `items` are { id, image, title, subtitle, link }; `curve` runs from -300 (concave) to 300 (convex), `cardSize`, `cardHeight`, `gap`, `perspective`, `autoScrollSpeed`, `autoSlide`, `dragSpeed`, `inertia` and `borderRadius` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "video-sphere-gallery": {
+    title: "Video Sphere Gallery",
+    description:
+      "Images and video clips spread over a drifting 3D sphere; far cards blur and a click opens a popup preview. Use it for a showcase that mixes photos and clips.",
+    categories: ["media", "scroll", "layout"],
+    docs: "Named exports: VideoSphereSection (the sphere in its section wrapper, what the docs example renders), VideoSphereGallery (the bare sphere), the VideoSphereItem and VideoSphereGalleryProps types and DEFAULT_VIDEO_SPHERE_ITEMS. `items` are { id, type (\"image\" | \"video\"), src, poster, title, description, link }; `radius`, `itemCount`, `autoRotateSpeed`, `itemWidth`, `itemHeight`, `blurStrength`, `unmuteOnHover`, `maxConcurrentVideos`, `enablePopup`, `popupWidth`, `popupHeight` and `onCardClick` tune it; `color` is the accent. Installs ui-gallery-kit.",
+  },
+  "ui-gallery-kit": {
+    description:
+      "The accent-colour helpers and the OrbitHighlight type shared by the five gallery items. Installs with them; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Named exports: galleryAccentStyle, reelAccentStyle, OrbitHighlight. Uses parseColor, relLuminance and ensureContrast from lib/accent.",
   },
   "bento-cascade-hero": {
     title: "Bento Cascade Hero",
@@ -995,6 +1441,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media", "commerce", "data-display"],
     docs: "Named export: ImageViewer. Accepts `variant` (5 variants: gallery, lens, carousel, mosaic, viewer), `images` (URLs or `{ src, alt }`), `defaultImage`, `enableLightbox`, `zoomLevel` and `lensShape` (circle or square) for the lens variant, `onImageChange`, `className`. The lightbox supports keyboard (Esc, arrows, + - 0), swipe, drag to pan and focus return.",
   },
+  "ui-image-stage": {
+    description:
+      "The parts of the image viewer: a zoomable and pannable photo stage, a thumbnail rail with a sliding ring, and the full-screen zoom lightbox. Installs with the image viewer item; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: image-viewer imports it. Named exports: Stage (wheel, drag, pinch and double-click zoom), Filmstrip (thumbnails with one sliding ring), Lightbox (full-screen zoom with keyboard, swipe and focus return), plus the shared surface tokens and the useIntro and useImageSwap motion hooks.",
+  },
   flowchart: {
     description:
       "A node-and-connector flow diagram with highlightable paths and GSAP transitions. Use it to explain a pipeline or decision flow.",
@@ -1072,6 +1524,24 @@ export const META: Record<string, ItemMeta> = {
     categories: ["overlays"],
     docs: "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes.",
   },
+  "ui-overlay": {
+    description:
+      "The well and focus classes, settle curve, controlled-state hook, bottom-sheet test and dismiss thresholds shared by overlay items such as the drawer. Installs with them; you rarely add it yourself.",
+    categories: ["overlays"],
+    docs: "Not used on its own: drawer imports it. Exports WELL, WELL_HOVER, FOCUS, SETTLE, SETTLE_CLASS, FOCUSABLE, DISMISS_DISTANCE, DISMISS_VELOCITY, isSheet, useControllable and useIsoLayoutEffect.",
+  },
+  "ui-pill-button": {
+    description:
+      "The rounded primary, soft or plain button used by overlay triggers and close buttons. Installs with the drawer; you rarely add it yourself.",
+    categories: ["overlays"],
+    docs: "Not used on its own: drawer imports it. Exports pillClass(variant) and the PillButtonProps type (variant is primary, soft or plain).",
+  },
+  "ui-pill-tabs": {
+    description:
+      "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
+    categories: ["navigation", "overlays"],
+    docs: "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs.",
+  },
   popover: {
     description:
       "A soft floating panel that blurs in from its trigger, with a sliding hover highlight, logo-ready rows and tabs. Use it for account menus, integration lists and small inboxes.",
@@ -1148,7 +1618,19 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An AI assistant interface with thread history sidebar, streaming-style responses and a prompt composer. Use it as the front end for an LLM feature.",
     categories: ["communication"],
-    docs: "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant).",
+    docs: "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | liquid-glass. `size=\"compact\"` has no history sidebar and opens as a hero with `heroTitle` over the prompt bar until the first message (`showSidebar={false}` does the same for any variant); `variant=\"compact\"` still works but is deprecated.",
+  },
+  "ui-ai-composer-base": {
+    description:
+      "The upload, model and effort types, surface tokens, formatBytes, the composer look context and the dictation hook shared by the AI chat items in both builds. Installs with them; you rarely add it yourself.",
+    categories: ["communication"],
+    docs: "Not used on its own. Named exports include WELL, SURFACE_SHADOW, ModelTier, PendingAttachment, ComposerEffort, Theme, ComposerLookContext, formatBytes and useVoiceInput.",
+  },
+  "ui-ai-composer-kit": {
+    description:
+      "The GSAP composer parts behind ai-chat and ai-chat-workspace: attachment chips with the rocket upload indicator, the effort slider, the Premium and Pro flourishes, the listening wave and the motion CSS. Installs with them; you rarely add it yourself.",
+    categories: ["communication"],
+    docs: "Not used on its own. Named exports include AttachmentChips, AttachmentChip, RocketProgress, EffortSlider, MaxEffortGlow, TierBadge, TIERS, ListeningWave and MOTION_CSS.",
   },
   "ai-chat-workspace": {
     title: "AI Chat Workspace",
@@ -1162,6 +1644,12 @@ export const META: Record<string, ItemMeta> = {
       "A calm, animated mail client: folders and labels, a message list with hover actions, a reader with a reply bar, search, keyboard shortcuts, undo and a compose dialog that grows out of its button.",
     categories: ["communication"],
     docs: "Named exports: Mailbox (also the default), plus MailboxMessage, MailboxLabel, MailboxAttachment, MailboxFolder, MailboxTone and MailboxProps types. Pass `initialMessages` (read once); `onChange` gets the full list after every change and `onSend` the message a compose or reply produced. No variants: it uses theme tokens and its layout follows its own container width (one pane, then list plus reader from 48rem, then the sidebar from 64rem). Compose is the Dialog block, which installs alongside it. Honours prefers-reduced-motion.",
+  },
+  "ui-rich-composer": {
+    description:
+      "A Gmail-style message box: a toolbar over an editable area (bold, italic, underline, strike, size, colour, alignment, lists, quote, link, emoji, undo) with attachments, and the sanitiser that keeps only that formatting. Installs with the mailbox; you can also use it alone for comment boxes and notes.",
+    categories: ["communication"],
+    docs: "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles.",
   },
   email: {
     description:
@@ -1182,6 +1670,12 @@ export const META: Record<string, ItemMeta> = {
       "A video hero with thumbnail and glow that plays in a modal, inline in the card, or directly on load — behind a YouTube embed or a native HTML5 video.",
     categories: ["marketing", "media"],
     docs: "Named export: VideoPlayer. `videoUrl` and `thumbnailUrl` drive it; `playbackMode` is modal | inline | direct and `source` is youtube | video (a native <video>). `aspectRatio` is 16/9 | 21/9 | 4/3 | 1/1 and `modalSize` is md | lg | xl | full. `onPlay` and `onClose` hook into analytics. In modal and inline the media only loads on click, so it stays off the initial page weight; `direct` renders it immediately and honours `autoPlay` / `muted` / `loop`.",
+  },
+  "ui-media-overlay": {
+    description:
+      "The title and subtitle laid over a video frame: at the foot before playback, at the top on hover once it has started. Installs with the video player items; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: video-player, video-player-plyr and video-player-jw import it. Named export: MediaOverlay with title, subtitle and hasPlayed.",
   },
   "audio-player": {
     title: "Audio Player",
@@ -1239,29 +1733,95 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media"],
     docs: "Named exports: JwPlayer, JW_DEMO_LIBRARY_URL, plus the JwSkinConfig and JwSkinPreset types. No npm dependency — the JW library is a licensed remote script loaded from `libraryUrl`. It defaults to JW's public documentation library, which is fine to evaluate against but must be replaced with your own `https://cdn.jwplayer.com/libraries/<PLAYER_ID>.js` before shipping; a self-hosted build also needs `licenseKey`. `skin` picks a colour preset (default | midnight | neon | sunset | minimal), `skinConfig` takes a raw JW skin object, and `skinUrl` / `skinName` point at a custom stylesheet. If the library fails to load the component falls back to a native <video> rather than a black box.",
   },
-  pricing: {
+  "pricing": {
     description:
-      "A complete pricing system with plan cards, a comparison table, an interactive plan builder and an interactive service checklist.",
+      "Deprecated: the original all-in-one pricing file. It re-exports the nine pricing items (pricing-cards, pricing-scale, pricing-dot-pattern, pricing-plans-pro, pricing-builder, pricing-table, pricing-slider, pricing-typographic, pricing-plans) so old imports keep working for one release. Install the one you use instead.",
     categories: ["commerce", "marketing"],
-    docs: "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans. The largest pricing item — variants include cards, builder, table, slider, typographic, and interactive service checklist. The tiered cards popular plan features subtle 3D tilt from tilted-card.",
+    docs: "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans, PricingScale, PricingDotPattern, PricingPlansPro and their types. Deprecated wrapper: PricingCards still forwards variant=\"dot-pattern\" | \"scale\" | \"plans-pro\" to the matching item, and every layout still accepts (and ignores) the old `variant` prop. Import from the per-design files in new code.",
+  },
+  "pricing-cards": {
+    description:
+      "Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | minimal | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
+  },
+  "pricing-builder": {
+    description:
+      "A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingBuilder and the PricingBuilderModule and PricingBuilderProps types. Pass `modules` ({ id, ... } priced add-ons), `defaultSelected`, `basePrice`, `title`, `subtitle`, `badgeText` and `buttonText`. `color` themes it and `counting` animates the total.",
+  },
+  "pricing-table": {
+    description:
+      "A feature comparison table across plans. Use it when plans differ by many features.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingTable and the TableFeature, TableSection, PricingTableData and PricingTableProps types. Pass `data` (plans plus sections of features). `color`, `counting`, `linkComponent`, `title`, `subtitle` and `badgeText` are optional.",
+  },
+  "pricing-slider": {
+    description:
+      "A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingSlider and PricingSliderProps. Props: basePrice, pricePerStep, minViews, maxViews, buttonText, title, subtitle, badgeText, color, counting and className.",
+  },
+  "pricing-typographic": {
+    description:
+      "An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingTypographic and the PricingTypographicPlan, PricingTypographicGroups, PricingTypographicPackages and PricingTypographicProps types. Pass `packages` (grouped plans). `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-plans": {
+    description:
+      "An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingPlans and the PricingServiceOption and PricingPlansProps types. Pass `services`, `defaultActiveIds`, `ctaText` and `ctaHref`, plus the brand panel copy (`brandTitle`, `brandSubtitle`, `brandDescription`, `highlightText`). `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-scale": {
+    description:
+      "Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingScale and the ScalePlanItem and PricingScaleProps types. Pass `plans` ({ monthly: ScalePlanItem[], annually: ScalePlanItem[] }), `monthlyLabel`, `annuallyLabel`, `annualDiscountText` and the footer copy and link. `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-dot-pattern": {
+    description:
+      "Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingDotPattern and the DotPatternPlanItem and PricingDotPatternProps types. Pass `plans` (DotPatternPlanItem[]), `title`, `subtitle` and `badgeText`. `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-plans-pro": {
+    description:
+      "Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingPlansPro and the PlansProItem and PricingPlansProProps types. Pass `plans`, `defaultBillingCycle`, `defaultSelectedPlanId`, `defaultUsers`, `minUsers`, `maxUsers` and `scalePriceWithUsers`; `layoutMode` is responsive | horizontal | vertical and `compact` tightens it. `onOrder` receives { plan, billingCycle, users, totalPrice }; `orderHref` sets the button link.",
+  },
+  "ui-pricing-theme": {
+    description:
+      "The shared accent colour engine behind every pricing item: it turns a `color` prop into the Tailwind classes and CSS variables for badges, gradients, glows and buttons.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: getThemeStyles and the PricingColor type. Not used on its own: the pricing-* items import it. `color` is \"primary\" (the theme token, default), indigo | rose | emerald | zinc, or a hex colour.",
+  },
+  "ui-pricing-parts": {
+    description:
+      "The shared animated price counter used by every pricing item.",
+    categories: ["commerce", "marketing"],
+    docs: "Named export: AnimatedPrice. Not used on its own: the pricing-* items import it. It counts up to `value` unless `counting` is false.",
   },
   "floating-contact-button": {
     description:
       "A floating contact launcher that opens a chat panel with quick replies or a menu of contact channels. Use it for support and sales entry points on marketing sites.",
     categories: ["communication", "marketing"],
-    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` and `launcherLabel` brand it. Messages are local: connect your own backend. Colours follow the theme's primary.",
+    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary.",
   },
   "theme-switcher": {
     description:
       "A light/dark toggle in icon, pill, dropdown, day-night or appearance-cards form, with a circular reveal that grows out of the control. Use it in a navbar or settings panel.",
     categories: ["utilities", "actions"],
-    docs: "Named export: ThemeSwitcher. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
+    docs: "Named exports: ThemeSwitcher (the dispatcher) and the five switchers it picks from, ThemeSwitcherIcon, ThemeSwitcherPill, ThemeSwitcherDropdown, ThemeSwitcherDayNight and ThemeSwitcherCards, for importing one directly. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
   },
   "design-components-folder": {
     description:
       "An animated folder that opens to fan out component preview cards. Use it on portfolio and feature pages to reveal a collection on interaction.",
     categories: ["media", "marketing"],
-    docs: "Named export: DesignComponentsFolder. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
+    docs: "Named exports: DesignComponentsFolder, DEFAULT_FOLDER_CARDS and the FolderCard and FolderCardTone types. `cards` (up to eight { id, href, title, subtitle, file, tone, preview }) replaces the shipped cards; the default links point at this site's docs, so pass your own or set `disableLinks`. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
   },
   "memories-card": {
     description:
@@ -1296,9 +1856,27 @@ export const META: Record<string, ItemMeta> = {
   },
   "animated-typography": {
     description:
-      "Headings and paragraphs that animate in with scramble, typewriter, rotating-word, blur and reveal effects. Use it for section titles that should draw the eye once.",
+      "Headings and paragraphs that animate in with one effect: scramble, colour reveal, wave, flip, spring, spotlight, split, underline, blur rise or colour wipe. Use it for section titles that should draw the eye once. Also forwards the old rotating-word and entrance values to rotating-text and text-entrance, so it installs those too.",
     categories: ["typography", "marketing"],
-    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. `char-rise`, `wave` and `spin-in` animate per letter, `blur-in-up` per word (`renderWord(word, index)` swaps what a word renders as).",
+    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. `variant` is one of ten effects (matrix-scramble, color-reveal, wavy-float, 3d-perspective-flip, elastic-spring, spotlight-reveal, split-stagger, underline-draw, blur-rise, color-wipe); blur-rise and color-wipe take rich `children` in place of `text`. `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies: CSS and timers only. Deprecated: variant=\"letter-bounce\" | \"typewriter\" | \"word-flip\" | \"blur-swap\" forwards to RotatingText and variant=\"char-rise\" | \"wave\" | \"spin-in\" | \"blur-in-up\" to TextEntrance (with words, interval, prefixPosition, index and renderWord); use the rotating-text and text-entrance items for them.",
+  },
+  "rotating-text": {
+    description:
+      "A line of text where one word is swapped for the next on a timer: letters bounce, a caret types and deletes, words flip or blur through. Use it for \"Build beautiful ...\" value propositions.",
+    categories: ["typography", "marketing"],
+    docs: "Named exports: RotatingText, RotatingTextProps, RotatingTextEffect, PrefixPosition. `effect` is letter-bounce, typewriter, word-flip or blur-swap. `words` are cycled between `titlePrefix` and `titleSuffix`, one every `interval` ms (2400; the typewriter holds a finished word 1800), or `index` shows words[index] when something else keeps time; plain strings animate letter by letter, other nodes move whole. `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes; the default for the typewriter). Also takes as, color, align, size, delay, speed, bare and play. Installs ui-typography-frame.",
+  },
+  "text-entrance": {
+    description:
+      "Text that enters once, letter by letter or word by word, from a small rise, a wave, a spin or a blur. Use it for a headline that arrives as the page loads.",
+    categories: ["typography", "marketing"],
+    docs: "Named exports: TextEntrance, TextEntranceProps, TextEntranceEffect. `effect` is char-rise (letters fade up over half a second), wave, spin-in (letters scale up while turning) or blur-in-up (words lift out of a blur). `renderWord(word, index)` swaps what a word renders as on blur-in-up while keeping its entrance. Also takes as, color, align, size, delay, speed, bare and play (false renders the text at rest). Springs are solved once into CSS linear() easings; no runtime dependencies. Installs ui-typography-frame.",
+  },
+  "ui-typography-frame": {
+    description:
+      "The tag, colour, size and screen-reader copy that the animated-typography, rotating-text and text-entrance items render into. Installs with them; you rarely add it yourself.",
+    categories: ["typography"],
+    docs: "Named exports: TypographyFrame, TypographyBaseProps, TypographyTag, TypographyColor, TypographyAlign.",
   },
   "text-animation": {
     description:
@@ -1332,9 +1910,45 @@ export const META: Record<string, ItemMeta> = {
   },
   carousel: {
     description:
-      "Five carousels in one file: a plain image slider, a hero with a thumbnail queue, a thumbnail-rail gallery, a 3D radial wheel and a fluid glass slider, chosen with the `variant` prop. Reach for it for product shots, galleries and landing-page heroes.",
+      "Deprecated: the original all-in-one carousel file. It re-exports the five slider items (image-carousel, carousel-hero, thumbnail-carousel, radial-carousel, fluid-glass-slider) and keeps the default `Carousel` with its `variant` prop working for one release. Install the one you use instead.",
     categories: ["media", "navigation"],
-    docs: "Named exports: ImageCarousel, HeroCarousel, CustomCarousel, RadialCarousel, FanCarousel, FluidGlassSlider, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass). Slide data differs by look: `images` for image, `slides` for hero and glass, `items` for thumbnails and radial. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Surfaces use a soft shadow, controls are animated icons and content blurs in as slides change.",
+    docs: "Named exports: ImageCarousel, HeroCarousel (now CarouselHero in carousel-hero), CustomCarousel (now ThumbnailCarousel in thumbnail-carousel), RadialCarousel, FanCarousel, FluidGlassSlider and their types, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass | fluid). Import the per-design files in new code.",
+  },
+  "image-carousel": {
+    description:
+      "A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: ImageCarousel and the ImageCarouselProps type. `images` is a flat array of URL strings (or Next.js StaticImageData with `imageComponent`); `autoPlay` (off by default) advances every `autoPlayInterval` ms (3000); `showArrows` and `showDots` are on by default; `rootClassName` replaces the default root classes, height included. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Shares ui/carousel-kit and ui-animated-icons, which install with it.",
+  },
+  "carousel-hero": {
+    description:
+      "A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: CarouselHero, CarouselHeroProps, CarouselHeroSlide (also exported as HeroCarousel, HeroCarouselProps and HeroSlide from the deprecated carousel item). `slides` is { img, title?, des? }[]; `autoPlay` (off by default) uses `autoPlayInterval` (3000); `rootClassName`, `textContainerClassName`, `titleClassName` and `descriptionClassName` restyle it. The image is a CSS background, so give URL strings. Not the same as hero-carousel, the photo hero with a card queue. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "thumbnail-carousel": {
+    description:
+      "One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: ThumbnailCarousel, ThumbnailCarouselProps, ThumbnailCarouselItem (also exported as CustomCarousel, CustomCarouselProps and CustomItem from the deprecated carousel item). `items` is { img, title?, des? }[] (not `images`); `imageButtonPosition` is bottom (default) | left | right; autoplay is on by default every `interval` ms (5000), `autoPlay={false}` turns it off. The main image is a CSS background, so give URL strings. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "radial-carousel": {
+    description:
+      "Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+    categories: ["media", "navigation"],
+    docs: "Named exports: RadialCarousel, FanCarousel and the RadialCarouselProps, RadialCarouselItem, FanCarouselProps and FanCarouselItem types. `items` is { title, category, rating, img, price? }[]; `stepAngle` sets the rotation between cards (default 360 / items.length); `autoPlay` (off) uses `autoPlayInterval` (3500). FanCarousel takes the same props and lays the cards in a fan. Shares ui/carousel-kit and ui-animated-icons.",
+  },
+  "fluid-glass-slider": {
+    description:
+      "A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: FluidGlassSlider, FluidGlassSliderProps, FluidGlassSlide. `slides` is { id, image, title, subtitle }[] (it has sample slides by default); `className` sizes it. Autoplay is fixed at 5000 ms and the previous and next buttons disable at the ends. CSS and the Web Animations API only; installs ui-animated-icons.",
+  },
+  "ui-carousel-kit": {
+    description:
+      "The surface constants, the sliding dot rail, the cross-fading backdrop and the active-item measuring hook shared by the image, hero, thumbnail, radial and fluid glass carousels. Installs with them; you rarely add it yourself.",
+    categories: ["media"],
+    docs: "Not used on its own: the carousel items import it. Exports SOFT, SURFACE_SHADOW, TRAY_SHADOW, RAISED_SHADOW, TRAY, FOCUS, ROUND_BUTTON, PILL_SLIDE, the ImgSrc type and srcOf, useActiveBox, DotRail and Backdrop.",
   },
   "carousel-3d": {
     description:
@@ -1364,7 +1978,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
     categories: ["media", "marketing"],
-    docs: "Named exports: CurvedCarousel, CurvedCarouselCard. `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content.",
+    docs: "Named exports: CurvedCarousel, CurvedCarouselCard. `layout` is arc-sweep (default) | infinite-marquee (`variant` is the deprecated old name). `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content.",
   },
   dock: {
     description:
@@ -1404,9 +2018,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "ribbon-drift": {
     description:
-      "A dynamic showcase component featuring dual floating infinite marquee ribbons with two variants: 3D illustration hero card with frosted promo, and criss-crossing brand logo ribbons over a warm yellow backdrop.",
+      "A hero showcase card with two angled infinite marquee ribbons, a drifting ambient gradient, central 3D artwork and a frosted promo card. Use it for sign-in side panels and launch heroes.",
     categories: ["marketing", "media", "data-display"],
-    docs: "Default export: RibbonDriftBlock. Also exports RibbonLogos, CrossRibbonLogos, RibbonDriftCard, and the RibbonDriftProps & RibbonLogosProps types. Supports variant='default' (3D illustration with frosted promo card) and variant='cross-logos' (dual counter-angled infinite brand marquee ribbons with leading brand SVGs).",
+    docs: "Default export: RibbonDriftBlock (also RibbonDriftCard) and the RibbonDriftProps and RibbonDriftColor types. Pass `ribbonsTop` and `ribbonsBottom` (string[]), `promo`, `image`, `badge`, `logo`, `brandName`, `speed` (seconds per pass, default 48) and `color`. Deprecated: variant=\"cross-logos\" forwards to RibbonLogos, which this item re-exports (with CrossRibbonLogos and the brand icons) and therefore installs too; use the ribbon-logos item for it.",
+  },
+  "ribbon-logos": {
+    description:
+      "Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient. Use it for a trusted-by strip with presence.",
+    categories: ["marketing", "media", "data-display"],
+    docs: "Named exports: RibbonLogos (also CrossRibbonLogos), eleven brand icons (GoogleBrandIcon and others), defaultRibbonLogosTop, defaultRibbonLogosBottom and the RibbonBrandItem and RibbonLogosProps types. Pass `logosTop` and `logosBottom` ({ name, logo, href? }[]), `title`, `bgColor`, `angle`, `speed` (seconds per pass, default 48), `pauseOnHover`, `color` and `rounded`. Ribbons pause on hover and stand still under prefers-reduced-motion.",
+  },
+  "ui-ribbon-kit": {
+    description:
+      "The accent colour map, corner radius helper and ribbon keyframes shared by the ribbon-drift and ribbon-logos items.",
+    categories: ["marketing", "media"],
+    docs: "Named exports: colorMap, formatRadius, ribbonKeyframes and the RibbonDriftColor type. Not used on its own.",
   },
   "brand-bridge": {
     description:
@@ -1470,9 +2096,64 @@ export const META: Record<string, ItemMeta> = {
   },
   "cursor-animation": {
     description:
-      "Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
+      "Deprecated all-in-one wrapper for the seven cursor effects. Install image-trail-cursor, label-cursor, disc-cursor, pixel-trail-cursor, name-tag-cursor, magnetic-cursor or glow-trail-cursor instead.",
     categories: ["utilities", "marketing"],
-    docs: "Named export: CursorAnimation. `variant` is image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label` tune the trail, `name` the tag, `columns` the pixel grid width. `label` reads `data-cursor-label`; `cursor` is a spring-follow dot reading `data-cursor-grow`; `magnetic` reads `data-cursor-magnet`. Custom cursors yield to elements that set their own cursor. Wrap a region rather than the page. Pointer-only — no effect on touch.",
+    docs: "Named and default export: CursorAnimation, which renders the matching effect from `variant` (image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label`, `name` and `columns` pass through). It also re-exports ImageTrailCursor, LabelCursor, DiscCursor, PixelTrailCursor, NameTagCursor, MagneticCursor and GlowTrailCursor, and therefore installs all seven. Import the per-effect files in new code.",
+  },
+  "image-trail-cursor": {
+    title: "Image Trail Cursor",
+    description:
+      "Photos blur in along the pointer's path, drift along its heading and fade away, behind a soft pointer arrow. Use it on portfolio and agency heroes.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: ImageTrailCursor and the ImageTrailCursorProps type. Pass `images` (string[], eight bundled photos by default), `distance` (px of pointer travel between photos, default 96), `label` (pill text beside the pointer, default \"Explore\", empty hides it), `children` (replaces the demo content) and `className`. GSAP moves everything; mouse and pen only, and under prefers-reduced-motion the system cursor stays.",
+  },
+  "label-cursor": {
+    title: "Label Cursor",
+    description:
+      "A soft pointer that opens into a pill naming whatever you hover. Use it for View, Play or Drag captions over cards and media.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: LabelCursor and the LabelCursorProps type. Put `data-cursor-label=\"View project\"` on any element inside it; the nearest ancestor with the attribute wins. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor.",
+  },
+  "disc-cursor": {
+    title: "Disc Cursor",
+    description:
+      "A spring-follow dot that inverts what is under it and scales up over any element marked data-cursor-grow. Use it as a custom cursor that grows over headings and links.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: DiscCursor and the DiscCursorProps type. Put `data-cursor-grow` on any element inside it. Pass `children` to replace the demo content and `className` for the root. Yields to elements that set their own cursor.",
+  },
+  "pixel-trail-cursor": {
+    title: "Pixel Trail Cursor",
+    description:
+      "Hard squares in the theme colour strike under the pointer and dissolve behind it in a blur. Use it on a playful or retro card or hero.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: PixelTrailCursor and the PixelTrailCursorProps type. Pass `columns` (squares across the frame, default 20; rows follow the height and the grid coarsens past 4200 cells), `children` and `className`.",
+  },
+  "name-tag-cursor": {
+    title: "Name Tag Cursor",
+    description:
+      "A pointer with a name tag that trails a beat behind, like a shared editor. Use it on collaboration pages.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: NameTagCursor and the NameTagCursorProps type. Pass `name` (tag text, default \"Maya\"), `children` and `className`. Installs ui-animated-icons for the demo content.",
+  },
+  "magnetic-cursor": {
+    title: "Magnetic Cursor",
+    description:
+      "A dot that opens into a frame around any element marked data-cursor-magnet and pulls that element toward the pointer. Use it on buttons and links.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: MagneticCursor and the MagneticCursorProps type. Put `data-cursor-magnet` on any element inside it; the element leans about a third of the way toward the pointer and springs back. Pass `children` and `className`.",
+  },
+  "glow-trail-cursor": {
+    title: "Glow Trail Cursor",
+    description:
+      "A tapering comet of soft dots chases the pointer, each following the one before it, and fades to nothing. Use it on dark, atmospheric heroes.",
+    categories: ["utilities", "marketing"],
+    docs: "Named and default export: GlowTrailCursor and the GlowTrailCursorProps type. Pass `children` to replace the demo content and `className` for the root.",
+  },
+  "ui-cursor-stage": {
+    description:
+      "The rounded stage, pointer watcher and arrow shared by the seven cursor items.",
+    categories: ["utilities"],
+    docs: "Named exports: CursorStage, watchPointer, Arrow, ArrowLayer, the shadow constants and the LayerProps and Point types. Not used on its own.",
   },
   "ui-fluid-glass-slider": {
     description:
@@ -1676,14 +2357,63 @@ export const META: Record<string, ItemMeta> = {
   },
   reviews: {
     description:
-      "A high-converting Review and Testimonial section with a 3D rotating background globe, smooth right-to-left marquee cards, and client rating badges.",
+      "Deprecated: the original all-in-one reviews file. It forwards ReviewsBlock's variant values to the five reviews items (reviews-marquee, reviews-stacked, reviews-logo-carousel, reviews-loom, reviews-switcher) and re-exports them, so old imports keep working for one release. Install the one you use instead.",
     categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsBlock (default), ReviewsMarquee, ReviewsStacked, ReviewsLogoCarousel, ReviewsLoom, ReviewsSwitcher and the ReviewItem, ReviewsVariant and ReviewsProps types. `variant` is up-down-vertical-marquee (default) | stacked-carousel | logo-carousel | testimonial-loom | interactive-testimonial-switcher | testimonial-switcher; both switcher values render ReviewsSwitcher. Import the per-layout files in new code.",
+  },
+  "reviews-marquee": {
+    description:
+      "Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsMarquee and the ReviewsMarqueeProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content }[]; sample reviews when omitted), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. Columns pause on hover. No animation library.",
+  },
+  "reviews-stacked": {
+    description:
+      "Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsStacked and the ReviewsStackedProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 4000) and `className`. Motion is a spring-driven CSS transform; no animation library.",
+  },
+  "reviews-logo-carousel": {
+    description:
+      "A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsLogoCarousel and the ReviewsLogoCarouselProps and ReviewItem types. Pass `reviews` (each with `company` and an optional `logo` node), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. No animation library.",
+  },
+  "reviews-loom": {
+    description:
+      "A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsLoom and the ReviewsLoomProps and ReviewItem types. Pass `reviews` (each can add `highlight`), `autoSlide` (default true), `marqueeSpeed` (default 100) and `className`. Four envelope stages play in turn and a mini envelope per review picks one. No animation library.",
+  },
+  "reviews-switcher": {
+    description:
+      "A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library.",
+  },
+  "ui-review-item": {
+    description:
+      "The review shape, its sample data, the review card and the section heading shared by the reviews items.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewItem, DEFAULT_REVIEWS, ReviewCard and ReviewsHeading. Not used on its own: the reviews-* items import it.",
+  },
+  "ui-review-swap": {
+    description:
+      "The blur swap motion shared by the stacked and logo review carousels: keyframes, easing curves and the useWaitSwap hook.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: EASE_OUT, EXPO_OUT, SWAP_KEYFRAMES, SwapMotion and useWaitSwap. Not used on its own: reviews-stacked and reviews-logo-carousel import it.",
   },
   "particle-canvas": {
     description:
-      "A high-performance text canvas component with organic repulsion physics and wordmark glow variants featuring cursor tracking and scroll-driven rising animations.",
+      "A text-to-particle canvas: your text rasterised into thousands of dots that scatter from the pointer and spring back. Use it for a hero word that reacts to the cursor or touch.",
     categories: ["media", "data-display"],
-    docs: "Named exports: ParticleCanvas, WordmarkGlowCanvas. Default export: ParticleCanvas. Variants: repel | wordmark-glow. Features 2D particle physics, cursor repulsion, scroll-timeline rising letters, and pointer-following radial glow.",
+    docs: "Named exports: ParticleCanvas (default) and the ParticleCanvasProps type. Props: content, particleSize, particleGap, speed, interactive, color (a preset name, hex or CSS colour), backgroundColor, fontSize, fontFamily and className. Rasterises the text on an offscreen canvas with a rAF physics loop. Deprecated: variant=\"wordmark-glow\" forwards to WordmarkGlowCanvas, which this item re-exports and therefore installs too; use the wordmark-glow-canvas item for it.",
+  },
+  "wordmark-glow-canvas": {
+    description:
+      "A giant bottom-anchored wordmark in the theme colour whose letters rise on scroll, with a glow inside the letters that follows the pointer. Use it along the bottom of a page or footer.",
+    categories: ["media", "data-display"],
+    docs: "Named exports: WordmarkGlowCanvas and the WordmarkGlowProps type. Props: content (default \"AlgorizeTech\"), color (a preset name, hex or CSS colour; default the theme primary), className and style. DOM text, not a canvas: the text scales to the container width between 16px and 340px, letters spring in one by one on scroll and stand still under prefers-reduced-motion.",
   },
   "split-flap": {
     title: "Split-Flap Display",
@@ -1709,9 +2439,29 @@ export const META: Record<string, ItemMeta> = {
   "designs-toolkit": {
     title: "Designs Toolkit",
     description:
-      "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines.",
+      "A pinned resource toolkit grid featuring authentic 3D pushpins, staggered cards, brand icon badges, and connected corkboard path lines. Installs both boards; use designs-toolkit-grid or roadmap-board to take just one.",
     categories: ["marketing", "data-display"],
-    docs: "Named exports: DesignsToolkitBlock (default), ToolkitItem.",
+    docs: "Deprecated wrapper. Named exports: DesignsToolkitBlock (default; `variant` grid | roadmap), ToolkitItem. Prefer designs-toolkit-grid or roadmap-board.",
+  },
+  "designs-toolkit-grid": {
+    title: "Designs Toolkit Grid",
+    description:
+      "A pinned resource corkboard: staggered cards with glossy 3D pushpins, brand badges and bold numbering, joined by dashed paths. Use it for a curated list of tools or resources.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: DesignsToolkitGrid (plus the brand logos and item sets such as DribbbleLogo and CREATIVE_TOOLKIT_ITEMS). `items` are ToolkitItem[] ({ number, title, description, icon, accentColor, pinColor, onClick }, from ui-pin-board); `showDashedLine`, `showGrid` and `showLines` toggle the decoration; `animated`, `autoStartOnView` and `animationDuration` control the card emergence.",
+  },
+  "roadmap-board": {
+    title: "Roadmap Board",
+    description:
+      "A winding roadmap of pinned cards on an alternating S-curve with notebook ruled lines and a closing partner note. Use it for steps, milestones or a process that reads as a path.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: RoadmapBoard (plus ROADMAP_TOOLKIT_ITEMS). `items` are ToolkitItem[] (from ui-pin-board), five fit the path; `footerNote` ({ avatar?, text?, highlightText? }) is the closing badge; `showDashedLine` and `showLines` toggle the path and ruled lines; `animated`, `autoStartOnView` and `animationDuration` control the sequence.",
+  },
+  "ui-pin-board": {
+    description:
+      "The ToolkitItem and FooterNote types and the reveal helpers shared by the designs-toolkit-grid and roadmap-board items. Installs with them; you rarely add it yourself.",
+    categories: ["data-display"],
+    docs: "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount.",
   },
   "solar-snapshot-hero": {
     title: "Solar Snapshot Hero",

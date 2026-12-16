@@ -14,6 +14,15 @@ export const usageChat = `"use client";
 
 import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
 
+// Replace these with your own photos: the component ships none.
+const face = (v: string, file: string) =>
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/" + v + "/" + file;
+const TEAM = [
+  face("v1790145139", "pexels-photo-1036623-1790145143487.jpg"),
+  face("v1790145142", "pexels-photo-2043590-1790145143488.jpg"),
+  face("v1790145139", "pexels-photo-1587009-1790145143488.jpg"),
+];
+
 export default function SupportWidget() {
   return (
     <div className="relative min-h-[660px] w-full overflow-hidden">
@@ -22,16 +31,33 @@ export default function SupportWidget() {
         position="bottom-right"
         containerMode="absolute"
         defaultOpen
+        avatarUrl={TEAM[0]}
+        team={TEAM}
         onSendMessage={(message) => console.log("Send to your inbox:", message)}
       />
     </div>
   );
 }`;
 
-export const usageMenu = `import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
+export const usageMenu = `import { FloatingContactButtonBlock, type ContactChannel } from "@/components/custom/blocks/FloatingContactButtonBlock";
+
+// Replace the photos and the rows with your own: the component ships none.
+const face = (v: string, file: string) =>
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/" + v + "/" + file;
+const TEAM = [
+  face("v1790145139", "pexels-photo-1036623-1790145143487.jpg"),
+  face("v1790145142", "pexels-photo-2043590-1790145143488.jpg"),
+  face("v1790145139", "pexels-photo-1587009-1790145143488.jpg"),
+];
+
+const CHANNELS: ContactChannel[] = [
+  { id: "chat", label: "Chat with us", description: "Replies in about 2 minutes", icon: "chat" },
+  { id: "mail", label: "Email support", description: "hello@acme.com", icon: "mail", href: "mailto:hello@acme.com" },
+  { id: "call", label: "Call sales", description: "Mon to Fri, 9 to 6", icon: "phone", href: "tel:+15550100" },
+  { id: "demo", label: "Book a demo", description: "A 20 minute walkthrough", icon: "calendar", href: "#" },
+];
 
 export default function ContactMenu() {
-  // Pass channels={[{ id, label, description, icon, href }]} to replace the default list.
   return (
     <div className="relative min-h-[660px] w-full overflow-hidden">
       <FloatingContactButtonBlock
@@ -39,6 +65,9 @@ export default function ContactMenu() {
         position="bottom-right"
         containerMode="absolute"
         defaultOpen
+        avatarUrl={TEAM[0]}
+        team={TEAM}
+        channels={CHANNELS}
       />
     </div>
   );
@@ -118,14 +147,14 @@ export default function ContactMenu() {
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>position</code></td><td><code><code>"bottom-right" | "bottom-left"</code></code></td><td><code>"bottom-right"</code></td><td>The corner it anchors to.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>containerMode</code></td><td><code><code>"fixed" | "absolute"</code></code></td><td><code>"fixed"</code></td><td>Anchor to the viewport or to the nearest positioned parent.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>title / subtitle</code></td><td><code>string</code></td><td>by variant</td><td>The panel heading and the line under it.</td></tr>
-      <tr><td><code>FloatingContactButtonBlock</code></td><td><code>avatarUrl</code></td><td><code>string</code></td><td>a team photo</td><td>The agent in the chat header.</td></tr>
-      <tr><td><code>FloatingContactButtonBlock</code></td><td><code>team</code></td><td><code>string[]</code></td><td>three photos</td><td>Faces on the closed launcher.</td></tr>
+      <tr><td><code>FloatingContactButtonBlock</code></td><td><code>avatarUrl</code></td><td><code>string</code></td><td>none</td><td>The agent photo in the chat header. Without it the header shows a chat icon.</td></tr>
+      <tr><td><code>FloatingContactButtonBlock</code></td><td><code>team</code></td><td><code>string[]</code></td><td>none</td><td>Up to three face photos on the closed launcher.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>launcherLabel</code></td><td><code>string</code></td><td>by variant</td><td>Text on the closed launcher.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>defaultOpen</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Start with the panel open.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>initialMessages</code></td><td><code>ChatMessage[]</code></td><td>a greeting</td><td>The thread the visitor sees first.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>suggestions</code></td><td><code>string[]</code></td><td>three quick replies</td><td>Chips under the greeting. They go away after the first message.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>autoReply</code></td><td><code>string | false</code></td><td>a thank-you</td><td>The simulated reply, or <code>false</code> for none.</td></tr>
-      <tr><td><code>FloatingContactButtonBlock</code></td><td><code>channels</code></td><td><code>ContactChannel[]</code></td><td>chat, email, call, demo</td><td>Rows of the menu variant: <code>id</code>, <code>label</code>, <code>description</code>, <code>icon</code>, <code>href</code>, <code>onSelect</code>.</td></tr>
+      <tr><td><code>FloatingContactButtonBlock</code></td><td><code>channels</code></td><td><code>ContactChannel[]</code></td><td>one chat row</td><td>Rows of the menu variant: <code>id</code>, <code>label</code>, <code>description</code>, <code>icon</code>, <code>href</code>, <code>onSelect</code>.</td></tr>
       <tr><td><code>FloatingContactButtonBlock</code></td><td><code>onSendMessage</code></td><td><code>(message: string) =&gt; void</code></td><td>-</td><td>Called with each message the visitor sends.</td></tr>
     </tbody>
   </table>

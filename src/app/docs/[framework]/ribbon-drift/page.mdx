@@ -64,7 +64,7 @@ export default function RibbonDriftCardExample() {
   );
 }`;
 
-export const usageCrossLogos = `import { RibbonLogos } from "@/components/custom/blocks/RibbonDriftBlock";
+export const usageCrossLogos = `import { RibbonLogos } from "@/components/custom/blocks/RibbonLogosBlock";
 
 export default function CrossRibbonLogosExample() {
   return (
@@ -91,27 +91,6 @@ export default function CrossRibbonLogosExample() {
   installation={<Installation name="ribbon-drift" usage="below" />}
   examples={[
     {
-      title: "Cross Ribbon Logos",
-      description: "Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient.",
-      propNotes: [
-        {
-          prop: "variant",
-          value: '"cross-logos"',
-          effect: "switches to the two intersecting brand ribbons.",
-        },
-        {
-          prop: "speed",
-          effect: "is the seconds one marquee takes to scroll (48 by default).",
-        },
-      ],
-      props: {
-        variant: "cross-logos",
-        color: "primary",
-      },
-      usage: usageCrossLogos,
-      code: extractCode("src/components/custom/blocks/RibbonDriftBlock.tsx"),
-    },
-    {
       title: "Ribbon Drift Hero Card",
       description:
         "Dual infinite marquee ribbons, central 3D character, ambient gradient drift, and frosted promo card.",
@@ -136,11 +115,41 @@ export default function CrossRibbonLogosExample() {
   ]}
 />
 
+<ExampleShowcase minHeight={400}
+  name="ribbon-drift"
+  colorControl
+  columns={1}
+  installation={<Installation name="ribbon-logos" usage="below" />}
+  examples={[
+    {
+      title: "Cross Ribbon Logos",
+      description: "Two criss-crossing marquee ribbons of brand logos over a frosted, softly drifting gradient.",
+      propNotes: [
+        {
+          lead: "Render",
+          prop: "RibbonLogos",
+          effect: "for the two intersecting brand ribbons, with `logosTop` and `logosBottom` as `{ name, logo }[]`.",
+        },
+        {
+          prop: "speed",
+          effect: "is the seconds one marquee takes to scroll (48 by default).",
+        },
+      ],
+      props: {
+        variant: "cross-logos",
+        color: "primary",
+      },
+      usage: usageCrossLogos,
+      code: extractCode("src/components/custom/blocks/RibbonLogosBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Ribbon Drift
 
 **What it is.** **Shadcn Ribbon Drift** (`RibbonDriftBlock`) is a hero showcase card pairing two angled infinite marquee ribbons with a drifting ambient gradient backdrop, central 3D artwork, and a frosted glass promo overlay.
 
-**How it is built.** `RibbonDriftBlock` supports `"default"` (split promo card and dual tilted ribbons) and `"cross-logos"` (intersecting brand logo ribbons), with configurable `speed`, `ribbonsTop`, `ribbonsBottom`, and `color` accents.
+**How it is built.** The hero card (`ribbon-drift`) has a split promo card and dual tilted ribbons, with configurable `speed`, `ribbonsTop`, `ribbonsBottom`, and `color` accents. The intersecting brand logo ribbons are their own item, `RibbonLogos` (`ribbon-logos`).
 
 **When to use it.** Use it for authentication side-panels, product launch heroes, onboarding cards, and partner ecosystem showcases.
 
@@ -160,8 +169,8 @@ export default function CrossRibbonLogosExample() {
 
 **Agent notes**
 
-- `RibbonDriftBlock` supports `variant` (`"default" | "cross-logos"`), `speed` (seconds per pass, default `48`), `ribbonsTop`, `ribbonsBottom`, and `color`.
-- Use `variant="cross-logos"` for intersecting brand logo ribbons or `variant="default"` for a frosted promo card hero.
+- Two items: ask the user which look they want, then install only that one. `RibbonDriftBlock` (`ribbon-drift`, from `@/components/custom/blocks/RibbonDriftBlock`) is the frosted promo card hero and takes `speed` (seconds per pass, default `48`), `ribbonsTop`, `ribbonsBottom`, and `color`. `RibbonLogos` (`ribbon-logos`, from `@/components/custom/blocks/RibbonLogosBlock`) is the intersecting brand logo ribbons and takes `logosTop`, `logosBottom`, `bgColor`, `speed` and `color`.
+- `variant="cross-logos"` on `RibbonDriftBlock` still works and forwards to `RibbonLogos`, but it makes `ribbon-drift` install the logos item too. Do not use it in new code.
 - Tunes glow, diamond separators, and hover accents automatically from `color`.
 
 </AgentBrief>
