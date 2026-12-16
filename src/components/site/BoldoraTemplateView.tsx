@@ -59,6 +59,45 @@ const CUSTOMER_AVATARS = [
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
 ];
 
+const OUR_SERVICES_LIST = [
+  {
+    num: "01",
+    title: "Brand Identity",
+    description: "Brands with clarity, consistency, and character.",
+    image:
+      "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    num: "02",
+    title: "UI/UX Design",
+    description:
+      "Intuitive user journeys, interactive prototypes, and scalable design systems.",
+    image:
+      "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    num: "03",
+    title: "Web Design & Development",
+    description: "High-performing websites designed for growth.",
+    image:
+      "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    num: "04",
+    title: "Motion & Visual Content",
+    description: "Visual storytelling that captures attention.",
+    image:
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    num: "05",
+    title: "Creative Direction",
+    description: "Clear visual direction that aligns design with business goals.",
+    image:
+      "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=800&q=80",
+  },
+] as const;
+
 function LeftRibbonFlowerBadge() {
   return (
     <svg
@@ -248,6 +287,7 @@ function BoldoraHeroPreview({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [customerCount, setCustomerCount] = useState(18);
   const [startedPulse, setStartedPulse] = useState(false);
+  const [activeServiceRow, setActiveServiceRow] = useState<string>("02");
 
   const selectedService =
     SERVICES.find((s) => s.id === activeService) ?? SERVICES[1];
@@ -869,6 +909,179 @@ function BoldoraHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* Our Services Accordion Section */}
+      <section
+        id="our-services"
+        className={cn(
+          "relative w-full border-t px-5 py-14 @md:px-10 @md:py-20",
+          isLight
+            ? "border-black/[0.06] bg-[#f6f5f0] text-[#09090b]"
+            : "border-white/[0.06] bg-[#0b0b0d] text-white",
+        )}
+      >
+        <div className="mx-auto max-w-[1060px] @md:px-6">
+          {/* Centered Section Header */}
+          <div className="text-center">
+            <h2
+              className={cn(
+                "text-[clamp(2.4rem,6.6cqw,4.6rem)] font-medium uppercase leading-[0.94] tracking-[-0.02em]",
+                oswald.className,
+                isLight
+                  ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#71717a] bg-clip-text text-transparent"
+                  : "bg-gradient-to-r from-[#ffffff] via-[#fef9c3] to-[#fde68a] bg-clip-text text-transparent",
+              )}
+            >
+              OUR SERVICES
+            </h2>
+            <p
+              className={cn(
+                "mt-2 text-[12px] font-medium tracking-[0.02em] @md:text-[13px]",
+                oswald.className,
+                isLight ? "text-[#b45309]" : "text-[#fef08a]",
+              )}
+            >
+              Services That Defines Brands
+            </p>
+          </div>
+
+          {/* Interactive Service Rows */}
+          <div className="mt-12 @md:mt-16">
+            {OUR_SERVICES_LIST.map((srv) => {
+              const isActive = activeServiceRow === srv.num;
+              return (
+                <div
+                  key={srv.num}
+                  onMouseEnter={() => setActiveServiceRow(srv.num)}
+                  onClick={() => setActiveServiceRow(srv.num)}
+                  className={cn(
+                    "relative cursor-pointer transition-colors duration-200",
+                    isActive
+                      ? isLight
+                        ? "z-10 border-y border-black/15 bg-black/[0.06]"
+                        : "z-10 border-y border-white/15 bg-white/[0.07]"
+                      : isLight
+                        ? "border-b border-black/[0.08] hover:bg-black/[0.025]"
+                        : "border-b border-white/[0.08] hover:bg-white/[0.025]",
+                  )}
+                >
+                  <div className="flex flex-col justify-between gap-3 px-4 py-5 @md:flex-row @md:items-center @md:px-6 @md:py-6">
+                    {/* Left: Index + Service Title */}
+                    <div className="flex items-center gap-4 @md:w-[34%] @md:gap-5">
+                      <span
+                        className={cn(
+                          "text-[11px] font-medium tabular-nums transition-colors",
+                          isActive
+                            ? isLight
+                              ? "text-black"
+                              : "text-white"
+                            : isLight
+                              ? "text-black/40"
+                              : "text-white/40",
+                        )}
+                      >
+                        {srv.num}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[15px] tracking-[-0.01em] transition-colors @md:text-[17px]",
+                          isActive
+                            ? isLight
+                              ? "font-semibold text-black"
+                              : "font-semibold text-white"
+                            : isLight
+                              ? "font-normal text-black/55"
+                              : "font-normal text-white/55",
+                        )}
+                      >
+                        {srv.title}
+                      </span>
+                    </div>
+
+                    {/* Right: Description + Arrow */}
+                    <div className="flex items-center justify-between gap-4 @md:w-[34%]">
+                      <p
+                        className={cn(
+                          "max-w-[235px] text-[11px] leading-[1.45] transition-colors",
+                          isActive
+                            ? isLight
+                              ? "text-black/85"
+                              : "text-white/90"
+                            : isLight
+                              ? "text-black/45"
+                              : "text-white/45",
+                        )}
+                      >
+                        {srv.description}
+                      </p>
+                      <ArrowRight
+                        className={cn(
+                          "size-4 shrink-0 transition-transform duration-200",
+                          isActive
+                            ? isLight
+                              ? "translate-x-0.5 text-black"
+                              : "translate-x-0.5 text-white"
+                            : isLight
+                              ? "text-black/40"
+                              : "text-white/40",
+                        )}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Center Floating Preview Card (Desktop / Tablet) */}
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { opacity: 0, scale: 0.92, y: 8 }
+                        }
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : { opacity: 0, scale: 0.94, y: 4 }
+                        }
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className={cn(
+                          "pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-[165px] w-[225px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border shadow-[0_24px_50px_rgba(0,0,0,0.65)] @xl:block @2xl:h-[195px] @2xl:w-[270px]",
+                          isLight ? "border-black/15" : "border-white/20",
+                        )}
+                      >
+                        <img
+                          src={srv.image}
+                          alt={srv.title}
+                          className="h-full w-full object-cover"
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Inline Preview Card (Small Screens) */}
+                  {isActive && (
+                    <div className="px-4 pb-4 @xl:hidden">
+                      <div
+                        className={cn(
+                          "overflow-hidden rounded-xl border",
+                          isLight ? "border-black/12" : "border-white/15",
+                        )}
+                      >
+                        <img
+                          src={srv.image}
+                          alt={srv.title}
+                          className="h-[150px] w-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -955,6 +1168,14 @@ export function BoldoraTemplateView() {
             title: "About Us & Studio Showcase",
             description:
               "Condensed agency statement, 280+ projects & satisfaction metrics, geometric mark, and dual studio photography grid.",
+          },
+          {
+            id: "home",
+            number: "05",
+            path: "/#our-services",
+            title: "Our Services Accordion",
+            description:
+              "Centered OUR SERVICES header with interactive 01–04 service accordion, rounded preview media, and Get started CTA.",
           },
         ],
       }}
