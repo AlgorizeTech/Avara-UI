@@ -54,6 +54,32 @@ const SERVICES = [
   },
 ] as const;
 
+const CASE_STUDIES = [
+  {
+    tag: "Mobile App",
+    title: "Tarbid - BNPL",
+    image:
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    tag: "Landing Page",
+    title: "Osciloc - AI Productivity",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    tag: "Landing Page",
+    title: "Anarisk - SaaS Document Risk Management",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    tag: "Landing Page",
+    title: "Flowpay - Online Payment",
+    image:
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+  },
+] as const;
 const CUSTOMER_AVATARS = [
   "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
   "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
@@ -288,6 +314,7 @@ function BoldoraHeroPreview({
   const [customerCount, setCustomerCount] = useState(18);
   const [startedPulse, setStartedPulse] = useState(false);
   const [activeServiceRow, setActiveServiceRow] = useState<string>("02");
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<string | null>(null);
 
   const selectedService =
     SERVICES.find((s) => s.id === activeService) ?? SERVICES[1];
@@ -1082,6 +1109,184 @@ function BoldoraHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* Case Study Section */}
+      <section
+        id="case-study"
+        className={cn(
+          "relative w-full overflow-hidden border-t",
+          isLight
+            ? "border-black/[0.06] bg-[#f2f1ec] text-[#09090b]"
+            : "border-white/[0.06] bg-[#0a0a0c] text-white",
+        )}
+      >
+        {/* Silky Satin Header Backdrop */}
+        <div className="relative overflow-hidden px-5 pb-10 pt-14 @md:px-10 @md:pb-14 @md:pt-20">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: isLight
+                ? "radial-gradient(ellipse 80% 70% at 50% 20%, rgba(0,0,0,0.04), transparent 70%)"
+                : "radial-gradient(ellipse 90% 60% at 60% 25%, rgba(255,255,255,0.08), transparent 65%), linear-gradient(155deg, rgba(255,255,255,0.03) 0%, transparent 45%, rgba(255,255,255,0.04) 75%, transparent 100%)",
+            }}
+          />
+
+          <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-6 @2xl:grid-cols-12 @md:px-4">
+            {/* Left Label */}
+            <div className="@2xl:col-span-3">
+              <span
+                style={{ color: "var(--primary)" }}
+                className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
+              >
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{ backgroundColor: "var(--primary)" }}
+                />
+                <span>Work Showcase</span>
+              </span>
+            </div>
+
+            {/* Right: Giant CASE STUDY + That Shouts + Copy */}
+            <div className="@2xl:col-span-9">
+              <h2
+                className={cn(
+                  "text-[clamp(2.6rem,7.2cqw,5.2rem)] font-medium uppercase leading-[0.9] tracking-[-0.025em]",
+                  oswald.className,
+                )}
+              >
+                CASE STUDY
+              </h2>
+
+              <div className="mt-4 flex flex-col gap-4 @md:flex-row @md:items-start @md:gap-10">
+                <p
+                  className={cn(
+                    "shrink-0 text-[18px] font-medium leading-none @md:text-[22px]",
+                    oswald.className,
+                  )}
+                >
+                  That Shouts
+                </p>
+                <p
+                  className={cn(
+                    "max-w-[330px] text-[10.5px] leading-[1.6]",
+                    isLight ? "text-black/60" : "text-white/55",
+                  )}
+                >
+                  We combine strategy, creativity, and technology to craft bold
+                  digital products, high-converting landing pages, and brand
+                  experiences that help ambitious teams scale.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 2x2 Case Study Grid */}
+        <div className="relative z-10 mx-auto max-w-[1140px] px-5 pb-14 @md:px-14 @md:pb-20">
+          <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @md:gap-5">
+            {CASE_STUDIES.map((cs) => (
+              <article
+                key={cs.title}
+                onClick={() => setSelectedCaseStudy(cs.title)}
+                className={cn(
+                  "group relative flex flex-col justify-between overflow-hidden rounded-xl border p-3.5 transition-colors duration-200 cursor-pointer",
+                  isLight
+                    ? "border-black/10 bg-white text-[#09090b] hover:border-black/25"
+                    : "border-white/[0.08] bg-[#111114] text-white hover:border-white/20",
+                )}
+              >
+                {/* Straight Clean Image with Top-Left Tag */}
+                <div className="relative overflow-hidden rounded-lg">
+                  <span className="absolute left-3 top-3 z-10 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+                    {cs.tag}
+                  </span>
+                  <img
+                    src={cs.image}
+                    alt={cs.title}
+                    className="h-[220px] w-full object-cover @sm:h-[250px]"
+                  />
+                </div>
+
+                {/* Footer */}
+                <div className="flex items-center justify-between px-1 pb-0.5 pt-3.5">
+                  <h3
+                    className={cn(
+                      "text-[13px] font-medium",
+                      isLight ? "text-[#09090b]" : "text-white",
+                    )}
+                  >
+                    {cs.title}
+                  </h3>
+                  <ArrowRight
+                    className={cn(
+                      "size-4 transition-transform duration-200 group-hover:translate-x-1",
+                      isLight
+                        ? "text-black/65 group-hover:text-black"
+                        : "text-white/75 group-hover:text-white",
+                    )}
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        {/* Interactive Case Study Quick View Modal */}
+        <AnimatePresence>
+          {selectedCaseStudy && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 z-40 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
+              onClick={() => setSelectedCaseStudy(null)}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 10 }}
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-[360px] rounded-2xl border border-white/15 bg-[#141416] p-5 text-white shadow-2xl"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    style={{ color: "var(--primary)" }}
+                    className="text-[10.5px] font-semibold uppercase tracking-[0.06em]"
+                  >
+                    Case Study Preview
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCaseStudy(null)}
+                    aria-label="Close case study"
+                    className="rounded-md p-1 text-white/60 hover:bg-white/10 hover:text-white cursor-pointer"
+                  >
+                    <CloseIcon className="size-3.5" />
+                  </button>
+                </div>
+                <h3 className={cn("mt-2 text-[22px] font-medium", oswald.className)}>
+                  {selectedCaseStudy}
+                </h3>
+                <p className="mt-2 text-[11.5px] leading-relaxed text-white/65">
+                  Full strategy, UX architecture, high-contrast visual direction,
+                  and responsive front-end engineering delivered by Boldora.
+                </p>
+                <div className="mt-5 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCaseStudy(null)}
+                    style={{ backgroundColor: "var(--primary)" }}
+                    className="rounded-full px-4 py-1.5 text-[11px] font-semibold text-white cursor-pointer"
+                  >
+                    Close Preview
+                  </button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </section>
     </div>
   );
 }
@@ -1175,7 +1380,15 @@ export function BoldoraTemplateView() {
             path: "/#our-services",
             title: "Our Services Accordion",
             description:
-              "Centered OUR SERVICES header with interactive 01–04 service accordion, rounded preview media, and Get started CTA.",
+              "Centered OUR SERVICES header with interactive 01–05 service showcase, floating preview card, and hover transitions.",
+          },
+          {
+            id: "home",
+            number: "06",
+            path: "/#case-study",
+            title: "Case Study Showcase",
+            description:
+              "Silky satin CASE STUDY header with 2×2 project grid (Tarbid, Osciloc, Anarisk, Flowpay) and interactive case study modal.",
           },
         ],
       }}
