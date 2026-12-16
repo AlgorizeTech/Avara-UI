@@ -255,7 +255,7 @@ function BoldoraHeroPreview({
   return (
     <div
       className={cn(
-        "@container relative min-h-[540px] w-full overflow-hidden antialiased transition-colors duration-300",
+        "@container relative w-full overflow-hidden antialiased transition-colors duration-300",
         "[[data-color-mode='default']_&]:[--primary:#FF4D24]",
         isLight
           ? "bg-[#f8f7f4] text-[#09090b]"
@@ -263,6 +263,8 @@ function BoldoraHeroPreview({
         plusJakartaSans.className,
       )}
     >
+      {/* Hero Section */}
+      <section className="relative min-h-[520px] w-full overflow-hidden">
       {/* Layered Diagonal Geometric Architectural Facets */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -704,6 +706,169 @@ function BoldoraHeroPreview({
           </svg>
         </button>
       </aside>
+      </section>
+
+      {/* About Us Section */}
+      <section
+        id="about-us"
+        className={cn(
+          "relative w-full border-t px-5 py-12 @md:px-10 @md:py-16",
+          isLight
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141416] text-white",
+        )}
+      >
+        <div className="mx-auto max-w-[1220px] @md:px-8">
+          {/* Top Row: • About Us | Description + CTA | Large Display Statement */}
+          <div className="grid grid-cols-1 items-start gap-8 @2xl:grid-cols-12">
+            {/* Left Label */}
+            <div className="@2xl:col-span-2">
+              <span
+                style={{ color: "var(--primary)" }}
+                className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
+              >
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{ backgroundColor: "var(--primary)" }}
+                />
+                <span>About Us</span>
+              </span>
+            </div>
+
+            {/* Center Description + Get Started Pill */}
+            <div className="@2xl:col-span-4">
+              <p
+                className={cn(
+                  "max-w-[260px] text-[11.5px] leading-[1.65]",
+                  isLight ? "text-black/65" : "text-white/60",
+                )}
+              >
+                We combine strategy, creativity, and technology to help brands
+                grow in the modern digital landscape. Every project we take on
+                is fueled by curiosity
+              </p>
+
+              <div className="mt-5 flex items-center gap-2.5">
+                <span
+                  className={cn(
+                    "text-[11px] font-medium",
+                    isLight ? "text-black/80" : "text-white/85",
+                  )}
+                >
+                  Get started
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStartedPulse((prev) => !prev)}
+                  aria-label="Get started from about section"
+                  className={cn(
+                    "group inline-flex h-7 w-12 items-center justify-center rounded-full border transition-all duration-200 cursor-pointer",
+                    isLight
+                      ? "border-black/30 text-black hover:border-transparent hover:bg-black hover:text-white"
+                      : "border-white/35 text-white hover:border-transparent hover:bg-white hover:text-black",
+                  )}
+                >
+                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Right Condensed Headline */}
+            <div className="@2xl:col-span-6">
+              <h2
+                className={cn(
+                  "text-[26px] font-medium leading-[1.08] tracking-[-0.02em] @sm:text-[32px] @lg:text-[38px]",
+                  oswald.className,
+                )}
+              >
+                We are a forward-thinking design &amp;{" "}
+                <span
+                  className={isLight ? "text-black/40" : "text-white/45"}
+                >
+                  development
+                </span>{" "}
+                agency specializing for creating custom{" "}
+                <span
+                  className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}
+                >
+                  digital solutions
+                </span>
+              </h2>
+            </div>
+          </div>
+
+          {/* Bottom Row: Brand Mark + 3 Stats | 2 Studio Photos */}
+          <div className="mt-12 grid grid-cols-1 items-center gap-8 @md:mt-16 @2xl:grid-cols-12">
+            {/* Left: Geometric Brand Mark + Vertical Divider + Stats */}
+            <div className="flex items-center gap-6 @sm:gap-10 @2xl:col-span-4">
+              {/* Bold Geometric A-Mark */}
+              <div className="flex shrink-0 items-center justify-center">
+                <svg
+                  viewBox="0 0 80 72"
+                  className="size-16 @md:size-20"
+                  style={{ color: "var(--primary)" }}
+                  aria-hidden
+                >
+                  <path d="M36 4L6 66H24L45 20L36 4Z" fill="currentColor" />
+                  <circle cx="42" cy="48" r="8.5" fill="currentColor" />
+                  <path d="M58 42L44 66H72L58 42Z" fill="currentColor" />
+                </svg>
+              </div>
+
+              {/* Vertical Divider + 3 Stacked Metrics */}
+              <div
+                className={cn(
+                  "space-y-4 border-l pl-6 @sm:pl-8",
+                  isLight ? "border-black/10" : "border-white/10",
+                )}
+              >
+                {[
+                  { value: "280+", label: "Projects completed" },
+                  { value: "14+", label: "Years of practice" },
+                  { value: "96%", label: "Client satisfaction" },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <p
+                      className={cn(
+                        "text-[22px] font-medium leading-none tracking-[-0.02em] tabular-nums @md:text-[26px]",
+                        oswald.className,
+                      )}
+                    >
+                      {stat.value}
+                    </p>
+                    <p
+                      className={cn(
+                        "mt-1 text-[10px]",
+                        isLight ? "text-black/55" : "text-white/55",
+                      )}
+                    >
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: 2 Side-by-Side Studio Photos */}
+            <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @2xl:col-span-8">
+              <div className="group overflow-hidden rounded-sm bg-black/20">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80"
+                  alt="Creative studio workspace"
+                  className="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[235px]"
+                />
+              </div>
+              <div className="group overflow-hidden rounded-sm bg-black/20">
+                <img
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80"
+                  alt="Agency team collaboration"
+                  className="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[235px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -782,6 +947,14 @@ export function BoldoraTemplateView() {
             title: "Metrics & Service Switcher",
             description:
               "18k+ customer avatars stack, dynamic agency copy, interactive service list, and vertical social rail.",
+          },
+          {
+            id: "home",
+            number: "04",
+            path: "/#about-us",
+            title: "About Us & Studio Showcase",
+            description:
+              "Condensed agency statement, 280+ projects & satisfaction metrics, geometric mark, and dual studio photography grid.",
           },
         ],
       }}
