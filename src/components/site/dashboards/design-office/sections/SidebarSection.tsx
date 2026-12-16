@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import {
   BarChart2,
   Box,
+  Check,
   ChevronRight,
   ChevronUp,
   ChevronsUpDown,
@@ -50,6 +51,30 @@ function SidebarContent({
   onCloseMobile,
 }: SidebarSectionProps) {
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const [userStatus, setUserStatus] = useState<string>(data.user.defaultStatus ?? "online");
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!userMenuOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setUserMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setUserMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [userMenuOpen]);
+
+  const currentStatus =
+    data.user.statuses.find((s) => s.id === userStatus) ?? data.user.statuses[0];
 
   const toggleGroup = (title: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [title]: !prev[title] }));
@@ -207,7 +232,91 @@ function SidebarContent({
       </div>
 
       {/* Bottom User Profile */}
-      <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#f1f1f4] pt-3">
+      <div
+        ref={userMenuRef}
+        className="relative mt-5 flex items-center justify-between gap-2 border-t border-[#f1f1f4] pt-3"
+      >
+        <AnimatePresence>
+          {userMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 6, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 4, scale: 0.97 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="absolute bottom-full left-0 right-0 z-30 mb-2 overflow-hidden rounded-xl border border-[#ececef] bg-white p-1.5 shadow-[0_10px_30px_rgba(17,24,39,0.12)]"
+            >
+              {/* Status Switcher */}
+              <div className="px-2 py-1">
+                <p className="mb-1.5 text-[9.5px] font-semibold tracking-[0.06em] text-[#9ca3af] uppercase">
+                  {data.user.quickMenu.statusTitle}
+                </p>
+                <div className="space-y-0.5">
+                  {data.user.statuses.map((status) => {
+                    const isSelected = status.id === currentStatus.id;
+                    return (
+                      <button
+                        key={status.id}
+                        type="button"
+                        onClick={() => setUserStatus(status.id)}
+                        className={cn(
+                          "flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-[11px] transition-colors cursor-pointer",
+                          isSelected
+                            ? "bg-[#f4f4f5] font-semibold text-[#111827]"
+                            : "text-[#52525b] hover:bg-[#f7f7f9] hover:text-[#111827]",
+                        )}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span
+                            className="size-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: status.dotColor }}
+                          />
+                          <span>{status.label}</span>
+                        </span>
+                        {isSelected && <Check className="size-3 text-[#18181b]" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="my-1 border-t border-[#f1f1f4]" />
+
+              {/* Quick Navigation & Sign Out */}
+              <div className="space-y-0.5">
+                {data.user.quickMenu.items.map((item) => {
+                  const Icon = NAV_ICON_MAP[item.icon] ?? Settings;
+                  const isDanger = "danger" in item && Boolean(item.danger);
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        onSelectNav(item.id);
+                        onCloseMobile?.();
+                      }}
+                      className={cn(
+                        "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[11px] font-medium transition-colors cursor-pointer",
+                        isDanger
+                          ? "text-[#dc2626] hover:bg-[#fef2f2]"
+                          : "text-[#3f3f46] hover:bg-[#f7f7f9] hover:text-[#111827]",
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "size-3.5 shrink-0",
+                          isDanger ? "text-[#dc2626]" : "text-[#71717a]",
+                        )}
+                      />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <div className="flex min-w-0 items-center gap-2.5">
           <img
             src={data.user.avatar}
@@ -219,12 +328,26 @@ function SidebarContent({
               {data.user.name}
             </p>
             <p className="mt-0.5 flex items-center gap-1 truncate text-[10px] text-[#71717a]">
-              <span className="size-1.5 shrink-0 rounded-full bg-[#10b981]" />
+              <span
+                className="size-1.5 shrink-0 rounded-full transition-colors"
+                style={{ backgroundColor: currentStatus.dotColor }}
+              />
               <span className="truncate">{data.user.email}</span>
             </p>
           </div>
         </div>
-        <MoreHorizontal className="size-3.5 shrink-0 text-[#71717a]" />
+        <button
+          type="button"
+          onClick={() => setUserMenuOpen((prev) => !prev)}
+          aria-label="Open user quick menu"
+          aria-expanded={userMenuOpen}
+          className={cn(
+            "rounded-md p-1 text-[#71717a] transition-colors hover:bg-[#f4f4f5] hover:text-[#111827] cursor-pointer",
+            userMenuOpen && "bg-[#f4f4f5] text-[#111827]",
+          )}
+        >
+          <MoreHorizontal className="size-3.5 shrink-0" />
+        </button>
       </div>
     </div>
   );

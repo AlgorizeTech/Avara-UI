@@ -23,7 +23,21 @@
     "name": "Jhon Deo",
     "email": "jhondeo@gmail.com",
     "greetingPrefix": "Welcome Back,",
-    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
+    "defaultStatus": "online",
+    "statuses": [
+      { "id": "online", "label": "Online", "dotColor": "#10b981" },
+      { "id": "away", "label": "Away", "dotColor": "#f59e0b" },
+      { "id": "busy", "label": "Busy", "dotColor": "#ef4444" }
+    ],
+    "quickMenu": {
+      "statusTitle": "Status",
+      "items": [
+        { "id": "setting", "label": "Profile & Settings", "icon": "settings" },
+        { "id": "help", "label": "Help Center", "icon": "help-circle" },
+        { "id": "logout", "label": "Sign Out", "icon": "log-out", "danger": true }
+      ]
+    }
   },
   "navGroups": [
     {
