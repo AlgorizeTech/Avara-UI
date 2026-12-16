@@ -1,7 +1,6 @@
 "use client";
 
 import { BookAppointment } from "@/components/custom/blocks/BookAppointmentBlock";
-import { type SurfaceVariant } from "@/components/custom/blocks/GlassPanelBlock";
 import { cn } from "@/lib/utils";
 
 const DOCTOR = {
@@ -12,14 +11,15 @@ const DOCTOR = {
   photo:
     "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_687,c_limit/v1790145142/photo-1638202993928-7267aad84c31-1790145143494.jpg",
   photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
-  rating: 4.8,
-  reviews: 38,
   summary: "Careful, approachable and plain-spoken about heart care.",
   location: "Brooklyn, NY",
+  skills: ["Hypertension", "Heart failure", "Preventive care", "ECG"],
+  stats: [
+    { label: "Patients", value: 2400, compact: true },
+    { label: "Years", value: 14 },
+    { label: "Rating", value: 4.8, decimals: 1 },
+  ],
 };
-
-const BG_IMAGE =
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg";
 
 const SERVICES = [
   { name: "First consultation", description: "A full history, exam and a written plan.", duration: "45 min", price: "From $180", popular: true },
@@ -41,22 +41,18 @@ const SLOT_GROUPS = [
 
 export default function BookAppointmentDemo({
   rounded = true,
-  variant = "glass",
 }: {
   /** Round the page corners, off when it fills the viewport. */
   rounded?: boolean;
-  variant?: SurfaceVariant;
 }) {
   return (
     <BookAppointment
-      variant={variant}
-      {...(variant === "glass" ? { bgImage: BG_IMAGE } : {})}
       practitioner={DOCTOR}
       services={SERVICES}
       slotGroups={SLOT_GROUPS}
       unavailable={(d) => d.getDay() === 0}
       onBook={() => new Promise((resolve) => setTimeout(resolve, 900))}
-      className={cn("max-w-5xl", rounded && "rounded-[36px]")}
+      className={cn("max-w-6xl", rounded && "rounded-[36px]")}
     />
   );
 }

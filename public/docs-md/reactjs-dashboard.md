@@ -33,11 +33,8 @@ Switch Daily, Weekly and Monthly, open a metric tab, and hover the gauge or a le
 ```tsx
 import {
   CreditCard,
-  FilePlus2,
   FileText,
-  Globe,
   Mail,
-  PackagePlus,
   PenLine,
   UserPlus,
   UsersRound,
@@ -52,7 +49,6 @@ import {
   type DashboardPeriod,
   type DashboardPoint,
   type DashboardShare,
-  type DashboardShortcut,
   type DashboardTotal,
   type DashboardVariant,
 } from "@/components/custom/blocks/DashboardBlock";
@@ -242,7 +238,7 @@ const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
   ],
 };
 
-// The glass variant's payments table and shortcut tiles; the classic look ignores them.
+// The glass variant's payments table; the classic look ignores it.
 const PAYMENTS: DashboardPayment[] = [
   { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
   { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
@@ -250,15 +246,6 @@ const PAYMENTS: DashboardPayment[] = [
   { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
   { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
   { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-const SHORTCUTS: DashboardShortcut[] = [
-  { label: "Add a page", href: "#pages/new", icon: <FilePlus2 /> },
-  { label: "Add a package", href: "#packages/new", icon: <PackagePlus /> },
-  { label: "Users", href: "#users", icon: <UsersRound /> },
-  { label: "Messages", href: "#messages", icon: <Mail /> },
-  { label: "Visitors", href: "#visitors", icon: <Globe /> },
-  { label: "Invitations", href: "#invitations", icon: <UserPlus /> },
 ];
 
 export default function AdminDashboard({ variant = "classic", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
@@ -275,7 +262,6 @@ export default function AdminDashboard({ variant = "classic", bgImage }: { varia
       countries={COUNTRIES}
       authors={AUTHORS}
       payments={PAYMENTS}
-      shortcuts={SHORTCUTS}
       links={{
         activity: "#activity",
         traffic: "#traffic",
@@ -298,11 +284,8 @@ Milky glass panes on a soft canvas. Pick a metric tile to chart it, and switch t
 ```tsx
 import {
   CreditCard,
-  FilePlus2,
   FileText,
-  Globe,
   Mail,
-  PackagePlus,
   PenLine,
   UserPlus,
   UsersRound,
@@ -317,7 +300,6 @@ import {
   type DashboardPeriod,
   type DashboardPoint,
   type DashboardShare,
-  type DashboardShortcut,
   type DashboardTotal,
   type DashboardVariant,
 } from "@/components/custom/blocks/DashboardBlock";
@@ -507,7 +489,7 @@ const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
   ],
 };
 
-// The glass variant's payments table and shortcut tiles; the classic look ignores them.
+// The glass variant's payments table; the classic look ignores it.
 const PAYMENTS: DashboardPayment[] = [
   { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
   { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
@@ -515,15 +497,6 @@ const PAYMENTS: DashboardPayment[] = [
   { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
   { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
   { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-const SHORTCUTS: DashboardShortcut[] = [
-  { label: "Add a page", href: "#pages/new", icon: <FilePlus2 /> },
-  { label: "Add a package", href: "#packages/new", icon: <PackagePlus /> },
-  { label: "Users", href: "#users", icon: <UsersRound /> },
-  { label: "Messages", href: "#messages", icon: <Mail /> },
-  { label: "Visitors", href: "#visitors", icon: <Globe /> },
-  { label: "Invitations", href: "#invitations", icon: <UserPlus /> },
 ];
 
 export default function AdminDashboard({ variant = "glass", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
@@ -540,7 +513,6 @@ export default function AdminDashboard({ variant = "glass", bgImage }: { variant
       countries={COUNTRIES}
       authors={AUTHORS}
       payments={PAYMENTS}
-      shortcuts={SHORTCUTS}
       links={{
         activity: "#activity",
         traffic: "#traffic",
@@ -562,11 +534,8 @@ Fluid refractive glass built on SVG displacement filters, with specular highligh
 ```tsx
 import {
   CreditCard,
-  FilePlus2,
   FileText,
-  Globe,
   Mail,
-  PackagePlus,
   PenLine,
   UserPlus,
   UsersRound,
@@ -581,7 +550,6 @@ import {
   type DashboardPeriod,
   type DashboardPoint,
   type DashboardShare,
-  type DashboardShortcut,
   type DashboardTotal,
   type DashboardVariant,
 } from "@/components/custom/blocks/DashboardBlock";
@@ -771,7 +739,7 @@ const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
   ],
 };
 
-// The glass variant's payments table and shortcut tiles; the classic look ignores them.
+// The glass variant's payments table; the classic look ignores it.
 const PAYMENTS: DashboardPayment[] = [
   { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
   { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
@@ -779,15 +747,6 @@ const PAYMENTS: DashboardPayment[] = [
   { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
   { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
   { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-const SHORTCUTS: DashboardShortcut[] = [
-  { label: "Add a page", href: "#pages/new", icon: <FilePlus2 /> },
-  { label: "Add a package", href: "#packages/new", icon: <PackagePlus /> },
-  { label: "Users", href: "#users", icon: <UsersRound /> },
-  { label: "Messages", href: "#messages", icon: <Mail /> },
-  { label: "Visitors", href: "#visitors", icon: <Globe /> },
-  { label: "Invitations", href: "#invitations", icon: <UserPlus /> },
 ];
 
 export default function AdminDashboard({ variant = "liquid-glass", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
@@ -804,7 +763,6 @@ export default function AdminDashboard({ variant = "liquid-glass", bgImage }: { 
       countries={COUNTRIES}
       authors={AUTHORS}
       payments={PAYMENTS}
-      shortcuts={SHORTCUTS}
       links={{
         activity: "#activity",
         traffic: "#traffic",
@@ -898,7 +856,6 @@ All 3 options as live previews: https://avaraui.com/view/dashboard
 | `countries` | `Partial<Record<DashboardPeriod, DashboardShare[]>>` | — | Visits by country; add `code` (e.g. `"US"`) for the small badge. |
 | `authors` | `Partial<Record<DashboardPeriod, DashboardAuthor[]>>` | — | Posts per author — `{ name, posts, avatar? }`. The top five are ranked against the leader; glass shows the top eight in the activity pane's notch. |
 | `payments` | `DashboardPayment[]` | — | Glass only: the recent payments table, newest six — `{ id, amount, currency, method, status?, person?, avatar?, date }`. Leave it out to hide the pane. |
-| `shortcuts` | `DashboardShortcut[]` | `[]` | Glass only: tiles beside the activity steps — `{ label, href, icon? }`. The first takes the brand fill. |
 | `defaultPeriod` | `"day" \| "week" \| "month"` | `"month"` | The period selected on first render. |
 | `onExport` | `(period: DashboardPeriod) => void` | CSV download | Replaces the built-in CSV of the overview series for the selected period. |
 | `links` | `{ activity?, traffic?, countries?, authors?, payments? }` | `{}` | Where each panel's round open button goes. A panel without a link shows none. |

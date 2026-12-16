@@ -1,370 +1,246 @@
 ---
 title: "Shadcn Counter Section"
-description: "An animated stats section in four designs, that counts up when scrolled into view. Free shadcn/ui Counter Section for React, Next.js and Tailwind CSS."
+description: "Shadcn Counter Section. Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards."
 url: https://avaraui.com/docs/nextjs/counter-section
 ---
 
 # Shadcn Counter Section
 
-An animated stats section in four designs, that counts up when scrolled into view.
+Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards, a divider grid and two kinds of metric card.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/counter-section.json
+npx shadcn@latest add https://avaraui.com/r/counter-scrub-cards.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/counter-section
+npx shadcn@latest add @avara-ui/counter-scrub-cards
 ```
 
-## 1. Cyber HUD (Terminal & Telemetry)
+## Counter Scrub Cards: orders
 
-Developer and fintech terminal HUD with bracket corner crosshairs [+], subtle scanlines, live status LEDs, and character scramble decryption on reveal.
+Point at the curve, or focus it and use the arrow keys, to read any day.
 
-- Set `variant="cyber-hud"` to activate the cyber terminal layout. Pass custom metrics through the stats prop.
+- Pass `series` as { label, value }[] and pick the colour with tone.
 
 ```tsx
 "use client";
 
-import { CounterSection } from "@/components/custom/blocks/CounterSectionBlock";
+import { CounterScrubCards } from "@/components/custom/blocks/CounterScrubCardsBlock";
 
-// 1. Define custom telemetry stats data
+const series = (values: number[]) =>
+  values.map((value, i) => ({ label: `${String(i + 1).padStart(2, "0")} Apr, 2025`, value }));
+
+// Point at a curve (or focus it and use the arrow keys) to read any day.
 const stats = [
   {
-    value: 2.4,
-    decimals: 1,
-    prefix: "$",
-    suffix: "B",
-    label: "LIQUIDITY POOL RESERVE",
-    sublabel: "VERIFIED MULTI-SIG ON-CHAIN VAULT",
-    tag: "SEC-L3",
+    title: "Total orders", value: 1054, note: "+330 today", change: "56.4%", trend: "up" as const,
+    period: "Past 30 days", tone: "positive" as const, defaultIndex: 3,
+    series: series([12, 16, 18, 20, 24, 30, 38, 50, 66, 88, 114, 142, 170, 196, 218, 236, 250, 262, 270, 276, 281, 285, 288, 291, 293, 295, 296, 297, 298, 300]),
   },
   {
-    value: 99.999,
-    decimals: 3,
-    suffix: "%",
-    label: "CONSENSUS SYNCHRONIZATION",
-    sublabel: "ZERO DIVERGENCE EPOCH ROUNDS",
-    tag: "BFT-PASS",
-  },
-  {
-    value: 180,
-    suffix: "+",
-    label: "VALIDATOR EDGE NODES",
-    sublabel: "DISTRIBUTED GEOGRAPHIC SHARDING",
-    tag: "ACTIVE",
-  },
-  {
-    value: 4.8,
-    decimals: 1,
-    suffix: "ms",
-    label: "GLOBAL BLOCK FINALITY",
-    sublabel: "SUB-5MS DETERMINISTIC LATENCY",
-    tag: "OPTIMAL",
+    title: "Unfulfilled", value: 233, note: "18 today", change: "21.8%", trend: "up" as const,
+    period: "Past 30 days", tone: "negative" as const, defaultIndex: 19,
+    series: series([2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8, 9, 9, 10, 11, 12, 16, 22, 30, 42, 58, 76, 98, 124, 152, 180]),
   },
 ];
 
-export default function CyberHudCounter() {
+export default function OrdersCounter() {
   return (
-    <CounterSection
-      variant="cyber-hud"
-      stats={stats}
-      className="w-full"
-    />
-  );
-}
-```
-
-## 2. Minimal Slash (Agency / Studio)
-
-Clean, high-impact typographic layout with floating Swiss modular cards, giant watermark numerals, monospace uppercase /LABELS, and interactive expanding accents.
-
-- Set `variant="minimal-slash"` to activate floating Swiss cards with watermark numbers. Pass custom stats through the stats prop.
-
-```tsx
-"use client";
-
-import { CounterSection } from "@/components/custom/blocks/CounterSectionBlock";
-
-// 1. Define custom agency stats data
-const stats = [
-  {
-    value: 130,
-    prefix: "$",
-    suffix: "M",
-    label: "/REVENUE UNLOCKED",
-    sublabel: "Processed securely across global commerce partners",
-    tag: "+42% YoY",
-  },
-  {
-    value: 98,
-    suffix: "%",
-    label: "/CLIENT SATISFACTION",
-    sublabel: "Verified feedback score from over 1,200 enterprises",
-    tag: "Top 1%",
-  },
-  {
-    value: 90,
-    suffix: "+",
-    label: "/INDUSTRIES SERVED",
-    sublabel: "From fintech innovators to deep-tech logistics",
-    tag: "Global",
-  },
-  {
-    value: 4.9,
-    decimals: 1,
-    suffix: "★",
-    label: "/GLOBAL RATING",
-    sublabel: "Independent peer review score on Gartner & G2",
-    tag: "Leader",
-  },
-];
-
-export default function MinimalSlashCounter() {
-  return (
-    <CounterSection
-      variant="minimal-slash"
-      stats={stats}
-      className="w-full"
-    />
-  );
-}
-```
-
-## 3. Halftone Cinema (Architectural)
-
-Atmospheric architectural strip featuring an authentic dot-matrix halftone texture, hairline vertical column dividers, and multi-line descriptions. Adapts cleanly to light and dark modes.
-
-- Set `variant="halftone-cinema"` to activate the halftone dot-matrix strip. Pass custom stats through the stats prop.
-
-```tsx
-"use client";
-
-import { CounterSection } from "@/components/custom/blocks/CounterSectionBlock";
-
-// 1. Define custom architectural stats data
-const stats = [
-  {
-    value: 60,
-    suffix: "+",
-    label: "Years of experience",
-    sublabel: "Pioneering architectural and computational design",
-  },
-  {
-    value: 97,
-    suffix: "%",
-    label: "Client retention rate",
-    sublabel: "Long-term partnership contracts spanning multiple decades",
-  },
-  {
-    value: 100,
-    suffix: "+m",
-    label: "Sq. Ft. currently managed",
-    sublabel: "Sustainable grade-A commercial real estate and facilities",
-  },
-  {
-    value: 98,
-    suffix: "%",
-    label: "Quality audit score",
-    sublabel: "Zero non-compliance marks on international safety audits",
-  },
-];
-
-export default function HalftoneCinemaCounter() {
-  return (
-    <CounterSection
-      variant="halftone-cinema"
-      stats={stats}
-      className="w-full"
-    />
-  );
-}
-```
-
-## 4. Spotlight Gradient (Interactive Pointer)
-
-Interactive radial spotlight that tracks the cursor across modern floating cards, highlighting gradient accents, category icon badges, and micro-metric trends with zero box shadows.
-
-- Set `variant="spotlight-gradient"` to activate the cursor-tracking spotlight cards. Pass custom stats through the stats prop.
-
-```tsx
-"use client";
-
-import { CounterSection } from "@/components/custom/blocks/CounterSectionBlock";
-
-// 1. Define custom telemetry & performance stats data
-const stats = [
-  {
-    value: 850,
-    suffix: "K+",
-    label: "Daily Active Sessions",
-    sublabel: "Powering modern user experiences on web and mobile",
-    tag: "Fast",
-  },
-  {
-    value: 12,
-    suffix: "ms",
-    label: "Median Edge Latency",
-    sublabel: "Global compute routing under sub-15 millisecond target",
-    tag: "Ultra Low",
-  },
-  {
-    value: 99.9,
-    decimals: 1,
-    suffix: "%",
-    label: "Security Audit Grade",
-    sublabel: "SOC2 Type II, ISO 27001, and HIPAA compliance verified",
-    tag: "Certified",
-  },
-  {
-    value: 3.2,
-    decimals: 1,
-    suffix: "x",
-    label: "Efficiency Acceleration",
-    sublabel: "Average engineering velocity increase reported by engineering teams",
-    tag: "Productivity",
-  },
-];
-
-export default function SpotlightGradientCounter() {
-  return (
-    <CounterSection
-      variant="spotlight-gradient"
-      stats={stats}
-      className="w-full"
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        <CounterScrubCards stats={stats} />
+      </div>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Counter Section
 
-**What it is.** A stats and counter section with four designs chosen by `variant`: `cyber-hud`, `minimal-slash`, `halftone-cinema` and `spotlight-gradient`. Pass `stats` as items with `value`, `prefix`, `suffix`, `label`, `sublabel`, `tag` and `decimals`. Each design renders in both light and dark mode.
+**What it is.** Six items for the proof section of a landing page or a dashboard: `CounterSection` (growth cards), `CounterFeatureTiles`, `CounterImpactCards`, `CounterDividerGrid`, `CounterTrendCards` and `CounterScrubCards`. Each is its own item with its own data, so you install only the design you use.
 
-**How it is built.** Plain React and CSS with theme tokens, and no animation library. The count-up starts when the section is a quarter visible (an in-view check inside the block). The `cyber-hud` design scrambles characters, and `spotlight-gradient` follows the cursor.
+**How it is built.** Every figure is the [Animated Number](https://avaraui.com/docs/nextjs/animated-number), so GSAP is the only animation library. `effect` is `roll`, `blur` or `count`. The divider grid uses the sliding hover highlight, the trend cards use the [Select](https://avaraui.com/docs/nextjs/select) for their period dropdown, and the scrub cards read a curve with the pointer or the arrow keys. Everything reads theme tokens, so a theme preset recolours the dark panel, the curves and the tints, and `prefers-reduced-motion` shows the final state at once.
 
-**When to use it.** Use it below the hero or after the feature highlights as social proof. Choose `cyber-hud` for developer tools and fintech, `minimal-slash` for agencies and SaaS, `halftone-cinema` for architecture and editorial brands, and `spotlight-gradient` for consumer tech and AI products.
+**When to use it.** Place one under a hero or a feature section as proof. Use growth cards or the divider grid for plain numbers, feature tiles for three headline results, impact cards when you have illustrations, and the trend or scrub cards when each number comes with a curve. The figures sit side by side from `md` and stack on a phone.
 
 ## For AI agents
 
 **When to use**
 
 - A row of headline numbers (customers, uptime, revenue) on a landing page
-- Social-proof stats that should count up as the visitor scrolls
+- Metric cards with a curve for a dashboard header
 
-**When not to use**
+**When not to**
 
 - A single number that updates live: use [Animated Number](https://avaraui.com/docs/nextjs/animated-number)
-- Charts or trends: use [Chart](https://avaraui.com/docs/nextjs/chart)
+- A trend with axes and several series: use [Chart](https://avaraui.com/docs/nextjs/chart)
 
 **Agent notes**
 
-- Import `{ CounterSection }` from `@/components/custom/blocks/CounterSectionBlock`. It is one registry item; pick the design with `variant` and ask the user which one first.
-- `stats` takes `StatItem[]`. Set `decimals` for fractional values (`decimals: 1` for 2.4, `3` for 99.999), or the count-up rounds to whole numbers.
-- No animation library is needed.
+- Six registry items: `counter-section` (`CounterSection`), `counter-feature-tiles`, `counter-impact-cards`, `counter-divider-grid`, `counter-trend-cards` and `counter-scrub-cards`, each imported from `@/components/custom/blocks/<Name>Block`. Ask which look the user wants, then install only that item.
+- `counter-section` and the tiles take `CounterStat[]` (`icon` is an animated icon component, not an element). Set `decimals` for fractional values.
+- `counter-impact-cards` needs artwork passed as `media`. `counter-trend-cards` needs `periods` for the dropdown. `counter-scrub-cards` needs a `series` of at least two points per card.
+- Wrap it in your own max width and padding. The sections have none.
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/counter-section
+All 6 options as live previews: https://avaraui.com/view/counter-section
 
-**When to use it.** A stats row for a landing page: big animated numbers with labels. Four designs, from a developer terminal HUD to an architectural halftone strip.
+**When to use it.** Stats sections for a landing page or a dashboard: big numbers that roll, blur or count up as they scroll into view. Six designs, each its own item.
 
 **When to use something else:**
 
-- [Counter](https://avaraui.com/docs/nextjs/counter): for a single animated number or stepper rather than a whole stats section.
+- [Animated Number](https://avaraui.com/docs/nextjs/animated-number): for one counting figure rather than a whole stats section.
+- [Chart](https://avaraui.com/docs/nextjs/chart): when the story is a trend with axes and several series.
 
 **Gotchas:**
 
-- All four are looks of the one `counter-section` item: install it once and set `variant` from the index. Pass your own numbers through the `stats` prop.
+- Every design is its own registry item: install only the one the user picks.
+- `counter-impact-cards` takes its pictures as `media` nodes; the user supplies the artwork.
+- `counter-trend-cards` installs the Select item for its period dropdown.
 
-### The 4 variants
+### The 6 variants
 
-1. **Cyber HUD** (`cyber-hud`): A developer and fintech terminal HUD with corner crosshairs, scanlines, status LEDs and decrypting characters on reveal.
-   - Live: https://avaraui.com/view/counter-section/cyber-hud
-   - Best for: developer tools, fintech and security products
-   - Avoid if: your brand is warm, soft or editorial
-   - Traits: terminal look, scanlines, status LEDs, character scramble on reveal
+1. **Growth cards** (`growth-cards`): A card per stat, each lifting on hover, with the digits blurring in.
+   - Live: https://avaraui.com/view/counter-section/growth-cards
+   - Best for: growth and traction numbers; fintech and marketplaces
+   - Avoid if: you have more than six stats; you want one calm tray
+   - Traits: card per stat, blur effect, hover lift
    - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"cyber-hud"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#1-cyber-hud-terminal-telemetry
-2. **Spotlight gradient** (`spotlight-gradient`): Floating cards lit by a radial spotlight that follows the cursor, with gradient accents, icon badges and trend metrics.
-   - Live: https://avaraui.com/view/counter-section/spotlight-gradient
-   - Best for: SaaS and product sites that want a polished, interactive stats row
-   - Avoid if: your visitors are mostly on touch devices (the spotlight follows a cursor)
-   - Traits: cursor-tracking spotlight, gradient accents, category icon badges, trend metrics
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"spotlight-gradient"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#4-spotlight-gradient-interactive-pointer
-3. **Minimal slash** (`minimal-slash`): Clean typographic layout with floating Swiss cards, giant watermark numerals and monospace uppercase labels.
-   - Live: https://avaraui.com/view/counter-section/minimal-slash
-   - Best for: agencies and studios that want a confident, typographic stats row
-   - Avoid if: you want a techy or glowing look
-   - Traits: Swiss cards, watermark numerals, monospace labels, expanding accents
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"minimal-slash"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#2-minimal-slash-agency-studio
-4. **Halftone cinema** (`halftone-cinema`): An atmospheric strip with a dot-matrix halftone texture, hairline column dividers and multi-line descriptions.
-   - Live: https://avaraui.com/view/counter-section/halftone-cinema
-   - Best for: architecture, design and premium brands that want an atmospheric strip
-   - Avoid if: you want bright, playful cards
-   - Traits: halftone dot-matrix texture, hairline dividers, multi-line descriptions
-   - Install: `npx shadcn@latest add @avara-ui/counter-section`
-   - Set these props: `{"variant":"halftone-cinema"}`
-   - Docs: https://avaraui.com/docs/nextjs/counter-section#3-halftone-cinema-architectural
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#counter-section-growth-cards
+2. **Feature tiles** (`feature-tiles`): Three tiles: a wide solid-primary feature tile with a huge figure and two frosted ones.
+   - Live: https://avaraui.com/view/counter-section/feature-tiles
+   - Best for: three headline results; wellness, education and consumer apps
+   - Avoid if: you have more than four stats
+   - Traits: solid primary feature tile, huge figure, icon per tile, stacks on a phone
+   - Install: `npx shadcn@latest add @avara-ui/counter-feature-tiles`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#counter-feature-tiles-feature-tile
+3. **Impact cards** (`impact-cards`): A figure beside an illustration on a warm card, with a note along the bottom edge.
+   - Live: https://avaraui.com/view/counter-section/impact-cards
+   - Best for: impact and community numbers; brands with a mascot or illustration style
+   - Avoid if: you have no artwork to put in the cards
+   - Traits: illustration slot, tint rising from the bottom, alternating sides
+   - Install: `npx shadcn@latest add @avara-ui/counter-impact-cards`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#counter-impact-cards-with-illustrations
+4. **Divider grid** (`divider-grid`): Six figures on a grid of fading hairlines under a centred header, with a sliding hover highlight.
+   - Live: https://avaraui.com/view/counter-section/divider-grid
+   - Best for: a platform statistics section; five to nine short numbers with labels
+   - Avoid if: each stat needs its own card; you need icons or change chips
+   - Traits: fading hairlines, small coloured suffix, sliding hover highlight
+   - Install: `npx shadcn@latest add @avara-ui/counter-divider-grid`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#counter-divider-grid-platform-statistics
+5. **Trend cards** (`trend-cards`): Three insight cards with a period dropdown, a big figure and a curve that draws itself in.
+   - Live: https://avaraui.com/view/counter-section/trend-cards
+   - Best for: marketing and sales insights; the same figure for day, week and month
+   - Avoid if: you have real chart data with axes
+   - Traits: period dropdown, three curve shapes, round action button
+   - Install: `npx shadcn@latest add @avara-ui/counter-trend-cards`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#counter-trend-cards-insights
+6. **Scrub cards** (`scrub-cards`): Two metric cards with a tall figure and a curve you can read point by point.
+   - Live: https://avaraui.com/view/counter-section/scrub-cards
+   - Best for: orders, signups or any daily series; a dashboard header row
+   - Avoid if: you have no per-day series to read
+   - Traits: tooltip follows the pointer, arrow keys work, positive and negative tones
+   - Install: `npx shadcn@latest add @avara-ui/counter-scrub-cards`
+   - Docs: https://avaraui.com/docs/nextjs/counter-section#counter-scrub-cards-orders
 
 ## Props Reference
 
+### CounterSection
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"cyber-hud" \| "minimal-slash" \| "halftone-cinema" \| "spotlight-gradient"` | `"cyber-hud"` | Design aesthetic variant to render. |
-| `stats` | `StatItem[]` | `DEFAULT_STATS[variant]` | Array of numerical metrics to animate and display. |
-| `eyebrow` | `string` | `undefined` | Optional pill or category badge rendered above the header. |
-| `heading` | `string` | `undefined` | Main title copy for the counter section. |
-| `description` | `string` | `undefined` | Supporting paragraph copy below the main heading. |
-| `allowReplay` | `boolean` | `true` | Enables or disables the interactive replay trigger button. |
-| `className` | `string` | `undefined` | Custom CSS classes for outer container styling. |
+| `stats` | `CounterStat[]` | Required | One card per stat. |
+| `effect` | `"roll" \| "blur" \| "count"` | `"blur"` | How the figures arrive. |
+| `eyebrow`, `heading`, `description` | `string` | None | The header copy. Each is optional. |
+| `children` | `ReactNode` | None | Buttons or links under the description. |
 
-### StatItem Object
+### CounterStat
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `value` | `number` | Required | Target numerical value to interpolate and display. |
-| `label` | `string` | Required | Primary metric title (e.g., "/REVENUE UNLOCKED"). |
-| `prefix` | `string` | `""` | Text placed before the count-up number (e.g., "$"). |
-| `suffix` | `string` | `""` | Text placed after the count-up number (e.g., "%", "+", "M"). |
-| `decimals` | `number` | `0` | Number of decimal places to format during the count-up. |
-| `sublabel` | `string` | `undefined` | Secondary descriptive copy rendered beneath the metric. |
-| `tag` | `string` | `undefined` | Status badge or delta indicator pill. |
-| `trend` | `string` | `undefined` | Percentage or trend delta string. |
-| `icon` | `React.ReactNode` | `undefined` | Optional Lucide icon or custom SVG graphic element. |
+| `value` | `number` | Required | The number the figure settles on. |
+| `label` | `string` | Required | The title above the figure (the caption in feature tiles). |
+| `prefix`, `suffix` | `string` | None | Text around the number, such as `$` or `%`. |
+| `decimals` | `number` | `0` | Decimal places shown. |
+| `sublabel` | `string` | None | A short note under the figure. |
+| `change`, `trend` | `string`, `"up" \| "down"` | None, `"up"` | A chip such as `+38%`. Up is green, down is red. |
+| `icon` | `IconComponent` | None | An animated icon shown before the label. |
+
+### CounterFeatureTiles
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stats` | `CounterStat[]` | Required | One tile per stat. With three, the first is twice as wide. |
+| `effect` | `"roll" \| "blur" \| "count"` | `"blur"` | How the figures arrive. |
+
+### CounterImpactCards
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stats` | `CounterImpactStat[]` | Required | `value`, `label`, `prefix`, `suffix`, `decimals`, `note` and `media`. |
+| `heading`, `description` | `string` | None | The centred header. |
+| `effect` | `"roll" \| "blur" \| "count"` | `"blur"` | How the figures arrive. |
+
+### CounterDividerGrid
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stats` | `CounterGridStat[]` | Required | `value`, `label`, `prefix`, `suffix`, `decimals`. Three columns from `md`. |
+| `badge`, `heading`, `description` | `string` | None | The centred header. |
+| `effect` | `"roll" \| "blur" \| "count"` | `"roll"` | How the figures arrive. |
+
+### CounterTrendCards
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stats` | `CounterTrendStat[]` | Required | `title`, `label`, `caption`, `value` or `periods`, `defaultPeriod`, `shape`, `color`, `href`. |
+| `ctaLabel` | `string` | `"View details"` | The round button's accessible name. |
+| `effect` | `"roll" \| "blur" \| "count"` | `"blur"` | How the figures arrive and change. |
+
+### CounterScrubCards
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `stats` | `CounterScrubStat[]` | Required | `title`, `value`, `series`, `note`, `change`, `trend`, `period`, `tone`, `defaultIndex`, `unit`. |
+| `effect` | `"roll" \| "blur" \| "count"` | `"roll"` | How the figures arrive. |
 
 ## Works with other components
 
-- Place it under a [Hero](https://avaraui.com/docs/nextjs/hero) or a feature section as proof.
-- Follow with [Review Section](https://avaraui.com/docs/nextjs/reviews) or [CTA Section](https://avaraui.com/docs/nextjs/cta-section) to turn proof into action.
-- Use [Animated Number](https://avaraui.com/docs/nextjs/animated-number) when you need one standalone counting number.
+- Put it under a [Hero](https://avaraui.com/docs/nextjs/hero) as proof, then follow with [Review Section](https://avaraui.com/docs/nextjs/reviews) or [CTA Section](https://avaraui.com/docs/nextjs/cta-section) to turn proof into action.
+- Use [Animated Number](https://avaraui.com/docs/nextjs/animated-number) alone when you need one counting figure, not a section.
+- Use [Chart](https://avaraui.com/docs/nextjs/chart) when the story is a full trend with axes, not a total with a curve.
 
-## Which counter design should I pick?
+## Which counter section do I install?
 
-Use `cyber-hud` for a terminal feel, `minimal-slash` for clean agency type with monospace labels, `halftone-cinema` for an architectural strip and `spotlight-gradient` for a cursor spotlight. All four are the one `counter-section` item.
+Install `counter-section` for growth cards, `counter-feature-tiles` for three headline results, `counter-impact-cards` when you have illustrations, `counter-divider-grid` for a grid of short statistics, `counter-trend-cards` for cards with a period dropdown, and `counter-scrub-cards` for cards with a readable daily curve.
 
-## When does the count-up run?
+## What is the difference between roll, blur and count?
 
-When the section is about a quarter visible in the viewport. It is driven by an in-view check inside the block.
+`roll` slides each changing digit in like an odometer, `blur` fades each digit in out of a blur, and `count` ticks the whole number up. They are values of `effect`.
 
-## Why does my decimal number round?
+## How do I read a point on the scrub cards?
 
-Set `decimals` on the stat. Without it, a value such as 2.4 counts up as a whole number.
+Point at the curve, or focus it and press the arrow, Home or End keys. The curve is a `role="slider"`, and the dashed rule and tooltip move to the nearest point of `series`.
 
-## Does it work in both light and dark mode?
+## Why does my decimal number show as a whole number?
 
-Yes. Every design reads your theme tokens and renders light in light mode and dark in dark mode.
+Set `decimals` on the stat. Without it, `2.4` is formatted with no decimal places.
+
+## Do the numbers animate for people who prefer reduced motion?
+
+No. With `prefers-reduced-motion`, the figures and the entrance show their final state at once, and the sliding highlight fades without moving.
+
+## Does the sliding highlight work on touch screens?
+
+The divider grid's sliding hover highlight ignores touch input, so a phone shows the grid without it. The numbers animate the same on every device.
 
 ---
 

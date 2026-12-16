@@ -179,8 +179,8 @@ const COMPONENT_META: Record<
 
 	// Website Sections
 	"auth-forms": { countText: "Login & Register", illustrationType: "auth" },
-	footer: { countText: "4 Responsive Variants", illustrationType: "footer" },
-	hero: { countText: "6 Hero Sections", illustrationType: "hero" },
+	footer: { countText: "15 Footer Variants", illustrationType: "footer" },
+	hero: { countText: "18 Hero Sections", illustrationType: "hero" },
 	marquee: { countText: "Infinite Logo Ticker", illustrationType: "marquee" },
 	navbar: { countText: "Responsive Header", illustrationType: "navbar" },
 	pricing: { countText: "Tier & Feature Matrix", illustrationType: "pricing" },
@@ -208,7 +208,7 @@ const COMPONENT_META: Record<
 	"split-flap": { countText: "Mechanical Flip Board", illustrationType: "split-flap" },
 	"tech-stack": { countText: "Built-With Logo Groups", illustrationType: "tech-stack" },
 	wallet: { countText: "Fintech Cardholder", illustrationType: "wallet" },
-	"counter-section": { countText: "4 Stats Layouts", illustrationType: "counter-section" },
+	"counter-section": { countText: "6 Stats Layouts", illustrationType: "counter-section" },
 	"cta-section": { countText: "Brand Pillars & Scorecard", illustrationType: "cta-section" },
 	"flavour-carousel": { countText: "Product Flavour Hero", illustrationType: "flavour-carousel" },
 	"faq-section": { countText: "Accordion & Photo Canvas", illustrationType: "faq-section" },

@@ -1,7 +1,6 @@
 import { agentGraph } from "./agent-graph";
 import { audioPlayer } from "./audio-player";
 import { authForms } from "./auth-forms";
-import { bookAppointment } from "./book-appointment";
 import { componentWall } from "./component-wall";
 import { counterSection } from "./counter-section";
 import { ctaSection } from "./cta-section";
@@ -117,7 +116,6 @@ export const pageVariants: PageVariants[] = [
   dashboard,
   faqSection,
   sidebar,
-  bookAppointment,
   loader,
   tabs,
   accordion,
@@ -188,6 +186,8 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  // One look, one `book-appointment` item, no `variant` prop.
+  "book-appointment",
   // Two different components (glass folder cards and a folder tile), each with its own item and
   // props, not alternative designs of one (audited 2026-12-13).
   "folder",

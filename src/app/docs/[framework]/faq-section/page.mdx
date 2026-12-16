@@ -6,12 +6,12 @@ import { extractCode } from "@/lib/code";
 
 export const metadata = docsPageMetadata("faq-section", {
   title: "FAQ Section",
-  description: "An animated FAQ section: a responsive section header, an expandable question accordion and an interactive nature photography canvas."
+  description: "FAQ sections for landing and support pages: a photo canvas layout, a two-column layout with a support card and a centred many-open list."
 });
 
 # Shadcn FAQ Section
 
-An animated FAQ section with an expandable question accordion, in two layouts.
+An FAQ section with an expandable question list, in three layouts that each install on their own.
 
 export const usageDefault = `"use client";
 
@@ -41,8 +41,25 @@ export default function TwoColumnFAQExample() {
     <TwoColumnFAQSection
       title="Questions people ask before they install."
       description="Short answers on licensing, theming and where the components run. If yours isn't here, we read every message."
-      className="border-0 shadow-none bg-transparent px-2 sm:px-6"
+      className="px-2 sm:px-6"
     />
+  );
+}
+`;
+
+export const usageVeloce = `"use client";
+
+import { FAQVeloceSection } from "@/components/custom/blocks/FAQVeloceBlock";
+
+export default function FAQVeloceExample() {
+  return (
+    <div className="w-full">
+      <FAQVeloceSection
+        title={"Frequently\\nAsked Questions"}
+        ctaTitle="Start building today!"
+        ctaLabel="Get started"
+      />
+    </div>
   );
 }
 `;
@@ -83,6 +100,7 @@ export default function TwoColumnFAQExample() {
           "Everything you need to know about using Docs UI, component integration, licensing, and custom styling.",
         showGlows: true,
       },
+      ground: "stone",
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/FAQSectionBlock.tsx"),
       minHeight: 650,
@@ -119,6 +137,7 @@ export default function TwoColumnFAQExample() {
       props: {
         variant: "two-column",
       },
+      ground: "stone",
       usage: usageTwoColumn,
       code: extractCode("src/components/custom/blocks/FAQTwoColumnBlock.tsx"),
       minHeight: 510,
@@ -126,13 +145,47 @@ export default function TwoColumnFAQExample() {
   ]}
 />
 
+<ExampleShowcase
+  name="faq-veloce"
+  columns={1}
+  installation={<Installation name="faq-veloce" usage="below" />}
+  examples={[
+    {
+      title: "3. Veloce FAQ",
+      subheading:
+        "From the Veloce template: a centred headline, a flat list where several answers stay open, and a call-to-action card.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "defaultOpenIds",
+          effect: "to choose which questions start open. Any number can be.",
+        },
+        {
+          prop: "ctaEyebrow",
+          value: '""',
+          effect: "drops the call-to-action card.",
+        },
+      ],
+      props: {
+        title: "Frequently\nAsked Questions",
+        ctaTitle: "Start building today!",
+        ctaLabel: "Get started",
+      },
+      ground: "stone",
+      usage: usageVeloce,
+      code: extractCode("src/components/custom/blocks/FAQVeloceBlock.tsx"),
+      minHeight: 640,
+    },
+  ]}
+/>
+
 ## About Shadcn FAQ Section
 
-**What it is.** A full FAQ section for a landing page, in two layouts that install separately. The `canvas` layout (`faq-section`) pairs a centred header with a photography canvas that resizes and crossfades to match the open question. The two-column layout (`faq-two-column`) puts a sticky headline and a support team card beside the question list.
+**What it is.** A full FAQ section for a landing page, in three layouts that install separately. The `canvas` layout (`faq-section`) pairs a centred header with a photography canvas that resizes and crossfades to match the open question. The two-column layout (`faq-two-column`) puts a sticky headline and a support team card beside the question list. The Veloce layout (`faq-veloce`), taken from the Veloce template, is a centred headline over a flat list where many answers can stay open.
 
-**How it is built.** Plain React and CSS transitions with theme tokens, plus `lucide-react` icons, and no animation library. Each question is a button with `aria-expanded`. Questions come from the `items` prop and fall back to a built-in set.
+**How it is built.** Plain React and CSS transitions with theme tokens and the shared animated icons, and no animation library. Each question is a button with `aria-expanded` and `aria-controls`, and a closed answer is `inert`. Motion stops under `prefers-reduced-motion`. Questions come from the `items` prop and fall back to a built-in set.
 
-**When to use it.** Use `faq-section` on a marketing page where the FAQ should feel part of the design and you have photos for each answer. Use `faq-two-column` for a support or help page with many questions and a person to contact.
+**When to use it.** Use `faq-section` on a marketing page where the FAQ should feel part of the design and you have photos for each answer. Use `faq-two-column` for a support or help page with many questions and a person to contact. Use `faq-veloce` for a short, calm list under a pricing or product section.
 
 ## For AI agents
 
@@ -142,6 +195,7 @@ export default function TwoColumnFAQExample() {
 
 - A landing-page FAQ with a header and an expandable question list (`faq-section`)
 - A support or help page with many questions and a contact card (`faq-two-column`)
+- A short, centred FAQ where readers open several answers at once (`faq-veloce`)
 
 **When not to use**
 
@@ -150,8 +204,8 @@ export default function TwoColumnFAQExample() {
 
 **Agent notes**
 
-- Two registry items. `faq-section`: import `{ FAQSection, type FAQItem }` from `@/components/custom/blocks/FAQSectionBlock`. `faq-two-column`: import `{ TwoColumnFAQSection }` from `@/components/custom/blocks/FAQTwoColumnBlock`.
-- Ask the user which layout they want, then install only that item. The canvas needs a photo for every item in `items`; the two-column takes text-only items plus `supportTeam` and `supportEmail`.
+- Three registry items. `faq-section`: import `{ FAQSection, type FAQItem }` from `@/components/custom/blocks/FAQSectionBlock`. `faq-two-column`: import `{ TwoColumnFAQSection }` from `@/components/custom/blocks/FAQTwoColumnBlock`. `faq-veloce`: import `{ FAQVeloceSection }` from `@/components/custom/blocks/FAQVeloceBlock`.
+- Ask the user which layout they want, then install only that item. The canvas needs a photo for every item in `items`; the two-column takes text-only items plus `supportTeam` and `supportEmail`; `faq-veloce` takes `{ id, question, answer }` items.
 - `FAQSection variant="two-column"` still works but is deprecated: use `TwoColumnFAQSection`.
 
 </AgentBrief>
@@ -342,6 +396,59 @@ export default function TwoColumnFAQExample() {
   </table>
 </div>
 
+### FAQVeloceSection
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>VeloceFAQItem[]</code></td>
+        <td>built-in questions</td>
+        <td><code>id</code>, <code>question</code> and <code>answer</code>, which can be any node.</td>
+      </tr>
+      <tr>
+        <td><code>defaultOpenIds</code></td>
+        <td><code>string[]</code></td>
+        <td>two sample questions</td>
+        <td>Questions open on first render. Any number can be open at once.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td><code>"Frequently\nAsked Questions"</code></td>
+        <td>The headline. <code>\n</code> breaks the line.</td>
+      </tr>
+      <tr>
+        <td><code>ctaEyebrow</code>, <code>ctaTitle</code>, <code>ctaLabel</code></td>
+        <td><code>string</code></td>
+        <td>sample copy</td>
+        <td>Text of the closing card. An empty <code>ctaEyebrow</code> removes the card.</td>
+      </tr>
+      <tr>
+        <td><code>ctaHref</code>, <code>onCtaClick</code>, <code>ctaAction</code></td>
+        <td><code>string</code>, <code>() =&gt; void</code>, <code>ReactNode</code></td>
+        <td></td>
+        <td>Make the button a link, run a handler, or replace the button with your own node.</td>
+      </tr>
+      <tr>
+        <td><code>id</code>, <code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>"faq"</code></td>
+        <td>The section id and extra classes for the root.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Use <DocLink to="accordion">Accordion</DocLink> when you only need the disclosure list, without the header and canvas.
@@ -350,19 +457,23 @@ export default function TwoColumnFAQExample() {
 
 ## Which FAQ layout should I use?
 
-Install `faq-section` when each answer has a photo to show, and `faq-two-column` when you want a sticky headline and a support card beside a long list. Install only the one you use.
+Install `faq-section` when each answer has a photo to show, `faq-two-column` when you want a sticky headline and a support card beside a long list, and `faq-veloce` for a short centred list with a closing call to action. Install only the one you use.
 
 ## How do I use my own questions?
 
-Pass `items` as an array of `FAQItem` (with photo fields) to `FAQSection`, or `TwoColumnFAQItem` (text only) to `TwoColumnFAQSection`. Both types are exported from their block. Without `items` each shows its built-in questions.
+Pass `items` as an array of `FAQItem` (with photo fields) to `FAQSection`, or `TwoColumnFAQItem` (text only) to `TwoColumnFAQSection`. Each type is exported from its block, and `faq-veloce` takes `VeloceFAQItem` with any node as the answer. Without `items` each shows its built-in questions.
 
 ## How do I show the support team in the two-column layout?
 
 On `TwoColumnFAQSection`, pass `supportTeam` as `{ name, src }` entries for the avatars and `supportEmail` for the contact address.
 
+## Can several answers stay open?
+
+Only in `faq-veloce`: it keeps a list of open ids, so `defaultOpenIds` can hold any number. The other two keep one question open, because the canvas or the support card sits beside it.
+
 ## Can I use it without Next.js?
 
-Yes. The block imports only React, `lucide-react` and local files, and uses a plain `<img>`, so it works in Vite and any other React setup.
+Yes. The blocks import only React and local files, and use a plain `<img>`, so it works in Vite and any other React setup.
 
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 

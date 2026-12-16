@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useLayoutEffect, useMemo } from "react";
+import React, { useId, useState, useRef, useEffect, useLayoutEffect, useMemo, useCallback } from "react";
 import {
   Palette,
   Monitor,
@@ -17,8 +17,17 @@ import {
   Battery,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { prefersReducedMotion, springTiming, usePrefersReducedMotion } from "@/lib/animate";
+import { prefersReducedMotion, springTiming, useBlurReveal, usePrefersReducedMotion } from "@/lib/animate";
 import { Iphone16ProMockup } from "./MobileMockupBlock";
+import { LiquidFillButton } from "./LiquidFillButton";
+import { MarqueeBlock } from "./MarqueeBlock";
+import { roundedPolygon } from "./rounded-polygon";
+import {
+  MailIcon,
+  PaletteIcon,
+  ZapIcon,
+  type IconComponent,
+} from "@/components/custom/ui/animated-icons";
 
 // useLayoutEffect warns during SSR in React 18; fall back to useEffect on the server.
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -151,7 +160,20 @@ export interface PillarItem {
   icon?: React.ReactNode;
 }
 
+export interface CtaHighlight {
+  title: string;
+  description: string;
+  icon?: IconComponent;
+}
+
+export interface CtaSponsor {
+  name: string;
+  logo?: React.ReactNode;
+  href?: string;
+}
+
 export type CtaSectionVariant =
+  | "subscribe-folder"
   | "brand-pillars"
   | "minimal"
   | "split"
@@ -197,6 +219,19 @@ export interface CtaSectionProps extends React.HTMLAttributes<HTMLElement> {
   phrase?: string;
   scrollProgress?: number;
   autoRotate?: boolean;
+  // Subscribe Folder props
+  /** Placeholder of the email field. */
+  placeholder?: string;
+  /** Logos in the marquee on the white part of the folder. `logo` is an `img` or SVG; it is drawn in one colour. */
+  sponsors?: CtaSponsor[];
+  /** The glass cards that cycle beside the form. */
+  highlights?: CtaHighlight[];
+  /** A photo behind the cards; a drawn facade shows when it is missing. */
+  image?: string;
+  /** Runs with the email. Resolve to show the confirmation, throw to stay on the form. */
+  onSubscribe?: (email: string) => void | Promise<void>;
+  /** Message poured over the button once the address is in. */
+  successText?: string;
   // Offer Showcase props
   badge?: string;
   price?: number | string;
@@ -412,6 +447,7 @@ function BrandPillarsCta({
 
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  useBlurReveal(sectionRef);
   const flightFrom = useRef<({ id: string } & ReturnType<typeof measureCard>) | null>(null);
   const findCard = (id: string) =>
     Array.from(sectionRef.current?.querySelectorAll<HTMLElement>("[data-pillar-card]") ?? []).find(
@@ -520,6 +556,7 @@ function BrandPillarsCta({
   return (
     <section
       ref={sectionRef}
+      data-reveal-root
       className={cn(
         "relative w-full overflow-x-clip overflow-y-visible bg-muted/40 dark:bg-muted/20 pt-8 sm:pt-12 pb-24 sm:pb-32 text-foreground transition-colors",
         className
@@ -533,6 +570,7 @@ function BrandPillarsCta({
           <div className="mb-8 text-center sm:mb-12">
             {subheading && (
               <span
+                data-reveal
                 className="inline-block text-xs font-bold uppercase tracking-widest"
                 style={{ color: activeAccent }}
               >
@@ -540,7 +578,7 @@ function BrandPillarsCta({
               </span>
             )}
             {heading && (
-              <h2 className="mt-2 text-2xl font-black tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl">
+              <h2 data-reveal className="mt-2 text-2xl font-black tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl">
                 {heading}
               </h2>
             )}
@@ -575,48 +613,46 @@ function BrandPillarsCta({
                     <div
                       onClick={() => !isPlaced && handlePlaceCard(pillar.id)}
                       className={cn(
-                        "p-5 sm:p-5.5 select-none border w-full h-full transition-all duration-300",
-                        isPlaced ? "cursor-default" : "cursor-pointer hover:border-foreground/10",
-                        isDataSlot
-                          ? "bg-muted-foreground/35 dark:bg-muted-foreground/25 text-white border-transparent"
-                          : "bg-card/70 dark:bg-card/40 text-muted-foreground border-border/60"
+                        "p-5 sm:p-5.5 select-none w-full h-full ring-1 ring-inset ring-border/70 transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        isPlaced ? "cursor-default" : "cursor-pointer hover:bg-card hover:ring-border",
+                        "bg-muted text-foreground"
                       )}
-                      style={{ borderRadius: dynamicRadius }}
+                      style={{
+                        borderRadius: dynamicRadius,
+                        backgroundColor: isDataSlot
+                          ? `color-mix(in srgb, ${activeAccent} 16%, var(--muted))`
+                          : undefined,
+                      }}
                       title={!isPlaced ? "Click to place card in slot" : undefined}
                     >
                       <div className="flex items-start gap-4">
                         <div
                           className={cn(
                             "size-11 shrink-0 flex items-center justify-center",
-                            isDataSlot
-                              ? "bg-white/20 text-white"
-                              : "bg-muted text-muted-foreground"
+                            "bg-background/70 text-muted-foreground"
                           )}
-                          style={{ borderRadius: iconRadius }}
+                          style={{ borderRadius: iconRadius, color: isDataSlot ? activeAccent : undefined }}
                         >
                           {pillar.icon}
                         </div>
                         <div className="min-w-0 flex-1">
                           <span
                             className={cn(
-                              "block text-[10px] sm:text-[11px] font-bold tracking-widest uppercase",
-                              isDataSlot ? "text-white/80" : "text-muted-foreground/80"
+                              "block text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-muted-foreground"
                             )}
                           >
                             {pillar.eyebrow}
                           </span>
                           <h3
                             className={cn(
-                              "mt-0.5 text-base sm:text-lg font-bold tracking-tight",
-                              isDataSlot ? "text-white" : "text-foreground/80"
+                              "mt-0.5 text-base sm:text-lg font-bold tracking-tight text-foreground"
                             )}
                           >
                             {pillar.title}
                           </h3>
                           <p
                             className={cn(
-                              "mt-0.5 text-xs sm:text-[13px] leading-relaxed",
-                              isDataSlot ? "text-white/80" : "text-neutral-400 dark:text-neutral-500"
+                              "mt-0.5 text-xs sm:text-[13px] leading-relaxed text-muted-foreground"
                             )}
                           >
                             {pillar.description}
@@ -633,10 +669,10 @@ function BrandPillarsCta({
                         data-rest-slot=""
                         onClick={() => handlePlaceCard(pillar.id)}
                         className={cn(
-                          "absolute inset-0 cursor-pointer p-5 sm:p-5.5 select-none border w-full h-full",
+                          "absolute inset-0 cursor-pointer p-5 sm:p-5.5 select-none w-full h-full",
                           isDataSlot
-                            ? "text-white border-transparent"
-                            : "bg-card text-card-foreground border-border"
+                            ? "text-white"
+                            : "bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
                         )}
                         style={{
                           backgroundColor: isDataSlot ? activeAccent : undefined,
@@ -698,7 +734,7 @@ function BrandPillarsCta({
             {/* ======================================================== */}
             <div className="lg:col-span-7 flex flex-col relative z-10">
               <div
-                className="relative flex flex-col justify-between overflow-hidden border border-border/80 bg-card p-6 sm:p-8 lg:p-9 transition-all h-full"
+                className="relative flex flex-col justify-between overflow-hidden bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-6 sm:p-8 lg:p-9 h-full"
                 style={{
                   borderRadius: containerRadius,
                 }}
@@ -708,8 +744,8 @@ function BrandPillarsCta({
                   <p
                     className="text-[16px] sm:text-[18px] font-semibold leading-snug text-foreground tracking-tight transition-all duration-500"
                     style={{
-                      filter: isAllPlaced ? "grayscale(0)" : "grayscale(1)",
-                      opacity: isAllPlaced ? 1 : 0.45,
+                      filter: isAllPlaced ? "grayscale(0)" : "grayscale(0.7)",
+                      opacity: isAllPlaced ? 1 : 0.8,
                     }}
                   >
                     {statement}
@@ -729,20 +765,14 @@ function BrandPillarsCta({
                           key={pillar.id}
                           onClick={() => handlePlaceCard(pillar.id)}
                           className={cn(
-                            "cursor-pointer flex flex-col justify-between items-center p-3 sm:p-4.5 h-44 sm:h-52 border transition-all duration-300 select-none",
-                            isPlaced
-                              ? isDataSlot
-                                ? "text-white border-transparent"
-                                : "bg-card text-card-foreground border-border"
-                              : isDataSlot
-                                ? "bg-muted-foreground/40 dark:bg-neutral-700 text-white border-transparent"
-                                : "bg-card text-card-foreground border-border"
+                            "cursor-pointer flex flex-col justify-between items-center p-3 sm:p-4.5 h-44 sm:h-52 transition-[filter,opacity,transform,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none",
+                            isPlaced && isDataSlot ? "text-white" : "bg-muted text-foreground"
                           )}
                           style={{
                             borderRadius: dynamicRadius,
                             backgroundColor: isPlaced && isDataSlot ? activeAccent : undefined,
-                            filter: isPlaced ? "grayscale(0)" : "grayscale(1)",
-                            opacity: isPlaced ? 1 : 0.55,
+                            filter: isPlaced ? "grayscale(0)" : "grayscale(0.7)",
+                            opacity: isPlaced ? 1 : 0.88,
                             transform: isPlaced ? "scale(1)" : "scale(0.98)",
                           }}
                         >
@@ -750,9 +780,7 @@ function BrandPillarsCta({
                           <span
                             className={cn(
                               "text-xs sm:text-sm font-semibold tracking-tight transition-colors",
-                              (isPlaced && isDataSlot) || (!isPlaced && isDataSlot)
-                                ? "text-white"
-                                : "text-neutral-600 dark:text-neutral-400"
+                              isPlaced && isDataSlot ? "text-white" : "text-muted-foreground"
                             )}
                           >
                             {pillar.eyebrow.split(" ")[0]}
@@ -763,9 +791,7 @@ function BrandPillarsCta({
                             <span
                               className={cn(
                                 "text-3xl sm:text-4xl lg:text-5xl font-black tabular-nums tracking-tight transition-colors",
-                                (isPlaced && isDataSlot) || (!isPlaced && isDataSlot)
-                                  ? "text-white"
-                                  : "text-neutral-900 dark:text-neutral-100"
+                                isPlaced && isDataSlot ? "text-white" : "text-foreground"
                               )}
                             >
                               <AnimatedNumber value={targetScore} duration={0.8} />
@@ -779,16 +805,14 @@ function BrandPillarsCta({
                               backgroundColor:
                                 isDataSlot && isPlaced
                                   ? "rgba(255, 255, 255, 0.25)"
-                                  : isDataSlot
-                                    ? "rgba(255, 255, 255, 0.2)"
-                                    : "rgba(28, 26, 23, 0.08)",
+                                  : "color-mix(in srgb, var(--foreground) 12%, transparent)",
                             }}
                           >
                             <div
                               className="h-full rounded-full transition-[width] duration-[800ms] ease-out motion-reduce:transition-none"
                               style={{
                                 width: isPlaced ? "100%" : `${pillar.baselineScore ?? 25}%`,
-                                backgroundColor: isDataSlot ? "#FFFFFF" : activeAccent,
+                                backgroundColor: isDataSlot && isPlaced ? "#FFFFFF" : activeAccent,
                               }}
                             />
                           </div>
@@ -804,8 +828,8 @@ function BrandPillarsCta({
                   style={{
                     borderRadius: dynamicRadius,
                     backgroundColor: activeAccent,
-                    filter: isAllPlaced ? "grayscale(0)" : "grayscale(1)",
-                    opacity: isAllPlaced ? 1 : 0.55,
+                    filter: isAllPlaced ? "grayscale(0)" : "grayscale(0.7)",
+                    opacity: isAllPlaced ? 1 : 0.85,
                   }}
                 >
                   <span className="text-xs sm:text-sm font-bold tracking-tight text-white">
@@ -884,8 +908,8 @@ function BrandPillarsCta({
                         "absolute top-0 cursor-pointer select-none",
                         "w-[calc(100%-16px)] sm:w-[35%] p-4 sm:p-5 select-none min-h-[96px] sm:min-h-[104px] flex items-center",
                         isOrangeCard
-                          ? "text-white border border-transparent"
-                          : "bg-card text-card-foreground border border-border"
+                          ? "text-white"
+                          : "bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
                       )}
                       style={{
                         left: isMobile ? "8px" : (cfg.alignRight ? undefined : `${pct}%`),
@@ -960,7 +984,7 @@ function BrandPillarsCta({
                 if (ctaHref === "#") e.preventDefault();
                 onCtaClick?.();
               }}
-              className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full text-white font-semibold text-sm sm:text-base transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              className="inline-flex items-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full text-white font-semibold text-sm sm:text-base shadow-[0_1px_2px_rgba(0,0,0,0.12),0_14px_28px_-12px_rgba(0,0,0,0.38)] hover:shadow-[0_1px_2px_rgba(0,0,0,0.12),0_20px_34px_-14px_rgba(0,0,0,0.42)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0"
               style={{ backgroundColor: activeAccent }}
             >
               <span>{ctaText}</span>
@@ -989,6 +1013,8 @@ function MinimalCta({
   style,
   ...props
 }: CtaSectionProps) {
+  const revealRef = useRef<HTMLElement>(null);
+  useBlurReveal(revealRef);
   const activeAccent = resolveThemeColor(color, "var(--primary)");
   const dynamicRadius =
     rounded !== undefined
@@ -999,28 +1025,30 @@ function MinimalCta({
 
   return (
     <section
+      ref={revealRef}
+      data-reveal-root
       className={cn(
-        "relative w-full overflow-hidden bg-background py-16 sm:py-24 text-center text-foreground",
+        "relative w-full overflow-hidden bg-background py-14 sm:py-24 text-center text-foreground",
         className
       )}
       style={{ ...style }}
       {...props}
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance text-foreground">
+        <h2 data-reveal className="text-[1.75rem] sm:text-5xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground">
           {heading}
         </h2>
-        <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+        <p data-reveal className="mt-4 text-sm sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed text-pretty">
           {statement}
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div data-reveal className="mt-8 flex flex-wrap justify-center gap-4">
           <a
             href={ctaHref}
             onClick={(e) => {
               if (ctaHref === "#") e.preventDefault();
               onCtaClick?.();
             }}
-            className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg transition-all hover:opacity-95 active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.4)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98]"
             style={{
               backgroundColor: activeAccent,
               borderRadius: dynamicRadius,
@@ -1070,7 +1098,7 @@ function SplitCta({
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div
-          className="relative overflow-hidden border border-border/70 bg-card p-8 sm:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+          className="relative overflow-hidden bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
           style={{ borderRadius: dynamicRadius }}
         >
           <div className="lg:col-span-7 space-y-4">
@@ -1093,7 +1121,7 @@ function SplitCta({
                   if (ctaHref === "#") e.preventDefault();
                   onCtaClick?.();
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:opacity-95 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.4)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98]"
                 style={{
                   backgroundColor: activeAccent,
                   borderRadius: dynamicRadius,
@@ -1109,7 +1137,7 @@ function SplitCta({
             {pillars.map((pillar) => (
               <div
                 key={pillar.id}
-                className="p-4 rounded-xl border border-border/60 bg-muted/30 flex flex-col justify-between space-y-3"
+                className="p-4 rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50 flex flex-col justify-between space-y-3"
               >
                 <div
                   className="size-8 rounded-lg flex items-center justify-center"
@@ -1357,6 +1385,7 @@ export function ConcentricPortalCta({
       circle.style.visibility = value <= 0.03 ? "hidden" : "visible";
       content.style.opacity = String(c);
       content.style.transform = `scale(${0.88 + 0.12 * c})`;
+      content.style.filter = c >= 1 ? "none" : `blur(${((1 - c) * 12).toFixed(1)}px)`;
       hint.style.opacity = String(1 - clamp01(value / 0.08));
     };
 
@@ -1623,7 +1652,7 @@ export function ConcentricPortalCta({
               visibility: "hidden",
               willChange: "transform, opacity",
             }}
-            className="shrink-0 rounded-full bg-[#f1eee7] text-neutral-900 flex flex-col items-center justify-center text-center shadow-[0_0_80px_rgba(0,0,0,0.85)] pointer-events-auto select-none overflow-hidden"
+            className="shrink-0 rounded-full bg-[#f1eee7] text-neutral-900 flex flex-col items-center justify-center text-center shadow-[0_2px_4px_rgba(0,0,0,0.35),0_40px_90px_-24px_rgba(0,0,0,0.9)] pointer-events-auto select-none overflow-hidden"
           >
             <div
               ref={contentRef}
@@ -1631,7 +1660,7 @@ export function ConcentricPortalCta({
               className="flex flex-col items-center justify-center max-w-[360px] sm:max-w-[440px] w-full p-6 sm:p-10"
             >
               {/* Elegant Eyebrow Pill with Sparkles Icon */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900/[0.06] border border-neutral-900/10 mb-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900/[0.06] mb-3">
                 <Sparkles className="size-3 text-neutral-800 animate-pulse" />
                 <span className="text-[10px] sm:text-xs font-mono font-medium tracking-wider text-neutral-700 uppercase">
                   {subheading || "Access Portal"}
@@ -1658,7 +1687,7 @@ export function ConcentricPortalCta({
                     if (ctaHref === "#") e.preventDefault();
                     onCtaClick?.();
                   }}
-                  className="inline-flex items-center gap-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white pl-4 pr-1.5 py-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.2)] border border-neutral-700/50 transition-all duration-200 active:scale-95 group cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white pl-4 pr-1.5 py-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.2),0_14px_26px_-12px_rgba(0,0,0,0.5)] transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] group cursor-pointer"
                 >
                   <div className="flex items-center gap-2 font-mono text-xs sm:text-sm font-semibold tracking-wider uppercase">
                     <span>{leftLabel}</span>
@@ -1672,7 +1701,7 @@ export function ConcentricPortalCta({
                     </span>
                   </div>
                   <div className="size-7 sm:size-8 rounded-full bg-neutral-800 group-hover:bg-neutral-700 flex items-center justify-center transition-colors">
-                    <ArrowRight className="size-3.5 sm:size-4 stroke-[2.5] text-neutral-200 group-hover:text-white group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="size-3.5 sm:size-4 stroke-[2.5] text-neutral-200 group-hover:text-white group-hover:translate-x-0.5 transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
                   </div>
                 </a>
 
@@ -1781,7 +1810,7 @@ function ReelLane({
           {setImages.map((src, i) => (
             <div
               key={`s1-${i}`}
-              className="w-full aspect-[3/4] rounded-2xl overflow-hidden border border-border/40 dark:border-white/10 bg-muted/40 shadow-sm shrink-0 select-none"
+              className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-muted/40 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] shrink-0 select-none"
             >
               <img
                 src={src}
@@ -1799,7 +1828,7 @@ function ReelLane({
           {setImages.map((src, i) => (
             <div
               key={`s2-${i}`}
-              className="w-full aspect-[3/4] rounded-2xl overflow-hidden border border-border/40 dark:border-white/10 bg-muted/40 shadow-sm shrink-0 select-none"
+              className="w-full aspect-[3/4] rounded-2xl overflow-hidden bg-muted/40 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] shrink-0 select-none"
             >
               <img
                 src={src}
@@ -1840,6 +1869,8 @@ export function OfferShowcaseCta({
 }: CtaSectionProps) {
   const [leftHovered, setLeftHovered] = useState(false);
   const [rightHovered, setRightHovered] = useState(false);
+  const revealRef = useRef<HTMLElement>(null);
+  useBlurReveal(revealRef);
 
   const activeAccent = resolveThemeColor(color, "var(--primary)");
   const dynamicRadius =
@@ -1877,6 +1908,8 @@ export function OfferShowcaseCta({
 
   return (
     <section
+      ref={revealRef}
+      data-reveal-root
       className={cn(
         "group/cta-showcase relative w-full min-h-[560px] xs:min-h-[620px] sm:min-h-[720px] lg:min-h-[780px] overflow-hidden bg-[#F3F1EC] dark:bg-[#0E0E10] text-[#141414] dark:text-[#F4F4F2] flex items-center justify-center py-12 sm:py-20 px-3 sm:px-6 select-none",
         className,
@@ -2006,10 +2039,10 @@ export function OfferShowcaseCta({
       />
 
       {/* Central High-Impact Ticket Offer Card (Clean Minimalist Ticket with real radial-gradient bite notches) */}
-      <div className="relative z-20 w-full max-w-[min(468px,calc(100%-20px))] sm:max-w-[420px] md:max-w-[468px] mx-auto filter drop-shadow-[0_28px_56px_rgba(20,20,20,0.08)] dark:drop-shadow-[0_28px_56px_rgba(0,0,0,0.6)] flex flex-col items-center text-center">
+      <div className="relative z-20 w-full max-w-[min(468px,calc(100%-20px))] sm:max-w-[420px] md:max-w-[468px] mx-auto filter drop-shadow-[0_1px_2px_rgba(20,20,20,0.06)] drop-shadow-[0_26px_32px_rgba(20,20,20,0.10)] dark:drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)] dark:drop-shadow-[0_26px_32px_rgba(0,0,0,0.55)] flex flex-col items-center text-center">
         {/* Top Half of Card: Badge, Heading, Subtitle */}
         <div
-          className="w-full bg-white dark:bg-[#18181B] border border-[rgba(20,20,20,0.10)] dark:border-[rgba(255,255,255,0.10)] border-b-0 p-5 xs:p-6 sm:p-8 pb-3.5 sm:pb-5 flex flex-col items-center"
+          className="w-full bg-white dark:bg-[#18181B] p-5 xs:p-6 sm:p-8 pb-3.5 sm:pb-5 flex flex-col items-center"
           style={{
             borderTopLeftRadius: dynamicRadius,
             borderTopRightRadius: dynamicRadius,
@@ -2021,20 +2054,21 @@ export function OfferShowcaseCta({
         >
           {badge && (
             <span
+              data-reveal
               style={{ borderRadius: dynamicRadius }}
-              className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 border border-[rgba(20,20,20,0.10)] dark:border-[rgba(255,255,255,0.12)] bg-neutral-50/60 dark:bg-white/5 text-[11px] sm:text-[13px] font-medium text-[#141414] dark:text-[#F4F4F2] mb-3 sm:mb-4"
+              className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 bg-[#F7F7F6] dark:bg-white/5 text-[11px] sm:text-[13px] font-medium text-[#141414] dark:text-[#F4F4F2] mb-3 sm:mb-4"
             >
               <span className="size-[7px] rounded-full shrink-0 animate-cta-dot-ping" style={{ backgroundColor: activeAccent }} />
               <span>{badge}</span>
             </span>
           )}
 
-          <h2 className="text-xl xs:text-2xl sm:text-[34px] md:text-[36px] font-semibold tracking-[-0.02em] text-[#141414] dark:text-[#F4F4F2] leading-[1.12]">
+          <h2 data-reveal className="text-xl xs:text-2xl sm:text-[34px] md:text-[36px] font-semibold tracking-[-0.02em] text-[#141414] dark:text-[#F4F4F2] leading-[1.12]">
             {heading}
           </h2>
 
           {descriptionText && (
-            <p className="mt-2 text-xs xs:text-[13px] sm:text-[15px] text-[#6E6A64] dark:text-[#9C9CA3] leading-[1.5] max-w-[340px] sm:max-w-[380px]">
+            <p data-reveal className="mt-2 text-xs xs:text-[13px] sm:text-[15px] text-[#6E6A64] dark:text-[#9C9CA3] leading-[1.5] max-w-[340px] sm:max-w-[380px]">
               {descriptionText}
             </p>
           )}
@@ -2042,7 +2076,7 @@ export function OfferShowcaseCta({
 
         {/* Bottom Half of Card: Price, Savings Chip, CTA Button, Footnote */}
         <div
-          className="relative w-full bg-white dark:bg-[#18181B] border border-[rgba(20,20,20,0.10)] dark:border-[rgba(255,255,255,0.10)] border-t-0 p-5 xs:p-6 sm:p-8 pt-3.5 sm:pt-5 flex flex-col items-center"
+          className="relative w-full bg-white dark:bg-[#18181B] p-5 xs:p-6 sm:p-8 pt-3.5 sm:pt-5 flex flex-col items-center"
           style={{
             borderBottomLeftRadius: dynamicRadius,
             borderBottomRightRadius: dynamicRadius,
@@ -2059,7 +2093,7 @@ export function OfferShowcaseCta({
           />
 
           {/* Price display with superscript currency */}
-          <div className="flex items-baseline justify-center text-[#141414] dark:text-[#F4F4F2]">
+          <div data-reveal className="flex items-baseline justify-center text-[#141414] dark:text-[#F4F4F2]">
             <span className="text-xl xs:text-2xl sm:text-3xl font-semibold -translate-y-1 sm:-translate-y-2 mr-0.5 font-sans">
               {currency}
             </span>
@@ -2075,7 +2109,7 @@ export function OfferShowcaseCta({
 
           {/* Strikethrough & Savings Tag */}
           {(compareAtPrice || savingsText) && (
-            <div className="mt-2.5 flex items-center justify-center gap-2.5">
+            <div data-reveal className="mt-2.5 flex items-center justify-center gap-2.5">
               {compareAtPrice && (
                 <s className="text-sm sm:text-[16px] text-[#6E6A64] dark:text-[#9C9CA3] font-normal decoration-[1.5px]">
                   {currency}{compareAtPrice}
@@ -2094,13 +2128,14 @@ export function OfferShowcaseCta({
 
           {/* CTA Button */}
           <a
+            data-reveal
             href={ctaHref}
             onClick={(e) => {
               if (ctaHref === "#") e.preventDefault();
               onCtaClick?.();
             }}
             style={{ borderRadius: dynamicRadius }}
-            className="mt-4 sm:mt-5 w-full py-3 sm:py-3.5 px-6 font-semibold text-xs sm:text-[15px] bg-[#141414] hover:bg-black dark:bg-[#F4F4F2] dark:hover:bg-white text-white dark:text-[#0E0E10] transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.985] flex items-center justify-center gap-2.5 group cursor-pointer"
+            className="mt-4 sm:mt-5 w-full py-3 sm:py-3.5 px-6 font-semibold text-xs sm:text-[15px] bg-[#141414] hover:bg-black dark:bg-[#F4F4F2] dark:hover:bg-white text-white dark:text-[#0E0E10] shadow-[0_1px_2px_rgba(0,0,0,0.12),0_12px_24px_-12px_rgba(0,0,0,0.45)] transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.985] flex items-center justify-center gap-2.5 group cursor-pointer"
           >
             <span>{ctaText}</span>
             <svg
@@ -2108,7 +2143,7 @@ export function OfferShowcaseCta({
               height="16"
               viewBox="0 0 16 16"
               fill="none"
-              className="size-3.5 sm:size-4 transition-transform duration-300 group-hover:translate-x-1"
+              className="size-3.5 sm:size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
             >
               <path
                 d="M3 8h10M9 4l4 4-4 4"
@@ -2122,7 +2157,7 @@ export function OfferShowcaseCta({
 
           {/* Footnote */}
           {footnote && (
-            <p className="mt-3 text-[11px] sm:text-[12px] text-[#6E6A64] dark:text-[#9C9CA3] font-normal">
+            <p data-reveal className="mt-3 text-[11px] sm:text-[12px] text-[#6E6A64] dark:text-[#9C9CA3] font-normal">
               {footnote}
             </p>
           )}
@@ -2165,13 +2200,15 @@ export function MobileAppCta({
   const stageRef = useRef<HTMLDivElement>(null);
   const phoneColRef = useRef<HTMLDivElement>(null);
 
-  const [progress, setProgress] = useState(
-    scrollProgress !== undefined ? Math.max(0, Math.min(1, scrollProgress)) : 0,
-  );
-  const targetProgressRef = useRef(
-    scrollProgress !== undefined ? Math.max(0, Math.min(1, scrollProgress)) : 0,
-  );
-  const [shiftDeltaX, setShiftDeltaX] = useState(290);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const discRef = useRef<HTMLDivElement>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const initialProgress = scrollProgress !== undefined ? Math.max(0, Math.min(1, scrollProgress)) : 0;
+  const targetRef = useRef(initialProgress);
+  const currentRef = useRef(initialProgress);
+  const shiftRef = useRef(0);
+  const rafRef = useRef<number | null>(null);
 
   const activeAccent = resolveThemeColor(color, "var(--primary)");
   const descriptionText = subheading || statement;
@@ -2189,174 +2226,156 @@ export function MobileAppCta({
   const pillRadius = dynamicRadius;
   const iconRadius = dynamicRadius;
 
-  // Sync if external scrollProgress prop is passed
-  useEffect(() => {
-    if (scrollProgress !== undefined) {
-      targetProgressRef.current = Math.max(0, Math.min(1, scrollProgress));
-    }
-  }, [scrollProgress]);
+  // Paint one frame straight onto the elements. Scrubbing never re-renders the
+  // phone, so a wheel tick costs a handful of style writes instead of a React pass.
+  const paint = useCallback(
+    (p: number) => {
+      const ease = 1 - Math.pow(1 - p, 3);
+      const sec2 = Math.max(0, Math.min(1, (p - 0.12) / 0.88));
+      const sec2Ease = 1 - Math.pow(1 - sec2, 3);
+      if (phoneRef.current) {
+        phoneRef.current.style.transform = `translate3d(${(shiftRef.current * (1 - ease)).toFixed(2)}px,0,0)`;
+      }
+      if (discRef.current) discRef.current.style.opacity = String(sec2Ease);
+      if (bgRef.current) {
+        bgRef.current.style.opacity = String(sec2Ease);
+        bgRef.current.style.transform = `scale(${(0.96 + 0.04 * sec2Ease).toFixed(4)})`;
+      }
+      if (copyRef.current) {
+        const dir = phonePosition === "left" ? 35 : -35;
+        copyRef.current.style.transform = `translate3d(${((1 - sec2Ease) * dir).toFixed(2)}px,0,0)`;
+        copyRef.current.style.pointerEvents = sec2 > 0.6 ? "auto" : "none";
+        // Each part of the copy arrives on its own slice of the scroll, top to bottom.
+        copyRef.current.querySelectorAll<HTMLElement>("[data-arrive]").forEach((el) => {
+          const t = Math.max(0, Math.min(1, (sec2Ease - Number(el.dataset.arrive) * 0.12) / 0.5));
+          const e = 1 - Math.pow(1 - t, 3);
+          el.style.opacity = e.toFixed(3);
+          el.style.transform = e >= 1 ? "" : `translate3d(0,${((1 - e) * 14).toFixed(1)}px,0)`;
+          el.style.filter = e >= 1 ? "" : `blur(${((1 - e) * 10).toFixed(1)}px)`;
+        });
+      }
+    },
+    [phonePosition],
+  );
 
-  // Dynamically calculate exact pixel distance from side column to center of stage
+  // Chase the target with a time-based ease, and stop the loop once it arrives.
+  const chase = useCallback(() => {
+    if (rafRef.current !== null) return;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const diff = targetRef.current - currentRef.current;
+      if (Math.abs(diff) < 0.0005) {
+        currentRef.current = targetRef.current;
+        paint(currentRef.current);
+        rafRef.current = null;
+        return;
+      }
+      currentRef.current += diff * (1 - Math.exp(-dt * 10));
+      paint(currentRef.current);
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+  }, [paint]);
+
+  const setTarget = useCallback(
+    (value: number) => {
+      targetRef.current = Math.max(0, Math.min(1, value));
+      if (prefersReducedMotion()) currentRef.current = targetRef.current;
+      chase();
+    },
+    [chase],
+  );
+
+  // The external prop wins when given.
+  useEffect(() => {
+    if (scrollProgress !== undefined) setTarget(scrollProgress);
+  }, [scrollProgress, setTarget]);
+
+  useEffect(
+    () => () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    },
+    [],
+  );
+
+  // Distance from the side column to the middle of the stage (desktop only).
   useIsomorphicLayoutEffect(() => {
-    const updateDelta = () => {
-      if (stageRef.current && phoneColRef.current) {
-        const stageRect = stageRef.current.getBoundingClientRect();
-        const colRect = phoneColRef.current.getBoundingClientRect();
-        const stageCenter = stageRect.left + stageRect.width / 2;
-        const colCenter = colRect.left + colRect.width / 2;
-        const isDesktop = window.innerWidth >= 1024;
-        setShiftDeltaX(isDesktop ? Math.round(stageCenter - colCenter) : 0);
-      }
+    const update = () => {
+      if (!stageRef.current || !phoneColRef.current) return;
+      const stage = stageRef.current.getBoundingClientRect();
+      const col = phoneColRef.current.getBoundingClientRect();
+      const stageCenter = stage.left + stage.width / 2;
+      const colCenter = col.left + col.width / 2;
+      shiftRef.current = window.innerWidth >= 1024 ? Math.round(stageCenter - colCenter) : 0;
+      paint(currentRef.current);
     };
+    update();
+    const observer = new ResizeObserver(update);
+    if (stageRef.current) observer.observe(stageRef.current);
+    return () => observer.disconnect();
+  }, [paint]);
 
-    updateDelta();
-    const timer1 = setTimeout(updateDelta, 60);
-    const timer2 = setTimeout(updateDelta, 240);
-    window.addEventListener("resize", updateDelta);
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      window.removeEventListener("resize", updateDelta);
-    };
-  }, [phonePosition]);
-
-  // 60FPS RAF Spring Lerp loop for buttery-smooth transition
-  useEffect(() => {
-    let current = targetProgressRef.current;
-    let active = true;
-    let rafId: number | null = null;
-
-    const tick = () => {
-      if (!active) return;
-      const target = targetProgressRef.current;
-      const diff = target - current;
-      if (Math.abs(diff) > 0.0006) {
-        current += diff * 0.18;
-        setProgress(current);
-      } else if (current !== target) {
-        current = target;
-        setProgress(target);
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-
-    return () => {
-      active = false;
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  // 1. Direct Mouse Wheel listener with passive: false to drive the animation immediately
+  // Wheel and touch scrub the transition while it is part-way; once it is fully
+  // open or closed the page scrolls as normal, so the section never traps it.
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    let touchY = 0;
+
+    const scrub = (step: number, event: Event) => {
+      const t = targetRef.current;
+      if ((step > 0 && t < 1) || (step < 0 && t > 0)) {
+        if (event.cancelable) event.preventDefault();
+        setTarget(t + step);
+        return true;
+      }
+      return false;
+    };
 
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) < 1) return;
-
-      const current = targetProgressRef.current;
-      // Smooth scrubbing sensitivity: ~3 gentle wheel notches transition fully
-      const step = e.deltaY * 0.0022;
-      const next = Math.max(0, Math.min(1, current + step));
-
-      const isScrollingDown = step > 0;
-      const isScrollingUp = step < 0;
-
-      // While between 0 and 1, intercept wheel to animate transition smoothly
-      if (
-        (isScrollingDown && current < 0.99) ||
-        (isScrollingUp && current > 0.01)
-      ) {
-        e.preventDefault();
-        e.stopPropagation();
-        targetProgressRef.current = next;
-      }
+      if (scrollProgress !== undefined || Math.abs(e.deltaY) < 1) return;
+      const unit = e.deltaMode === 1 ? 16 : 1;
+      scrub(e.deltaY * unit * 0.0022, e);
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0]?.clientY ?? 0;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (scrollProgress !== undefined || e.touches.length === 0) return;
+      const y = e.touches[0].clientY;
+      const delta = touchY - y;
+      touchY = y;
+      if (Math.abs(delta) > 0) scrub(delta * 0.0035, e);
     };
 
     container.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      container.removeEventListener("wheel", onWheel);
-    };
-  }, []);
-
-  // 2. Touch gesture listener for mobile and tablets
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let touchStartY = 0;
-
-    const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        touchStartY = e.touches[0].clientY;
-      }
-    };
-
-    const onTouchMove = (e: TouchEvent) => {
-      if (e.touches.length === 0) return;
-      const currentY = e.touches[0].clientY;
-      const deltaY = touchStartY - currentY;
-      if (Math.abs(deltaY) < 4) return;
-
-      const current = targetProgressRef.current;
-      const step = deltaY * 0.0035;
-      const next = Math.max(0, Math.min(1, current + step));
-
-      const isScrollingDown = step > 0;
-      const isScrollingUp = step < 0;
-
-      if (
-        (isScrollingDown && current < 0.99) ||
-        (isScrollingUp && current > 0.01)
-      ) {
-        if (e.cancelable) e.preventDefault();
-        targetProgressRef.current = next;
-        touchStartY = currentY;
-      }
-    };
-
     container.addEventListener("touchstart", onTouchStart, { passive: true });
     container.addEventListener("touchmove", onTouchMove, { passive: false });
     return () => {
+      container.removeEventListener("wheel", onWheel);
       container.removeEventListener("touchstart", onTouchStart);
       container.removeEventListener("touchmove", onTouchMove);
     };
-  }, []);
+  }, [scrollProgress, setTarget]);
 
-  // 3. Fallback: Page scroll observer when placed inside a standard tall website page
+  // Scrollbar, keyboard and drag scrolling never reach the wheel handler, so the
+  // page position settles the transition at its ends instead of steering it.
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
+    if (scrollProgress !== undefined) return;
     const onScroll = () => {
-      if (scrollProgress !== undefined) return;
+      const container = containerRef.current;
+      if (!container) return;
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight;
-      const triggerStart = vh * 0.8;
-      const triggerEnd = vh * 0.2;
-      const dist = triggerStart - triggerEnd;
-      if (dist > 0 && rect.top <= triggerStart && rect.bottom >= triggerEnd) {
-        const p = Math.max(0, Math.min(1, (triggerStart - rect.top) / dist));
-        targetProgressRef.current = p;
-      }
+      if (rect.top > vh) setTarget(0);
+      else if (rect.top + rect.height / 2 < vh * 0.4 && targetRef.current < 1) setTarget(1);
     };
-
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [scrollProgress]);
-
-  // Easing computations
-  const ease = 1 - Math.pow(1 - progress, 3);
-  const phoneShiftX = Math.round(shiftDeltaX * (1 - ease));
-  const phoneShiftY = 0; // Strictly vertically centered at all stages of motion
-
-  // Section 2 card background & right content reveal
-  const sec2Opacity = Math.max(0, Math.min(1, (progress - 0.12) / 0.88));
-  const sec2Ease = 1 - Math.pow(1 - sec2Opacity, 3);
-  const contentShiftX = Math.round((1 - sec2Ease) * (phonePosition === "left" ? 35 : -35));
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [scrollProgress, setTarget]);
 
   // Split heading into 2 clean lines: Upper line shorter width, Lower line wider width
   const heading2Lines = useMemo(() => {
@@ -2381,6 +2400,12 @@ export function MobileAppCta({
 
   const isPhoneOnLeft = phonePosition === "left";
 
+  // Copy starts hidden; paint() reveals each [data-arrive] part as the scroll advances.
+  const arrive = (index: number) => ({
+    "data-arrive": index,
+    style: { opacity: initialProgress >= 1 ? 1 : 0 },
+  });
+
   return (
     <div
       ref={containerRef}
@@ -2398,14 +2423,14 @@ export function MobileAppCta({
           SECTION 2 (SHOWCASE PHASE: AUTHENTIC WELLNESS SAGE CARD)
           ========================================= */}
       <div
-        className="absolute inset-0 pointer-events-none transition-all duration-500 shadow-xl overflow-hidden"
+        ref={bgRef}
+        className="absolute inset-0 pointer-events-none shadow-xl overflow-hidden"
         style={{
-          opacity: sec2Ease,
-          transform: `scale(${0.96 + 0.04 * sec2Ease})`,
+          opacity: initialProgress,
           borderRadius: containerRadius,
           background: cardBackground
             ? cardBackground
-            : `linear-gradient(135deg, ${activeAccent} 0%, color-mix(in srgb, ${activeAccent} 78%, #0f1c12) 100%)`,
+            : `linear-gradient(135deg, color-mix(in srgb, ${activeAccent} 80%, black) 0%, color-mix(in srgb, ${activeAccent} 52%, black) 100%)`,
         }}
         aria-hidden="true"
       >
@@ -2444,26 +2469,24 @@ export function MobileAppCta({
         >
           {/* Circular backdrop disc behind the phone (matching screenshot) */}
           <div
-            className="absolute size-[360px] sm:size-[420px] rounded-full border border-white/20 dark:border-white/5 pointer-events-none transition-opacity duration-500 shadow-inner"
+            ref={discRef}
+            className="absolute size-[360px] sm:size-[420px] rounded-full border border-white/20 dark:border-white/5 pointer-events-none shadow-inner"
             style={{
-              opacity: sec2Ease,
-              backgroundColor: `color-mix(in srgb, ${activeAccent} 80%, white)`,
+              opacity: initialProgress,
+              backgroundColor: `color-mix(in srgb, ${activeAccent} 70%, white)`,
             }}
             aria-hidden="true"
           />
 
           {/* iPhone Mockup Container with Motion */}
           <div
-            style={{
-              transform: `translate(${phoneShiftX}px, ${phoneShiftY}px)`,
-              willChange: "transform",
-              transition: "none",
-            }}
+            ref={phoneRef}
+            style={{ willChange: "transform" }}
             className="relative flex items-center justify-center"
           >
             <div className="scale-[0.82] xs:scale-[0.88] sm:scale-[0.94] lg:scale-100 origin-center transition-transform">
               <Iphone16ProMockup
-                className="w-[330px] h-[680px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.35)] dark:shadow-[0_25px_70px_-20px_rgba(0,0,0,0.85)]"
+                className="w-[330px] h-[680px] shadow-[0_2px_4px_rgba(0,0,0,0.08),0_32px_64px_-20px_rgba(0,0,0,0.38)] dark:shadow-[0_2px_4px_rgba(0,0,0,0.4),0_32px_72px_-20px_rgba(0,0,0,0.85)]"
               >
                 {/* Screen Content: Authentic Yoga & Wellness App Interface */}
                 <div className="relative w-full h-full flex flex-col justify-between bg-white dark:bg-[#141418] text-neutral-900 dark:text-neutral-100 p-4 pt-11 pb-4 select-none font-sans overflow-hidden">
@@ -2576,7 +2599,7 @@ export function MobileAppCta({
                       </span>
                       <div
                         style={{ borderRadius: cardRadius }}
-                        className="flex items-center gap-2.5 p-2 border border-neutral-200/80 dark:border-white/10 bg-neutral-50/80 dark:bg-white/[0.03]"
+                        className="flex items-center gap-2.5 p-2 bg-[#F7F7F6] dark:bg-background/50"
                       >
                         <div
                           style={{ borderRadius: iconRadius }}
@@ -2615,19 +2638,15 @@ export function MobileAppCta({
               ? "lg:col-span-7 lg:order-2 lg:pl-4 xl:pl-8"
               : "lg:col-span-7 lg:order-1 lg:pr-4 xl:pr-8",
           )}
-          style={{
-            opacity: sec2Ease,
-            transform: `translateX(${contentShiftX}px)`,
-            pointerEvents: sec2Opacity > 0.6 ? "auto" : "none",
-            willChange: "transform, opacity",
-            transition: "none",
-          }}
+          ref={copyRef}
+          style={{ pointerEvents: initialProgress > 0.6 ? "auto" : "none" }}
         >
           {/* Top Pill Badge */}
           {badge && (
             <div
-              style={{ borderRadius: pillRadius }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-black/10 dark:border-white/15 bg-white/75 dark:bg-white/10 backdrop-blur-md text-xs font-semibold text-[#142918] dark:text-neutral-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)] mb-5"
+              {...arrive(0)}
+              style={{ borderRadius: pillRadius, ...arrive(0).style }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/75 dark:bg-white/10 backdrop-blur-md text-xs font-semibold text-neutral-900 dark:text-neutral-100 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] mb-5"
             >
               <span className="relative flex size-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
@@ -2638,29 +2657,29 @@ export function MobileAppCta({
           )}
 
           {/* Main Editorial Headline: Bold, Large 2-Line High-Impact Typography */}
-          <h2 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[44px] xl:text-[46px] font-bold tracking-tight text-[#0d2212] dark:text-white leading-[1.12] w-full">
+          <h2 {...arrive(1)} className="text-3xl xs:text-4xl sm:text-5xl lg:text-[44px] xl:text-[46px] font-bold tracking-tight text-white leading-[1.12] w-full">
             <span className="block whitespace-nowrap">{heading2Lines.line1}</span>
             <span className="block mt-1 sm:mt-1.5 whitespace-nowrap">{heading2Lines.line2}</span>
           </h2>
 
           {/* Subheading: Strictly in 2 Clean Balanced Lines */}
           {descriptionText && (
-            <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[16px] text-[#243d29] dark:text-neutral-300 leading-relaxed font-normal max-w-[560px] tracking-normal">
+            <p {...arrive(2)} className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-[16px] text-white/85 leading-relaxed font-normal max-w-[560px] tracking-normal">
               {descriptionText}
             </p>
           )}
 
           {/* App Store & Google Play Store Badges */}
           {showAppStoreBadges && (
-            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
+            <div {...arrive(3)} className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
               {/* Apple App Store Badge */}
               <a
                 href={appleStoreHref}
                 style={{ borderRadius: buttonRadius }}
-                className="inline-flex items-center gap-3 px-4 sm:px-5 py-2.5 sm:py-3 bg-black text-white hover:bg-neutral-900 border border-neutral-800 shadow-[0_4px_14px_rgba(0,0,0,0.22)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.32)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group"
+                className="inline-flex items-center gap-3 px-4 sm:px-5 py-2.5 sm:py-3 bg-black text-white hover:bg-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.2),0_12px_24px_-12px_rgba(0,0,0,0.5)] hover:shadow-[0_1px_2px_rgba(0,0,0,0.2),0_18px_30px_-12px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer group"
                 aria-label="Download on the App Store"
               >
-                <svg className="size-5 sm:size-6 fill-current shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 170 170" aria-hidden="true">
+                <svg className="size-5 sm:size-6 fill-current shrink-0 group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 170 170" aria-hidden="true">
                   <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.03-7.61-7.79-11.73-14.28-5.88-9.25-10.4-19.46-13.56-30.64-3.17-11.18-4.75-21.84-4.75-31.98 0-14.18 3.65-26.06 10.96-35.63 7.3-9.58 16.5-14.48 27.59-14.72 5.02 0 10.44 1.25 16.27 3.75 5.82 2.5 9.77 3.78 11.83 3.83 1.85 0 5.96-1.33 12.33-3.98 6.37-2.66 11.96-3.88 16.78-3.67 12.56.63 22.84 5.38 30.84 14.25-11.04 6.72-16.43 15.93-16.18 27.63.26 9.38 3.84 17.29 10.74 23.72 6.9 6.43 15.11 10.15 24.63 11.16-2.22 6.84-4.88 13.7-7.98 20.59zM119.22 33.02c0-7.39 2.66-14.28 7.98-20.67 5.32-6.39 11.75-10.51 19.3-12.35 1.05 7.6-1.16 14.77-6.63 21.5-5.47 6.73-12.35 10.57-20.65 11.52z" />
                 </svg>
                 <div className="flex flex-col text-left leading-none">
@@ -2673,10 +2692,10 @@ export function MobileAppCta({
               <a
                 href={googlePlayHref}
                 style={{ borderRadius: buttonRadius }}
-                className="inline-flex items-center gap-3 px-4 sm:px-5 py-2.5 sm:py-3 bg-black text-white hover:bg-neutral-900 border border-neutral-800 shadow-[0_4px_14px_rgba(0,0,0,0.22)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.32)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer group"
+                className="inline-flex items-center gap-3 px-4 sm:px-5 py-2.5 sm:py-3 bg-black text-white hover:bg-neutral-900 shadow-[0_1px_2px_rgba(0,0,0,0.2),0_12px_24px_-12px_rgba(0,0,0,0.5)] hover:shadow-[0_1px_2px_rgba(0,0,0,0.2),0_18px_30px_-12px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer group"
                 aria-label="Get it on Google Play"
               >
-                <svg className="size-5 sm:size-6 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="size-5 sm:size-6 shrink-0 group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#EA4335" d="M3.6 1.48L14.07 12 3.6 22.52c-.37-.41-.6-.97-.6-1.61V3.09c0-.64.23-1.2.6-1.61z" />
                   <path fill="#FBBC04" d="M17.58 8.52L14.07 12l3.51 3.48 4.02-2.3c.7-.4.7-1.96 0-2.36l-4.02-2.3z" />
                   <path fill="#4285F4" d="M14.07 12L3.6 1.48C4.08 1.15 4.7 1.05 5.3 1.4l12.28 7.12L14.07 12z" />
@@ -2691,21 +2710,403 @@ export function MobileAppCta({
           )}
 
           {/* Social Proof / Rating Trust Divider & Ratings */}
-          <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-[#1c3320] dark:text-neutral-300 w-full">
+          <div {...arrive(4)} className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/20 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs text-white/85 w-full">
             <div className="flex items-center gap-1 text-amber-500">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={13} className="fill-current text-amber-500" />
               ))}
             </div>
-            <span className="font-bold text-[#102414] dark:text-white tracking-tight">4.9 / 5.0</span>
-            <span className="text-black/25 dark:text-white/20">·</span>
-            <span className="text-[#243d29] dark:text-neutral-400">24k+ reviews</span>
-            <span className="text-black/25 dark:text-white/20">·</span>
-            <span className="font-semibold text-[#142e18] dark:text-emerald-400">100k+ Active Members</span>
+            <span className="font-bold text-white tracking-tight">4.9 / 5.0</span>
+            <span className="text-white/40">·</span>
+            <span className="text-white/80">24k+ reviews</span>
+            <span className="text-white/40">·</span>
+            <span className="font-semibold text-white">100k+ Active Members</span>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+// ==========================================
+// SUBSCRIBE FOLDER CTA VARIANT
+// One dark silhouette inside a white frame: a panel whose bottom edge drops
+// into a folder tab on the left. The silhouette is a single smooth path (the
+// same `roundedPolygon` the library's folders use), measured from the layout,
+// so every curve stays round at every width. The tab carries a logo marquee.
+// ==========================================
+const FOLDER_DARK = "#33373f";
+const FOLDER_TAB_HEIGHT = 52;
+
+const FOLDER_LOGO_URLS: { name: string; src: string }[] = [
+  { name: "AI Interview", src: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775746179/upload/vvupd-removebg-preview-1775746179435.webp" },
+  { name: "ChatBot", src: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775746025/upload/screenshot_5-removebg-preview-1775746024681.webp" },
+  { name: "TrackCer", src: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775729872/upload/6_tracker-removebg-preview-1775729872125.webp" },
+  { name: "Neo Digital", src: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775746354/upload/5_neo_digital-removebg-preview-1775746354264.webp" },
+  { name: "PreHospitalHalo", src: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771304264/upload/logo-new.png" },
+  { name: "Manhattan Suites", src: "https://res.cloudinary.com/dygyhxplr/image/upload/v1763025820/upload/manhattan.png" },
+  { name: "Gamehunt", src: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771175425/upload/1%2520transparent%2520bg.png" },
+  { name: "TELE DOCTOR", src: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771074014/upload/teledoc.png" },
+  { name: "Fevafit", src: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771074043/upload/fevafit.png" },
+  { name: "Lawtio", src: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771074056/upload/lawtio.png" },
+];
+
+export const DEFAULT_CTA_SPONSORS: CtaSponsor[] = FOLDER_LOGO_URLS.map(({ name, src }) => ({
+  name,
+  logo: <img src={src} alt="" />,
+}));
+
+export const DEFAULT_CTA_HIGHLIGHTS: CtaHighlight[] = [
+  {
+    title: "Weekly digest",
+    description: "Five tools, three reads and one idea worth trying, every Friday.",
+    icon: MailIcon,
+  },
+  {
+    title: "Design notes",
+    description: "Motion, layout and type notes from interfaces we shipped.",
+    icon: PaletteIcon,
+  },
+  {
+    title: "Early access",
+    description: "New components and templates a week before they go public.",
+    icon: ZapIcon,
+  },
+];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const AUTOPLAY_MS = 4800;
+
+function SubscribeFolderCta({
+  badge = "Inside every issue",
+  heading = "Get The Best Design\nIdeas Every Week",
+  subheading = "Short emails on interfaces, motion and shipping. Free for 24,000+ readers.",
+  ctaText = "Subscribe",
+  placeholder = "Enter your email",
+  footnote = "Join 24,000+ readers. Unsubscribe in one click.",
+  sponsors = DEFAULT_CTA_SPONSORS,
+  highlights = DEFAULT_CTA_HIGHLIGHTS,
+  image,
+  successText = "You're in",
+  onSubscribe,
+  color,
+  rounded,
+  className,
+  style,
+  ...props
+}: CtaSectionProps) {
+  const revealRef = useRef<HTMLElement>(null);
+  useBlurReveal(revealRef);
+  const reduced = usePrefersReducedMotion();
+  const inputId = useId();
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const seen = useRef<number[]>([]);
+
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const [geo, setGeo] = useState<{ w: number; h: number; mh: number } | null>(null);
+
+  useIsomorphicLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const main = mainRef.current;
+    if (!wrap || !main) return;
+    const measure = () => {
+      const next = { w: wrap.offsetWidth, h: wrap.offsetHeight, mh: main.offsetHeight };
+      setGeo((prev) => (prev && prev.w === next.w && prev.h === next.h && prev.mh === next.mh ? prev : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    ro.observe(main);
+    return () => ro.disconnect();
+  }, []);
+
+  const accent = resolveThemeColor(color, "#4a35b6");
+  const lines = heading.split("\n");
+  const count = highlights.length;
+  const frameRadius = rounded === undefined ? undefined : typeof rounded === "number" ? `${rounded}px` : rounded;
+
+  // One closed path for panel + tab, so the step is a single smooth S-curve
+  // (a convex corner flowing into a concave one) at every width.
+  const silhouette = useMemo(() => {
+    if (!geo) return undefined;
+    const { w, h, mh } = geo;
+    const r = w < 640 ? 24 : 28;
+    const tabW = Math.max(w * 0.37, 140);
+    return roundedPolygon([
+      { x: 0, y: 0, r },
+      { x: w, y: 0, r },
+      { x: w, y: mh, r },
+      { x: tabW, y: mh, r: 16 },
+      { x: tabW, y: h, r: 16 },
+      { x: 0, y: h, r },
+    ]);
+  }, [geo]);
+
+  useEffect(() => {
+    if (reduced || paused || count < 2) return;
+    const timer = setTimeout(() => setActive((i) => (i + 1) % count), AUTOPLAY_MS);
+    return () => clearTimeout(timer);
+  }, [reduced, paused, count, active]);
+
+  const submit = async () => {
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError("Enter a valid email, like name@company.com.");
+      throw new Error("invalid email");
+    }
+    setError("");
+    try {
+      await onSubscribe?.(email.trim());
+    } catch (e) {
+      setError(e instanceof Error && e.message ? e.message : "We couldn't save that address. Try again in a moment.");
+      throw e;
+    }
+  };
+
+  const wrapOffset = (index: number) => {
+    let offset = (index - active) % count;
+    if (offset > count / 2) offset -= count;
+    if (offset < -count / 2) offset += count;
+    return offset;
+  };
+
+  return (
+    <section
+      ref={revealRef}
+      data-reveal-root
+      className={cn("relative w-full bg-background px-3 py-10 text-foreground sm:px-6 sm:py-16", className)}
+      style={style}
+      {...props}
+    >
+      <style>{`@keyframes cta-folder-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }`}</style>
+      <div
+        style={{ borderRadius: frameRadius }}
+        className="mx-auto w-full max-w-[1080px] rounded-[2rem] bg-card p-2 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_28px_56px_-24px_rgba(0,0,0,0.28)] sm:rounded-[2.25rem] sm:p-2.5"
+      >
+        <div ref={wrapRef} className="relative">
+          {/* the silhouette */}
+          <div
+            aria-hidden
+            style={{
+              backgroundColor: FOLDER_DARK,
+              clipPath: silhouette ? `path("${silhouette}")` : undefined,
+              borderRadius: silhouette ? undefined : "1.75rem",
+            }}
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div
+              className="absolute inset-y-0 right-0 w-full sm:w-[62%]"
+              style={{
+                top: 0,
+                height: geo ? geo.mh : undefined,
+                WebkitMaskImage: "linear-gradient(to right, transparent, #000 60%)",
+                maskImage: "linear-gradient(to right, transparent, #000 60%)",
+              }}
+            >
+              {image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={image} alt="" className="size-full object-cover opacity-60" />
+              ) : (
+                <div className="absolute -inset-y-10 -left-[20%] right-[-8%] -skew-x-[14deg] opacity-80 [background-image:repeating-linear-gradient(90deg,rgba(15,22,30,0.3)_0_2px,transparent_2px_46px),repeating-linear-gradient(0deg,rgba(15,22,30,0.28)_0_2px,transparent_2px_52px),linear-gradient(165deg,#6f8795,#2a3743_70%)]" />
+              )}
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(51,55,63,0.85),transparent_55%)]" />
+            </div>
+          </div>
+
+          {/* panel */}
+          <div ref={mainRef} className="relative z-10 px-5 pb-10 pt-8 text-white sm:px-[6%] sm:pt-10">
+            <div className="relative z-20 lg:max-w-[50%]">
+              <div
+                data-reveal
+                style={{ backgroundColor: accent }}
+                className="relative flex h-[3.6rem] w-[9.4rem] items-center overflow-hidden rounded-2xl pl-7"
+              >
+                <span aria-hidden className="absolute left-[3.1rem] top-2.5 size-[1.15rem] rounded-full bg-[#f08a4b] shadow-[0_2px_4px_rgba(0,0,0,0.25)]" />
+                <span aria-hidden className="absolute bottom-0 left-12 h-8 w-[3.6rem] -skew-x-[18deg] rounded-t-[1.2rem] bg-white/90 shadow-[0_6px_10px_rgba(0,0,0,0.2)]" />
+              </div>
+
+              <h2 data-reveal className="mt-7 text-[1.9rem] font-bold leading-[1.08] tracking-tight sm:text-[2.9rem]">
+                {lines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </h2>
+              <p data-reveal className="mt-5 max-w-[22rem] text-pretty text-sm leading-snug text-white/75">
+                {subheading}
+              </p>
+
+              <form data-reveal noValidate onSubmit={(e) => e.preventDefault()} className="relative mt-8 max-w-[28rem]">
+                <div className="flex items-center gap-2 rounded-2xl bg-white p-2 pl-3.5 text-[#25272d] shadow-[0_1px_2px_rgba(0,0,0,0.12),0_18px_32px_-18px_rgba(0,0,0,0.55)] transition-shadow duration-500 focus-within:shadow-[0_0_0_4px_rgba(255,255,255,0.22),0_18px_32px_-18px_rgba(0,0,0,0.55)]">
+                  <label htmlFor={inputId} className="flex min-w-0 flex-1 items-center gap-2.5">
+                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-[#fbe4dd] text-[#c4654d]">
+                      <MailIcon className="size-3.5" />
+                    </span>
+                    <span className="sr-only">Email address</span>
+                    <input
+                      id={inputId}
+                      type="email"
+                      autoComplete="email"
+                      inputMode="email"
+                      value={email}
+                      placeholder={placeholder}
+                      aria-invalid={error ? true : undefined}
+                      aria-describedby={error ? `${inputId}-error` : undefined}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (error) setError("");
+                      }}
+                      className="h-10 w-full min-w-0 bg-transparent text-[14px] font-semibold text-[#25272d] outline-none placeholder:font-medium placeholder:text-[#25272d]/45"
+                    />
+                  </label>
+                  <LiquidFillButton
+                    type="submit"
+                    action={submit}
+                    loadingText="Joining…"
+                    doneText={successText}
+                    resetAfter={2400}
+                    holdMs={1600}
+                    onDone={() => setEmail("")}
+                    style={{ backgroundColor: accent }}
+                    className="h-11 shrink-0 rounded-xl px-5 text-white sm:px-7"
+                  >
+                    {ctaText}
+                  </LiquidFillButton>
+                </div>
+                <p
+                  id={`${inputId}-error`}
+                  role="alert"
+                  className={cn(
+                    "pointer-events-none absolute left-1 top-full mt-1.5 text-xs text-[#ffb4a8] transition-[opacity,filter] duration-500",
+                    SOFT,
+                    error ? "opacity-100 blur-0" : "opacity-0 blur-[4px]",
+                  )}
+                >
+                  {error}
+                </p>
+              </form>
+
+              <p data-reveal className="mt-7 text-xs text-white/60">
+                {footnote}
+              </p>
+            </div>
+
+            {/* cards */}
+            {count > 0 && (
+              <div className="relative -mx-5 mt-2 overflow-hidden px-5 pb-1 pt-[6.4rem] sm:-mx-[6%] sm:px-[6%] lg:pointer-events-none lg:absolute lg:inset-0 lg:m-0 lg:rounded-[1.75rem] lg:p-0">
+                <div
+                  onMouseEnter={() => setPaused(true)}
+                  onMouseLeave={() => setPaused(false)}
+                  onFocus={() => setPaused(true)}
+                  onBlur={() => setPaused(false)}
+                  className="relative mx-auto h-[11rem] w-[min(18rem,78%)] lg:pointer-events-auto lg:absolute lg:left-[55%] lg:top-[31%] lg:mx-0 lg:w-[27%]"
+                >
+                  <div
+                    data-reveal
+                    className="absolute -top-[5.4rem] left-[4.5%] z-0 w-[76%] rounded-[1.6rem] rounded-b-none border-[5px] border-b-0 border-white/70 p-1.5 pb-14"
+                  >
+                    <p
+                      style={{ backgroundColor: "#d9857b" }}
+                      className="rounded-[1.1rem] px-3.5 py-2 text-[1.15rem] font-medium leading-[1.12] tracking-tight text-white shadow-[0_8px_16px_-8px_rgba(0,0,0,0.4)]"
+                    >
+                      {badge}
+                    </p>
+                  </div>
+
+                  {highlights.map((item, index) => {
+                    const offset = wrapOffset(index);
+                    const jumped = seen.current[index] !== undefined && Math.abs(offset - seen.current[index]) > 1;
+                    seen.current[index] = offset;
+                    const Icon = item.icon ?? MailIcon;
+                    const current = offset === 0;
+                    const edge = offset < 0 ? "to right" : "to left";
+                    const fade = offset === 0 ? undefined : `linear-gradient(${edge}, transparent 8%, #000 ${offset < 0 ? 75 : 55}%)`;
+                    return (
+                      <article
+                        key={item.title}
+                        aria-hidden={!current}
+                        style={{
+                          transform: `translateX(calc(${offset} * (100% + 0.75rem))) scale(${current ? 1 : 0.94})`,
+                          opacity: Math.abs(offset) > 1 ? 0 : current ? 1 : 0.5,
+                          filter: current ? "none" : "blur(2.5px)",
+                          WebkitMaskImage: fade,
+                          maskImage: fade,
+                          transitionDuration: jumped || reduced ? "0ms" : "700ms",
+                        }}
+                        className={cn(
+                          "absolute inset-0 z-10 flex flex-col overflow-hidden rounded-[1.6rem] bg-[linear-gradient(160deg,rgba(255,255,255,0.16),rgba(255,255,255,0.05)_60%)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_2px_rgba(0,0,0,0.25),0_26px_40px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-[transform,opacity,filter]",
+                          SOFT,
+                        )}
+                      >
+                        <div className="flex items-start justify-between">
+                          <span aria-hidden className="grid size-10 place-items-center rounded-2xl bg-[linear-gradient(145deg,#b9e56f,#86bd3c)] text-[#22300d] shadow-[0_8px_16px_-6px_rgba(134,189,60,0.6),inset_0_1px_0_rgba(255,255,255,0.5)]">
+                            <Icon className="size-[1.1rem]" />
+                          </span>
+                          <span className="text-[11px] font-medium tabular-nums text-white/45">
+                            {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+                          </span>
+                        </div>
+                        <h3 className="mt-4 text-[1.3rem] font-bold leading-none tracking-tight">{item.title}</h3>
+                        <p className="mt-2 text-pretty text-[13px] leading-snug text-white/65">{item.description}</p>
+                        {current && count > 1 && (
+                          <span aria-hidden className="absolute inset-x-5 bottom-3.5 h-[3px] overflow-hidden rounded-full bg-white/12">
+                            <span
+                              key={`${active}-${paused}`}
+                              className="block h-full origin-left rounded-full bg-[#b9e56f]"
+                              style={{
+                                animation: reduced ? undefined : `cta-folder-progress ${AUTOPLAY_MS}ms linear forwards`,
+                                animationPlayState: paused ? "paused" : "running",
+                              }}
+                            />
+                          </span>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* the folder step: empty dark tab, drawn by the silhouette */}
+          <div aria-hidden style={{ height: FOLDER_TAB_HEIGHT }} />
+          {/* logos inside the white notch beside the step */}
+          {sponsors.length > 0 && geo && (
+            <div
+              data-reveal
+              style={{ left: Math.max(geo.w * 0.37, 140) + 28, height: FOLDER_TAB_HEIGHT }}
+              className="absolute bottom-0 right-0 z-10 flex items-center"
+            >
+              <MarqueeBlock speed="slow" gap="3rem" fade pauseOnHover className="w-full">
+                {sponsors.map((sponsor) => (
+                  <span
+                    key={sponsor.name}
+                    data-marquee-item
+                    title={sponsor.name}
+                    className={cn(
+                      "flex h-6 shrink-0 items-center text-foreground opacity-70 transition-opacity duration-500 hover:opacity-100 sm:h-7 [&>img]:h-full [&>img]:w-auto [&>img]:max-w-28 [&>img]:object-contain [&>img]:brightness-0 dark:[&>img]:invert [&>svg]:h-full [&>svg]:w-auto",
+                      SOFT,
+                    )}
+                  >
+                    {sponsor.href ? (
+                      <a href={sponsor.href} aria-label={sponsor.name} className="flex h-full items-center">
+                        {sponsor.logo}
+                      </a>
+                    ) : (
+                      sponsor.logo
+                    )}
+                  </span>
+                ))}
+              </MarqueeBlock>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -2717,6 +3118,8 @@ export function CTASection({
   ...props
 }: CtaSectionProps) {
   switch (variant) {
+    case "subscribe-folder":
+      return <SubscribeFolderCta {...props} />;
     case "minimal":
       return <MinimalCta {...props} />;
     case "split":

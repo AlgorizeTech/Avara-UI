@@ -2,7 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Total files:** 363
+**Total files:** 365
 
 ## Available Files
 
@@ -53,6 +53,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/cta-section](/docs-md/nextjs-cta-section.md) - Source: `[framework]\cta-section\page.mdx`
 - [nextjs/cursor-animation](/docs-md/nextjs-cursor-animation.md) - Source: `[framework]\cursor-animation\page.mdx`
 - [nextjs/dashboard](/docs-md/nextjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
+- [nextjs/dashboards/design-office](/docs-md/nextjs-dashboards-design-office.md) - Source: `[framework]\dashboards\design-office\page.mdx`
 - [nextjs/data-flow](/docs-md/nextjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [nextjs/data-grid](/docs-md/nextjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
 - [nextjs/data-table](/docs-md/nextjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
@@ -234,6 +235,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/cta-section](/docs-md/reactjs-cta-section.md) - Source: `[framework]\cta-section\page.mdx`
 - [reactjs/cursor-animation](/docs-md/reactjs-cursor-animation.md) - Source: `[framework]\cursor-animation\page.mdx`
 - [reactjs/dashboard](/docs-md/reactjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
+- [reactjs/dashboards/design-office](/docs-md/reactjs-dashboards-design-office.md) - Source: `[framework]\dashboards\design-office\page.mdx`
 - [reactjs/data-flow](/docs-md/reactjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [reactjs/data-grid](/docs-md/reactjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
 - [reactjs/data-table](/docs-md/reactjs-data-table.md) - Source: `[framework]\data-table\page.mdx`

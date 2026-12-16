@@ -309,7 +309,6 @@ export function SandboxClient({ name }: { name: string }) {
   const isZeroPadded =
     name === "designs-toolkit" ||
     name === "falling-tags" ||
-    name === "hero-breathe" ||
     name === "hero-solar-snapshot" ||
     name === "navbar" ||
     name === "not-found" ||

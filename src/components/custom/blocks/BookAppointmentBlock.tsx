@@ -1,37 +1,65 @@
 "use client";
 
 import { BookingCard, type Booking, type BookingSlot } from "@/components/custom/blocks/BookingCardBlock";
-import { GlassBackdrop, GlassPanel, type SurfaceVariant } from "@/components/custom/blocks/GlassPanelBlock";
-import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
-import { ClockIcon, MapPinIcon } from "@/components/custom/ui/animated-icons";
+import { ProfileCard, type ProfileStat } from "@/components/custom/blocks/ProfileCardBlock";
+import {
+  Wizard,
+  WizardContainer,
+  WizardDescription,
+  WizardInput,
+  WizardNavigation,
+  WizardOption,
+  WizardOptionGroup,
+  WizardProgress,
+  WizardStep,
+  WizardTextarea,
+  WizardTitle,
+  useWizard,
+} from "@/components/custom/blocks/WizardBlock";
+import {
+  ArrowLeftIcon,
+  CalendarDaysIcon,
+  ClockIcon,
+  HomeIcon,
+  LockIcon,
+  MailCheckIcon,
+  MapPinIcon,
+  VideoIcon,
+} from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
-import React from "react";
+import React, { useState } from "react";
 
 // ==========================================
 // BOOK APPOINTMENT — a whole page that ends in a booking
 // ==========================================
-// Composed from library pieces: `GlassBackdrop` + `GlassPanel` for the surface,
-// `StarRating` for the scores, and `BookingCard` for the booking itself.
-// The services price list is optional.
+// Composed from library pieces: `ProfileCard` introduces the practitioner,
+// a card `Wizard` gathers the visit, who it is for and the concern, and the
+// last step is a `BookingCard` that takes the day and time and confirms.
 
 export interface Practitioner {
-  /** Full name as shown in the heading, e.g. "Dr. Priya Nair, MD". */
+  /** Full name as shown on the profile card, e.g. "Dr. Priya Nair, MD". */
   name: string;
-  /** How the confirmation refers to them, e.g. "Dr. Nair". Falls back to `name`. */
+  /** How the page and the confirmation refer to them, e.g. "Dr. Nair". Falls back to `name`. */
   shortName?: string;
   /** One line under the name, e.g. "Cardiology and general internal medicine". */
   specialties: string;
-  /** Where they work; appended to the confirmation. */
+  /** Where they work; shown under the profile and appended to the confirmation. */
   practice: string;
   photo: string;
   photoAlt?: string;
-  /** Overall score out of 5. Omit it (with `reviews`) to leave the score out. */
+  /** Overall score out of 5. With `reviews`, it feeds the default stats. */
   rating?: number;
   reviews?: number;
-  /** A sentence or two about them, shown over the portrait. */
+  /** A sentence or two about them, shown on the profile card. */
   summary?: string;
-  /** Shown with a pin under the summary, e.g. "Brooklyn, NY". */
+  /** Shown with a pin on the profile card, e.g. "Brooklyn, NY". */
   location?: string;
+  /** Chips on the profile card, e.g. `["Hypertension", "Heart failure"]`. */
+  skills?: string[];
+  /** Up to three numbers on the profile card. Defaults to reviews and rating. */
+  stats?: ProfileStat[];
+  /** The line on the card's cover. Defaults to "Accepting new patients". */
+  status?: string;
 }
 
 /** One thing they offer, e.g. a first consultation. */
@@ -39,7 +67,7 @@ export interface Service {
   name: string;
   /** One short line on what the visit covers. */
   description?: string;
-  /** Marks the one people book most; it is drawn first, on a tinted row. */
+  /** Marks the one people book most; it is listed first with a badge. */
   popular?: boolean;
   /** e.g. "45 min". */
   duration: string;
@@ -53,10 +81,27 @@ export interface SlotGroup {
   slots: BookingSlot[];
 }
 
+export type VisitMode = "clinic" | "video";
+export type PatientType = "new" | "returning";
+
+/** Everything gathered by the page when the person confirms. */
+export interface Appointment extends Booking {
+  service?: Service;
+  mode: VisitMode;
+  name: string;
+  email: string;
+  phone?: string;
+  patient: PatientType;
+  /** What brings them in, in their own words. */
+  reason: string;
+  /** How long it has been going on, if they said. */
+  since?: string;
+}
+
 export interface BookAppointmentProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSubmit"> {
   practitioner: Practitioner;
-  /** What they offer, as a price list under the portrait and booker. Omit to leave it out. */
+  /** What they offer. The first step lists them; omit to skip the choice and only ask how to meet. */
   services?: Service[];
   /** Time slots on offer. The groups are joined, in order, into one line of times. */
   slotGroups: SlotGroup[];
@@ -66,32 +111,96 @@ export interface BookAppointmentProps
    * Called when the person confirms. Return a promise to keep the button busy
    * until the booking is really made; a rejection returns to the form.
    */
-  onBook?: (booking: Booking) => void | Promise<void>;
-  /** Heading over the booking panel. */
-  bookingHeading?: string;
-  /** Frosted glass over an aurora, or solid cards with a shadow. */
-  variant?: SurfaceVariant;
-  /** The three aurora colours behind the glass. Ignored by `solid`, and by `glass` when `bgImage` is set. */
-  aurora?: [string, string, string];
-  /** A photograph behind the glass panels, shown instead of the aurora. Only the `glass` look uses it. */
-  bgImage?: string;
+  onBook?: (appointment: Appointment) => void | Promise<void>;
+  /** Short reassurances under the form, such as the cancellation policy. Up to three show. */
+  policies?: string[];
 }
 
-// The panels arrive in turn: blur and 14px down, 80ms apart (--i). The
-// portrait drifts in scale on hover. Both hold still under prefers-reduced-motion.
+// The three columns arrive in turn: blur and 14px down, 80ms apart (--i).
+// Both hold still under prefers-reduced-motion.
 const BOOK_APPOINTMENT_CSS = `
-.ba-in { animation: ba-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms) backwards; }
+.ba-in { animation: ba-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms) backwards; }
 @keyframes ba-in { from { opacity: 0; transform: translateY(14px); filter: blur(10px); } }
-.ba-photo { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.ba-portrait:hover .ba-photo { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) {
   .ba-root *, .ba-root { animation: none !important; transition-duration: 0s !important; }
 }
 `;
 
 const stagger = (i: number) => ({ "--i": i }) as React.CSSProperties;
-// Over a photograph the glass needs more body, or small text loses its contrast.
-const ON_PHOTO = "bg-card/65 dark:bg-card/45";
+
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const DEFAULT_POLICIES = [
+  "Free to reschedule up to 24 hours before",
+  "Your details stay private to the clinic",
+  "A reminder lands in your inbox the day before",
+];
+const POLICY_ICONS = [CalendarDaysIcon, LockIcon, MailCheckIcon];
+
+const MODES: { value: VisitMode; title: string; icon: React.ReactNode }[] = [
+  { value: "clinic", title: "In the clinic", icon: <HomeIcon /> },
+  { value: "video", title: "Video call", icon: <VideoIcon /> },
+];
+const PATIENTS: { value: PatientType; title: string; description: string }[] = [
+  { value: "new", title: "First visit", description: "I have not been seen here before" },
+  { value: "returning", title: "Returning", description: "I am already a patient" },
+];
+const SINCE = ["Just started", "A few days", "A few weeks", "Months or longer"];
+
+/** A field's `error` prop, left out when there is nothing to say (the wizard types forbid `undefined`). */
+const problem = (message: string | false) => (message ? { error: message } : {});
+
+/** The same quiet pill the wizard's own Back button wears, for the one step that has no Continue. */
+function BackButton({ label = "Back" }: { label?: string }) {
+  const { prevStep } = useWizard();
+  return (
+    <div data-arrive="" className="mt-1 flex">
+      <button
+        type="button"
+        onClick={prevStep}
+        className={cn(
+          "inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-medium text-foreground sm:h-11 sm:px-5 sm:text-sm",
+          "transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-200",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          WELL,
+          WELL_HOVER,
+        )}
+      >
+        <ArrowLeftIcon className="size-4" /> {label}
+      </button>
+    </div>
+  );
+}
+
+/** What was chosen so far, shown above the calendar, with a way back to change it. */
+function VisitRecap({ service, mode, practiceName }: { service: Service | undefined; mode: VisitMode; practiceName: string }) {
+  const { goToStep } = useWizard();
+  const ModeIcon = mode === "video" ? VideoIcon : MapPinIcon;
+  return (
+    <div data-arrive="" className={cn("flex items-center gap-3 rounded-[1.25rem] p-3 sm:p-3.5", WELL)}>
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] [&_svg]:size-4">
+        <ModeIcon />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-medium text-foreground sm:text-sm">
+          {service?.name ?? (mode === "video" ? "Video visit" : "Clinic visit")}
+        </span>
+        <span className="block truncate text-xs text-muted-foreground">
+          {[mode === "video" ? "Video call" : practiceName, service?.duration, service?.price].filter(Boolean).join(" · ")}
+        </span>
+      </span>
+      <button
+        type="button"
+        onClick={() => goToStep(0)}
+        className="shrink-0 rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Change
+      </button>
+    </div>
+  );
+}
 
 export function BookAppointment({
   practitioner,
@@ -99,153 +208,265 @@ export function BookAppointment({
   slotGroups,
   unavailable,
   onBook,
-  bookingHeading = "Schedule a visit",
-  variant = "glass",
-  aurora = ["#c4b5fd", "#99f6e4", "#fde68a"],
-  bgImage,
+  policies = DEFAULT_POLICIES,
   className,
   ...props
 }: BookAppointmentProps) {
-  const photo = bgImage && variant === "glass" ? ON_PHOTO : "";
-  const hasScore = practitioner.rating !== undefined;
-  // The most-booked service leads, as the price-list guidance says.
+  const who = practitioner.shortName ?? practitioner.name;
+  // The most-booked service leads.
   const orderedServices = [...services].sort((a, b) => Number(!!b.popular) - Number(!!a.popular));
 
+  const [serviceName, setServiceName] = useState("");
+  const [mode, setMode] = useState<VisitMode>("clinic");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [patient, setPatient] = useState<PatientType | "">("");
+  const [reason, setReason] = useState("");
+  const [since, setSince] = useState("");
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  // Once booked the form behind the confirmation is done; the summary takes its place.
+  const [booked, setBooked] = useState(false);
+
+  const touch = (field: string) => setTouched((t) => ({ ...t, [field]: true }));
+  const service = services.find((s) => s.name === serviceName);
+  const stats =
+    practitioner.stats ??
+    [
+      ...(practitioner.reviews !== undefined ? [{ label: "Reviews", value: practitioner.reviews }] : []),
+      ...(practitioner.rating !== undefined ? [{ label: "Rating", value: practitioner.rating, decimals: 1 }] : []),
+    ];
+
+  const nameOk = name.trim().length >= 2;
+  const emailOk = EMAIL.test(email.trim());
+  const youOk = nameOk && emailOk && patient !== "";
+  const reasonOk = reason.trim().length >= 10;
+
+  const book = async ({ day, slot }: Booking) => {
+    await onBook?.({
+      day,
+      slot,
+      ...(service ? { service } : {}),
+      mode,
+      name: name.trim(),
+      email: email.trim(),
+      ...(phone.trim() ? { phone: phone.trim() } : {}),
+      patient: patient || "new",
+      reason: reason.trim(),
+      ...(since ? { since } : {}),
+    });
+    setBooked(true);
+  };
+
+  const summary: [string, string][] = [
+    ["Visit", [service?.name, mode === "video" ? "Video call" : "In the clinic"].filter(Boolean).join(" · ")],
+    ["Patient", `${name.trim()} · ${email.trim()}`],
+    ["Concern", reason.trim()],
+  ];
+
   return (
-    <GlassBackdrop
-      variant={variant}
-      aurora={aurora}
-      {...(bgImage ? { bgImage } : {})}
-      gridClassName="ba-root gap-3 sm:gap-4"
-      className={className}
+    <div
+      className={cn("ba-root w-full bg-muted/50 p-3 text-foreground sm:p-5 lg:p-8", className)}
       {...props}
     >
       <style>{BOOK_APPOINTMENT_CSS}</style>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-8">
+        {/* The practitioner stays in view while the form moves. */}
+        <aside className="ba-in flex flex-col gap-3 lg:sticky lg:top-6" style={stagger(0)}>
+          <ProfileCard
+            name={practitioner.name}
+            role={practitioner.specialties}
+            avatar={practitioner.photo}
+            location={practitioner.location ?? null}
+            status={practitioner.status ?? "Accepting new patients"}
+            stats={stats}
+            {...(practitioner.summary ? { bio: practitioner.summary } : {})}
+            {...(practitioner.skills ? { skills: practitioner.skills } : {})}
+            className="w-full"
+          />
+          <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+            <HomeIcon className="size-3.5 shrink-0" /> {practitioner.practice}
+          </p>
+        </aside>
 
-      {/* The portrait fills its panel; the introduction sits on a dark fade at the foot. */}
-      <GlassPanel
-        shape="slab"
-        className="ba-in ba-portrait relative min-h-[26rem] overflow-hidden md:col-span-6 lg:col-span-7"
-        style={stagger(0)}
-      >
-        <img
-          src={practitioner.photo}
-          alt={practitioner.photoAlt ?? practitioner.name}
-          loading="lazy"
-          className="ba-photo absolute inset-0 size-full object-cover object-top"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
-        />
-        <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 text-white sm:p-7">
-          {hasScore && (
-            <div className="flex items-center gap-2">
-              <StarRating
-                rating={practitioner.rating ?? 0}
-                size={14}
-                showText={false}
-                activeColor="text-amber-400"
-                inactiveColor="text-white/30"
-                role="img"
-                aria-label={`${practitioner.rating} out of 5`}
-              />
-              <p className="text-xs tabular-nums text-white/85">
-                <span className="font-semibold text-white">{practitioner.rating}</span>
-                {practitioner.reviews !== undefined && ` · ${practitioner.reviews} reviews`}
-              </p>
-            </div>
-          )}
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{practitioner.name}</h1>
-            <p className="mt-1 text-sm text-white/80">{practitioner.specialties}</p>
-          </div>
-          {practitioner.summary && (
-            <p className="max-w-md text-[13px] leading-relaxed text-white/75 text-pretty sm:text-sm">{practitioner.summary}</p>
-          )}
-          {practitioner.location && (
-            <p className="flex items-center gap-1.5 text-xs text-white/75">
-              <MapPinIcon className="size-3.5 shrink-0" /> {practitioner.location}
+        <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
+          <header className="ba-in px-1" style={stagger(1)}>
+            <p className="text-xs font-medium uppercase tracking-wide text-primary">Book an appointment</p>
+            <h1 className="mt-1.5 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+              See {who} in four quick steps
+            </h1>
+            <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted-foreground sm:text-sm">
+              <ClockIcon className="size-3.5 shrink-0" /> Takes about two minutes
             </p>
+          </header>
+
+          <Wizard className="ba-in" style={stagger(2)}>
+            <WizardProgress />
+            <WizardContainer>
+              <WizardStep index={0} label="Visit">
+                <WizardTitle>What would you like to book?</WizardTitle>
+                <WizardDescription>
+                  {services.length ? "Pick the visit that fits, then how you would like to meet." : `Tell us how you would like to meet ${who}.`}
+                </WizardDescription>
+                {orderedServices.length > 0 && (
+                  <WizardOptionGroup columns={1} value={serviceName} onValueChange={setServiceName} aria-label="Service">
+                    {orderedServices.map((s) => (
+                      <WizardOption
+                        key={s.name}
+                        value={s.name}
+                        title={
+                          <>
+                            {s.name}
+                            {s.popular && (
+                              <span className="ml-2 rounded-full bg-primary px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
+                                Most booked
+                              </span>
+                            )}
+                          </>
+                        }
+                        description={
+                          <>
+                            <span className="tabular-nums">{[s.duration, s.price].filter(Boolean).join(" · ")}</span>
+                            {s.description && <> — {s.description}</>}
+                          </>
+                        }
+                      />
+                    ))}
+                  </WizardOptionGroup>
+                )}
+                <p className="-mb-2 text-xs font-medium text-foreground sm:text-[13px]">How would you like to meet?</p>
+                <WizardOptionGroup value={mode} onValueChange={(v) => setMode(v as VisitMode)} aria-label="Visit type">
+                  {MODES.map((m) => (
+                    <WizardOption
+                      key={m.value}
+                      value={m.value}
+                      title={m.title}
+                      icon={m.icon}
+                      description={m.value === "clinic" ? practitioner.practice : "A secure link arrives by email"}
+                    />
+                  ))}
+                </WizardOptionGroup>
+                <WizardNavigation disabled={services.length > 0 && !service} />
+              </WizardStep>
+
+              <WizardStep index={1} label="You">
+                <WizardTitle>Who is the visit for?</WizardTitle>
+                <WizardDescription>We only use this to confirm the booking and send reminders.</WizardDescription>
+                <WizardInput
+                  label="Full name"
+                  placeholder="Jordan Lee"
+                  autoComplete="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  onBlur={() => touch("name")}
+                  {...problem(touched.name === true && !nameOk && "Please enter your name.")}
+                />
+                <WizardInput
+                  label="Email"
+                  type="email"
+                  inputMode="email"
+                  placeholder="jordan@example.com"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  onBlur={() => touch("email")}
+                  {...problem(touched.email === true && !emailOk && "That email does not look right.")}
+                />
+                <WizardInput
+                  label="Phone (optional)"
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="(555) 010-0199"
+                  autoComplete="tel"
+                  hint="Only used if the clinic needs to reach you on the day."
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
+                <p className="-mb-2 text-xs font-medium text-foreground sm:text-[13px]">Have you been seen here before?</p>
+                <WizardOptionGroup value={patient} onValueChange={(v) => setPatient(v as PatientType)} aria-label="Patient type">
+                  {PATIENTS.map((p) => (
+                    <WizardOption key={p.value} {...p} />
+                  ))}
+                </WizardOptionGroup>
+                <WizardNavigation disabled={!youOk} />
+              </WizardStep>
+
+              <WizardStep index={2} label="Concern">
+                <WizardTitle>What brings you in?</WizardTitle>
+                <WizardDescription>A few words help {who} prepare, so the time goes to you.</WizardDescription>
+                <WizardTextarea
+                  label="Describe the problem"
+                  placeholder="For example: chest tightness when climbing stairs, on and off for a month."
+                  rows={4}
+                  value={reason}
+                  onChange={(e) => setReason(e.target.value)}
+                  onBlur={() => touch("reason")}
+                  {...(touched.reason === true && !reasonOk
+                    ? { error: "A sentence or so is enough, at least 10 characters." }
+                    : { hint: "Not for emergencies. If it is urgent, call your local emergency number." })}
+                />
+                <p className="-mb-2 text-xs font-medium text-foreground sm:text-[13px]">How long has it been going on? (optional)</p>
+                <WizardOptionGroup value={since} onValueChange={setSince} aria-label="How long">
+                  {SINCE.map((s) => (
+                    <WizardOption key={s} value={s} title={s} />
+                  ))}
+                </WizardOptionGroup>
+                <WizardNavigation disabled={!reasonOk} nextLabel="Choose a time" />
+              </WizardStep>
+
+              <WizardStep index={3} label="Time">
+                <WizardTitle>{booked ? "Your visit is booked" : "Pick a day and time"}</WizardTitle>
+                <WizardDescription>
+                  {booked ? `All set, ${name.trim().split(/\s+/)[0]}. Here is what we have.` : `Open slots with ${who}. You can still change it after booking.`}
+                </WizardDescription>
+                {!booked && <VisitRecap service={service} mode={mode} practiceName={practitioner.practice} />}
+                <div data-arrive="">
+                  <BookingCard onBook={book}>
+                    <BookingCard.Month />
+                    <BookingCard.Days className="-mx-1 mt-4" {...(unavailable ? { unavailable } : {})} />
+                    <BookingCard.Times slots={slotGroups.flatMap((group) => group.slots)} />
+                    <BookingCard.Submit className="mt-6">Confirm booking</BookingCard.Submit>
+                    <BookingCard.Confirmation
+                      description={`We sent the details to ${email.trim()}.`}
+                      withName={who}
+                      place={practitioner.practice}
+                    />
+                  </BookingCard>
+                </div>
+                {booked ? (
+                  <dl className={cn("ba-in rounded-[1.25rem] px-4 py-1.5 text-sm", WELL)} style={stagger(1)}>
+                    {summary.map(([term, detail]) => (
+                      <div key={term} className="flex items-start justify-between gap-6 py-2.5">
+                        <dt className="shrink-0 text-muted-foreground">{term}</dt>
+                        <dd className="min-w-0 text-pretty text-right font-medium text-foreground">{detail}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <BackButton label="Back to your concern" />
+                )}
+              </WizardStep>
+            </WizardContainer>
+          </Wizard>
+
+          {policies.length > 0 && (
+            <ul className="ba-in grid gap-2 sm:grid-cols-3" style={stagger(3)}>
+              {policies.slice(0, 3).map((policy, i) => {
+                const Icon = POLICY_ICONS[i] ?? CalendarDaysIcon;
+                return (
+                  <li key={policy} className="flex items-start gap-2.5 px-1 text-xs leading-snug text-muted-foreground">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                      <Icon className="size-3.5" />
+                    </span>
+                    <span className="pt-1 text-pretty">{policy}</span>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
-      </GlassPanel>
-
-      {/* The BookingCard is the panel's whole inside, so its confirmation covers the panel edge to edge. */}
-      <GlassPanel
-        shape="slab"
-        className={cn("ba-in flex flex-col md:col-span-6 lg:col-span-5", photo)}
-        style={stagger(1)}
-      >
-        <BookingCard className="flex flex-1 flex-col p-5 sm:p-6" {...(onBook ? { onBook } : {})}>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
-            <div className="min-w-[8.5rem] flex-1">
-              <h2 className="text-base font-semibold tracking-tight sm:text-lg">{bookingHeading}</h2>
-              <p className="flex items-center gap-1 truncate text-xs text-foreground/60">
-                <ClockIcon className="size-3 shrink-0" /> with {practitioner.shortName ?? practitioner.name}
-              </p>
-            </div>
-            <BookingCard.Month />
-          </div>
-          <BookingCard.Days className="-mx-1 mt-5" {...(unavailable ? { unavailable } : {})} />
-          <BookingCard.Times slots={slotGroups.flatMap((group) => group.slots)} />
-          <span aria-hidden className="flex-1" />
-          <BookingCard.Submit className="mt-6" />
-          <BookingCard.Confirmation
-            withName={practitioner.shortName ?? practitioner.name}
-            place={practitioner.practice}
-          />
-        </BookingCard>
-      </GlassPanel>
-
-      {services.length > 0 && (
-        <GlassPanel
-          className={cn("ba-in p-5 sm:p-7 md:col-span-6 lg:col-span-12", photo)}
-          style={stagger(2)}
-        >
-          <section aria-labelledby="ba-services">
-            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
-              <h2 id="ba-services" className="text-lg font-semibold tracking-tight sm:text-xl">Services</h2>
-              <p className="text-xs text-foreground/60">Prices are starting prices. Pick a time above to book.</p>
-            </div>
-            <ul className="mt-5 grid gap-x-12 gap-y-1 lg:grid-cols-2">
-              {orderedServices.map((service, i) => (
-                <li
-                  key={service.name}
-                  className={cn(
-                    "ba-in rounded-2xl px-4 py-3.5",
-                    service.popular ? "bg-primary/[0.08] lg:col-span-2" : "border-b border-foreground/10 last:border-b-0",
-                  )}
-                  style={stagger(3 + i)}
-                >
-                  <div className="flex items-baseline gap-3">
-                    <h3 className="shrink-0 text-sm font-semibold sm:text-base">{service.name}</h3>
-                    {service.popular && (
-                      <span className="shrink-0 rounded-full bg-primary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
-                        Most booked
-                      </span>
-                    )}
-                    <span aria-hidden className="mb-1 min-w-4 flex-1 self-end border-b border-dotted border-foreground/25" />
-                    {service.price && <span className="shrink-0 text-sm font-semibold tabular-nums sm:text-base">{service.price}</span>}
-                  </div>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-foreground/60 sm:text-[13px]">
-                    <span className="inline-flex items-center gap-1 tabular-nums">
-                      <ClockIcon className="size-3 shrink-0" /> {service.duration}
-                    </span>
-                    {service.description && (
-                      <>
-                        <span aria-hidden>·</span>
-                        <span className="text-pretty">{service.description}</span>
-                      </>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </GlassPanel>
-      )}
-    </GlassBackdrop>
+      </div>
+    </div>
   );
 }
 

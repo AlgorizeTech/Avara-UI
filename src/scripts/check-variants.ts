@@ -42,6 +42,9 @@ const SUMMARY_MAX = 120;
 const LEGACY_AGENT_GAPS = new Set([
   "tabs", "calendar", "video-accordion", "arc-process", "design-components-folder",
   "folder", "qr-code-generator", "user-graph", "wallet",
+  // 18 heroes cannot fit a picker of 4 groups x 4 variants; the two overflow items
+  // (marvella-hero, solar-snapshot-hero) are offered through `relatedItems`.
+  "hero",
 ]);
 const gap = (slug: string, msg: string) => (LEGACY_AGENT_GAPS.has(slug) ? warn(msg) : fail(msg));
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
