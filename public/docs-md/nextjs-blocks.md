@@ -21,15 +21,15 @@ built from Avara UI's own components, so installing one also installs its pieces
 - [Component Wall](https://avaraui.com/docs-md/nextjs-component-wall.md): A landing hero with two endless walls of screenshots and a copyable install line.
 - [Portfolio Showcase](https://avaraui.com/docs-md/nextjs-portfolio-showcase.md): An endless, draggable masonry canvas for portfolios, with a project modal.
 - [Flavour Carousel](https://avaraui.com/docs-md/nextjs-flavour-carousel.md): A product hero where flavour tiles turn a ring around one cup.
-- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero.
+- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero.
 
 **Marketing Sections**
 
 - [Bento Showcase](https://avaraui.com/docs-md/nextjs-bento-showcase.md): A six-card marketing bento grid for agency and services landing pages.
-- [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): An animated stats section in four designs, that counts up when scrolled into view.
-- [CTA Section](https://avaraui.com/docs-md/nextjs-cta-section.md): A closing call-to-action section in four layouts, chosen with the `variant` prop.
+- [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards, a divider grid and two kinds…
+- [CTA Section](https://avaraui.com/docs-md/nextjs-cta-section.md): A closing call-to-action section: a newsletter card with a liquid-fill subscribe button and a hanging sponsor tab, plus the scorecard, portal, offer…
 - [Data Flow](https://avaraui.com/docs-md/nextjs-data-flow.md): A section that draws sources, a core and results, joined by connectors measured from the cards.
-- [FAQ Section](https://avaraui.com/docs-md/nextjs-faq-section.md): An animated FAQ section with an expandable question accordion, in two layouts.
+- [FAQ Section](https://avaraui.com/docs-md/nextjs-faq-section.md): An FAQ section with an expandable question list, in three layouts that each install on their own.
 - [Platform Grid](https://avaraui.com/docs-md/nextjs-platform-grid.md): A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
 - [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
 - [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): A testimonials section in five layouts, from a marquee to a stacked carousel.
@@ -38,14 +38,14 @@ built from Avara UI's own components, so installing one also installs its pieces
 
 **Headers & Footers**
 
-- [Footer](https://avaraui.com/docs-md/nextjs-footer.md): A responsive footer in nine designs, chosen with the `variant` prop.
+- [Footer](https://avaraui.com/docs-md/nextjs-footer.md): A responsive footer in seven designs chosen with `variant`, plus eight more footers taken from the templates, each its own install.
 - [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): A responsive navigation bar in seven designs, with a slide-out menu on mobile.
 - [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
 
 **Pages & App Screens**
 
 - [Auth Forms](https://avaraui.com/docs-md/nextjs-auth-forms.md): Login and register forms for React, in a passwordless step-by-step flow, a minimal form, glass over a photo, or a split layout with drifting ribbons.
-- [Book Appointment](https://avaraui.com/docs-md/nextjs-book-appointment.md): A complete booking page: a portrait and introduction beside a day and time booker, then a services price list.
+- [Book Appointment](https://avaraui.com/docs-md/nextjs-book-appointment.md): A booking page that works like a real clinic's: a profile card for the practitioner, a short wizard for the visit and the patient's details, then a…
 - [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home in three looks, driven entirely by props.
 - [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): An e-commerce product page section in four layouts, with a synced image gallery.
 - [Profile Page](https://avaraui.com/docs-md/nextjs-profile-page.md): A person as a page: frosted panels over an aurora backdrop, in three surface styles.

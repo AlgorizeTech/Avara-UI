@@ -552,7 +552,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Auth Forms",
-        slug: "auth-forms",
+        slug: "auth-forms", badge: "Updated", updatedOn: "2026-12-16",
         keywords: [
           "login",
           "log in",
@@ -573,7 +573,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Book Appointment",
-        slug: "book-appointment",
+        slug: "book-appointment", badge: "Updated", updatedOn: "2026-12-16",
         keywords: ["booking", "appointment", "schedule", "calendar", "slots", "doctor", "clinic", "reservation"],
       },
       {
@@ -588,7 +588,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Dashboard",
-        slug: "dashboard",
+        slug: "dashboard", badge: "Updated", updatedOn: "2026-12-16",
         keywords: [
           "dashboard", "admin", "overview", "analytics", "metrics", "kpi",
           "chart", "activity", "feed", "traffic", "sources", "countries",
@@ -597,11 +597,11 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Counter Section",
-        slug: "counter-section",
+        slug: "counter-section", badge: "Updated", updatedOn: "2026-12-16",
         keywords: [
           "counter", "stats", "metrics", "numbers", "kpi",
-          "revenue", "satisfaction", "odometer", "ticker", "bento",
-          "social proof", "halftone", "hud", "spotlight", "scramble",
+          "revenue", "satisfaction", "odometer", "ticker", "roll", "blur",
+          "social proof", "tabs", "period", "trust strip", "growth", "cards",
         ],
       },
       {
@@ -610,7 +610,10 @@ const rawNavigation: NavigationItem[] = [
         keywords: [
           "cta", "call to action", "brand pillars", "pillars", "scorecard",
           "conversion", "marketing", "features", "framer", "services",
+          "signup", "sign up", "email capture", "waitlist", "early access", "closing section",
         ],
+        badge: "Updated",
+        updatedOn: "2026-12-16",
       },
       {
         label: "Flavour Carousel",
@@ -619,12 +622,19 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Data Flow",
-        slug: "data-flow",
+        slug: "data-flow", badge: "Updated", updatedOn: "2026-12-16",
         keywords: ["data", "flow", "pipeline", "sources", "diagram", "connectors", "ai", "intelligence", "process"],
       },
       {
         label: "Footer",
         slug: "footer",
+        badge: "Updated",
+        updatedOn: "2026-12-16",
+        keywords: [
+          "footer", "site footer", "marquee footer", "wordmark footer", "newsletter footer",
+          "veloce", "mailora", "animora", "artora", "avara", "marvella", "offgrid", "orbique",
+          "template footer", "studio footer", "agency footer", "fashion footer", "dark footer",
+        ],
       },
       {
         label: "FAQ Section",
@@ -643,6 +653,9 @@ const rawNavigation: NavigationItem[] = [
           "support",
           "nature",
           "canvas",
+          "veloce faq",
+          "template faq",
+          "multi open accordion",
         ],
       },
       {
@@ -690,13 +703,14 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Hero",
-        slug: "hero",
+        slug: "hero", badge: "Updated", updatedOn: "2026-12-16",
         keywords: [
           "hero", "landing", "banner", "above the fold",
           "honeycomb", "hexagon", "mosaic", "norway", "travel", "nature",
           "carousel", "slider", "tour", "queue", "glass", "autoplay",
           "fashion", "lookbook", "editorial", "clothing", "store", "tilt",
           "support", "ai", "saas", "bento", "counter", "cta",
+          "veloce", "orbique", "animora", "artora", "wordmark", "marvella", "template", "studio", "agency", "interiors", "video hero",
           "collage", "kindergarten", "school", "photos", "badge", "video", "playful",
           "typing", "typewriter", "bounce", "pet shop", "doctor", "healthcare",
         ],

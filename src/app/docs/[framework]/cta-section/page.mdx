@@ -5,11 +5,36 @@ export const metadata = docsPageMetadata("cta-section");
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
 
 # Shadcn CTA Section
 
-A closing call-to-action section in four layouts, chosen with the `variant` prop.
+A closing call-to-action section: a newsletter card with a liquid-fill subscribe button and a hanging sponsor tab, plus the scorecard, portal, offer and app layouts.
+
+export const usageSubscribeFolder = `import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+
+export default function SubscribeFolderExample() {
+  return (
+    <CTASection
+      variant="subscribe-folder"
+      badge="Inside every issue"
+      heading={"Get The Best Design\nIdeas Every Week"}
+      subheading="Short emails on interfaces, motion and shipping. Free for 24,000+ readers."
+      ctaText="Subscribe"
+      placeholder="Enter your email"
+      footnote="Join 24,000+ readers. Unsubscribe in one click."
+      onSubscribe={async (email) => {
+        await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+      }}
+    />
+  );
+}`;
+
+export const signupDemo = "src/preview/demos/cta-signup-demo.tsx";
 
 export const natureImages = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
@@ -116,11 +141,41 @@ export default function MobileAppExample() {
   );
 };`;
 
-<ExampleShowcase headingLevel={2}
+## CTA layouts
+
+The `cta-section` item: five designs picked with `variant`.
+
+<ExampleShowcase minHeight={620} headingLevel={2}
   name="cta-section"
   columns={1}
   installation={<Installation name="cta-section" usage="below" />}
   examples={[
+    {
+      title: 'Subscribe Folder — variant="subscribe-folder"',
+      subheading: "A newsletter card whose Subscribe button pours liquid when the address is in, with a sponsor tab hanging off the bottom edge like an upside-down folder.",
+      propNotes: [
+        {
+          prop: "onSubscribe",
+          effect: "receives the email. Resolve to pour the confirmation, throw to stay on the form with your message.",
+        },
+        {
+          prop: "sponsors",
+          effect: "are the logos in the marquee, each `{ name, logo?, href? }`; they are drawn in one colour. `highlights` sets the cycling cards.",
+        },
+      ],
+      props: {
+        variant: "subscribe-folder",
+        badge: "Inside every issue",
+        heading: "Get The Best Design\nIdeas Every Week",
+        subheading: "Short emails on interfaces, motion and shipping. Free for 24,000+ readers.",
+        ctaText: "Subscribe",
+        placeholder: "Enter your email",
+        footnote: "Join 24,000+ readers. Unsubscribe in one click.",
+      },
+      ground: "stone",
+      usage: usageSubscribeFolder,
+      code: extractCode("src/components/custom/blocks/CtaSectionBlock.tsx"),
+    },
     {
       title: 'Offer Showcase — variant="offer-showcase"',
       subheading: "A promotional offer card flanked by moving reels of photos, with the price counting up.",
@@ -150,7 +205,6 @@ export default function MobileAppExample() {
         images: natureImages,
       },
       usage: usageOfferShowcase,
-      code: extractCode("src/components/custom/blocks/CtaSectionBlock.tsx"),
     },
   ]}
 />
@@ -204,6 +258,7 @@ export default function MobileAppExample() {
         ctaText: "Boek a demo",
         ctaHref: "#",
       },
+      ground: "stone",
       usage: usageBrandPillars,
     },
     {
@@ -240,14 +295,60 @@ export default function MobileAppExample() {
   ]}
 />
 
+## Sign-up CTA
+
+The `cta-signup` item: an email field that confirms in place, with proof and a live product peek.
+
+<ExampleShowcase minHeight={760} headingLevel={2}
+  name="cta-signup"
+  columns={1}
+  installation={<Installation name="cta-signup" usage="below" />}
+  examples={[
+    {
+      title: "Developer tool beta waitlist",
+      description: "A closing sign-up for a product in beta: the form, proof beside the button and a trend line that draws itself in.",
+      propNotes: [
+        {
+          prop: "onSubmit",
+          effect: "may be async. Resolve to show the confirmation, throw to stay on the form with your message. The wiring is below the examples.",
+        },
+      ],
+            ground: "stone",
+      usage: extractSnippet(signupDemo, "devtool"),
+      code: extractCode("src/components/custom/blocks/CtaSignupBlock.tsx"),
+    },
+  ]}
+/>
+
+### Connect your endpoint
+
+```tsx
+import { CtaSignup } from "@/components/custom/blocks/CtaSignupBlock";
+
+// Resolve to show the confirmation. Throw to keep the form and show the message.
+export default function Signup() {
+  return (
+    <CtaSignup
+      onSubmit={async ({ email, audience }) => {
+        const res = await fetch("/api/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, audience }),
+        });
+        if (!res.ok) throw new Error("We couldn't save that address. Try again in a moment.");
+      }}
+    />
+  );
+}
+```
 
 ## About Shadcn CTA Section
 
-**What it is.** A call-to-action section with four layouts: `brand-pillars` (a feature list beside a live scorecard), `concentric-portal` (a scroll-driven portal), `mobile-app` (an app showcase with a phone) and `offer-showcase` (a promotional offer). In `brand-pillars`, picking a pillar updates the scorecard, whose scores and meters animate.
+**What it is.** Two items on one page. `cta-section` is the set of layouts: `subscribe-folder`, `brand-pillars`, `concentric-portal`, `mobile-app` and `offer-showcase`. `cta-signup` is a sign-up closing section: an email field that turns into a confirmation, rating and avatar proof beside the button and a live product preview.
 
-**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, built with the library's Mobile Mockup, and no animation library. `color` sets the accent and falls back to your primary, and corner rounding follows `var(--radius)`. The layouts stack on small screens without horizontal overflow.
+**How it is built.** Both are theme-token surfaces separated by soft shadows. Copy and controls rise out of a blur one after another, and `subscribe-folder` reuses the Liquid Fill Button from Action Buttons for its submit. `cta-signup` is plain React and CSS keyframes, composed from the Pill Tabs, Avatar Stack and animated icons items. Looping parts pause off screen and everything shows its end state under `prefers-reduced-motion`.
 
-**When to use it.** Use it as the last section before the footer, where you want one clear ask. Pick `offer-showcase` for a promotion, `mobile-app` for an app download and `brand-pillars` for a services pitch.
+**When to use it.** Use `cta-signup` as the last section before the footer when the ask is an email address. It is a card, so give it a `max-w-6xl` column. Use `cta-section` for a promotion, an app download or a services pitch.
 
 ## For AI agents
 
@@ -256,22 +357,46 @@ export default function MobileAppExample() {
 **When to use**
 
 - The closing conversion block of a landing page
-- A promotional offer, an app download prompt or a services scorecard
+- An email sign-up or waitlist with proof and a product peek (`cta-signup`)
+- A promotional offer, an app download prompt or a services scorecard (`cta-section`)
 
 **When not to use**
 
-- An email sign-up: use <DocLink to="newsletter">Newsletter</DocLink>
+- A bare email box with no pitch: use <DocLink to="newsletter">Newsletter</DocLink>
 - A top-of-page headline: use <DocLink to="hero">Hero</DocLink>
 
 **Agent notes**
 
-- Import `{ CTASection }` from `@/components/custom/blocks/CtaSectionBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
-- `color` sets the accent. `brand-pillars` reads `PillarItem[]`; the others take their own copy and image props, listed in the props tables.
-- No animation library is needed.
+- Two items: `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and `cta-section` (import `{ CTASection }` from `@/components/custom/blocks/CtaSectionBlock`). Ask which one the user wants, then install only that item.
+- `cta-signup` takes `audiences` (one is enough) with a `preview` each; pass `onSubmit` to post the email, or the form only simulates a request. Keep it in a column no wider than `max-w-6xl`.
+- `cta-section` picks its layout with `variant`; ask the user which one first. `subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
 
 </AgentBrief>
 
 ## Props Reference
+
+### CtaSignup
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>audiences</code></td><td><code>CtaSignupAudience[]</code></td><td>Teams and Agencies</td><td>One pitch each: <code>id</code>, <code>label</code>, <code>icon</code>, <code>heading</code>, <code>accent</code>, <code>description</code>, <code>points</code>, <code>action</code> and <code>preview</code>. The switch shows from two.</td></tr>
+      <tr><td><code>defaultAudience</code></td><td><code>string</code></td><td>first audience</td><td>The <code>id</code> shown first.</td></tr>
+      <tr><td><code>onAudienceChange</code></td><td><code>(id: string) =&gt; void</code></td><td><code>undefined</code></td><td>Called when the switch moves.</td></tr>
+      <tr><td><code>onSubmit</code></td><td><code>({"({ email, audience }) => void | Promise<void>"})</code></td><td>simulated request</td><td>Resolve to show the confirmation; throw to stay on the form and show the error message.</td></tr>
+      <tr><td><code>badge</code></td><td><code>string</code></td><td>"Early access · 2,400 teams already in"</td><td>The live pill above the heading.</td></tr>
+      <tr><td><code>placeholder</code>, <code>note</code></td><td><code>string</code></td><td><code>"you@company.com"</code>, <code>"No credit card · Cancel anytime"</code></td><td>The field hint and the fine print under the form.</td></tr>
+      <tr><td><code>proof</code></td><td><code>{"{ avatars, rating?, label }"}</code></td><td>five faces, 4.9</td><td>Avatars, a star rating out of five and a caption.</td></tr>
+      <tr><td><code>ticker</code></td><td><code>{"{ name, action, avatar? }[]"}</code></td><td>three joins</td><td>Up to three names that drift over the preview. Pass <code>[]</code> to hide it.</td></tr>
+      <tr><td><code>successTitle</code>, <code>successMessage</code></td><td><code>string</code></td><td>"You're on the list"</td><td>The confirmation. <code>{"{email}"}</code> in the message becomes the address.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### CTASection
 
 <div className="overflow-x-auto mb-8">
   <table>
@@ -350,6 +475,9 @@ export default function MobileAppExample() {
         <td><code>"50%"</code></td>
         <td>Metric or score shown on the summary bar.</td>
       </tr>
+      <tr><td><code>onSubscribe</code></td><td><code>(email: string) =&gt; void | Promise&lt;void&gt;</code></td><td><code>undefined</code></td><td><code>subscribe-folder</code>: runs with the email. Resolve to pour the confirmation, throw to stay on the form.</td></tr>
+      <tr><td><code>sponsors</code></td><td><code>CtaSponsor[]</code></td><td>ten sample logos</td><td><code>subscribe-folder</code>: the logo marquee, each <code>{"{ name, logo?, href? }"}</code>.</td></tr>
+      <tr><td><code>placeholder</code>, <code>successText</code>, <code>image</code></td><td><code>string</code></td><td>sample copy</td><td><code>subscribe-folder</code>: email placeholder, message over the button once it works, and a photo behind the cards (a drawn facade shows without it).</td></tr>
       <tr>
         <td><code>ctaText</code></td>
         <td><code>string</code></td>
@@ -382,23 +510,32 @@ export default function MobileAppExample() {
 
 - Place it above <DocLink to="footer">Footer</DocLink> as the last ask.
 - Put <DocLink to="reviews">Review Section</DocLink> or <DocLink to="counter-section">Counter Section</DocLink> above it so proof leads into the ask.
-- Use <DocLink to="newsletter">Newsletter</DocLink> instead when the ask is an email address.
+- Use <DocLink to="newsletter">Newsletter</DocLink> instead when the page only needs an email box.
+- Pair `cta-signup` with <DocLink to="faq-section">FAQ Section</DocLink> above it to answer the last doubts before the form.
 
-## Which CTA layout should I pick?
+## Which CTA do I install?
 
-Use `offer-showcase` for a promotion, `mobile-app` for an app download, `concentric-portal` for a bold scroll-led close and `brand-pillars` for a feature scorecard. All four are the one `cta-section` item.
+Install `cta-section` with `variant="subscribe-folder"` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section` for `offer-showcase` (a promotion), `mobile-app` (an app download), `concentric-portal` (a scroll-led close) or `brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
+
+## How do I send the email to my backend?
+
+Pass `onSubmit`. It receives `{ email, audience }`; resolve to show the confirmation or throw an `Error` to keep the form and show its message. Without it the form only waits 800 ms and confirms.
+
+## How do I change the logos on the subscribe folder?
+
+Pass `sponsors` as `{ name, logo?, href? }` entries. `logo` is any node, such as an `img` or an SVG, drawn in one colour. An empty list hides the marquee.
 
 ## How do I change the accent colour?
 
-Pass `color`. Without it the section uses your theme's primary through `var(--primary)`.
+Both items follow your theme's `--primary`. Set it on a wrapper or pick a preset on the Themes page; `cta-signup` has no `color` prop.
 
-## Does it stack on phones?
+## Does it respect reduced motion?
 
-Yes. The two-column layouts become a single column, and the section avoids horizontal overflow.
+Yes. With `prefers-reduced-motion` the count-up, trend line, pulse and ticker stop, the first join stays visible and the form still confirms.
 
 ## Can I use it without Next.js?
 
-Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
+Yes. Neither item imports from `next/*`, so they work in Vite and any other React setup.
 
 <DocsJsonLd slug="cta-section" />
 <FaqJsonLd slug="cta-section" />

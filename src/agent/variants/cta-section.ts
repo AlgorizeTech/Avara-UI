@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * CTA section: 4 looks of one registry item (`cta-section`), chosen with the
+ * CTA section: 5 looks of one registry item (`cta-section`), chosen with the
  * `variant` prop. The block also has `minimal` and `split` variants, but the
  * docs page has no preview for them, so they are not listed. Claims come from
  * src/app/docs/[framework]/cta-section/page.mdx.
@@ -9,7 +9,7 @@ import type { PageVariants } from "./types";
 export const ctaSection: PageVariants = {
   slug: "cta-section",
   intro:
-    "A closing call-to-action block. Four designs, from a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.",
+    "A closing call-to-action block. Five designs, from a newsletter card with a hanging sponsor tab to a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.",
   whenNot: [
     {
       use: "Pricing",
@@ -23,9 +23,23 @@ export const ctaSection: PageVariants = {
     },
   ],
   gotchas: [
-    "All four are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.",
+    "All five are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.",
   ],
   variants: [
+    {
+      id: "subscribe-folder",
+      group: "Sign-up",
+      label: "Subscribe folder",
+      summary: "A newsletter card with an email field and a liquid-fill Subscribe button, glass cards and a logo marquee, with the panel stepping down on the left like an upside-down folder tab.",
+      bestFor: ["a newsletter or waitlist close with a row of sponsors or customers beneath it"],
+      avoidIf: ["there is nothing to put on the tab and you only need a bare form"],
+      traits: ["liquid-fill submit button", "folder-tab step with a concave curve", "blur-in copy"],
+      item: "cta-section",
+      demo: "cta-section",
+      example: 'Subscribe Folder — variant="subscribe-folder"',
+      props: { variant: "subscribe-folder" },
+      setProps: { variant: "subscribe-folder" },
+    },
     {
       id: "offer-showcase",
       group: "Offers and apps",

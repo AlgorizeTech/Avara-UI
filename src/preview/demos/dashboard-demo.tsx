@@ -2,11 +2,8 @@
 
 import {
   CreditCard,
-  FilePlus2,
   FileText,
-  Globe,
   Mail,
-  PackagePlus,
   PenLine,
   UserPlus,
   UsersRound,
@@ -21,7 +18,6 @@ import {
   type DashboardPeriod,
   type DashboardPoint,
   type DashboardShare,
-  type DashboardShortcut,
   type DashboardTotal,
   type DashboardVariant,
 } from "@/components/custom/blocks/DashboardBlock";
@@ -211,7 +207,7 @@ const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
   ],
 };
 
-// The glass variant's payments table and shortcut tiles; the classic look ignores them.
+// The glass variant's payments table; the classic look ignores it.
 const PAYMENTS: DashboardPayment[] = [
   { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
   { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
@@ -219,15 +215,6 @@ const PAYMENTS: DashboardPayment[] = [
   { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
   { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
   { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-const SHORTCUTS: DashboardShortcut[] = [
-  { label: "Add a page", href: "#pages/new", icon: <FilePlus2 /> },
-  { label: "Add a package", href: "#packages/new", icon: <PackagePlus /> },
-  { label: "Users", href: "#users", icon: <UsersRound /> },
-  { label: "Messages", href: "#messages", icon: <Mail /> },
-  { label: "Visitors", href: "#visitors", icon: <Globe /> },
-  { label: "Invitations", href: "#invitations", icon: <UserPlus /> },
 ];
 
 export default function AdminDashboard({ variant = "classic", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
@@ -244,7 +231,6 @@ export default function AdminDashboard({ variant = "classic", bgImage }: { varia
       countries={COUNTRIES}
       authors={AUTHORS}
       payments={PAYMENTS}
-      shortcuts={SHORTCUTS}
       links={{
         activity: "#activity",
         traffic: "#traffic",

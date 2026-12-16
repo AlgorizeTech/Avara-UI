@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * Hero: 16 variants. 8 separate registry items, then 8 looks of the shared
+ * Hero: 18 variants. 13 separate registry items, then 5 looks of the shared
  * `hero` item (HeroBlock). Decided in AGENT-WORKFLOW-PLAN.md, Phase 0 item 3.
  *
  * Claims here come from src/app/docs/[framework]/hero/page.mdx and the
@@ -10,8 +10,8 @@ import type { PageVariants } from "./types";
 export const hero: PageVariants = {
   slug: "hero",
   intro:
-    "The first screen of a landing page. Sixteen designs, from photo-led travel and lookbook heroes to SaaS bentos and a healthcare portal; each is a different layout, not a restyle.",
-  // A hero in the registry that is not on the hero page and not one of the 16.
+    "The first screen of a landing page. Eighteen designs, from photo-led travel and lookbook heroes to SaaS bentos, app launches and studio pages; each is a different layout, not a restyle.",
+  // A hero in the registry that is not on the hero page and not one of the 18.
   // A search for "hero" finds it, so it carries the ask-first notice too.
   relatedItems: ["homepage-hero"],
   whenNot: [
@@ -27,14 +27,14 @@ export const hero: PageVariants = {
     },
   ],
   gotchas: [
-    "The `hero` item is one component with eight looks (bounce, typing, slider, pet-shop, doctor, facility, vortex, orbit). Install it once and pick the look with the `variant` prop.",
-    "HeroBlock's `bento-cascade`, `breathe` and `solar-snapshot` values only hand off to the standalone Bento Cascade, Breathe and Solar Snapshot heroes. Install those through their own items, not through `hero`.",
+    "The `hero` item is one component with five looks (bounce, pet-shop, facility, vortex, orbit). Install it once and pick the look with the `variant` prop.",
+    "HeroBlock's `bento-cascade` and `solar-snapshot` values only hand off to the standalone Bento Cascade and Solar Snapshot heroes. Install those through their own items, not through `hero`.",
     "Hero Carousel takes the height its content needs (about 44rem) and uses no viewport units. For a screen-tall hero, size it from outside, for example `className=\"lg:h-svh\"`.",
     "Fashion Hero expects a person on a flat colour. A photo that already has a coloured background should be passed with `blend: false` and a `tone` that matches its edges.",
     "Honeycomb Hero tints the whole section with each photograph's `tone`, so give every photograph a deep tone.",
   ],
   variants: [
-    // --- Eight separate registry items --------------------------------------
+    // --- Thirteen separate registry items --------------------------------------
     {
       id: "honeycomb",
       group: "Photo-led",
@@ -150,25 +150,6 @@ export const hero: PageVariants = {
       example: "Bento Cascade Infinite Motion Hero",
     },
     {
-      id: "breathe",
-      group: "Photo motion",
-      label: "Breathe hero",
-      summary:
-        "Serif headline over a curved arch of five cards; the centre card zooms and the others drift on scroll.",
-      bestFor: [
-        "calm, premium brands: wellness, interiors, hospitality",
-        "a scroll-driven first impression with a small set of images",
-      ],
-      avoidIf: [
-        "you need more than five visuals in the hero",
-        "scroll-driven motion does not suit the page",
-      ],
-      traits: ["five image cards", "scroll-driven zoom", "serif headline", "arch layout"],
-      item: "breathe-hero",
-      demo: "hero-breathe",
-      example: "Breathe Arch Stagger Hero",
-    },
-    {
       id: "solar-snapshot",
       group: "Product and text",
       label: "Solar snapshot hero",
@@ -188,7 +169,121 @@ export const hero: PageVariants = {
       example: "Solar Snapshot Sun-Cursor Hero",
     },
 
-    // --- Eight looks of the shared `hero` item (HeroBlock) ------------------
+    // --- Five looks of the shared `hero` item (HeroBlock) ------------------
+    {
+      id: "veloce",
+      group: "Product and text",
+      label: "Veloce hero",
+      summary:
+        "Loud upper-case headline with icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards.",
+      bestFor: [
+        "SaaS, growth and marketing products",
+        "pages that want a product-style bento under the pitch",
+      ],
+      avoidIf: [
+        "you want a photo-led hero",
+        "you have no portrait or illustration for the middle card",
+      ],
+      traits: ["bento cards", "icon chips", "light background", "uses the `ui-hero-reveal` item"],
+      item: "veloce-hero",
+      demo: "veloce-hero",
+      example: "Veloce Hero: growth bento",
+    },
+    {
+      id: "orbique",
+      group: "Photo-led",
+      label: "Orbique hero",
+      summary:
+        "Near-black studio hero: an atmospheric photograph fading into the page, a proof row with faces, a large headline and two preview cards.",
+      bestFor: [
+        "design, branding and product studios",
+        "dark, premium first screens",
+      ],
+      avoidIf: [
+        "you want a light first screen",
+        "you have no atmospheric photograph",
+      ],
+      traits: ["dark background", "image-led", "avatar proof row", "two preview cards"],
+      item: "orbique-hero",
+      demo: "orbique-hero",
+      example: "Orbique Hero: studio on near-black",
+    },
+    {
+      id: "animora",
+      group: "Photo motion",
+      label: "Animora hero",
+      summary:
+        "A rounded frame around a looping video, with a display headline, a connected pill action and a frosted offer badge.",
+      bestFor: [
+        "creative studios and portfolios",
+        "brands with a short looping video",
+      ],
+      avoidIf: [
+        "you have no video",
+        "the page must load with no media weight",
+      ],
+      traits: ["video background", "frosted badge", "social links", "poster under reduced motion"],
+      item: "animora-hero",
+      demo: "animora-hero",
+      example: "Animora Hero: framed video",
+    },
+    {
+      id: "artora",
+      group: "Product and text",
+      label: "Artora hero",
+      summary:
+        "Monochrome agency hero on a Swiss grid: a studio card, a huge tight headline, an editorial statement and a three-card strip with crosshairs.",
+      bestFor: [
+        "agencies and studios that want an editorial, typographic look",
+        "brands with strong greyscale or print imagery",
+      ],
+      avoidIf: [
+        "the brand is warm or playful",
+        "you want colour photography to lead",
+      ],
+      traits: ["monochrome", "grid", "crosshair corners", "accent call to action"],
+      item: "artora-hero",
+      demo: "artora-hero",
+      example: "Artora Hero: Swiss grid",
+    },
+    {
+      id: "wordmark",
+      group: "Industry looks",
+      label: "Wordmark hero",
+      summary:
+        "Interiors hero on a warm dark ground: a giant wordmark, a portrait card that lifts on hover, a link stack and a vivid accent tile.",
+      bestFor: [
+        "interiors, furniture and lifestyle brands",
+        "a brand name short enough to set huge",
+      ],
+      avoidIf: [
+        "the brand name is long",
+        "you want a light first screen",
+      ],
+      traits: ["giant wordmark", "portrait card", "dark background", "accent tile"],
+      item: "wordmark-hero",
+      demo: "wordmark-hero",
+      example: "Wordmark Hero: calm interiors",
+    },
+    {
+      id: "marvella",
+      group: "Photo-led",
+      label: "Marvella hero",
+      summary:
+        "Editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid and a chamfered call to action; several models dissolve into one another.",
+      bestFor: [
+        "fashion and apparel brands",
+        "cut-out model photography",
+      ],
+      avoidIf: [
+        "your photographs are not cut-outs",
+        "you need a text-only hero",
+      ],
+      traits: ["cut-out models", "CSS cross-fade", "editorial", "chamfered action"],
+      item: "marvella-hero",
+      demo: "marvella-hero",
+      example: "Marvella Hero: editorial fashion",
+    },
     {
       id: "bounce",
       group: "Product and text",
@@ -209,44 +304,6 @@ export const hero: PageVariants = {
       example: "Word bounce hero",
     },
     {
-      id: "typing",
-      group: "Product and text",
-      label: "Typing hero",
-      summary:
-        "Centred headline where one word types and deletes character by character, like a typewriter.",
-      bestFor: [
-        "developer tools and products that list several use cases in one line",
-        "text-only pages with no images",
-      ],
-      avoidIf: [
-        "you want an image or product shot in the hero",
-        "you need the headline to stay still",
-      ],
-      traits: ["text-only", "typewriter effect", "CSS animation", "no photographs needed", "uses the `hero` item"],
-      item: "hero",
-      demo: "homepage-hero-typing",
-      example: "Typing hero",
-    },
-    {
-      id: "slider",
-      group: "Photo motion",
-      label: "Split marquee slider hero",
-      summary:
-        "Two columns: copy on one side, a continuous right-to-left thumbnail slider with floating visual cards on the other.",
-      bestFor: [
-        "products and catalogues that want to show many thumbnails",
-        "a text-and-visuals hero with continuous motion",
-      ],
-      avoidIf: [
-        "you have no images to put in the slider",
-        "you prefer little motion",
-      ],
-      traits: ["image-heavy", "continuous marquee", "two columns", "uses the `hero` item"],
-      item: "hero",
-      demo: "homepage-hero-slider",
-      example: "Split marquee slider hero",
-    },
-    {
       id: "pet-shop",
       group: "Industry looks",
       label: "Pet shop hero",
@@ -264,25 +321,6 @@ export const hero: PageVariants = {
       item: "hero",
       demo: "homepage-hero-glow-arc",
       example: "Pet Shop & Animal Care Hero",
-    },
-    {
-      id: "doctor",
-      group: "Industry looks",
-      label: "Doctor portal hero",
-      summary:
-        "Clean medical hero with a specialist doctor showcase and an appointment-booking call to action.",
-      bestFor: [
-        "clinics, hospitals and healthcare portals",
-        "services where the main action is booking an appointment",
-      ],
-      avoidIf: [
-        "the site is not about healthcare or appointments",
-        "you do not have a doctor or specialist image to show",
-      ],
-      traits: ["healthcare", "appointment call to action", "specialist showcase", "uses the `hero` item"],
-      item: "hero",
-      demo: "hero-doctor",
-      example: "Doctor Portal & Healthcare Hero",
     },
     {
       id: "facility",

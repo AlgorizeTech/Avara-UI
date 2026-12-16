@@ -1,6 +1,6 @@
 ---
 title: "Shadcn Hero"
-description: "Shadcn Hero block. Hero sections for landing pages: honeycomb, carousel, fashion, support, collage, bento cascade, word-bounce, typing and split-marquee heroes."
+description: "Shadcn Hero. Hero sections for landing pages: honeycomb, carousel, fashion, support, collage, bento cascade, word-bounce, plus studio, SaaS."
 url: https://avaraui.com/docs/nextjs/hero
 ---
 
@@ -11,42 +11,30 @@ url: https://avaraui.com/docs/nextjs/hero
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/solar-snapshot-hero.json
+npx shadcn@latest add https://avaraui.com/r/marvella-hero.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/solar-snapshot-hero
+npx shadcn@latest add @avara-ui/marvella-hero
 ```
 
-### Solar Snapshot Sun-Cursor Hero
+### Marvella Hero: editorial fashion
 
-A pointer-following sun orb, and a click-to-capture Polaroid stack in the corner whose frames clear themselves after ten seconds.
+Oversized type behind a model, with a chamfered action and metadata in the corners.
 
-- `variant="solar-snapshot"` is the sun-cursor hero with the Polaroid stack.
-- `snapshotDurationMs=10000` is how long a captured frame stays in the stack.
+- `models` are cut-outs on a transparent background; more than one dissolves from one to the next.
+- `interval` is the seconds each model stays in front.
 
 ```tsx
-import { SolarSnapshotHero } from "@/components/custom/blocks/SolarSnapshotHeroBlock";
+import { MarvellaHero } from "@/components/custom/blocks/MarvellaHeroBlock";
 
-export default function Hero() {
+export default function MarvellaHeroDemo() {
   return (
-    <div className="w-full h-screen overflow-hidden bg-background">
-      <SolarSnapshotHero
-        title="Where natural light meets"
-        titleAccent="expressive digital craft."
-        description="Guide the radiant sun across the canvas with your cursor and click anywhere to capture an instant live snapshot of the stage."
-        primaryActionLabel="Initiate Project"
-        primaryActionHref="#explore"
-        primaryButtonVariant="pricing-typographic"
-        secondaryActionLabel="Explore Studio"
-        secondaryActionHref="#lightbox"
-        secondaryButtonVariant="pricing-typographic-muted"
-        snapshotDurationMs={10000}
-        className="h-full min-h-0"
-      />
+    <div className="w-full overflow-hidden rounded-2xl">
+      <MarvellaHero />
     </div>
   );
 }
@@ -276,6 +264,19 @@ The video trigger is keyboard-operable and opens a proper dialog with focus hand
 | `highlight` | `string` | `"#f5c542"` | The second colour. |
 | `reveal` | `"in-view" \| "immediate"` | `"in-view"` | When the sequence plays. |
 
+## Template Heroes
+
+The six heroes above that carry a template's name are each their own registry item. All take `className`, the props of a `section`, and `linkComponent`; every string and image is a prop with a working default. Their entrance is the shared blur-and-rise from `ui-hero-reveal`, in CSS alone, and it is off under reduced motion.
+
+| Component | Props |
+| :-------- | :---- |
+| `VeloceHero` | `headingStart`, `headingEnd`, `headingLine`, `description`, `primaryAction`, `secondaryAction`, `guide`, `portrait`, `floating`, `proof`, `avatars` |
+| `OrbiqueHero` | `backdrop`, `heading`, `headingAccent`, `description`, `proof`, `avatars`, `cards`, `cta` |
+| `AnimoraHero` | `video`, `poster`, `heading`, `description`, `cta`, `offer`, `scrollLabel`, `copyright`, `socials` |
+| `ArtoraHero` | `badge`, `heading`, `year`, `studio`, `proof`, `statement`, `tiles`, `cta` |
+| `WordmarkHero` | `wordmark`, `heading`, `words`, `pills`, `portrait`, `caption`, `accent`, `cta` |
+| `MarvellaHero` | `word`, `models`, `interval`, `description`, `category`, `stat`, `avatars`, `cta`, `scrollLabel`, `year` |
+
 ## Hero Block
 
 Several hero layouts in one component, chosen with `variant`. Built with Tailwind CSS and plain CSS animations, with no animation library.
@@ -283,10 +284,6 @@ Several hero layouts in one component, chosen with `variant`. Built with Tailwin
 ## Bento Cascade Hero
 
 An infinite vertical bento marquee hero that loops seamlessly, with staggered cards, soft edge fades and no visible reset jump.
-
-## Breathe Hero
-
-A serif headline over a staggered five-card curved arch. On scroll the centre card grows while the others drift outward and dim. Headline fonts load from Google Fonts at runtime; if that request is blocked (strict CSP), it falls back to your sans or serif font.
 
 ## Solar Snapshot Hero
 
@@ -296,12 +293,10 @@ A lightweight hero with a pointer-following sun orb, typographic curtain buttons
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"bounce" \| "typing" \| "slider" \| "glow-arc" \| "pet-shop" \| "doctor" \| "facility" \| "vortex" \| "orbit" \| "bento-cascade" \| "breathe"` | `"bounce"` | The layout & animation style. `"breathe"` renders an elegant serif headline with a staggered 5-card curved arch and scroll-zoom focus motion; `"bento-cascade"` renders an infinite vertical bento marquee with staggered columns, rich media tiles, and soft edge fade masks; `"orbit"` / `"orbit-gallery"` renders revolving 3D circular photo ring with upright cards & smooth hover pause; `"bounce"` uses spring word motion; `"typing"` uses typewriter effect; `"slider"` renders split 2-column hero with continuous marquee; `"glow-arc"` / `"pet-shop"` renders pet care hero; `"doctor"` renders medical test kits hero; `"facility"` renders architectural CAD blueprint grid hero with interactive morphing shape; `"vortex"` renders atmospheric cyclone radar simulation with animated rotating canvas and telemetry HUD. |
+| `variant` | `"bounce" \| "glow-arc" \| "pet-shop" \| "facility" \| "vortex" \| "orbit" \| "bento-cascade"` | `"bounce"` | The layout & animation style. `"bento-cascade"` renders an infinite vertical bento marquee with staggered columns, rich media tiles, and soft edge fade masks; `"orbit"` / `"orbit-gallery"` renders revolving 3D circular photo ring with upright cards & smooth hover pause; `"bounce"` uses spring word motion; `"glow-arc"` / `"pet-shop"` renders pet care hero; `"facility"` renders architectural CAD blueprint grid hero with interactive morphing shape; `"vortex"` renders atmospheric cyclone radar simulation with animated rotating canvas and telemetry HUD. |
 | `typingWords` | `string[]` | `["Interfaces", "Components", …]` | The rotating words between `titlePrefix` and `titleSuffix`. |
-| `prefixPosition` | `"fixed" \| "fluid"` | `"fluid"` for typing, `"fixed"` for bounce | Whether the title before the rotating word holds still (`"fixed"`, keeping the longest word's width) or re-centres as the word types, deletes or swaps (`"fluid"`). The word itself is an `AnimatedTypographyBlock`. |
+| `prefixPosition` | `"fixed" \| "fluid"` | `"fixed"` | Whether the title before the rotating word holds still (`"fixed"`, keeping the longest word's width) or re-centres as the word types, deletes or swaps (`"fluid"`). The word itself is an `AnimatedTypographyBlock`. |
 | `petImage` · `secondaryPetImage` | `string` | `Unsplash URLs` | Custom image URLs for the main featured pet photo and secondary avatar badge photo (used when `variant="pet-shop"`). |
-| `sliderImages` | `string[]` | `[…]` | Array of thumbnail image URLs for the continuous right-to-left marquee slider (used when `variant="slider"`). |
-| `mainImage` | `string` | `"…"` | Featured image URL for the right column (used when `variant="slider"`). |
 | `badgeText` · `badgeHref` · `titlePrefix` · `titleSuffix` · `subtitle` · `cliCommand` | `string` | `—` | Every string in the section is a prop, each with a sensible default. `cliCommand` feeds the one-click copy button. |
 | `primaryActionLabel` · `primaryActionHref` · `secondaryActionLabel` · `secondaryActionHref` | `string` | `—` | Label and destination for each of the two call-to-action buttons. |
 | `eyebrow` | `string` | `"CLIMATE RISK, PER PARCEL"` | Monospace uppercase eyebrow text shown above the main title (used in `variant="vortex"`). |
@@ -312,9 +307,9 @@ A lightweight hero with a pointer-following sun orb, typographic curtain buttons
 
 ## About Shadcn Hero
 
-**What it is.** The library's hero sections on one page: Honeycomb Hero, Hero Carousel, Fashion Hero, Support Hero, Collage Hero, Bento Cascade Hero, Breathe Hero and Solar Snapshot Hero, plus `HeroBlock`, a general component whose `variant` prop switches between its own looks (`bounce`, `typing`, `slider`, `pet-shop`, `doctor`, `facility`, `cyclone`, `orbit` and more). Each is a separate registry item with its own install command and props.
+**What it is.** The library's hero sections on one page: Honeycomb Hero, Hero Carousel, Fashion Hero, Support Hero, Collage Hero, Bento Cascade Hero and Solar Snapshot Hero, the six template heroes (Veloce, Orbique, Animora, Artora, Wordmark and Marvella), plus `HeroBlock`, a general component whose `variant` prop switches between its own looks (`bounce`, `pet-shop`, `facility`, `cyclone`, `orbit` and more). Each is a separate registry item with its own install command and props.
 
-**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, composed from library pieces such as Animated Typography, Avatar Stack, Button and Glass Panel, which install with the item you pick. None needs an animation library. Most of them honour `prefers-reduced-motion`. Links default to `<a>`, and in Next.js you pass `next/link` as `linkComponent`.
+**How it is built.** Plain React and CSS with theme tokens and animated icons, composed from library pieces such as Animated Typography, Avatar Stack, Button and Glass Panel, which install with the item you pick. None needs an animation library. Most of them honour `prefers-reduced-motion`. Links default to `<a>`, and in Next.js you pass `next/link` as `linkComponent`.
 
 **When to use it.** Use it as the first screen of a landing page. Pick by content: photography for travel or nature (Honeycomb, Hero Carousel), looks for fashion (Fashion Hero), figures for SaaS and AI products (Support, Bento Cascade), and a general-purpose block when you want one component with several looks (`HeroBlock`).
 
@@ -332,15 +327,15 @@ A lightweight hero with a pointer-following sun orb, typographic curtain buttons
 
 **Agent notes**
 
-- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `collage-hero`, `bento-cascade-hero`, `breathe-hero`, `solar-snapshot-hero` or `hero`. Installing `hero` also installs the Bento Cascade, Breathe and Solar Snapshot heroes.
+- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `collage-hero`, `bento-cascade-hero`, `solar-snapshot-hero`, `veloce-hero`, `orbique-hero`, `animora-hero`, `artora-hero`, `wordmark-hero`, `marvella-hero` or `hero`. Installing `hero` also installs the Bento Cascade and Solar Snapshot heroes.
 - Import from `@/components/custom/blocks/<Name>Block`, for example `{ HoneycombHero }` from `HoneycombHeroBlock` or `{ HeroBlock }` from `HeroBlock`. Use the Props Reference under each section for the data shape; most heroes need photos you supply.
 - Pass `linkComponent={Link}` from `next/link` in Next.js; the blocks never import it.
 
-**Ask before you pick.** This page has 16 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 18 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 16 options as live previews: https://avaraui.com/view/hero
+All 18 options as live previews: https://avaraui.com/view/hero
 
-**When to use it.** The first screen of a landing page. Sixteen designs, from photo-led travel and lookbook heroes to SaaS bentos and a healthcare portal; each is a different layout, not a restyle.
+**When to use it.** The first screen of a landing page. Eighteen designs, from photo-led travel and lookbook heroes to SaaS bentos, app launches and studio pages; each is a different layout, not a restyle.
 
 **When to use something else:**
 
@@ -349,13 +344,13 @@ All 16 options as live previews: https://avaraui.com/view/hero
 
 **Gotchas:**
 
-- The `hero` item is one component with eight looks (bounce, typing, slider, pet-shop, doctor, facility, vortex, orbit). Install it once and pick the look with the `variant` prop.
-- HeroBlock's `bento-cascade`, `breathe` and `solar-snapshot` values only hand off to the standalone Bento Cascade, Breathe and Solar Snapshot heroes. Install those through their own items, not through `hero`.
+- The `hero` item is one component with five looks (bounce, pet-shop, facility, vortex, orbit). Install it once and pick the look with the `variant` prop.
+- HeroBlock's `bento-cascade` and `solar-snapshot` values only hand off to the standalone Bento Cascade and Solar Snapshot heroes. Install those through their own items, not through `hero`.
 - Hero Carousel takes the height its content needs (about 44rem) and uses no viewport units. For a screen-tall hero, size it from outside, for example `className="lg:h-svh"`.
 - Fashion Hero expects a person on a flat colour. A photo that already has a coloured background should be passed with `blend: false` and a `tone` that matches its edges.
 - Honeycomb Hero tints the whole section with each photograph's `tone`, so give every photograph a deep tone.
 
-### The 16 variants
+### The 18 variants
 
 1. **Honeycomb hero** (`honeycomb`): Dark travel hero: a huge word on the left, a turning honeycomb of hexagonal photographs on the right.
    - Live: https://avaraui.com/view/hero/honeycomb
@@ -399,70 +394,84 @@ All 16 options as live previews: https://avaraui.com/view/hero
    - Traits: image-heavy, infinite marquee, pauses on hover, avatar stack, two buttons
    - Install: `npx shadcn@latest add @avara-ui/bento-cascade-hero`
    - Docs: https://avaraui.com/docs/nextjs/hero#bento-cascade-infinite-motion-hero
-7. **Breathe hero** (`breathe`): Serif headline over a curved arch of five cards; the centre card zooms and the others drift on scroll.
-   - Live: https://avaraui.com/view/hero/breathe
-   - Best for: calm, premium brands: wellness, interiors, hospitality; a scroll-driven first impression with a small set of images
-   - Avoid if: you need more than five visuals in the hero; scroll-driven motion does not suit the page
-   - Traits: five image cards, scroll-driven zoom, serif headline, arch layout
-   - Install: `npx shadcn@latest add @avara-ui/breathe-hero`
-   - Docs: https://avaraui.com/docs/nextjs/hero#breathe-arch-stagger-hero
-8. **Solar snapshot hero** (`solar-snapshot`): Light, playful hero: a sun orb that follows the pointer, curtain-style buttons and a click-to-capture Polaroid stack.
+7. **Solar snapshot hero** (`solar-snapshot`): Light, playful hero: a sun orb that follows the pointer, curtain-style buttons and a click-to-capture Polaroid stack.
    - Live: https://avaraui.com/view/hero/solar-snapshot
    - Best for: creative, consumer and community products that want a playful, interactive first screen; pages that can show a team or customers as an avatar group
    - Avoid if: most visitors are on touch devices and the pointer effect would be lost; you want a static, quiet hero
    - Traits: pointer-tracking, interactive, avatar group, polaroid capture
    - Install: `npx shadcn@latest add @avara-ui/solar-snapshot-hero`
    - Docs: https://avaraui.com/docs/nextjs/hero#solar-snapshot-sun-cursor-hero
-9. **Word bounce hero** (`bounce`): Centred headline whose key word is swapped with a spring bounce loop; text only, no images required.
+8. **Veloce hero** (`veloce`): Loud upper-case headline with icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards.
+   - Live: https://avaraui.com/view/hero/veloce
+   - Best for: SaaS, growth and marketing products; pages that want a product-style bento under the pitch
+   - Avoid if: you want a photo-led hero; you have no portrait or illustration for the middle card
+   - Traits: bento cards, icon chips, light background, uses the `ui-hero-reveal` item
+   - Install: `npx shadcn@latest add @avara-ui/veloce-hero`
+   - Docs: https://avaraui.com/docs/nextjs/hero#veloce-hero-growth-bento
+9. **Orbique hero** (`orbique`): Near-black studio hero: an atmospheric photograph fading into the page, a proof row with faces, a large headline and two preview cards.
+   - Live: https://avaraui.com/view/hero/orbique
+   - Best for: design, branding and product studios; dark, premium first screens
+   - Avoid if: you want a light first screen; you have no atmospheric photograph
+   - Traits: dark background, image-led, avatar proof row, two preview cards
+   - Install: `npx shadcn@latest add @avara-ui/orbique-hero`
+   - Docs: https://avaraui.com/docs/nextjs/hero#orbique-hero-studio-on-near-black
+10. **Animora hero** (`animora`): A rounded frame around a looping video, with a display headline, a connected pill action and a frosted offer badge.
+   - Live: https://avaraui.com/view/hero/animora
+   - Best for: creative studios and portfolios; brands with a short looping video
+   - Avoid if: you have no video; the page must load with no media weight
+   - Traits: video background, frosted badge, social links, poster under reduced motion
+   - Install: `npx shadcn@latest add @avara-ui/animora-hero`
+   - Docs: https://avaraui.com/docs/nextjs/hero#animora-hero-framed-video
+11. **Artora hero** (`artora`): Monochrome agency hero on a Swiss grid: a studio card, a huge tight headline, an editorial statement and a three-card strip with crosshairs.
+   - Live: https://avaraui.com/view/hero/artora
+   - Best for: agencies and studios that want an editorial, typographic look; brands with strong greyscale or print imagery
+   - Avoid if: the brand is warm or playful; you want colour photography to lead
+   - Traits: monochrome, grid, crosshair corners, accent call to action
+   - Install: `npx shadcn@latest add @avara-ui/artora-hero`
+   - Docs: https://avaraui.com/docs/nextjs/hero#artora-hero-swiss-grid
+12. **Wordmark hero** (`wordmark`): Interiors hero on a warm dark ground: a giant wordmark, a portrait card that lifts on hover, a link stack and a vivid accent tile.
+   - Live: https://avaraui.com/view/hero/wordmark
+   - Best for: interiors, furniture and lifestyle brands; a brand name short enough to set huge
+   - Avoid if: the brand name is long; you want a light first screen
+   - Traits: giant wordmark, portrait card, dark background, accent tile
+   - Install: `npx shadcn@latest add @avara-ui/wordmark-hero`
+   - Docs: https://avaraui.com/docs/nextjs/hero#wordmark-hero-calm-interiors
+13. **Marvella hero** (`marvella`): Editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid and a chamfered call to action; several models dissolve into one another.
+   - Live: https://avaraui.com/view/hero/marvella
+   - Best for: fashion and apparel brands; cut-out model photography
+   - Avoid if: your photographs are not cut-outs; you need a text-only hero
+   - Traits: cut-out models, CSS cross-fade, editorial, chamfered action
+   - Install: `npx shadcn@latest add @avara-ui/marvella-hero`
+   - Docs: https://avaraui.com/docs/nextjs/hero#marvella-hero-editorial-fashion
+14. **Word bounce hero** (`bounce`): Centred headline whose key word is swapped with a spring bounce loop; text only, no images required.
    - Live: https://avaraui.com/view/hero/bounce
    - Best for: SaaS and startup pages that lead with a short pitch; any site with no photography yet
    - Avoid if: you want an image or product shot in the hero; you want the headline to stay still
    - Traits: text-only, rotating words, CSS animation, no photographs needed, uses the `hero` item
    - Install: `npx shadcn@latest add @avara-ui/hero`
    - Docs: https://avaraui.com/docs/nextjs/hero#word-bounce-hero
-10. **Typing hero** (`typing`): Centred headline where one word types and deletes character by character, like a typewriter.
-   - Live: https://avaraui.com/view/hero/typing
-   - Best for: developer tools and products that list several use cases in one line; text-only pages with no images
-   - Avoid if: you want an image or product shot in the hero; you need the headline to stay still
-   - Traits: text-only, typewriter effect, CSS animation, no photographs needed, uses the `hero` item
-   - Install: `npx shadcn@latest add @avara-ui/hero`
-   - Docs: https://avaraui.com/docs/nextjs/hero#typing-hero
-11. **Split marquee slider hero** (`slider`): Two columns: copy on one side, a continuous right-to-left thumbnail slider with floating visual cards on the other.
-   - Live: https://avaraui.com/view/hero/slider
-   - Best for: products and catalogues that want to show many thumbnails; a text-and-visuals hero with continuous motion
-   - Avoid if: you have no images to put in the slider; you prefer little motion
-   - Traits: image-heavy, continuous marquee, two columns, uses the `hero` item
-   - Install: `npx shadcn@latest add @avara-ui/hero`
-   - Docs: https://avaraui.com/docs/nextjs/hero#split-marquee-slider-hero
-12. **Pet shop hero** (`pet-shop`): Clean, minimal e-commerce hero with a circular image showcase and feature badges.
+15. **Pet shop hero** (`pet-shop`): Clean, minimal e-commerce hero with a circular image showcase and feature badges.
    - Live: https://avaraui.com/view/hero/pet-shop
    - Best for: small shops and e-commerce, such as pet care; friendly consumer brands with a few product or portrait images
    - Avoid if: you want a dark or technical look; you have no images for the circular showcase
    - Traits: minimal, circular image showcase, feature badges, uses the `hero` item
    - Install: `npx shadcn@latest add @avara-ui/hero`
    - Docs: https://avaraui.com/docs/nextjs/hero#pet-shop-animal-care-hero
-13. **Doctor portal hero** (`doctor`): Clean medical hero with a specialist doctor showcase and an appointment-booking call to action.
-   - Live: https://avaraui.com/view/hero/doctor
-   - Best for: clinics, hospitals and healthcare portals; services where the main action is booking an appointment
-   - Avoid if: the site is not about healthcare or appointments; you do not have a doctor or specialist image to show
-   - Traits: healthcare, appointment call to action, specialist showcase, uses the `hero` item
-   - Install: `npx shadcn@latest add @avara-ui/hero`
-   - Docs: https://avaraui.com/docs/nextjs/hero#doctor-portal-healthcare-hero
-14. **Facility CAD grid hero** (`facility`): Architectural blueprint grid with a shape that morphs as the pointer moves over the left and right grid zones.
+16. **Facility CAD grid hero** (`facility`): Architectural blueprint grid with a shape that morphs as the pointer moves over the left and right grid zones.
    - Live: https://avaraui.com/view/hero/facility
    - Best for: architecture, engineering, construction and facilities businesses; technical brands that want a drafting-table look
    - Avoid if: the brand is warm or playful; most visitors are on touch devices and the hover morph would be lost
    - Traits: blueprint grid, pointer-reactive shape, technical, uses the `hero` item
    - Install: `npx shadcn@latest add @avara-ui/hero`
    - Docs: https://avaraui.com/docs/nextjs/hero#precision-facility-cad-grid-hero
-15. **Cyclone radar hero** (`vortex`): High-tech radar hero: an animated rotating cyclone vortex with a HUD telemetry overlay and parcel metrics.
+17. **Cyclone radar hero** (`vortex`): High-tech radar hero: an animated rotating cyclone vortex with a HUD telemetry overlay and parcel metrics.
    - Live: https://avaraui.com/view/hero/vortex
    - Best for: climate-risk, weather, geospatial and data-platform products; data-heavy landing pages that lead with a few headline figures
    - Avoid if: the product has no data or monitoring story; you want a friendly, image-led hero
    - Traits: animated vortex, telemetry overlay, metrics, colour from the `color` prop, uses the `hero` item
    - Install: `npx shadcn@latest add @avara-ui/hero`
    - Docs: https://avaraui.com/docs/nextjs/hero#atmospheric-cyclone-radar-hero
-16. **Orbit ring hero** (`orbit`): Copy and actions on the left, a revolving 3D circular photo orbit ring on the right that pauses on hover.
+18. **Orbit ring hero** (`orbit`): Copy and actions on the left, a revolving 3D circular photo orbit ring on the right that pauses on hover.
    - Live: https://avaraui.com/view/hero/orbit
    - Best for: products, travel and portfolios with a set of photographs to show in one motion; a general-purpose hero with a strong visual on the right
    - Avoid if: you have no images for the ring; you want little motion
@@ -478,11 +487,11 @@ All 16 options as live previews: https://avaraui.com/view/hero
 
 ## Which hero do I install?
 
-Match the hero to your content: Honeycomb or Hero Carousel for travel and nature photography, Fashion Hero for lookbooks, Support Hero or Bento Cascade Hero for SaaS and AI, Collage Hero for schools and studios, Breathe Hero for a curved card arch and Solar Snapshot Hero for product screenshots. Use `HeroBlock` when you want one component with many looks.
+Match the hero to your content: Veloce for SaaS and app launches, Orbique, Animora or Artora for studios and agencies, Marvella or Wordmark for fashion and lifestyle brands, Honeycomb or Hero Carousel for travel and nature photography, Fashion Hero for lookbooks, Support Hero or Bento Cascade Hero for SaaS and AI, Collage Hero for schools and studios, Solar Snapshot Hero for product screenshots. Use `HeroBlock` when you want one component with many looks.
 
 ## Can I install more than one hero?
 
-Yes. Each hero is its own registry item, so you can install several side by side. Installing `hero` also pulls in the Bento Cascade, Breathe and Solar Snapshot heroes.
+Yes. Each hero is its own registry item, so you can install several side by side. Installing `hero` also pulls in the Bento Cascade and Solar Snapshot heroes.
 
 ## Does the hero need photos?
 

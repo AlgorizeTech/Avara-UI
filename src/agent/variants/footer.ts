@@ -31,7 +31,7 @@ export const footer: PageVariants = {
   ],
   gotchas: [
     "The component's own default is `simple-centered`, but the docs preview defaults to `snapshot`. Always pass `variant` explicitly; the chosen look's `props` in the index are the values to set.",
-    "All nine are looks of the one `footer` item: install it once, then set `variant`. Do not install it again per look.",
+    "All seven are looks of the one `footer` item: install it once, then set `variant`. Do not install it again per look.",
     "Each look takes its content through its own prop: `sections` for the link columns of most looks, `editorialCta` for `editorial-card`, `architecturalLiquid` for `architectural-liquid`, `wordmarkFooter` for `wordmark-glow`, `snapshot` for `snapshot` and `modern-stack`. A `sections` array does not reach `editorial-card` or `architectural-liquid`.",
     "Several names are aliases of a look: `tilted-cta` is `editorial-card`, `heron-blueprint` and `blueprint-liquid` are `architectural-liquid`, `snapshot-stack` is `modern-stack`.",
   ],
@@ -39,7 +39,7 @@ export const footer: PageVariants = {
     // --- Studio and brand: footers with a personality ------------------------
     {
       id: "editorial-card",
-      group: "Studio and brand",
+      group: "Product and studio",
       label: "Editorial tilted card footer",
       summary:
         "Grid studio footer with Newsletter, Colophon and Privacy tabs, a live clock, a globe badge and a tilted call-to-action.",
@@ -60,7 +60,7 @@ export const footer: PageVariants = {
     },
     {
       id: "snapshot",
-      group: "Studio and brand",
+      group: "Product and studio",
       label: "Snapshot footer",
       summary:
         "Modern studio footer with sunken interactive cards, address and hours, and a say-hi sticker that lifts out on hover.",
@@ -81,7 +81,7 @@ export const footer: PageVariants = {
     },
     {
       id: "modern-stack",
-      group: "Studio and brand",
+      group: "Product and studio",
       label: "Modern stack footer",
       summary:
         "Studio footer made of multi-coloured cards with spring hover physics, in the style of a scroll stack.",
@@ -102,7 +102,7 @@ export const footer: PageVariants = {
     },
     {
       id: "wordmark-glow",
-      group: "Studio and brand",
+      group: "Brand-led",
       label: "Wordmark glow footer",
       summary:
         "Brand footer with solution columns, contact details and a legal row, under a giant wordmark that bounces in on scroll.",
@@ -125,7 +125,7 @@ export const footer: PageVariants = {
     // --- Technical and animated: footers that make a statement ---------------
     {
       id: "architectural-liquid",
-      group: "Technical and animated",
+      group: "Brand-led",
       label: "Architectural blueprint and liquid ink footer",
       summary:
         "Blueprint grid with a 3D isometric brand cube, technical metrics and a wordmark that fills like liquid ink on hover.",
@@ -140,57 +140,15 @@ export const footer: PageVariants = {
       traits: ["blueprint grid", "3D cube", "liquid-ink wordmark", "email sign-up", "address", "interactive", "uses the `footer` item"],
       item: "footer",
       demo: "footer",
-      example: "Architectural Blueprint & Liquid Ink Footer (Heron AI Inspired)",
+      example: "Architectural Blueprint & Liquid Ink Footer",
       props: { variant: "architectural-liquid" },
       setProps: { variant: "architectural-liquid" },
-    },
-    {
-      id: "neon-glow-pulse",
-      group: "Technical and animated",
-      label: "Neon glow pulse footer",
-      summary:
-        "Cyberpunk footer card with a pulsing glowing border in the theme's primary colour and four link columns.",
-      bestFor: [
-        "gaming, crypto and developer products with a neon, high-energy look",
-        "a footer that matches a dark, techy page",
-      ],
-      avoidIf: [
-        "your brand is calm, formal or corporate",
-        "you want a flat footer without glow or pulsing motion",
-      ],
-      traits: ["glowing border", "pulse animation", "dark techy look", "four link columns", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
-      example: "Neon Glow Pulse Cyberpunk Footer",
-      props: { variant: "neon-glow-pulse" },
-      setProps: { variant: "neon-glow-pulse" },
-    },
-    {
-      id: "quantum-particle-beam",
-      group: "Technical and animated",
-      label: "Quantum particle beam footer",
-      summary:
-        "Gradient footer card with animated particle beam lines and glowing nodes, and four link columns.",
-      bestFor: [
-        "AI, data and infrastructure products that want an animated, high-energy footer",
-        "a footer with more visual interest than a card but still a normal link layout",
-      ],
-      avoidIf: [
-        "you want a calm, static footer",
-        "your brand is formal or traditional",
-      ],
-      traits: ["particle beam lines", "glowing nodes", "gradient card", "four link columns", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
-      example: "Quantum Particle Beam Lines Footer",
-      props: { variant: "quantum-particle-beam" },
-      setProps: { variant: "quantum-particle-beam" },
     },
 
     // --- Clean: footers that stay out of the way -----------------------------
     {
       id: "simple-centered",
-      group: "Clean and simple",
+      group: "Clean and light",
       label: "Simple centred footer",
       summary:
         "Clean, spacious footer: a centred brand logo, navigation pills and a social row.",
@@ -210,25 +168,164 @@ export const footer: PageVariants = {
       setProps: { variant: "simple-centered" },
     },
     {
-      id: "glass-dock",
-      group: "Clean and simple",
-      label: "Glass dock footer",
+      id: "veloce",
+      group: "Clean and light",
+      label: "Veloce footer",
       summary:
-        "A floating frosted-glass card with backdrop blur holding the brand, four link columns and a social row.",
+        "Light footer with brand and email, link columns, socials and one soft legal bar.",
       bestFor: [
-        "pages with a soft gradient or image behind the footer, where a frosted card shows through",
-        "a modern, light footer with a full set of link columns",
+        "SaaS and agency sites that want a calm, light close",
+        "a footer you can swap for another with the same link data",
       ],
       avoidIf: [
-        "you want a flat, full-width footer bar",
-        "the page behind the footer is a plain solid colour (the blur then adds nothing)",
+        "you want a bolder, brand-led finish",
+        "you want to switch designs with a `variant` prop (this is its own item)",
       ],
-      traits: ["frosted glass", "backdrop blur", "floating card", "four link columns", "custom logo", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
-      example: "Glass Dock Footer",
-      props: { variant: "glass-dock" },
-      setProps: { variant: "glass-dock" },
+      traits: ["light", "email link", "three groups", "back to top", "its own item `footer-veloce`"],
+      item: "footer-veloce",
+      demo: "footer-veloce",
+      example: "Footer Veloce: light product footer",
+      props: {},
+    },
+    {
+      id: "mailora",
+      group: "Product and studio",
+      label: "Mailora footer",
+      summary:
+        "Product footer with a soft inner panel of quick links and badges beside four link columns.",
+      bestFor: [
+        "software with a deep site map and a changelog",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "the site has only a handful of links",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["inner panel", "quick links", "badge", "four columns", "its own item `footer-mailora`"],
+      item: "footer-mailora",
+      demo: "footer-mailora",
+      example: "Footer Mailora: product footer with an inner panel",
+      props: {},
+    },
+    {
+      id: "animora",
+      group: "Bold and editorial",
+      label: "Animora footer",
+      summary:
+        "Studio footer: headline with email field, contact facts, link columns and a drifting wordmark.",
+      bestFor: [
+        "studios and agencies that invite contact",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "you want a light page to end light",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["light and dark", "email field", "marquee", "contact facts", "its own item `footer-animora`"],
+      item: "footer-animora",
+      demo: "footer-animora",
+      example: "Footer Animora: studio footer",
+      props: {},
+    },
+    {
+      id: "artora",
+      group: "Bold and editorial",
+      label: "Artora footer",
+      summary:
+        "Editorial footer: columns beside a large email, a mono note and a wordmark card.",
+      bestFor: [
+        "architecture and design studios",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "you need a newsletter field",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["light and dark", "editorial", "large email", "address and hours", "its own item `footer-artora`"],
+      item: "footer-artora",
+      demo: "footer-artora",
+      example: "Footer Artora: editorial footer",
+      props: {},
+    },
+    {
+      id: "avara",
+      group: "Brand-led",
+      label: "Avara footer",
+      summary:
+        "Brand-led footer: a huge wordmark rising letter by letter, statement, socials and keywords.",
+      bestFor: [
+        "craft, furniture and lifestyle brands",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "you need many link columns",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["light and dark", "giant wordmark", "statement", "keyword list", "its own item `footer-avara`"],
+      item: "footer-avara",
+      demo: "footer-avara",
+      example: "Footer Avara: brand-led wordmark footer",
+      props: {},
+    },
+    {
+      id: "marvella",
+      group: "Brand-led",
+      label: "Marvella footer",
+      summary:
+        "Fashion footer: address, socials, three shop columns, one call to action and a drifting name.",
+      bestFor: [
+        "clothing, jewellery and boutique stores",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "you want a quiet, small footer",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["light and dark", "call to action", "marquee", "shop columns", "its own item `footer-marvella`"],
+      item: "footer-marvella",
+      demo: "footer-marvella",
+      example: "Footer Marvella: fashion footer",
+      props: {},
+    },
+    {
+      id: "offgrid",
+      group: "Bold and editorial",
+      label: "Offgrid footer",
+      summary:
+        "Community footer: a headline with a pill email field, four columns and a giant rising name.",
+      bestFor: [
+        "outdoor, apparel and community brands",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "you want no sign-up field",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["light and dark", "pill email field", "four columns", "giant wordmark", "its own item `footer-offgrid`"],
+      item: "footer-offgrid",
+      demo: "footer-offgrid",
+      example: "Footer Offgrid: community footer with a pill email field",
+      props: {},
+    },
+    {
+      id: "orbique",
+      group: "Bold and editorial",
+      label: "Orbique footer",
+      summary:
+        "Arched footer: link columns, a start-a-conversation email, a facts card and a base wordmark.",
+      bestFor: [
+        "studios, galleries and luxury goods",
+        "a footer you can swap for another with the same link data",
+      ],
+      avoidIf: [
+        "you want a flat, square footer",
+        "you want to switch designs with a `variant` prop (this is its own item)",
+      ],
+      traits: ["light and dark", "arch", "facts card", "giant wordmark", "its own item `footer-orbique`"],
+      item: "footer-orbique",
+      demo: "footer-orbique",
+      example: "Footer Orbique: arched footer",
+      props: {},
     },
   ],
 };

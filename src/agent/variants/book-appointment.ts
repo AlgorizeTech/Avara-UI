@@ -1,41 +1,27 @@
 import type { PageVariants } from "./types";
 
 /**
- * Book appointment: 2 looks of one registry item (`book-appointment`), chosen
- * with the `variant` prop. Claims come from
+ * Book appointment: one look. Claims come from
  * src/app/docs/[framework]/book-appointment/page.mdx.
  */
 export const bookAppointment: PageVariants = {
   slug: "book-appointment",
-  intro: "A booking page for a practitioner: portrait beside a day and time booker, then a services price list. Two surface treatments.",
+  intro: "A booking page for a practitioner: a profile card beside a four-step wizard (visit, details, concern) that ends in a day and time booker.",
   gotchas: [
-    "Both are looks of the one `book-appointment` item: install it once and set `variant` from the index (the glass look needs none). The booker itself is the same in both.",
+    "One look, one `book-appointment` item; there is no `variant` prop. `onBook` receives the whole appointment, not just the day and time.",
   ],
   variants: [
     {
-      id: "glass",
-      label: "Glass booking page",
-      summary: "The booking page on frosted panels over an aurora backdrop.",
-      bestFor: ["a clinic, studio or practice that wants a soft, atmospheric page"],
-      avoidIf: ["you want flat white cards"],
-      traits: ["frosted panels", "aurora backdrop", "day and time booker"],
+      id: "clinic",
+      label: "Clinic booking page",
+      summary: "A profile card, an intake wizard and a calendar that confirms, on a soft tinted ground.",
+      bestFor: ["a clinic, studio or consultant that needs a few details before the time"],
+      avoidIf: ["you only need a day and time picker inside another panel"],
+      traits: ["profile card", "step wizard", "day and time booker"],
       item: "book-appointment",
       demo: "book-appointment",
       example: "Clinic booking page",
       props: { rounded: true },
-    },
-    {
-      id: "solid",
-      label: "Solid booking page",
-      summary: "The same booking on white cards with an ordinary shadow; no glass and no aurora.",
-      bestFor: ["a clean, conventional page where blur effects would distract"],
-      avoidIf: ["you want the soft glass atmosphere"],
-      traits: ["white cards", "ordinary shadow", "no aurora"],
-      item: "book-appointment",
-      demo: "book-appointment",
-      example: "Solid",
-      props: { rounded: true, variant: "solid" },
-      setProps: { variant: "solid" },
     },
   ],
 };

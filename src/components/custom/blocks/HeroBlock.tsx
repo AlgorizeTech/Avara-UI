@@ -4,9 +4,8 @@ import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from 
 import { cn } from "@/lib/utils";
 import { AnimatedTypographyBlock, type PrefixPosition } from "./AnimatedTypographyBlock";
 import { BentoCascadeHero, type BentoCascadeCardItem } from "./BentoCascadeHeroBlock";
-import { BreatheHero } from "./BreatheHeroBlock";
 import { SolarSnapshotHero } from "./SolarSnapshotHeroBlock";
-import { ArrowRight, ArrowUpRight, Check, Copy, Sparkles, Terminal, Star, Code, Mail, FileText, Heart, ShieldCheck, ShoppingBag, Package } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Copy, Sparkles, Terminal, Star, Heart, ShieldCheck, ShoppingBag } from "lucide-react";
 
 /* ═══════════════════════════════════════════════
    SELF-CONTAINED SVG BRAND ICONS
@@ -37,14 +36,11 @@ export interface OrbitHighlight {
 }
 
 export interface HeroBlockProps extends React.HTMLAttributes<HTMLElement> {
-  /** Animation variant: "bounce", "typing", "slider", "glow-arc", "pet-shop", "doctor", "facility", "geometric", "vortex", "radar", "orbit", "orbit-gallery", "orbit-ring", "bento-cascade" */
+  /** Animation variant: "bounce", "glow-arc", "pet-shop", "facility", "geometric", "vortex", "radar", "orbit", "orbit-gallery", "orbit-ring", "bento-cascade" */
   variant?:
     | "bounce"
-    | "typing"
-    | "slider"
     | "glow-arc"
     | "pet-shop"
-    | "doctor"
     | "facility"
     | "geometric"
     | "vortex"
@@ -56,10 +52,6 @@ export interface HeroBlockProps extends React.HTMLAttributes<HTMLElement> {
     | "orbit-hero"
     | "bento-cascade"
     | "cascade"
-    | "breathe"
-    | "hero-breathe"
-    | "curved-cards"
-    | "arch"
     | "solar-snapshot"
     | "sun-cursor"
     | "solar";
@@ -73,7 +65,7 @@ export interface HeroBlockProps extends React.HTMLAttributes<HTMLElement> {
   titlePrefix?: string;
   /** Main static title text (used in "orbit" variant, falls back to titlePrefix) */
   title?: string;
-  /** Words to animate in the bounce, typing, or flip effect */
+  /** Words that bounce in, letter by letter */
   typingWords?: string[];
   /** Main static title text suffix */
   titleSuffix?: string;
@@ -81,8 +73,7 @@ export interface HeroBlockProps extends React.HTMLAttributes<HTMLElement> {
   titleAccent?: string;
   /**
    * Whether the title text before the animated word holds still ("fixed")
-   * or re-centres as the word changes width ("fluid"). Defaults to "fluid"
-   * for the typing variant and "fixed" for bounce.
+   * or re-centres as the word changes width ("fluid"). Defaults to "fixed".
    */
   prefixPosition?: PrefixPosition;
   /** Subtitle / description paragraph */
@@ -103,10 +94,6 @@ export interface HeroBlockProps extends React.HTMLAttributes<HTMLElement> {
   secondaryActionLabel?: string;
   /** Secondary action button URL */
   secondaryActionHref?: string;
-  /** Array of image URLs for the continuous right-to-left thumbnail slider (used in "slider" variant) */
-  sliderImages?: string[];
-  /** Main featured image URL for the right column (used in "slider" variant) */
-  mainImage?: string;
   /** Array of category pill tags (used in "pet-shop" variant) */
   categories?: string[];
   /** Rating text (used in "pet-shop" variant, e.g. "4.9 ★ Rated") */
@@ -197,18 +184,6 @@ const getAccentForeground = (rgb: Rgb | null): string => {
    DEFAULT DEVELOPER-FIRST RENDER & CODE IMAGES
    ═══════════════════════════════════════════════ */
 
-const DEFAULT_SLIDER_IMAGES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158810/photo-1634017839464-5c339ebe3cb4-1790158812203.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158809/photo-1618005198919-d3d4b5a92ead-1790158812198.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158809/photo-1633356122544-f134324a6cee-1790158812203.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158809/photo-1620641788421-7a1c342ea42e-1790158812200.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158811/photo-1635070041078-e363dbe005cb-1790158812204.jpg",
-];
-
-const DEFAULT_MAIN_IMAGE =
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg";
-
 const DEFAULT_ORBIT_IMAGES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg", // Yosemite
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg", // Sunlit forest path
@@ -237,8 +212,6 @@ const DEFAULT_ORBIT_HIGHLIGHTS: OrbitHighlight[] = [
    MOTION (CSS keyframes, no animation library)
    ═══════════════════════════════════════════════ */
 
-/** A tween given only a duration eases out: cubic-bezier(0, 0, 0.58, 1). */
-const EASE_OUT = "cubic-bezier(0, 0, 0.58, 1)";
 /** The blueprint grid's lines and shape glide between hover zones. */
 const GLIDE = { duration: 900, easing: "cubic-bezier(0.16, 1, 0.3, 1)" };
 
@@ -530,8 +503,6 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
       primaryActionHref = "#",
       secondaryActionLabel = "Star on GitHub",
       secondaryActionHref = "#",
-      sliderImages = DEFAULT_SLIDER_IMAGES,
-      mainImage = DEFAULT_MAIN_IMAGE,
       petImage,
       secondaryPetImage,
       categories = ["Dry Food", "Toys", "Grooming", "Wellness", "Subscription"],
@@ -635,11 +606,7 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
        ═══════════════════════════════════════════════ */
     if (variant === "bento-cascade" || variant === "cascade") {
       const bentoImages =
-        images && images.length > 0
-          ? images
-          : sliderImages && sliderImages !== DEFAULT_SLIDER_IMAGES
-            ? sliderImages
-            : undefined;
+        images && images.length > 0 ? images : undefined;
 
       return (
         <BentoCascadeHero
@@ -657,82 +624,6 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
           secondaryActionHref={secondaryActionHref === "https://github.com/AlgorizeTech" ? "#destinations" : secondaryActionHref}
           cards={cards}
           images={bentoImages}
-          accent={color}
-          linkComponent={Link}
-          imageComponent={imageComponent}
-          className={className}
-          style={style}
-          {...props}
-        />
-      );
-    }
-
-    /* ═════════════════════════════════════════
-       VARIANT: BREATHE CURVED ARCH MOTION HERO
-       ═════════════════════════════════════════ */
-    if (
-      variant === "breathe" ||
-      variant === "hero-breathe" ||
-      variant === "curved-cards" ||
-      variant === "arch"
-    ) {
-      const breatheImages =
-        images && images.length > 0
-          ? images
-          : sliderImages && sliderImages !== DEFAULT_SLIDER_IMAGES
-            ? sliderImages
-            : undefined;
-
-      const breatheBadgeText =
-        badgeText === "Next-Gen React Components"
-          ? "Interactive Motion Architecture"
-          : badgeText;
-      const breatheBadgeHref =
-        !badgeHref || badgeHref === "/docs" || badgeHref === "#"
-          ? "#explore"
-          : badgeHref;
-      const breatheSecLabel =
-        secondaryActionLabel === "Explore Blocks"
-          ? "View Showroom"
-          : secondaryActionLabel;
-      const breatheSecHref =
-        secondaryActionHref === "#features" || secondaryActionHref === "#"
-          ? "#showroom"
-          : secondaryActionHref;
-
-      return (
-        <BreatheHero
-          ref={ref as any}
-          title={
-            title ||
-            (titlePrefix === "Build " ? "Crafted for depth," : titlePrefix) ||
-            "Crafted for depth,"
-          }
-          titleAccent={
-            titleAccent || (titleSuffix ? titleSuffix : "built for motion.")
-          }
-          badgeText={breatheBadgeText}
-          badgeHref={breatheBadgeHref}
-          description={
-            subtitle ===
-            "A meticulous library of React components & interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP, and Motion."
-              ? "Create immersive digital experiences where fluid scroll choreography, spatial architecture, and tactile visual polish move in effortless harmony."
-              : subtitle
-          }
-          buttonLabel={
-            primaryActionLabel === "Browse Components"
-              ? "Start Exploring"
-              : primaryActionLabel
-          }
-          buttonHref={
-            !primaryActionHref || primaryActionHref === "/docs" || primaryActionHref === "#"
-              ? "#get-started"
-              : primaryActionHref
-          }
-          secondaryButtonLabel={breatheSecLabel}
-          secondaryButtonHref={breatheSecHref}
-          cards={cards as any}
-          images={breatheImages}
           accent={color}
           linkComponent={Link}
           imageComponent={imageComponent}
@@ -808,7 +699,7 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
       const orbitPrimaryHref = primaryActionHref === "/docs" ? "#" : primaryActionHref;
       const orbitSecondaryLabel = secondaryActionLabel === "Star on GitHub" ? "View projects" : secondaryActionLabel;
       const orbitSecondaryHref = secondaryActionHref === "https://github.com/AlgorizeTech" ? "#" : secondaryActionHref;
-      const orbitImages = images && images.length > 0 ? images : sliderImages && sliderImages !== DEFAULT_SLIDER_IMAGES ? sliderImages : DEFAULT_ORBIT_IMAGES;
+      const orbitImages = images && images.length > 0 ? images : DEFAULT_ORBIT_IMAGES;
       const orbitHighlights = highlights ?? DEFAULT_ORBIT_HIGHLIGHTS;
       const orbitDuration = duration || 36;
       const count = orbitImages.length;
@@ -1140,480 +1031,6 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
                   </div>
                 </div>
 
-              </div>
-
-            </div>
-          </div>
-        </section>
-      );
-    }
-
-    /* ═══════════════════════════════════════════════
-       VARIANT 5: TRUSTED KITS & MEDICAL CARE HERO (EXACTLY MATCHES REFERENCE IMAGE)
-       ═══════════════════════════════════════════════ */
-    if (variant === "doctor") {
-      const docTitlePrefix =
-        titlePrefix === "Build " ? "Trusted Kits" : titlePrefix;
-      const docTitleAccent =
-        titleSuffix || "Real Results";
-      const docSubtitle =
-        subtitle ===
-        "A meticulous library of React components & interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP, and Motion."
-          ? "Order medical-grade test kits, return by mail, and get fast, accurate, secure results online — anytime, anywhere, hassle-free."
-          : subtitle;
-
-      const docPrimaryAction =
-        primaryActionLabel === "Browse Components"
-          ? "Order Kit"
-          : primaryActionLabel;
-
-      const docSecondaryAction =
-        secondaryActionLabel === "Star on GitHub"
-          ? "See How Its Work"
-          : secondaryActionLabel;
-
-      const doctorMainImage =
-        petImage ||
-        "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790158809/photo-1622253692010-333f2da6031d-1790158812201.jpg";
-
-      const doctorSubImage =
-        secondaryPetImage ||
-        "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150483/photo-1576091160399-112ba8d25d1d-1790150482281.jpg";
-
-      const labTestImage =
-        mainImage === DEFAULT_MAIN_IMAGE
-          ? "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150483/photo-1584036561566-baf8f5f1b144-1790150482282.jpg"
-          : mainImage;
-
-      const inlineBadgeImage =
-        "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_200,c_limit/v1790150479/photo-1471864190281-a93a3070b6de-1790150482274.jpg";
-
-      const stat1Val = ratingText === "4.9 ★ Rated" ? "100%" : ratingText;
-      const stat1Label = badgeTags?.[0] === "Certified Organic & Vet Approved" ? "Safe & Private Results" : badgeTags?.[0] || "Safe & Private Results";
-      const stat2Val = featurePillText === "24/7 Vet Care" ? "98%" : featurePillText;
-      const stat2Label = badgeTags?.[1] === "4.9 Star Rated" ? "Satisfaction rate" : badgeTags?.[1] || "Satisfaction rate";
-
-      return (
-        <section
-          ref={ref}
-          style={customStyle}
-          className={cn(
-            "relative w-full overflow-hidden bg-background text-foreground transition-colors duration-300 min-h-[620px]",
-            className,
-          )}
-          {...props}
-        >
-          <style>{HERO_CSS}</style>
-          <div className="w-full max-w-[1440px] mx-auto min-h-[620px] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            
-            {/* LEFT COLUMN: Title, Subtitle, CTA & Stats */}
-            <div className="col-span-1 lg:col-span-6 px-4 sm:px-8 lg:px-16 py-6 sm:py-10 lg:py-20 flex flex-col justify-center space-y-5 sm:space-y-8 z-10">
-              
-              {/* Heading Section */}
-              <div className="space-y-1.5 sm:space-y-2">
-                <h1 className="text-2xl sm:text-4xl lg:text-7xl font-light tracking-tight text-foreground/70 font-sans leading-tight">
-                  {docTitlePrefix}
-                </h1>
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-0.5 sm:pt-1">
-                  <span 
-                    className="relative inline-flex size-7 sm:size-11 lg:size-12 rounded-full overflow-hidden border-2 shrink-0 shadow-md"
-                    style={{ borderColor: "var(--hero-accent-text)" }}
-                  >
-                    <img
-                      src={inlineBadgeImage}
-                      alt="Kit thumbnail"
-                      className="w-full h-full object-cover"
-                    />
-                  </span>
-                  <span 
-                    className="text-2xl sm:text-4xl lg:text-7xl font-extrabold tracking-tight leading-tight"
-                    style={{ color: "var(--hero-accent-text)" }}
-                  >
-                    {docTitleAccent}
-                  </span>
-                </div>
-              </div>
-
-              {/* Subtitle with Left Border Line Accent */}
-              {docSubtitle && (
-                <div 
-                  className="border-l-2 pl-3 sm:pl-4 py-0.5"
-                  style={{ borderColor: "var(--hero-accent-text)" }}
-                >
-                  <p className="text-muted-foreground text-xs sm:text-base leading-relaxed font-medium max-w-lg">
-                    {docSubtitle}
-                  </p>
-                </div>
-              )}
-
-              {/* Action Buttons Row (Full Width on mobile/sm, auto on desktop lg) */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-5 pt-1 sm:pt-2 w-full">
-                <Link
-                  href={primaryActionHref}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 sm:gap-3 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-semibold text-xs sm:text-base shadow-md transition-all active:scale-95 text-center"
-                  style={{
-                    backgroundColor: "var(--hero-accent-text)",
-                    color: "var(--primary-foreground)",
-                  }}
-                >
-                  <Package className="size-4 sm:size-5 shrink-0" />
-                  <span>{docPrimaryAction}</span>
-                </Link>
-
-                <Link
-                  href={secondaryActionHref}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full font-semibold text-xs sm:text-base hover:underline transition-all text-center"
-                  style={{ color: "var(--hero-accent-text)" }}
-                >
-                  <span>{docSecondaryAction}</span>
-                </Link>
-              </div>
-
-              {/* Stats Footer Row */}
-              <div className="flex flex-wrap items-center gap-6 sm:gap-14 pt-1 sm:pt-4">
-                <div className="space-y-0.5 sm:space-y-1">
-                  <p className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-foreground">
-                    {stat1Val}
-                  </p>
-                  <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-muted-foreground">
-                    <ShieldCheck className="size-3.5 shrink-0" style={{ color: "var(--hero-accent-text)" }} />
-                    <span>{stat1Label}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-0.5 sm:space-y-1">
-                  <p className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-foreground">
-                    {stat2Val}
-                  </p>
-                  <div className="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-muted-foreground">
-                    <Heart className="size-3.5 text-rose-500 shrink-0" />
-                    <span>{stat2Label}</span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            {/* RIGHT COLUMN: Dark Container with Images Grid & Floating Cards */}
-            <div className="col-span-1 lg:col-span-6 relative flex flex-col justify-center px-3 sm:px-8 lg:px-12 py-6 sm:py-10 lg:py-12 min-h-[380px] sm:min-h-[480px] lg:min-h-0 mt-4 lg:mt-0">
-              
-              {/* Dark Accent Panel (a deep shade of the accent) */}
-              <div 
-                className="absolute inset-y-0 right-0 left-0 sm:left-20 lg:left-36 rounded-[20px] sm:rounded-[28px] lg:rounded-l-[48px] lg:rounded-r-none z-0 transition-colors duration-300"
-                style={{
-                  backgroundColor: accentRgb
-                    ? `rgb(${Math.max(5, Math.round(accentRgb[0] * 0.12))}, ${Math.max(15, Math.round(accentRgb[1] * 0.22))}, ${Math.max(15, Math.round(accentRgb[2] * 0.22))})`
-                    : "color-mix(in oklab, var(--primary) 22%, black)",
-                }}
-              />
-
-              {/* Main Images Layout Grid */}
-              <div className="relative w-full h-full grid grid-cols-12 gap-2.5 sm:gap-4 items-center z-10 my-auto p-2 sm:p-0">
-                
-                {/* Doctor Consultation Portrait Card */}
-                <div
-                  className="col-span-6 ml-0 lg:-ml-10 relative z-20"
-                  style={{ animation: `hero-rise-30 0.6s ${EASE_OUT} backwards` }}
-                >
-                  <div className="relative aspect-[3/4] w-full rounded-[18px] sm:rounded-[32px] overflow-hidden border-2 sm:border-4 border-background bg-zinc-800">
-                    <img
-                      src={doctorMainImage}
-                      alt="Doctor Consultation"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-
-                {/* Right Stacked Images inside Dark Panel */}
-                <div className="col-span-6 space-y-2.5 sm:space-y-4 relative z-10">
-                  
-                  {/* Top Right Patient Care Portrait Image */}
-                  <div
-                    style={{ animation: `hero-grow 0.5s ${EASE_OUT} 0.2s backwards` }}
-                    className="relative aspect-[4/3] sm:aspect-square w-full rounded-[16px] sm:rounded-[28px] overflow-hidden bg-zinc-800 border border-white/10"
-                  >
-                    <img
-                      src={doctorSubImage}
-                      alt="Patient Care"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
-                  {/* Bottom Right Lab Kit Test Image */}
-                  <div
-                    style={{ animation: `hero-grow 0.5s ${EASE_OUT} 0.3s backwards` }}
-                    className="relative aspect-[4/3] w-full rounded-[16px] sm:rounded-[28px] overflow-hidden bg-zinc-800 border border-white/10 group"
-                  >
-                    <img
-                      src={labTestImage}
-                      alt="Lab Test Kit"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2 sm:p-3.5">
-                      <p className="text-[9px] sm:text-xs font-bold text-white leading-tight">
-                        Lab-Trusted. <br /> Doorstep Delivered.
-                      </p>
-                    </div>
-                  </div>
-
-                </div>
-
-              </div>
-
-              {/* Bottom Floating Delivery Card */}
-              <div
-                className="relative lg:absolute mt-3 lg:mt-0 bottom-0 lg:bottom-6 left-0 lg:-left-6 lg:-ml-24 z-30 w-full lg:w-auto min-w-0 sm:min-w-[320px] p-3 sm:p-4 lg:p-5 rounded-[16px] sm:rounded-[24px] shadow-2xl border-2 backdrop-blur-xl transition-colors duration-300 bg-card text-card-foreground"
-                style={{
-                  animation: `hero-rise-20 0.5s ${EASE_OUT} 0.4s backwards`,
-                  backgroundColor: accentRgb
-                    ? `rgba(${accentRgb[0]}, ${accentRgb[1]}, ${accentRgb[2]}, 0.18)`
-                    : undefined,
-                  borderColor: "var(--hero-accent-text)",
-                }}
-              >
-                <div className="flex items-center justify-between gap-2 sm:gap-4">
-                  <div 
-                    className="size-8 sm:size-10 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0"
-                    style={{
-                      backgroundColor: "var(--hero-accent-text)",
-                      color: "var(--primary-foreground)",
-                    }}
-                  >
-                    <Package className="size-4 sm:size-5" />
-                  </div>
-                  <div 
-                    className="size-7 sm:size-8 rounded-full flex items-center justify-center border border-current shrink-0"
-                    style={{ color: "var(--hero-accent-text)" }}
-                  >
-                    <ArrowUpRight className="size-3.5 sm:size-4" />
-                  </div>
-                </div>
-
-                <div className="pt-2 sm:pt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
-                  <div>
-                    <p className="font-extrabold text-[11px] sm:text-sm whitespace-nowrap tracking-tight">
-                      Fast &amp; Reliable Delivery
-                    </p>
-                  </div>
-                  {/* User Profile Avatar Stack (5 images with 3px gap) */}
-                  <div className="flex items-center gap-[3px] shrink-0">
-                    {[
-                      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-                      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-                      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150478/photo-1544005313-94ddf0286df2-1790150482273.jpg",
-                      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-                      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-                    ].map((imgSrc, i) => (
-                      <img
-                        key={i}
-                        src={imgSrc}
-                        alt={`User avatar ${i + 1}`}
-                        className="size-5 sm:size-8 rounded-md sm:rounded-lg border border-card/60 object-cover shadow-sm"
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-        </section>
-      );
-    }
-
-    /* ═══════════════════════════════════════════════
-       VARIANT 3: CLEAN SOLID WHITE/DARK PARENT WITH SOLID ACCENT FLIP WORD (NO GRADIENT)
-       ═══════════════════════════════════════════════ */
-    if (variant === "slider") {
-      const sliderBadgeText =
-        badgeText === "Next-Gen React Components"
-          ? "Full-Stack Software Engineer"
-          : badgeText;
-      const sliderTitlePrefix =
-        titlePrefix === "Build " ? "Building & Engineering" : titlePrefix;
-      const sliderTitleAccent =
-        titleSuffix ||
-        (titlePrefix === "Build "
-          ? "Full-Stack Digital Products"
-          : "Interactive Experiences");
-      const sliderSubtitle =
-        subtitle ===
-        "A meticulous library of React components & interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP, and Motion."
-          ? "Full-stack software engineer dedicated to building scalable web applications, modern SaaS platforms, and high-performance digital experiences."
-          : subtitle;
-      const sliderPrimaryActionLabel =
-        primaryActionLabel === "Browse Components"
-          ? "Explore Projects"
-          : primaryActionLabel;
-      const sliderSecondaryActionLabel =
-        secondaryActionLabel === "Star on GitHub"
-          ? "Contact Me"
-          : secondaryActionLabel;
-      const sliderSecondaryActionHref =
-        secondaryActionHref === "https://github.com/AlgorizeTech"
-          ? "#contact"
-          : secondaryActionHref;
-
-
-      const devLabels = [
-        "3D Web App",
-        "WebGL Experience",
-        "Three.js Scene",
-        "3D Product UI",
-        "Interactive 3D",
-        "Spatial Web",
-      ];
-
-      return (
-        <section
-          ref={ref}
-          style={customStyle}
-          className={cn(
-            "relative w-full overflow-hidden py-8 sm:py-12 lg:py-20 bg-background text-foreground",
-            className,
-          )}
-          {...props}
-        >
-          {/* Keyframe style for continuous marquee slider */}
-          <style>{`
-            @keyframes hero-marquee-loop {
-              0% { transform: translateX(0%); }
-              100% { transform: translateX(-50%); }
-            }
-            .animate-hero-marquee {
-              animation: hero-marquee-loop 25s linear infinite;
-            }
-            .animate-hero-marquee:hover {
-              animation-play-state: paused;
-            }
-          `}</style>
-
-          {/* Grid Background Overlay */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_3%,transparent)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,black_30%,transparent_100%)] pointer-events-none" />
-
-          <div className="relative z-10 max-w-[1320px] mx-auto w-full px-4 sm:px-6 md:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-stretch">
-              
-              {/* Left Section (Span 12 on mobile/md, Span 7 on lg) */}
-              <div className="col-span-1 lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8 order-2 lg:order-1">
-                
-                {/* Main Content Box */}
-                <div className="relative rounded-3xl p-5 sm:p-8 md:p-10 border border-primary/20 bg-card/60 backdrop-blur-xl space-y-4 sm:space-y-6 overflow-hidden flex-1 flex flex-col justify-center">
-                  
-                  {sliderBadgeText && (
-                    <Link href={badgeHref} className="inline-block group/badge self-start">
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs sm:text-sm font-semibold text-[var(--hero-accent-text)] group-hover/badge:bg-primary/20 transition-all duration-300">
-                        <Terminal className="size-3.5 text-[var(--hero-accent-text)] shrink-0" />
-                        <span>{sliderBadgeText}</span>
-                      </div>
-                    </Link>
-                  )}
-
-                  {/* Clean Static 2-Line Developer Heading */}
-                  <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight flex flex-col leading-tight">
-                    <span className="text-foreground shrink-0">{sliderTitlePrefix}</span>
-                    <span className="text-[var(--hero-accent-text)] font-bold">
-                      {sliderTitleAccent}
-                    </span>
-                  </h1>
-
-                  {sliderSubtitle && (
-                    <p className="text-xs sm:text-base text-muted-foreground leading-relaxed max-w-xl font-medium">
-                      {sliderSubtitle}
-                    </p>
-                  )}
-
-                  {/* Actions & Copy Line */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full">
-                    {sliderPrimaryActionLabel && (
-                      <Link
-                        href={primaryActionHref}
-                        className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-primary text-primary-foreground text-xs sm:text-base font-semibold hover:opacity-90 transition-all active:scale-95 w-full sm:w-auto text-center"
-                      >
-                        <span>{sliderPrimaryActionLabel}</span>
-                        <ArrowRight className="size-4" />
-                      </Link>
-                    )}
-
-                    {sliderSecondaryActionLabel && (
-                      <Link
-                        href={sliderSecondaryActionHref}
-                        className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl border border-border bg-muted hover:bg-foreground/10 text-xs sm:text-sm font-semibold transition-all cursor-pointer text-foreground active:scale-95 w-full sm:w-auto text-center"
-                      >
-                        {sliderSecondaryActionLabel.toLowerCase().includes("github") ? (
-                          <GitHubIcon className="size-4 shrink-0 text-foreground" />
-                        ) : sliderSecondaryActionLabel.toLowerCase().includes("resume") || sliderSecondaryActionLabel.toLowerCase().includes("cv") ? (
-                          <FileText className="size-4 text-[var(--hero-accent-text)] shrink-0" />
-                        ) : (
-                          <Mail className="size-4 text-[var(--hero-accent-text)] shrink-0" />
-                        )}
-                        <span>{sliderSecondaryActionLabel}</span>
-                      </Link>
-                    )}
-                  </div>
-                </div>
-
-                {/* Bottom Section: Continuous Marquee Developer Code Slider */}
-                <div className="relative w-full overflow-hidden rounded-2xl pt-2 shrink-0 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-                  <div className="flex w-max animate-hero-marquee gap-3 sm:gap-4 items-center">
-                    {[...sliderImages, ...sliderImages].map((img, idx) => (
-                      <div
-                        key={idx}
-                        className="relative w-24 h-18 sm:w-32 sm:h-22 rounded-2xl overflow-hidden shrink-0 border border-border bg-card group/thumb"
-                      >
-                        <img
-                          src={img}
-                          alt={`Developer Visual ${idx}`}
-                          className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 flex items-end p-2">
-                          <span className="text-[10px] font-semibold text-white tracking-wide truncate">
-                            {devLabels[idx % devLabels.length]}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Right Section (Span 12 on mobile/md, Span 5 on lg) */}
-              <div className="col-span-1 lg:col-span-5 relative flex flex-col h-full min-h-[300px] sm:min-h-[360px] lg:min-h-0 order-1 lg:order-2">
-                <div className="relative w-full h-full min-h-[300px] sm:min-h-[360px] lg:min-h-full rounded-3xl overflow-hidden border border-border bg-card group">
-                  
-                  {/* Main Developer Visual Image */}
-                  <img
-                    src={mainImage}
-                    alt="Developer Code Visual"
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
-                  />
-
-                  {/* Gradient Overlay for Text Contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent pointer-events-none" />
-
-                  {/* Developer Floating Badge Top Left */}
-                  <div className="absolute top-4 left-4 sm:top-5 sm:left-5 p-2.5 sm:p-4 rounded-2xl bg-background/85 backdrop-blur-xl border border-border flex items-center gap-2.5 sm:gap-3">
-                    <div className="size-8 sm:size-10 rounded-xl bg-primary/20 text-[var(--hero-accent-text)] flex items-center justify-center font-semibold shrink-0">
-                      <Code className="size-4 sm:size-5" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] sm:text-xs font-extrabold text-foreground">100% Type-Safe</p>
-                      <p className="text-[9px] sm:text-[10px] text-muted-foreground font-medium">TypeScript & Tailwind CSS</p>
-                    </div>
-                  </div>
-
-                  {/* Developer Floating Badge Bottom Right */}
-                  <div className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 p-2.5 sm:p-4 rounded-2xl bg-background/85 backdrop-blur-xl border border-border flex items-center gap-2.5 sm:gap-3">
-                    <div className="size-2.5 sm:size-3 rounded-full bg-emerald-500 shrink-0" />
-                    <div>
-                      <p className="text-[11px] sm:text-xs font-semibold text-foreground">Developer Experience</p>
-                      <p className="text-[9px] sm:text-[10px] text-emerald-500 font-semibold">Copy-Paste Ready</p>
-                    </div>
-                  </div>
-
-                </div>
               </div>
 
             </div>
@@ -1958,7 +1375,7 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
     }
 
     /* ═══════════════════════════════════════════════
-       VARIANTS 1 & 2: BOUNCE & TYPING (CENTERED HERO)
+       VARIANTS 1 & 2: BOUNCE (CENTERED HERO)
        ═══════════════════════════════════════════════ */
     return (
       <section
@@ -2009,7 +1426,7 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
               <AnimatedTypographyBlock
                 as="span"
                 bare
-                variant={variant === "typing" ? "typewriter" : "letter-bounce"}
+                variant="letter-bounce"
                 words={typingWords}
                 prefixPosition={prefixPosition}
                 className="shrink-0 text-foreground"
@@ -2085,5 +1502,4 @@ export const HeroBlock = forwardRef<HTMLElement, HeroBlockProps>(
 
 HeroBlock.displayName = "HeroBlock";
 export { BentoCascadeHero, type BentoCascadeCardItem } from "./BentoCascadeHeroBlock";
-export { BreatheHero, type BreatheCardItem, type BreatheHeroProps } from "./BreatheHeroBlock";
 export default HeroBlock;
