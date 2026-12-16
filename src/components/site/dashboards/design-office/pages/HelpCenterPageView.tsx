@@ -65,10 +65,10 @@ export function HelpCenterPageView({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+        <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
           {title}
         </h1>
-        <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+        <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
           {subtitle}
         </p>
       </motion.div>
@@ -87,19 +87,19 @@ export function HelpCenterPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-medium text-[#52525b]">
+              <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-medium text-[color:var(--do-text-muted)]">
                 <span className="flex items-center gap-1.5 uppercase tracking-[0.04em]">
                   <Icon className="size-3" />
                   <span>{topic.title}</span>
                 </span>
-                <span className="text-[#9ca3af] tabular-nums">
+                <span className="text-[color:var(--do-text-faint)] tabular-nums">
                   {topic.articles} docs
                 </span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white p-3">
-                <p className="text-[11px] leading-relaxed text-[#52525b]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] p-3">
+                <p className="text-[11px] leading-relaxed text-[color:var(--do-text-muted)]">
                   {topic.description}
                 </p>
               </div>
@@ -115,14 +115,14 @@ export function HelpCenterPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7"
         >
-          <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-            <HelpCircle className="size-3.5 text-[#71717a]" />
+          <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+            <HelpCircle className="size-3.5 text-[color:var(--do-text-subtle)]" />
             <span>FREQUENTLY ASKED QUESTIONS</span>
           </p>
 
-          <div className="mt-3 divide-y divide-[#f4f4f5]">
+          <div className="mt-3 divide-y divide-[color:var(--do-border-subtle)]">
             {filteredFaqs.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
@@ -132,12 +132,12 @@ export function HelpCenterPageView({
                     onClick={() =>
                       setOpenFaqId((prev) => (prev === faq.id ? null : faq.id))
                     }
-                    className="flex w-full items-center justify-between gap-2 text-left text-[12px] font-medium text-[#111827] hover:text-[#3f3f46] cursor-pointer"
+                    className="flex w-full items-center justify-between gap-2 text-left text-[12px] font-medium text-[color:var(--do-text)] hover:text-[color:var(--do-text-secondary)] cursor-pointer"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown
                       className={cn(
-                        "size-3.5 shrink-0 text-[#71717a] transition-transform duration-200",
+                        "size-3.5 shrink-0 text-[color:var(--do-text-subtle)] transition-transform duration-200",
                         isOpen && "rotate-180",
                       )}
                     />
@@ -149,7 +149,7 @@ export function HelpCenterPageView({
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.2 }}
-                        className="overflow-hidden pt-1.5 text-[11px] leading-relaxed text-[#71717a]"
+                        className="overflow-hidden pt-1.5 text-[11px] leading-relaxed text-[color:var(--do-text-subtle)]"
                       >
                         {faq.answer}
                       </motion.p>
@@ -166,16 +166,16 @@ export function HelpCenterPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5"
         >
-          <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-            <MessageSquare className="size-3.5 text-[#71717a]" />
+          <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+            <MessageSquare className="size-3.5 text-[color:var(--do-text-subtle)]" />
             <span>PRIORITY SUPPORT</span>
           </p>
 
           <form onSubmit={handleSubmitTicket} className="mt-3 space-y-2.5">
             <div>
-              <label className="text-[10.5px] font-medium text-[#52525b]">
+              <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                 Subject
               </label>
               <input
@@ -184,12 +184,12 @@ export function HelpCenterPageView({
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Need help with custom webhooks"
-                className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
               />
             </div>
 
             <div>
-              <label className="text-[10.5px] font-medium text-[#52525b]">
+              <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                 Details
               </label>
               <textarea
@@ -198,13 +198,13 @@ export function HelpCenterPageView({
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe your question or issue..."
-                className="mt-1 w-full resize-none rounded-lg border border-[#e4e4e7] p-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                className="mt-1 w-full resize-none rounded-lg border border-[color:var(--do-border-strong)] p-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#18181b] text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+              className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--do-primary)] text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
             >
               {submittedId ? (
                 <>

@@ -29,10 +29,10 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const HEAT_CELL_STYLE: Record<number, string> = {
-  1: "bg-[#f4f4f5] text-[#52525b]",
-  2: "bg-[#d4d4d8] text-[#18181b]",
+  1: "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
+  2: "bg-[#d4d4d8] text-[#111827]",
   3: "bg-[#71717a] text-white",
-  4: "bg-[#18181b] text-white",
+  4: "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]",
 };
 
 const CHART_W = 520;
@@ -239,20 +239,20 @@ export function SalesAnalyticsPageView({
       >
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+            <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
               {title}
             </h1>
             {selectedCategory && (
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className="rounded-full bg-[#18181b] px-2 py-0.5 text-[9.5px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                className="rounded-full bg-[var(--do-primary)] px-2 py-0.5 text-[9.5px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
               >
                 {selectedCategory} ×
               </button>
             )}
           </div>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {subtitle}
           </p>
         </div>
@@ -265,8 +265,8 @@ export function SalesAnalyticsPageView({
             className={cn(
               "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[10.5px] font-medium transition-colors cursor-pointer",
               comparePrev
-                ? "border-[#18181b] bg-[#18181b] text-white"
-                : "border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa]",
+                ? "border-[color:var(--do-primary)] bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]"
+                : "border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
             )}
           >
             <GitCompare className="size-3" />
@@ -275,7 +275,7 @@ export function SalesAnalyticsPageView({
 
           {/* Range Switcher */}
           <LayoutGroup id="analytics-range-tabs">
-            <div className="flex items-center gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+            <div className="flex items-center gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
               {ranges.map((r) => {
                 const active = selectedRange === r.id;
                 return (
@@ -285,7 +285,7 @@ export function SalesAnalyticsPageView({
                     onClick={() => setSelectedRange(r.id)}
                     className={cn(
                       "relative rounded-md px-2.5 py-1 text-[10.5px] font-medium transition-colors cursor-pointer",
-                      active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                      active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                     )}
                   >
                     {active && (
@@ -296,7 +296,7 @@ export function SalesAnalyticsPageView({
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-md bg-[#18181b]"
+                        className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                       />
                     )}
                     <span className="relative z-10">{r.label}</span>
@@ -328,15 +328,15 @@ export function SalesAnalyticsPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Icon className="size-3 text-[#52525b]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Icon className="size-3 text-[color:var(--do-text-muted)]" />
                 <span>{kpi.title}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <CountUpNumber
                       value={targetVal}
                       prefix={"prefix" in kpi ? kpi.prefix : ""}
@@ -344,15 +344,15 @@ export function SalesAnalyticsPageView({
                       decimals={"decimals" in kpi ? kpi.decimals : 0}
                     />
                   </span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                  <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                       isUp
-                        ? "bg-[#e9f9ef] text-[#16a34a]"
-                        : "bg-[#feecec] text-[#ef4444]",
+                        ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                        : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                     )}
                   >
                     {isUp ? (
@@ -362,7 +362,7 @@ export function SalesAnalyticsPageView({
                     )}
                     <span>{kpi.delta}</span>
                   </span>
-                  <span className="text-[#71717a]">{kpi.note}</span>
+                  <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
                 </div>
               </div>
             </motion.article>
@@ -377,16 +377,16 @@ export function SalesAnalyticsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <TrendingUp className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <TrendingUp className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>PERFORMANCE TREND</span>
             </span>
 
             <LayoutGroup id="analytics-metric-tabs">
-              <div className="flex items-center gap-1 rounded-lg bg-[#f7f7f9] p-1">
+              <div className="flex items-center gap-1 rounded-lg bg-[var(--do-surface)] p-1">
                 {trendTabs.map((tab) => {
                   const active = activeMetric === tab.id;
                   return (
@@ -399,8 +399,8 @@ export function SalesAnalyticsPageView({
                       className={cn(
                         "relative rounded-md px-2 py-1 text-[10px] font-medium transition-colors cursor-pointer",
                         active
-                          ? "text-white"
-                          : "text-[#52525b] hover:text-[#111827]",
+                          ? "text-[color:var(--do-primary-fg)]"
+                          : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                       )}
                     >
                       {active && (
@@ -411,7 +411,7 @@ export function SalesAnalyticsPageView({
                             stiffness: 400,
                             damping: 32,
                           }}
-                          className="absolute inset-0 rounded-md bg-[#18181b]"
+                          className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                         />
                       )}
                       <span className="relative z-10">{tab.label}</span>
@@ -426,7 +426,7 @@ export function SalesAnalyticsPageView({
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
             {activePoint && (
               <div className="flex items-center gap-2">
-                <span className="text-[22px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                <span className="text-[22px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                   <CountUpNumber
                     value={activePoint.val}
                     prefix={activeMetric === "orders" ? "" : "$"}
@@ -434,7 +434,7 @@ export function SalesAnalyticsPageView({
                   />
                 </span>
                 {comparePrev && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-[#ecfdf3] px-1.5 py-0.5 text-[10px] font-semibold text-[#16a34a] tabular-nums">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-[var(--do-green-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--do-green-text)] tabular-nums">
                     <ArrowUpRight className="size-2.5" />
                     <span>+{growthPct}%</span>
                   </span>
@@ -443,12 +443,12 @@ export function SalesAnalyticsPageView({
             )}
 
             <div className="flex items-center gap-3 text-[10.5px]">
-              <span className="flex items-center gap-1.5 text-[#3f3f46]">
+              <span className="flex items-center gap-1.5 text-[color:var(--do-text-secondary)]">
                 <span className="size-1.5 rounded-full bg-[#3b82f6]" />
                 <span>Current</span>
               </span>
               {comparePrev && (
-                <span className="flex items-center gap-1.5 text-[#71717a]">
+                <span className="flex items-center gap-1.5 text-[color:var(--do-text-subtle)]">
                   <span className="size-1.5 rounded-full bg-[#d4d4d8]" />
                   <span>Previous</span>
                 </span>
@@ -486,14 +486,14 @@ export function SalesAnalyticsPageView({
                       y1={y}
                       x2={CHART_W - PAD_R}
                       y2={y}
-                      stroke="#f4f4f6"
+                      stroke="var(--do-grid)"
                       strokeWidth="1"
                     />
                     <text
                       x={PAD_L - 8}
                       y={y + 3}
                       textAnchor="end"
-                      fill="#9ca3af"
+                      fill="var(--do-text-faint)"
                       fontSize="10"
                     >
                       {formatTick(tickVal)}
@@ -509,7 +509,7 @@ export function SalesAnalyticsPageView({
                   y1={PAD_T}
                   x2={pt.x}
                   y2={CHART_H - PAD_B}
-                  stroke="#ececef"
+                  stroke="var(--do-grid)"
                   strokeWidth="1"
                   strokeDasharray="3 3"
                 />
@@ -536,7 +536,7 @@ export function SalesAnalyticsPageView({
                   animate={{ d: prevPath }}
                   transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                   fill="none"
-                  stroke="#d4d4d8"
+                  stroke="var(--do-border-strong)"
                   strokeWidth="1.5"
                   strokeDasharray="4 4"
                   strokeLinecap="round"
@@ -583,7 +583,7 @@ export function SalesAnalyticsPageView({
                       }
                       animate={{ cx: pt.x, cy: pt.y, r: isActive ? 4.5 : 2.5 }}
                       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                      fill={isActive ? "#3b82f6" : "#ffffff"}
+                      fill={isActive ? "#3b82f6" : "var(--do-card)"}
                       stroke="#3b82f6"
                       strokeWidth="1.75"
                     />
@@ -591,7 +591,7 @@ export function SalesAnalyticsPageView({
                       x={pt.x}
                       y={CHART_H - 6}
                       textAnchor="middle"
-                      fill={isActive ? "#111827" : "#9ca3af"}
+                      fill={isActive ? "var(--do-text)" : "var(--do-text-faint)"}
                       fontWeight={isActive ? "600" : "400"}
                       fontSize="10"
                     >
@@ -605,7 +605,7 @@ export function SalesAnalyticsPageView({
             {/* Dark Tooltip */}
             {activePoint && activePrevPoint && (
               <div
-                className="pointer-events-none absolute top-1 z-10 w-[138px] -translate-x-1/2 rounded-lg bg-[#18181b] px-3 py-2 text-white shadow-lg"
+                className="pointer-events-none absolute top-1 z-10 w-[138px] -translate-x-1/2 rounded-lg bg-[var(--do-tooltip)] border border-[color:var(--do-border)] px-3 py-2 text-[color:var(--do-tooltip-fg)] shadow-lg"
                 style={{
                   left: `${Math.min(
                     82,
@@ -629,7 +629,7 @@ export function SalesAnalyticsPageView({
                   {comparePrev && (
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1.5 text-white/70">
-                        <span className="size-1.5 rounded-full bg-white/60" />
+                        <span className="size-1.5 rounded-full bg-[var(--do-card)]/60" />
                         <span>Previous</span>
                       </span>
                       <span className="font-medium tabular-nums">
@@ -648,29 +648,29 @@ export function SalesAnalyticsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5"
         >
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <BarChart2 className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <BarChart2 className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>CONVERSION FUNNEL</span>
             </span>
-            <span className="text-[10.5px] text-[#71717a]">Drop-off view</span>
+            <span className="text-[10.5px] text-[color:var(--do-text-subtle)]">Drop-off view</span>
           </div>
 
           <div className="mt-4 space-y-3">
             {funnel.map((step, idx) => (
               <div key={step.stage}>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-medium text-[#111827]">{step.stage}</span>
-                  <span className="text-[#52525b] tabular-nums">
+                  <span className="font-medium text-[color:var(--do-text)]">{step.stage}</span>
+                  <span className="text-[color:var(--do-text-muted)] tabular-nums">
                     <CountUpNumber value={Math.round(step.count * effectiveMul)} />{" "}
-                    <span className="text-[10px] text-[#9ca3af]">
+                    <span className="text-[10px] text-[color:var(--do-text-faint)]">
                       ({step.pct}%)
                     </span>
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#f4f4f5]">
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--do-muted)]">
                   <motion.div
                     initial={prefersReducedMotion ? false : { width: "0%" }}
                     animate={{ width: `${step.pct}%` }}
@@ -682,7 +682,7 @@ export function SalesAnalyticsPageView({
                     className={cn(
                       "h-full rounded-full",
                       idx === 0
-                        ? "bg-[#18181b]"
+                        ? "bg-[var(--do-primary)]"
                         : idx === 1
                           ? "bg-[#3f3f46]"
                           : idx === 2
@@ -706,14 +706,14 @@ export function SalesAnalyticsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-4"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-4"
         >
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <Layers className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <Layers className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>SALES BY CATEGORY</span>
             </span>
-            <span className="text-[10px] text-[#9ca3af]">Click to filter</span>
+            <span className="text-[10px] text-[color:var(--do-text-faint)]">Click to filter</span>
           </div>
 
           <div className="mt-3.5 space-y-2.5">
@@ -730,22 +730,22 @@ export function SalesAnalyticsPageView({
                   }
                   className={cn(
                     "w-full rounded-lg p-1.5 text-left transition-colors cursor-pointer",
-                    isSelected ? "bg-[#f4f4f5] ring-1 ring-[#d4d4d8]" : "hover:bg-[#fafafa]",
+                    isSelected ? "bg-[var(--do-muted)] ring-1 ring-[color:var(--do-border-strong)]" : "hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-medium text-[#111827]">{cat.name}</span>
-                    <span className="font-semibold text-[#111827] tabular-nums">
+                    <span className="font-medium text-[color:var(--do-text)]">{cat.name}</span>
+                    <span className="font-semibold text-[color:var(--do-text)] tabular-nums">
                       <CountUpNumber
                         value={Math.round(cat.amount * rangeMul * periodMultiplier)}
                         prefix="$"
                       />{" "}
-                      <span className="font-normal text-[#9ca3af]">
+                      <span className="font-normal text-[color:var(--do-text-faint)]">
                         ({cat.share}%)
                       </span>
                     </span>
                   </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#f4f4f5]">
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--do-muted)]">
                     <motion.div
                       initial={prefersReducedMotion ? false : { width: "0%" }}
                       animate={{ width: `${cat.share}%` }}
@@ -768,29 +768,29 @@ export function SalesAnalyticsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-4"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-4"
         >
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <Clock className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <Clock className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>PEAK BUYING HOURS</span>
             </span>
-            <span className="text-[10px] font-semibold text-[#111827] tabular-nums">
+            <span className="text-[10px] font-semibold text-[color:var(--do-text)] tabular-nums">
               {activeHeatCell.orders} orders
             </span>
           </div>
 
-          <div className="mt-3 rounded-lg border border-[#f0f0f3] bg-[#fafafa] px-2.5 py-2 text-[10.5px]">
-            <span className="text-[#71717a]">
+          <div className="mt-3 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-2.5 py-2 text-[10.5px]">
+            <span className="text-[color:var(--do-text-subtle)]">
               {peakDays[selectedPeak.col]} ({peakSlots[selectedPeak.row]?.label}):
             </span>{" "}
-            <strong className="text-[#111827] tabular-nums">
+            <strong className="text-[color:var(--do-text)] tabular-nums">
               ${Math.round(activeHeatCell.revenue * effectiveMul).toLocaleString("en-US")}
             </strong>
           </div>
 
           <div className="mt-3">
-            <div className="grid grid-cols-[62px_repeat(7,1fr)] gap-1 text-center text-[9px] text-[#9ca3af]">
+            <div className="grid grid-cols-[62px_repeat(7,1fr)] gap-1 text-center text-[9px] text-[color:var(--do-text-faint)]">
               <span />
               {peakDays.map((d) => (
                 <span key={d}>{d}</span>
@@ -802,7 +802,7 @@ export function SalesAnalyticsPageView({
                   key={slot.label}
                   className="grid grid-cols-[62px_repeat(7,1fr)] items-center gap-1"
                 >
-                  <span className="text-[8.5px] text-[#9ca3af] tabular-nums">
+                  <span className="text-[8.5px] text-[color:var(--do-text-faint)] tabular-nums">
                     {slot.label}
                   </span>
                   {slot.cells.map((cell, cIdx) => {
@@ -834,11 +834,11 @@ export function SalesAnalyticsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-4"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <Globe className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <Globe className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>TOP MARKETS</span>
             </span>
             <div className="flex items-center gap-1">
@@ -847,7 +847,7 @@ export function SalesAnalyticsPageView({
                 onClick={() =>
                   setRegionSort((s) => (s === "revenue" ? "orders" : "revenue"))
                 }
-                className="rounded-md border border-[#e4e4e7] px-2 py-0.5 text-[9.5px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                className="rounded-md border border-[color:var(--do-border-strong)] px-2 py-0.5 text-[9.5px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 Sort: {regionSort === "revenue" ? "Rev" : "Ord"}
               </button>
@@ -855,7 +855,7 @@ export function SalesAnalyticsPageView({
                 type="button"
                 onClick={handleExportAnalytics}
                 aria-label="Export analytics CSV"
-                className="flex size-6 items-center justify-center rounded-md border border-[#e4e4e7] text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                className="flex size-6 items-center justify-center rounded-md border border-[color:var(--do-border-strong)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <Download className="size-3" />
               </button>
@@ -865,34 +865,34 @@ export function SalesAnalyticsPageView({
           <div className="mt-2.5 overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0f0f3] text-[9.5px] font-medium tracking-[0.04em] text-[#9ca3af] uppercase">
+                <tr className="border-b border-[color:var(--do-border)] text-[9.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-faint)] uppercase">
                   <th className="py-1.5 pr-2">Market</th>
                   <th className="py-1.5 pr-2">Ord</th>
                   <th className="py-1.5 text-right">Rev</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] text-[11px]">
+              <tbody className="divide-y divide-[color:var(--do-border-subtle)] text-[11px]">
                 {filteredRegions.map((reg) => (
                   <tr
                     key={reg.code}
-                    className="transition-colors hover:bg-[#fafafa]"
+                    className="transition-colors hover:bg-[var(--do-muted-hover)]"
                   >
                     <td className="py-2 pr-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="inline-flex size-5 items-center justify-center rounded bg-[#f4f4f5] text-[9px] font-semibold text-[#52525b]">
+                        <span className="inline-flex size-5 items-center justify-center rounded bg-[var(--do-muted)] text-[9px] font-semibold text-[color:var(--do-text-muted)]">
                           {reg.code}
                         </span>
-                        <span className="truncate font-medium text-[#111827]">
+                        <span className="truncate font-medium text-[color:var(--do-text)]">
                           {reg.country}
                         </span>
                       </div>
                     </td>
-                    <td className="py-2 pr-2 text-[#52525b] tabular-nums">
+                    <td className="py-2 pr-2 text-[color:var(--do-text-muted)] tabular-nums">
                       <CountUpNumber
                         value={Math.round(reg.orders * effectiveMul)}
                       />
                     </td>
-                    <td className="py-2 text-right font-semibold text-[#111827] tabular-nums">
+                    <td className="py-2 text-right font-semibold text-[color:var(--do-text)] tabular-nums">
                       <CountUpNumber
                         value={Math.round(reg.revenue * effectiveMul)}
                         prefix="$"

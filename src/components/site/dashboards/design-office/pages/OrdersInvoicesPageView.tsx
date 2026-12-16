@@ -32,10 +32,10 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const ORDER_STATUS_BADGE: Record<string, string> = {
-  Paid: "bg-[#e9f9ef] text-[#16a34a]",
-  Processing: "bg-[#eff6ff] text-[#2563eb]",
-  Pending: "bg-[#fef3c7] text-[#d97706]",
-  Refunded: "bg-[#feecec] text-[#ef4444]",
+  Paid: "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]",
+  Processing: "bg-[var(--do-blue-bg)] text-[color:var(--do-blue-text)]",
+  Pending: "bg-[var(--do-amber-bg)] text-[color:var(--do-amber-text)]",
+  Refunded: "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
 };
 
 export function OrdersInvoicesPageView({
@@ -212,10 +212,10 @@ export function OrdersInvoicesPageView({
         className="flex items-start justify-between gap-3"
       >
         <div className="min-w-0">
-          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
             {title}
           </h1>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {subtitle}
           </p>
         </div>
@@ -223,7 +223,7 @@ export function OrdersInvoicesPageView({
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#18181b] px-2.5 @sm:px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-2.5 @sm:px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>{createLabel}</span>
@@ -245,29 +245,29 @@ export function OrdersInvoicesPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Icon className="size-3 text-[#52525b]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Icon className="size-3 text-[color:var(--do-text-muted)]" />
                 <span>{kpi.title}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <CountUpNumber
                       value={Math.round(kpi.value * periodMultiplier)}
                       prefix={"prefix" in kpi ? kpi.prefix : ""}
                     />
                   </span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                  <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                       isUp
-                        ? "bg-[#e9f9ef] text-[#16a34a]"
-                        : "bg-[#feecec] text-[#ef4444]",
+                        ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                        : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                     )}
                   >
                     {isUp ? (
@@ -277,7 +277,7 @@ export function OrdersInvoicesPageView({
                     )}
                     <span>{kpi.delta}</span>
                   </span>
-                  <span className="text-[#71717a]">{kpi.note}</span>
+                  <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
                 </div>
               </div>
             </motion.article>
@@ -290,16 +290,16 @@ export function OrdersInvoicesPageView({
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+        className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
       >
         {/* Filter Bar */}
         <div
           ref={dropdownWrapRef}
-          className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#f0f0f3] pb-3"
+          className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[color:var(--do-border)] pb-3"
         >
           {/* Status Pills */}
           <LayoutGroup id="orders-status-tabs">
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#f7f7f9] p-1">
+            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--do-surface)] p-1">
               {statuses.map((st) => {
                 const active = selectedStatus === st;
                 return (
@@ -312,7 +312,7 @@ export function OrdersInvoicesPageView({
                     }}
                     className={cn(
                       "relative rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
-                      active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                      active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                     )}
                   >
                     {active && (
@@ -323,7 +323,7 @@ export function OrdersInvoicesPageView({
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-md bg-[#18181b]"
+                        className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                       />
                     )}
                     <span className="relative z-10">{st}</span>
@@ -339,7 +339,7 @@ export function OrdersInvoicesPageView({
               <button
                 type="button"
                 onClick={handleMarkSelectedPaid}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#bbf7d0] bg-[#ecfdf3] px-2.5 text-[10.5px] font-medium text-[#16a34a] hover:bg-[#dcfce7] cursor-pointer"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-green-text)]/30 bg-[var(--do-green-bg)] px-2.5 text-[10.5px] font-medium text-[color:var(--do-green-text)] hover:bg-[var(--do-green-bg)] cursor-pointer"
               >
                 <Check className="size-3" />
                 <span>Mark Paid ({selectedCount})</span>
@@ -353,13 +353,13 @@ export function OrdersInvoicesPageView({
                 onClick={() =>
                   setOpenDropdown((prev) => (prev === "method" ? null : "method"))
                 }
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <span>{selectedMethod}</span>
-                <ChevronDown className="size-3 text-[#71717a]" />
+                <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
               </button>
               {openDropdown === "method" && (
-                <div className="absolute right-0 top-8 z-30 w-36 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                <div className="absolute left-0 top-8 z-30 w-36 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0">
                   {paymentMethods.map((m) => {
                     const active = m === selectedMethod;
                     return (
@@ -374,12 +374,12 @@ export function OrdersInvoicesPageView({
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                           active
-                            ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                            : "text-[#52525b] hover:bg-[#fafafa]",
+                            ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                            : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                         )}
                       >
                         <span>{m}</span>
-                        {active && <Check className="size-3 text-[#111827]" />}
+                        {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                       </button>
                     );
                   })}
@@ -394,13 +394,13 @@ export function OrdersInvoicesPageView({
                 onClick={() =>
                   setOpenDropdown((prev) => (prev === "sort" ? null : "sort"))
                 }
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <span>{currentSortLabel}</span>
-                <ChevronDown className="size-3 text-[#71717a]" />
+                <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
               </button>
               {openDropdown === "sort" && (
-                <div className="absolute right-0 top-8 z-30 w-40 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                <div className="absolute left-0 top-8 z-30 w-40 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0">
                   {sortOptions.map((opt) => {
                     const active = opt.id === sortBy;
                     return (
@@ -415,12 +415,12 @@ export function OrdersInvoicesPageView({
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                           active
-                            ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                            : "text-[#52525b] hover:bg-[#fafafa]",
+                            ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                            : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                         )}
                       >
                         <span>{opt.label}</span>
-                        {active && <Check className="size-3 text-[#111827]" />}
+                        {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                       </button>
                     );
                   })}
@@ -433,10 +433,10 @@ export function OrdersInvoicesPageView({
         {/* Table */}
         {paginatedItems.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-[13px] font-medium text-[#111827]">
+            <p className="text-[13px] font-medium text-[color:var(--do-text)]">
               No orders or invoices found
             </p>
-            <p className="mt-1 text-[11px] text-[#71717a]">
+            <p className="mt-1 text-[11px] text-[color:var(--do-text-subtle)]">
               Try clearing your search or switching status/payment filters.
             </p>
           </div>
@@ -444,14 +444,14 @@ export function OrdersInvoicesPageView({
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0f0f3] text-[10px] font-medium tracking-[0.04em] text-[#9ca3af] uppercase">
+                <tr className="border-b border-[color:var(--do-border)] text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-faint)] uppercase">
                   <th className="w-8 py-2.5 pl-1">
                     <input
                       type="checkbox"
                       checked={allPageSelected}
                       onChange={toggleSelectAllPage}
                       aria-label="Select all on page"
-                      className="size-3.5 rounded border-[#d4d4d8] accent-[#18181b] cursor-pointer"
+                      className="size-3.5 rounded border-[color:var(--do-border-strong)] accent-[var(--do-primary)] cursor-pointer"
                     />
                   </th>
                   <th className="py-2.5 pr-3">Order & Invoice</th>
@@ -464,11 +464,11 @@ export function OrdersInvoicesPageView({
                   <th className="py-2.5 text-right">Invoice</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] text-[11.5px]">
+              <tbody className="divide-y divide-[color:var(--do-border-subtle)] text-[11.5px]">
                 {paginatedItems.map((item) => (
                   <tr
                     key={item.id}
-                    className="transition-colors hover:bg-[#fafafa]"
+                    className="transition-colors hover:bg-[var(--do-muted-hover)]"
                   >
                     <td className="py-2.5 pl-1">
                       <input
@@ -481,14 +481,14 @@ export function OrdersInvoicesPageView({
                           }))
                         }
                         aria-label={`Select ${item.id}`}
-                        className="size-3.5 rounded border-[#d4d4d8] accent-[#18181b] cursor-pointer"
+                        className="size-3.5 rounded border-[color:var(--do-border-strong)] accent-[var(--do-primary)] cursor-pointer"
                       />
                     </td>
                     <td className="py-2.5 pr-3">
-                      <p className="font-semibold text-[#111827] tabular-nums">
+                      <p className="font-semibold text-[color:var(--do-text)] tabular-nums">
                         #{item.id}
                       </p>
-                      <p className="text-[10px] text-[#9ca3af] tabular-nums">
+                      <p className="text-[10px] text-[color:var(--do-text-faint)] tabular-nums">
                         {item.invoiceNo}
                       </p>
                     </td>
@@ -497,26 +497,26 @@ export function OrdersInvoicesPageView({
                         <img
                           src={item.avatar}
                           alt={item.customer}
-                          className="size-7 shrink-0 rounded-full object-cover ring-1 ring-[#ececef]"
+                          className="size-7 shrink-0 rounded-full object-cover ring-1 ring-[color:var(--do-border)]"
                         />
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-[#111827]">
+                          <p className="truncate font-medium text-[color:var(--do-text)]">
                             {item.customer}
                           </p>
-                          <p className="truncate text-[10px] text-[#9ca3af]">
+                          <p className="truncate text-[10px] text-[color:var(--do-text-faint)]">
                             {item.email}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">
                       {item.itemSummary}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#71717a] tabular-nums">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-subtle)] tabular-nums">
                       {item.date}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">{item.method}</td>
-                    <td className="py-2.5 pr-3 font-semibold text-[#111827] tabular-nums">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">{item.method}</td>
+                    <td className="py-2.5 pr-3 font-semibold text-[color:var(--do-text)] tabular-nums">
                       ${item.amount.toLocaleString("en-US")}
                     </td>
                     <td className="py-2.5 pr-3">
@@ -524,7 +524,7 @@ export function OrdersInvoicesPageView({
                         className={cn(
                           "inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold",
                           ORDER_STATUS_BADGE[item.status] ??
-                            "bg-[#f4f4f5] text-[#52525b]",
+                            "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
                         )}
                       >
                         {item.status}
@@ -534,7 +534,7 @@ export function OrdersInvoicesPageView({
                       <button
                         type="button"
                         onClick={() => setActiveInvoice(item)}
-                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#f4f4f5] hover:text-[#111827] cursor-pointer"
+                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted)] hover:text-[color:var(--do-text)] cursor-pointer"
                       >
                         <FileText className="size-3" />
                         <span>View</span>
@@ -548,18 +548,18 @@ export function OrdersInvoicesPageView({
         )}
 
         {/* Pagination Footer */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f0f0f3] pt-3 text-[11px] text-[#71717a]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[color:var(--do-border)] pt-3 text-[11px] text-[color:var(--do-text-subtle)]">
           <div className="flex items-center gap-2">
             <span className="tabular-nums">
               Showing{" "}
-              <strong className="text-[#111827]">
+              <strong className="text-[color:var(--do-text)]">
                 {filteredOrders.length === 0 ? 0 : startIdx + 1}
               </strong>
               –
-              <strong className="text-[#111827]">
+              <strong className="text-[color:var(--do-text)]">
                 {Math.min(startIdx + perPage, filteredOrders.length)}
               </strong>{" "}
-              of <strong className="text-[#111827]">{filteredOrders.length}</strong>
+              of <strong className="text-[color:var(--do-text)]">{filteredOrders.length}</strong>
             </span>
 
             <div className="relative">
@@ -570,13 +570,13 @@ export function OrdersInvoicesPageView({
                     prev === "perPage" ? null : "perPage",
                   )
                 }
-                className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <span>{perPage} / page</span>
-                <ChevronDown className="size-3 text-[#71717a]" />
+                <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
               </button>
               {openDropdown === "perPage" && (
-                <div className="absolute bottom-7 left-0 z-30 w-24 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                <div className="absolute bottom-7 left-0 z-30 w-24 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg">
                   {[5, 8, 10].map((count) => (
                     <button
                       key={count}
@@ -589,8 +589,8 @@ export function OrdersInvoicesPageView({
                       className={cn(
                         "flex w-full items-center justify-between rounded-lg px-2 py-1 text-[10.5px] cursor-pointer",
                         perPage === count
-                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                          : "text-[#52525b] hover:bg-[#fafafa]",
+                          ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                          : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                       )}
                     >
                       <span>{count} / page</span>
@@ -608,7 +608,7 @@ export function OrdersInvoicesPageView({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <ChevronLeft className="size-3" />
               <span>Prev</span>
@@ -624,8 +624,8 @@ export function OrdersInvoicesPageView({
                   className={cn(
                     "flex size-7 items-center justify-center rounded-md text-[11px] font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "bg-[#18181b] text-white"
-                      : "border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa]",
+                      ? "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]"
+                      : "border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   {num}
@@ -637,7 +637,7 @@ export function OrdersInvoicesPageView({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="size-3" />
@@ -660,18 +660,18 @@ export function OrdersInvoicesPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-[#18181b] text-white">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]">
                     <FileText className="size-3.5" />
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       {activeInvoice.invoiceNo}
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       Order #{activeInvoice.id} · {activeInvoice.date}
                     </p>
                   </div>
@@ -680,14 +680,14 @@ export function OrdersInvoicesPageView({
                   type="button"
                   onClick={() => setActiveInvoice(null)}
                   aria-label="Close invoice"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
               </div>
 
               <div className="space-y-3 p-4 text-[11.5px]">
-                <div className="flex items-center justify-between rounded-xl border border-[#ececef] bg-[#fafafa] p-3">
+                <div className="flex items-center justify-between rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-3">
                   <div className="flex items-center gap-2.5">
                     <img
                       src={activeInvoice.avatar}
@@ -695,10 +695,10 @@ export function OrdersInvoicesPageView({
                       className="size-8 rounded-full object-cover"
                     />
                     <div>
-                      <p className="font-semibold text-[#111827]">
+                      <p className="font-semibold text-[color:var(--do-text)]">
                         {activeInvoice.customer}
                       </p>
-                      <p className="text-[10px] text-[#71717a]">
+                      <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                         {activeInvoice.email}
                       </p>
                     </div>
@@ -707,25 +707,25 @@ export function OrdersInvoicesPageView({
                     className={cn(
                       "rounded-full px-2 py-0.5 text-[10px] font-semibold",
                       ORDER_STATUS_BADGE[activeInvoice.status] ??
-                        "bg-[#f4f4f5] text-[#52525b]",
+                        "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
                     )}
                   >
                     {activeInvoice.status}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-[#ececef] p-3 space-y-2">
-                  <div className="flex justify-between text-[#52525b]">
+                <div className="rounded-xl border border-[color:var(--do-border)] p-3 space-y-2">
+                  <div className="flex justify-between text-[color:var(--do-text-muted)]">
                     <span>{activeInvoice.itemSummary}</span>
-                    <span className="font-medium text-[#111827] tabular-nums">
+                    <span className="font-medium text-[color:var(--do-text)] tabular-nums">
                       ${activeInvoice.amount - activeInvoice.tax}.00
                     </span>
                   </div>
-                  <div className="flex justify-between text-[#71717a]">
+                  <div className="flex justify-between text-[color:var(--do-text-subtle)]">
                     <span>Tax (8%)</span>
                     <span className="tabular-nums">${activeInvoice.tax}.00</span>
                   </div>
-                  <div className="flex justify-between border-t border-[#f0f0f3] pt-2 text-[13px] font-semibold text-[#111827]">
+                  <div className="flex justify-between border-t border-[color:var(--do-border)] pt-2 text-[13px] font-semibold text-[color:var(--do-text)]">
                     <span>Total ({activeInvoice.method})</span>
                     <span className="tabular-nums">${activeInvoice.amount}.00</span>
                   </div>
@@ -735,14 +735,14 @@ export function OrdersInvoicesPageView({
                   <button
                     type="button"
                     onClick={() => setActiveInvoice(null)}
-                    className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                    className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     Close
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDownloadInvoice(activeInvoice)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     <Download className="size-3.5" />
                     <span>Download Invoice</span>
@@ -768,18 +768,18 @@ export function OrdersInvoicesPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-[#18181b] text-white">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]">
                     <FileText className="size-3.5" />
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       Create New Invoice
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       Generate an order & invoice record.
                     </p>
                   </div>
@@ -788,7 +788,7 @@ export function OrdersInvoicesPageView({
                   type="button"
                   onClick={() => setShowCreateModal(false)}
                   aria-label="Close modal"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -797,7 +797,7 @@ export function OrdersInvoicesPageView({
               <form onSubmit={handleCreateInvoice} className="space-y-2.5 p-4">
                 <div className="grid grid-cols-1 gap-2 @sm:grid-cols-2">
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Customer Name
                     </label>
                     <input
@@ -806,11 +806,11 @@ export function OrdersInvoicesPageView({
                       value={newCustomer}
                       onChange={(e) => setNewCustomer(e.target.value)}
                       placeholder="e.g. Jordan Lee"
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Email
                     </label>
                     <input
@@ -818,13 +818,13 @@ export function OrdersInvoicesPageView({
                       value={newEmail}
                       onChange={(e) => setNewEmail(e.target.value)}
                       placeholder="jordan@studio.io"
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Item Summary
                   </label>
                   <input
@@ -833,13 +833,13 @@ export function OrdersInvoicesPageView({
                     value={newItemSummary}
                     onChange={(e) => setNewItemSummary(e.target.value)}
                     placeholder="e.g. Obsidian Field Jacket × 1"
-                    className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Amount ($)
                     </label>
                     <input
@@ -847,14 +847,14 @@ export function OrdersInvoicesPageView({
                       min={10}
                       value={newAmount}
                       onChange={(e) => setNewAmount(e.target.value)}
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Payment Method
                     </label>
-                    <div className="mt-1 grid grid-cols-3 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                    <div className="mt-1 grid grid-cols-3 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                       {paymentMethods
                         .filter((m) => m !== "All Methods")
                         .map((m) => (
@@ -865,8 +865,8 @@ export function OrdersInvoicesPageView({
                             className={cn(
                               "truncate rounded-md px-1 py-1 text-[9.5px] font-medium cursor-pointer",
                               newMethod === m
-                                ? "bg-white font-semibold text-[#111827] shadow-xs"
-                                : "text-[#71717a]",
+                                ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs"
+                                : "text-[color:var(--do-text-subtle)]",
                             )}
                           >
                             {m === "Bank Transfer" ? "Bank" : m}
@@ -877,10 +877,10 @@ export function OrdersInvoicesPageView({
                 </div>
 
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Status
                   </label>
-                  <div className="mt-1 grid grid-cols-4 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                  <div className="mt-1 grid grid-cols-4 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                     {statuses
                       .filter((s) => s !== "All")
                       .map((st) => (
@@ -891,8 +891,8 @@ export function OrdersInvoicesPageView({
                           className={cn(
                             "rounded-md px-1.5 py-1 text-[10px] font-medium cursor-pointer",
                             newStatus === st
-                              ? "bg-white font-semibold text-[#111827] shadow-xs ring-1 ring-[#e4e4e7]"
-                              : "text-[#71717a]",
+                              ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs ring-1 ring-[color:var(--do-border-strong)]"
+                              : "text-[color:var(--do-text-subtle)]",
                           )}
                         >
                           {st}
@@ -901,17 +901,17 @@ export function OrdersInvoicesPageView({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 border-t border-[#f0f0f3] pt-3">
+                <div className="flex items-center justify-end gap-2 border-t border-[color:var(--do-border)] pt-3">
                   <button
                     type="button"
                     onClick={() => setShowCreateModal(false)}
-                    className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                    className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3.5 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3.5 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     <Plus className="size-3.5" />
                     <span>Save Invoice</span>

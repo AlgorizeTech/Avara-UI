@@ -33,10 +33,10 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const SEGMENT_BADGE: Record<string, string> = {
-  VIP: "bg-[#18181b] text-white",
-  Repeat: "bg-[#eff6ff] text-[#2563eb]",
-  New: "bg-[#e9f9ef] text-[#16a34a]",
-  "At Risk": "bg-[#fef3c7] text-[#d97706]",
+  VIP: "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]",
+  Repeat: "bg-[var(--do-blue-bg)] text-[color:var(--do-blue-text)]",
+  New: "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]",
+  "At Risk": "bg-[var(--do-amber-bg)] text-[color:var(--do-amber-text)]",
 };
 
 export function CustomerInsightsPageView({
@@ -102,17 +102,17 @@ export function CustomerInsightsPageView({
         className="flex flex-wrap items-start justify-between gap-3"
       >
         <div className="min-w-0">
-          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
             {title}
           </h1>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {subtitle}
           </p>
         </div>
 
         {/* Segment Filter Pills */}
         <LayoutGroup id="customer-segment-tabs">
-          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
             {segmentFilters.map((seg) => {
               const active = selectedSegment === seg;
               return (
@@ -125,7 +125,7 @@ export function CustomerInsightsPageView({
                   }}
                   className={cn(
                     "relative rounded-md px-2.5 py-1 text-[10.5px] font-medium transition-colors cursor-pointer",
-                    active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                    active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                   )}
                 >
                   {active && (
@@ -136,7 +136,7 @@ export function CustomerInsightsPageView({
                         stiffness: 400,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-md bg-[#18181b]"
+                      className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                     />
                   )}
                   <span className="relative z-10">{seg}</span>
@@ -167,15 +167,15 @@ export function CustomerInsightsPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Icon className="size-3 text-[#52525b]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Icon className="size-3 text-[color:var(--do-text-muted)]" />
                 <span>{kpi.title}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <CountUpNumber
                       value={targetVal}
                       prefix={"prefix" in kpi ? kpi.prefix : ""}
@@ -183,15 +183,15 @@ export function CustomerInsightsPageView({
                       decimals={"decimals" in kpi ? kpi.decimals : 0}
                     />
                   </span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                  <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                       isUp
-                        ? "bg-[#e9f9ef] text-[#16a34a]"
-                        : "bg-[#feecec] text-[#ef4444]",
+                        ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                        : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                     )}
                   >
                     {isUp ? (
@@ -201,7 +201,7 @@ export function CustomerInsightsPageView({
                     )}
                     <span>{kpi.delta}</span>
                   </span>
-                  <span className="text-[#71717a]">{kpi.note}</span>
+                  <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
                 </div>
               </div>
             </motion.article>
@@ -216,18 +216,18 @@ export function CustomerInsightsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <TrendingUp className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <TrendingUp className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>RETENTION COHORTS</span>
             </span>
 
-            <div className="flex items-center gap-1.5 rounded-full border border-[#ececef] bg-[#fafafa] px-2.5 py-1 text-[10.5px]">
+            <div className="flex items-center gap-1.5 rounded-full border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-2.5 py-1 text-[10.5px]">
               <Star className="size-3 fill-[#f59e0b] text-[#f59e0b]" />
-              <strong className="text-[#111827] tabular-nums">{csatScore}</strong>
-              <span className="text-[#71717a]">({csatReviews})</span>
+              <strong className="text-[color:var(--do-text)] tabular-nums">{csatScore}</strong>
+              <span className="text-[color:var(--do-text-subtle)]">({csatReviews})</span>
             </div>
           </div>
 
@@ -235,19 +235,19 @@ export function CustomerInsightsPageView({
             {cohorts.map((cohort, idx) => (
               <div key={cohort.label}>
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-medium text-[#111827]">
+                  <span className="font-medium text-[color:var(--do-text)]">
                     {cohort.label}
                   </span>
-                  <span className="text-[#52525b] tabular-nums">
+                  <span className="text-[color:var(--do-text-muted)] tabular-nums">
                     <CountUpNumber
                       value={Math.round(cohort.retained * periodMultiplier)}
                     />{" "}
-                    <span className="font-semibold text-[#111827]">
+                    <span className="font-semibold text-[color:var(--do-text)]">
                       ({cohort.pct}%)
                     </span>
                   </span>
                 </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#f4f4f5]">
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[var(--do-muted)]">
                   <motion.div
                     initial={prefersReducedMotion ? false : { width: "0%" }}
                     animate={{ width: `${cohort.pct}%` }}
@@ -259,7 +259,7 @@ export function CustomerInsightsPageView({
                     className={cn(
                       "h-full rounded-full",
                       idx === 0
-                        ? "bg-[#18181b]"
+                        ? "bg-[var(--do-primary)]"
                         : idx === 1
                           ? "bg-[#3b82f6]"
                           : idx === 2
@@ -280,18 +280,18 @@ export function CustomerInsightsPageView({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5"
+          className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5"
         >
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <PieChart className="size-3.5 text-[#71717a]" />
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <PieChart className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>BUYER SEGMENTS</span>
             </span>
-            <span className="text-[10px] text-[#9ca3af]">Click to filter</span>
+            <span className="text-[10px] text-[color:var(--do-text-faint)]">Click to filter</span>
           </div>
 
           {/* Stacked Bar */}
-          <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-[#f4f4f5]">
+          <div className="mt-4 flex h-3 w-full overflow-hidden rounded-full bg-[var(--do-muted)]">
             {segments.map((seg) => (
               <div
                 key={seg.name}
@@ -318,17 +318,17 @@ export function CustomerInsightsPageView({
                   className={cn(
                     "flex w-full items-center justify-between rounded-xl border p-2.5 text-left transition-colors cursor-pointer",
                     active
-                      ? "border-[#18181b] bg-[#fafafa]"
-                      : "border-[#f0f0f3] bg-white hover:bg-[#fafafa]",
+                      ? "border-[color:var(--do-primary)] bg-[var(--do-muted-hover)]"
+                      : "border-[color:var(--do-border)] bg-[var(--do-card)] hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   <div className="flex items-center gap-2.5">
                     <span className={cn("size-2.5 rounded-full", seg.tone)} />
                     <div>
-                      <p className="text-[11.5px] font-semibold text-[#111827]">
+                      <p className="text-[11.5px] font-semibold text-[color:var(--do-text)]">
                         {seg.name} Buyers
                       </p>
-                      <p className="text-[10px] text-[#71717a] tabular-nums">
+                      <p className="text-[10px] text-[color:var(--do-text-subtle)] tabular-nums">
                         <CountUpNumber
                           value={Math.round(seg.count * periodMultiplier)}
                         />{" "}
@@ -337,10 +337,10 @@ export function CustomerInsightsPageView({
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="text-[11.5px] font-semibold text-[#111827] tabular-nums">
+                    <p className="text-[11.5px] font-semibold text-[color:var(--do-text)] tabular-nums">
                       ${seg.avgSpend}
                     </p>
-                    <p className="text-[9.5px] text-[#9ca3af]">Avg LTV</p>
+                    <p className="text-[9.5px] text-[color:var(--do-text-faint)]">Avg LTV</p>
                   </div>
                 </button>
               );
@@ -354,11 +354,11 @@ export function CustomerInsightsPageView({
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.48, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+        className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f0f0f3] pb-3">
-          <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-            <Users className="size-3.5 text-[#71717a]" />
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--do-border)] pb-3">
+          <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+            <Users className="size-3.5 text-[color:var(--do-text-subtle)]" />
             <span>TOP CUSTOMERS</span>
           </span>
 
@@ -368,7 +368,7 @@ export function CustomerInsightsPageView({
               onClick={() =>
                 setSortBy((s) => (s === "ltv" ? "orders" : "ltv"))
               }
-              className="rounded-md border border-[#e4e4e7] bg-white px-2.5 py-1 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+              className="rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 py-1 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
             >
               Sort: {sortBy === "ltv" ? "Lifetime Spend" : "Orders"}
             </button>
@@ -377,10 +377,10 @@ export function CustomerInsightsPageView({
 
         {paginatedCustomers.length === 0 ? (
           <div className="py-10 text-center">
-            <p className="text-[13px] font-medium text-[#111827]">
+            <p className="text-[13px] font-medium text-[color:var(--do-text)]">
               No matching customers
             </p>
-            <p className="mt-1 text-[11px] text-[#71717a]">
+            <p className="mt-1 text-[11px] text-[color:var(--do-text-subtle)]">
               Try clearing your search or selecting All segments.
             </p>
           </div>
@@ -388,7 +388,7 @@ export function CustomerInsightsPageView({
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0f0f3] text-[10px] font-medium tracking-[0.04em] text-[#9ca3af] uppercase">
+                <tr className="border-b border-[color:var(--do-border)] text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-faint)] uppercase">
                   <th className="py-2.5 pr-3">Customer</th>
                   <th className="py-2.5 pr-3">Location</th>
                   <th className="py-2.5 pr-3">Segment</th>
@@ -398,55 +398,55 @@ export function CustomerInsightsPageView({
                   <th className="py-2.5 text-right">Profile</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] text-[11.5px]">
+              <tbody className="divide-y divide-[color:var(--do-border-subtle)] text-[11.5px]">
                 {paginatedCustomers.map((cust) => (
                   <tr
                     key={cust.id}
-                    className="transition-colors hover:bg-[#fafafa]"
+                    className="transition-colors hover:bg-[var(--do-muted-hover)]"
                   >
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-2.5">
                         <img
                           src={cust.avatar}
                           alt={cust.name}
-                          className="size-8 shrink-0 rounded-full object-cover ring-1 ring-[#ececef]"
+                          className="size-8 shrink-0 rounded-full object-cover ring-1 ring-[color:var(--do-border)]"
                         />
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-[#111827]">
+                          <p className="truncate font-medium text-[color:var(--do-text)]">
                             {cust.name}
                           </p>
-                          <p className="truncate text-[10px] text-[#9ca3af]">
+                          <p className="truncate text-[10px] text-[color:var(--do-text-faint)]">
                             {cust.email}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">{cust.location}</td>
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">{cust.location}</td>
                     <td className="py-2.5 pr-3">
                       <span
                         className={cn(
                           "inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold",
                           SEGMENT_BADGE[cust.segment] ??
-                            "bg-[#f4f4f5] text-[#52525b]",
+                            "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
                         )}
                       >
                         {cust.segment}
                       </span>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b] tabular-nums">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)] tabular-nums">
                       {cust.orders}
                     </td>
-                    <td className="py-2.5 pr-3 font-semibold text-[#111827] tabular-nums">
+                    <td className="py-2.5 pr-3 font-semibold text-[color:var(--do-text)] tabular-nums">
                       ${cust.ltv.toLocaleString("en-US")}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#71717a]">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-subtle)]">
                       {cust.lastActive}
                     </td>
                     <td className="py-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => setActiveCustomer(cust)}
-                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#f4f4f5] hover:text-[#111827] cursor-pointer"
+                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted)] hover:text-[color:var(--do-text)] cursor-pointer"
                       >
                         <Eye className="size-3" />
                         <span>View</span>
@@ -460,17 +460,17 @@ export function CustomerInsightsPageView({
         )}
 
         {/* Pagination Footer */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f0f0f3] pt-3 text-[11px] text-[#71717a]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[color:var(--do-border)] pt-3 text-[11px] text-[color:var(--do-text-subtle)]">
           <span className="tabular-nums">
             Showing{" "}
-            <strong className="text-[#111827]">
+            <strong className="text-[color:var(--do-text)]">
               {filteredCustomers.length === 0 ? 0 : startIdx + 1}
             </strong>
             –
-            <strong className="text-[#111827]">
+            <strong className="text-[color:var(--do-text)]">
               {Math.min(startIdx + perPage, filteredCustomers.length)}
             </strong>{" "}
-            of <strong className="text-[#111827]">{filteredCustomers.length}</strong>
+            of <strong className="text-[color:var(--do-text)]">{filteredCustomers.length}</strong>
           </span>
 
           <div className="flex items-center gap-1">
@@ -478,7 +478,7 @@ export function CustomerInsightsPageView({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <ChevronLeft className="size-3" />
               <span>Prev</span>
@@ -494,8 +494,8 @@ export function CustomerInsightsPageView({
                   className={cn(
                     "flex size-7 items-center justify-center rounded-md text-[11px] font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "bg-[#18181b] text-white"
-                      : "border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa]",
+                      ? "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]"
+                      : "border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   {num}
@@ -507,7 +507,7 @@ export function CustomerInsightsPageView({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="size-3" />
@@ -530,20 +530,20 @@ export function CustomerInsightsPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <img
                     src={activeCustomer.avatar}
                     alt={activeCustomer.name}
-                    className="size-9 rounded-full object-cover ring-1 ring-[#e4e4e7]"
+                    className="size-9 rounded-full object-cover ring-1 ring-[color:var(--do-border-strong)]"
                   />
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       {activeCustomer.name}
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       {activeCustomer.email}
                     </p>
                   </div>
@@ -552,7 +552,7 @@ export function CustomerInsightsPageView({
                   type="button"
                   onClick={() => setActiveCustomer(null)}
                   aria-label="Close customer profile"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -560,39 +560,39 @@ export function CustomerInsightsPageView({
 
               <div className="space-y-3 p-4 text-[11.5px]">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl border border-[#ececef] bg-[#fafafa] p-2.5">
-                    <p className="text-[10px] text-[#71717a]">Lifetime Spend</p>
-                    <p className="mt-0.5 text-[16px] font-semibold text-[#111827] tabular-nums">
+                  <div className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-2.5">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">Lifetime Spend</p>
+                    <p className="mt-0.5 text-[16px] font-semibold text-[color:var(--do-text)] tabular-nums">
                       ${activeCustomer.ltv.toLocaleString("en-US")}
                     </p>
                   </div>
-                  <div className="rounded-xl border border-[#ececef] bg-[#fafafa] p-2.5">
-                    <p className="text-[10px] text-[#71717a]">Total Orders</p>
-                    <p className="mt-0.5 text-[16px] font-semibold text-[#111827] tabular-nums">
+                  <div className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-2.5">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">Total Orders</p>
+                    <p className="mt-0.5 text-[16px] font-semibold text-[color:var(--do-text)] tabular-nums">
                       {activeCustomer.orders} orders
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-1.5 rounded-xl border border-[#ececef] p-3">
+                <div className="space-y-1.5 rounded-xl border border-[color:var(--do-border)] p-3">
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-[#71717a]">
+                    <span className="flex items-center gap-1.5 text-[color:var(--do-text-subtle)]">
                       <MapPin className="size-3" />
                       <span>Location</span>
                     </span>
-                    <span className="font-medium text-[#111827]">
+                    <span className="font-medium text-[color:var(--do-text)]">
                       {activeCustomer.location}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#71717a]">Favorite Category</span>
-                    <span className="font-medium text-[#111827]">
+                    <span className="text-[color:var(--do-text-subtle)]">Favorite Category</span>
+                    <span className="font-medium text-[color:var(--do-text)]">
                       {activeCustomer.favoriteCategory}
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#71717a]">Last Active</span>
-                    <span className="font-medium text-[#111827]">
+                    <span className="text-[color:var(--do-text-subtle)]">Last Active</span>
+                    <span className="font-medium text-[color:var(--do-text)]">
                       {activeCustomer.lastActive}
                     </span>
                   </div>
@@ -602,7 +602,7 @@ export function CustomerInsightsPageView({
                   <button
                     type="button"
                     onClick={() => setActiveCustomer(null)}
-                    className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                    className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     Close
                   </button>
@@ -612,7 +612,7 @@ export function CustomerInsightsPageView({
                       setSentMessageId(activeCustomer.id);
                       window.setTimeout(() => setSentMessageId(null), 1800);
                     }}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     <Mail className="size-3.5" />
                     <span>

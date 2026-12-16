@@ -33,9 +33,9 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const MEMBER_STATUS_BADGE: Record<string, string> = {
-  Active: "bg-[#e9f9ef] text-[#16a34a]",
-  Away: "bg-[#fef3c7] text-[#d97706]",
-  Invited: "bg-[#eff6ff] text-[#2563eb]",
+  Active: "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]",
+  Away: "bg-[var(--do-amber-bg)] text-[color:var(--do-amber-text)]",
+  Invited: "bg-[var(--do-blue-bg)] text-[color:var(--do-blue-text)]",
 };
 
 const ALL_PERMISSIONS = [
@@ -176,10 +176,10 @@ export function TeamMembersPageView({
         className="flex items-start justify-between gap-3"
       >
         <div className="min-w-0">
-          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
             {title}
           </h1>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {subtitle}
           </p>
         </div>
@@ -190,7 +190,7 @@ export function TeamMembersPageView({
             setInviteStep("avatar");
             setShowInviteModal(true);
           }}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#18181b] px-2.5 @sm:px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-2.5 @sm:px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>{inviteLabel}</span>
@@ -221,26 +221,26 @@ export function TeamMembersPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Icon className="size-3 text-[#52525b]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Icon className="size-3 text-[color:var(--do-text-muted)]" />
                 <span>{kpi.title}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <CountUpNumber value={dynamicVal} />
                   </span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                  <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                       isUp
-                        ? "bg-[#e9f9ef] text-[#16a34a]"
-                        : "bg-[#feecec] text-[#ef4444]",
+                        ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                        : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                     )}
                   >
                     {isUp ? (
@@ -250,7 +250,7 @@ export function TeamMembersPageView({
                     )}
                     <span>{kpi.delta}</span>
                   </span>
-                  <span className="text-[#71717a]">{kpi.note}</span>
+                  <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
                 </div>
               </div>
             </motion.article>
@@ -263,12 +263,12 @@ export function TeamMembersPageView({
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+        className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
       >
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#f0f0f3] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[color:var(--do-border)] pb-3">
           <LayoutGroup id="team-role-tabs">
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#f7f7f9] p-1">
+            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--do-surface)] p-1">
               {roles.map((r) => {
                 const active = selectedRole === r;
                 return (
@@ -281,7 +281,7 @@ export function TeamMembersPageView({
                     }}
                     className={cn(
                       "relative rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
-                      active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                      active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                     )}
                   >
                     {active && (
@@ -292,7 +292,7 @@ export function TeamMembersPageView({
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-md bg-[#18181b]"
+                        className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                       />
                     )}
                     <span className="relative z-10">{r}</span>
@@ -307,13 +307,13 @@ export function TeamMembersPageView({
             <button
               type="button"
               onClick={() => setStatusOpen((v) => !v)}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
             >
               <span>{selectedStatus}</span>
-              <ChevronDown className="size-3 text-[#71717a]" />
+              <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
             </button>
             {statusOpen && (
-              <div className="absolute right-0 top-8 z-30 w-36 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+              <div className="absolute left-0 top-8 z-30 w-36 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0">
                 {statuses.map((st) => {
                   const active = st === selectedStatus;
                   return (
@@ -328,12 +328,12 @@ export function TeamMembersPageView({
                       className={cn(
                         "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                         active
-                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                          : "text-[#52525b] hover:bg-[#fafafa]",
+                          ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                          : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                       )}
                     >
                       <span>{st}</span>
-                      {active && <Check className="size-3 text-[#111827]" />}
+                      {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                     </button>
                   );
                 })}
@@ -345,10 +345,10 @@ export function TeamMembersPageView({
         {/* Members Table */}
         {paginatedMembers.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-[13px] font-medium text-[#111827]">
+            <p className="text-[13px] font-medium text-[color:var(--do-text)]">
               No team members found
             </p>
-            <p className="mt-1 text-[11px] text-[#71717a]">
+            <p className="mt-1 text-[11px] text-[color:var(--do-text-subtle)]">
               Try clearing your search or switching role/status filters.
             </p>
           </div>
@@ -356,7 +356,7 @@ export function TeamMembersPageView({
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0f0f3] text-[10px] font-medium tracking-[0.04em] text-[#9ca3af] uppercase">
+                <tr className="border-b border-[color:var(--do-border)] text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-faint)] uppercase">
                   <th className="py-2.5 pr-3">Member</th>
                   <th className="py-2.5 pr-3">Role</th>
                   <th className="py-2.5 pr-3">Department</th>
@@ -365,11 +365,11 @@ export function TeamMembersPageView({
                   <th className="py-2.5 text-right">Manage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] text-[11.5px]">
+              <tbody className="divide-y divide-[color:var(--do-border-subtle)] text-[11.5px]">
                 {paginatedMembers.map((member) => (
                   <tr
                     key={member.id}
-                    className="transition-colors hover:bg-[#fafafa]"
+                    className="transition-colors hover:bg-[var(--do-muted-hover)]"
                   >
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-2.5">
@@ -377,11 +377,11 @@ export function TeamMembersPageView({
                           <img
                             src={member.avatar}
                             alt={member.name}
-                            className="size-8 rounded-full object-cover ring-1 ring-[#ececef]"
+                            className="size-8 rounded-full object-cover ring-1 ring-[color:var(--do-border)]"
                           />
                           <span
                             className={cn(
-                              "absolute bottom-0 right-0 size-2 rounded-full ring-2 ring-white",
+                              "absolute bottom-0 right-0 size-2 rounded-full ring-2 ring-[color:var(--do-bg)]",
                               member.status === "Active"
                                 ? "bg-[#10b981]"
                                 : member.status === "Away"
@@ -391,19 +391,19 @@ export function TeamMembersPageView({
                           />
                         </div>
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-[#111827]">
+                          <p className="truncate font-medium text-[color:var(--do-text)]">
                             {member.name}
                           </p>
-                          <p className="truncate text-[10px] text-[#9ca3af]">
+                          <p className="truncate text-[10px] text-[color:var(--do-text-faint)]">
                             {member.email}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 pr-3 font-medium text-[#3f3f46]">
+                    <td className="py-2.5 pr-3 font-medium text-[color:var(--do-text-secondary)]">
                       {member.role}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">
                       {member.department}
                     </td>
                     <td className="py-2.5 pr-3">
@@ -411,20 +411,20 @@ export function TeamMembersPageView({
                         className={cn(
                           "inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold",
                           MEMBER_STATUS_BADGE[member.status] ??
-                            "bg-[#f4f4f5] text-[#52525b]",
+                            "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
                         )}
                       >
                         {member.status}
                       </span>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#71717a]">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-subtle)]">
                       {member.lastActive}
                     </td>
                     <td className="py-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => setActiveMember(member)}
-                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#f4f4f5] hover:text-[#111827] cursor-pointer"
+                        className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted)] hover:text-[color:var(--do-text)] cursor-pointer"
                       >
                         <SlidersHorizontal className="size-3" />
                         <span>Permissions</span>
@@ -438,17 +438,17 @@ export function TeamMembersPageView({
         )}
 
         {/* Pagination Footer */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f0f0f3] pt-3 text-[11px] text-[#71717a]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[color:var(--do-border)] pt-3 text-[11px] text-[color:var(--do-text-subtle)]">
           <span className="tabular-nums">
             Showing{" "}
-            <strong className="text-[#111827]">
+            <strong className="text-[color:var(--do-text)]">
               {filteredMembers.length === 0 ? 0 : startIdx + 1}
             </strong>
             –
-            <strong className="text-[#111827]">
+            <strong className="text-[color:var(--do-text)]">
               {Math.min(startIdx + perPage, filteredMembers.length)}
             </strong>{" "}
-            of <strong className="text-[#111827]">{filteredMembers.length}</strong>
+            of <strong className="text-[color:var(--do-text)]">{filteredMembers.length}</strong>
           </span>
 
           <div className="flex items-center gap-1">
@@ -456,7 +456,7 @@ export function TeamMembersPageView({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <ChevronLeft className="size-3" />
               <span>Prev</span>
@@ -472,8 +472,8 @@ export function TeamMembersPageView({
                   className={cn(
                     "flex size-7 items-center justify-center rounded-md text-[11px] font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "bg-[#18181b] text-white"
-                      : "border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa]",
+                      ? "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]"
+                      : "border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   {num}
@@ -485,7 +485,7 @@ export function TeamMembersPageView({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="size-3" />
@@ -508,20 +508,20 @@ export function TeamMembersPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[390px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[390px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2.5">
                   <img
                     src={activeMember.avatar}
                     alt={activeMember.name}
-                    className="size-9 rounded-full object-cover ring-1 ring-[#e4e4e7]"
+                    className="size-9 rounded-full object-cover ring-1 ring-[color:var(--do-border-strong)]"
                   />
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       {activeMember.name}
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       {activeMember.email}
                     </p>
                   </div>
@@ -530,7 +530,7 @@ export function TeamMembersPageView({
                   type="button"
                   onClick={() => setActiveMember(null)}
                   aria-label="Close permissions modal"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -538,10 +538,10 @@ export function TeamMembersPageView({
 
               <div className="space-y-3 p-4 text-[11.5px]">
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Workspace Role
                   </label>
-                  <div className="mt-1 grid grid-cols-4 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                  <div className="mt-1 grid grid-cols-4 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                     {roles
                       .filter((r) => r !== "All")
                       .map((r) => (
@@ -554,8 +554,8 @@ export function TeamMembersPageView({
                           className={cn(
                             "rounded-md px-1.5 py-1 text-[10px] font-medium cursor-pointer",
                             activeMember.role === r
-                              ? "bg-white font-semibold text-[#111827] shadow-xs ring-1 ring-[#e4e4e7]"
-                              : "text-[#71717a]",
+                              ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs ring-1 ring-[color:var(--do-border-strong)]"
+                              : "text-[color:var(--do-text-subtle)]",
                           )}
                         >
                           {r}
@@ -565,7 +565,7 @@ export function TeamMembersPageView({
                 </div>
 
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Permissions
                   </label>
                   <div className="mt-1.5 space-y-1.5">
@@ -578,20 +578,20 @@ export function TeamMembersPageView({
                           onClick={() =>
                             handleTogglePermission(activeMember.id, perm)
                           }
-                          className="flex w-full items-center justify-between rounded-xl border border-[#ececef] bg-[#fafafa] px-3 py-2 text-left hover:bg-[#f4f4f5] cursor-pointer"
+                          className="flex w-full items-center justify-between rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-3 py-2 text-left hover:bg-[var(--do-muted)] cursor-pointer"
                         >
-                          <span className="font-medium text-[#111827]">
+                          <span className="font-medium text-[color:var(--do-text)]">
                             {perm}
                           </span>
                           <span
                             className={cn(
                               "inline-flex h-5 w-9 items-center rounded-full transition-colors",
-                              enabled ? "bg-[#18181b]" : "bg-[#e4e4e7]",
+                              enabled ? "bg-[var(--do-primary)]" : "bg-[var(--do-border-strong)]",
                             )}
                           >
                             <span
                               className={cn(
-                                "inline-block size-3.5 rounded-full bg-white transition-transform",
+                                "inline-block size-3.5 rounded-full bg-[var(--do-card)] transition-transform",
                                 enabled ? "translate-x-4.5" : "translate-x-1",
                               )}
                             />
@@ -602,11 +602,11 @@ export function TeamMembersPageView({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#f0f0f3] pt-3">
+                <div className="flex items-center justify-between border-t border-[color:var(--do-border)] pt-3">
                   <button
                     type="button"
                     onClick={() => handleRemoveMember(activeMember.id)}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#fecaca] bg-[#fef2f2] px-2.5 text-[10.5px] font-medium text-[#dc2626] hover:bg-[#fee2e2] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[color:var(--do-red-text)]/30 bg-[var(--do-red-bg)] px-2.5 text-[10.5px] font-medium text-[color:var(--do-red-text)] hover:bg-[var(--do-red-bg)] cursor-pointer"
                   >
                     <Trash2 className="size-3" />
                     <span>Remove</span>
@@ -614,7 +614,7 @@ export function TeamMembersPageView({
                   <button
                     type="button"
                     onClick={() => setActiveMember(null)}
-                    className="h-8 rounded-lg bg-[#18181b] px-3.5 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="h-8 rounded-lg bg-[var(--do-primary)] px-3.5 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     Done
                   </button>
@@ -639,27 +639,27 @@ export function TeamMembersPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2">
                   {inviteStep === "details" && (
                     <button
                       type="button"
                       onClick={() => setInviteStep("avatar")}
                       aria-label="Back to avatar"
-                      className="rounded-md p-0.5 text-[#52525b] hover:bg-[#ececef] cursor-pointer"
+                      className="rounded-md p-0.5 text-[color:var(--do-text-muted)] hover:bg-[var(--do-border)] cursor-pointer"
                     >
                       <ArrowLeft className="size-3.5" />
                     </button>
                   )}
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       {inviteStep === "avatar"
                         ? "Choose Avatar"
                         : "Member Details"}
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       Step {inviteStep === "avatar" ? "1" : "2"} of 2
                     </p>
                   </div>
@@ -668,7 +668,7 @@ export function TeamMembersPageView({
                   type="button"
                   onClick={() => setShowInviteModal(false)}
                   aria-label="Close invite modal"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -676,7 +676,7 @@ export function TeamMembersPageView({
 
               {inviteStep === "avatar" ? (
                 <div className="p-4">
-                  <p className="text-[11px] text-[#71717a]">
+                  <p className="text-[11px] text-[color:var(--do-text-subtle)]">
                     Select an avatar for the new workspace member:
                   </p>
                   <div className="mt-3 grid grid-cols-4 gap-2.5">
@@ -690,8 +690,8 @@ export function TeamMembersPageView({
                           className={cn(
                             "relative flex items-center justify-center rounded-xl p-1.5 transition-all cursor-pointer",
                             active
-                              ? "bg-[#f4f4f5] ring-2 ring-[#18181b]"
-                              : "ring-1 ring-[#ececef] hover:bg-[#fafafa]",
+                              ? "bg-[var(--do-muted)] ring-2 ring-[color:var(--do-primary)]"
+                              : "ring-1 ring-[color:var(--do-border)] hover:bg-[var(--do-muted-hover)]",
                           )}
                         >
                           <img
@@ -700,7 +700,7 @@ export function TeamMembersPageView({
                             className="size-12 rounded-full object-cover"
                           />
                           {active && (
-                            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[#18181b] text-white ring-2 ring-white">
+                            <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-[var(--do-primary)] text-[color:var(--do-primary-fg)] ring-2 ring-[color:var(--do-bg)]">
                               <Check className="size-2.5" />
                             </span>
                           )}
@@ -711,24 +711,24 @@ export function TeamMembersPageView({
                   <button
                     type="button"
                     onClick={() => setInviteStep("details")}
-                    className="mt-4 flex h-8 w-full items-center justify-center rounded-lg bg-[#18181b] text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="mt-4 flex h-8 w-full items-center justify-center rounded-lg bg-[var(--do-primary)] text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     Next
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleInviteSubmit} className="space-y-2.5 p-4">
-                  <div className="flex items-center gap-2.5 rounded-xl border border-[#ececef] bg-[#fafafa] p-2.5">
+                  <div className="flex items-center gap-2.5 rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-2.5">
                     <img
                       src={inviteAvatar}
                       alt="Selected avatar"
-                      className="size-10 rounded-full object-cover ring-1 ring-[#e4e4e7]"
+                      className="size-10 rounded-full object-cover ring-1 ring-[color:var(--do-border-strong)]"
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-[11.5px] font-semibold text-[#111827]">
+                      <p className="truncate text-[11.5px] font-semibold text-[color:var(--do-text)]">
                         {inviteName.trim() || "New Member"}
                       </p>
-                      <p className="truncate text-[10px] text-[#71717a]">
+                      <p className="truncate text-[10px] text-[color:var(--do-text-subtle)]">
                         {inviteRole} · {inviteDept || "Product"}
                       </p>
                     </div>
@@ -741,20 +741,20 @@ export function TeamMembersPageView({
                     onChange={(e) => setInviteName(e.target.value)}
                     placeholder="Full name (e.g. Marcus Lee)"
                     autoFocus
-                    className="h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                   <input
                     type="email"
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
                     placeholder="Email address"
-                    className="h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <select
                       value={inviteRole}
                       onChange={(e) => setInviteRole(e.target.value)}
-                      className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-2 text-[11px] outline-none focus:border-[#18181b]"
+                      className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[11px] outline-none focus:border-[color:var(--do-primary)]"
                     >
                       {roles
                         .filter((r) => r !== "All")
@@ -769,12 +769,12 @@ export function TeamMembersPageView({
                       value={inviteDept}
                       onChange={(e) => setInviteDept(e.target.value)}
                       placeholder="Department"
-                      className="h-8 rounded-lg border border-[#e4e4e7] px-2.5 text-[11px] outline-none focus:border-[#18181b]"
+                      className="h-8 rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11px] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="mt-1 flex h-8 w-full items-center justify-center rounded-lg bg-[#18181b] text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="mt-1 flex h-8 w-full items-center justify-center rounded-lg bg-[var(--do-primary)] text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     Send Invite
                   </button>

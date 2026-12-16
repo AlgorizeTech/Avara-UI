@@ -35,8 +35,8 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const REPORT_STATUS_BADGE: Record<string, string> = {
-  Ready: "bg-[#e9f9ef] text-[#16a34a]",
-  Scheduled: "bg-[#eff6ff] text-[#2563eb]",
+  Ready: "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]",
+  Scheduled: "bg-[var(--do-blue-bg)] text-[color:var(--do-blue-text)]",
 };
 
 export function ReportsPageView({
@@ -201,10 +201,10 @@ export function ReportsPageView({
         className="flex items-start justify-between gap-3"
       >
         <div className="min-w-0">
-          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
             {title}
           </h1>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {subtitle}
           </p>
         </div>
@@ -212,7 +212,7 @@ export function ReportsPageView({
         <button
           type="button"
           onClick={() => setShowBuilderModal(true)}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#18181b] px-2.5 @sm:px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-2.5 @sm:px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>{createLabel}</span>
@@ -239,30 +239,30 @@ export function ReportsPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Icon className="size-3 text-[#52525b]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Icon className="size-3 text-[color:var(--do-text-muted)]" />
                 <span>{kpi.title}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <CountUpNumber
                       value={targetVal}
                       suffix={"suffix" in kpi ? kpi.suffix : ""}
                       decimals={"decimals" in kpi ? kpi.decimals : 0}
                     />
                   </span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                  <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                       isUp
-                        ? "bg-[#e9f9ef] text-[#16a34a]"
-                        : "bg-[#feecec] text-[#ef4444]",
+                        ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                        : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                     )}
                   >
                     {isUp ? (
@@ -272,7 +272,7 @@ export function ReportsPageView({
                     )}
                     <span>{kpi.delta}</span>
                   </span>
-                  <span className="text-[#71717a]">{kpi.note}</span>
+                  <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
                 </div>
               </div>
             </motion.article>
@@ -294,22 +294,22 @@ export function ReportsPageView({
                 delay: prefersReducedMotion ? 0 : 0.1 + idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col justify-between rounded-xl border border-[#ececef] bg-white p-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+              className="flex flex-col justify-between rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-3.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded bg-[#f4f4f5] px-1.5 py-0.5 text-[9px] font-semibold text-[#52525b]">
+                    <span className="rounded bg-[var(--do-muted)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--do-text-muted)]">
                       {sch.format}
                     </span>
-                    <span className="text-[10px] text-[#9ca3af]">
+                    <span className="text-[10px] text-[color:var(--do-text-faint)]">
                       {sch.category}
                     </span>
                   </div>
-                  <p className="mt-1.5 truncate text-[12px] font-semibold text-[#111827]">
+                  <p className="mt-1.5 truncate text-[12px] font-semibold text-[color:var(--do-text)]">
                     {sch.title}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[10px] text-[#71717a]">
+                  <p className="mt-0.5 flex items-center gap-1 text-[10px] text-[color:var(--do-text-subtle)]">
                     <Clock className="size-2.5" />
                     <span>{sch.cadence}</span>
                   </p>
@@ -324,23 +324,23 @@ export function ReportsPageView({
                   onClick={() => handleToggleSchedule(sch.id)}
                   className={cn(
                     "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer",
-                    sch.enabled ? "bg-[#18181b]" : "bg-[#e4e4e7]",
+                    sch.enabled ? "bg-[var(--do-primary)]" : "bg-[var(--do-border-strong)]",
                   )}
                 >
                   <span
                     className={cn(
-                      "inline-block size-3.5 rounded-full bg-white transition-transform",
+                      "inline-block size-3.5 rounded-full bg-[var(--do-card)] transition-transform",
                       sch.enabled ? "translate-x-4.5" : "translate-x-1",
                     )}
                   />
                 </button>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-[#f4f4f5] pt-2.5">
+              <div className="mt-3 flex items-center justify-between border-t border-[color:var(--do-border)] pt-2.5">
                 <span
                   className={cn(
                     "text-[10px] font-medium",
-                    sch.enabled ? "text-[#16a34a]" : "text-[#9ca3af]",
+                    sch.enabled ? "text-[color:var(--do-green-text)]" : "text-[color:var(--do-text-faint)]",
                   )}
                 >
                   {sch.enabled ? "Auto-schedule active" : "Paused"}
@@ -348,11 +348,11 @@ export function ReportsPageView({
                 <button
                   type="button"
                   onClick={() => handleRunScheduleNow(sch)}
-                  className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10px] font-medium text-[#111827] hover:bg-[#f4f4f5] cursor-pointer"
+                  className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10px] font-medium text-[color:var(--do-text)] hover:bg-[var(--do-muted)] cursor-pointer"
                 >
                   {isRunning ? (
                     <>
-                      <Check className="size-2.5 text-[#16a34a]" />
+                      <Check className="size-2.5 text-[color:var(--do-green-text)]" />
                       <span>Generated</span>
                     </>
                   ) : (
@@ -373,12 +373,12 @@ export function ReportsPageView({
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.48, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+        className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
       >
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#f0f0f3] pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[color:var(--do-border)] pb-3">
           <LayoutGroup id="reports-cat-tabs">
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#f7f7f9] p-1">
+            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--do-surface)] p-1">
               {categories.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
@@ -391,7 +391,7 @@ export function ReportsPageView({
                     }}
                     className={cn(
                       "relative rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
-                      active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                      active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                     )}
                   >
                     {active && (
@@ -402,7 +402,7 @@ export function ReportsPageView({
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-md bg-[#18181b]"
+                        className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
@@ -417,13 +417,13 @@ export function ReportsPageView({
             <button
               type="button"
               onClick={() => setFormatOpen((v) => !v)}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
             >
               <span>{selectedFormat}</span>
-              <ChevronDown className="size-3 text-[#71717a]" />
+              <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
             </button>
             {formatOpen && (
-              <div className="absolute right-0 top-8 z-30 w-36 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+              <div className="absolute left-0 top-8 z-30 w-36 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0">
                 {formats.map((fmt) => {
                   const active = fmt === selectedFormat;
                   return (
@@ -438,12 +438,12 @@ export function ReportsPageView({
                       className={cn(
                         "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                         active
-                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                          : "text-[#52525b] hover:bg-[#fafafa]",
+                          ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                          : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                       )}
                     >
                       <span>{fmt}</span>
-                      {active && <Check className="size-3 text-[#111827]" />}
+                      {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                     </button>
                   );
                 })}
@@ -455,10 +455,10 @@ export function ReportsPageView({
         {/* Reports Table */}
         {paginatedReports.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-[13px] font-medium text-[#111827]">
+            <p className="text-[13px] font-medium text-[color:var(--do-text)]">
               No reports found
             </p>
-            <p className="mt-1 text-[11px] text-[#71717a]">
+            <p className="mt-1 text-[11px] text-[color:var(--do-text-subtle)]">
               Try clearing your search or switching category/format filters.
             </p>
           </div>
@@ -466,7 +466,7 @@ export function ReportsPageView({
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[660px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0f0f3] text-[10px] font-medium tracking-[0.04em] text-[#9ca3af] uppercase">
+                <tr className="border-b border-[color:var(--do-border)] text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-faint)] uppercase">
                   <th className="py-2.5 pr-3">Report</th>
                   <th className="py-2.5 pr-3">Category</th>
                   <th className="py-2.5 pr-3">Period</th>
@@ -476,31 +476,31 @@ export function ReportsPageView({
                   <th className="py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] text-[11.5px]">
+              <tbody className="divide-y divide-[color:var(--do-border-subtle)] text-[11.5px]">
                 {paginatedReports.map((rep) => (
                   <tr
                     key={rep.id}
-                    className="transition-colors hover:bg-[#fafafa]"
+                    className="transition-colors hover:bg-[var(--do-muted-hover)]"
                   >
                     <td className="py-2.5 pr-3">
-                      <p className="font-medium text-[#111827]">{rep.name}</p>
-                      <p className="text-[10px] text-[#9ca3af]">
+                      <p className="font-medium text-[color:var(--do-text)]">{rep.name}</p>
+                      <p className="text-[10px] text-[color:var(--do-text-faint)]">
                         {rep.id} · by {rep.author}
                       </p>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">
                       {rep.category}
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">{rep.period}</td>
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">{rep.period}</td>
                     <td className="py-2.5 pr-3">
-                      <span className="rounded bg-[#f4f4f5] px-1.5 py-0.5 text-[10px] font-semibold text-[#3f3f46]">
+                      <span className="rounded bg-[var(--do-muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--do-text-secondary)]">
                         {rep.format}
                       </span>{" "}
-                      <span className="ml-1 text-[10px] text-[#9ca3af]">
+                      <span className="ml-1 text-[10px] text-[color:var(--do-text-faint)]">
                         {rep.size}
                       </span>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#71717a]">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-subtle)]">
                       {rep.createdAt}
                     </td>
                     <td className="py-2.5 pr-3">
@@ -508,7 +508,7 @@ export function ReportsPageView({
                         className={cn(
                           "inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold",
                           REPORT_STATUS_BADGE[rep.status] ??
-                            "bg-[#f4f4f5] text-[#52525b]",
+                            "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
                         )}
                       >
                         {rep.status}
@@ -519,7 +519,7 @@ export function ReportsPageView({
                         <button
                           type="button"
                           onClick={() => setActiveReport(rep)}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#f4f4f5] cursor-pointer"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted)] cursor-pointer"
                         >
                           <Eye className="size-3" />
                           <span>Preview</span>
@@ -528,7 +528,7 @@ export function ReportsPageView({
                           type="button"
                           onClick={() => handleDownloadReport(rep)}
                           aria-label={`Download ${rep.name}`}
-                          className="flex size-7 items-center justify-center rounded-md bg-[#18181b] text-white hover:bg-[#27272a] cursor-pointer"
+                          className="flex size-7 items-center justify-center rounded-md bg-[var(--do-primary)] text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                         >
                           <Download className="size-3" />
                         </button>
@@ -542,17 +542,17 @@ export function ReportsPageView({
         )}
 
         {/* Pagination Footer */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f0f0f3] pt-3 text-[11px] text-[#71717a]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[color:var(--do-border)] pt-3 text-[11px] text-[color:var(--do-text-subtle)]">
           <span className="tabular-nums">
             Showing{" "}
-            <strong className="text-[#111827]">
+            <strong className="text-[color:var(--do-text)]">
               {filteredReports.length === 0 ? 0 : startIdx + 1}
             </strong>
             –
-            <strong className="text-[#111827]">
+            <strong className="text-[color:var(--do-text)]">
               {Math.min(startIdx + perPage, filteredReports.length)}
             </strong>{" "}
-            of <strong className="text-[#111827]">{filteredReports.length}</strong>
+            of <strong className="text-[color:var(--do-text)]">{filteredReports.length}</strong>
           </span>
 
           <div className="flex items-center gap-1">
@@ -560,7 +560,7 @@ export function ReportsPageView({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <ChevronLeft className="size-3" />
               <span>Prev</span>
@@ -576,8 +576,8 @@ export function ReportsPageView({
                   className={cn(
                     "flex size-7 items-center justify-center rounded-md text-[11px] font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "bg-[#18181b] text-white"
-                      : "border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa]",
+                      ? "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]"
+                      : "border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   {num}
@@ -589,7 +589,7 @@ export function ReportsPageView({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="size-3" />
@@ -612,18 +612,18 @@ export function ReportsPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-[#18181b] text-white">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]">
                     <FileText className="size-3.5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="truncate text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       {activeReport.name}
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       {activeReport.id} · {activeReport.period} ·{" "}
                       {activeReport.format}
                     </p>
@@ -633,28 +633,28 @@ export function ReportsPageView({
                   type="button"
                   onClick={() => setActiveReport(null)}
                   aria-label="Close report preview"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
               </div>
 
               <div className="space-y-3 p-4 text-[11.5px]">
-                <div className="rounded-xl border border-[#ececef] bg-[#fafafa] p-3 space-y-2">
+                <div className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-3 space-y-2">
                   {activeReport.highlights.map((h) => (
                     <div
                       key={h.label}
                       className="flex items-center justify-between"
                     >
-                      <span className="text-[#71717a]">{h.label}</span>
-                      <span className="font-semibold text-[#111827]">
+                      <span className="text-[color:var(--do-text-subtle)]">{h.label}</span>
+                      <span className="font-semibold text-[color:var(--do-text)]">
                         {h.value}
                       </span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex items-center justify-between text-[10.5px] text-[#71717a]">
+                <div className="flex items-center justify-between text-[10.5px] text-[color:var(--do-text-subtle)]">
                   <span>Prepared by {activeReport.author}</span>
                   <span>{activeReport.size}</span>
                 </div>
@@ -663,14 +663,14 @@ export function ReportsPageView({
                   <button
                     type="button"
                     onClick={() => setActiveReport(null)}
-                    className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                    className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     Close
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDownloadReport(activeReport)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     <Download className="size-3.5" />
                     <span>Download {activeReport.format}</span>
@@ -696,18 +696,18 @@ export function ReportsPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-[#18181b] text-white">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]">
                     <Sparkles className="size-3.5" />
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       Generate Custom Report
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       Configure scope, timeframe, and export format.
                     </p>
                   </div>
@@ -716,7 +716,7 @@ export function ReportsPageView({
                   type="button"
                   onClick={() => setShowBuilderModal(false)}
                   aria-label="Close modal"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -724,7 +724,7 @@ export function ReportsPageView({
 
               <form onSubmit={handleCreateReport} className="space-y-3 p-4">
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Report Title
                   </label>
                   <input
@@ -733,15 +733,15 @@ export function ReportsPageView({
                     value={newReportName}
                     onChange={(e) => setNewReportName(e.target.value)}
                     placeholder="e.g. Holiday Campaign Performance"
-                    className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Category
                   </label>
-                  <div className="mt-1 grid grid-cols-4 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                  <div className="mt-1 grid grid-cols-4 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                     {categories
                       .filter((c) => c !== "All")
                       .map((cat) => (
@@ -752,8 +752,8 @@ export function ReportsPageView({
                           className={cn(
                             "rounded-md px-1.5 py-1 text-[10px] font-medium cursor-pointer",
                             newReportCat === cat
-                              ? "bg-white font-semibold text-[#111827] shadow-xs ring-1 ring-[#e4e4e7]"
-                              : "text-[#71717a]",
+                              ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs ring-1 ring-[color:var(--do-border-strong)]"
+                              : "text-[color:var(--do-text-subtle)]",
                           )}
                         >
                           {cat}
@@ -764,10 +764,10 @@ export function ReportsPageView({
 
                 <div className="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Timeframe
                     </label>
-                    <div className="mt-1 grid grid-cols-2 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                    <div className="mt-1 grid grid-cols-2 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                       {["Last 30 Days", "Q4 2025"].map((p) => (
                         <button
                           key={p}
@@ -776,8 +776,8 @@ export function ReportsPageView({
                           className={cn(
                             "truncate rounded-md px-1.5 py-1 text-[9.5px] font-medium cursor-pointer",
                             newReportPeriod === p
-                              ? "bg-white font-semibold text-[#111827] shadow-xs"
-                              : "text-[#71717a]",
+                              ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs"
+                              : "text-[color:var(--do-text-subtle)]",
                           )}
                         >
                           {p}
@@ -786,10 +786,10 @@ export function ReportsPageView({
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Format
                     </label>
-                    <div className="mt-1 grid grid-cols-3 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                    <div className="mt-1 grid grid-cols-3 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                       {["CSV", "JSON", "PDF"].map((fmt) => (
                         <button
                           key={fmt}
@@ -798,8 +798,8 @@ export function ReportsPageView({
                           className={cn(
                             "rounded-md px-1.5 py-1 text-[10px] font-medium cursor-pointer",
                             newReportFormat === fmt
-                              ? "bg-white font-semibold text-[#111827] shadow-xs"
-                              : "text-[#71717a]",
+                              ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs"
+                              : "text-[color:var(--do-text-subtle)]",
                           )}
                         >
                           {fmt}
@@ -809,17 +809,17 @@ export function ReportsPageView({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 border-t border-[#f0f0f3] pt-3">
+                <div className="flex items-center justify-end gap-2 border-t border-[color:var(--do-border)] pt-3">
                   <button
                     type="button"
                     onClick={() => setShowBuilderModal(false)}
-                    className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                    className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3.5 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3.5 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     <Sparkles className="size-3.5" />
                     <span>Generate</span>

@@ -27,7 +27,70 @@ import { TeamMembersPageView } from "./pages/TeamMembersPageView";
 import { SettingsPageView } from "./pages/SettingsPageView";
 import { HelpCenterPageView } from "./pages/HelpCenterPageView";
 
-function DesignOfficeDashboardPreview() {
+const LIGHT_THEME_VARS = {
+  colorScheme: "light",
+  "--do-bg": "#ffffff",
+  "--do-card": "#ffffff",
+  "--do-surface": "#f7f7f9",
+  "--do-muted": "#f4f4f5",
+  "--do-muted-hover": "#fafafa",
+  "--do-border": "#ececef",
+  "--do-border-subtle": "#f1f1f4",
+  "--do-border-strong": "#e4e4e7",
+  "--do-text": "#111827",
+  "--do-text-secondary": "#3f3f46",
+  "--do-text-muted": "#52525b",
+  "--do-text-subtle": "#71717a",
+  "--do-text-faint": "#9ca3af",
+  "--do-tooltip": "#18181b",
+  "--do-tooltip-fg": "#ffffff",
+  "--do-scrollbar": "#d4d4d8",
+  "--do-grid": "#f1f1f4",
+  "--do-green-bg": "#e9f9ef",
+  "--do-green-text": "#16a34a",
+  "--do-red-bg": "#feecec",
+  "--do-red-text": "#ef4444",
+  "--do-amber-bg": "#fef3c7",
+  "--do-amber-text": "#d97706",
+  "--do-blue-bg": "#eff6ff",
+  "--do-blue-text": "#2563eb",
+} as React.CSSProperties;
+
+const DARK_THEME_VARS = {
+  colorScheme: "dark",
+  "--do-bg": "#09090b",
+  "--do-card": "#141417",
+  "--do-surface": "#1b1b1f",
+  "--do-muted": "#232329",
+  "--do-muted-hover": "#1e1e24",
+  "--do-border": "#27272a",
+  "--do-border-subtle": "#222227",
+  "--do-border-strong": "#3f3f46",
+  "--do-text": "#fafafa",
+  "--do-text-secondary": "#d4d4d8",
+  "--do-text-muted": "#a1a1aa",
+  "--do-text-subtle": "#a1a1aa",
+  "--do-text-faint": "#71717a",
+  "--do-tooltip": "#27272a",
+  "--do-tooltip-fg": "#fafafa",
+  "--do-scrollbar": "#3f3f46",
+  "--do-grid": "#27272a",
+  "--do-green-bg": "rgba(16, 185, 129, 0.14)",
+  "--do-green-text": "#34d399",
+  "--do-red-bg": "rgba(239, 68, 68, 0.14)",
+  "--do-red-text": "#f87171",
+  "--do-amber-bg": "rgba(245, 158, 11, 0.14)",
+  "--do-amber-text": "#fbbf24",
+  "--do-blue-bg": "rgba(59, 130, 246, 0.14)",
+  "--do-blue-text": "#60a5fa",
+} as React.CSSProperties;
+
+function DesignOfficeDashboardPreview({
+  theme = "light",
+}: {
+  theme?: "light" | "dark";
+}) {
+  const isDark = theme === "dark";
   const [activeNav, setActiveNav] = useState("dashboard");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPeriod, setSelectedPeriod] = useState(
@@ -49,8 +112,18 @@ function DesignOfficeDashboardPreview() {
 
   return (
     <div
+      data-theme={theme}
+      style={isDark ? DARK_THEME_VARS : LIGHT_THEME_VARS}
       className={cn(
-        "@container relative flex h-[min(820px,84dvh)] min-h-[560px] [[role=dialog]_&]:h-[calc(100dvh-49px)] w-full overflow-hidden bg-white text-[#111827] antialiased",
+        "@container relative flex h-[min(820px,84dvh)] min-h-[560px] [[role=dialog]_&]:h-[calc(100dvh-49px)] w-full overflow-hidden bg-[var(--do-bg)] text-[color:var(--do-text)] antialiased transition-colors duration-200",
+        isDark
+          ? "[--do-primary:#fafafa] [--do-primary-fg:#09090b] [--do-primary-hover:#e4e4e7] [--do-pill-from:#2c2c34] [--do-pill-to:#1c1c22]"
+          : "[--do-primary:#18181b] [--do-primary-fg:#ffffff] [--do-primary-hover:#27272a] [--do-pill-from:#2c2c30] [--do-pill-to:#09090b]",
+        "[[data-color-mode='custom']_&]:[--do-primary:var(--primary)]",
+        "[[data-color-mode='custom']_&]:[--do-primary-fg:#ffffff]",
+        "[[data-color-mode='custom']_&]:[--do-primary-hover:color-mix(in_srgb,var(--primary)_88%,black)]",
+        "[[data-color-mode='custom']_&]:[--do-pill-from:var(--primary)]",
+        "[[data-color-mode='custom']_&]:[--do-pill-to:color-mix(in_srgb,var(--primary)_82%,black)]",
         inter.className,
       )}
     >
@@ -69,7 +142,7 @@ function DesignOfficeDashboardPreview() {
       />
 
       {/* Main Content Area */}
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--do-bg)]">
         <TopbarSection
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -80,7 +153,7 @@ function DesignOfficeDashboardPreview() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
-        <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5 [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8] hover:[&::-webkit-scrollbar-thumb]:bg-[#a1a1aa]">
+        <main className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-3.5 @md:p-4 @4xl:p-5 [scrollbar-width:thin] [scrollbar-color:var(--do-scrollbar)_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--do-scrollbar)]">
           {activeNav === "product" ? (
             <ProductsPageView
               searchQuery={searchQuery}
@@ -159,17 +232,17 @@ function DesignOfficeDashboardPreview() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[340px] rounded-2xl border border-[#e4e4e7] bg-white p-4 shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="w-full max-w-[340px] rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-4 shadow-[0_18px_40px_-12px_rgba(16,24,40,0.28)]"
             >
               <div className="flex items-center gap-2.5">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-[#feecec] text-[#ef4444]">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]">
                   <LogOut className="size-4" />
                 </span>
                 <div>
-                  <p className="text-[13px] font-semibold text-[#111827]">
+                  <p className="text-[13px] font-semibold text-[color:var(--do-text)]">
                     Sign out of {data.brand.name}?
                   </p>
-                  <p className="text-[10.5px] text-[#71717a]">
+                  <p className="text-[10.5px] text-[color:var(--do-text-subtle)]">
                     Signed in as {data.user.email}
                   </p>
                 </div>
@@ -178,7 +251,7 @@ function DesignOfficeDashboardPreview() {
                 <button
                   type="button"
                   onClick={() => setShowLogoutModal(false)}
-                  className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                  className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted)] cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -188,7 +261,7 @@ function DesignOfficeDashboardPreview() {
                     setShowLogoutModal(false);
                     setActiveNav("dashboard");
                   }}
-                  className="h-8 rounded-lg bg-[#18181b] px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                  className="h-8 rounded-lg bg-[var(--do-primary)] px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                 >
                   Sign Out
                 </button>
@@ -206,7 +279,7 @@ const DESIGN_OFFICE_PAGES: TemplatePreviewTab[] = [
     id: "dashboard",
     label: "Dashboard",
     path: "/",
-    render: () => <DesignOfficeDashboardPreview />,
+    render: (theme) => <DesignOfficeDashboardPreview theme={theme} />,
   },
 ];
 

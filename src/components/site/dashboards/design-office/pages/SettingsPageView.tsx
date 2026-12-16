@@ -128,10 +128,10 @@ export function SettingsPageView() {
         className="flex items-start justify-between gap-3"
       >
         <div className="min-w-0">
-          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
             {cfg.title}
           </h1>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {cfg.subtitle}
           </p>
         </div>
@@ -139,7 +139,7 @@ export function SettingsPageView() {
         <button
           type="button"
           onClick={handleSave}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#18181b] px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
         >
           {saved && <Check className="size-3.5 text-[#4ade80]" />}
           <span>{saved ? cfg.savedLabel : cfg.saveLabel}</span>
@@ -148,7 +148,7 @@ export function SettingsPageView() {
 
       {/* Sub-Navigation Tabs */}
       <LayoutGroup id="settings-tabs">
-        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#ececef] bg-[#f7f7f9] p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
           {cfg.tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -158,14 +158,14 @@ export function SettingsPageView() {
                 onClick={() => setActiveTab(tab.id as SettingsTabId)}
                 className={cn(
                   "relative rounded-lg px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer",
-                  active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                  active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="settings-tab-pill"
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-[#18181b]"
+                    className="absolute inset-0 rounded-lg bg-[var(--do-primary)]"
                   />
                 )}
                 <span className="relative z-10">{tab.label}</span>
@@ -187,24 +187,24 @@ export function SettingsPageView() {
             className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12"
           >
             {/* Left: Workspace Profile */}
-            <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-8">
-              <div className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Sliders className="size-3.5 text-[#71717a]" />
+            <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-8">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Sliders className="size-3.5 text-[color:var(--do-text-subtle)]" />
                 <span>WORKSPACE PROFILE</span>
               </div>
 
               {/* Avatar Upload */}
-              <div className="mt-3.5 flex flex-wrap items-center gap-3 rounded-xl border border-[#ececef] bg-[#fafafa] p-3">
+              <div className="mt-3.5 flex flex-wrap items-center gap-3 rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-3">
                 <img
                   src={workspaceAvatar}
                   alt={workspaceName}
-                  className="size-12 rounded-full object-cover ring-1 ring-[#e4e4e7]"
+                  className="size-12 rounded-full object-cover ring-1 ring-[color:var(--do-border-strong)]"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11.5px] font-semibold text-[#111827]">
+                  <p className="text-[11.5px] font-semibold text-[color:var(--do-text)]">
                     Workspace Avatar
                   </p>
-                  <p className="text-[10px] text-[#71717a]">
+                  <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                     PNG, JPG up to 2MB. Displayed in sidebar & reports.
                   </p>
                 </div>
@@ -218,7 +218,7 @@ export function SettingsPageView() {
                 <button
                   type="button"
                   onClick={() => fileRef.current?.click()}
-                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] font-medium text-[#111827] hover:bg-[#f4f4f5] cursor-pointer"
+                  className="inline-flex h-7 items-center gap-1 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] font-medium text-[color:var(--do-text)] hover:bg-[var(--do-muted)] cursor-pointer"
                 >
                   <Upload className="size-3" />
                   <span>Upload</span>
@@ -227,54 +227,54 @@ export function SettingsPageView() {
 
               <div className="mt-3.5 grid grid-cols-1 gap-3 @sm:grid-cols-2">
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Workspace Name
                   </label>
                   <input
                     type="text"
                     value={workspaceName}
                     onChange={(e) => setWorkspaceName(e.target.value)}
-                    className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Support Email
                   </label>
                   <input
                     type="email"
                     value={supportEmail}
                     onChange={(e) => setSupportEmail(e.target.value)}
-                    className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                 </div>
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Demo Domain
                   </label>
                   <input
                     type="url"
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
-                    className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                    className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                   />
                 </div>
 
                 {/* Custom Timezone Dropdown */}
                 <div className="relative">
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Timezone
                   </label>
                   <button
                     type="button"
                     onClick={() => setTzOpen((v) => !v)}
-                    className="mt-1 flex h-8 w-full items-center justify-between rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11px] text-[#111827] hover:bg-[#fafafa] cursor-pointer"
+                    className="mt-1 flex h-8 w-full items-center justify-between rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11px] text-[color:var(--do-text)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     <span className="truncate">{timezone}</span>
-                    <ChevronDown className="size-3.5 text-[#71717a]" />
+                    <ChevronDown className="size-3.5 text-[color:var(--do-text-subtle)]" />
                   </button>
                   {tzOpen && (
-                    <div className="absolute left-0 top-[58px] z-30 w-full rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                    <div className="absolute left-0 top-[58px] z-30 w-full rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg">
                       {cfg.general.timezones.map((tz) => (
                         <button
                           key={tz}
@@ -286,8 +286,8 @@ export function SettingsPageView() {
                           className={cn(
                             "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                             tz === timezone
-                              ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                              : "text-[#52525b] hover:bg-[#fafafa]",
+                              ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                              : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                           )}
                         >
                           <span className="truncate">{tz}</span>
@@ -302,12 +302,12 @@ export function SettingsPageView() {
 
             {/* Right: Visibility + Currency + Danger Zone */}
             <div className="flex flex-col gap-3.5 @3xl:col-span-4">
-              <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] space-y-3">
+              <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] space-y-3">
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Workspace Visibility
                   </label>
-                  <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                  <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                     {cfg.general.visibilities.map((v) => (
                       <button
                         key={v}
@@ -316,8 +316,8 @@ export function SettingsPageView() {
                         className={cn(
                           "rounded-md px-1.5 py-1 text-[10px] font-medium cursor-pointer",
                           visibility === v
-                            ? "bg-white font-semibold text-[#111827] shadow-xs ring-1 ring-[#e4e4e7]"
-                            : "text-[#71717a]",
+                            ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs ring-1 ring-[color:var(--do-border-strong)]"
+                            : "text-[color:var(--do-text-subtle)]",
                         )}
                       >
                         {v}
@@ -327,10 +327,10 @@ export function SettingsPageView() {
                 </div>
 
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Default Currency
                   </label>
-                  <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                  <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                     {cfg.general.currencies.map((c) => (
                       <button
                         key={c}
@@ -339,8 +339,8 @@ export function SettingsPageView() {
                         className={cn(
                           "rounded-md px-1.5 py-1 text-[10px] font-medium cursor-pointer",
                           currency === c
-                            ? "bg-white font-semibold text-[#111827] shadow-xs ring-1 ring-[#e4e4e7]"
-                            : "text-[#71717a]",
+                            ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs ring-1 ring-[color:var(--do-border-strong)]"
+                            : "text-[color:var(--do-text-subtle)]",
                         )}
                       >
                         {c}
@@ -351,11 +351,11 @@ export function SettingsPageView() {
               </section>
 
               {/* Danger Zone */}
-              <section className="rounded-xl border border-[#fecaca] bg-[#fef2f2]/60 p-4">
-                <p className="text-[11.5px] font-semibold text-[#991b1b]">
+              <section className="rounded-xl border border-[color:var(--do-red-text)]/30 bg-[var(--do-red-bg)]/60 p-4">
+                <p className="text-[11.5px] font-semibold text-[color:var(--do-red-text)]">
                   Danger Zone
                 </p>
-                <p className="mt-0.5 text-[10px] text-[#b91c1c]">
+                <p className="mt-0.5 text-[10px] text-[color:var(--do-red-text)]">
                   Reset workspace demo state or revoke all active sessions.
                 </p>
                 <button
@@ -366,7 +366,7 @@ export function SettingsPageView() {
                     setVisibility(cfg.general.visibility);
                     handleSave();
                   }}
-                  className="mt-3 inline-flex h-7 items-center gap-1 rounded-lg border border-[#fca5a5] bg-white px-2.5 text-[10.5px] font-medium text-[#dc2626] hover:bg-[#fee2e2] cursor-pointer"
+                  className="mt-3 inline-flex h-7 items-center gap-1 rounded-lg border border-[color:var(--do-red-text)]/30 bg-[var(--do-card)] px-2.5 text-[10.5px] font-medium text-[color:var(--do-red-text)] hover:bg-[var(--do-red-bg)] cursor-pointer"
                 >
                   <Trash2 className="size-3" />
                   <span>Reset Defaults</span>
@@ -386,17 +386,17 @@ export function SettingsPageView() {
             className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12"
           >
             {/* 2FA + Password */}
-            <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-6 space-y-3.5">
-              <div className="flex items-center justify-between rounded-xl border border-[#ececef] bg-[#fafafa] p-3">
+            <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-6 space-y-3.5">
+              <div className="flex items-center justify-between rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-8 items-center justify-center rounded-lg bg-[#18181b] text-white">
+                  <span className="flex size-8 items-center justify-center rounded-lg bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]">
                     <Shield className="size-4" />
                   </span>
                   <div>
-                    <p className="text-[11.5px] font-semibold text-[#111827]">
+                    <p className="text-[11.5px] font-semibold text-[color:var(--do-text)]">
                       Two-Factor Authentication
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       Protect admin logins with an authenticator app.
                     </p>
                   </div>
@@ -408,12 +408,12 @@ export function SettingsPageView() {
                   onClick={() => setTwoFactor((v) => !v)}
                   className={cn(
                     "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer",
-                    twoFactor ? "bg-[#18181b]" : "bg-[#e4e4e7]",
+                    twoFactor ? "bg-[var(--do-primary)]" : "bg-[var(--do-border-strong)]",
                   )}
                 >
                   <span
                     className={cn(
-                      "inline-block size-3.5 rounded-full bg-white transition-transform",
+                      "inline-block size-3.5 rounded-full bg-[var(--do-card)] transition-transform",
                       twoFactor ? "translate-x-4.5" : "translate-x-1",
                     )}
                   />
@@ -421,8 +421,8 @@ export function SettingsPageView() {
               </div>
 
               <div className="space-y-2.5">
-                <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                  <Lock className="size-3.5 text-[#71717a]" />
+                <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                  <Lock className="size-3.5 text-[color:var(--do-text-subtle)]" />
                   <span>UPDATE PASSWORD</span>
                 </p>
                 <input
@@ -430,7 +430,7 @@ export function SettingsPageView() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password..."
-                  className="h-8 w-full rounded-lg border border-[#e4e4e7] px-2.5 text-[11.5px] outline-none focus:border-[#18181b]"
+                  className="h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] px-2.5 text-[11.5px] outline-none focus:border-[color:var(--do-primary)]"
                 />
                 {/* Password Strength Bar */}
                 <div className="grid grid-cols-3 gap-1.5">
@@ -445,7 +445,7 @@ export function SettingsPageView() {
                             : passwordScore === 2
                               ? "bg-[#f59e0b]"
                               : "bg-[#16a34a]"
-                          : "bg-[#f4f4f5]",
+                          : "bg-[var(--do-muted)]",
                       )}
                     />
                   ))}
@@ -454,28 +454,28 @@ export function SettingsPageView() {
             </section>
 
             {/* Active Sessions */}
-            <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-6">
-              <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Laptop className="size-3.5 text-[#71717a]" />
+            <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-6">
+              <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Laptop className="size-3.5 text-[color:var(--do-text-subtle)]" />
                 <span>ACTIVE SESSIONS ({sessions.length})</span>
               </p>
 
-              <div className="mt-3 divide-y divide-[#f4f4f5]">
+              <div className="mt-3 divide-y divide-[color:var(--do-border-subtle)]">
                 {sessions.map((ses) => (
                   <div
                     key={ses.id}
                     className="flex items-center justify-between gap-2 py-2.5 first:pt-1 last:pb-0"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-[11.5px] font-medium text-[#111827]">
+                      <p className="truncate text-[11.5px] font-medium text-[color:var(--do-text)]">
                         {ses.device}
                       </p>
-                      <p className="text-[10px] text-[#71717a]">
+                      <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                         {ses.location} · {ses.lastSeen}
                       </p>
                     </div>
                     {ses.current ? (
-                      <span className="rounded-full bg-[#e9f9ef] px-2 py-0.5 text-[9.5px] font-semibold text-[#16a34a]">
+                      <span className="rounded-full bg-[var(--do-green-bg)] px-2 py-0.5 text-[9.5px] font-semibold text-[color:var(--do-green-text)]">
                         Current
                       </span>
                     ) : (
@@ -486,7 +486,7 @@ export function SettingsPageView() {
                             prev.filter((s) => s.id !== ses.id),
                           )
                         }
-                        className="rounded-md border border-[#e4e4e7] px-2 py-1 text-[10px] font-medium text-[#dc2626] hover:bg-[#fef2f2] cursor-pointer"
+                        className="rounded-md border border-[color:var(--do-border-strong)] px-2 py-1 text-[10px] font-medium text-[color:var(--do-red-text)] hover:bg-[var(--do-red-bg)] cursor-pointer"
                       >
                         Revoke
                       </button>
@@ -505,23 +505,23 @@ export function SettingsPageView() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
-            className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+            className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
           >
-            <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <Bell className="size-3.5 text-[#71717a]" />
+            <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <Bell className="size-3.5 text-[color:var(--do-text-subtle)]" />
               <span>NOTIFICATION PREFERENCES</span>
             </p>
-            <div className="mt-3 divide-y divide-[#f4f4f5]">
+            <div className="mt-3 divide-y divide-[color:var(--do-border-subtle)]">
               {notifPrefs.map((pref) => (
                 <div
                   key={pref.id}
                   className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
                 >
                   <div>
-                    <p className="text-[12px] font-medium text-[#111827]">
+                    <p className="text-[12px] font-medium text-[color:var(--do-text)]">
                       {pref.title}
                     </p>
-                    <p className="text-[10.5px] text-[#71717a]">
+                    <p className="text-[10.5px] text-[color:var(--do-text-subtle)]">
                       {pref.description}
                     </p>
                   </div>
@@ -538,12 +538,12 @@ export function SettingsPageView() {
                     }
                     className={cn(
                       "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer",
-                      pref.enabled ? "bg-[#18181b]" : "bg-[#e4e4e7]",
+                      pref.enabled ? "bg-[var(--do-primary)]" : "bg-[var(--do-border-strong)]",
                     )}
                   >
                     <span
                       className={cn(
-                        "inline-block size-3.5 rounded-full bg-white transition-transform",
+                        "inline-block size-3.5 rounded-full bg-[var(--do-card)] transition-transform",
                         pref.enabled ? "translate-x-4.5" : "translate-x-1",
                       )}
                     />
@@ -564,27 +564,27 @@ export function SettingsPageView() {
             className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12"
           >
             {/* Current Plan & Usage */}
-            <section className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1 @3xl:col-span-6">
-              <div className="flex items-center justify-between px-3 py-2 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
+            <section className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1 @3xl:col-span-6">
+              <div className="flex items-center justify-between px-3 py-2 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
                 <span className="flex items-center gap-1.5">
                   <CreditCard className="size-3" />
                   <span>CURRENT PLAN</span>
                 </span>
                 <span>Next invoice: {cfg.billing.nextInvoice}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white p-3.5">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] p-3.5">
                 <div className="flex items-baseline justify-between">
                   <div>
-                    <p className="text-[14px] font-semibold text-[#111827]">
+                    <p className="text-[14px] font-semibold text-[color:var(--do-text)]">
                       {cfg.billing.planName}
                     </p>
-                    <p className="text-[10.5px] text-[#71717a]">
+                    <p className="text-[10.5px] text-[color:var(--do-text-subtle)]">
                       {cfg.billing.cardBrand} ending in {cfg.billing.cardLast4}
                     </p>
                   </div>
-                  <p className="text-[20px] font-semibold text-[#111827] tabular-nums">
+                  <p className="text-[20px] font-semibold text-[color:var(--do-text)] tabular-nums">
                     {cfg.billing.price}
-                    <span className="text-[11px] font-normal text-[#71717a]">
+                    <span className="text-[11px] font-normal text-[color:var(--do-text-subtle)]">
                       {cfg.billing.cycle}
                     </span>
                   </p>
@@ -594,15 +594,15 @@ export function SettingsPageView() {
                   {cfg.billing.usage.map((u) => (
                     <div key={u.label}>
                       <div className="flex justify-between text-[10.5px]">
-                        <span className="text-[#52525b]">{u.label}</span>
-                        <span className="font-semibold text-[#111827] tabular-nums">
+                        <span className="text-[color:var(--do-text-muted)]">{u.label}</span>
+                        <span className="font-semibold text-[color:var(--do-text)] tabular-nums">
                           {u.used}
                         </span>
                       </div>
-                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#f4f4f5]">
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--do-muted)]">
                         <div
                           style={{ width: `${u.pct}%` }}
-                          className="h-full rounded-full bg-[#18181b]"
+                          className="h-full rounded-full bg-[var(--do-primary)]"
                         />
                       </div>
                     </div>
@@ -612,34 +612,34 @@ export function SettingsPageView() {
             </section>
 
             {/* Billing History */}
-            <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-6">
-              <p className="text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
+            <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-6">
+              <p className="text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
                 BILLING HISTORY
               </p>
-              <div className="mt-3 divide-y divide-[#f4f4f5]">
+              <div className="mt-3 divide-y divide-[color:var(--do-border-subtle)]">
                 {cfg.billing.invoices.map((inv) => (
                   <div
                     key={inv.id}
                     className="flex items-center justify-between py-2.5 text-[11.5px]"
                   >
                     <div>
-                      <p className="font-medium text-[#111827] tabular-nums">
+                      <p className="font-medium text-[color:var(--do-text)] tabular-nums">
                         {inv.id}
                       </p>
-                      <p className="text-[10px] text-[#9ca3af]">{inv.date}</p>
+                      <p className="text-[10px] text-[color:var(--do-text-faint)]">{inv.date}</p>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <span className="font-semibold text-[#111827] tabular-nums">
+                      <span className="font-semibold text-[color:var(--do-text)] tabular-nums">
                         {inv.amount}
                       </span>
-                      <span className="rounded-full bg-[#e9f9ef] px-2 py-0.5 text-[9.5px] font-semibold text-[#16a34a]">
+                      <span className="rounded-full bg-[var(--do-green-bg)] px-2 py-0.5 text-[9.5px] font-semibold text-[color:var(--do-green-text)]">
                         {inv.status}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleDownloadBillingReceipt(inv)}
                         aria-label={`Download ${inv.id}`}
-                        className="rounded-md border border-[#e4e4e7] p-1.5 text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                        className="rounded-md border border-[color:var(--do-border-strong)] p-1.5 text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                       >
                         <Download className="size-3" />
                       </button>
@@ -661,16 +661,16 @@ export function SettingsPageView() {
             className="grid grid-cols-1 gap-3.5 @3xl:grid-cols-12"
           >
             {/* API Keys */}
-            <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7">
+            <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-7">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                  <Key className="size-3.5 text-[#71717a]" />
+                <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                  <Key className="size-3.5 text-[color:var(--do-text-subtle)]" />
                   <span>API KEYS</span>
                 </span>
                 <button
                   type="button"
                   onClick={handleCreateApiKey}
-                  className="inline-flex h-7 items-center gap-1 rounded-md bg-[#18181b] px-2.5 text-[10.5px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                  className="inline-flex h-7 items-center gap-1 rounded-md bg-[var(--do-primary)] px-2.5 text-[10.5px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                 >
                   <Plus className="size-3" />
                   <span>Create Key</span>
@@ -684,13 +684,13 @@ export function SettingsPageView() {
                   return (
                     <div
                       key={k.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ececef] bg-[#fafafa] p-2.5"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-2.5"
                     >
                       <div className="min-w-0">
-                        <p className="text-[11.5px] font-semibold text-[#111827]">
+                        <p className="text-[11.5px] font-semibold text-[color:var(--do-text)]">
                           {k.name}
                         </p>
-                        <p className="mt-0.5 font-mono text-[10px] text-[#71717a]">
+                        <p className="mt-0.5 font-mono text-[10px] text-[color:var(--do-text-subtle)]">
                           {isShown ? k.token : masked} · {k.created}
                         </p>
                       </div>
@@ -700,7 +700,7 @@ export function SettingsPageView() {
                           onClick={() =>
                             setRevealedKeys((p) => ({ ...p, [k.id]: !p[k.id] }))
                           }
-                          className="rounded-md border border-[#e4e4e7] bg-white p-1.5 text-[#52525b] hover:text-[#111827] cursor-pointer"
+                          className="rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1.5 text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)] cursor-pointer"
                           aria-label="Toggle key visibility"
                         >
                           {isShown ? (
@@ -712,11 +712,11 @@ export function SettingsPageView() {
                         <button
                           type="button"
                           onClick={() => handleCopyToken(k.id, k.token)}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10px] font-medium text-[#111827] hover:bg-[#f4f4f5] cursor-pointer"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10px] font-medium text-[color:var(--do-text)] hover:bg-[var(--do-muted)] cursor-pointer"
                         >
                           {copiedKeyId === k.id ? (
                             <>
-                              <Check className="size-3 text-[#16a34a]" />
+                              <Check className="size-3 text-[color:var(--do-green-text)]" />
                               <span>Copied</span>
                             </>
                           ) : (
@@ -734,21 +734,21 @@ export function SettingsPageView() {
             </section>
 
             {/* Connected Integrations */}
-            <section className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5">
-              <p className="text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
+            <section className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)] @3xl:col-span-5">
+              <p className="text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
                 CONNECTED APPS
               </p>
-              <div className="mt-3 divide-y divide-[#f4f4f5]">
+              <div className="mt-3 divide-y divide-[color:var(--do-border-subtle)]">
                 {integrations.map((app) => (
                   <div
                     key={app.id}
                     className="flex items-center justify-between py-2.5 first:pt-1 last:pb-0"
                   >
                     <div>
-                      <p className="text-[11.5px] font-medium text-[#111827]">
+                      <p className="text-[11.5px] font-medium text-[color:var(--do-text)]">
                         {app.name}
                       </p>
-                      <p className="text-[10px] text-[#9ca3af]">
+                      <p className="text-[10px] text-[color:var(--do-text-faint)]">
                         {app.category}
                       </p>
                     </div>
@@ -767,12 +767,12 @@ export function SettingsPageView() {
                       }
                       className={cn(
                         "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors cursor-pointer",
-                        app.connected ? "bg-[#18181b]" : "bg-[#e4e4e7]",
+                        app.connected ? "bg-[var(--do-primary)]" : "bg-[var(--do-border-strong)]",
                       )}
                     >
                       <span
                         className={cn(
-                          "inline-block size-3.5 rounded-full bg-white transition-transform",
+                          "inline-block size-3.5 rounded-full bg-[var(--do-card)] transition-transform",
                           app.connected ? "translate-x-4.5" : "translate-x-1",
                         )}
                       />
