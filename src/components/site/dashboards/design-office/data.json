@@ -1356,5 +1356,180 @@
         "permissions": ["Export Reports"]
       }
     ]
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "subtitle": "Manage workspace profile, security, notifications, billing, and API integrations.",
+    "saveLabel": "Save Changes",
+    "savedLabel": "Saved",
+    "tabs": [
+      { "id": "general", "label": "General" },
+      { "id": "security", "label": "Security" },
+      { "id": "notifications", "label": "Notifications" },
+      { "id": "billing", "label": "Billing" },
+      { "id": "api", "label": "API & Integrations" }
+    ],
+    "general": {
+      "workspaceName": "Design Office",
+      "supportEmail": "support@designoffice.io",
+      "website": "https://designoffice.avaraui.com",
+      "timezone": "UTC-05:00 (Eastern Time)",
+      "timezones": [
+        "UTC-05:00 (Eastern Time)",
+        "UTC+00:00 (London)",
+        "UTC+01:00 (Berlin)",
+        "UTC+06:00 (Dhaka)"
+      ],
+      "currency": "USD ($)",
+      "currencies": ["USD ($)", "EUR (€)", "GBP (£)"],
+      "visibility": "Private",
+      "visibilities": ["Private", "Team Only", "Public"]
+    },
+    "security": {
+      "twoFactorEnabled": true,
+      "sessions": [
+        {
+          "id": "ses-1",
+          "device": "MacBook Pro 16\" · Chrome",
+          "location": "New York, US",
+          "lastSeen": "Active now",
+          "current": true
+        },
+        {
+          "id": "ses-2",
+          "device": "iPhone 16 Pro · Safari",
+          "location": "New York, US",
+          "lastSeen": "2 hours ago",
+          "current": false
+        },
+        {
+          "id": "ses-3",
+          "device": "Windows Studio · Edge",
+          "location": "London, UK",
+          "lastSeen": "3 days ago",
+          "current": false
+        }
+      ]
+    },
+    "notifications": [
+      {
+        "id": "nt-orders",
+        "title": "New Order Alerts",
+        "description": "Receive instant notifications when customers place an order.",
+        "enabled": true
+      },
+      {
+        "id": "nt-stock",
+        "title": "Low Stock Warnings",
+        "description": "Get alerted whenever a SKU drops below 10 units.",
+        "enabled": true
+      },
+      {
+        "id": "nt-digest",
+        "title": "Weekly Executive Digest",
+        "description": "Receive a Monday morning summary of revenue and retention.",
+        "enabled": false
+      },
+      {
+        "id": "nt-security",
+        "title": "Security & Login Alerts",
+        "description": "Notify admins when a new device signs into the workspace.",
+        "enabled": true
+      }
+    ],
+    "billing": {
+      "planName": "Pro Workspace",
+      "price": "$49",
+      "cycle": "/month",
+      "nextInvoice": "Jan 01, 2026",
+      "cardBrand": "Visa",
+      "cardLast4": "4242",
+      "usage": [
+        { "label": "Team Seats", "used": "8 / 15", "pct": 53 },
+        { "label": "Cloud Storage", "used": "14.2 / 50 GB", "pct": 28 },
+        { "label": "Monthly API Calls", "used": "68k / 100k", "pct": 68 }
+      ],
+      "invoices": [
+        { "id": "BIL-2025-12", "date": "Dec 01, 2025", "amount": "$49.00", "status": "Paid" },
+        { "id": "BIL-2025-11", "date": "Nov 01, 2025", "amount": "$49.00", "status": "Paid" },
+        { "id": "BIL-2025-10", "date": "Oct 01, 2025", "amount": "$49.00", "status": "Paid" }
+      ]
+    },
+    "apiKeys": [
+      {
+        "id": "key-1",
+        "name": "Production Storefront Key",
+        "token": "do_live_98a4f2c1e7b0449a",
+        "created": "12 Nov 2025"
+      },
+      {
+        "id": "key-2",
+        "name": "Analytics Sync Worker",
+        "token": "do_live_31c7d8a0f5e2198b",
+        "created": "02 Dec 2025"
+      }
+    ],
+    "integrations": [
+      { "id": "int-stripe", "name": "Stripe Billing", "category": "Payments", "connected": true },
+      { "id": "int-slack", "name": "Slack Alerts", "category": "Messaging", "connected": true },
+      { "id": "int-shopify", "name": "Shopify Sync", "category": "Storefront", "connected": false },
+      { "id": "int-linear", "name": "Linear Issues", "category": "Productivity", "connected": true }
+    ]
+  },
+  "helpCenterPage": {
+    "title": "Help Center",
+    "subtitle": "Browse documentation, common answers, or open a priority support ticket.",
+    "topics": [
+      {
+        "id": "top-start",
+        "title": "Getting Started",
+        "description": "Workspace setup, roles, and inviting your first team members.",
+        "articles": 14,
+        "icon": "book"
+      },
+      {
+        "id": "top-orders",
+        "title": "Orders & Invoices",
+        "description": "Managing fulfillment, refunds, tax rules, and PDF receipts.",
+        "articles": 9,
+        "icon": "file"
+      },
+      {
+        "id": "top-billing",
+        "title": "Billing & Plans",
+        "description": "Seat pricing, invoices, payment methods, and Pro upgrades.",
+        "articles": 7,
+        "icon": "card"
+      },
+      {
+        "id": "top-api",
+        "title": "API & Webhooks",
+        "description": "Authentication keys, rate limits, and real-time event payloads.",
+        "articles": 11,
+        "icon": "code"
+      }
+    ],
+    "faqs": [
+      {
+        "id": "faq-1",
+        "question": "How do I export monthly sales and channel reports?",
+        "answer": "Open the Reports tab from the sidebar or click Export in the top bar. You can download CSV, JSON, or TXT summaries anytime or schedule weekly automated jobs."
+      },
+      {
+        "id": "faq-2",
+        "question": "Can I customize permissions for individual team members?",
+        "answer": "Yes. Go to Team Members, click Permissions on any member row, and toggle Manage Billing, Edit Products, Export Reports, or Invite Users."
+      },
+      {
+        "id": "faq-3",
+        "question": "How does low-stock alerting work for products?",
+        "answer": "Any SKU with 10 or fewer units automatically switches to Low Stock status. You can enable instant Low Stock Warnings under Settings → Notifications."
+      },
+      {
+        "id": "faq-4",
+        "question": "How do I rotate my production API key safely?",
+        "answer": "Navigate to Settings → API & Integrations, create a new key, update your storefront environment variables, and revoke the old key."
+      }
+    ]
   }
 }
