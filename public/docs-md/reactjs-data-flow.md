@@ -25,7 +25,7 @@ npx shadcn@latest add @avara-ui/data-flow
 
 ## Sources, core, outputs
 
-Three columns on desktop with curves drawn between them; below that the columns stack. Reload the preview to watch the reveal again.
+Three columns on desktop with soft glowing curves between them; below that the columns stack. Reload the preview to watch the reveal again.
 
 - `Source` is a group of platforms: a `title`, a `count` pill and `items` of `{ label, icon }` shown as chips.
 - `Core` is the node in the middle. Every source line ends here and every output line starts here.
@@ -33,7 +33,6 @@ Three columns on desktop with curves drawn between them; below that the columns 
 - List phrases from the intro in `highlights` and they are selected iOS-style, each phrase matched once, in order.
 
 ```tsx
-import { ArrowUpRight, Download, Handshake, TrendingUp } from "lucide-react";
 import Button from "@/components/custom/blocks/Button";
 import { DataFlow } from "@/components/custom/blocks/DataFlowBlock";
 import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
@@ -47,6 +46,12 @@ import {
   UpworkIcon,
   YCombinatorIcon,
 } from "@/components/custom/blocks/Icons";
+import {
+  ArrowUpRightIcon,
+  DownloadIcon,
+  HandshakeIcon,
+  TrendingUpIcon,
+} from "@/components/custom/ui/animated-icons";
 
 // The store marks sit white on black tiles, as store badges do; two platforms
 // have no public mark and get a tinted tile with a glyph instead.
@@ -82,8 +87,8 @@ const SOURCES = [
     count: "4 sources",
     items: [
       { label: "Stripe", icon: <StripeIcon size={20} /> },
-      { label: "TrustMRR", icon: <Tile bg="#2563eb"><TrendingUp size={12} strokeWidth={2.5} /></Tile> },
-      { label: "Acquire.com", icon: <Tile bg="#1d4ed8"><Handshake size={12} strokeWidth={2.5} /></Tile> },
+      { label: "TrustMRR", icon: <Tile bg="#2563eb"><TrendingUpIcon className="size-3" /></Tile> },
+      { label: "Acquire.com", icon: <Tile bg="#1d4ed8"><HandshakeIcon className="size-3" /></Tile> },
       { label: "Y Combinator", icon: <YCombinatorIcon size={20} /> },
     ],
   },
@@ -97,7 +102,6 @@ export default function Intelligence() {
       heading="Turning Signals into Ideas"
       intro="We monitor 10 sources, comb through a mountain of complaints, reviews and revenue data, and surface startup ideas people already want."
       highlights={["10 sources", "a mountain of complaints", "startup ideas people already want"]}
-      className="max-w-6xl overflow-hidden rounded-[28px] border border-border"
     >
       {SOURCES.map((s) => (
         <DataFlow.Source key={s.title} title={s.title} count={s.count} items={s.items} />
@@ -111,14 +115,14 @@ export default function Intelligence() {
           <DataFlow.Tag>Saturation: High</DataFlow.Tag>
           <DataFlow.Tag>Theme: AI Reporting</DataFlow.Tag>
         </div>
-        <Button variant="default" size="sm" iconLeft={<Download size={11} />} className="h-7 rounded-md px-2.5 text-[10.5px] shadow-none">
+        <Button variant="default" size="sm" iconLeft={<DownloadIcon className="size-3" />} className="h-8 rounded-full px-3 text-[11px] shadow-none">
           Download CSV
         </Button>
       </DataFlow.Output>
 
       <DataFlow.Output title="Top User Frustrations" badge="200K+ logged">
         <DataFlow.Row>
-          HR software won&rsquo;t connect cleanly
+          HR software won’t connect cleanly
           <DataFlow.Pill>Need: 8.0</DataFlow.Pill>
         </DataFlow.Row>
         <DataFlow.Row>
@@ -128,13 +132,13 @@ export default function Intelligence() {
       </DataFlow.Output>
 
       <DataFlow.Output title="Ranked Startup Ideas" badge="15,000+ rated">
-        <DataFlow.Row className="border border-emerald-500/25 bg-emerald-50 text-[11px] leading-snug text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
+        <DataFlow.Row className="bg-emerald-50 text-[11px] leading-snug text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200">
           <span>
             <strong className="font-semibold">Idea:</strong> Do-it-yourself reporting tool for agencies, with buyers already waiting
           </span>
         </DataFlow.Row>
         <div className="flex justify-end">
-          <Button variant="default" size="sm" iconRight={<ArrowUpRight size={11} />} className="h-7 rounded-md px-2.5 text-[10.5px] shadow-none">
+          <Button variant="default" size="sm" iconRight={<ArrowUpRightIcon className="size-3" />} className="h-8 rounded-full px-3 text-[11px] shadow-none">
             Build this
           </Button>
         </div>
@@ -144,8 +148,8 @@ export default function Intelligence() {
         <DataFlow.Row className="flex-col items-stretch gap-1.5">
           <span className="flex items-center justify-between">
             <StarRating rating={2} size={10} showText={false} activeColor="text-primary" inactiveColor="text-foreground/15" className="gap-0" role="img" aria-label="2 out of 5" />
-            <a href="#" className="inline-flex items-center gap-0.5 text-[10px] font-medium text-foreground/60 hover:text-foreground">
-              Open on G2 <ArrowUpRight size={10} />
+            <a href="#" className="inline-flex items-center gap-0.5 text-[10px] font-medium text-foreground/60 transition-colors duration-500 hover:text-foreground">
+              Open on G2 <ArrowUpRightIcon className="size-2.5" />
             </a>
           </span>
           <span className="text-[11px] italic text-foreground/70">
@@ -162,7 +166,7 @@ export default function Intelligence() {
 
 **What it is.** `DataFlow` shows where data comes from and what comes out: source cards on the left feed one core node in the middle, which fans out to result cards on the right. Every card is a named part (`Source`, `Core`, `Output`), so the content is yours, and any number of sources and outputs works.
 
-**How it is built.** It is built on [Flowchart](https://avaraui.com/docs/reactjs/flowchart) and [Apple Select](https://avaraui.com/docs/reactjs/apple-select), which install with it, and uses no animation library. One timeline plays when the section first appears (sources, lines, core, lines, outputs); afterwards only a dash travels along each line, and it holds still under `prefers-reduced-motion`.
+**How it is built.** It is built on [Flowchart](https://avaraui.com/docs/reactjs/flowchart) and [Apple Select](https://avaraui.com/docs/reactjs/apple-select), which install with it, and uses no animation library. One timeline plays when the section first appears: every part blurs in, top to bottom, left to right (heading, sources, lines, core, lines, outputs). Afterwards only a soft glow travels along each line. Chips and rows share one hover highlight that slides between them, and it all holds still under `prefers-reduced-motion`.
 
 **When to use it.** Use it for an integrations, "how it works" or AI pipeline section on a landing page, where the point is the flow from inputs to results.
 
@@ -181,8 +185,8 @@ export default function Intelligence() {
 **Agent notes**
 
 - Import `{ DataFlow }` and its parts from `@/components/custom/blocks/DataFlowBlock`. It is one registry item that also installs Flowchart and Apple Select.
-- Put `Source`, `Core` and `Output` as children. `heading` is required; `intro` plus `highlights` picks out phrases in it; `accent` pins the dash colour.
-- Below `lg` the columns stack and the curves are replaced by short dashed spines.
+- Put `Source`, `Core` and `Output` as children. `heading` is required; `intro` plus `highlights` picks out phrases in it; `accent` pins the glow colour.
+- Below `lg` the columns stack and the curves are replaced by short spines with a drifting dot.
 
 ## Props Reference
 
@@ -194,7 +198,7 @@ export default function Intelligence() {
 | `eyebrow` | `ReactNode` | — | Small tracked line above the headline. |
 | `intro` | `string` | — | Paragraph under the headline, rendered by `AppleSelect`. |
 | `highlights` | `string[]` | `[]` | Phrases from `intro` to select, each matched once in order of appearance. |
-| `accent` | `string` | theme primary | Colour of the moving dash and of any `bg-primary` inside the cards. |
+| `accent` | `string` | theme primary | Colour of the travelling glow and of any `bg-primary` inside the cards. |
 | `reveal` | `"in-view" \| "immediate"` | `"in-view"` | When the sequence plays. |
 | `children` | `ReactNode` | — | Any number of `Source` and `Output` parts and one `Core`, in any order. |
 
@@ -223,7 +227,7 @@ export default function Intelligence() {
 
 ### DataFlow.Pill, DataFlow.Tag, DataFlow.Row
 
-Plain styled elements that take `className` and children: a solid black pill, a hairline chip, and a quiet grey row with its contents spaced apart. Use them inside `Output` so the cards share one vocabulary.
+Plain styled elements that take `className` and children: a soft tinted pill, a grey chip, and a quiet grey row with its contents spaced apart. Rows join the card's sliding hover highlight. Use them inside `Output` so the cards share one vocabulary.
 
 ## Works with other components
 
@@ -233,9 +237,9 @@ Plain styled elements that take `className` and children: a solid black pill, a 
 
 ## How the lines are drawn
 
-The section measures its cards after layout and lays a cubic curve from each source's right edge to the core's left edge, and from the core's right edge to each output's left edge. A `ResizeObserver` re-measures whenever the board changes size, so the lines follow the layout instead of being drawn for one width. Below `lg` the columns stack and the curves would have to cross the cards, so they are hidden and short dashed spines mark the flow instead.
+The section measures its cards after layout and lays a cubic curve from each source's right edge to the core's left edge, and from the core's right edge to each output's left edge. A `ResizeObserver` re-measures whenever the board changes size, so the lines follow the layout instead of being drawn for one width. Below `lg` the columns stack and the curves would have to cross the cards, so they are hidden and short spines with a drifting dot mark the flow instead.
 
-Each curve is a `FlowConnection` from [Flowchart](https://avaraui.com/docs/reactjs/flowchart), in the fluid layout this section added to it: `dashed` gives the resting line its pattern, `flowDash` sets the moving dash, `glow={false}` keeps it flat, and the draw-in on mount is the same one the fixed canvas uses. The moving dash follows the theme's primary colour; pass `accent` to pin it.
+Each curve is a `FlowConnection` from [Flowchart](https://avaraui.com/docs/reactjs/flowchart), in the fluid layout this section added to it: a hairline that draws itself in on mount, a blurred halo under it, and a short bright dash (`flowDash`) travelling along it. The glow follows the theme's primary colour; pass `accent` to pin it.
 
 ```tsx
 <DataFlow accent="#f26522" heading="Turning Signals into Ideas">
@@ -249,11 +253,11 @@ Any number, in any order. Output cards take whatever you put inside, and the con
 
 ## What happens on a phone?
 
-Below the `lg` breakpoint the columns stack and the curves would have to cross the cards, so they are hidden and short dashed spines mark the flow instead.
+Below the `lg` breakpoint the columns stack and the curves would have to cross the cards, so they are hidden and short spines with a drifting dot mark the flow instead.
 
-## How do I stop the moving dash?
+## How do I stop the moving glow?
 
-It stops by itself under `prefers-reduced-motion`. To keep the lines flat otherwise, the connectors accept `glow={false}`; pass `accent` to pin the colour.
+It stops by itself under `prefers-reduced-motion`, and the lines and cards show at once. Pass `accent` to pin its colour instead of following `--primary`.
 
 ## Can I use it without Next.js?
 

@@ -31,14 +31,13 @@ import {
 } from "@/lib/animate";
 import { SocialLinks, type SocialLink } from "./SocialLinksBlock";
 import CustomButton from "./Button";
+import { FOOTER_TRAY, FOOTER_WELL, FooterLinkList } from "@/components/custom/ui/footer-kit";
 
 /** Constant year to prevent Next.js "unstable value new Date() in a Client Component" warnings */
 const CURRENT_YEAR = 2026;
 
 export type FooterVariant =
   | "simple-centered"
-  | "glass-dock"
-  | "neon-glow-pulse"
   | "quantum-particle-beam"
   | "snapshot"
   | "modern-stack"
@@ -243,18 +242,6 @@ const DEFAULT_FOOTER_SECTIONS: FooterLinkSection[] = [
  */
 const DEFAULT_SECTIONS_BY_VARIANT: Record<FooterVariant, FooterLinkSection[]> = {
   "simple-centered": DEFAULT_FOOTER_SECTIONS,
-  "glass-dock": [
-  { title: "UI Library", links: [{ label: "Globe 3D", href: "#" }, { label: "Hero Showcase", href: "#" }, { label: "Marquee", href: "#" }, { label: "Scroll Stack", href: "#" }] },
-  { title: "Documentation", links: [{ label: "Quickstart", href: "#" }, { label: "Installation", href: "#" }, { label: "Tailwind Setup", href: "#" }, { label: "Changelog", href: "#" }] },
-  { title: "Community", links: [{ label: "GitHub Repo", href: "#" }, { label: "Discord Chat", href: "#" }, { label: "Twitter News", href: "#" }, { label: "YouTube", href: "#" }] },
-  { title: "Company", links: [{ label: "About Team", href: "#" }, { label: "Careers", href: "#" }, { label: "Privacy Policy", href: "#" }, { label: "Security", href: "#" }] },
-  ],
-  "neon-glow-pulse": [
-  { title: "Cyber Blocks", links: [{ label: "3D Animated Globe", href: "#" }, { label: "Hero Showcase", href: "#" }, { label: "Infinite Marquee", href: "#" }, { label: "Scroll Stack", href: "#" }] },
-  { title: "Documentation", links: [{ label: "Quickstart Guide", href: "#" }, { label: "Framework Setup", href: "#" }, { label: "Tailwind v4", href: "#" }, { label: "CLI Reference", href: "#" }] },
-  { title: "Community", links: [{ label: "GitHub Repository", href: "#" }, { label: "Discord Server", href: "#" }, { label: "Twitter Feed", href: "#" }, { label: "YouTube Channel", href: "#" }] },
-  { title: "Trust & Legal", links: [{ label: "About Our Team", href: "#" }, { label: "Careers (Hiring)", href: "#" }, { label: "Privacy Policy", href: "#" }, { label: "Security Overview", href: "#" }] },
-  ],
   "quantum-particle-beam": [
   { title: "UI Components", links: [{ label: "Globe 3D", href: "#" }, { label: "Hero Showcase", href: "#" }, { label: "Marquee", href: "#" }, { label: "Scroll Stack", href: "#" }] },
   { title: "Documentation", links: [{ label: "Quickstart", href: "#" }, { label: "Installation", href: "#" }, { label: "Tailwind Setup", href: "#" }, { label: "Changelog", href: "#" }] },
@@ -2581,7 +2568,7 @@ function BrandLogo({ logo, brandName }: Pick<FooterProps, "logo" | "brandName">)
         >
           UI
         </span>
-        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 leading-none">
+        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary leading-none">
           v1.0
         </span>
       </span>
@@ -4190,173 +4177,113 @@ export function Footer({
     );
   }
 
-  return (
-    <footer
-      style={dynamicAccent}
+  const look = QUIET_LOOKS[variant as QuietVariant] ?? QUIET_LOOKS["simple-centered"];
+  const bar = (
+    <div
       className={cn(
-        "w-full bg-background text-foreground transition-all overflow-hidden",
-        variant !== "neon-glow-pulse" && "border-t border-border/80",
-        className
+        "flex flex-col items-center justify-between gap-3 rounded-[1.25rem] px-5 py-3.5 text-xs text-muted-foreground sm:flex-row sm:rounded-full",
+        FOOTER_WELL,
       )}
     >
-      {/* 1. SIMPLE CENTERED */}
-      {variant === "simple-centered" && (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 flex flex-col items-center justify-center text-center gap-8 sm:gap-10">
+      <span>{copyright}</span>
+      <span>{look.note}</span>
+    </div>
+  );
+  const columns = (
+    <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+      {linkSections.map((col) => (
+        <nav key={col.title} aria-label={col.title}>
+          <p className="mb-2 text-xs font-medium text-foreground">{col.title}</p>
+          <FooterLinkList links={col.links} />
+        </nav>
+      ))}
+    </div>
+  );
+
+  return (
+    <footer style={dynamicAccent} className={cn("w-full p-2 text-foreground sm:p-3", className)}>
+      {variant === "simple-centered" ? (
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-4 py-14 text-center sm:py-20">
           <BrandLogo logo={logo} brandName={brandName} />
-          
-          <div className="max-w-xl space-y-3 px-2">
-            <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">Build faster with modern component building blocks</h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{tagline}</p>
+          <div className="max-w-xl space-y-2">
+            <h3 className="text-xl font-semibold tracking-tight">Build faster with modern component building blocks</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">{tagline}</p>
           </div>
-
-          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-muted/40 border border-border max-w-2xl w-full">
-            {linkSections
-              .flatMap((section) => section.links)
-              .map((link, idx) => (
-                <a
-                  key={idx}
-                  href={link.href}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 transition-all flex items-center gap-1.5 group"
-                >
-                  <ChevronRight className="size-3 text-primary/60 group-hover:text-primary group-hover:translate-x-0.5 transition-transform" />
-                  <span>{link.label}</span>
-                </a>
-              ))}
-          </div>
-
-          <div className="pt-2">
-            <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
-          </div>
-
-          <div className="w-full border-t border-border/60 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left">
-            <div className="flex items-center gap-2">
-              <GlobeIcon className="size-3.5 text-primary" />
-              <span>English (US)</span>
-              <span className="text-border">•</span>
-              <span>USD ($)</span>
-            </div>
-            <span>{copyright}</span>
-            <div className="flex items-center gap-1">
-              <span>Crafted with</span>
-              <Heart className="size-3.5 text-rose-500 fill-rose-500" />
-              <span>for developers.</span>
-            </div>
-          </div>
+          <FooterLinkList
+            links={linkSections.flatMap((section) => section.links)}
+            className="max-w-2xl flex-row flex-wrap justify-center gap-1 rounded-[1.5rem] p-1.5"
+            linkClassName="mx-0 px-3.5"
+          />
+          <SocialLinks links={socialLinks} tone="mono" variant="ghost" className="justify-center" />
+          <div className="w-full">{bar}</div>
         </div>
-      )}
-
-      {/* 2. GLASS DOCK */}
-      {variant === "glass-dock" && (
-        <div className="max-w-6xl mx-auto px-4 py-16 sm:py-24 space-y-10">
-          <div className="p-8 sm:p-12 rounded-3xl bg-card/80 backdrop-blur-2xl border border-border shadow-2xl space-y-8">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      ) : (
+        <div
+          className={cn(
+            "relative mx-auto w-full max-w-6xl overflow-hidden rounded-[1.75rem] ring-1 ring-[#F7F7F6] dark:ring-border/60",
+            FOOTER_TRAY,
+            look.surface,
+          )}
+        >
+          {look.beam ? <FooterBeam /> : null}
+          <div className="relative flex flex-col gap-8 p-6 sm:p-10">
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div className="space-y-2">
                 <BrandLogo logo={logo} brandName={brandName} />
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-md">{tagline}</p>
+                <p className="max-w-md text-sm text-muted-foreground">{tagline}</p>
               </div>
-              <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
+              <SocialLinks links={socialLinks} tone="mono" variant="ghost" />
             </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-border/80 text-xs sm:text-sm">
-              {linkSections.map((col, idx) => (
-                <div key={idx} className="space-y-3">
-                  <h4 className="font-semibold text-xs uppercase tracking-wider text-foreground">{col.title}</h4>
-                  <ul className="space-y-2 text-xs text-muted-foreground">
-                    {col.links.map((link, lIdx) => (
-                      <li key={lIdx}>
-                        <a href={link.href} className="hover:text-primary transition-colors flex items-center gap-1.5 group">
-                          <Layers className="size-3 text-primary/70 group-hover:scale-110 transition-transform shrink-0" />
-                          <span>{link.label}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left">
-            <span>{copyright}</span>
-            <span>Crafted for high-end modern interfaces.</span>
-          </div>
-        </div>
-      )}
-
-      {/* 3. NEON GLOW PULSE (Supports both Day Mode & Night Mode Theme Adaptively) */}
-      {variant === "neon-glow-pulse" && (
-        <div className="w-full bg-primary/5 text-foreground p-8 sm:p-12 lg:p-16 transition-colors">
-          <div className="max-w-7xl mx-auto p-8 sm:p-12 rounded-3xl bg-card/90 border border-primary/40 shadow-[0_0_40px_color-mix(in_oklab,var(--primary)_15%,transparent)] dark:shadow-[0_0_50px_color-mix(in_oklab,var(--primary)_20%,transparent)] space-y-10">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-primary/20">
-              <BrandLogo logo={logo} brandName={brandName} />
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/30 text-xs font-mono animate-pulse">
-                <Cpu className="size-4" /> NEON MATRIX ONLINE (60 FPS)
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 text-xs sm:text-sm">
-              {linkSections.map((col, idx) => (
-                <div key={idx} className="space-y-3">
-                  <h4 className="font-semibold text-primary uppercase tracking-wider text-xs">{col.title}</h4>
-                  <ul className="space-y-2 text-xs text-muted-foreground">
-                    {col.links.map((link, lIdx) => (
-                      <li key={lIdx}>
-                        <a href={link.href} className="hover:text-primary transition-colors flex items-center gap-1.5 group">
-                          <Zap className="size-3 text-primary group-hover:scale-125 transition-transform shrink-0" />
-                          <span>{link.label}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="border-t border-primary/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left">
-              <span>{copyright}</span>
-              <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 4. QUANTUM PARTICLE BEAM */}
-      {variant === "quantum-particle-beam" && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-12">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-primary/10 via-background to-primary/5 border border-primary/30 shadow-xl space-y-8">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="space-y-2">
-                <BrandLogo logo={logo} brandName={brandName} />
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-md">{tagline}</p>
-              </div>
-              <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pt-6 border-t border-primary/20 text-xs sm:text-sm">
-              {linkSections.map((col, idx) => (
-                <div key={idx} className="space-y-3">
-                  <h4 className="font-semibold text-xs uppercase tracking-wider text-foreground">{col.title}</h4>
-                  <ul className="space-y-2 text-xs text-muted-foreground">
-                    {col.links.map((link, lIdx) => (
-                      <li key={lIdx}>
-                        <a href={link.href} className="hover:text-primary transition-colors flex items-center gap-1.5 group">
-                          <Sparkles className="size-3 text-primary/70 group-hover:scale-110 transition-transform shrink-0" />
-                          <span>{link.label}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left">
-            <span>{copyright}</span>
-            <span>Built for modern web applications.</span>
+            {columns}
+            {bar}
           </div>
         </div>
       )}
     </footer>
+  );
+}
+
+type QuietVariant = "simple-centered" | "quantum-particle-beam";
+
+/** The skin and note of the two quiet footers. Same tree, different surface. */
+const QUIET_LOOKS: Record<QuietVariant, { surface: string; note: string; beam?: boolean }> = {
+  "simple-centered": { surface: "bg-card", note: "English (US) · USD" },
+  "quantum-particle-beam": { surface: "bg-card", note: "Built for modern web applications.", beam: true },
+};
+
+/** A soft beam of the theme colour that sweeps along the top edge. It stops off screen and under reduced motion. */
+function FooterBeam() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const beamRef = useRef<HTMLSpanElement>(null);
+  const animationRef = useRef<Animation | null>(null);
+  const visible = useInView(wrapRef);
+
+  useEffect(() => {
+    const beam = beamRef.current;
+    if (!beam || prefersReducedMotion() || typeof beam.animate !== "function") return;
+    const animation = beam.animate(
+      [{ transform: "translateX(-100%)" }, { transform: "translateX(400%)" }],
+      { duration: 5200, iterations: Infinity, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    animation.pause();
+    animationRef.current = animation;
+    return () => {
+      animation.cancel();
+      animationRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (visible) animationRef.current?.play();
+    else animationRef.current?.pause();
+  }, [visible]);
+
+  return (
+    <div ref={wrapRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px overflow-hidden">
+      <span
+        ref={beamRef}
+        className="block h-px w-1/4 bg-primary/70 blur-[1px] [box-shadow:0_0_24px_6px_color-mix(in_oklab,var(--primary)_35%,transparent)]"
+      />
+    </div>
   );
 }
