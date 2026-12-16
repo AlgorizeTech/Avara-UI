@@ -124,7 +124,7 @@ export function MarvellaHero({
       </Reveal>
 
       <Reveal from="right" step={5} className="absolute bottom-6 right-6 hidden text-right @3xl:bottom-10 @3xl:right-10 @3xl:block">
-        <div className="text-[11px] uppercase tracking-[0.2em] text-neutral-500">// {category}</div>
+        <div className="text-[11px] uppercase tracking-[0.2em] text-neutral-500">{"//"} {category}</div>
         <div className="mt-3 text-4xl font-semibold tracking-tight">{stat.value}</div>
         <div className="text-[11px] uppercase tracking-[0.16em] text-neutral-500">{stat.label}</div>
       </Reveal>

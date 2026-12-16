@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * Hero: 18 variants. 13 separate registry items, then 5 looks of the shared
+ * Hero: 16 variants. 11 separate registry items, then 5 looks of the shared
  * `hero` item (HeroBlock). Decided in AGENT-WORKFLOW-PLAN.md, Phase 0 item 3.
  *
  * Claims here come from src/app/docs/[framework]/hero/page.mdx and the
@@ -10,10 +10,10 @@ import type { PageVariants } from "./types";
 export const hero: PageVariants = {
   slug: "hero",
   intro:
-    "The first screen of a landing page. Eighteen designs, from photo-led travel and lookbook heroes to SaaS bentos, app launches and studio pages; each is a different layout, not a restyle.",
-  // A hero in the registry that is not on the hero page and not one of the 18.
+    "The first screen of a landing page. Sixteen designs, from photo-led travel and lookbook heroes to SaaS bentos, app launches and studio pages; each is a different layout, not a restyle.",
+  // Heroes in the registry that the picker has no room for (it holds 16) or that are not on the hero page.
   // A search for "hero" finds it, so it carries the ask-first notice too.
-  relatedItems: ["homepage-hero"],
+  relatedItems: ["homepage-hero", "marvella-hero", "solar-snapshot-hero"],
   whenNot: [
     {
       use: "CTA Section",
@@ -34,7 +34,7 @@ export const hero: PageVariants = {
     "Honeycomb Hero tints the whole section with each photograph's `tone`, so give every photograph a deep tone.",
   ],
   variants: [
-    // --- Thirteen separate registry items --------------------------------------
+    // --- Eleven separate registry items --------------------------------------
     {
       id: "honeycomb",
       group: "Photo-led",
@@ -56,7 +56,7 @@ export const hero: PageVariants = {
     },
     {
       id: "carousel",
-      group: "Photo-led",
+      group: "Photo motion",
       label: "Hero carousel",
       summary:
         "Full-bleed photo hero with a queue of cards and a glass panel; the front card is the slide on screen.",
@@ -149,25 +149,6 @@ export const hero: PageVariants = {
       demo: "hero-bento-cascade",
       example: "Bento Cascade Infinite Motion Hero",
     },
-    {
-      id: "solar-snapshot",
-      group: "Product and text",
-      label: "Solar snapshot hero",
-      summary:
-        "Light, playful hero: a sun orb that follows the pointer, curtain-style buttons and a click-to-capture Polaroid stack.",
-      bestFor: [
-        "creative, consumer and community products that want a playful, interactive first screen",
-        "pages that can show a team or customers as an avatar group",
-      ],
-      avoidIf: [
-        "most visitors are on touch devices and the pointer effect would be lost",
-        "you want a static, quiet hero",
-      ],
-      traits: ["pointer-tracking", "interactive", "avatar group", "polaroid capture"],
-      item: "solar-snapshot-hero",
-      demo: "hero-solar-snapshot",
-      example: "Solar Snapshot Sun-Cursor Hero",
-    },
 
     // --- Five looks of the shared `hero` item (HeroBlock) ------------------
     {
@@ -175,7 +156,7 @@ export const hero: PageVariants = {
       group: "Product and text",
       label: "Veloce hero",
       summary:
-        "Loud upper-case headline with icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards.",
+        "Loud upper-case headline with icon chips, two actions and a three-column bento of guide, portrait and proof cards.",
       bestFor: [
         "SaaS, growth and marketing products",
         "pages that want a product-style bento under the pitch",
@@ -194,7 +175,7 @@ export const hero: PageVariants = {
       group: "Photo-led",
       label: "Orbique hero",
       summary:
-        "Near-black studio hero: an atmospheric photograph fading into the page, a proof row with faces, a large headline and two preview cards.",
+        "Near-black studio hero: a photograph fading into the page, an avatar proof row, a large headline and two preview cards.",
       bestFor: [
         "design, branding and product studios",
         "dark, premium first screens",
@@ -232,7 +213,7 @@ export const hero: PageVariants = {
       group: "Product and text",
       label: "Artora hero",
       summary:
-        "Monochrome agency hero on a Swiss grid: a studio card, a huge tight headline, an editorial statement and a three-card strip with crosshairs.",
+        "Monochrome agency hero on a Swiss grid: a studio card, a huge tight headline and a three-card strip with crosshairs.",
       bestFor: [
         "agencies and studios that want an editorial, typographic look",
         "brands with strong greyscale or print imagery",
@@ -251,7 +232,7 @@ export const hero: PageVariants = {
       group: "Industry looks",
       label: "Wordmark hero",
       summary:
-        "Interiors hero on a warm dark ground: a giant wordmark, a portrait card that lifts on hover, a link stack and a vivid accent tile.",
+        "Interiors hero on a warm dark ground: a giant wordmark, a portrait card that lifts on hover and a vivid accent tile.",
       bestFor: [
         "interiors, furniture and lifestyle brands",
         "a brand name short enough to set huge",
@@ -264,25 +245,6 @@ export const hero: PageVariants = {
       item: "wordmark-hero",
       demo: "wordmark-hero",
       example: "Wordmark Hero: calm interiors",
-    },
-    {
-      id: "marvella",
-      group: "Photo-led",
-      label: "Marvella hero",
-      summary:
-        "Editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid and a chamfered call to action; several models dissolve into one another.",
-      bestFor: [
-        "fashion and apparel brands",
-        "cut-out model photography",
-      ],
-      avoidIf: [
-        "your photographs are not cut-outs",
-        "you need a text-only hero",
-      ],
-      traits: ["cut-out models", "CSS cross-fade", "editorial", "chamfered action"],
-      item: "marvella-hero",
-      demo: "marvella-hero",
-      example: "Marvella Hero: editorial fashion",
     },
     {
       id: "bounce",

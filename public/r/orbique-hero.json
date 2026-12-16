@@ -3,7 +3,7 @@
   "name": "orbique-hero",
   "title": "Orbique Hero",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Orbique hero. Skip the question if the user already named one. A studio hero on a near-black ground: an atmospheric photograph fading into the page, a proof row with faces, a large headline with a softer second line and two preview cards. Use it for a design or branding studio.",
+  "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Orbique hero. Skip the question if the user already named one. A studio hero on a near-black ground: an atmospheric photograph fading into the page, a proof row with faces, a large headline with a softer second line and two preview cards. Use it for a design or branding studio.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

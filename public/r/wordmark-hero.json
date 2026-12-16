@@ -3,7 +3,7 @@
   "name": "wordmark-hero",
   "title": "Wordmark Hero",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Wordmark hero. Skip the question if the user already named one. An interiors and lifestyle hero on a warm dark ground: a giant wordmark across the foot, a portrait card that overlaps it and lifts on hover, a headline and a stack of links, and a foot with a caption, an accent tile and a pill action.",
+  "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Wordmark hero. Skip the question if the user already named one. An interiors and lifestyle hero on a warm dark ground: a giant wordmark across the foot, a portrait card that overlaps it and lifts on hover, a headline and a stack of links, and a foot with a caption, an accent tile and a pill action.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

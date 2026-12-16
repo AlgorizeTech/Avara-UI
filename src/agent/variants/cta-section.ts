@@ -23,14 +23,26 @@ export const ctaSection: PageVariants = {
     },
   ],
   gotchas: [
-    "All five are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.",
+    "Five looks share the `cta-section` item: install it once and set `variant` from the index. The developer waitlist is the separate `cta-signup` item. The default, if you set none, is `brand-pillars`.",
   ],
   variants: [
+    {
+      id: "developer-waitlist",
+      group: "Sign-up",
+      label: "Developer beta waitlist",
+      summary: "A sign-up section for a developer tool beta, in its own `cta-signup` item with no `variant` prop.",
+      bestFor: ["a beta or waitlist sign-up for a developer product"],
+      avoidIf: ["you want a promotional offer or an app download close"],
+      traits: ["sign-up form", "own item"],
+      item: "cta-signup",
+      demo: "cta-signup",
+      example: "Developer tool beta waitlist",
+    },
     {
       id: "subscribe-folder",
       group: "Sign-up",
       label: "Subscribe folder",
-      summary: "A newsletter card with an email field and a liquid-fill Subscribe button, glass cards and a logo marquee, with the panel stepping down on the left like an upside-down folder tab.",
+      summary: "A newsletter card with an email field, a liquid-fill Subscribe button and a logo marquee, under a folder-tab step.",
       bestFor: ["a newsletter or waitlist close with a row of sponsors or customers beneath it"],
       avoidIf: ["there is nothing to put on the tab and you only need a bare form"],
       traits: ["liquid-fill submit button", "folder-tab step with a concave curve", "blur-in copy"],

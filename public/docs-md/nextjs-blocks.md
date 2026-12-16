@@ -21,7 +21,7 @@ built from Avara UI's own components, so installing one also installs its pieces
 - [Component Wall](https://avaraui.com/docs-md/nextjs-component-wall.md): A landing hero with two endless walls of screenshots and a copyable install line.
 - [Portfolio Showcase](https://avaraui.com/docs-md/nextjs-portfolio-showcase.md): An endless, draggable masonry canvas for portfolios, with a project modal.
 - [Flavour Carousel](https://avaraui.com/docs-md/nextjs-flavour-carousel.md): A product hero where flavour tiles turn a ring around one cup.
-- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero.
+- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero.
 
 **Marketing Sections**
 

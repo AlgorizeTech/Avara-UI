@@ -638,7 +638,7 @@
       "type": "registry:component",
       "title": "Animora Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Animora hero. Skip the question if the user already named one. A creative studio hero in a rounded frame: a full-bleed looping video, a display headline, a line with a connected pill action, a frosted offer badge and a quiet foot with a scroll cue and social links. Use it for a studio or portfolio.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Animora hero. Skip the question if the user already named one. A creative studio hero in a rounded frame: a full-bleed looping video, a display headline, a line with a connected pill action, a frosted offer badge and a quiet foot with a scroll cue and social links. Use it for a studio or portfolio.",
       "categories": [
         "marketing",
         "layout"
@@ -814,7 +814,7 @@
       "type": "registry:component",
       "title": "Artora Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Artora hero. Skip the question if the user already named one. A monochrome agency hero on a Swiss grid: a studio card beside a huge tight-tracked headline, a hairline, an editorial statement and a three-card strip with crosshair corners whose last tile is the call to action.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Artora hero. Skip the question if the user already named one. A monochrome agency hero on a Swiss grid: a studio card beside a huge tight-tracked headline, a hairline, an editorial statement and a three-card strip with crosshair corners whose last tile is the call to action.",
       "categories": [
         "marketing",
         "layout"
@@ -1090,7 +1090,7 @@
       "type": "registry:component",
       "title": "Bento Cascade Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Bento cascade hero. Skip the question if the user already named one. An infinite vertical bento marquee hero section that loops seamlessly on the browser compositor. Staggered multi-column cards, rich media tiles, soft edge fade masks, and responsive motion with zero visible reset jumps.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Bento cascade hero. Skip the question if the user already named one. An infinite vertical bento marquee hero section that loops seamlessly on the browser compositor. Staggered multi-column cards, rich media tiles, soft edge fade masks, and responsive motion with zero visible reset jumps.",
       "categories": [
         "marketing",
         "layout",
@@ -1179,7 +1179,7 @@
       "type": "registry:component",
       "title": "Book Appointment",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 1 book appointment variants: https://avaraui.com/view/book-appointment. This is the Clinic booking page. Skip the question if the user already named one. A practitioner's page that ends in an appointment: a profile card beside a short intake wizard (visit, who it is for, what brings them in) that finishes in a day and time booker. Use it for clinics, salons, consultations.",
+      "description": "A practitioner's page that ends in an appointment: a profile card beside a short intake wizard (visit, who it is for, what brings them in) that finishes in a day and time booker. Use it for clinics, salons, consultations.",
       "categories": [
         "forms",
         "marketing"
@@ -2141,7 +2141,7 @@
       "type": "registry:component",
       "title": "Collage Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Collage hero. Skip the question if the user already named one. A playful hero: a badge whose name turns around a mark, a serif headline with two coloured words, hashtag pills, a five-column photo collage and a footer with a quote, a scroll pill and a watch-video trigger. Use it for a kindergarten, studio, school or any warm, busy place.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Collage hero. Skip the question if the user already named one. A playful hero: a badge whose name turns around a mark, a serif headline with two coloured words, hashtag pills, a five-column photo collage and a footer with a quote, a scroll pill and a watch-video trigger. Use it for a kindergarten, studio, school or any warm, busy place.",
       "categories": [
         "marketing",
         "layout"
@@ -2711,7 +2711,7 @@
       "type": "registry:component",
       "title": "Cta Section",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 cta section variants: https://avaraui.com/view/cta-section. This item holds 5 of them as looks of one component (subscribe-folder, offer-showcase, mobile-app, concentric-portal, brand-pillars). Skip the question if the user already named one. An interconnected Brand Pillars call-to-action component featuring interactive service cards, a synchronized scorecard with animated progress meters, and a highlight popover bar.",
+      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This item holds 5 of them as looks of one component (subscribe-folder, offer-showcase, mobile-app, concentric-portal, brand-pillars). Skip the question if the user already named one. An interconnected Brand Pillars call-to-action component featuring interactive service cards, a synchronized scorecard with animated progress meters, and a highlight popover bar.",
       "categories": [
         "marketing",
         "layout"
@@ -2750,7 +2750,7 @@
       "type": "registry:component",
       "title": "Cta Signup",
       "author": "AlgorizeTech",
-      "description": "A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
+      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Developer beta waitlist. Skip the question if the user already named one. A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
       "categories": [
         "marketing",
         "forms",
@@ -3829,7 +3829,7 @@
       "type": "registry:component",
       "title": "Fashion Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Fashion hero. Skip the question if the user already named one. A fashion hero: a bold headline between a turning video badge and a stack of faces, five staggered columns of looks on flat colour that tilt under the pointer, a call to action on the middle look, and a footer with a quote and the next story. Use it for a clothing store, a lookbook or an editorial landing page.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Fashion hero. Skip the question if the user already named one. A fashion hero: a bold headline between a turning video badge and a stack of faces, five staggered columns of looks on flat colour that tilt under the pointer, a call to action on the middle look, and a footer with a quote and the next story. Use it for a clothing store, a lookbook or an editorial landing page.",
       "categories": [
         "marketing",
         "layout"
@@ -4765,7 +4765,7 @@
       "type": "registry:component",
       "title": "Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This item holds 5 of them as looks of one component (bounce, pet-shop, facility, vortex, orbit). Skip the question if the user already named one. A prop-driven hero section supporting revolving 3D orbit ring, spring word bounce, pet-shop, facility CAD grid and cyclone radar variants.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item holds 5 of them as looks of one component (bounce, pet-shop, facility, vortex, orbit). Skip the question if the user already named one. A prop-driven hero section supporting revolving 3D orbit ring, spring word bounce, pet-shop, facility CAD grid and cyclone radar variants.",
       "categories": [
         "marketing"
       ],
@@ -4792,7 +4792,7 @@
       "type": "registry:component",
       "title": "Hero Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Hero carousel. Skip the question if the user already named one. A full-bleed photo hero with a queue of cards: the front card is the slide on screen, the ones behind it are what comes next. Every five seconds or on a click the queue slides forward, the photograph behind crossfades and the headline and caption follow. A glass panel carries the faces of past guests, an intro and the call to action.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Hero carousel. Skip the question if the user already named one. A full-bleed photo hero with a queue of cards: the front card is the slide on screen, the ones behind it are what comes next. Every five seconds or on a click the queue slides forward, the photograph behind crossfades and the headline and caption follow. A glass panel carries the faces of past guests, an intro and the call to action.",
       "categories": [
         "marketing",
         "layout"
@@ -4882,7 +4882,7 @@
       "type": "registry:component",
       "title": "Homepage Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. A feature-rich hero section with animated word text, interactive CLI copy badge, gradient action buttons, and feature list.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. A feature-rich hero section with animated word text, interactive CLI copy badge, gradient action buttons, and feature list.",
       "categories": [
         "marketing",
         "layout"
@@ -4936,7 +4936,7 @@
       "type": "registry:component",
       "title": "Honeycomb Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero. Skip the question if the user already named one. A travel hero on a dark ground that shifts colour: a light line over a huge white word whose letters turn the theme's primary where they cross the photographs, and a honeycomb of hexagonal photographs with a primary hexagonal call to action set among them. The large hexagon is the slide on screen; its photograph fills the background, tinted with that photograph's own tone, so the whole section changes colour as, every four seconds or on the arrows at the foot, every hexagon moves one step along the ring, endlessly.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero. Skip the question if the user already named one. A travel hero on a dark ground that shifts colour: a light line over a huge white word whose letters turn the theme's primary where they cross the photographs, and a honeycomb of hexagonal photographs with a primary hexagonal call to action set among them. The large hexagon is the slide on screen; its photograph fills the background, tinted with that photograph's own tone, so the whole section changes colour as, every four seconds or on the arrows at the foot, every hexagon moves one step along the ring, endlessly.",
       "categories": [
         "marketing",
         "layout"
@@ -5923,7 +5923,7 @@
       "type": "registry:component",
       "title": "Marvella Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Marvella hero. Skip the question if the user already named one. An editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid, a scroll tag, a chamfered call-to-action card and metadata in both lower corners. With several models they dissolve into one another in a CSS loop.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. An editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid, a scroll tag, a chamfered call-to-action card and metadata in both lower corners. With several models they dissolve into one another in a CSS loop.",
       "categories": [
         "marketing",
         "layout"
@@ -6689,7 +6689,7 @@
       "type": "registry:component",
       "title": "Orbique Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Orbique hero. Skip the question if the user already named one. A studio hero on a near-black ground: an atmospheric photograph fading into the page, a proof row with faces, a large headline with a softer second line and two preview cards. Use it for a design or branding studio.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Orbique hero. Skip the question if the user already named one. A studio hero on a near-black ground: an atmospheric photograph fading into the page, a proof row with faces, a large headline with a softer second line and two preview cards. Use it for a design or branding studio.",
       "categories": [
         "marketing",
         "layout"
@@ -8963,7 +8963,7 @@
       "type": "registry:component",
       "title": "Solar Snapshot Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Solar snapshot hero. Skip the question if the user already named one. A lightweight interactive hero section featuring a pointer-following sun orb, animated action buttons, an avatar stack, and a click-to-capture Polaroid screenshot stack in the bottom-right where each captured frame auto-clears after 10 seconds.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. A lightweight interactive hero section featuring a pointer-following sun orb, animated action buttons, an avatar stack, and a click-to-capture Polaroid screenshot stack in the bottom-right where each captured frame auto-clears after 10 seconds.",
       "categories": [
         "marketing",
         "layout",
@@ -9455,7 +9455,7 @@
       "type": "registry:component",
       "title": "Support Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Support hero. Skip the question if the user already named one. A product hero on a soft grey ground: a headline that rises in word by word, one line and one call to action, then a bento of frosted cards — integrations, two figures that count up, two portraits and a team card with faces scattered over it. Use it as the opening section of a SaaS or AI product site.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Support hero. Skip the question if the user already named one. A product hero on a soft grey ground: a headline that rises in word by word, one line and one call to action, then a bento of frosted cards — integrations, two figures that count up, two portraits and a team card with faces scattered over it. Use it as the opening section of a SaaS or AI product site.",
       "categories": [
         "marketing",
         "layout"
@@ -11789,7 +11789,7 @@
       "type": "registry:component",
       "title": "Veloce Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Veloce hero. Skip the question if the user already named one. A SaaS and marketing hero: a loud upper-case headline with three icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards. Use it for a growth, analytics or agency product.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Veloce hero. Skip the question if the user already named one. A SaaS and marketing hero: a loud upper-case headline with three icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards. Use it for a growth, analytics or agency product.",
       "categories": [
         "marketing",
         "layout"
@@ -12460,7 +12460,7 @@
       "type": "registry:component",
       "title": "Wordmark Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Wordmark hero. Skip the question if the user already named one. An interiors and lifestyle hero on a warm dark ground: a giant wordmark across the foot, a portrait card that overlaps it and lifts on hover, a headline and a stack of links, and a foot with a caption, an accent tile and a pill action.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Wordmark hero. Skip the question if the user already named one. An interiors and lifestyle hero on a warm dark ground: a giant wordmark across the foot, a portrait card that overlaps it and lifts on hover, a headline and a stack of links, and a foot with a caption, an accent tile and a pill action.",
       "categories": [
         "marketing",
         "layout"

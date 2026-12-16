@@ -3,7 +3,7 @@
   "name": "artora-hero",
   "title": "Artora Hero",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Artora hero. Skip the question if the user already named one. A monochrome agency hero on a Swiss grid: a studio card beside a huge tight-tracked headline, a hairline, an editorial statement and a three-card strip with crosshair corners whose last tile is the call to action.",
+  "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Artora hero. Skip the question if the user already named one. A monochrome agency hero on a Swiss grid: a studio card beside a huge tight-tracked headline, a hairline, an editorial statement and a three-card strip with crosshair corners whose last tile is the call to action.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

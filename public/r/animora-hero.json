@@ -3,7 +3,7 @@
   "name": "animora-hero",
   "title": "Animora Hero",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Animora hero. Skip the question if the user already named one. A creative studio hero in a rounded frame: a full-bleed looping video, a display headline, a line with a connected pill action, a frosted offer badge and a quiet foot with a scroll cue and social links. Use it for a studio or portfolio.",
+  "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Animora hero. Skip the question if the user already named one. A creative studio hero in a rounded frame: a full-bleed looping video, a display headline, a line with a connected pill action, a frosted offer badge and a quiet foot with a scroll cue and social links. Use it for a studio or portfolio.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

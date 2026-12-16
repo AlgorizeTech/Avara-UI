@@ -112,26 +112,6 @@ export default function BookAppointmentPage() {
 - On `practitioner`, `rating`, `reviews`, `summary`, `location`, `skills`, `stats` and `status` are optional. `services` is optional too; without it the first step only asks how to meet.
 - There is one look. The page sits on a soft tinted ground and the cards are white; style it through theme tokens.
 
-**Ask before you pick.** This page has 1 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 1 options as live previews: https://avaraui.com/view/book-appointment
-
-**When to use it.** A booking page for a practitioner: a profile card beside a four-step wizard (visit, details, concern) that ends in a day and time booker.
-
-**Gotchas:**
-
-- One look, one `book-appointment` item; there is no `variant` prop. `onBook` receives the whole appointment, not just the day and time.
-
-### The 1 variants
-
-1. **Clinic booking page** (`clinic`): A profile card, an intake wizard and a calendar that confirms, on a soft tinted ground.
-   - Live: https://avaraui.com/view/book-appointment/clinic
-   - Best for: a clinic, studio or consultant that needs a few details before the time
-   - Avoid if: you only need a day and time picker inside another panel
-   - Traits: profile card, step wizard, day and time booker
-   - Install: `npx shadcn@latest add @avara-ui/book-appointment`
-   - Docs: https://avaraui.com/docs/nextjs/book-appointment#clinic-booking-page
-
 ## Props Reference
 
 ### BookAppointment

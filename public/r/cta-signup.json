@@ -3,7 +3,7 @@
   "name": "cta-signup",
   "title": "Cta Signup",
   "author": "AlgorizeTech",
-  "description": "A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
+  "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Developer beta waitlist. Skip the question if the user already named one. A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/avatar-stack.json",

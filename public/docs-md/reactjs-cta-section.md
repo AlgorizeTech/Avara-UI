@@ -230,9 +230,9 @@ export default function Signup() {
 - `cta-signup` takes `audiences` (one is enough) with a `preview` each; pass `onSubmit` to post the email, or the form only simulates a request. Keep it in a column no wider than `max-w-6xl`.
 - `cta-section` picks its layout with `variant`; ask the user which one first. `subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/cta-section
+All 6 options as live previews: https://avaraui.com/view/cta-section
 
 **When to use it.** A closing call-to-action block. Five designs, from a newsletter card with a hanging sponsor tab to a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.
 
@@ -243,11 +243,18 @@ All 5 options as live previews: https://avaraui.com/view/cta-section
 
 **Gotchas:**
 
-- All five are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.
+- Five looks share the `cta-section` item: install it once and set `variant` from the index. The developer waitlist is the separate `cta-signup` item. The default, if you set none, is `brand-pillars`.
 
-### The 5 variants
+### The 6 variants
 
-1. **Subscribe folder** (`subscribe-folder`): A newsletter card with an email field and a liquid-fill Subscribe button, glass cards and a logo marquee, with the panel stepping down on the left like an upside-down folder tab.
+1. **Developer beta waitlist** (`developer-waitlist`): A sign-up section for a developer tool beta, in its own `cta-signup` item with no `variant` prop.
+   - Live: https://avaraui.com/view/cta-section/developer-waitlist
+   - Best for: a beta or waitlist sign-up for a developer product
+   - Avoid if: you want a promotional offer or an app download close
+   - Traits: sign-up form, own item
+   - Install: `npx shadcn@latest add @avara-ui/cta-signup`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#developer-tool-beta-waitlist
+2. **Subscribe folder** (`subscribe-folder`): A newsletter card with an email field, a liquid-fill Subscribe button and a logo marquee, under a folder-tab step.
    - Live: https://avaraui.com/view/cta-section/subscribe-folder
    - Best for: a newsletter or waitlist close with a row of sponsors or customers beneath it
    - Avoid if: there is nothing to put on the tab and you only need a bare form
@@ -255,7 +262,7 @@ All 5 options as live previews: https://avaraui.com/view/cta-section
    - Install: `npx shadcn@latest add @avara-ui/cta-section`
    - Set these props: `{"variant":"subscribe-folder"}`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#subscribe-folder-variant-subscribe-folder
-2. **Offer showcase** (`offer-showcase`): A central promotional offer card with an animated price count-up, flanked by moving image reels.
+3. **Offer showcase** (`offer-showcase`): A central promotional offer card with an animated price count-up, flanked by moving image reels.
    - Live: https://avaraui.com/view/cta-section/offer-showcase
    - Best for: a launch offer, lifetime deal or limited-time promotion
    - Avoid if: you have no offer or price to promote; you have no images for the reels
@@ -263,7 +270,7 @@ All 5 options as live previews: https://avaraui.com/view/cta-section
    - Install: `npx shadcn@latest add @avara-ui/cta-section`
    - Set these props: `{"variant":"offer-showcase"}`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#offer-showcase-variant-offer-showcase
-3. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
+4. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
    - Live: https://avaraui.com/view/cta-section/mobile-app
    - Best for: driving downloads of a mobile app
    - Avoid if: you do not have a mobile app
@@ -271,7 +278,7 @@ All 5 options as live previews: https://avaraui.com/view/cta-section
    - Install: `npx shadcn@latest add @avara-ui/cta-section`
    - Set these props: `{"variant":"mobile-app"}`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#mobile-app-showcase-variant-mobile-app
-4. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
+5. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
    - Live: https://avaraui.com/view/cta-section/concentric-portal
    - Best for: a memorable closing moment for a launch or event page
    - Avoid if: you want a plain, quick-to-read call to action
@@ -279,7 +286,7 @@ All 5 options as live previews: https://avaraui.com/view/cta-section
    - Install: `npx shadcn@latest add @avara-ui/cta-section`
    - Set these props: `{"variant":"concentric-portal"}`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#concentric-portal-variant-concentric-portal
-5. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
+6. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
    - Live: https://avaraui.com/view/cta-section/brand-pillars
    - Best for: agencies and services that want to show what they offer before the ask
    - Avoid if: you want a single headline and button

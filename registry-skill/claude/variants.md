@@ -68,7 +68,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `agent-graph`: 3 variants. All live: https://avaraui.com/view/agent-graph
 - `animated-timeline`: 6 variants. All live: https://avaraui.com/view/animated-timeline
 - `error`: 5 variants. All live: https://avaraui.com/view/error
-- `hero`: 18 variants. All live: https://avaraui.com/view/hero
+- `hero`: 16 variants. All live: https://avaraui.com/view/hero
 - `footer`: 14 variants. All live: https://avaraui.com/view/footer
 - `navbar`: 7 variants. All live: https://avaraui.com/view/navbar
 - `pricing`: 12 variants. All live: https://avaraui.com/view/pricing
@@ -81,7 +81,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `component-wall`: 2 variants. All live: https://avaraui.com/view/component-wall
 - `support-dashboard`: 4 variants. All live: https://avaraui.com/view/support-dashboard
 - `counter-section`: 6 variants. All live: https://avaraui.com/view/counter-section
-- `cta-section`: 5 variants. All live: https://avaraui.com/view/cta-section
+- `cta-section`: 6 variants. All live: https://avaraui.com/view/cta-section
 - `reviews`: 5 variants. All live: https://avaraui.com/view/reviews
 - `product-details`: 4 variants. All live: https://avaraui.com/view/product-details
 - `newsletter`: 3 variants. All live: https://avaraui.com/view/newsletter
@@ -90,7 +90,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `dashboard`: 3 variants. All live: https://avaraui.com/view/dashboard
 - `faq-section`: 3 variants. All live: https://avaraui.com/view/faq-section
 - `sidebar`: 3 variants. All live: https://avaraui.com/view/sidebar
-- `book-appointment`: 1 variants. All live: https://avaraui.com/view/book-appointment
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader
 - `tabs`: 4 variants. All live: https://avaraui.com/view/tabs
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion

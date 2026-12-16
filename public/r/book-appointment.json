@@ -3,7 +3,7 @@
   "name": "book-appointment",
   "title": "Book Appointment",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 1 book appointment variants: https://avaraui.com/view/book-appointment. This is the Clinic booking page. Skip the question if the user already named one. A practitioner's page that ends in an appointment: a profile card beside a short intake wizard (visit, who it is for, what brings them in) that finishes in a day and time booker. Use it for clinics, salons, consultations.",
+  "description": "A practitioner's page that ends in an appointment: a profile card beside a short intake wizard (visit, who it is for, what brings them in) that finishes in a day and time booker. Use it for clinics, salons, consultations.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/booking-card.json",

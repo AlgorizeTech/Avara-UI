@@ -3,7 +3,7 @@
   "name": "veloce-hero",
   "title": "Veloce Hero",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 18 hero variants: https://avaraui.com/view/hero. This is the Veloce hero. Skip the question if the user already named one. A SaaS and marketing hero: a loud upper-case headline with three icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards. Use it for a growth, analytics or agency product.",
+  "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Veloce hero. Skip the question if the user already named one. A SaaS and marketing hero: a loud upper-case headline with three icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards. Use it for a growth, analytics or agency product.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

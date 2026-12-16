@@ -390,10 +390,13 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
 
     // Keep the last message while its row collapses, so the text does not
     // vanish before the space does.
-    const lastMessage = useRef<{ text: string; isError: boolean } | null>(null);
-    if (error || helperText) lastMessage.current = { text: error ?? helperText ?? "", isError: !!error };
-    const message = error || helperText ? lastMessage.current : null;
-    const shown = lastMessage.current;
+    const [lastMessage, setLastMessage] = useState<{ text: string; isError: boolean } | null>(null);
+    const liveMessage = error || helperText ? { text: error ?? helperText ?? "", isError: !!error } : null;
+    if (liveMessage && (lastMessage?.text !== liveMessage.text || lastMessage.isError !== liveMessage.isError)) {
+      setLastMessage(liveMessage);
+    }
+    const message = liveMessage;
+    const shown = liveMessage ?? lastMessage;
     const showCountRow = showCount;
     const rowOpen = !!message || showCountRow;
     useSwapBlur(messageRef, error ?? helperText ?? "", 0, 1.7);
