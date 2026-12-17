@@ -1830,6 +1830,199 @@ function BoldoraHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* Footer Section */}
+      <footer
+        id="footer"
+        className={cn(
+          "relative w-full overflow-hidden border-t pt-12 @md:pt-16",
+          isLight
+            ? "border-black/[0.08] bg-[#f8f7f4] text-[#09090b]"
+            : "border-white/[0.08] bg-[#000000] text-white",
+        )}
+      >
+        <div className="mx-auto max-w-[1140px] px-5 @md:px-14">
+          <div className="flex flex-col justify-between gap-10 @2xl:flex-row @2xl:items-start">
+            {/* Left: Brand Mark, Tagline, Copyright & Legal */}
+            <div className="max-w-[300px]">
+              <div className="flex items-center gap-2.5">
+                {/* Geometric Triple-Chevron Studio Mark */}
+                <svg
+                  viewBox="0 0 28 24"
+                  className="size-6 shrink-0"
+                  fill="currentColor"
+                  aria-hidden
+                >
+                  <path d="M2 2H11L15 6H6L2 2Z" />
+                  <path d="M13 2H22L26 6H17L13 2Z" />
+                  <path d="M2 10H11L15 14H6L2 10Z" />
+                  <path d="M13 10H22L26 14H17L13 10Z" />
+                  <path d="M6 18H15L19 22H10L6 18Z" />
+                </svg>
+                <span className="text-[16px] font-bold tracking-[-0.02em]">
+                  Boldora Studio
+                </span>
+              </div>
+
+              <p
+                className={cn(
+                  "mt-4 text-[11.5px] leading-[1.6]",
+                  isLight ? "text-black/70" : "text-white/75",
+                )}
+              >
+                Strategy-led design studio crafting digital experiences that
+                drive growth.
+              </p>
+
+              <p
+                className={cn(
+                  "mt-10 text-[10px]",
+                  isLight ? "text-black/45" : "text-white/45",
+                )}
+              >
+                © 2026 Boldora Studio. All rights reserved.
+              </p>
+
+              <div className="mt-5 flex items-center gap-5">
+                {["Term & Condition", "Privacy Policy"].map((legal) => (
+                  <a
+                    key={legal}
+                    href="#footer"
+                    className={cn(
+                      "text-[10px] transition-colors",
+                      isLight
+                        ? "text-black/60 hover:text-black"
+                        : "text-white/60 hover:text-white",
+                    )}
+                  >
+                    {legal}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: 2-Column Nav Links, Divider & Social Icons */}
+            <div className="w-full max-w-[260px] @2xl:ml-auto">
+              <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-[11px]">
+                {[
+                  { label: "About", href: "#about-us" },
+                  { label: "Process", href: "#about-us" },
+                  { label: "Services", href: "#our-services" },
+                  { label: "Testimonials", href: "#awards" },
+                  { label: "Case Studies", href: "#case-study" },
+                  { label: "Contact", href: "#footer" },
+                ].map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    className={cn(
+                      "transition-colors",
+                      isLight
+                        ? "text-black/75 hover:text-black"
+                        : "text-white/80 hover:text-white",
+                    )}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+
+              <div
+                className={cn(
+                  "my-7 h-px w-full",
+                  isLight ? "bg-black/15" : "bg-white/20",
+                )}
+              />
+
+              <div className="flex items-center gap-3.5">
+                {[
+                  {
+                    name: "Dribbble",
+                    icon: (
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    name: "Instagram",
+                    icon: (
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    name: "LinkedIn",
+                    icon: (
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <rect x="3" y="3" width="18" height="18" rx="4" />
+                        <path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    name: "YouTube",
+                    icon: (
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+                        <rect x="2.5" y="5" width="19" height="14" rx="4" />
+                        <path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    name: "Twitter",
+                    icon: (
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.6.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.5 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4-.3.1-.7.1-1.1.1-.3 0-.5 0-.8-.1.5 1.6 2 2.8 3.8 2.8A8.2 8.2 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.2Z" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    name: "Pinterest",
+                    icon: (
+                      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M10.5 19l1.8-7.2M9.5 13.5c-.7-.8-.8-2.2-.1-3.4.8-1.4 2.6-2 4.1-1.4 1.6.6 2.3 2.5 1.6 4.2-.6 1.5-2.2 2.2-3.5 1.5" />
+                      </svg>
+                    ),
+                  },
+                ].map((social) => (
+                  <a
+                    key={social.name}
+                    href="#footer"
+                    aria-label={social.name}
+                    className={cn(
+                      "transition-colors",
+                      isLight
+                        ? "text-black/65 hover:text-black"
+                        : "text-white/75 hover:text-white",
+                    )}
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Full-Bleed Giant Bottom Wordmark */}
+        <div className="mt-10 overflow-hidden px-2 @md:mt-14">
+          <p
+            aria-hidden
+            className={cn(
+              "select-none whitespace-nowrap text-center text-[clamp(3.2rem,14.8cqw,12.5rem)] font-normal leading-[0.82] tracking-[-0.03em]",
+              isLight ? "text-[#09090b]" : "text-white",
+            )}
+          >
+            Boldora Studio
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -1940,6 +2133,14 @@ export function BoldoraTemplateView() {
             title: "Awards & Recognition",
             description:
               "Partner strip, outlined marketing agency. advertisement band, interactive tilted award card, numbered awards list, and 4-column platform badges.",
+          },
+          {
+            id: "home",
+            number: "08",
+            path: "/#footer",
+            title: "Studio Footer",
+            description:
+              "Two-column agency footer with geometric mark, legal links, navigation grid, social row, and full-bleed giant wordmark.",
           },
         ],
       }}
