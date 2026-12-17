@@ -74,6 +74,8 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "AiChatWorkspace.tsx": "ai-chat-workspace",
   "Fleet-map.tsx": "fleet-map",
   "Support-dashboard.tsx": "support-dashboard",
+  "FinanceDashboardBlock.tsx": "dashboard-finance",
+  "LogisticsDashboardBlock.tsx": "dashboard-logistics",
   "DesignComponentsFolder.tsx": "design-components-folder",
   "DesignFolderCards.tsx": "design-folder-cards",
   "DesignFolderScene.tsx": "design-folder-scene",
@@ -959,6 +961,30 @@ export const META: Record<string, ItemMeta> = {
       "A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
     categories: ["navigation", "layout"],
     docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release).",
+  },
+  "sidebar-grouped": {
+    description:
+      "A grouped application sidebar with small-caps group labels, count badges, a sliding active pill, an upgrade card and a round toggle that folds it into an icon rail. Becomes a drawer on narrow shells. Use it beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger and the types GroupedSidebarGroup, GroupedSidebarItem, GroupedSidebarProps. Wrap the page in GroupedSidebarProvider (it is the container the rail and drawer step by, and shares state through sidebar-context.ts). Pass `groups` ({ label?, items: { id, label, icon, href?, badge?, children? }[] }[]), `labels`, `brand`, `promo`, `footer`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by GroupedSidebarTrigger.",
+  },
+  "dashboard-finance": {
+    description:
+      "A finance overview page: top bar, greeting, account balance with currency switch and wallet tiles, two KPI cards, an earnings bar chart, savings goals and a transaction table, with dialogs to send and request money and add a wallet. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: FinanceDashboard and the types FinanceDashboardData, FinanceLabels, FinanceDashboardProps, FinanceAccount, FinanceWallet, FinanceStat, FinanceGoal, FinanceTransaction, FinanceSendPayload. Pass `data` (user, greeting, ISO date, accounts, wallets, stats, overview points, goals, rows) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` / `period` / `statusFilter` are controlled or uncontrolled. Callbacks: onSend, onRequest, onAddWallet, onExport, onFilterChange, onRowAction, onCardAction, onSearch. `loading` shows skeletons; `overviewError` shows an alert in the chart card. It does not include the sidebar: put it next to `sidebar-grouped` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "sidebar-compact": {
+    description:
+      "A compact application sidebar with a filled active row, a user card and a Light / Dark switch at the bottom, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: CompactSidebar, CompactSidebarFooter, CompactSidebarProvider, CompactSidebarTrigger and the types CompactSidebarGroup, CompactSidebarItem, CompactSidebarProps, CompactSidebarUser, CompactSidebarTheme. It is the `solid` skin of GroupedSidebar (installed alongside), so props and states are the same: `groups`, `labels`, `brand`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange`, `mobileOpen` / `onMobileOpenChange`. Pass CompactSidebarFooter as `footer` (a function receives `{ collapsed }`): it takes `user`, `labels` and `theme` / `defaultTheme` / `onThemeChange`; in the icon rail the switch becomes one round button. Wrap the page in CompactSidebarProvider; below 768 px of shell width the sidebar is a drawer opened by CompactSidebarTrigger.",
+  },
+  "dashboard-logistics": {
+    description:
+      "A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: LogisticsDashboard and the types LogisticsDashboardData, LogisticsLabels, LogisticsDashboardProps, LogisticsStat, LogisticsSeries, LogisticsOrderPayload, LogisticsRegion. Pass `data` (greeting, topActions, stats, package, order, speed, map, vehicle) and `labels` (all fixed text). Times are ISO date-times; `locale` formats numbers and times. `loading` shows skeletons; `errors` is a per-region alert map. Callbacks: onCreateOrder, onTopAction, onViewMore, onCall, onVehicleChange, onMapExpand, onDeliveriesOpenChange. The map is MapLibre, loaded in the browser, with tiles from OpenFreeMap. It does not include the sidebar: put it next to `sidebar-compact` inside its provider and pass the drawer trigger as `leading`. The vehicle picture is the `imageSrc` you supply.",
   },
   "sidebar-curved-wave": {
     description:
@@ -2538,6 +2564,12 @@ export const META: Record<string, ItemMeta> = {
       "Shared parts of the process family: the step data shape, accent colour resolver, the animated section heading with its hand-drawn underline, the Tray and well surfaces, and reduced-motion and in-view hooks. Installed with Arc Process, Process Timeline and Process Stepper.",
     categories: ["utilities"],
     docs: "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable.",
+  },
+  "ui-dashboard-kit": {
+    description:
+      "Shared parts of the dashboard items: a card with header and loading, empty and error states, a stat tile, icon chip and round icon button, hatch textures, hatched bars, semi and tick gauges, a heatmap, mini and area charts, barcode bars, striped progress, a card face, a route card with its step timeline, a flag badge and locale-aware money, percent and date helpers.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the dashboard items import it. Named exports: DashCard, StatTile, IconChip, RoundIconButton, HatchPattern, hatchBackground, HatchedBarChart, SemiGauge, TickGauge, Heatmap, MiniChart, AreaLineChart, BarcodeBars, StripedProgress, CreditCard, RouteCard, StepTimeline, TickRings, FlagBadge, Money, Percent, formatCurrency, formatNumber, formatPercent, formatDate and useControllableState. Every label, number and series arrives as a prop; sizes follow the container with container queries.",
   },
   "ui-wallet-parts": {
     description:

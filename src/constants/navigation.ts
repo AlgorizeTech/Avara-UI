@@ -588,11 +588,11 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Dashboard",
-        slug: "dashboard", badge: "Updated", updatedOn: "2026-12-16",
+        slug: "dashboard", badge: "Updated", updatedOn: "2026-12-17",
         keywords: [
           "dashboard", "admin", "overview", "analytics", "metrics", "kpi",
           "chart", "activity", "feed", "traffic", "sources", "countries",
-          "authors", "stats", "greeting", "home",
+          "authors", "stats", "greeting", "home", "finance", "wallet", "balance", "savings", "transactions", "logistics", "orders", "shipments", "delivery", "route", "map", "tracking", "speed",
         ],
       },
       {
@@ -765,7 +765,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Sidebar Section",
         slug: "sidebar",
-        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher"],
+        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher", "grouped", "drawer", "collapsible", "upgrade card", "compact", "user card", "theme switch", "light dark"],
+        badge: "Updated",
+        updatedOn: "2026-12-17",
       },
       {
         label: "Support Dashboard",

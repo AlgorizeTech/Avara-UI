@@ -30,7 +30,7 @@ export type InputVariant =
   | "password-strength"
   /** No surface at all, for dropping into a surface you already have. */
   | "bare";
-export type InputSize = "sm" | "md" | "lg";
+export type InputSize = "xs" | "sm" | "md" | "lg";
 
 export interface InputBlockProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "color" | "type"> {
@@ -74,6 +74,14 @@ const SHADOW_RAISED = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 
 const SIZES = {
+  xs: {
+    well: "h-[23px]",
+    floating: "h-12",
+    lift: "[--lift:1.25rem]",
+    text: "text-[10px]",
+    pad: "px-2",
+    soft: "p-0.5",
+  },
   sm: {
     well: "h-9 sm:h-10",
     floating: "h-12 sm:h-14",
@@ -516,8 +524,10 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
         ),
     );
 
-    const slotClass =
-      "grid shrink-0 place-items-center text-muted-foreground transition-colors duration-500 group-focus-within/field:text-foreground [&>svg]:size-3.5 sm:[&>svg]:size-4";
+    const slotClass = cn(
+      "grid shrink-0 place-items-center text-muted-foreground transition-colors duration-500 group-focus-within/field:text-foreground [&>svg]:size-3.5 sm:[&>svg]:size-4",
+      inputSize === "xs" && "[&>svg]:size-3 sm:[&>svg]:size-3",
+    );
     const buttonClass = cn(
       "grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground sm:size-8",
       "transition-[color,background-color,opacity,translate,scale,filter,width,margin] duration-500 motion-reduce:transition-none hover:bg-foreground/[0.06] hover:text-foreground",

@@ -723,6 +723,56 @@ export default function RailLayout() {
   ]}
 />
 
+<ExampleShowcase minHeight={620}
+  name="sidebar-grouped"
+  columns={1}
+  installation={<Installation name="sidebar-grouped" usage="below" />}
+  examples={[
+    {
+      title: "Grouped",
+      subheading: "Labelled groups, a sliding active pill and an upgrade card. Fold it to an icon rail with the round toggle, or narrow the preview for the drawer.",
+      ground: "stone",
+      propNotes: [
+        {
+          prop: "groups",
+          effect: "holds the labelled sections of items, each with an optional badge or children.",
+        },
+        {
+          prop: "promo",
+          effect: "adds the upgrade card, which shrinks to its icon in the rail.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/sidebar-grouped-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/SidebarGroupedBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={620}
+  name="sidebar-compact"
+  columns={1}
+  installation={<Installation name="sidebar-compact" usage="below" />}
+  examples={[
+    {
+      title: "Compact",
+      subheading: "A filled active row, a user card and a Light / Dark switch. Fold it to an icon rail with the round toggle, or narrow the preview for the drawer.",
+      ground: "stone",
+      propNotes: [
+        {
+          prop: "footer",
+          effect: "takes CompactSidebarFooter: the user card and the theme switch, which becomes one round button in the rail.",
+        },
+        {
+          prop: "onThemeChange",
+          effect: "receives \"light\" or \"dark\"; the sidebar does not change the page theme itself.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/sidebar-compact-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/SidebarCompactBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Sidebar Section
 
 **What it is.** A sidebar built from parts: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarItem` and `SidebarFooter`, plus ready layouts `CategorizedSidebar` and `CurvedWaveSidebar`. It collapses to an icon rail on desktop, and a collapsed icon shows its label in a <DocLink to="tooltip">Tooltip</DocLink>. On a phone it becomes a dismissible flyout.
@@ -750,8 +800,10 @@ export default function RailLayout() {
 - Import the parts from `@/components/custom/blocks/SidebarBlock`. Wrap everything in `SidebarProvider`; the trigger and the mobile trigger read it.
 - `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`; it is its own item (`sidebar-curved-wave`, import from `@/components/custom/blocks/SidebarCurvedWaveBlock`) and needs no other sidebar part.
 - `Sidebar` takes `variant="attached" | "floating"`. Groups take `collapsible` and `defaultOpen`.
+- `GroupedSidebar` is its own item, `sidebar-grouped` (`@/components/custom/blocks/SidebarGroupedBlock`). Wrap it and the content in `GroupedSidebarProvider`, and put `GroupedSidebarTrigger` in the content for the mobile drawer. Ask which sidebar the user wants and install only that item.
 
 </AgentBrief>
+- `CompactSidebar` is its own item, `sidebar-compact` (`@/components/custom/blocks/SidebarCompactBlock`). It is the `solid` skin of `GroupedSidebar`, which installs with it. Pass `CompactSidebarFooter` as `footer` and handle `onThemeChange` yourself.
 
 ## Props Reference
 
@@ -987,6 +1039,82 @@ export default function RailLayout() {
   </table>
 </div>
 
+### GroupedSidebar
+
+Import `{ GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger }` from `@/components/custom/blocks/SidebarGroupedBlock`.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>groups</code></td>
+        <td><code>GroupedSidebarGroup[]</code></td>
+        <td>Labelled groups of items. An item may carry a <code>badge</code> or <code>children</code>. Required.</td>
+      </tr>
+      <tr>
+        <td><code>labels</code></td>
+        <td><code>GroupedSidebarLabels</code></td>
+        <td>The toggle, drawer and navigation names. Required.</td>
+      </tr>
+      <tr>
+        <td><code>brand</code> / <code>promo</code> / <code>footer</code></td>
+        <td><code>object</code> / <code>object</code> / <code>ReactNode</code></td>
+        <td>Header mark, upgrade card and a bottom slot. The footer may be a function receiving <code>{`{ collapsed }`}</code>.</td>
+      </tr>
+      <tr>
+        <td><code>activeId</code> / <code>onNavigate</code></td>
+        <td><code>string</code> / <code>(id, item) =&gt; void</code></td>
+        <td>Controlled selection. <code>defaultActiveId</code> leaves it uncontrolled.</td>
+      </tr>
+      <tr>
+        <td><code>collapsed</code> / <code>mobileOpen</code></td>
+        <td><code>boolean</code></td>
+        <td>Controlled rail and drawer, with <code>defaultCollapsed</code> and <code>on…Change</code> twins.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### CompactSidebar
+
+Import `{ CompactSidebar, CompactSidebarFooter, CompactSidebarProvider, CompactSidebarTrigger }` from `@/components/custom/blocks/SidebarCompactBlock`. It takes the same props as `GroupedSidebar` except `promo`, plus the footer below.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>groups</code> / <code>labels</code></td>
+        <td><code>CompactSidebarGroup[]</code> / <code>CompactSidebarLabels</code></td>
+        <td>Items (one unlabelled group is the usual shape) and the toggle, drawer and navigation names. Required.</td>
+      </tr>
+      <tr>
+        <td><code>footer</code></td>
+        <td><code>ReactNode | ({'{ collapsed }'}) =&gt; ReactNode</code></td>
+        <td>Normally <code>CompactSidebarFooter</code>, which takes <code>user</code>, <code>labels</code> and <code>theme</code> / <code>defaultTheme</code> / <code>onThemeChange</code>.</td>
+      </tr>
+      <tr>
+        <td><code>activeId</code> / <code>collapsed</code> / <code>mobileOpen</code></td>
+        <td><code>string</code> / <code>boolean</code></td>
+        <td>Controlled, with <code>default…</code> and <code>on…Change</code> twins.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Use it around <DocLink to="dashboard">Dashboard</DocLink> or <DocLink to="support-dashboard">Support Dashboard</DocLink> as the app shell.
@@ -1008,6 +1136,14 @@ No. `SidebarProvider` holds the state in a React context, so the trigger, groups
 ## Can I use it without Next.js?
 
 Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
+
+## How does the Grouped sidebar fold?
+
+The round toggle shrinks it to an icon rail with tooltips. Below the shell's narrow width the rail gives way to a drawer opened by `GroupedSidebarTrigger`.
+
+## How does the Compact sidebar switch the theme?
+
+`CompactSidebarFooter` only reports the choice through `onThemeChange("light" | "dark")`. Wire it to your theme provider; pass `theme` to keep the switch in step with it. In the icon rail the switch is one round button.
 
 <DocsJsonLd slug="sidebar" />
 <FaqJsonLd slug="sidebar" />

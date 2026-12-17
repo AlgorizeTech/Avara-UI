@@ -13,770 +13,271 @@ An admin dashboard home in three looks, driven entirely by props.
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/dashboard.json
+npx shadcn@latest add https://avaraui.com/r/dashboard-logistics.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/dashboard
+npx shadcn@latest add @avara-ui/dashboard-logistics
 ```
 
-## Admin overview
+## Dashboard: Logistics overview
 
-Switch Daily, Weekly and Monthly, open a metric tab, and hover the gauge or a legend row to light up a share.
+Orders, package details, a route with its steps, a speed gauge, a map and a vehicle card. Create an order, open the deliveries or fold the sidebar.
 
-- Pass `metrics` with one series per period (`day`, `week`, `month`), oldest first. The last point is the current one and wears the accent.
-- `links` give each panel a round open button. Pass `linkComponent={Link}` from `next/link` in a Next.js app.
+- Pass `data` with the greeting, KPI series, package, order steps, speed, map route and vehicle. Times are ISO date-times.
+- `labels` carries every string, including the create-order dialog.
 
 ```tsx
 "use client";
 
 import {
-  CreditCard,
-  FileText,
-  Mail,
-  PenLine,
-  UserPlus,
-  UsersRound,
-  Wallet,
-} from "lucide-react";
+  LogisticsDashboard,
+  type LogisticsDashboardData,
+  type LogisticsLabels,
+} from "@/components/custom/blocks/LogisticsDashboardBlock";
 import {
-  Dashboard,
-  type DashboardActivity,
-  type DashboardAuthor,
-  type DashboardMetric,
-  type DashboardPayment,
-  type DashboardPeriod,
-  type DashboardPoint,
-  type DashboardShare,
-  type DashboardTotal,
-  type DashboardVariant,
-} from "@/components/custom/blocks/DashboardBlock";
+  CompactSidebar,
+  CompactSidebarFooter,
+  CompactSidebarProvider,
+  CompactSidebarTrigger,
+  type CompactSidebarGroup,
+} from "@/components/custom/blocks/SidebarCompactBlock";
+import {
+  BellIcon,
+  BoxIcon,
+  ChevronsRightIcon,
+  GiftIcon,
+  GlobeIcon,
+  HomeIcon,
+  MailIcon,
+  MessageCircleIcon,
+  RouteIcon,
+  SearchIcon,
+  SettingsIcon,
+  TruckIcon,
+} from "@/components/custom/ui/animated-icons";
 
-// Replace everything below with your API's numbers — the section only reads props.
-
-const DAYS = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
-const WEEKS = ["Sep 1", "Sep 8", "Sep 15", "Sep 22", "Sep 29"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
-
-/** One series per period from plain numbers, oldest first. */
-const series = (
-  day: number[],
-  week: number[],
-  month: number[],
-): Record<DashboardPeriod, DashboardPoint[]> => ({
-  day: day.map((value, i) => ({ label: DAYS[i] ?? "", shortLabel: DAYS[i]?.charAt(0), value })),
-  week: week.map((value, i) => ({
-    label: WEEKS[i] ?? "",
-    shortLabel: WEEKS[i]?.split(" ")[1],
-    fullLabel: `Week of ${WEEKS[i]}`,
-    value,
-  })),
-  month: month.map((value, i) => ({ label: MONTHS[i] ?? "", shortLabel: MONTHS[i]?.charAt(0), value })),
-});
-
-// `metric` and `href` are read by the glass variant: each card reports what
-// the current period added and gets a round open button.
-const TOTALS: DashboardTotal[] = [
-  { label: "Total users", value: 12480, icon: <UsersRound />, metric: "users", href: "#users" },
-  { label: "Published posts", value: 1284, icon: <FileText />, metric: "posts", href: "#posts" },
-  { label: "Messages received", value: 3906, icon: <Mail />, metric: "messages", href: "#messages" },
-  { label: "Completed payments", value: 8215, icon: <CreditCard />, metric: "revenue" },
-];
-
-const METRICS: DashboardMetric[] = [
+// SAMPLE DATA: replace with the response of your API. Nothing below is read by the component itself.
+const SIDEBAR_GROUPS: CompactSidebarGroup[] = [
   {
-    id: "users",
-    label: "New users",
-    icon: <UserPlus />,
-    noun: ["new user", "new users"],
-    series: series(
-      [38, 42, 29, 51, 47, 58, 24],
-      [212, 248, 231, 265, 96],
-      [820, 910, 1040, 980, 1120, 1210, 1185, 1302, 1094],
-    ),
-    change: { day: 12.5, week: 6.8, month: 9.1 },
-  },
-  {
-    id: "posts",
-    label: "Posts",
-    icon: <PenLine />,
-    noun: ["post", "posts"],
-    series: series(
-      [6, 9, 4, 7, 8, 11, 3],
-      [34, 41, 38, 45, 12],
-      [120, 134, 151, 142, 160, 171, 166, 184, 149],
-    ),
-    change: { day: -4.2, week: 3.1, month: 5.6 },
-  },
-  {
-    id: "messages",
-    label: "Messages",
-    icon: <Mail />,
-    noun: ["message", "messages"],
-    series: series(
-      [22, 18, 25, 31, 27, 34, 14],
-      [118, 132, 125, 141, 48],
-      [480, 512, 560, 535, 590, 624, 610, 655, 571],
-    ),
-    change: { day: 2.3, week: -1.8, month: 4.4 },
-  },
-  {
-    id: "revenue",
-    label: "Revenue",
-    icon: <Wallet />,
-    currency: "USD",
-    series: series(
-      [3120, 2840, 1960, 4210, 3870, 4520, 1880],
-      [18200, 21400, 19800, 23100, 7400],
-      [62000, 68500, 74200, 71800, 79400, 84100, 82600, 90300, 76800],
-    ),
-    change: { day: 6.2, week: 4.9, month: 7.7 },
+    id: "main",
+    items: [
+      { id: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
+      { id: "orders", label: "Orders", icon: <TruckIcon /> },
+      { id: "shipments", label: "Shipments", icon: <RouteIcon /> },
+      { id: "map", label: "Map Overview", icon: <GlobeIcon /> },
+      { id: "messages", label: "Messages", icon: <MailIcon />, badge: "2" },
+      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+    ],
   },
 ];
 
-// Times relative to now, so the feed always reads as recent.
-const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
-
-// `person` puts an avatar on the row in the glass variant.
-const ACTIVITY: DashboardActivity[] = [
-  { id: 1, type: "user", title: "Priya Nair", subtitle: "Signed up on the Pro plan", person: "Priya Nair", date: minutesAgo(4) },
-  { id: 2, type: "payment", title: "$249.00 from Daniel Brooks", subtitle: "Team plan, yearly", person: "Daniel Brooks", date: minutesAgo(18) },
-  { id: 3, type: "message", title: "Question about invoices", subtitle: "marcus@northwind.io", date: minutesAgo(42) },
-  { id: 4, type: "post", title: "Designing calmer dashboards", subtitle: "By Ayesha Rahman", person: "Ayesha Rahman", date: minutesAgo(95) },
-  { id: 5, type: "payment", title: "$49.00 from Sofia Alvarez", subtitle: "Pro plan, monthly", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
-  { id: 6, type: "user", title: "Liam O'Connor", subtitle: "Invited by Ayesha Rahman", person: "Liam O'Connor", date: minutesAgo(190) },
-  { id: 7, type: "message", title: "Partnership enquiry", subtitle: "hello@lumen.studio", date: minutesAgo(26 * 60) },
-  { id: 8, type: "post", title: "Release notes: September", subtitle: "By Marcus Chen", person: "Marcus Chen", date: minutesAgo(28 * 60) },
-  { id: 9, type: "payment", title: "$129.00 from Hana Kobayashi", subtitle: "Team plan, monthly", status: "failed", person: "Hana Kobayashi", date: minutesAgo(30 * 60) },
-  { id: 10, type: "user", title: "Omar Haddad", subtitle: "Signed up on the Free plan", person: "Omar Haddad", date: minutesAgo(50 * 60) },
-  { id: 11, type: "post", title: "Building accessible components", subtitle: "By Daniel Brooks", person: "Daniel Brooks", date: minutesAgo(52 * 60) },
-  { id: 12, type: "message", title: "Feature request: Custom themes", subtitle: "dev@acme.corp", date: minutesAgo(55 * 60) },
-  { id: 13, type: "payment", title: "$399.00 from Acme Corp", subtitle: "Enterprise plan, yearly", date: minutesAgo(58 * 60) },
-  { id: 14, type: "post", title: "State management in 2026", subtitle: "By Priya Nair", person: "Priya Nair", date: minutesAgo(65 * 60) },
-  { id: 15, type: "message", title: "Webhook integration bug", subtitle: "support@startup.co", date: minutesAgo(70 * 60) },
-];
-
-const SOURCES: Record<DashboardPeriod, DashboardShare[]> = {
-  day: [
-    { id: "google", label: "Google", value: 412 },
-    { id: "direct", label: "Direct", value: 268 },
-    { id: "linkedin", label: "LinkedIn", value: 131 },
-    { id: "newsletter", label: "Newsletter", value: 74 },
-    { id: "x", label: "X", value: 38 },
-  ],
-  week: [
-    { id: "google", label: "Google", value: 2680 },
-    { id: "direct", label: "Direct", value: 1712 },
-    { id: "linkedin", label: "LinkedIn", value: 905 },
-    { id: "newsletter", label: "Newsletter", value: 640 },
-    { id: "x", label: "X", value: 251 },
-  ],
-  month: [
-    { id: "google", label: "Google", value: 9840 },
-    { id: "direct", label: "Direct", value: 6120 },
-    { id: "linkedin", label: "LinkedIn", value: 3310 },
-    { id: "newsletter", label: "Newsletter", value: 1870 },
-    { id: "x", label: "X", value: 700 },
-  ],
+const LABELS: LogisticsLabels = {
+  createOrder: "Create new order",
+  loading: "Loading",
+  viewMore: "View more",
+  receiver: "Receiver",
+  callReceiver: "Call",
+  departure: "Departure",
+  arrival: "Arrival",
+  completed: "Completed",
+  deliveries: "Deliveries",
+  emptyDeliveries: "No deliveries yet",
+  routeProgress: "Route progress",
+  speedRings: "Speed",
+  vehiclePrevious: "Previous vehicle",
+  vehicleNext: "Next vehicle",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  fullscreen: "Full screen",
+  dialog: {
+    title: "Create new order",
+    description: "Add the receiver and the route. The order is queued for dispatch.",
+    receiver: "Receiver",
+    receiverPlaceholder: "Full name",
+    origin: "From",
+    destination: "To",
+    weight: "Weight (lbs)",
+    cancel: "Cancel",
+    action: "Create order",
+  },
 };
 
-const SIGN_UPS: Record<DashboardPeriod, number> = { day: 24, week: 96, month: 1094 };
+// A neutral stand-in for the vehicle illustration. Pass your own image URL as `imageSrc`.
+const VEHICLE_IMAGE = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170"><ellipse cx="140" cy="150" rx="112" ry="9" fill="#000" opacity=".08"/><rect x="118" y="38" width="130" height="86" rx="16" fill="#d9d9de"/><rect x="118" y="38" width="130" height="14" rx="7" fill="#c4c4cb"/><path d="M14 124V82c0-26 22-46 52-46s52 20 52 46v42z" fill="#ececf0"/><path d="M30 80c0-18 16-32 36-32s36 14 36 32z" fill="#3a3a44"/><rect x="14" y="100" width="104" height="24" rx="8" fill="#c9c9d1"/><circle cx="58" cy="128" r="20" fill="#4a4a55"/><circle cx="58" cy="128" r="8" fill="#a3a3ad"/><circle cx="200" cy="128" r="20" fill="#4a4a55"/><circle cx="200" cy="128" r="8" fill="#a3a3ad"/></svg>`,
+)}`;
 
-const COUNTRIES: Record<DashboardPeriod, DashboardShare[]> = {
-  day: [
-    { id: "us", code: "US", label: "United States", value: 341 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 162 },
-    { id: "de", code: "DE", label: "Germany", value: 118 },
-    { id: "in", code: "IN", label: "India", value: 97 },
-    { id: "ca", code: "CA", label: "Canada", value: 76 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 59 },
-    { id: "au", code: "AU", label: "Australia", value: 70 },
+const DATA: LogisticsDashboardData = {
+  greeting: { title: "Welcome back, Jordan!", subtitle: "You have 1 new delivered parcels." },
+  topActions: [
+    { id: "notifications", label: "Notifications", icon: <BellIcon /> },
+    { id: "search", label: "Search", icon: <SearchIcon /> },
+    { id: "chat", label: "Chat", icon: <MessageCircleIcon /> },
   ],
-  week: [
-    { id: "us", code: "US", label: "United States", value: 2210 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 1035 },
-    { id: "de", code: "DE", label: "Germany", value: 812 },
-    { id: "in", code: "IN", label: "India", value: 694 },
-    { id: "ca", code: "CA", label: "Canada", value: 503 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 461 },
-    { id: "au", code: "AU", label: "Australia", value: 473 },
+  stats: [
+    {
+      id: "orders",
+      label: "This month order",
+      icon: <GiftIcon />,
+      value: 132,
+      change: 25,
+      series: {
+        type: "bars",
+        values: [8, 24, 18, 30, 40],
+        labels: ["Jun", "Jul", "Aug", "Sep", "Oct"],
+        ariaLabel: "Orders per month",
+      },
+    },
+    {
+      id: "weight",
+      label: "Average weight",
+      icon: <BoxIcon />,
+      value: 32,
+      unit: "lbs",
+      change: -12,
+      series: {
+        type: "range",
+        values: [[10, 24], [8, 28], [6, 20], [14, 30], [18, 36], [16, 40]],
+        labels: ["04", "05", "06", "07", "08", "09"],
+        ariaLabel: "Weight range per day",
+      },
+    },
+    {
+      id: "distance",
+      label: "Average distance",
+      icon: <ChevronsRightIcon />,
+      value: 872,
+      unit: "mi",
+      series: {
+        type: "dots",
+        values: [3, 6, 4, 8, 5, 10],
+        labels: ["04", "05", "06", "07", "08", "09"],
+        ariaLabel: "Distance per day",
+      },
+    },
   ],
-  month: [
-    { id: "us", code: "US", label: "United States", value: 8120 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 3940 },
-    { id: "de", code: "DE", label: "Germany", value: 3010 },
-    { id: "in", code: "IN", label: "India", value: 2590 },
-    { id: "ca", code: "CA", label: "Canada", value: 1880 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 1610 },
-    { id: "au", code: "AU", label: "Australia", value: 690 },
-  ],
+  package: {
+    title: "Package Details",
+    subtitle: ["Electronics", "In progress"],
+    measures: [
+      { id: "weight", label: "Weight", value: 28, unit: "lbs" },
+      { id: "width", label: "Width", value: 10.2, unit: "in" },
+      { id: "length", label: "Length", value: 8.5, unit: "in" },
+    ],
+    receiver: {
+      name: "Marco Reyes",
+      phone: "+1 800 456 2456",
+      image:
+        "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
+    },
+  },
+  order: {
+    title: "Order Info",
+    id: "LGX4523",
+    origin: { code: "NYC", at: "2026-06-08T14:33:00" },
+    destination: { code: "PHI", at: "2026-06-08T16:13:00" },
+    icon: <TruckIcon animated={false} strokeWidth={1.4} />,
+    progress: 0.6,
+    progressLabel: "1 : 40",
+    steps: [
+      { id: "receipt", label: "Receipt", at: "2026-06-08T10:07:00" },
+      { id: "preparation", label: "Preparation", at: "2026-06-08T13:18:00" },
+      { id: "dispatch", label: "Dispatch", at: "2026-06-08T14:33:00" },
+      { id: "receiving", label: "Receiving", at: "2026-06-08T16:13:00" },
+    ],
+    activeStep: 2,
+    deliveries: [
+      { id: "d1", label: "Parcel 1 of 3", detail: "Newark, NJ", at: "2026-06-08T15:05:00" },
+      { id: "d2", label: "Parcel 2 of 3", detail: "Trenton, NJ", at: "2026-06-08T15:40:00" },
+      { id: "d3", label: "Parcel 3 of 3", detail: "Philadelphia, PA", at: "2026-06-08T16:13:00" },
+    ],
+  },
+  speed: {
+    title: "Speed Statistic",
+    value: 65,
+    average: 58,
+    max: 120,
+    unit: "miles / hour",
+    currentLabel: "Current Speed",
+    averageLabel: "Average Speed",
+  },
+  map: {
+    title: "Map Overview",
+    center: [-74.596, 40.359],
+    zoom: 6.67,
+    markers: [
+      { id: "nyc", label: "NYC", lngLat: [-74.006, 40.7128], kind: "origin" },
+      { id: "phi", label: "PHI", lngLat: [-75.166, 39.9443], kind: "destination" },
+    ],
+    done: [
+      [-74.4755, 40.3559], [-74.4134, 40.4191], [-74.3167, 40.5346], [-74.1648, 40.6552], [-74.0612, 40.7023], [-74.006, 40.7128],
+    ],
+    remaining: [
+      [-75.166, 39.9443], [-74.9934, 40.0342], [-74.8898, 40.1187], [-74.8208, 40.1187], [-74.7448, 40.0818], [-74.5998, 40.1715], [-74.517, 40.2454], [-74.4755, 40.3559],
+    ],
+    distance: { travelled: 44.7, total: 93.9, unit: "mi" },
+  },
+  vehicle: {
+    title: "Wheeled Robot Trailer",
+    model: "WRT-67 Max",
+    specs: [
+      { id: "payload", label: "Payload", value: "568 lbs" },
+      { id: "volume", label: "Load Volume", value: "70 243 in³" },
+      { id: "length", label: "Load Length", value: "24 in" },
+      { id: "width", label: "Load Width", value: "12 in" },
+    ],
+    imageSrc: VEHICLE_IMAGE,
+    imageAlt: "Wheeled robot trailer",
+  },
 };
 
-const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
-  day: [
-    { name: "Ayesha Rahman", posts: 2 },
-    { name: "Daniel Brooks", posts: 1 },
-    { name: "Priya Nair", posts: 1 },
-    { name: "Marcus Chen", posts: 1 },
-    { name: "Sofia Alvarez", posts: 1 },
-  ],
-  week: [
-    { name: "Ayesha Rahman", posts: 6 },
-    { name: "Daniel Brooks", posts: 4 },
-    { name: "Priya Nair", posts: 3 },
-    { name: "Marcus Chen", posts: 3 },
-    { name: "Sofia Alvarez", posts: 2 },
-  ],
-  month: [
-    { name: "Ayesha Rahman", posts: 18 },
-    { name: "Daniel Brooks", posts: 14 },
-    { name: "Priya Nair", posts: 11 },
-    { name: "Marcus Chen", posts: 9 },
-    { name: "Sofia Alvarez", posts: 7 },
-    { name: "Liam O'Connor", posts: 4 },
-  ],
-};
-
-// The glass variant's payments table; the classic look ignores it.
-const PAYMENTS: DashboardPayment[] = [
-  { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
-  { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
-  { id: "pay_3", amount: 129, currency: "USD", method: "Stripe", status: "failed", person: "Hana Kobayashi", date: minutesAgo(30 * 60) },
-  { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
-  { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
-  { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-export default function AdminDashboard({ variant = "classic", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
+export default function DashboardLogisticsDemo() {
   return (
-    <Dashboard
-      variant={variant}
-      bgImage={bgImage}
-      userName="Ayesha Rahman"
-      totals={TOTALS}
-      metrics={METRICS}
-      activity={ACTIVITY}
-      sources={SOURCES}
-      signUps={SIGN_UPS}
-      countries={COUNTRIES}
-      authors={AUTHORS}
-      payments={PAYMENTS}
-      links={{
-        activity: "#activity",
-        traffic: "#traffic",
-        countries: "#countries",
-        authors: "#authors",
-        payments: "#payments",
-      }}
-    />
-  );
-}
-```
-
-## Glass
-
-Milky glass panes on a soft canvas. Pick a metric tile to chart it, and switch to dark mode to see the glass go smoky.
-
-- Use `variant="glass"` re-presents the same data as glass: the top authors sit in the pane's notch and the activity becomes one card per step.
-- Pass `payments` for the recent payments table. Leave it out and the countries pane takes the full row.
-
-```tsx
-"use client";
-
-import {
-  CreditCard,
-  FileText,
-  Mail,
-  PenLine,
-  UserPlus,
-  UsersRound,
-  Wallet,
-} from "lucide-react";
-import {
-  Dashboard,
-  type DashboardActivity,
-  type DashboardAuthor,
-  type DashboardMetric,
-  type DashboardPayment,
-  type DashboardPeriod,
-  type DashboardPoint,
-  type DashboardShare,
-  type DashboardTotal,
-  type DashboardVariant,
-} from "@/components/custom/blocks/DashboardBlock";
-
-// Replace everything below with your API's numbers — the section only reads props.
-
-const DAYS = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
-const WEEKS = ["Sep 1", "Sep 8", "Sep 15", "Sep 22", "Sep 29"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
-
-/** One series per period from plain numbers, oldest first. */
-const series = (
-  day: number[],
-  week: number[],
-  month: number[],
-): Record<DashboardPeriod, DashboardPoint[]> => ({
-  day: day.map((value, i) => ({ label: DAYS[i] ?? "", shortLabel: DAYS[i]?.charAt(0), value })),
-  week: week.map((value, i) => ({
-    label: WEEKS[i] ?? "",
-    shortLabel: WEEKS[i]?.split(" ")[1],
-    fullLabel: `Week of ${WEEKS[i]}`,
-    value,
-  })),
-  month: month.map((value, i) => ({ label: MONTHS[i] ?? "", shortLabel: MONTHS[i]?.charAt(0), value })),
-});
-
-// `metric` and `href` are read by the glass variant: each card reports what
-// the current period added and gets a round open button.
-const TOTALS: DashboardTotal[] = [
-  { label: "Total users", value: 12480, icon: <UsersRound />, metric: "users", href: "#users" },
-  { label: "Published posts", value: 1284, icon: <FileText />, metric: "posts", href: "#posts" },
-  { label: "Messages received", value: 3906, icon: <Mail />, metric: "messages", href: "#messages" },
-  { label: "Completed payments", value: 8215, icon: <CreditCard />, metric: "revenue" },
-];
-
-const METRICS: DashboardMetric[] = [
-  {
-    id: "users",
-    label: "New users",
-    icon: <UserPlus />,
-    noun: ["new user", "new users"],
-    series: series(
-      [38, 42, 29, 51, 47, 58, 24],
-      [212, 248, 231, 265, 96],
-      [820, 910, 1040, 980, 1120, 1210, 1185, 1302, 1094],
-    ),
-    change: { day: 12.5, week: 6.8, month: 9.1 },
-  },
-  {
-    id: "posts",
-    label: "Posts",
-    icon: <PenLine />,
-    noun: ["post", "posts"],
-    series: series(
-      [6, 9, 4, 7, 8, 11, 3],
-      [34, 41, 38, 45, 12],
-      [120, 134, 151, 142, 160, 171, 166, 184, 149],
-    ),
-    change: { day: -4.2, week: 3.1, month: 5.6 },
-  },
-  {
-    id: "messages",
-    label: "Messages",
-    icon: <Mail />,
-    noun: ["message", "messages"],
-    series: series(
-      [22, 18, 25, 31, 27, 34, 14],
-      [118, 132, 125, 141, 48],
-      [480, 512, 560, 535, 590, 624, 610, 655, 571],
-    ),
-    change: { day: 2.3, week: -1.8, month: 4.4 },
-  },
-  {
-    id: "revenue",
-    label: "Revenue",
-    icon: <Wallet />,
-    currency: "USD",
-    series: series(
-      [3120, 2840, 1960, 4210, 3870, 4520, 1880],
-      [18200, 21400, 19800, 23100, 7400],
-      [62000, 68500, 74200, 71800, 79400, 84100, 82600, 90300, 76800],
-    ),
-    change: { day: 6.2, week: 4.9, month: 7.7 },
-  },
-];
-
-// Times relative to now, so the feed always reads as recent.
-const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
-
-// `person` puts an avatar on the row in the glass variant.
-const ACTIVITY: DashboardActivity[] = [
-  { id: 1, type: "user", title: "Priya Nair", subtitle: "Signed up on the Pro plan", person: "Priya Nair", date: minutesAgo(4) },
-  { id: 2, type: "payment", title: "$249.00 from Daniel Brooks", subtitle: "Team plan, yearly", person: "Daniel Brooks", date: minutesAgo(18) },
-  { id: 3, type: "message", title: "Question about invoices", subtitle: "marcus@northwind.io", date: minutesAgo(42) },
-  { id: 4, type: "post", title: "Designing calmer dashboards", subtitle: "By Ayesha Rahman", person: "Ayesha Rahman", date: minutesAgo(95) },
-  { id: 5, type: "payment", title: "$49.00 from Sofia Alvarez", subtitle: "Pro plan, monthly", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
-  { id: 6, type: "user", title: "Liam O'Connor", subtitle: "Invited by Ayesha Rahman", person: "Liam O'Connor", date: minutesAgo(190) },
-  { id: 7, type: "message", title: "Partnership enquiry", subtitle: "hello@lumen.studio", date: minutesAgo(26 * 60) },
-  { id: 8, type: "post", title: "Release notes: September", subtitle: "By Marcus Chen", person: "Marcus Chen", date: minutesAgo(28 * 60) },
-  { id: 9, type: "payment", title: "$129.00 from Hana Kobayashi", subtitle: "Team plan, monthly", status: "failed", person: "Hana Kobayashi", date: minutesAgo(30 * 60) },
-  { id: 10, type: "user", title: "Omar Haddad", subtitle: "Signed up on the Free plan", person: "Omar Haddad", date: minutesAgo(50 * 60) },
-  { id: 11, type: "post", title: "Building accessible components", subtitle: "By Daniel Brooks", person: "Daniel Brooks", date: minutesAgo(52 * 60) },
-  { id: 12, type: "message", title: "Feature request: Custom themes", subtitle: "dev@acme.corp", date: minutesAgo(55 * 60) },
-  { id: 13, type: "payment", title: "$399.00 from Acme Corp", subtitle: "Enterprise plan, yearly", date: minutesAgo(58 * 60) },
-  { id: 14, type: "post", title: "State management in 2026", subtitle: "By Priya Nair", person: "Priya Nair", date: minutesAgo(65 * 60) },
-  { id: 15, type: "message", title: "Webhook integration bug", subtitle: "support@startup.co", date: minutesAgo(70 * 60) },
-];
-
-const SOURCES: Record<DashboardPeriod, DashboardShare[]> = {
-  day: [
-    { id: "google", label: "Google", value: 412 },
-    { id: "direct", label: "Direct", value: 268 },
-    { id: "linkedin", label: "LinkedIn", value: 131 },
-    { id: "newsletter", label: "Newsletter", value: 74 },
-    { id: "x", label: "X", value: 38 },
-  ],
-  week: [
-    { id: "google", label: "Google", value: 2680 },
-    { id: "direct", label: "Direct", value: 1712 },
-    { id: "linkedin", label: "LinkedIn", value: 905 },
-    { id: "newsletter", label: "Newsletter", value: 640 },
-    { id: "x", label: "X", value: 251 },
-  ],
-  month: [
-    { id: "google", label: "Google", value: 9840 },
-    { id: "direct", label: "Direct", value: 6120 },
-    { id: "linkedin", label: "LinkedIn", value: 3310 },
-    { id: "newsletter", label: "Newsletter", value: 1870 },
-    { id: "x", label: "X", value: 700 },
-  ],
-};
-
-const SIGN_UPS: Record<DashboardPeriod, number> = { day: 24, week: 96, month: 1094 };
-
-const COUNTRIES: Record<DashboardPeriod, DashboardShare[]> = {
-  day: [
-    { id: "us", code: "US", label: "United States", value: 341 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 162 },
-    { id: "de", code: "DE", label: "Germany", value: 118 },
-    { id: "in", code: "IN", label: "India", value: 97 },
-    { id: "ca", code: "CA", label: "Canada", value: 76 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 59 },
-    { id: "au", code: "AU", label: "Australia", value: 70 },
-  ],
-  week: [
-    { id: "us", code: "US", label: "United States", value: 2210 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 1035 },
-    { id: "de", code: "DE", label: "Germany", value: 812 },
-    { id: "in", code: "IN", label: "India", value: 694 },
-    { id: "ca", code: "CA", label: "Canada", value: 503 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 461 },
-    { id: "au", code: "AU", label: "Australia", value: 473 },
-  ],
-  month: [
-    { id: "us", code: "US", label: "United States", value: 8120 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 3940 },
-    { id: "de", code: "DE", label: "Germany", value: 3010 },
-    { id: "in", code: "IN", label: "India", value: 2590 },
-    { id: "ca", code: "CA", label: "Canada", value: 1880 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 1610 },
-    { id: "au", code: "AU", label: "Australia", value: 690 },
-  ],
-};
-
-const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
-  day: [
-    { name: "Ayesha Rahman", posts: 2 },
-    { name: "Daniel Brooks", posts: 1 },
-    { name: "Priya Nair", posts: 1 },
-    { name: "Marcus Chen", posts: 1 },
-    { name: "Sofia Alvarez", posts: 1 },
-  ],
-  week: [
-    { name: "Ayesha Rahman", posts: 6 },
-    { name: "Daniel Brooks", posts: 4 },
-    { name: "Priya Nair", posts: 3 },
-    { name: "Marcus Chen", posts: 3 },
-    { name: "Sofia Alvarez", posts: 2 },
-  ],
-  month: [
-    { name: "Ayesha Rahman", posts: 18 },
-    { name: "Daniel Brooks", posts: 14 },
-    { name: "Priya Nair", posts: 11 },
-    { name: "Marcus Chen", posts: 9 },
-    { name: "Sofia Alvarez", posts: 7 },
-    { name: "Liam O'Connor", posts: 4 },
-  ],
-};
-
-// The glass variant's payments table; the classic look ignores it.
-const PAYMENTS: DashboardPayment[] = [
-  { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
-  { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
-  { id: "pay_3", amount: 129, currency: "USD", method: "Stripe", status: "failed", person: "Hana Kobayashi", date: minutesAgo(30 * 60) },
-  { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
-  { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
-  { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-export default function AdminDashboard({ variant = "glass", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
-  return (
-    <Dashboard
-      variant={variant}
-      bgImage={bgImage}
-      userName="Ayesha Rahman"
-      totals={TOTALS}
-      metrics={METRICS}
-      activity={ACTIVITY}
-      sources={SOURCES}
-      signUps={SIGN_UPS}
-      countries={COUNTRIES}
-      authors={AUTHORS}
-      payments={PAYMENTS}
-      links={{
-        activity: "#activity",
-        traffic: "#traffic",
-        countries: "#countries",
-        authors: "#authors",
-        payments: "#payments",
-      }}
-    />
-  );
-}
-```
-
-## Liquid Glass
-
-Fluid refractive glass built on SVG displacement filters, with specular highlights and ambient light.
-
-- Use `variant="liquid-glass"` wraps the dashboard in the liquid glass backdrop and refractive panes.
-
-```tsx
-"use client";
-
-import {
-  CreditCard,
-  FileText,
-  Mail,
-  PenLine,
-  UserPlus,
-  UsersRound,
-  Wallet,
-} from "lucide-react";
-import {
-  Dashboard,
-  type DashboardActivity,
-  type DashboardAuthor,
-  type DashboardMetric,
-  type DashboardPayment,
-  type DashboardPeriod,
-  type DashboardPoint,
-  type DashboardShare,
-  type DashboardTotal,
-  type DashboardVariant,
-} from "@/components/custom/blocks/DashboardBlock";
-
-// Replace everything below with your API's numbers — the section only reads props.
-
-const DAYS = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
-const WEEKS = ["Sep 1", "Sep 8", "Sep 15", "Sep 22", "Sep 29"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
-
-/** One series per period from plain numbers, oldest first. */
-const series = (
-  day: number[],
-  week: number[],
-  month: number[],
-): Record<DashboardPeriod, DashboardPoint[]> => ({
-  day: day.map((value, i) => ({ label: DAYS[i] ?? "", shortLabel: DAYS[i]?.charAt(0), value })),
-  week: week.map((value, i) => ({
-    label: WEEKS[i] ?? "",
-    shortLabel: WEEKS[i]?.split(" ")[1],
-    fullLabel: `Week of ${WEEKS[i]}`,
-    value,
-  })),
-  month: month.map((value, i) => ({ label: MONTHS[i] ?? "", shortLabel: MONTHS[i]?.charAt(0), value })),
-});
-
-// `metric` and `href` are read by the glass variant: each card reports what
-// the current period added and gets a round open button.
-const TOTALS: DashboardTotal[] = [
-  { label: "Total users", value: 12480, icon: <UsersRound />, metric: "users", href: "#users" },
-  { label: "Published posts", value: 1284, icon: <FileText />, metric: "posts", href: "#posts" },
-  { label: "Messages received", value: 3906, icon: <Mail />, metric: "messages", href: "#messages" },
-  { label: "Completed payments", value: 8215, icon: <CreditCard />, metric: "revenue" },
-];
-
-const METRICS: DashboardMetric[] = [
-  {
-    id: "users",
-    label: "New users",
-    icon: <UserPlus />,
-    noun: ["new user", "new users"],
-    series: series(
-      [38, 42, 29, 51, 47, 58, 24],
-      [212, 248, 231, 265, 96],
-      [820, 910, 1040, 980, 1120, 1210, 1185, 1302, 1094],
-    ),
-    change: { day: 12.5, week: 6.8, month: 9.1 },
-  },
-  {
-    id: "posts",
-    label: "Posts",
-    icon: <PenLine />,
-    noun: ["post", "posts"],
-    series: series(
-      [6, 9, 4, 7, 8, 11, 3],
-      [34, 41, 38, 45, 12],
-      [120, 134, 151, 142, 160, 171, 166, 184, 149],
-    ),
-    change: { day: -4.2, week: 3.1, month: 5.6 },
-  },
-  {
-    id: "messages",
-    label: "Messages",
-    icon: <Mail />,
-    noun: ["message", "messages"],
-    series: series(
-      [22, 18, 25, 31, 27, 34, 14],
-      [118, 132, 125, 141, 48],
-      [480, 512, 560, 535, 590, 624, 610, 655, 571],
-    ),
-    change: { day: 2.3, week: -1.8, month: 4.4 },
-  },
-  {
-    id: "revenue",
-    label: "Revenue",
-    icon: <Wallet />,
-    currency: "USD",
-    series: series(
-      [3120, 2840, 1960, 4210, 3870, 4520, 1880],
-      [18200, 21400, 19800, 23100, 7400],
-      [62000, 68500, 74200, 71800, 79400, 84100, 82600, 90300, 76800],
-    ),
-    change: { day: 6.2, week: 4.9, month: 7.7 },
-  },
-];
-
-// Times relative to now, so the feed always reads as recent.
-const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
-
-// `person` puts an avatar on the row in the glass variant.
-const ACTIVITY: DashboardActivity[] = [
-  { id: 1, type: "user", title: "Priya Nair", subtitle: "Signed up on the Pro plan", person: "Priya Nair", date: minutesAgo(4) },
-  { id: 2, type: "payment", title: "$249.00 from Daniel Brooks", subtitle: "Team plan, yearly", person: "Daniel Brooks", date: minutesAgo(18) },
-  { id: 3, type: "message", title: "Question about invoices", subtitle: "marcus@northwind.io", date: minutesAgo(42) },
-  { id: 4, type: "post", title: "Designing calmer dashboards", subtitle: "By Ayesha Rahman", person: "Ayesha Rahman", date: minutesAgo(95) },
-  { id: 5, type: "payment", title: "$49.00 from Sofia Alvarez", subtitle: "Pro plan, monthly", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
-  { id: 6, type: "user", title: "Liam O'Connor", subtitle: "Invited by Ayesha Rahman", person: "Liam O'Connor", date: minutesAgo(190) },
-  { id: 7, type: "message", title: "Partnership enquiry", subtitle: "hello@lumen.studio", date: minutesAgo(26 * 60) },
-  { id: 8, type: "post", title: "Release notes: September", subtitle: "By Marcus Chen", person: "Marcus Chen", date: minutesAgo(28 * 60) },
-  { id: 9, type: "payment", title: "$129.00 from Hana Kobayashi", subtitle: "Team plan, monthly", status: "failed", person: "Hana Kobayashi", date: minutesAgo(30 * 60) },
-  { id: 10, type: "user", title: "Omar Haddad", subtitle: "Signed up on the Free plan", person: "Omar Haddad", date: minutesAgo(50 * 60) },
-  { id: 11, type: "post", title: "Building accessible components", subtitle: "By Daniel Brooks", person: "Daniel Brooks", date: minutesAgo(52 * 60) },
-  { id: 12, type: "message", title: "Feature request: Custom themes", subtitle: "dev@acme.corp", date: minutesAgo(55 * 60) },
-  { id: 13, type: "payment", title: "$399.00 from Acme Corp", subtitle: "Enterprise plan, yearly", date: minutesAgo(58 * 60) },
-  { id: 14, type: "post", title: "State management in 2026", subtitle: "By Priya Nair", person: "Priya Nair", date: minutesAgo(65 * 60) },
-  { id: 15, type: "message", title: "Webhook integration bug", subtitle: "support@startup.co", date: minutesAgo(70 * 60) },
-];
-
-const SOURCES: Record<DashboardPeriod, DashboardShare[]> = {
-  day: [
-    { id: "google", label: "Google", value: 412 },
-    { id: "direct", label: "Direct", value: 268 },
-    { id: "linkedin", label: "LinkedIn", value: 131 },
-    { id: "newsletter", label: "Newsletter", value: 74 },
-    { id: "x", label: "X", value: 38 },
-  ],
-  week: [
-    { id: "google", label: "Google", value: 2680 },
-    { id: "direct", label: "Direct", value: 1712 },
-    { id: "linkedin", label: "LinkedIn", value: 905 },
-    { id: "newsletter", label: "Newsletter", value: 640 },
-    { id: "x", label: "X", value: 251 },
-  ],
-  month: [
-    { id: "google", label: "Google", value: 9840 },
-    { id: "direct", label: "Direct", value: 6120 },
-    { id: "linkedin", label: "LinkedIn", value: 3310 },
-    { id: "newsletter", label: "Newsletter", value: 1870 },
-    { id: "x", label: "X", value: 700 },
-  ],
-};
-
-const SIGN_UPS: Record<DashboardPeriod, number> = { day: 24, week: 96, month: 1094 };
-
-const COUNTRIES: Record<DashboardPeriod, DashboardShare[]> = {
-  day: [
-    { id: "us", code: "US", label: "United States", value: 341 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 162 },
-    { id: "de", code: "DE", label: "Germany", value: 118 },
-    { id: "in", code: "IN", label: "India", value: 97 },
-    { id: "ca", code: "CA", label: "Canada", value: 76 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 59 },
-    { id: "au", code: "AU", label: "Australia", value: 70 },
-  ],
-  week: [
-    { id: "us", code: "US", label: "United States", value: 2210 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 1035 },
-    { id: "de", code: "DE", label: "Germany", value: 812 },
-    { id: "in", code: "IN", label: "India", value: 694 },
-    { id: "ca", code: "CA", label: "Canada", value: 503 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 461 },
-    { id: "au", code: "AU", label: "Australia", value: 473 },
-  ],
-  month: [
-    { id: "us", code: "US", label: "United States", value: 8120 },
-    { id: "gb", code: "GB", label: "United Kingdom", value: 3940 },
-    { id: "de", code: "DE", label: "Germany", value: 3010 },
-    { id: "in", code: "IN", label: "India", value: 2590 },
-    { id: "ca", code: "CA", label: "Canada", value: 1880 },
-    { id: "bd", code: "BD", label: "Bangladesh", value: 1610 },
-    { id: "au", code: "AU", label: "Australia", value: 690 },
-  ],
-};
-
-const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
-  day: [
-    { name: "Ayesha Rahman", posts: 2 },
-    { name: "Daniel Brooks", posts: 1 },
-    { name: "Priya Nair", posts: 1 },
-    { name: "Marcus Chen", posts: 1 },
-    { name: "Sofia Alvarez", posts: 1 },
-  ],
-  week: [
-    { name: "Ayesha Rahman", posts: 6 },
-    { name: "Daniel Brooks", posts: 4 },
-    { name: "Priya Nair", posts: 3 },
-    { name: "Marcus Chen", posts: 3 },
-    { name: "Sofia Alvarez", posts: 2 },
-  ],
-  month: [
-    { name: "Ayesha Rahman", posts: 18 },
-    { name: "Daniel Brooks", posts: 14 },
-    { name: "Priya Nair", posts: 11 },
-    { name: "Marcus Chen", posts: 9 },
-    { name: "Sofia Alvarez", posts: 7 },
-    { name: "Liam O'Connor", posts: 4 },
-  ],
-};
-
-// The glass variant's payments table; the classic look ignores it.
-const PAYMENTS: DashboardPayment[] = [
-  { id: "pay_1", amount: 249, currency: "USD", method: "Stripe", person: "Daniel Brooks", date: minutesAgo(18) },
-  { id: "pay_2", amount: 49, currency: "USD", method: "PayPal", status: "pending", person: "Sofia Alvarez", date: minutesAgo(150) },
-  { id: "pay_3", amount: 129, currency: "USD", method: "Stripe", status: "failed", person: "Hana Kobayashi", date: minutesAgo(30 * 60) },
-  { id: "pay_4", amount: 399, currency: "USD", method: "Bank transfer", person: "Acme Corp", date: minutesAgo(58 * 60) },
-  { id: "pay_5", amount: 19, currency: "USD", method: "Lemon Squeezy", date: minutesAgo(73 * 60) },
-  { id: "pay_6", amount: 249, currency: "USD", method: "Stripe", person: "Priya Nair", date: minutesAgo(96 * 60) },
-];
-
-export default function AdminDashboard({ variant = "liquid-glass", bgImage }: { variant?: DashboardVariant; bgImage?: string }) {
-  return (
-    <Dashboard
-      variant={variant}
-      bgImage={bgImage}
-      userName="Ayesha Rahman"
-      totals={TOTALS}
-      metrics={METRICS}
-      activity={ACTIVITY}
-      sources={SOURCES}
-      signUps={SIGN_UPS}
-      countries={COUNTRIES}
-      authors={AUTHORS}
-      payments={PAYMENTS}
-      links={{
-        activity: "#activity",
-        traffic: "#traffic",
-        countries: "#countries",
-        authors: "#authors",
-        payments: "#payments",
-      }}
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-[880px]">
+        <CompactSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+          <CompactSidebar
+            groups={SIDEBAR_GROUPS}
+            defaultActiveId="orders"
+            labels={{
+              navigation: "Main navigation",
+              collapse: "Collapse sidebar",
+              expand: "Expand sidebar",
+              openMenu: "Open menu",
+              menuTitle: "Menu",
+            }}
+            brand={{
+              name: "Cargoly",
+              logo: <span aria-hidden className="size-[18px] rounded-full border-[5px] border-primary" />,
+            }}
+            footer={({ collapsed }) => (
+              <CompactSidebarFooter
+                collapsed={collapsed}
+                user={{
+                  name: "Jordan Lee",
+                  caption: "Austin, TX",
+                  image:
+                    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+                  online: true,
+                }}
+                labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
+                onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
+              />
+            )}
+          />
+          <LogisticsDashboard
+            data={DATA}
+            labels={LABELS}
+            locale="en-US"
+            leading={<CompactSidebarTrigger label="Open menu" />}
+          />
+        </CompactSidebarProvider>
+      </div>
+    </div>
   );
 }
 ```
@@ -804,6 +305,8 @@ export default function AdminDashboard({ variant = "liquid-glass", bgImage }: { 
 **Agent notes**
 
 - Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item; pick the look with `variant` (`"classic" | "glass" | "liquid-glass"`) and ask the user which one first.
+- `LogisticsDashboard` is its own item, `dashboard-logistics` (`@/components/custom/blocks/LogisticsDashboardBlock`). It takes `data` and `labels`, both required. The route map loads MapLibre in the browser and needs network access to its tiles. The vehicle picture is the `imageSrc` you pass.
+- `FinanceDashboard` is its own item, `dashboard-finance` (`@/components/custom/blocks/FinanceDashboardBlock`). Ask which dashboard the user wants and install only that item. It takes `data` and `labels`, both required, and holds no sample data.
 - Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
 - `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
 
@@ -879,9 +382,40 @@ All 3 options as live previews: https://avaraui.com/view/dashboard
 | `series` | `Record<"day" \| "week" \| "month", { label, shortLabel?, fullLabel?, value }[]>` | Oldest first. `shortLabel` is used on phones, `fullLabel` in the tooltip and for screen readers. |
 | `change` | `Partial<Record<DashboardPeriod, number \| null>>` | Percent change of the current point against the one before (`12.5` is +12.5%). |
 
+### FinanceDashboard
+
+The Finance overview item. Import `{ FinanceDashboard }` from `@/components/custom/blocks/FinanceDashboardBlock`.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `data` | `FinanceDashboardData` | User, accounts, wallets, stats, overview series per period, goals and transactions. Required. |
+| `labels` | `FinanceLabels` | Every visible string. Required. |
+| `locale` | `string` | BCP 47 tag for numbers and dates. Defaults to the browser's. |
+| `currency` / `period` / `statusFilter` | `string` / `string` / `FinanceTransactionStatus[]` | Controlled values. Each has a `default…` twin and an `on…Change` callback. |
+| `loading` / `overviewError` | `boolean` / `string` | Skeleton bodies, or an alert in place of the chart. |
+| `leading` | `ReactNode` | Placed before the search field, usually the sidebar's drawer trigger. |
+| `onSend` / `onRequest` / `onAddWallet` | `(payload) => void` | Fired from the money dialogs. Also `onSearch`, `onExport`, `onTopAction`, `onUserMenu`, `onCardAction`, `onRowAction` and `onGoalToggle`. |
+| `linkComponent` / `imageComponent` | `ElementType` | Defaults to `a` and `img`. |
+
+### LogisticsDashboard
+
+The Logistics overview item. Import `{ LogisticsDashboard }` from `@/components/custom/blocks/LogisticsDashboardBlock`.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `data` | `LogisticsDashboardData` | Greeting, top actions, three KPI series, package, order with steps and deliveries, speed, map route and vehicle. Required. |
+| `labels` | `LogisticsLabels` | Every visible string, including the dialog. Required. |
+| `locale` | `string` | BCP 47 tag for numbers and times. Defaults to the browser's. |
+| `loading` / `errors` | `boolean` / `Partial<Record<LogisticsRegion, string>>` | Skeleton bodies, or an alert in place of one region (`stats`, `package`, `order`, `speed`, `map`, `vehicle`). |
+| `deliveriesOpen` | `boolean` | Controlled deliveries row, with `defaultDeliveriesOpen` and `onDeliveriesOpenChange`. |
+| `leading` | `ReactNode` | Placed before the greeting, usually the sidebar's drawer trigger. |
+| `onCreateOrder` / `onTopAction` / `onCall` | `(payload) => void` | Fired from the dialog, the round buttons and the call button. Also `onViewMore`, `onVehicleChange` and `onMapExpand`. |
+| `linkComponent` / `imageComponent` | `ElementType` | Defaults to `a` and `img`. |
+
 ## Works with other components
 
-- Wrap it in [Sidebar Section](https://avaraui.com/docs/nextjs/sidebar) for app navigation around the content column.
+- Wrap it in [Sidebar Section](https://avaraui.com/docs/nextjs/sidebar) for app navigation around the content column. `FinanceDashboard` pairs with the Grouped sidebar.
+- `LogisticsDashboard` pairs with the Compact sidebar on the [Sidebar Section](https://avaraui.com/docs/nextjs/sidebar) page.
 - Use [Support Dashboard](https://avaraui.com/docs/nextjs/support-dashboard) for the helpdesk side of the same app.
 - The trend line is the [Chart](https://avaraui.com/docs/nextjs/chart) and the period switches are [Toggle Group](https://avaraui.com/docs/nextjs/toggle-group).
 
@@ -900,6 +434,22 @@ It writes one row per point with a column per metric, so give every metric the s
 ## Why do the greeting and times appear after load?
 
 They read the visitor's clock after mount so the server render and the browser agree. Pass `now` to pin a time for tests or screenshots.
+
+## How do I draw my own route on the Logistics map?
+
+Set `data.map.center` and `zoom`, then pass the driven part as `done` and the rest as `remaining`, both as `[lng, lat]` lists. The arrow sits where `done` ends. Markers come from `data.map.markers`.
+
+## Why is the text in the Logistics dashboard so small?
+
+From a 672 px column up it follows the reference density, with 5 to 10 px detail type. Below that every size steps up, and phone widths use 12 to 16 px. Keep the dashboard in a column of about 700 to 900 px.
+
+## How do I use the Finance overview with my API?
+
+Map your response to `data`, show `loading` while it fetches, and pass `overviewError` when the chart series fails. Handle `onSend`, `onRequest` and `onRowAction` to call your endpoints.
+
+## How do I translate or re-currency it?
+
+Pass your strings through `labels` and a `locale`. Money is formatted with `Intl`, using each wallet's own currency code.
 
 ---
 

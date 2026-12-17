@@ -1551,3 +1551,49 @@ export const TargetIcon = defineIcon("Target", "pulse", [
   ["circle", {"cx":"12","cy":"12","r":"6"}],
   ["circle", {"cx":"12","cy":"12","r":"2"}],
 ]);
+
+export const FunnelIcon = defineIcon("Funnel", "pulse", [
+  ["path", {"d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"}],
+]);
+
+export const ListTodoIcon = defineIcon("ListTodo", "nudgeRight", [
+  ["path", {"d":"M13 5h8"}],
+  ["path", {"d":"M13 12h8"}],
+  ["path", {"d":"M13 19h8"}],
+  ["path", {"d":"m3 17 2 2 4-4"}],
+  ["rect", {"x":"3","y":"4","width":"6","height":"6","rx":"1"}],
+]);
+
+export const ShieldUserIcon = defineIcon("ShieldUser", "pulse", [
+  ["path", {"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],
+  ["path", {"d":"M6.376 18.91a6 6 0 0 1 11.249.003"}],
+  ["circle", {"cx":"12","cy":"11","r":"4"}],
+]);
+
+export const EllipsisVerticalIcon = defineIcon("EllipsisVertical", "bounce", [
+  ["circle", {"cx":"12","cy":"12","r":"1"}],
+  ["circle", {"cx":"12","cy":"5","r":"1"}],
+  ["circle", {"cx":"12","cy":"19","r":"1"}],
+]);
+
+export const GiftIcon = defineIcon("Gift", "wiggle", [
+  ["path", {"d":"M12 7v14"}],
+  ["path", {"d":"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"}],
+  ["path", {"d":"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"}],
+  ["rect", {"x":"3","y":"7","width":"18","height":"4","rx":"1"}],
+]);
+
+export const ChevronsRightIcon = defineIcon("ChevronsRight", "nudgeRight", [
+  ["path", {"d":"m6 17 5-5-5-5"}],
+  ["path", {"d":"m13 17 5-5-5-5"}],
+]);
+
+export const ChevronUpIcon = defineIcon("ChevronUp", "nudgeUp", [
+  ["path", {"d":"m18 15-6-6-6 6"}],
+]);
+
+export const RouteIcon = defineIcon("Route", "draw", [
+  ["path", {"d":"M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15"}],
+  ["circle", {"cx":"18","cy":"19","r":"3"}],
+  ["circle", {"cx":"6","cy":"5","r":"3"}],
+]);

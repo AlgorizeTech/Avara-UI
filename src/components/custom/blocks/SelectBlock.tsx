@@ -33,7 +33,7 @@ import React, {
 // TYPES
 // ==========================================
 export type SelectVariant = "default" | "well";
-export type SelectSize = "sm" | "md" | "lg";
+export type SelectSize = "xs" | "sm" | "md" | "lg";
 
 export interface SelectOption {
   label: string;
@@ -126,6 +126,15 @@ const skins: Record<SelectVariant, Skin> = {
 
 
 const scales: Record<SelectSize, Scale> = {
+  xs: {
+    field: "min-h-5 gap-1 py-0 pl-2 pr-1 text-[10px]",
+    text: "text-[10px]",
+    tile: "size-3.5 rounded-full p-0",
+    chipTile: "size-3 rounded-full p-0",
+    option: "gap-2 px-2 py-1 text-[11px]",
+    chevronBox: "size-3",
+    chevron: "size-3",
+  },
   sm: {
     field: "min-h-9 gap-1.5 py-1 pl-3 pr-2 text-xs",
     text: "text-xs",
@@ -548,7 +557,7 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
               className={cn(
                 "group flex cursor-pointer items-center gap-2.5 self-stretch rounded-full text-left outline-none",
                 "focus-visible:outline-none",
-                multiple && selectedOptions.length > 0 ? "flex-none" : "min-w-[4.5rem] flex-1",
+                multiple && selectedOptions.length > 0 ? "flex-none" : scale === scales.xs ? "min-w-0 flex-1" : "min-w-[4.5rem] flex-1",
               )}
             >
               {single?.leading ? <Tile className={cn(scale.tile, skin.tile)}>{single.leading}</Tile> : null}
@@ -570,13 +579,14 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
               <span
                 aria-hidden
                 className={cn(
-                  "grid size-6 shrink-0 place-items-center rounded-full transition-transform duration-500",
+                  "grid shrink-0 place-items-center rounded-full transition-transform duration-500",
+                  scale.chevronBox ?? "size-6",
                   SOFT,
                   skin.mute,
                   open && "rotate-180",
                 )}
               >
-                <ChevronDownIcon className="size-4" />
+                <ChevronDownIcon className={scale.chevron ?? "size-4"} />
               </span>
             </button>
           </div>

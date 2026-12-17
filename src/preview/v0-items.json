@@ -408,6 +408,12 @@
     "glass": "Dashboard — Glass",
     "liquid-glass": "Dashboard — Liquid Glass"
   },
+  "dashboard-finance": {
+    "finance-overview": "Dashboard Finance — Finance overview"
+  },
+  "dashboard-logistics": {
+    "dashboard-logistics-overview": "Dashboard Logistics — Dashboard: Logistics overview"
+  },
   "data-flow": {
     "sources-core-outputs": "Data Flow — Sources, core, outputs"
   },
@@ -1073,6 +1079,12 @@
     "curved": "Sidebar — Curved",
     "sidebar": "Sidebar",
     "collapsed-rail": "Sidebar — Collapsed rail"
+  },
+  "sidebar-grouped": {
+    "grouped": "Sidebar Grouped — Grouped"
+  },
+  "sidebar-compact": {
+    "compact": "Sidebar Compact — Compact"
   },
   "skeleton": {
     "feed-post": "Skeleton — Feed post",

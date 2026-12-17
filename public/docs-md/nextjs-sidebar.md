@@ -13,241 +13,107 @@ A composable app sidebar with a collapsing rail on desktop and a flyout on mobil
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/sidebar.json
+npx shadcn@latest add https://avaraui.com/r/sidebar-compact.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/sidebar
+npx shadcn@latest add @avara-ui/sidebar-compact
 ```
 
-### Sidebar
+### Compact
 
-Wrap the shell in `SidebarProvider`, then compose header, groups and footer.
+A filled active row, a user card and a Light / Dark switch. Fold it to an icon rail with the round toggle, or narrow the preview for the drawer.
 
-- `color` on the provider themes every active item below it.
-- `active` on a `SidebarItem` is what highlights it in that colour.
-- `label` on a `SidebarGroup` is the uppercase cluster header — it hides itself when collapsed.
+- `footer` takes CompactSidebarFooter: the user card and the theme switch, which becomes one round button in the rail.
+- `onThemeChange` receives "light" or "dark"; the sidebar does not change the page theme itself.
 
 ```tsx
 "use client";
 
 import {
-  MobileSidebarTrigger,
-  Sidebar,
-  SidebarBrand,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarHeader,
-  SidebarItem,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/custom/blocks/SidebarBlock";
-import { Bell, CreditCard, HelpCircle, Hexagon, LayoutDashboard, LogOut, Search, Settings, Users } from "lucide-react";
-import { useState } from "react";
-
-export default function AppLayout() {
-  const [activeRoute, setActiveRoute] = useState("Dashboard");
-
-  return (
-    <div className="w-full h-[680px] border border-border rounded-2xl overflow-hidden relative">
-      <SidebarProvider color="primary" defaultExpanded={true} className="min-h-full h-full">
-        <Sidebar variant="attached">
-          <SidebarHeader>
-            <SidebarBrand
-              icon={
-                <Hexagon className="w-6 h-6 text-primary" fill="currentColor" />
-              }
-            >
-              Nexus UI
-            </SidebarBrand>
-          </SidebarHeader>
-
-          <SidebarContent>
-            <SidebarGroup label="Platform">
-              <SidebarItem
-                icon={<LayoutDashboard className="w-5 h-5" />}
-                active={activeRoute === "Dashboard"}
-                onClick={() => setActiveRoute("Dashboard")}
-              >
-                Dashboard
-              </SidebarItem>
-              <SidebarItem
-                icon={<Users className="w-5 h-5" />}
-                active={activeRoute === "Customers"}
-                onClick={() => setActiveRoute("Customers")}
-              >
-                Customers
-              </SidebarItem>
-              <SidebarItem
-                icon={<CreditCard className="w-5 h-5" />}
-                active={activeRoute === "Billing"}
-                onClick={() => setActiveRoute("Billing")}
-              >
-                Billing
-              </SidebarItem>
-            </SidebarGroup>
-
-            <SidebarGroup label="Support">
-              <SidebarItem icon={<HelpCircle className="w-5 h-5" />}>
-                Help Center
-              </SidebarItem>
-              <SidebarItem icon={<Settings className="w-5 h-5" />}>
-                Settings
-              </SidebarItem>
-            </SidebarGroup>
-          </SidebarContent>
-
-          <SidebarFooter>
-            <SidebarItem icon={<LogOut className="w-5 h-5" />}>
-              Log out
-            </SidebarItem>
-          </SidebarFooter>
-        </Sidebar>
-
-        <div className="flex-1 flex flex-col min-w-0 bg-background">
-          <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-background">
-            <div className="flex items-center gap-3">
-              <MobileSidebarTrigger className="md:hidden" />
-              <SidebarTrigger />
-              <h1 className="text-lg font-semibold text-foreground">
-                Dashboard
-              </h1>
-            </div>
-            <div className="flex items-center gap-4">
-              <Search className="w-5 h-5 text-muted-foreground" />
-              <Bell className="w-5 h-5 text-muted-foreground" />
-              <div className="w-8 h-8 rounded-full bg-muted" />
-            </div>
-          </header>
-
-          <main className="flex-1 p-6 overflow-y-auto">
-            <div className="w-full h-32 border-2 border-dashed border-border rounded-xl flex items-center justify-center text-muted-foreground">
-              Main Content Area
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-              <div className="w-full h-48 bg-muted rounded-xl" />
-              <div className="w-full h-48 bg-muted rounded-xl" />
-            </div>
-          </main>
-        </div>
-      </SidebarProvider>
-    </div>
-  );
-}
-```
-
-### Collapsed rail
-
-- Set `defaultExpanded={false}` to boot straight into the icon rail — item icons centre themselves and labels become hover tooltips.
-
-```tsx
-"use client";
-
+  CompactSidebar,
+  CompactSidebarFooter,
+  CompactSidebarProvider,
+  CompactSidebarTrigger,
+  type CompactSidebarGroup,
+} from "@/components/custom/blocks/SidebarCompactBlock";
 import {
-  MobileSidebarTrigger,
-  Sidebar,
-  SidebarBrand,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarHeader,
-  SidebarItem,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/custom/blocks/SidebarBlock";
-import { Bell, CreditCard, HelpCircle, Hexagon, LayoutDashboard, LogOut, Search, Settings, Users } from "lucide-react";
-import { useState } from "react";
+  GlobeIcon,
+  HomeIcon,
+  MailIcon,
+  RouteIcon,
+  SettingsIcon,
+  TruckIcon,
+} from "@/components/custom/ui/animated-icons";
 
-export default function RailLayout() {
-  const [activeRoute, setActiveRoute] = useState("Dashboard");
+// SAMPLE DATA: replace with your own routes and user. Nothing below is read by the component itself.
+const GROUPS: CompactSidebarGroup[] = [
+  {
+    id: "main",
+    items: [
+      { id: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
+      { id: "orders", label: "Orders", icon: <TruckIcon /> },
+      { id: "shipments", label: "Shipments", icon: <RouteIcon /> },
+      { id: "map", label: "Map Overview", icon: <GlobeIcon /> },
+      { id: "messages", label: "Messages", icon: <MailIcon />, badge: "2" },
+      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+    ],
+  },
+];
 
+export default function SidebarCompactDemo() {
   return (
-    <div className="w-full h-[680px] border border-border rounded-2xl overflow-hidden relative">
-      <SidebarProvider color="primary" defaultExpanded={false} className="min-h-full h-full">
-        <Sidebar variant="attached">
-          <SidebarHeader>
-            <SidebarBrand
-              icon={
-                <Hexagon className="w-6 h-6 text-primary" fill="currentColor" />
-              }
-            >
-              Nexus UI
-            </SidebarBrand>
-          </SidebarHeader>
-
-          <SidebarContent>
-            <SidebarGroup label="Platform">
-              <SidebarItem
-                icon={<LayoutDashboard className="w-5 h-5" />}
-                active={activeRoute === "Dashboard"}
-                onClick={() => setActiveRoute("Dashboard")}
-              >
-                Dashboard
-              </SidebarItem>
-              <SidebarItem
-                icon={<Users className="w-5 h-5" />}
-                active={activeRoute === "Customers"}
-                onClick={() => setActiveRoute("Customers")}
-              >
-                Customers
-              </SidebarItem>
-              <SidebarItem
-                icon={<CreditCard className="w-5 h-5" />}
-                active={activeRoute === "Billing"}
-                onClick={() => setActiveRoute("Billing")}
-              >
-                Billing
-              </SidebarItem>
-            </SidebarGroup>
-
-            <SidebarGroup label="Support">
-              <SidebarItem icon={<HelpCircle className="w-5 h-5" />}>
-                Help Center
-              </SidebarItem>
-              <SidebarItem icon={<Settings className="w-5 h-5" />}>
-                Settings
-              </SidebarItem>
-            </SidebarGroup>
-          </SidebarContent>
-
-          <SidebarFooter>
-            <SidebarItem icon={<LogOut className="w-5 h-5" />}>
-              Log out
-            </SidebarItem>
-          </SidebarFooter>
-        </Sidebar>
-
-        <div className="flex-1 flex flex-col min-w-0 bg-background">
-          <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-background">
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <CompactSidebarProvider className="min-h-[560px] overflow-hidden rounded-[1.75rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+          <CompactSidebar
+            groups={GROUPS}
+            defaultActiveId="orders"
+            labels={{
+              navigation: "Main navigation",
+              collapse: "Collapse sidebar",
+              expand: "Expand sidebar",
+              openMenu: "Open menu",
+              menuTitle: "Menu",
+            }}
+            brand={{
+              name: "Cargoly",
+              logo: <span aria-hidden className="size-[18px] rounded-full border-[5px] border-primary" />,
+            }}
+            footer={({ collapsed }) => (
+              <CompactSidebarFooter
+                collapsed={collapsed}
+                user={{
+                  name: "Jordan Lee",
+                  caption: "Austin, TX",
+                  image:
+                    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+                  online: true,
+                }}
+                labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
+                onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
+              />
+            )}
+          />
+          <div className="min-w-0 flex-1 bg-[#F7F7F6] p-4 dark:bg-background/50">
             <div className="flex items-center gap-3">
-              <MobileSidebarTrigger className="md:hidden" />
-              <SidebarTrigger />
-              <h1 className="text-lg font-semibold text-foreground">
-                Dashboard
-              </h1>
+              <CompactSidebarTrigger label="Open menu" />
+              <div>
+                <p className="text-sm font-semibold text-foreground">Page content</p>
+                <p className="text-xs text-muted-foreground">Fold the sidebar with the round button, or shrink the preview.</p>
+              </div>
             </div>
-            <div className="flex items-center gap-4">
-              <Search className="w-5 h-5 text-muted-foreground" />
-              <Bell className="w-5 h-5 text-muted-foreground" />
-              <div className="w-8 h-8 rounded-full bg-muted" />
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="h-32 rounded-xl bg-card" />
+              <div className="h-32 rounded-xl bg-card" />
+              <div className="h-40 rounded-xl bg-card sm:col-span-2" />
             </div>
-          </header>
-
-          <main className="flex-1 p-6 overflow-y-auto">
-            <div className="w-full h-32 border-2 border-dashed border-border rounded-xl flex items-center justify-center text-muted-foreground">
-              Main Content Area
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-              <div className="w-full h-48 bg-muted rounded-xl" />
-              <div className="w-full h-48 bg-muted rounded-xl" />
-            </div>
-          </main>
-        </div>
-      </SidebarProvider>
+          </div>
+        </CompactSidebarProvider>
+      </div>
     </div>
   );
 }
@@ -278,6 +144,7 @@ export default function RailLayout() {
 - Import the parts from `@/components/custom/blocks/SidebarBlock`. Wrap everything in `SidebarProvider`; the trigger and the mobile trigger read it.
 - `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`; it is its own item (`sidebar-curved-wave`, import from `@/components/custom/blocks/SidebarCurvedWaveBlock`) and needs no other sidebar part.
 - `Sidebar` takes `variant="attached" | "floating"`. Groups take `collapsible` and `defaultOpen`.
+- `GroupedSidebar` is its own item, `sidebar-grouped` (`@/components/custom/blocks/SidebarGroupedBlock`). Wrap it and the content in `GroupedSidebarProvider`, and put `GroupedSidebarTrigger` in the content for the mobile drawer. Ask which sidebar the user wants and install only that item.
 
 **Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -314,6 +181,7 @@ All 3 options as live previews: https://avaraui.com/view/sidebar
    - Install: `npx shadcn@latest add @avara-ui/sidebar`
    - Set these props: `{"variant":"attached"}`
    - Docs: https://avaraui.com/docs/nextjs/sidebar#sidebar
+- `CompactSidebar` is its own item, `sidebar-compact` (`@/components/custom/blocks/SidebarCompactBlock`). It is the `solid` skin of `GroupedSidebar`, which installs with it. Pass `CompactSidebarFooter` as `footer` and handle `onThemeChange` yourself.
 
 ## Props Reference
 
@@ -336,6 +204,28 @@ All 3 options as live previews: https://avaraui.com/view/sidebar
 | `CurvedSidebar` | `waveColor` | `string` | Optional custom color class. Defaults to theme primary. |
 | All Components | `className` | `string` | Standard Tailwind overrides for layout, margin, or padding. |
 
+### GroupedSidebar
+
+Import `{ GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger }` from `@/components/custom/blocks/SidebarGroupedBlock`.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `groups` | `GroupedSidebarGroup[]` | Labelled groups of items. An item may carry a `badge` or `children`. Required. |
+| `labels` | `GroupedSidebarLabels` | The toggle, drawer and navigation names. Required. |
+| `brand` / `promo` / `footer` | `object` / `object` / `ReactNode` | Header mark, upgrade card and a bottom slot. The footer may be a function receiving `{ collapsed }`. |
+| `activeId` / `onNavigate` | `string` / `(id, item) => void` | Controlled selection. `defaultActiveId` leaves it uncontrolled. |
+| `collapsed` / `mobileOpen` | `boolean` | Controlled rail and drawer, with `defaultCollapsed` and `on…Change` twins. |
+
+### CompactSidebar
+
+Import `{ CompactSidebar, CompactSidebarFooter, CompactSidebarProvider, CompactSidebarTrigger }` from `@/components/custom/blocks/SidebarCompactBlock`. It takes the same props as `GroupedSidebar` except `promo`, plus the footer below.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `groups` / `labels` | `CompactSidebarGroup[]` / `CompactSidebarLabels` | Items (one unlabelled group is the usual shape) and the toggle, drawer and navigation names. Required. |
+| `footer` | `ReactNode \| ({'{ collapsed }'}) => ReactNode` | Normally `CompactSidebarFooter`, which takes `user`, `labels` and `theme` / `defaultTheme` / `onThemeChange`. |
+| `activeId` / `collapsed` / `mobileOpen` | `string` / `boolean` | Controlled, with `default…` and `on…Change` twins. |
+
 ## Works with other components
 
 - Use it around [Dashboard](https://avaraui.com/docs/nextjs/dashboard) or [Support Dashboard](https://avaraui.com/docs/nextjs/support-dashboard) as the app shell.
@@ -357,6 +247,14 @@ No. `SidebarProvider` holds the state in a React context, so the trigger, groups
 ## Can I use it without Next.js?
 
 Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
+
+## How does the Grouped sidebar fold?
+
+The round toggle shrinks it to an icon rail with tooltips. Below the shell's narrow width the rail gives way to a drawer opened by `GroupedSidebarTrigger`.
+
+## How does the Compact sidebar switch the theme?
+
+`CompactSidebarFooter` only reports the choice through `onThemeChange("light" | "dark")`. Wire it to your theme provider; pass `theme` to keep the switch in step with it. In the icon rail the switch is one round button.
 
 ---
 
