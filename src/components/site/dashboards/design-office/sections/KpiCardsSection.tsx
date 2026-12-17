@@ -134,34 +134,34 @@ export function KpiCardsSection({
               delay: prefersReducedMotion ? 0 : idx * 0.06,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+            className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
           >
             {/* Outer Header Strip */}
-            <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-              <Icon className="size-3 text-[#52525b]" />
+            <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+              <Icon className="size-3 text-[color:var(--do-text-muted)]" />
               <span>{kpi.title}</span>
             </div>
 
-            {/* Inner White Card */}
-            <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+            {/* Inner Card */}
+            <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
               {/* Metric Value + Arrow */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 flex-wrap items-baseline gap-1.5">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <KpiCountUp raw={kpi.value} multiplier={periodMultiplier} />
                   </span>
                   {"inlineBadge" in kpi && kpi.inlineBadge && (
-                    <span className="rounded-md bg-[#e9f9ef] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#16a34a]">
+                    <span className="rounded-md bg-[var(--do-green-bg)] px-1.5 py-0.5 text-[9.5px] font-semibold text-[color:var(--do-green-text)]">
                       {kpi.inlineBadge}
                     </span>
                   )}
                   {"unit" in kpi && kpi.unit && (
-                    <span className="text-[11px] font-normal text-[#71717a]">
+                    <span className="text-[11px] font-normal text-[color:var(--do-text-subtle)]">
                       {kpi.unit}
                     </span>
                   )}
                 </div>
-                <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
               </div>
 
               {/* Footer Delta Row */}
@@ -170,8 +170,8 @@ export function KpiCardsSection({
                   className={cn(
                     "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                     isUp
-                      ? "bg-[#e9f9ef] text-[#16a34a]"
-                      : "bg-[#feecec] text-[#ef4444]",
+                      ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                      : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                   )}
                 >
                   {isUp ? (
@@ -181,7 +181,7 @@ export function KpiCardsSection({
                   )}
                   <span>{kpi.delta}</span>
                 </span>
-                <span className="text-[#71717a]">{kpi.note}</span>
+                <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
               </div>
             </div>
           </motion.article>

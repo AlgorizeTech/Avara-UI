@@ -53,15 +53,15 @@ export function ChannelPerformanceSection({
       initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.48, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+      className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
     >
       {/* Header */}
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-          <PieChart className="size-3.5 text-[#71717a]" />
+        <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+          <PieChart className="size-3.5 text-[color:var(--do-text-subtle)]" />
           <span>{title}</span>
         </span>
-        <ArrowUpRight className="size-3.5 text-[#71717a]" />
+        <ArrowUpRight className="size-3.5 text-[color:var(--do-text-subtle)]" />
       </div>
 
       {/* Segmented Semicircle Gauge */}
@@ -88,15 +88,15 @@ export function ChannelPerformanceSection({
           ))}
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-2 flex flex-col items-center text-center">
-          <span className="text-[20px] font-semibold leading-none tracking-[-0.02em] text-[#111827] tabular-nums">
+          <span className="text-[20px] font-semibold leading-none tracking-[-0.02em] text-[color:var(--do-text)] tabular-nums">
             <CountUpNumber value={profile.totalSold} />
           </span>
-          <span className="mt-1 text-[10px] text-[#71717a]">{totalLabel}</span>
+          <span className="mt-1 text-[10px] text-[color:var(--do-text-subtle)]">{totalLabel}</span>
         </div>
       </div>
 
       {/* Channel List */}
-      <ul className="mt-4 divide-y divide-[#f4f4f5]">
+      <ul className="mt-4 divide-y divide-[color:var(--do-border-subtle)]">
         {displayChannels.map((ch, idx) => {
           const isUp = ch.trend === "up";
           return (
@@ -113,12 +113,12 @@ export function ChannelPerformanceSection({
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-[#18181b]" />
-                  <span className="text-[11.5px] font-medium text-[#111827]">
+                  <span className="size-1.5 rounded-full bg-[var(--do-primary)]" />
+                  <span className="text-[11.5px] font-medium text-[color:var(--do-text)]">
                     {ch.name}
                   </span>
                 </div>
-                <p className="mt-0.5 pl-3 text-[10px] text-[#9ca3af]">
+                <p className="mt-0.5 pl-3 text-[10px] text-[color:var(--do-text-faint)]">
                   {ch.sold}
                 </p>
               </div>
@@ -127,12 +127,12 @@ export function ChannelPerformanceSection({
                 <span
                   className={cn(
                     "text-[10.5px] font-semibold tabular-nums",
-                    isUp ? "text-[#16a34a]" : "text-[#ef4444]",
+                    isUp ? "text-[color:var(--do-green-text)]" : "text-[color:var(--do-red-text)]",
                   )}
                 >
                   {ch.delta}
                 </span>
-                <span className="text-[11.5px] font-semibold text-[#111827] tabular-nums">
+                <span className="text-[11.5px] font-semibold text-[color:var(--do-text)] tabular-nums">
                   {ch.amount}
                 </span>
               </div>

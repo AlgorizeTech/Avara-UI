@@ -23,7 +23,21 @@
     "name": "Jhon Deo",
     "email": "jhondeo@gmail.com",
     "greetingPrefix": "Welcome Back,",
-    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
+    "defaultStatus": "online",
+    "statuses": [
+      { "id": "online", "label": "Online", "dotColor": "#10b981" },
+      { "id": "away", "label": "Away", "dotColor": "#f59e0b" },
+      { "id": "busy", "label": "Busy", "dotColor": "#ef4444" }
+    ],
+    "quickMenu": {
+      "statusTitle": "Status",
+      "items": [
+        { "id": "setting", "label": "Profile & Settings", "icon": "settings" },
+        { "id": "help", "label": "Help Center", "icon": "help-circle" },
+        { "id": "logout", "label": "Sign Out", "icon": "log-out", "danger": true }
+      ]
+    }
   },
   "navGroups": [
     {
@@ -520,6 +534,1015 @@
         "status": "Out of Stock",
         "rating": 4.5,
         "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=160&q=80"
+      }
+    ]
+  },
+  "ordersPage": {
+    "title": "Orders & Invoices",
+    "subtitle": "Track customer orders, payment status, and downloadable invoices.",
+    "createLabel": "New Invoice",
+    "statuses": ["All", "Paid", "Processing", "Pending", "Refunded"],
+    "paymentMethods": ["All Methods", "Card", "Bank Transfer", "Apple Pay"],
+    "sortOptions": [
+      { "id": "newest", "label": "Newest First" },
+      { "id": "amount-desc", "label": "Amount: High to Low" },
+      { "id": "amount-asc", "label": "Amount: Low to High" }
+    ],
+    "kpis": [
+      {
+        "id": "ord-total",
+        "title": "TOTAL ORDERS",
+        "icon": "bag",
+        "value": 482,
+        "delta": "9.2%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "ord-paid",
+        "title": "PAID INVOICES",
+        "icon": "check",
+        "value": 76420,
+        "prefix": "$",
+        "delta": "12.4%",
+        "trend": "up",
+        "note": "394 settled"
+      },
+      {
+        "id": "ord-pending",
+        "title": "PENDING PAYMENT",
+        "icon": "clock",
+        "value": 8100,
+        "prefix": "$",
+        "delta": "3.1%",
+        "trend": "down",
+        "note": "18 awaiting"
+      },
+      {
+        "id": "ord-refunded",
+        "title": "REFUNDED",
+        "icon": "rotate",
+        "value": 1240,
+        "prefix": "$",
+        "delta": "1.5%",
+        "trend": "down",
+        "note": "6 orders"
+      }
+    ],
+    "items": [
+      {
+        "id": "ORD-4821",
+        "invoiceNo": "INV-2025-089",
+        "customer": "Ethan Clarke",
+        "email": "ethan.clarke@studio.io",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Meridian Wool Overcoat × 1",
+        "date": "15 Dec 2025",
+        "method": "Card",
+        "amount": 320,
+        "tax": 24,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4820",
+        "invoiceNo": "INV-2025-088",
+        "customer": "Ava Mitchell",
+        "email": "ava.mitchell@north.co",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Aero Runner Low × 2",
+        "date": "14 Dec 2025",
+        "method": "Apple Pay",
+        "amount": 390,
+        "tax": 30,
+        "status": "Processing"
+      },
+      {
+        "id": "ORD-4819",
+        "invoiceNo": "INV-2025-087",
+        "customer": "Liam Parker",
+        "email": "liam.p@foundry.dev",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Obsidian Field Jacket × 1",
+        "date": "14 Dec 2025",
+        "method": "Bank Transfer",
+        "amount": 280,
+        "tax": 21,
+        "status": "Pending"
+      },
+      {
+        "id": "ORD-4818",
+        "invoiceNo": "INV-2025-086",
+        "customer": "Sophia Hayes",
+        "email": "sophia@hayesdesign.com",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Boxy Loopback Hoodie × 2",
+        "date": "13 Dec 2025",
+        "method": "Card",
+        "amount": 270,
+        "tax": 20,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4817",
+        "invoiceNo": "INV-2025-085",
+        "customer": "Noah Bennett",
+        "email": "noah.b@monolith.co",
+        "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Chrono Matte Watch × 1",
+        "date": "12 Dec 2025",
+        "method": "Card",
+        "amount": 290,
+        "tax": 22,
+        "status": "Refunded"
+      },
+      {
+        "id": "ORD-4816",
+        "invoiceNo": "INV-2025-084",
+        "customer": "Chloe Turner",
+        "email": "chloe@turnerlab.io",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Technical Shell Parka × 1",
+        "date": "12 Dec 2025",
+        "method": "Apple Pay",
+        "amount": 345,
+        "tax": 26,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4815",
+        "invoiceNo": "INV-2025-083",
+        "customer": "Lucas Meyer",
+        "email": "lucas@meyer.berlin",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Minimalist Court Sneaker × 2",
+        "date": "11 Dec 2025",
+        "method": "Bank Transfer",
+        "amount": 350,
+        "tax": 26,
+        "status": "Pending"
+      },
+      {
+        "id": "ORD-4814",
+        "invoiceNo": "INV-2025-082",
+        "customer": "Elena Rostova",
+        "email": "elena@atelier.co",
+        "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Suede Chelsea Boot × 1",
+        "date": "10 Dec 2025",
+        "method": "Card",
+        "amount": 265,
+        "tax": 20,
+        "status": "Paid"
+      },
+      {
+        "id": "ORD-4813",
+        "invoiceNo": "INV-2025-081",
+        "customer": "Marcus Vance",
+        "email": "marcus@vance.org",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Pleated Tailored Trouser × 2",
+        "date": "09 Dec 2025",
+        "method": "Apple Pay",
+        "amount": 320,
+        "tax": 24,
+        "status": "Processing"
+      },
+      {
+        "id": "ORD-4812",
+        "invoiceNo": "INV-2025-080",
+        "customer": "Hannah Kim",
+        "email": "hannah@seoulstudio.kr",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "itemSummary": "Heavyweight Studio Tee × 3",
+        "date": "08 Dec 2025",
+        "method": "Card",
+        "amount": 204,
+        "tax": 15,
+        "status": "Paid"
+      }
+    ]
+  },
+  "analyticsPage": {
+    "title": "Sales Analytics",
+    "subtitle": "Deep-dive into revenue velocity, conversion funnel, category mix, and regional performance.",
+    "ranges": [
+      { "id": "monthly", "label": "Monthly", "multiplier": 1 },
+      { "id": "quarterly", "label": "Quarterly", "multiplier": 2.9 },
+      { "id": "yearly", "label": "Yearly", "multiplier": 11.2 }
+    ],
+    "kpis": [
+      {
+        "id": "an-rev",
+        "title": "NET REVENUE",
+        "icon": "dollar",
+        "value": 142860,
+        "prefix": "$",
+        "delta": "14.2%",
+        "trend": "up",
+        "note": "vs previous period"
+      },
+      {
+        "id": "an-aov",
+        "title": "AVG ORDER VALUE",
+        "icon": "tag",
+        "value": 296,
+        "prefix": "$",
+        "delta": "4.8%",
+        "trend": "up",
+        "note": "Per checkout"
+      },
+      {
+        "id": "an-conv",
+        "title": "CONVERSION RATE",
+        "icon": "percent",
+        "value": 3.84,
+        "decimals": 2,
+        "suffix": "%",
+        "delta": "0.6%",
+        "trend": "up",
+        "note": "Storewide avg"
+      },
+      {
+        "id": "an-ret",
+        "title": "RETURNING BUYERS",
+        "icon": "repeat",
+        "value": 42.5,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "1.2%",
+        "trend": "down",
+        "note": "Repeat orders"
+      }
+    ],
+    "trendTabs": [
+      { "id": "revenue", "label": "Revenue" },
+      { "id": "profit", "label": "Net Profit" },
+      { "id": "orders", "label": "Orders" }
+    ],
+    "trendSeries": [
+      { "month": "Jan", "revenue": 16200, "prevRevenue": 13900, "profit": 6400, "prevProfit": 5200, "orders": 118, "prevOrders": 98 },
+      { "month": "Feb", "revenue": 14800, "prevRevenue": 13400, "profit": 5900, "prevProfit": 5100, "orders": 106, "prevOrders": 94 },
+      { "month": "Mar", "revenue": 18400, "prevRevenue": 15600, "profit": 7600, "prevProfit": 6200, "orders": 134, "prevOrders": 112 },
+      { "month": "Apr", "revenue": 21200, "prevRevenue": 17900, "profit": 8900, "prevProfit": 7100, "orders": 152, "prevOrders": 128 },
+      { "month": "May", "revenue": 19600, "prevRevenue": 18200, "profit": 8100, "prevProfit": 7400, "orders": 141, "prevOrders": 131 },
+      { "month": "Jun", "revenue": 22900, "prevRevenue": 19400, "profit": 9800, "prevProfit": 7900, "orders": 168, "prevOrders": 139 },
+      { "month": "Jul", "revenue": 24800, "prevRevenue": 20800, "profit": 10600, "prevProfit": 8600, "orders": 182, "prevOrders": 150 }
+    ],
+    "peakDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "peakSlots": [
+      {
+        "label": "06:00 - 12:00",
+        "cells": [
+          { "level": 1, "orders": 18, "revenue": 4200 },
+          { "level": 2, "orders": 29, "revenue": 6800 },
+          { "level": 3, "orders": 44, "revenue": 10400 },
+          { "level": 2, "orders": 31, "revenue": 7300 },
+          { "level": 3, "orders": 48, "revenue": 11500 },
+          { "level": 2, "orders": 36, "revenue": 8600 },
+          { "level": 1, "orders": 22, "revenue": 5100 }
+        ]
+      },
+      {
+        "label": "12:00 - 18:00",
+        "cells": [
+          { "level": 2, "orders": 34, "revenue": 8100 },
+          { "level": 4, "orders": 68, "revenue": 16400 },
+          { "level": 3, "orders": 52, "revenue": 12400 },
+          { "level": 4, "orders": 74, "revenue": 18200 },
+          { "level": 4, "orders": 79, "revenue": 19400 },
+          { "level": 3, "orders": 56, "revenue": 13500 },
+          { "level": 2, "orders": 38, "revenue": 9100 }
+        ]
+      },
+      {
+        "label": "18:00 - 24:00",
+        "cells": [
+          { "level": 2, "orders": 28, "revenue": 6700 },
+          { "level": 3, "orders": 49, "revenue": 11800 },
+          { "level": 4, "orders": 64, "revenue": 15600 },
+          { "level": 3, "orders": 51, "revenue": 12200 },
+          { "level": 4, "orders": 71, "revenue": 17300 },
+          { "level": 4, "orders": 66, "revenue": 16100 },
+          { "level": 3, "orders": 45, "revenue": 10900 }
+        ]
+      }
+    ],
+    "funnel": [
+      { "stage": "Store Visits", "count": 18420, "pct": 100 },
+      { "stage": "Product Views", "count": 11240, "pct": 61 },
+      { "stage": "Added to Cart", "count": 4180, "pct": 23 },
+      { "stage": "Checkout Started", "count": 1640, "pct": 9 },
+      { "stage": "Completed Orders", "count": 708, "pct": 4 }
+    ],
+    "categoryMix": [
+      { "name": "Outerwear", "amount": 54200, "share": 38, "tone": "bg-[#18181b]" },
+      { "name": "Footwear", "amount": 39980, "share": 28, "tone": "bg-[#3b82f6]" },
+      { "name": "Apparel", "amount": 31420, "share": 22, "tone": "bg-[#71717a]" },
+      { "name": "Accessories", "amount": 17260, "share": 12, "tone": "bg-[#d4d4d8]" }
+    ],
+    "regions": [
+      { "country": "United States", "code": "US", "orders": 214, "conversion": "4.2%", "revenue": 64200 },
+      { "country": "United Kingdom", "code": "UK", "orders": 112, "conversion": "3.9%", "revenue": 33400 },
+      { "country": "Germany", "code": "DE", "orders": 76, "conversion": "3.4%", "revenue": 22800 },
+      { "country": "Canada", "code": "CA", "orders": 48, "conversion": "3.1%", "revenue": 13920 },
+      { "country": "Japan", "code": "JP", "orders": 32, "conversion": "2.9%", "revenue": 8540 }
+    ]
+  },
+  "customerInsightsPage": {
+    "title": "Customer Insights",
+    "subtitle": "Understand buyer cohorts, retention health, lifetime value, and top customer segments.",
+    "segmentFilters": ["All", "VIP", "Repeat", "New", "At Risk"],
+    "kpis": [
+      {
+        "id": "ci-total",
+        "title": "TOTAL CUSTOMERS",
+        "icon": "users",
+        "value": 12480,
+        "delta": "8.6%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "ci-ltv",
+        "title": "AVG LIFETIME VALUE",
+        "icon": "dollar",
+        "value": 842,
+        "prefix": "$",
+        "delta": "11.3%",
+        "trend": "up",
+        "note": "Per active buyer"
+      },
+      {
+        "id": "ci-ret",
+        "title": "RETENTION RATE",
+        "icon": "heart",
+        "value": 68.4,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "3.2%",
+        "trend": "up",
+        "note": "90-day cohort"
+      },
+      {
+        "id": "ci-churn",
+        "title": "CHURN RISK",
+        "icon": "alert",
+        "value": 4.2,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "0.9%",
+        "trend": "down",
+        "note": "Needs win-back"
+      }
+    ],
+    "cohorts": [
+      { "label": "Month 1 (Onboarding)", "pct": 100, "retained": 2480 },
+      { "label": "Month 2 (2nd Purchase)", "pct": 78, "retained": 1934 },
+      { "label": "Month 3 (Habitual)", "pct": 68, "retained": 1686 },
+      { "label": "Month 4 (Loyal)", "pct": 61, "retained": 1512 },
+      { "label": "Month 5 (Advocate)", "pct": 56, "retained": 1388 }
+    ],
+    "csatScore": "4.8",
+    "csatReviews": "1,420 verified reviews",
+    "segments": [
+      { "name": "VIP", "count": 1840, "share": 34, "avgSpend": 1480, "tone": "bg-[#18181b]" },
+      { "name": "Repeat", "count": 5120, "share": 41, "avgSpend": 690, "tone": "bg-[#3b82f6]" },
+      { "name": "New", "count": 3980, "share": 17, "avgSpend": 240, "tone": "bg-[#16a34a]" },
+      { "name": "At Risk", "count": 1540, "share": 8, "avgSpend": 410, "tone": "bg-[#f59e0b]" }
+    ],
+    "customers": [
+      {
+        "id": "CUS-201",
+        "name": "Ethan Clarke",
+        "email": "ethan.clarke@studio.io",
+        "location": "New York, US",
+        "segment": "VIP",
+        "orders": 18,
+        "ltv": 3420,
+        "lastActive": "2 hours ago",
+        "favoriteCategory": "Outerwear",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-202",
+        "name": "Ava Mitchell",
+        "email": "ava.mitchell@north.co",
+        "location": "London, UK",
+        "segment": "VIP",
+        "orders": 14,
+        "ltv": 2890,
+        "lastActive": "5 hours ago",
+        "favoriteCategory": "Footwear",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-203",
+        "name": "Liam Parker",
+        "email": "liam.p@foundry.dev",
+        "location": "Berlin, DE",
+        "segment": "Repeat",
+        "orders": 9,
+        "ltv": 1540,
+        "lastActive": "1 day ago",
+        "favoriteCategory": "Outerwear",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-204",
+        "name": "Sophia Hayes",
+        "email": "sophia@hayesdesign.com",
+        "location": "Toronto, CA",
+        "segment": "Repeat",
+        "orders": 7,
+        "ltv": 1180,
+        "lastActive": "1 day ago",
+        "favoriteCategory": "Apparel",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-205",
+        "name": "Noah Bennett",
+        "email": "noah.b@monolith.co",
+        "location": "Austin, US",
+        "segment": "At Risk",
+        "orders": 4,
+        "ltv": 640,
+        "lastActive": "28 days ago",
+        "favoriteCategory": "Accessories",
+        "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-206",
+        "name": "Chloe Turner",
+        "email": "chloe@turnerlab.io",
+        "location": "Melbourne, AU",
+        "segment": "VIP",
+        "orders": 16,
+        "ltv": 3150,
+        "lastActive": "6 hours ago",
+        "favoriteCategory": "Outerwear",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-207",
+        "name": "Lucas Meyer",
+        "email": "lucas@meyer.berlin",
+        "location": "Munich, DE",
+        "segment": "New",
+        "orders": 2,
+        "ltv": 380,
+        "lastActive": "3 hours ago",
+        "favoriteCategory": "Footwear",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-208",
+        "name": "Elena Rostova",
+        "email": "elena@atelier.co",
+        "location": "Paris, FR",
+        "segment": "Repeat",
+        "orders": 8,
+        "ltv": 1420,
+        "lastActive": "2 days ago",
+        "favoriteCategory": "Footwear",
+        "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-209",
+        "name": "Marcus Vance",
+        "email": "marcus@vance.org",
+        "location": "Chicago, US",
+        "segment": "At Risk",
+        "orders": 3,
+        "ltv": 490,
+        "lastActive": "34 days ago",
+        "favoriteCategory": "Apparel",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
+      },
+      {
+        "id": "CUS-210",
+        "name": "Hannah Kim",
+        "email": "hannah@seoulstudio.kr",
+        "location": "Seoul, KR",
+        "segment": "New",
+        "orders": 1,
+        "ltv": 204,
+        "lastActive": "12 hours ago",
+        "favoriteCategory": "Apparel",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+      }
+    ]
+  },
+  "reportsPage": {
+    "title": "Reports",
+    "subtitle": "Generate, schedule, preview, and export executive sales, inventory, and customer reports.",
+    "createLabel": "Generate Report",
+    "categories": ["All", "Sales", "Inventory", "Customers", "Finance"],
+    "formats": ["All Formats", "CSV", "JSON", "PDF"],
+    "kpis": [
+      {
+        "id": "rep-total",
+        "title": "GENERATED REPORTS",
+        "icon": "file",
+        "value": 48,
+        "delta": "12.5%",
+        "trend": "up",
+        "note": "vs last month"
+      },
+      {
+        "id": "rep-sched",
+        "title": "SCHEDULED JOBS",
+        "icon": "calendar",
+        "value": 12,
+        "delta": "4.0%",
+        "trend": "up",
+        "note": "Active automations"
+      },
+      {
+        "id": "rep-dl",
+        "title": "TOTAL DOWNLOADS",
+        "icon": "download",
+        "value": 318,
+        "delta": "18.4%",
+        "trend": "up",
+        "note": "Team exports"
+      },
+      {
+        "id": "rep-uptime",
+        "title": "DATA FRESHNESS",
+        "icon": "check",
+        "value": 99.9,
+        "decimals": 1,
+        "suffix": "%",
+        "delta": "0.2%",
+        "trend": "up",
+        "note": "Synced 2m ago"
+      }
+    ],
+    "schedules": [
+      {
+        "id": "sch-1",
+        "title": "Weekly Executive Sales",
+        "cadence": "Every Monday · 09:00 AM",
+        "format": "CSV",
+        "category": "Sales",
+        "enabled": true
+      },
+      {
+        "id": "sch-2",
+        "title": "Low Stock Inventory Alert",
+        "cadence": "Daily · 08:00 AM",
+        "format": "JSON",
+        "category": "Inventory",
+        "enabled": true
+      },
+      {
+        "id": "sch-3",
+        "title": "Monthly Cohort & LTV Digest",
+        "cadence": "1st of Month · 10:00 AM",
+        "format": "PDF",
+        "category": "Customers",
+        "enabled": false
+      }
+    ],
+    "items": [
+      {
+        "id": "REP-308",
+        "name": "Q4 Revenue & Channel Attribution",
+        "category": "Sales",
+        "period": "Q4 2025",
+        "format": "CSV",
+        "size": "1.4 MB",
+        "createdAt": "15 Dec 2025",
+        "author": "Jhon Deo",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Gross Revenue", "value": "$84,520" },
+          { "label": "Top Channel", "value": "Website ($42,650)" },
+          { "label": "Net Growth", "value": "+12.4%" }
+        ]
+      },
+      {
+        "id": "REP-307",
+        "name": "SKU Stock Health & Reorder Sheet",
+        "category": "Inventory",
+        "period": "Dec 2025",
+        "format": "JSON",
+        "size": "840 KB",
+        "createdAt": "14 Dec 2025",
+        "author": "Maya Lin",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Total SKUs", "value": "148 items" },
+          { "label": "Low Stock", "value": "16 SKUs" },
+          { "label": "Out of Stock", "value": "2 SKUs" }
+        ]
+      },
+      {
+        "id": "REP-306",
+        "name": "VIP & Repeat Buyer Retention Audit",
+        "category": "Customers",
+        "period": "90 Days",
+        "format": "PDF",
+        "size": "2.1 MB",
+        "createdAt": "13 Dec 2025",
+        "author": "Alex Rivera",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Retention Rate", "value": "68.4%" },
+          { "label": "Avg LTV", "value": "$842" },
+          { "label": "VIP Buyers", "value": "1,840" }
+        ]
+      },
+      {
+        "id": "REP-305",
+        "name": "Tax & Invoice Settlement Ledger",
+        "category": "Finance",
+        "period": "Dec 2025",
+        "format": "CSV",
+        "size": "1.1 MB",
+        "createdAt": "12 Dec 2025",
+        "author": "Nora Patel",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Settled Invoices", "value": "$76,420" },
+          { "label": "Pending", "value": "$8,100" },
+          { "label": "Tax Collected", "value": "$6,113" }
+        ]
+      },
+      {
+        "id": "REP-304",
+        "name": "Marketplace Fee & Margin Breakdown",
+        "category": "Finance",
+        "period": "Nov 2025",
+        "format": "PDF",
+        "size": "1.8 MB",
+        "createdAt": "10 Dec 2025",
+        "author": "Liam Chen",
+        "status": "Scheduled",
+        "highlights": [
+          { "label": "Gross Margin", "value": "41.8%" },
+          { "label": "Platform Fees", "value": "$3,420" },
+          { "label": "Net Margin", "value": "34.2%" }
+        ]
+      },
+      {
+        "id": "REP-303",
+        "name": "Top 10 Products Velocity Report",
+        "category": "Sales",
+        "period": "30 Days",
+        "format": "CSV",
+        "size": "620 KB",
+        "createdAt": "09 Dec 2025",
+        "author": "Jhon Deo",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Best Seller", "value": "Heavyweight Studio Tee" },
+          { "label": "Units Sold", "value": "312 units" },
+          { "label": "Avg Rating", "value": "4.8 / 5.0" }
+        ]
+      },
+      {
+        "id": "REP-302",
+        "name": "At-Risk Customer Win-Back List",
+        "category": "Customers",
+        "period": "60 Days",
+        "format": "JSON",
+        "size": "490 KB",
+        "createdAt": "07 Dec 2025",
+        "author": "Alex Rivera",
+        "status": "Ready",
+        "highlights": [
+          { "label": "At-Risk Segment", "value": "1,540 users" },
+          { "label": "Churn Risk", "value": "4.2%" },
+          { "label": "Est. Recoverable", "value": "$18,400" }
+        ]
+      },
+      {
+        "id": "REP-301",
+        "name": "Warehouse Stock Valuation Snapshot",
+        "category": "Inventory",
+        "period": "Q4 2025",
+        "format": "PDF",
+        "size": "2.6 MB",
+        "createdAt": "05 Dec 2025",
+        "author": "Maya Lin",
+        "status": "Ready",
+        "highlights": [
+          { "label": "Total Valuation", "value": "$64,820" },
+          { "label": "In-Stock Share", "value": "83.7%" },
+          { "label": "Turn Rate", "value": "4.2x" }
+        ]
+      }
+    ]
+  },
+  "teamMembersPage": {
+    "title": "Team Members",
+    "subtitle": "Manage workspace members, roles, permissions, and pending invitations.",
+    "inviteLabel": "Invite Member",
+    "roles": ["All", "Admin", "Designer", "Developer", "Marketing"],
+    "statuses": ["All Status", "Active", "Away", "Invited"],
+    "kpis": [
+      {
+        "id": "tm-total",
+        "title": "TOTAL MEMBERS",
+        "icon": "users",
+        "value": 12,
+        "delta": "16.7%",
+        "trend": "up",
+        "note": "+2 this month"
+      },
+      {
+        "id": "tm-online",
+        "title": "ACTIVE NOW",
+        "icon": "check",
+        "value": 8,
+        "delta": "12.0%",
+        "trend": "up",
+        "note": "Online in workspace"
+      },
+      {
+        "id": "tm-admins",
+        "title": "ADMINS & LEADS",
+        "icon": "shield",
+        "value": 4,
+        "delta": "0.0%",
+        "trend": "up",
+        "note": "Full access"
+      },
+      {
+        "id": "tm-pending",
+        "title": "PENDING INVITES",
+        "icon": "mail",
+        "value": 2,
+        "delta": "1.0%",
+        "trend": "down",
+        "note": "Awaiting reply"
+      }
+    ],
+    "members": [
+      {
+        "id": "MEM-01",
+        "name": "Jhon Deo",
+        "email": "jhondeo@gmail.com",
+        "role": "Admin",
+        "department": "Executive",
+        "status": "Active",
+        "lastActive": "Online now",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80",
+        "permissions": ["Manage Billing", "Edit Products", "Export Reports", "Invite Users"]
+      },
+      {
+        "id": "MEM-02",
+        "name": "Maya Lin",
+        "email": "maya.lin@designoffice.io",
+        "role": "Designer",
+        "department": "Brand & UI",
+        "status": "Active",
+        "lastActive": "Online now",
+        "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products", "Export Reports"]
+      },
+      {
+        "id": "MEM-03",
+        "name": "Alex Rivera",
+        "email": "alex.r@designoffice.io",
+        "role": "Marketing",
+        "department": "Growth",
+        "status": "Active",
+        "lastActive": "4 mins ago",
+        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Export Reports", "Invite Users"]
+      },
+      {
+        "id": "MEM-04",
+        "name": "Nora Patel",
+        "email": "nora.patel@designoffice.io",
+        "role": "Admin",
+        "department": "Product",
+        "status": "Active",
+        "lastActive": "12 mins ago",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Manage Billing", "Edit Products", "Export Reports", "Invite Users"]
+      },
+      {
+        "id": "MEM-05",
+        "name": "Liam Chen",
+        "email": "liam.chen@designoffice.io",
+        "role": "Developer",
+        "department": "Analytics",
+        "status": "Away",
+        "lastActive": "42 mins ago",
+        "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products", "Export Reports"]
+      },
+      {
+        "id": "MEM-06",
+        "name": "Chloe Turner",
+        "email": "chloe.t@designoffice.io",
+        "role": "Designer",
+        "department": "Design Systems",
+        "status": "Active",
+        "lastActive": "Online now",
+        "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products"]
+      },
+      {
+        "id": "MEM-07",
+        "name": "Lucas Meyer",
+        "email": "lucas.m@designoffice.io",
+        "role": "Developer",
+        "department": "Frontend",
+        "status": "Invited",
+        "lastActive": "Invite sent 2h ago",
+        "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Edit Products"]
+      },
+      {
+        "id": "MEM-08",
+        "name": "Elena Rostova",
+        "email": "elena.r@designoffice.io",
+        "role": "Marketing",
+        "department": "Campaigns",
+        "status": "Invited",
+        "lastActive": "Invite sent 1d ago",
+        "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80",
+        "permissions": ["Export Reports"]
+      }
+    ]
+  },
+  "settingsPage": {
+    "title": "Settings",
+    "subtitle": "Manage workspace profile, security, notifications, billing, and API integrations.",
+    "saveLabel": "Save Changes",
+    "savedLabel": "Saved",
+    "tabs": [
+      { "id": "general", "label": "General" },
+      { "id": "security", "label": "Security" },
+      { "id": "notifications", "label": "Notifications" },
+      { "id": "billing", "label": "Billing" },
+      { "id": "api", "label": "API & Integrations" }
+    ],
+    "general": {
+      "workspaceName": "Design Office",
+      "supportEmail": "support@designoffice.io",
+      "website": "https://designoffice.avaraui.com",
+      "timezone": "UTC-05:00 (Eastern Time)",
+      "timezones": [
+        "UTC-05:00 (Eastern Time)",
+        "UTC+00:00 (London)",
+        "UTC+01:00 (Berlin)",
+        "UTC+06:00 (Dhaka)"
+      ],
+      "currency": "USD ($)",
+      "currencies": ["USD ($)", "EUR (€)", "GBP (£)"],
+      "visibility": "Private",
+      "visibilities": ["Private", "Team Only", "Public"]
+    },
+    "security": {
+      "twoFactorEnabled": true,
+      "sessions": [
+        {
+          "id": "ses-1",
+          "device": "MacBook Pro 16\" · Chrome",
+          "location": "New York, US",
+          "lastSeen": "Active now",
+          "current": true
+        },
+        {
+          "id": "ses-2",
+          "device": "iPhone 16 Pro · Safari",
+          "location": "New York, US",
+          "lastSeen": "2 hours ago",
+          "current": false
+        },
+        {
+          "id": "ses-3",
+          "device": "Windows Studio · Edge",
+          "location": "London, UK",
+          "lastSeen": "3 days ago",
+          "current": false
+        }
+      ]
+    },
+    "notifications": [
+      {
+        "id": "nt-orders",
+        "title": "New Order Alerts",
+        "description": "Receive instant notifications when customers place an order.",
+        "enabled": true
+      },
+      {
+        "id": "nt-stock",
+        "title": "Low Stock Warnings",
+        "description": "Get alerted whenever a SKU drops below 10 units.",
+        "enabled": true
+      },
+      {
+        "id": "nt-digest",
+        "title": "Weekly Executive Digest",
+        "description": "Receive a Monday morning summary of revenue and retention.",
+        "enabled": false
+      },
+      {
+        "id": "nt-security",
+        "title": "Security & Login Alerts",
+        "description": "Notify admins when a new device signs into the workspace.",
+        "enabled": true
+      }
+    ],
+    "billing": {
+      "planName": "Pro Workspace",
+      "price": "$49",
+      "cycle": "/month",
+      "nextInvoice": "Jan 01, 2026",
+      "cardBrand": "Visa",
+      "cardLast4": "4242",
+      "usage": [
+        { "label": "Team Seats", "used": "8 / 15", "pct": 53 },
+        { "label": "Cloud Storage", "used": "14.2 / 50 GB", "pct": 28 },
+        { "label": "Monthly API Calls", "used": "68k / 100k", "pct": 68 }
+      ],
+      "invoices": [
+        { "id": "BIL-2025-12", "date": "Dec 01, 2025", "amount": "$49.00", "status": "Paid" },
+        { "id": "BIL-2025-11", "date": "Nov 01, 2025", "amount": "$49.00", "status": "Paid" },
+        { "id": "BIL-2025-10", "date": "Oct 01, 2025", "amount": "$49.00", "status": "Paid" }
+      ]
+    },
+    "apiKeys": [
+      {
+        "id": "key-1",
+        "name": "Production Storefront Key",
+        "token": "do_live_98a4f2c1e7b0449a",
+        "created": "12 Nov 2025"
+      },
+      {
+        "id": "key-2",
+        "name": "Analytics Sync Worker",
+        "token": "do_live_31c7d8a0f5e2198b",
+        "created": "02 Dec 2025"
+      }
+    ],
+    "integrations": [
+      { "id": "int-stripe", "name": "Stripe Billing", "category": "Payments", "connected": true },
+      { "id": "int-slack", "name": "Slack Alerts", "category": "Messaging", "connected": true },
+      { "id": "int-shopify", "name": "Shopify Sync", "category": "Storefront", "connected": false },
+      { "id": "int-linear", "name": "Linear Issues", "category": "Productivity", "connected": true }
+    ]
+  },
+  "helpCenterPage": {
+    "title": "Help Center",
+    "subtitle": "Browse documentation, common answers, or open a priority support ticket.",
+    "topics": [
+      {
+        "id": "top-start",
+        "title": "Getting Started",
+        "description": "Workspace setup, roles, and inviting your first team members.",
+        "articles": 14,
+        "icon": "book"
+      },
+      {
+        "id": "top-orders",
+        "title": "Orders & Invoices",
+        "description": "Managing fulfillment, refunds, tax rules, and PDF receipts.",
+        "articles": 9,
+        "icon": "file"
+      },
+      {
+        "id": "top-billing",
+        "title": "Billing & Plans",
+        "description": "Seat pricing, invoices, payment methods, and Pro upgrades.",
+        "articles": 7,
+        "icon": "card"
+      },
+      {
+        "id": "top-api",
+        "title": "API & Webhooks",
+        "description": "Authentication keys, rate limits, and real-time event payloads.",
+        "articles": 11,
+        "icon": "code"
+      }
+    ],
+    "faqs": [
+      {
+        "id": "faq-1",
+        "question": "How do I export monthly sales and channel reports?",
+        "answer": "Open the Reports tab from the sidebar or click Export in the top bar. You can download CSV, JSON, or TXT summaries anytime or schedule weekly automated jobs."
+      },
+      {
+        "id": "faq-2",
+        "question": "Can I customize permissions for individual team members?",
+        "answer": "Yes. Go to Team Members, click Permissions on any member row, and toggle Manage Billing, Edit Products, Export Reports, or Invite Users."
+      },
+      {
+        "id": "faq-3",
+        "question": "How does low-stock alerting work for products?",
+        "answer": "Any SKU with 10 or fewer units automatically switches to Low Stock status. You can enable instant Low Stock Warnings under Settings → Notifications."
+      },
+      {
+        "id": "faq-4",
+        "question": "How do I rotate my production API key safely?",
+        "answer": "Navigate to Settings → API & Integrations, create a new key, update your storefront environment variables, and revoke the old key."
       }
     ]
   }

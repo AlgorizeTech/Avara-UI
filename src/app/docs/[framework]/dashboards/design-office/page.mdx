@@ -1,6 +1,7 @@
 import { docsPageMetadata } from "@/lib/docs-metadata";
 import { SITE_NAME } from "@/config/site";
 import { DesignOfficeDashboardView } from "@/components/site/dashboards/design-office/DesignOfficeDashboardView";
+import { getDesignOfficeStarterFiles } from "@/lib/design-office-bundle";
 import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
 import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
 
@@ -10,7 +11,7 @@ export const metadata = docsPageMetadata("dashboards/design-office", {
     "A modular marketing and sales analytics dashboard with KPI cards, segmented channel performance gauge, interactive average sales chart, recent activity feed, top 3 products, and a visitor heatmap.",
 });
 
-<DesignOfficeDashboardView />
+<DesignOfficeDashboardView starterFiles={getDesignOfficeStarterFiles()} />
 
 <AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
 

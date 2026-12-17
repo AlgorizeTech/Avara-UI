@@ -35,9 +35,9 @@ const KPI_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> 
 };
 
 const STATUS_BADGE: Record<string, string> = {
-  "In Stock": "bg-[#e9f9ef] text-[#16a34a]",
-  "Low Stock": "bg-[#fef3c7] text-[#d97706]",
-  "Out of Stock": "bg-[#feecec] text-[#ef4444]",
+  "In Stock": "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]",
+  "Low Stock": "bg-[var(--do-amber-bg)] text-[color:var(--do-amber-text)]",
+  "Out of Stock": "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
 };
 
 export function ProductsPageView({
@@ -219,10 +219,10 @@ export function ProductsPageView({
         className="flex items-start justify-between gap-3"
       >
         <div className="min-w-0">
-          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[#111827]">
+          <h1 className="text-[17px] font-semibold tracking-[-0.02em] text-[color:var(--do-text)]">
             {title}
           </h1>
-          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[#71717a]">
+          <p className="mt-0.5 text-[11px] @sm:text-[11.5px] text-[color:var(--do-text-subtle)]">
             {subtitle}
           </p>
         </div>
@@ -230,7 +230,7 @@ export function ProductsPageView({
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[#18181b] px-2.5 @sm:px-3 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-2.5 @sm:px-3 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
         >
           <Plus className="size-3.5" />
           <span>{addLabel}</span>
@@ -252,29 +252,29 @@ export function ProductsPageView({
                 delay: prefersReducedMotion ? 0 : idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+              className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
             >
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-                <Icon className="size-3 text-[#52525b]" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+                <Icon className="size-3 text-[color:var(--do-text-muted)]" />
                 <span>{kpi.title}</span>
               </div>
-              <div className="rounded-[10px] border border-[#ececf0] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
+              <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] px-3 py-2.5 shadow-[0_1px_2px_rgba(16,24,40,0.03)]">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+                  <span className="text-[20px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
                     <CountUpNumber
                       value={Math.round(kpi.value * periodMultiplier)}
                       prefix={"prefix" in kpi ? kpi.prefix : ""}
                     />
                   </span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-[#52525b]" />
+                  <ArrowUpRight className="size-3.5 shrink-0 text-[color:var(--do-text-muted)]" />
                 </div>
                 <div className="mt-2.5 flex items-center gap-1.5 text-[10.5px]">
                   <span
                     className={cn(
                       "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-semibold tabular-nums",
                       isUp
-                        ? "bg-[#e9f9ef] text-[#16a34a]"
-                        : "bg-[#feecec] text-[#ef4444]",
+                        ? "bg-[var(--do-green-bg)] text-[color:var(--do-green-text)]"
+                        : "bg-[var(--do-red-bg)] text-[color:var(--do-red-text)]",
                     )}
                   >
                     {isUp ? (
@@ -284,7 +284,7 @@ export function ProductsPageView({
                     )}
                     <span>{kpi.delta}</span>
                   </span>
-                  <span className="text-[#71717a]">{kpi.note}</span>
+                  <span className="text-[color:var(--do-text-subtle)]">{kpi.note}</span>
                 </div>
               </div>
             </motion.article>
@@ -297,16 +297,16 @@ export function ProductsPageView({
         initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+        className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
       >
         {/* Filter Bar */}
         <div
           ref={dropdownWrapRef}
-          className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#f0f0f3] pb-3"
+          className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[color:var(--do-border)] pb-3"
         >
           {/* Category Pills */}
           <LayoutGroup id="products-category-tabs">
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#f7f7f9] p-1">
+            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[var(--do-surface)] p-1">
               {categories.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
@@ -319,7 +319,7 @@ export function ProductsPageView({
                     }}
                     className={cn(
                       "relative rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer",
-                      active ? "text-white" : "text-[#52525b] hover:text-[#111827]",
+                      active ? "text-[color:var(--do-primary-fg)]" : "text-[color:var(--do-text-muted)] hover:text-[color:var(--do-text)]",
                     )}
                   >
                     {active && (
@@ -330,7 +330,7 @@ export function ProductsPageView({
                           stiffness: 400,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-md bg-[#18181b]"
+                        className="absolute inset-0 rounded-md bg-[var(--do-primary)]"
                       />
                     )}
                     <span className="relative z-10">{cat}</span>
@@ -346,7 +346,7 @@ export function ProductsPageView({
               <button
                 type="button"
                 onClick={handleDeleteSelected}
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#fecaca] bg-[#fef2f2] px-2.5 text-[10.5px] font-medium text-[#dc2626] hover:bg-[#fee2e2] cursor-pointer"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-red-text)]/30 bg-[var(--do-red-bg)] px-2.5 text-[10.5px] font-medium text-[color:var(--do-red-text)] hover:bg-[var(--do-red-bg)] cursor-pointer"
               >
                 <Trash2 className="size-3" />
                 <span>Delete ({selectedCount})</span>
@@ -360,13 +360,13 @@ export function ProductsPageView({
                 onClick={() =>
                   setOpenDropdown((prev) => (prev === "status" ? null : "status"))
                 }
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <span>{selectedStatus}</span>
-                <ChevronDown className="size-3 text-[#71717a]" />
+                <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
               </button>
               {openDropdown === "status" && (
-                <div className="absolute right-0 top-8 z-30 w-36 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                <div className="absolute left-0 top-8 z-30 w-36 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0">
                   {statuses.map((st) => {
                     const active = st === selectedStatus;
                     return (
@@ -381,12 +381,12 @@ export function ProductsPageView({
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                           active
-                            ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                            : "text-[#52525b] hover:bg-[#fafafa]",
+                            ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                            : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                         )}
                       >
                         <span>{st}</span>
-                        {active && <Check className="size-3 text-[#111827]" />}
+                        {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                       </button>
                     );
                   })}
@@ -401,13 +401,13 @@ export function ProductsPageView({
                 onClick={() =>
                   setOpenDropdown((prev) => (prev === "sort" ? null : "sort"))
                 }
-                className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2.5 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <span>{currentSortLabel}</span>
-                <ChevronDown className="size-3 text-[#71717a]" />
+                <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
               </button>
               {openDropdown === "sort" && (
-                <div className="absolute right-0 top-8 z-30 w-40 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                <div className="absolute left-0 top-8 z-30 w-40 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0">
                   {sortOptions.map((opt) => {
                     const active = opt.id === sortBy;
                     return (
@@ -422,12 +422,12 @@ export function ProductsPageView({
                         className={cn(
                           "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                           active
-                            ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                            : "text-[#52525b] hover:bg-[#fafafa]",
+                            ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                            : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                         )}
                       >
                         <span>{opt.label}</span>
-                        {active && <Check className="size-3 text-[#111827]" />}
+                        {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                       </button>
                     );
                   })}
@@ -436,7 +436,7 @@ export function ProductsPageView({
             </div>
 
             {/* View Toggle */}
-            <div className="flex items-center rounded-md border border-[#e4e4e7] bg-[#fafafa] p-0.5">
+            <div className="flex items-center rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-muted-hover)] p-0.5">
               <button
                 type="button"
                 aria-label="Table view"
@@ -444,8 +444,8 @@ export function ProductsPageView({
                 className={cn(
                   "rounded p-1 cursor-pointer",
                   viewMode === "table"
-                    ? "bg-white text-[#111827] shadow-xs"
-                    : "text-[#71717a] hover:text-[#111827]",
+                    ? "bg-[var(--do-card)] text-[color:var(--do-text)] shadow-xs"
+                    : "text-[color:var(--do-text-subtle)] hover:text-[color:var(--do-text)]",
                 )}
               >
                 <List className="size-3.5" />
@@ -457,8 +457,8 @@ export function ProductsPageView({
                 className={cn(
                   "rounded p-1 cursor-pointer",
                   viewMode === "grid"
-                    ? "bg-white text-[#111827] shadow-xs"
-                    : "text-[#71717a] hover:text-[#111827]",
+                    ? "bg-[var(--do-card)] text-[color:var(--do-text)] shadow-xs"
+                    : "text-[color:var(--do-text-subtle)] hover:text-[color:var(--do-text)]",
                 )}
               >
                 <LayoutGrid className="size-3.5" />
@@ -470,10 +470,10 @@ export function ProductsPageView({
         {/* Empty State */}
         {paginatedItems.length === 0 ? (
           <div className="py-12 text-center">
-            <p className="text-[13px] font-medium text-[#111827]">
+            <p className="text-[13px] font-medium text-[color:var(--do-text)]">
               No products found
             </p>
-            <p className="mt-1 text-[11px] text-[#71717a]">
+            <p className="mt-1 text-[11px] text-[color:var(--do-text-subtle)]">
               Try clearing your search or switching category/status filters.
             </p>
           </div>
@@ -482,14 +482,14 @@ export function ProductsPageView({
           <div className="mt-2 overflow-x-auto">
             <table className="w-full min-w-[620px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#f0f0f3] text-[10px] font-medium tracking-[0.04em] text-[#9ca3af] uppercase">
+                <tr className="border-b border-[color:var(--do-border)] text-[10px] font-medium tracking-[0.04em] text-[color:var(--do-text-faint)] uppercase">
                   <th className="w-8 py-2.5 pl-1">
                     <input
                       type="checkbox"
                       checked={allPageSelected}
                       onChange={toggleSelectAllPage}
                       aria-label="Select all on page"
-                      className="size-3.5 rounded border-[#d4d4d8] accent-[#18181b] cursor-pointer"
+                      className="size-3.5 rounded border-[color:var(--do-border-strong)] accent-[var(--do-primary)] cursor-pointer"
                     />
                   </th>
                   <th className="py-2.5 pr-3">Product</th>
@@ -501,11 +501,11 @@ export function ProductsPageView({
                   <th className="py-2.5 text-right">Rating</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f4f4f5] text-[11.5px]">
+              <tbody className="divide-y divide-[color:var(--do-border-subtle)] text-[11.5px]">
                 {paginatedItems.map((item) => (
                   <tr
                     key={item.id}
-                    className="transition-colors hover:bg-[#fafafa]"
+                    className="transition-colors hover:bg-[var(--do-muted-hover)]"
                   >
                     <td className="py-2.5 pl-1">
                       <input
@@ -518,7 +518,7 @@ export function ProductsPageView({
                           }))
                         }
                         aria-label={`Select ${item.name}`}
-                        className="size-3.5 rounded border-[#d4d4d8] accent-[#18181b] cursor-pointer"
+                        className="size-3.5 rounded border-[color:var(--do-border-strong)] accent-[var(--do-primary)] cursor-pointer"
                       />
                     </td>
                     <td className="py-2.5 pr-3">
@@ -526,58 +526,58 @@ export function ProductsPageView({
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="size-9 shrink-0 rounded-lg object-cover bg-[#f4f4f5]"
+                          className="size-9 shrink-0 rounded-lg object-cover bg-[var(--do-muted)]"
                         />
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-[#111827]">
+                          <p className="truncate font-medium text-[color:var(--do-text)]">
                             {item.name}
                           </p>
-                          <p className="text-[10px] text-[#9ca3af]">{item.sku}</p>
+                          <p className="text-[10px] text-[color:var(--do-text-faint)]">{item.sku}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b]">{item.category}</td>
-                    <td className="py-2.5 pr-3 font-semibold text-[#111827] tabular-nums">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)]">{item.category}</td>
+                    <td className="py-2.5 pr-3 font-semibold text-[color:var(--do-text)] tabular-nums">
                       ${item.price}
                     </td>
                     <td className="py-2.5 pr-3">
-                      <div className="inline-flex items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-1.5 py-0.5 tabular-nums">
+                      <div className="inline-flex items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-1.5 py-0.5 tabular-nums">
                         <button
                           type="button"
                           onClick={() => handleAdjustStock(item.id, -1)}
                           aria-label="Decrease stock"
-                          className="px-1 text-[#71717a] hover:text-[#111827] cursor-pointer"
+                          className="px-1 text-[color:var(--do-text-subtle)] hover:text-[color:var(--do-text)] cursor-pointer"
                         >
                           -
                         </button>
-                        <span className="min-w-5 text-center text-[11px] font-medium text-[#111827]">
+                        <span className="min-w-5 text-center text-[11px] font-medium text-[color:var(--do-text)]">
                           {item.stock}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleAdjustStock(item.id, 1)}
                           aria-label="Increase stock"
-                          className="px-1 text-[#71717a] hover:text-[#111827] cursor-pointer"
+                          className="px-1 text-[color:var(--do-text-subtle)] hover:text-[color:var(--do-text)] cursor-pointer"
                         >
                           +
                         </button>
                       </div>
                     </td>
-                    <td className="py-2.5 pr-3 text-[#52525b] tabular-nums">
+                    <td className="py-2.5 pr-3 text-[color:var(--do-text-muted)] tabular-nums">
                       {item.sales} sold
                     </td>
                     <td className="py-2.5 pr-3">
                       <span
                         className={cn(
                           "inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold",
-                          STATUS_BADGE[item.status] ?? "bg-[#f4f4f5] text-[#52525b]",
+                          STATUS_BADGE[item.status] ?? "bg-[var(--do-muted)] text-[color:var(--do-text-muted)]",
                         )}
                       >
                         {item.status}
                       </span>
                     </td>
                     <td className="py-2.5 text-right tabular-nums">
-                      <span className="inline-flex items-center gap-1 font-medium text-[#111827]">
+                      <span className="inline-flex items-center gap-1 font-medium text-[color:var(--do-text)]">
                         <Star className="size-3 fill-[#f59e0b] text-[#f59e0b]" />
                         <span>{item.rating.toFixed(1)}</span>
                       </span>
@@ -593,41 +593,41 @@ export function ProductsPageView({
             {paginatedItems.map((item) => (
               <div
                 key={item.id}
-                className="rounded-[14px] border border-[#e7e7ec] bg-[#f7f7f9] p-1"
+                className="rounded-[14px] border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1"
               >
-                <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-medium text-[#71717a]">
+                <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-medium text-[color:var(--do-text-subtle)]">
                   <span>{item.sku}</span>
                   <span
                     className={cn(
                       "rounded-full px-2 py-0.5 text-[9.5px] font-semibold",
-                      STATUS_BADGE[item.status] ?? "bg-white text-[#52525b]",
+                      STATUS_BADGE[item.status] ?? "bg-[var(--do-card)] text-[color:var(--do-text-muted)]",
                     )}
                   >
                     {item.status}
                   </span>
                 </div>
-                <div className="rounded-[10px] border border-[#ececf0] bg-white p-2.5">
+                <div className="rounded-[10px] border border-[color:var(--do-border)] bg-[var(--do-card)] p-2.5">
                   <div className="flex items-center gap-2.5">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="size-12 shrink-0 rounded-lg object-cover bg-[#f4f4f5]"
+                      className="size-12 shrink-0 rounded-lg object-cover bg-[var(--do-muted)]"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[12px] font-semibold text-[#111827]">
+                      <p className="truncate text-[12px] font-semibold text-[color:var(--do-text)]">
                         {item.name}
                       </p>
-                      <p className="text-[10px] text-[#71717a]">
+                      <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                         {item.category} · {item.sales} sold
                       </p>
                     </div>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-[#f4f4f5] pt-2 text-[11px]">
-                    <span className="text-[14px] font-semibold text-[#111827] tabular-nums">
+                  <div className="mt-3 flex items-center justify-between border-t border-[color:var(--do-border)] pt-2 text-[11px]">
+                    <span className="text-[14px] font-semibold text-[color:var(--do-text)] tabular-nums">
                       ${item.price}
                     </span>
-                    <span className="text-[#71717a] tabular-nums">
-                      Stock: <strong className="text-[#111827]">{item.stock}</strong>
+                    <span className="text-[color:var(--do-text-subtle)] tabular-nums">
+                      Stock: <strong className="text-[color:var(--do-text)]">{item.stock}</strong>
                     </span>
                   </div>
                 </div>
@@ -637,18 +637,18 @@ export function ProductsPageView({
         )}
 
         {/* Pagination Footer */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#f0f0f3] pt-3 text-[11px] text-[#71717a]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[color:var(--do-border)] pt-3 text-[11px] text-[color:var(--do-text-subtle)]">
           <div className="flex items-center gap-2">
             <span className="tabular-nums">
               Showing{" "}
-              <strong className="text-[#111827]">
+              <strong className="text-[color:var(--do-text)]">
                 {filteredProducts.length === 0 ? 0 : startIdx + 1}
               </strong>
               –
-              <strong className="text-[#111827]">
+              <strong className="text-[color:var(--do-text)]">
                 {Math.min(startIdx + perPage, filteredProducts.length)}
               </strong>{" "}
-              of <strong className="text-[#111827]">{filteredProducts.length}</strong>
+              of <strong className="text-[color:var(--do-text)]">{filteredProducts.length}</strong>
             </span>
 
             <div className="relative">
@@ -659,13 +659,13 @@ export function ProductsPageView({
                     prev === "perPage" ? null : "perPage",
                   )
                 }
-                className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
               >
                 <span>{perPage} / page</span>
-                <ChevronDown className="size-3 text-[#71717a]" />
+                <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
               </button>
               {openDropdown === "perPage" && (
-                <div className="absolute bottom-7 left-0 z-30 w-24 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                <div className="absolute bottom-7 left-0 z-30 w-24 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg">
                   {[5, 8, 12].map((count) => (
                     <button
                       key={count}
@@ -678,8 +678,8 @@ export function ProductsPageView({
                       className={cn(
                         "flex w-full items-center justify-between rounded-lg px-2 py-1 text-[10.5px] cursor-pointer",
                         perPage === count
-                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                          : "text-[#52525b] hover:bg-[#fafafa]",
+                          ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                          : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                       )}
                     >
                       <span>{count} / page</span>
@@ -697,7 +697,7 @@ export function ProductsPageView({
               type="button"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <ChevronLeft className="size-3" />
               <span>Prev</span>
@@ -713,8 +713,8 @@ export function ProductsPageView({
                   className={cn(
                     "flex size-7 items-center justify-center rounded-md text-[11px] font-medium tabular-nums transition-colors cursor-pointer",
                     active
-                      ? "bg-[#18181b] text-white"
-                      : "border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa]",
+                      ? "bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]"
+                      : "border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                   )}
                 >
                   {num}
@@ -726,7 +726,7 @@ export function ProductsPageView({
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] font-medium text-[#3f3f46] hover:bg-[#fafafa] disabled:opacity-45 cursor-pointer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] font-medium text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] disabled:opacity-45 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="size-3" />
@@ -749,19 +749,19 @@ export function ProductsPageView({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="flex max-h-[92%] w-full max-w-[430px] flex-col overflow-hidden rounded-2xl border border-[#e4e4e7] bg-white shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
+              className="flex max-h-[92%] w-full max-w-[430px] flex-col overflow-hidden rounded-2xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] shadow-[0_18px_40px_-12px_rgba(16,24,40,0.22)]"
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between border-b border-[#f0f0f3] bg-[#fafafa] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-[color:var(--do-border)] bg-[var(--do-muted-hover)] px-4 py-3">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-[#18181b] text-white">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-[var(--do-primary)] text-[color:var(--do-primary-fg)]">
                     <Box className="size-3.5" />
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-semibold leading-tight text-[#111827]">
+                    <p className="text-[12.5px] font-semibold leading-tight text-[color:var(--do-text)]">
                       Add New Product
                     </p>
-                    <p className="text-[10px] text-[#71717a]">
+                    <p className="text-[10px] text-[color:var(--do-text-subtle)]">
                       Upload media, set status, pricing, and inventory.
                     </p>
                   </div>
@@ -770,7 +770,7 @@ export function ProductsPageView({
                   type="button"
                   onClick={() => setShowAddModal(false)}
                   aria-label="Close modal"
-                  className="rounded-lg p-1 text-[#71717a] hover:bg-[#ececef] hover:text-[#111827] cursor-pointer"
+                  className="rounded-lg p-1 text-[color:var(--do-text-subtle)] hover:bg-[var(--do-border)] hover:text-[color:var(--do-text)] cursor-pointer"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -779,21 +779,21 @@ export function ProductsPageView({
               {/* Modal Form */}
               <form
                 onSubmit={handleAddProduct}
-                className="flex-1 space-y-3 overflow-y-auto p-4 [scrollbar-width:thin] [scrollbar-color:#d4d4d8_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d4d4d8]"
+                className="flex-1 space-y-3 overflow-y-auto p-4 [scrollbar-width:thin] [scrollbar-color:var(--do-scrollbar)_transparent] [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[var(--do-scrollbar)]"
               >
                 {/* Image Upload + Quick Presets */}
-                <div className="rounded-xl border border-[#ececef] bg-[#fafafa] p-2.5">
+                <div className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-muted-hover)] p-2.5">
                   <div className="flex items-center gap-3">
                     <img
                       src={newImage}
                       alt="Product preview"
-                      className="size-14 shrink-0 rounded-xl border border-[#e4e4e7] bg-white object-cover"
+                      className="size-14 shrink-0 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] object-cover"
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-medium text-[#111827]">
+                      <p className="text-[11px] font-medium text-[color:var(--do-text)]">
                         Product Image
                       </p>
-                      <p className="text-[9.5px] text-[#71717a]">
+                      <p className="text-[9.5px] text-[color:var(--do-text-subtle)]">
                         Upload from device or pick a preset below.
                       </p>
                       <div className="mt-1.5 flex items-center gap-1.5">
@@ -807,7 +807,7 @@ export function ProductsPageView({
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10px] font-medium text-[#111827] hover:bg-[#f4f4f5] cursor-pointer"
+                          className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10px] font-medium text-[color:var(--do-text)] hover:bg-[var(--do-muted)] cursor-pointer"
                         >
                           <Upload className="size-2.5" />
                           <span>Upload Image</span>
@@ -821,8 +821,8 @@ export function ProductsPageView({
                               className={cn(
                                 "size-6 overflow-hidden rounded-md border transition-all cursor-pointer",
                                 newImage === preset.image
-                                  ? "border-[#18181b] ring-1 ring-[#18181b]"
-                                  : "border-[#e4e4e7] opacity-75 hover:opacity-100",
+                                  ? "border-[color:var(--do-primary)] ring-1 ring-[color:var(--do-primary)]"
+                                  : "border-[color:var(--do-border-strong)] opacity-75 hover:opacity-100",
                               )}
                             >
                               <img
@@ -841,7 +841,7 @@ export function ProductsPageView({
                 {/* Name + SKU */}
                 <div className="grid grid-cols-1 gap-2.5 @sm:grid-cols-3">
                   <div className="@sm:col-span-2">
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Product Name
                     </label>
                     <input
@@ -850,11 +850,11 @@ export function ProductsPageView({
                       value={newName}
                       onChange={(e) => setNewName(e.target.value)}
                       placeholder="e.g. Merino Crewneck"
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11.5px] text-[#111827] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11.5px] text-[color:var(--do-text)] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       SKU
                     </label>
                     <input
@@ -862,31 +862,31 @@ export function ProductsPageView({
                       value={newSku}
                       onChange={(e) => setNewSku(e.target.value)}
                       placeholder={`DO-NEW-${products.length + 1}`}
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11px] text-[#111827] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11px] text-[color:var(--do-text)] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                 </div>
 
                 {/* Category */}
                 <div className="relative">
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Category
                   </label>
                   <button
                     type="button"
                     onClick={() => setCatOpen((prev) => !prev)}
-                    className="mt-1 flex h-8 w-full items-center justify-between rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11.5px] text-[#111827] hover:bg-[#fafafa] cursor-pointer"
+                    className="mt-1 flex h-8 w-full items-center justify-between rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11.5px] text-[color:var(--do-text)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     <span>{newCategory}</span>
                     <ChevronDown
                       className={cn(
-                        "size-3.5 text-[#71717a] transition-transform duration-150",
+                        "size-3.5 text-[color:var(--do-text-subtle)] transition-transform duration-150",
                         catOpen && "rotate-180",
                       )}
                     />
                   </button>
                   {catOpen && (
-                    <div className="absolute left-0 top-[58px] z-30 w-full rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                    <div className="absolute left-0 top-[58px] z-30 w-full rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg">
                       {categories
                         .filter((c) => c !== "All")
                         .map((c) => {
@@ -902,13 +902,13 @@ export function ProductsPageView({
                               className={cn(
                                 "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] cursor-pointer",
                                 active
-                                  ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                                  : "text-[#52525b] hover:bg-[#fafafa]",
+                                  ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                                  : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                               )}
                             >
                               <span>{c}</span>
                               {active && (
-                                <Check className="size-3 text-[#111827]" />
+                                <Check className="size-3 text-[color:var(--do-text)]" />
                               )}
                             </button>
                           );
@@ -919,10 +919,10 @@ export function ProductsPageView({
 
                 {/* Status (Single-line Segmented Control) */}
                 <div>
-                  <label className="text-[10.5px] font-medium text-[#52525b]">
+                  <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                     Status
                   </label>
-                  <div className="mt-1 grid grid-cols-3 gap-1 rounded-lg border border-[#ececef] bg-[#f7f7f9] p-1">
+                  <div className="mt-1 grid grid-cols-3 gap-1 rounded-lg border border-[color:var(--do-border)] bg-[var(--do-surface)] p-1">
                     {statuses
                       .filter((s) => s !== "All Status")
                       .map((st) => {
@@ -948,8 +948,8 @@ export function ProductsPageView({
                             className={cn(
                               "flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[10.5px] font-medium transition-all cursor-pointer",
                               active
-                                ? "bg-white font-semibold text-[#111827] shadow-xs ring-1 ring-[#e4e4e7]"
-                                : "text-[#71717a] hover:text-[#111827]",
+                                ? "bg-[var(--do-card)] font-semibold text-[color:var(--do-text)] shadow-xs ring-1 ring-[color:var(--do-border-strong)]"
+                                : "text-[color:var(--do-text-subtle)] hover:text-[color:var(--do-text)]",
                             )}
                           >
                             <span
@@ -965,7 +965,7 @@ export function ProductsPageView({
                 {/* Price, Stock, Rating */}
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Price ($)
                     </label>
                     <input
@@ -973,11 +973,11 @@ export function ProductsPageView({
                       min={1}
                       value={newPrice}
                       onChange={(e) => setNewPrice(e.target.value)}
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11.5px] text-[#111827] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11.5px] text-[color:var(--do-text)] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Stock
                     </label>
                     <input
@@ -996,11 +996,11 @@ export function ProductsPageView({
                               : "In Stock",
                         );
                       }}
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11.5px] text-[#111827] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11.5px] text-[color:var(--do-text)] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                   <div>
-                    <label className="text-[10.5px] font-medium text-[#52525b]">
+                    <label className="text-[10.5px] font-medium text-[color:var(--do-text-muted)]">
                       Rating
                     </label>
                     <input
@@ -1010,23 +1010,23 @@ export function ProductsPageView({
                       step={0.1}
                       value={newRating}
                       onChange={(e) => setNewRating(e.target.value)}
-                      className="mt-1 h-8 w-full rounded-lg border border-[#e4e4e7] bg-white px-2.5 text-[11.5px] text-[#111827] outline-none focus:border-[#18181b]"
+                      className="mt-1 h-8 w-full rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2.5 text-[11.5px] text-[color:var(--do-text)] outline-none focus:border-[color:var(--do-primary)]"
                     />
                   </div>
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center justify-end gap-2 border-t border-[#f0f0f3] pt-3">
+                <div className="flex items-center justify-end gap-2 border-t border-[color:var(--do-border)] pt-3">
                   <button
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="h-8 rounded-lg border border-[#e4e4e7] bg-white px-3 text-[11px] font-medium text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+                    className="h-8 rounded-lg border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-3 text-[11px] font-medium text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#18181b] px-3.5 text-[11px] font-medium text-white hover:bg-[#27272a] cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--do-primary)] px-3.5 text-[11px] font-medium text-[color:var(--do-primary-fg)] hover:bg-[var(--do-primary-hover)] cursor-pointer"
                   >
                     <Plus className="size-3.5" />
                     <span>Save Product</span>

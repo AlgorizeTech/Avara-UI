@@ -156,12 +156,12 @@ export function AverageSalesSection({
       initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.48, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+      className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
     >
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-          <LineChart className="size-3.5 text-[#71717a]" />
+        <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+          <LineChart className="size-3.5 text-[color:var(--do-text-subtle)]" />
           <span>{title}</span>
         </span>
 
@@ -176,13 +176,22 @@ export function AverageSalesSection({
                   onClick={() =>
                     setOpenFilterIdx((prev) => (prev === fIdx ? null : fIdx))
                   }
-                  className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+                  className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
                 >
                   <span>{label}</span>
-                  <ChevronDown className="size-3 text-[#71717a]" />
+                  <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
                 </button>
                 {isOpen && (
-                  <div className="absolute right-0 top-7 z-30 w-36 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+                  <div
+                    className={cn(
+                      "absolute top-7 z-30 w-36 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg @sm:left-auto @sm:right-0 @sm:translate-x-0",
+                      fIdx === 0
+                        ? "left-0"
+                        : fIdx === 1
+                          ? "left-1/2 -translate-x-1/2"
+                          : "right-0",
+                    )}
+                  >
                     {options.map((opt) => {
                       const active = opt === label;
                       return (
@@ -198,12 +207,12 @@ export function AverageSalesSection({
                           className={cn(
                             "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                             active
-                              ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                              : "text-[#52525b] hover:bg-[#fafafa]",
+                              ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                              : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                           )}
                         >
                           <span>{opt}</span>
-                          {active && <Check className="size-3 text-[#111827]" />}
+                          {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                         </button>
                       );
                     })}
@@ -215,7 +224,7 @@ export function AverageSalesSection({
           <button
             type="button"
             aria-label="Open average sales details"
-            className="flex size-6 items-center justify-center rounded-md border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+            className="flex size-6 items-center justify-center rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
           >
             <ArrowUpRight className="size-3" />
           </button>
@@ -224,13 +233,13 @@ export function AverageSalesSection({
 
       {/* Big Value */}
       <div className="mt-2.5 flex items-center gap-2">
-        <span className="text-[22px] font-semibold leading-none tracking-[-0.025em] text-[#111827] tabular-nums">
+        <span className="text-[22px] font-semibold leading-none tracking-[-0.025em] text-[color:var(--do-text)] tabular-nums">
           <CountUpNumber
             value={Math.round(headlineAmount * filterScale)}
             prefix="$"
           />
         </span>
-        <span className="inline-flex items-center gap-0.5 rounded bg-[#ecfdf3] px-1.5 py-0.5 text-[10px] font-semibold text-[#16a34a]">
+        <span className="inline-flex items-center gap-0.5 rounded bg-[var(--do-green-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--do-green-text)]">
           <ArrowUpRight className="size-2.5" />
           <span>{delta}</span>
         </span>
@@ -239,26 +248,26 @@ export function AverageSalesSection({
       {/* Legend + Net Sales */}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1.5 text-[#3f3f46]">
+          <span className="flex items-center gap-1.5 text-[color:var(--do-text-secondary)]">
             <span className="size-1.5 rounded-full bg-[#3b82f6]" />
             <span>{revenueLabel}</span>
           </span>
-          <span className="flex items-center gap-1.5 text-[#71717a]">
+          <span className="flex items-center gap-1.5 text-[color:var(--do-text-subtle)]">
             <span className="size-1.5 rounded-full bg-[#d4d4d8]" />
             <span>{targetLabel}</span>
           </span>
         </div>
 
-        <div className="flex items-center gap-1 text-[#52525b]">
+        <div className="flex items-center gap-1 text-[color:var(--do-text-muted)]">
           <span>{netSalesLabel}</span>
-          <span className="font-semibold text-[#111827] tabular-nums">
+          <span className="font-semibold text-[color:var(--do-text)] tabular-nums">
             <CountUpNumber
               value={Number((netSalesAmount * filterScale).toFixed(2))}
               prefix="$"
               decimals={2}
             />
           </span>
-          <Info className="size-3 text-[#16a34a]" />
+          <Info className="size-3 text-[color:var(--do-green-text)]" />
         </div>
       </div>
 
@@ -280,8 +289,8 @@ export function AverageSalesSection({
               <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.42" />
             </linearGradient>
             <linearGradient id="designOfficeTgtArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#e4e4e7" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#e4e4e7" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="var(--do-border-strong)" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="var(--do-border-strong)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -298,14 +307,14 @@ export function AverageSalesSection({
                   y1={y}
                   x2={CHART_W - PAD_R}
                   y2={y}
-                  stroke="#f4f4f6"
+                  stroke="var(--do-grid)"
                   strokeWidth="1"
                 />
                 <text
                   x={PAD_L - 8}
                   y={y + 3}
                   textAnchor="end"
-                  fill="#9ca3af"
+                  fill="var(--do-text-faint)"
                   fontSize="10"
                 >
                   ${tick / 1000}k
@@ -322,7 +331,7 @@ export function AverageSalesSection({
               y1={PAD_T}
               x2={pt.x}
               y2={CHART_H - PAD_B}
-              stroke="#ececef"
+              stroke="var(--do-grid)"
               strokeWidth="1"
               strokeDasharray="3 3"
             />
@@ -356,7 +365,7 @@ export function AverageSalesSection({
             animate={{ d: tgtPath }}
             transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             fill="none"
-            stroke="#d4d4d8"
+            stroke="var(--do-border-strong)"
             strokeWidth="1.5"
             strokeLinecap="round"
           />
@@ -405,8 +414,8 @@ export function AverageSalesSection({
                   }
                   animate={{ cx: tPt.x, cy: tPt.y, r: isActive ? 4 : 2.5 }}
                   transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  fill={isActive ? "#a1a1aa" : "#ffffff"}
-                  stroke="#d4d4d8"
+                  fill={isActive ? "#a1a1aa" : "var(--do-card)"}
+                  stroke="var(--do-border-strong)"
                   strokeWidth="1.5"
                 />
                 <motion.circle
@@ -417,7 +426,7 @@ export function AverageSalesSection({
                   }
                   animate={{ cx: rPt.x, cy: rPt.y, r: isActive ? 4.5 : 2.5 }}
                   transition={{ duration: 0.8, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  fill={isActive ? "#3b82f6" : "#ffffff"}
+                  fill={isActive ? "#3b82f6" : "var(--do-card)"}
                   stroke="#3b82f6"
                   strokeWidth="1.75"
                 />
@@ -425,7 +434,7 @@ export function AverageSalesSection({
                   x={rPt.x}
                   y={CHART_H - 6}
                   textAnchor="middle"
-                  fill={isActive ? "#111827" : "#9ca3af"}
+                  fill={isActive ? "var(--do-text)" : "var(--do-text-faint)"}
                   fontWeight={isActive ? "600" : "400"}
                   fontSize="10"
                 >
@@ -439,7 +448,7 @@ export function AverageSalesSection({
         {/* Floating Dark Tooltip */}
         {activePoint && activeRevCoord && (
           <div
-            className="pointer-events-none absolute top-2 z-10 w-[132px] -translate-x-1/2 rounded-lg bg-[#18181b] px-3 py-2 text-white shadow-lg"
+            className="pointer-events-none absolute top-2 z-10 w-[132px] -translate-x-1/2 rounded-lg bg-[var(--do-tooltip)] border border-[color:var(--do-border)] px-3 py-2 text-[color:var(--do-tooltip-fg)] shadow-lg"
             style={{
               left: `${Math.min(
                 82,
@@ -453,7 +462,7 @@ export function AverageSalesSection({
             <div className="mt-1.5 space-y-1 text-[10px]">
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-white/70">
-                  <span className="size-1.5 rounded-full bg-white/70" />
+                  <span className="size-1.5 rounded-full bg-[var(--do-card)]/70" />
                   <span>{targetLabel}</span>
                 </span>
                 <span className="font-medium tabular-nums">
