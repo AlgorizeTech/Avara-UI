@@ -2007,17 +2007,44 @@ function BoldoraHeroPreview({
           </div>
         </div>
 
-        {/* Full-Bleed Giant Bottom Wordmark */}
-        <div className="mt-10 overflow-hidden px-2 @md:mt-14">
-          <p
+        {/* Full-Bleed Giant Bottom Wordmark (Infinite Left-to-Right Marquee) */}
+        <div className="mt-10 w-full overflow-hidden @md:mt-14">
+          <motion.div
             aria-hidden
-            className={cn(
-              "select-none whitespace-nowrap text-center text-[clamp(3.2rem,14.8cqw,12.5rem)] font-normal leading-[0.82] tracking-[-0.03em]",
-              isLight ? "text-[#09090b]" : "text-white",
-            )}
+            className="flex w-max items-center"
+            animate={prefersReducedMotion ? undefined : { x: ["-50%", "0%"] }}
+            transition={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    x: {
+                      repeat: Infinity,
+                      repeatType: "loop",
+                      duration: 44,
+                      ease: "linear",
+                    },
+                  }
+            }
           >
-            Boldora Studio
-          </p>
+            {[0, 1].map((copyIdx) => (
+              <div
+                key={copyIdx}
+                className="flex shrink-0 items-center gap-8 pr-8 @md:gap-12 @md:pr-12"
+              >
+                {["Boldora Studio", "Boldora Studio"].map((word, idx) => (
+                  <span
+                    key={`${copyIdx}-${idx}`}
+                    className={cn(
+                      "select-none whitespace-nowrap text-[clamp(2.6rem,11cqw,9rem)] font-normal leading-[0.84] tracking-[-0.03em]",
+                      isLight ? "text-[#09090b]" : "text-white",
+                    )}
+                  >
+                    {word}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </motion.div>
         </div>
       </footer>
     </div>
