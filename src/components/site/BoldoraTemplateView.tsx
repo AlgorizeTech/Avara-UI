@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import {
   ArrowRight,
+  ArrowUpRight,
   Globe,
   Phone,
   Plus,
@@ -840,6 +841,7 @@ function BoldoraHeroPreview({
           <div className="pointer-events-none absolute -right-2 top-0 z-20 @md:right-0 @md:top-1 @lg:right-1">
             <RightMemojiBadge />
           </div>
+
         </div>
 
         {/* Bottom 3-Column Strip */}
@@ -938,6 +940,7 @@ function BoldoraHeroPreview({
               })}
             </ul>
           </div>
+
         </div>
       </main>
 
@@ -1150,6 +1153,7 @@ function BoldoraHeroPreview({
               </div>
             </div>
           </div>
+
         </div>
       </section>
 
@@ -1158,8 +1162,8 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full overflow-hidden border-t py-6 @md:py-8",
           isLight
-            ? "border-black/[0.06] bg-[#f6f5f0]"
-            : "border-white/[0.06] bg-[#0b0b0d]",
+            ? "border-black/[0.06] bg-[#efeee9]"
+            : "border-white/[0.06] bg-[#141416]",
         )}
       >
         {/* Back Strip: Left to Right */}
@@ -1197,8 +1201,8 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full border-t px-5 py-14 @md:px-10 @md:py-20",
           isLight
-            ? "border-black/[0.06] bg-[#f6f5f0] text-[#09090b]"
-            : "border-white/[0.06] bg-[#0b0b0d] text-white",
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141416] text-white",
         )}
       >
         <div className="mx-auto max-w-[1060px] @md:px-6">
@@ -1361,6 +1365,7 @@ function BoldoraHeroPreview({
               );
             })}
           </div>
+
         </div>
       </section>
 
@@ -1370,8 +1375,8 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full overflow-hidden border-t",
           isLight
-            ? "border-black/[0.06] bg-[#f2f1ec] text-[#09090b]"
-            : "border-white/[0.06] bg-[#0a0a0c] text-white",
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141416] text-white",
         )}
       >
         {/* Silky Satin Header Backdrop */}
@@ -1434,11 +1439,12 @@ function BoldoraHeroPreview({
               </div>
             </div>
           </div>
+
         </div>
 
         {/* 2x2 Case Study Grid */}
         <div className="relative z-10 mx-auto max-w-[1140px] px-5 pb-14 @md:px-14 @md:pb-20">
-          <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @md:gap-5">
+          <div className="grid grid-cols-1 gap-6 @md:grid-cols-2 @md:gap-8">
             {CASE_STUDIES.map((cs) => (
               <article
                 key={cs.title}
@@ -1479,6 +1485,36 @@ function BoldoraHeroPreview({
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Centered View More Pill + Circle Arrow Button */}
+          <div className="mt-10 flex justify-center @md:mt-12">
+            <button
+              type="button"
+              onClick={() => setSelectedCaseStudy(CASE_STUDIES[0].title)}
+              className="group inline-flex items-center cursor-pointer"
+            >
+              <span
+                className={cn(
+                  "inline-flex h-10 items-center justify-center rounded-full px-6 text-[11.5px] font-medium transition-colors duration-200",
+                  isLight
+                    ? "bg-[#09090b] text-white group-hover:bg-black/85"
+                    : "bg-white text-[#09090b] group-hover:bg-white/90",
+                )}
+              >
+                View More
+              </span>
+              <span
+                className={cn(
+                  "-ml-0.5 inline-flex size-10 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5",
+                  isLight
+                    ? "bg-[#09090b] text-white group-hover:bg-black/85"
+                    : "bg-white text-[#09090b] group-hover:bg-white/90",
+                )}
+              >
+                <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
           </div>
         </div>
 
@@ -1543,69 +1579,97 @@ function BoldoraHeroPreview({
       <section
         id="awards"
         className={cn(
-          "relative w-full overflow-hidden border-t",
+          "relative w-full overflow-hidden",
           isLight
-            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            ? "bg-[#efeee9] text-[#09090b]"
+            : "bg-[#141416] text-white",
         )}
       >
-        {/* Top Satin Partner Strip */}
-        <div
-          className={cn(
-            "flex items-center justify-center gap-8 border-b px-5 py-5 @md:gap-12",
-            isLight
-              ? "border-black/[0.06] bg-[#f8f7f4]"
-              : "border-white/[0.06] bg-[#070708]",
-          )}
-        >
-          {["KOVA", "NEXA", "Veltrix"].map((partner) => (
-            <span
-              key={partner}
+        {/* Giant Outlined Marquee (Right to Left) with Fixed Center Active Zone */}
+        <div className="overflow-hidden pb-16 pt-7 @md:pb-24 @md:pt-10">
+          <div className="relative flex items-center overflow-hidden">
+          {[
+            { isHighlightLayer: false },
+            { isHighlightLayer: true },
+          ].map(({ isHighlightLayer }) => (
+            <div
+              key={isHighlightLayer ? "highlight" : "outline"}
+              aria-hidden={isHighlightLayer}
               className={cn(
-                "text-[11px] font-bold tracking-[0.14em] uppercase opacity-75",
-                oswald.className,
+                isHighlightLayer
+                  ? "pointer-events-none absolute inset-0 z-10 flex items-center overflow-hidden"
+                  : "relative z-0 flex items-center overflow-hidden",
               )}
+              style={
+                isHighlightLayer
+                  ? {
+                      maskImage:
+                        "linear-gradient(to right, transparent 31%, black 33%, black 67%, transparent 69%)",
+                      WebkitMaskImage:
+                        "linear-gradient(to right, transparent 31%, black 33%, black 67%, transparent 69%)",
+                    }
+                  : undefined
+              }
             >
-              {partner}
-            </span>
+              <motion.div
+                className="flex w-max items-center"
+                animate={
+                  prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        x: {
+                          repeat: Infinity,
+                          repeatType: "loop",
+                          duration: 44,
+                          ease: "linear",
+                        },
+                      }
+                }
+              >
+                {[0, 1].map((copyIdx) => (
+                  <div
+                    key={copyIdx}
+                    className={cn(
+                      "flex shrink-0 items-center gap-6 pr-6 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @md:gap-10 @md:pr-10",
+                      "text-[clamp(2.8rem,9.2cqw,6.6rem)]",
+                      oswald.className,
+                    )}
+                  >
+                    {[
+                      "creative",
+                      "studio.",
+                      "architecture",
+                      "creative",
+                      "studio.",
+                      "architecture",
+                    ].map((word, idx) => (
+                      <span
+                        key={`${copyIdx}-${idx}`}
+                        className={cn(
+                          "select-none",
+                          !isHighlightLayer && "text-transparent",
+                        )}
+                        style={
+                          isHighlightLayer
+                            ? { color: "var(--primary)" }
+                            : {
+                                WebkitTextStroke: isLight
+                                  ? "1px rgba(9,9,11,0.18)"
+                                  : "1px rgba(255,255,255,0.18)",
+                              }
+                        }
+                      >
+                        {word}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </motion.div>
+            </div>
           ))}
-        </div>
-
-        {/* Giant Outlined + Solid Accent Typography Band */}
-        <div className="overflow-hidden py-7 @md:py-10">
-          <div
-            className={cn(
-              "flex items-center justify-center gap-4 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @md:gap-7",
-              "text-[clamp(2.8rem,9.2cqw,6.6rem)]",
-              oswald.className,
-            )}
-          >
-            <span
-              className="select-none text-transparent"
-              style={{
-                WebkitTextStroke: isLight
-                  ? "1px rgba(9,9,11,0.18)"
-                  : "1px rgba(255,255,255,0.18)",
-              }}
-            >
-              creative
-            </span>
-            <span
-              style={{ color: "var(--primary)" }}
-              className="select-none"
-            >
-              studio.
-            </span>
-            <span
-              className="select-none text-transparent"
-              style={{
-                WebkitTextStroke: isLight
-                  ? "1px rgba(9,9,11,0.18)"
-                  : "1px rgba(255,255,255,0.18)",
-              }}
-            >
-              architecture
-            </span>
           </div>
         </div>
 
@@ -1825,6 +1889,7 @@ function BoldoraHeroPreview({
               </div>
             ))}
           </div>
+
         </div>
       </section>
 
@@ -1834,8 +1899,8 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full overflow-hidden border-t pt-12 @md:pt-16",
           isLight
-            ? "border-black/[0.08] bg-[#f8f7f4] text-[#09090b]"
-            : "border-white/[0.08] bg-[#000000] text-white",
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141416] text-white",
         )}
       >
         <div className="mx-auto max-w-[1140px] px-5 @md:px-14">
@@ -2005,6 +2070,7 @@ function BoldoraHeroPreview({
               </div>
             </div>
           </div>
+
         </div>
 
         {/* Full-Bleed Giant Bottom Wordmark (Infinite Left-to-Right Marquee) */}
