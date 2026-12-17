@@ -341,7 +341,7 @@ function LeftRibbonFlowerBadge() {
   return (
     <svg
       viewBox="0 0 116 116"
-      className="size-16 drop-shadow-[0_12px_20px_rgba(0,0,0,0.6)] @sm:size-20 @lg:size-24"
+      className="size-8 @sm:size-9 @md:size-12 @5xl:size-18"
       aria-hidden
     >
       <defs>
@@ -468,7 +468,7 @@ function RightMemojiBadge() {
   return (
     <svg
       viewBox="0 0 96 104"
-      className="size-16 drop-shadow-[0_12px_20px_rgba(0,0,0,0.6)] @sm:size-20 @lg:size-24"
+      className="size-8 @sm:size-9 @md:size-12 @5xl:size-18"
       aria-hidden
     >
       <defs>
@@ -549,13 +549,13 @@ function RightMemojiBadge() {
 }
 
 function BoldoraHeroPreview({
-  theme,
+  theme: _theme,
 }: {
   theme: "light" | "dark";
   onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const isLight = theme === "light";
+  const isLight = false;
 
   const [activeNav, setActiveNav] = useState<(typeof NAV_ITEMS)[number]>("START");
   const [activeService, setActiveService] = useState<string>("branding");
@@ -584,7 +584,7 @@ function BoldoraHeroPreview({
       )}
     >
       {/* Hero Section */}
-      <section className="relative min-h-[580px] w-full overflow-hidden @md:min-h-[640px]">
+      <section className="relative min-h-[380px] w-full overflow-hidden @sm:min-h-[430px] @md:min-h-[420px] @5xl:min-h-[640px]">
       {/* Layered Diagonal Geometric Architectural Facets */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -636,7 +636,7 @@ function BoldoraHeroPreview({
           isLight ? "border-black/[0.06]" : "border-white/[0.07]",
         )}
       >
-        <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-4 @md:px-10 @md:py-4.5">
+        <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-4 py-3.5 @md:px-10 @md:py-4.5">
         {/* Left: Brand Mark */}
         <a
           href="#boldora-home"
@@ -670,7 +670,7 @@ function BoldoraHeroPreview({
         {/* Center: Uppercase Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 @3xl:flex"
+          className="hidden items-center gap-3 @md:flex @5xl:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item;
@@ -681,7 +681,7 @@ function BoldoraHeroPreview({
                 onClick={() => setActiveNav(item)}
                 style={isActive ? { color: "var(--primary)" } : undefined}
                 className={cn(
-                  "text-[10.5px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer",
+                  "text-[8.5px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer @5xl:text-[10.5px]",
                   !isActive &&
                     (isLight
                       ? "text-black/70 hover:text-black"
@@ -788,17 +788,17 @@ function BoldoraHeroPreview({
       </AnimatePresence>
 
       {/* Main Hero Canvas */}
-      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-5 pb-10 pt-10 @md:px-10 @md:pb-14 @md:pt-14">
+      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-4 pb-8 pt-6 @md:px-8 @md:pb-8 @md:pt-6 @5xl:px-16 @5xl:pb-14 @5xl:pt-14">
         {/* Width-matched Hero Title + Top Row Wrapper */}
-        <div className="mx-auto flex w-fit max-w-full flex-col">
+        <div className="mx-auto flex w-full max-w-full flex-col @md:w-fit">
         {/* Top Row: Sub-headline Left + Get Started Pill Right */}
-        <div className="mb-[15px] flex w-full flex-wrap items-end justify-between gap-4">
+        <div className="mb-3 flex w-full flex-wrap items-end justify-between gap-4 @5xl:mb-[15px]">
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "text-[18px] font-normal leading-[1.12] tracking-[-0.01em] @sm:text-[21px] @lg:text-[24px]",
+              "text-[14px] font-normal leading-[1.12] tracking-[-0.01em] @sm:text-[16px] @md:text-[14px] @5xl:text-[24px]",
               oswald.className,
               isLight ? "text-black/85" : "text-white/90",
             )}
@@ -865,7 +865,7 @@ function BoldoraHeroPreview({
           />
 
           {/* Left 3D Ribbon/Flower */}
-          <div className="pointer-events-none absolute -left-12 -top-4 z-20 @sm:-left-16 @md:-left-20 @md:-top-5 @lg:-left-24 @lg:-top-6">
+          <div className="pointer-events-none absolute -left-12 -top-[7px] z-20 hidden @md:block @5xl:-left-18">
             <LeftRibbonFlowerBadge />
           </div>
 
@@ -880,7 +880,7 @@ function BoldoraHeroPreview({
             }}
             className={cn(
               "relative z-10 select-none whitespace-nowrap text-center font-medium leading-[0.86] tracking-[-0.03em] [text-box-trim:trim-both] [text-box-edge:cap_text]",
-              "text-[clamp(3rem,14cqw,10.6rem)]",
+              "text-[clamp(2rem,11cqw,8.4rem)] @md:text-[clamp(2.4rem,10.5cqw,7.6rem)] @5xl:text-[clamp(3.2rem,11.5cqw,9.2rem)]",
               oswald.className,
               isLight
                 ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#09090b] bg-clip-text text-transparent"
@@ -891,16 +891,16 @@ function BoldoraHeroPreview({
           </motion.h1>
 
           {/* Right 3D Character Sticker */}
-          <div className="pointer-events-none absolute -right-12 -top-4 z-20 @sm:-right-16 @md:-right-20 @md:-top-5 @lg:-right-24 @lg:-top-6">
+          <div className="pointer-events-none absolute -right-12 -top-[7px] z-20 hidden @md:block @5xl:-right-18">
             <RightMemojiBadge />
           </div>
 
         </div>
 
         {/* Bottom 3-Column Strip */}
-        <div className="mt-8 grid w-full grid-cols-1 items-end gap-6 @md:mt-12 @2xl:grid-cols-12">
+        <div className="mt-6 grid w-full grid-cols-1 items-end gap-5 @md:mt-6 @md:grid-cols-12 @md:gap-4 @5xl:mt-12 @5xl:gap-6">
           {/* Bottom Left: Overlapping Avatars + + Button + 18k+ */}
-          <div className="flex items-center gap-3 @2xl:col-span-4">
+          <div className="flex items-center gap-2.5 @md:col-span-4 @5xl:gap-3">
             <div className="flex items-center -space-x-2">
               {CUSTOMER_AVATARS.map((src, i) => (
                 <img
@@ -908,7 +908,7 @@ function BoldoraHeroPreview({
                   src={src}
                   alt={`Client ${i + 1}`}
                   className={cn(
-                    "size-9 rounded-full object-cover ring-2",
+                    "size-7 rounded-full object-cover ring-2 @md:size-6 @5xl:size-9",
                     isLight ? "ring-[#f8f7f4]" : "ring-[#070708]",
                   )}
                 />
@@ -919,17 +919,17 @@ function BoldoraHeroPreview({
                 aria-label="Add customer highlight"
                 style={{ backgroundColor: "var(--primary)" }}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full text-white ring-2 transition-transform hover:scale-105 cursor-pointer",
+                  "flex size-7 items-center justify-center rounded-full text-white ring-2 transition-transform hover:scale-105 cursor-pointer @md:size-6 @5xl:size-9",
                   isLight ? "ring-[#f8f7f4]" : "ring-[#070708]",
                 )}
               >
-                <Plus className="size-4" />
+                <Plus className="size-3.5 @md:size-3 @5xl:size-4" />
               </button>
             </div>
             <div>
               <p
                 className={cn(
-                  "text-[19px] font-semibold leading-none tabular-nums",
+                  "text-[16px] font-semibold leading-none tabular-nums @md:text-[14px] @5xl:text-[19px]",
                   oswald.className,
                 )}
               >
@@ -937,7 +937,7 @@ function BoldoraHeroPreview({
               </p>
               <p
                 className={cn(
-                  "mt-1 text-[10px]",
+                  "mt-1 text-[9px] @md:text-[8.5px] @5xl:text-[10px]",
                   isLight ? "text-black/60" : "text-white/60",
                 )}
               >
@@ -947,10 +947,10 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Bottom Center: Agency Copy */}
-          <div className="@2xl:col-span-5 @2xl:flex @2xl:justify-end @2xl:pr-6">
+          <div className="@md:col-span-5 @md:flex @md:justify-end @md:pr-3 @5xl:pr-6">
             <p
               className={cn(
-                "max-w-[235px] text-[11px] leading-[1.55]",
+                "max-w-full text-[11px] leading-[1.55] @md:max-w-[180px] @md:text-[9px] @md:leading-[1.45] @5xl:max-w-[235px] @5xl:text-[11px] @5xl:leading-[1.55]",
                 isLight ? "text-black/70" : "text-white/70",
               )}
             >
@@ -959,8 +959,8 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Bottom Right: Interactive Vertical Service List */}
-          <div className="flex flex-col @2xl:col-span-3 @2xl:items-end">
-            <ul className="space-y-1">
+          <div className="flex flex-col @md:col-span-3 @md:items-end">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 @md:block @md:space-y-1">
               {SERVICES.map((srv) => {
                 const isActive = srv.id === activeService;
                 return (
@@ -969,7 +969,7 @@ function BoldoraHeroPreview({
                       type="button"
                       onClick={() => setActiveService(srv.id)}
                       className={cn(
-                        "flex items-center gap-2 text-[10.5px] tracking-[0.07em] uppercase transition-colors cursor-pointer",
+                        "flex items-center gap-2 text-[9.5px] tracking-[0.07em] uppercase transition-colors cursor-pointer @md:text-[8.5px] @5xl:text-[10.5px]",
                         isActive
                           ? isLight
                             ? "font-semibold text-black"
@@ -1052,7 +1052,7 @@ function BoldoraHeroPreview({
       <section
         id="about-us"
         className={cn(
-          "relative w-full px-5 py-12 @md:px-10 @md:py-16",
+          "relative w-full px-4 py-10 @md:px-10 @md:py-16",
           isLight
             ? "bg-[#efeee9] text-[#09090b]"
             : "bg-[#141414] text-white",
@@ -1060,9 +1060,9 @@ function BoldoraHeroPreview({
       >
         <div className="mx-auto max-w-[1220px] @md:px-8">
           {/* Top Row: • About Us | Description + CTA | Large Display Statement */}
-          <div className="grid grid-cols-1 items-start gap-8 @2xl:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-6 @md:grid-cols-12 @5xl:gap-8">
             {/* Left Label */}
-            <div className="@2xl:col-span-2">
+            <div className="@md:col-span-2">
               <span
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
@@ -1076,7 +1076,7 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Center Description + Get Started Pill */}
-            <div className="@2xl:col-span-4">
+            <div className="@md:col-span-4">
               <p
                 className={cn(
                   "max-w-[260px] text-[11.5px] leading-[1.65]",
@@ -1114,10 +1114,10 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Right Condensed Headline */}
-            <div className="@2xl:col-span-6">
+            <div className="@md:col-span-6">
               <h2
                 className={cn(
-                  "text-[26px] font-medium leading-[1.08] tracking-[-0.02em] @sm:text-[32px] @lg:text-[38px]",
+                  "text-[20px] font-medium leading-[1.08] tracking-[-0.02em] @sm:text-[23px] @md:text-[25px] @5xl:text-[38px]",
                   oswald.className,
                 )}
               >
@@ -1138,14 +1138,14 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Bottom Row: Brand Mark + 3 Stats | 2 Studio Photos */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-8 @md:mt-16 @2xl:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 items-center gap-6 @md:mt-12 @md:grid-cols-12 @5xl:mt-16 @5xl:gap-8">
             {/* Left: Geometric Brand Mark + Vertical Divider + Stats */}
-            <div className="flex items-center gap-6 @sm:gap-10 @2xl:col-span-4">
+            <div className="flex items-center gap-5 @sm:gap-7 @md:col-span-4 @5xl:gap-10">
               {/* Bold Geometric A-Mark */}
               <div className="flex shrink-0 items-center justify-center">
                 <svg
                   viewBox="0 0 80 72"
-                  className="size-16 @md:size-20"
+                  className="size-12 @5xl:size-20"
                   style={{ color: "var(--primary)" }}
                   aria-hidden
                 >
@@ -1190,19 +1190,19 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Right: 2 Side-by-Side Studio Photos */}
-            <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @2xl:col-span-8">
+            <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @md:col-span-8">
               <div className="group overflow-hidden rounded-sm bg-black/20">
                 <img
                   src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80"
                   alt="Creative studio workspace"
-                  className="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[235px]"
+                  className="h-[160px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[140px] @5xl:h-[235px]"
                 />
               </div>
               <div className="group overflow-hidden rounded-sm bg-black/20">
                 <img
                   src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80"
                   alt="Agency team collaboration"
-                  className="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[235px]"
+                  className="h-[160px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[140px] @5xl:h-[235px]"
                 />
               </div>
             </div>
@@ -1253,7 +1253,7 @@ function BoldoraHeroPreview({
       <section
         id="our-services"
         className={cn(
-          "relative w-full border-t px-5 py-14 @md:px-10 @md:py-20",
+          "relative w-full border-t px-4 py-10 @md:px-8 @md:py-12 @5xl:px-10 @5xl:py-20",
           isLight
             ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
             : "border-white/[0.06] bg-[#141414] text-white",
@@ -1264,7 +1264,7 @@ function BoldoraHeroPreview({
           <div className="text-center">
             <h2
               className={cn(
-                "text-[clamp(2.4rem,6.6cqw,4.6rem)] font-medium uppercase leading-[0.94] tracking-[-0.02em]",
+                "text-[clamp(1.85rem,6cqw,4.6rem)] font-medium uppercase leading-[0.94] tracking-[-0.02em]",
                 oswald.className,
                 isLight
                   ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#71717a] bg-clip-text text-transparent"
@@ -1385,7 +1385,7 @@ function BoldoraHeroPreview({
                         }
                         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                         className={cn(
-                          "pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-[165px] w-[225px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border shadow-[0_24px_50px_rgba(0,0,0,0.65)] @xl:block @2xl:h-[195px] @2xl:w-[270px]",
+                          "pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-[110px] w-[150px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border shadow-[0_24px_50px_rgba(0,0,0,0.65)] @xl:block @2xl:h-[125px] @2xl:w-[170px] @5xl:h-[195px] @5xl:w-[270px]",
                           isLight ? "border-black/15" : "border-white/20",
                         )}
                       >
@@ -1434,7 +1434,7 @@ function BoldoraHeroPreview({
         )}
       >
         {/* Silky Satin Header Backdrop */}
-        <div className="relative overflow-hidden px-5 pb-10 pt-14 @md:px-10 @md:pb-14 @md:pt-20">
+        <div className="relative overflow-hidden px-4 pb-8 pt-10 @md:px-8 @md:pb-10 @md:pt-12 @5xl:px-10 @5xl:pb-14 @5xl:pt-20">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
@@ -1445,9 +1445,9 @@ function BoldoraHeroPreview({
             }}
           />
 
-          <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-6 @2xl:grid-cols-12 @md:px-4">
+          <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-6 @md:grid-cols-12 @md:px-4">
             {/* Left Label */}
-            <div className="@2xl:col-span-3">
+            <div className="@md:col-span-3">
               <span
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
@@ -1461,10 +1461,10 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Right: Giant WORK INDEX + Built Bold + Copy */}
-            <div className="@2xl:col-span-9">
+            <div className="@md:col-span-9">
               <h2
                 className={cn(
-                  "text-[clamp(2.6rem,7.2cqw,5.2rem)] font-medium uppercase leading-[0.9] tracking-[-0.025em]",
+                  "text-[clamp(1.9rem,6.5cqw,5.2rem)] font-medium uppercase leading-[0.9] tracking-[-0.025em]",
                   oswald.className,
                 )}
               >
@@ -1497,14 +1497,14 @@ function BoldoraHeroPreview({
         </div>
 
         {/* 2x2 Case Study Grid */}
-        <div className="relative z-10 mx-auto max-w-[1140px] px-5 pb-14 @md:px-14 @md:pb-20">
-          <div className="grid grid-cols-1 gap-6 @md:grid-cols-2 @md:gap-8">
+        <div className="relative z-10 mx-auto max-w-[1140px] px-4 pb-10 @md:px-10 @5xl:px-14 @5xl:pb-20">
+          <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @md:gap-5 @5xl:gap-8">
             {CASE_STUDIES.map((cs) => (
               <article
                 key={cs.title}
                 onClick={() => setSelectedCaseStudy(cs.title)}
                 className={cn(
-                  "group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-xl border transition-colors duration-200 cursor-pointer @sm:h-[440px] @lg:h-[500px]",
+                  "group relative flex h-[280px] flex-col justify-between overflow-hidden rounded-xl border transition-colors duration-200 cursor-pointer @sm:h-[320px] @md:h-[380px] @5xl:h-[500px]",
                   isLight
                     ? "border-black/10 text-white hover:border-black/30"
                     : "border-white/[0.08] text-white hover:border-white/25",
@@ -1640,7 +1640,7 @@ function BoldoraHeroPreview({
         )}
       >
         {/* Giant Outlined Marquee (Right to Left) with Fixed Center Active Zone */}
-        <div className="overflow-hidden pb-16 pt-7 @md:pb-24 @md:pt-10">
+        <div className="overflow-hidden pb-8 pt-4 @md:pb-12 @md:pt-6 @5xl:pb-24 @5xl:pt-10">
           <div className="relative flex items-center overflow-hidden">
           {[
             { isHighlightLayer: false },
@@ -1687,8 +1687,8 @@ function BoldoraHeroPreview({
                   <div
                     key={copyIdx}
                     className={cn(
-                      "flex shrink-0 items-center gap-6 pr-6 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @md:gap-10 @md:pr-10",
-                      "text-[clamp(2.8rem,9.2cqw,6.6rem)]",
+                      "flex shrink-0 items-center gap-5 pr-5 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @5xl:gap-10 @5xl:pr-10",
+                      "text-[clamp(1.75rem,7.8cqw,6.6rem)]",
                       oswald.className,
                     )}
                   >
@@ -1728,10 +1728,10 @@ function BoldoraHeroPreview({
         </div>
 
         {/* Bottom 2-Column Awards & Recognition */}
-        <div className="mx-auto max-w-[1140px] px-5 pb-14 pt-4 @md:px-14 @md:pb-20 @md:pt-6">
-          <div className="grid grid-cols-1 items-start gap-8 @2xl:grid-cols-12">
+        <div className="mx-auto max-w-[1140px] px-4 pb-10 pt-4 @md:px-10 @5xl:px-14 @5xl:pb-20 @5xl:pt-6">
+          <div className="grid grid-cols-1 items-start gap-6 @md:grid-cols-12 @5xl:gap-8">
             {/* Left: Label + Condensed Headline */}
-            <div className="@2xl:col-span-6">
+            <div className="@md:col-span-6">
               <span
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[10.5px] font-medium tracking-[0.02em]"
@@ -1745,7 +1745,7 @@ function BoldoraHeroPreview({
 
               <h2
                 className={cn(
-                  "mt-3 max-w-[440px] text-[24px] font-medium leading-[1.14] tracking-[-0.02em] @sm:text-[28px] @lg:text-[32px]",
+                  "mt-3 max-w-[440px] text-[24px] font-medium leading-[1.14] tracking-[-0.02em] @sm:text-[28px] @5xl:text-[32px]",
                   oswald.className,
                 )}
               >
@@ -1757,7 +1757,7 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Right: Copy + Get Started Pill */}
-            <div className="@2xl:col-span-6 @2xl:pl-8 @2xl:pt-6">
+            <div className="@md:col-span-6 @md:pl-4 @md:pt-4 @5xl:pl-8 @5xl:pt-6">
               <p
                 className={cn(
                   "max-w-[340px] text-[11px] leading-[1.65]",
@@ -1796,16 +1796,16 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Interactive Awards Showcase: Tilted Card + Numbered List */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-10 @2xl:mt-16 @2xl:grid-cols-12 @2xl:gap-8">
+          <div className="mt-10 grid grid-cols-1 items-center gap-8 @md:mt-12 @md:grid-cols-12 @md:gap-6 @5xl:mt-16 @5xl:gap-8">
             {/* Left: Tilted Award Card */}
-            <div className="flex items-center justify-center @2xl:col-span-5">
+            <div className="flex items-center justify-center @md:col-span-5">
               <motion.div
                 key={selectedAward.num}
                 initial={prefersReducedMotion ? false : { opacity: 0.7, scale: 0.97, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: -8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  "relative flex h-[270px] w-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border p-6 text-center shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] @sm:h-[295px] @sm:w-[230px]",
+                  "relative flex h-[180px] w-[145px] flex-col items-center justify-center overflow-hidden rounded-2xl border p-4 text-center shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] @sm:h-[200px] @sm:w-[160px] @md:h-[165px] @md:w-[130px] @md:p-3 @5xl:h-[295px] @5xl:w-[230px] @5xl:p-6",
                   isLight
                     ? "border-black/15 bg-[#121215] text-white"
                     : "border-white/[0.1] bg-[#0b0b0d] text-white",
@@ -1848,7 +1848,7 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Right: Numbered Awards List */}
-            <div className="flex flex-col gap-1 @2xl:col-span-7">
+            <div className="flex flex-col gap-1 @md:col-span-7">
               {AWARDS_LIST.map((award) => {
                 const isActive = activeAwardNum === award.num;
                 return (
@@ -1861,7 +1861,7 @@ function BoldoraHeroPreview({
                       isActive ? { backgroundColor: "var(--primary)" } : undefined
                     }
                     className={cn(
-                      "group flex w-full items-center justify-between rounded-[10px] px-4 py-3 text-left transition-all duration-200 cursor-pointer @sm:px-5 @sm:py-3.5",
+                      "group flex w-full items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-left transition-all duration-200 cursor-pointer @5xl:px-5 @5xl:py-3.5",
                       isActive
                         ? "text-white shadow-[0_12px_30px_-8px_rgba(255,77,36,0.45)]"
                         : isLight
@@ -1884,7 +1884,7 @@ function BoldoraHeroPreview({
                       </span>
                       <span
                         className={cn(
-                          "text-[15px] font-medium tracking-[-0.01em] @sm:text-[17px]",
+                          "text-[12.5px] font-medium tracking-[-0.01em] @sm:text-[13.5px] @md:text-[12px] @5xl:text-[17px]",
                           oswald.className,
                         )}
                       >
@@ -1911,7 +1911,7 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Bottom 4-Column Platform Recognition Cards */}
-          <div className="mt-10 grid grid-cols-1 gap-3.5 @sm:grid-cols-2 @2xl:mt-12 @2xl:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 @md:grid-cols-4 @5xl:mt-12 @5xl:gap-3.5">
             {PLATFORM_RECOGNITIONS.map((item) => (
               <div
                 key={item.id}
@@ -1957,8 +1957,8 @@ function BoldoraHeroPreview({
             : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
-        <div className="mx-auto max-w-[1140px] px-5 @md:px-14">
-          <div className="flex flex-col justify-between gap-10 @2xl:flex-row @2xl:items-start">
+        <div className="mx-auto max-w-[1140px] px-5 @md:px-10 @5xl:px-14">
+          <div className="flex flex-col justify-between gap-8 @md:flex-row @md:items-start @5xl:gap-10">
             {/* Left: Brand Mark, Tagline, Copyright & Legal */}
             <div className="max-w-[300px]">
               <div className="flex items-center gap-2.5">
@@ -1992,14 +1992,14 @@ function BoldoraHeroPreview({
 
               <p
                 className={cn(
-                  "mt-10 text-[10px]",
+                  "mt-6 text-[10px] @md:mt-10",
                   isLight ? "text-black/45" : "text-white/45",
                 )}
               >
                 © 2026 Boldora Studio. Every right reserved.
               </p>
 
-              <div className="mt-5 flex items-center gap-5">
+              <div className="mt-3 flex items-center gap-5 @md:mt-5">
                 {["Terms of Service", "Data Privacy"].map((legal) => (
                   <a
                     key={legal}
@@ -2018,7 +2018,7 @@ function BoldoraHeroPreview({
             </div>
 
             {/* Right: 2-Column Nav Links, Divider & Social Icons */}
-            <div className="w-full max-w-[260px] @2xl:ml-auto">
+            <div className="w-full max-w-[260px] @md:ml-auto">
               <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-[11px]">
                 {[
                   { label: "Studio", href: "#about-us" },
@@ -2149,13 +2149,13 @@ function BoldoraHeroPreview({
             {[0, 1].map((copyIdx) => (
               <div
                 key={copyIdx}
-                className="flex shrink-0 items-center gap-8 pr-8 @md:gap-12 @md:pr-12"
+                className="flex shrink-0 items-center gap-6 pr-6 @5xl:gap-12 @5xl:pr-12"
               >
                 {["Boldora Studio", "Boldora Studio"].map((word, idx) => (
                   <span
                     key={`${copyIdx}-${idx}`}
                     className={cn(
-                      "select-none whitespace-nowrap text-[clamp(2.6rem,11cqw,9rem)] font-normal leading-[0.84] tracking-[-0.03em]",
+                      "select-none whitespace-nowrap text-[clamp(1.75rem,9cqw,9rem)] font-normal leading-[0.84] tracking-[-0.03em]",
                       isLight ? "text-[#09090b]" : "text-white",
                     )}
                   >
