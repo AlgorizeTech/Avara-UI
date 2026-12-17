@@ -1253,7 +1253,7 @@ function BoldoraHeroPreview({
       <section
         id="our-services"
         className={cn(
-          "relative w-full border-t px-4 py-10 @md:px-8 @md:py-12 @5xl:px-10 @5xl:py-20",
+          "relative w-full overflow-hidden border-t px-4 py-10 @md:px-8 @md:py-12 @5xl:px-10 @5xl:py-20",
           isLight
             ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
             : "border-white/[0.06] bg-[#141414] text-white",
@@ -1262,7 +1262,11 @@ function BoldoraHeroPreview({
         <div className="mx-auto max-w-[1060px] @md:px-6">
           {/* Centered Section Header */}
           <div className="text-center">
-            <h2
+            <motion.h2
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -44 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
                 "text-[clamp(1.85rem,6cqw,4.6rem)] font-medium uppercase leading-[0.94] tracking-[-0.02em]",
                 oswald.className,
@@ -1272,8 +1276,16 @@ function BoldoraHeroPreview({
               )}
             >
               CORE SERVICES
-            </h2>
-            <p
+            </motion.h2>
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{
+                duration: 0.7,
+                delay: prefersReducedMotion ? 0 : 0.18,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className={cn(
                 "mt-2 text-[12px] font-medium tracking-[0.02em] @md:text-[13px]",
                 oswald.className,
@@ -1281,16 +1293,24 @@ function BoldoraHeroPreview({
               )}
             >
               Services That Defines Brands
-            </p>
+            </motion.p>
           </div>
 
           {/* Interactive Service Rows */}
           <div className="mt-12 @md:mt-16">
-            {OUR_SERVICES_LIST.map((srv) => {
+            {OUR_SERVICES_LIST.map((srv, idx) => {
               const isActive = activeServiceRow === srv.num;
               return (
-                <div
+                <motion.div
                   key={srv.num}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -80 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: prefersReducedMotion ? 0 : idx * 0.12,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   onMouseEnter={() => setActiveServiceRow(srv.num)}
                   onClick={() => setActiveServiceRow(srv.num)}
                   className={cn(
@@ -1415,7 +1435,7 @@ function BoldoraHeroPreview({
                       </div>
                     </div>
                   )}
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -1448,7 +1468,11 @@ function BoldoraHeroPreview({
           <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-6 @md:grid-cols-12 @md:px-4">
             {/* Left Label */}
             <div className="@md:col-span-3">
-              <span
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -120 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
               >
@@ -1457,38 +1481,73 @@ function BoldoraHeroPreview({
                   style={{ backgroundColor: "var(--primary)" }}
                 />
                 <span>Selected Work</span>
-              </span>
+              </motion.span>
             </div>
 
             {/* Right: Giant WORK INDEX + Built Bold + Copy */}
             <div className="@md:col-span-9">
-              <h2
+              <motion.h2
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.8,
+                  delay: prefersReducedMotion ? 0 : 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
                   "text-[clamp(1.9rem,6.5cqw,5.2rem)] font-medium uppercase leading-[0.9] tracking-[-0.025em]",
                   oswald.className,
                 )}
               >
                 WORK INDEX
-              </h2>
+              </motion.h2>
 
               <div className="mt-4 flex flex-col gap-4 @md:flex-row @md:items-start @md:gap-10">
-                <p
+                <motion.p
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -48 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: prefersReducedMotion ? 0 : 0.25,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className={cn(
                     "shrink-0 text-[18px] font-medium leading-none @md:text-[22px]",
                     oswald.className,
                   )}
                 >
                   Built Bold
-                </p>
+                </motion.p>
                 <p
                   className={cn(
                     "max-w-[330px] text-[10.5px] leading-[1.6]",
                     isLight ? "text-black/60" : "text-white/55",
                   )}
                 >
-                  We unite insight, visual craft, and modern code to ship
-                  standout web apps, high-velocity launch pages, and cohesive
-                  identities that help growing teams win.
+                  {[
+                    "We unite insight, visual craft, and modern code to ship standout",
+                    "web apps, high-velocity launch pages, and cohesive identities that",
+                    "help growing teams win.",
+                  ].map((line, idx) => (
+                    <motion.span
+                      key={idx}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 18 }
+                      }
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: false, amount: 0.2 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: prefersReducedMotion ? 0 : 0.35 + idx * 0.14,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ))}
                 </p>
               </div>
             </div>
@@ -1499,9 +1558,17 @@ function BoldoraHeroPreview({
         {/* 2x2 Case Study Grid */}
         <div className="relative z-10 mx-auto max-w-[1140px] px-4 pb-10 @md:px-10 @5xl:px-14 @5xl:pb-20">
           <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @md:gap-5 @5xl:gap-8">
-            {CASE_STUDIES.map((cs) => (
-              <article
+            {CASE_STUDIES.map((cs, idx) => (
+              <motion.article
                 key={cs.title}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{
+                  duration: 0.75,
+                  delay: prefersReducedMotion ? 0 : idx * 0.14,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 onClick={() => setSelectedCaseStudy(cs.title)}
                 className={cn(
                   "group relative flex h-[280px] flex-col justify-between overflow-hidden rounded-xl border transition-colors duration-200 cursor-pointer @sm:h-[320px] @md:h-[380px] @5xl:h-[500px]",
@@ -1537,12 +1604,22 @@ function BoldoraHeroPreview({
                   </h3>
                   <ArrowRight className="size-4 text-white/85 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" />
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
 
           {/* Centered View More Pill + Circle Arrow Button */}
-          <div className="mt-10 flex justify-center @md:mt-12">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 90 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{
+              duration: 0.8,
+              delay: prefersReducedMotion ? 0 : 0.25,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-10 flex justify-center @md:mt-12"
+          >
             <button
               type="button"
               onClick={() => setSelectedCaseStudy(CASE_STUDIES[0].title)}
@@ -1569,7 +1646,7 @@ function BoldoraHeroPreview({
                 <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </button>
-          </div>
+          </motion.div>
         </div>
 
         {/* Interactive Case Study Quick View Modal */}
@@ -1735,7 +1812,7 @@ function BoldoraHeroPreview({
               <motion.span
                 initial={prefersReducedMotion ? false : { opacity: 0, x: -120 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[10.5px] font-medium tracking-[0.02em]"
@@ -1777,7 +1854,7 @@ function BoldoraHeroPreview({
                     key={idx}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.2 }}
                     transition={{
                       duration: 0.7,
                       delay: prefersReducedMotion ? 0 : 0.22 + idx * 0.14,
@@ -1808,7 +1885,7 @@ function BoldoraHeroPreview({
                     key={idx}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.2 }}
                     transition={{
                       duration: 0.65,
                       delay: prefersReducedMotion ? 0 : idx * 0.14,
@@ -1824,7 +1901,7 @@ function BoldoraHeroPreview({
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, x: 60 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   duration: 0.7,
                   delay: prefersReducedMotion ? 0 : 0.95,
@@ -1863,7 +1940,7 @@ function BoldoraHeroPreview({
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, x: -90 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.2 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-center justify-center @md:col-span-5"
             >
@@ -1925,7 +2002,7 @@ function BoldoraHeroPreview({
                     type="button"
                     initial={prefersReducedMotion ? false : { opacity: 0, x: 70 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: false, amount: 0.15 }}
                     transition={{
                       duration: 0.7,
                       delay: prefersReducedMotion ? 0 : idx * 0.12,
@@ -1995,7 +2072,7 @@ function BoldoraHeroPreview({
                   prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
                 }
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   duration: 0.75,
                   delay: prefersReducedMotion ? 0 : idx * 0.12,
@@ -2050,7 +2127,7 @@ function BoldoraHeroPreview({
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, x: -120 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
                 className="flex items-center gap-2.5"
               >
@@ -2075,7 +2152,7 @@ function BoldoraHeroPreview({
               <motion.p
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   duration: 0.75,
                   delay: prefersReducedMotion ? 0 : 0.35,
@@ -2093,7 +2170,7 @@ function BoldoraHeroPreview({
               <motion.p
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.2 }}
                 transition={{
                   duration: 0.75,
                   delay: prefersReducedMotion ? 0 : 0.55,
@@ -2116,7 +2193,7 @@ function BoldoraHeroPreview({
                       prefersReducedMotion ? false : { opacity: 0, y: 16 }
                     }
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.2 }}
                     transition={{
                       duration: 0.7,
                       delay: prefersReducedMotion ? 0 : 0.75 + idx * 0.14,
@@ -2151,7 +2228,7 @@ function BoldoraHeroPreview({
                     href={link.href}
                     initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.2 }}
                     transition={{
                       duration: 0.65,
                       delay: prefersReducedMotion ? 0 : idx * 0.12,
@@ -2239,7 +2316,7 @@ function BoldoraHeroPreview({
                     aria-label={social.name}
                     initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: false, amount: 0.2 }}
                     transition={{
                       duration: 0.6,
                       delay: prefersReducedMotion ? 0 : 1.2 + idx * 0.11,
