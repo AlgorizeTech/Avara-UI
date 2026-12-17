@@ -3,7 +3,7 @@
   "name": "reviews-loom",
   "title": "Reviews Loom",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Testimonial loom (envelope carousel). Skip the question if the user already named one. A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+  "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Testimonial loom (envelope carousel). Skip the question if the user already named one. A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
   "dependencies": [
     "lucide-react"
   ],

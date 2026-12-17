@@ -13,207 +13,27 @@ A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/platform-grid.json
+npx shadcn@latest add https://avaraui.com/r/platform-grid-plans.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/platform-grid
+npx shadcn@latest add @avara-ui/platform-grid-plans
 ```
 
-## Fifty-six cells, four features
+## Platform Grid Plans: Four cards: workspaces, reach, analytics and delivery.
 
-Eight columns at desktop, narrowing to two; the features stay 2×2 throughout. Move the pointer across the grid and hover a feature.
-
-- `Tile` is an `icon` and a `label`. Give it an `href` and it renders as a link; `linkComponent` swaps in your router's Link.
-- `Feature` spans two columns and two rows. Its children sit on a `TiltedCard`, with the `icon` and `label` beneath.
-- `Mock` is the small white card the example puts on every feature; `Pill` is the vocabulary inside it. Put anything you like there instead.
+The option picker steps on a timer; click one to take over.
 
 ```tsx
 "use client";
 
-import {
-  ArrowLeftRight,
-  BadgeDollarSign,
-  BarChart3,
-  BookOpen,
-  Bot,
-  Box,
-  Calculator,
-  ChartLine,
-  ClipboardList,
-  Copy,
-  Database,
-  DollarSign,
-  FileText,
-  Flame,
-  Globe,
-  Grid2x2,
-  HeartHandshake,
-  Landmark,
-  LayoutGrid,
-  Lightbulb,
-  MessageSquare,
-  MessagesSquare,
-  PackageOpen,
-  Puzzle,
-  Radio,
-  Rocket,
-  Scissors,
-  Search,
-  Sparkles,
-  Star,
-  Store,
-  Tag,
-  Trophy,
-  Wrench,
-  Zap,
-} from "lucide-react";
-import { PlatformGrid } from "@/components/custom/blocks/PlatformGridBlock";
-import {
-  AppStoreIcon,
-  CapterraIcon,
-  G2Icon,
-  GooglePlayIcon,
-  RedditIcon,
-  StripeIcon,
-  UpworkIcon,
-  YCombinatorIcon,
-} from "@/components/custom/blocks/Icons";
+import { PlatformGridPlans } from "@/components/custom/blocks/PlatformGridPlansBlock";
 
-// A small mark on a dark tile, the way store badges are drawn.
-const Badge = ({ children }: { children: React.ReactNode }) => (
-  <span className="grid h-4 w-4 place-items-center rounded-[4px] bg-foreground text-background">
-    {children}
-  </span>
-);
-
-const StoreBadges = () => (
-  <span className="flex items-center gap-1">
-    <Badge><AppStoreIcon size={10} fill="currentColor" /></Badge>
-    <Badge><GooglePlayIcon size={9} fill="currentColor" /></Badge>
-  </span>
-);
-
-// Tiles and features are written in reading order; at eight columns dense
-// packing tucks each 2×2 feature into the gap the tiles leave for it.
-export default function Platform() {
-  return (
-    <PlatformGrid
-      eyebrow="The complete toolkit"
-      heading={<>All Your Research<br />Under One Roof</>}
-      intro="Over 40 datasets, pipelines and utilities to spot, test and ship your next product."
-      className="max-w-6xl pb-10 overflow-hidden rounded-[28px] border border-border"
-    >
-      <PlatformGrid.Tile icon={<Grid2x2 />} label="Maker Hub" href="#" />
-      <PlatformGrid.Tile icon={<Rocket />} label="Launch Playbook" href="#" />
-      <PlatformGrid.Tile icon={<Sparkles />} label="Ideas MCP Server" href="#" />
-      <PlatformGrid.Tile icon={<Bot />} label="Reddit Connector" href="#" />
-      <PlatformGrid.Tile icon={<MessageSquare />} label="Ask the Data" href="#" />
-      <PlatformGrid.Tile icon={<Star />} label="Verified Revenue" href="#" />
-      <PlatformGrid.Tile icon={<DollarSign />} label="Stripe Benchmarks" href="#" />
-      <PlatformGrid.Tile icon={<StripeIcon fill="currentColor" />} label="Stripe Customers" href="#" />
-      <PlatformGrid.Tile icon={<Store />} label="Deals for Sale" href="#" />
-      <PlatformGrid.Tile icon={<HeartHandshake />} label="Acquire.com Listings" href="#" />
-
-      <PlatformGrid.Feature icon={<G2Icon />} label="G2 Insights" href="#">
-        <PlatformGrid.Mock>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[9px] font-semibold">Inbox App</span>
-            <PlatformGrid.Pill>Score: 8.4</PlatformGrid.Pill>
-          </div>
-          <p className="truncate text-[7px] text-foreground/50">Most of 1,380 low ratings blame sync errors</p>
-          <div className="flex items-center justify-between pt-0.5">
-            <PlatformGrid.Pill tone="soft">24 vendors</PlatformGrid.Pill>
-            <PlatformGrid.Pill tone="accent">↓ Download</PlatformGrid.Pill>
-          </div>
-        </PlatformGrid.Mock>
-      </PlatformGrid.Feature>
-
-      <PlatformGrid.Feature icon={<CapterraIcon />} label="Capterra Insights" href="#">
-        <PlatformGrid.Mock>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[9px] font-semibold">Team Review Tool</span>
-            <PlatformGrid.Pill>Score: 7.9</PlatformGrid.Pill>
-          </div>
-          <p className="truncate text-[7px] text-foreground/50">Calendar integrations keep breaking</p>
-          <div className="flex items-center gap-1 pt-0.5">
-            <PlatformGrid.Pill tone="soft">52 vendors</PlatformGrid.Pill>
-            <PlatformGrid.Pill tone="soft">2,690 reviews</PlatformGrid.Pill>
-          </div>
-        </PlatformGrid.Mock>
-      </PlatformGrid.Feature>
-
-      <PlatformGrid.Tile icon={<Landmark />} label="Funding Rounds" href="#" />
-      <PlatformGrid.Tile icon={<YCombinatorIcon fill="currentColor" />} label="YC Startups" href="#" />
-      <PlatformGrid.Tile icon={<Puzzle />} label="AI Skill Packs" href="#" />
-      <PlatformGrid.Tile icon={<Box />} label="Starter Kit" href="#" />
-      <PlatformGrid.Tile icon={<Scissors />} label="Web Clipper" href="#" />
-      <PlatformGrid.Tile icon={<Zap />} label="Launch Tracker" href="#" />
-      <PlatformGrid.Tile icon={<Copy />} label="Clone Ideas" href="#" />
-      <PlatformGrid.Tile icon={<FileText />} label="Weekly Brief" href="#" />
-
-      <PlatformGrid.Feature icon={<RedditIcon />} label="Reddit Insights" href="#">
-        <PlatformGrid.Mock>
-          <p className="text-[8px] italic leading-snug text-foreground/70">
-            &ldquo;Switching between three apps for every client is wearing me out&rdquo;
-          </p>
-          <div className="flex flex-wrap gap-1">
-            <PlatformGrid.Pill tone="soft">urgent</PlatformGrid.Pill>
-            <PlatformGrid.Pill tone="soft">founder</PlatformGrid.Pill>
-            <PlatformGrid.Pill tone="soft">may cancel</PlatformGrid.Pill>
-          </div>
-          <div className="flex items-center justify-between pt-0.5">
-            <PlatformGrid.Pill>Frustration</PlatformGrid.Pill>
-            <PlatformGrid.Pill tone="accent">Open pipeline →</PlatformGrid.Pill>
-          </div>
-        </PlatformGrid.Mock>
-      </PlatformGrid.Feature>
-
-      <PlatformGrid.Feature icon={<StoreBadges />} label="App Store Insights" href="#">
-        <PlatformGrid.Mock>
-          <div className="flex items-center gap-1.5">
-            <span className="grid h-4 w-4 place-items-center rounded-[4px] bg-primary text-primary-foreground">
-              <ClipboardList size={9} />
-            </span>
-            <span className="text-[9px] font-semibold">Weekly Meal Planner</span>
-          </div>
-          <p className="text-[7px] text-foreground/50">
-            <span className="text-primary">★</span> 4.1 · 18 reviews · Paid
-          </p>
-          <div className="flex items-center justify-between pt-0.5">
-            <PlatformGrid.Pill>Usability gaps</PlatformGrid.Pill>
-            <PlatformGrid.Pill tone="accent">Read report</PlatformGrid.Pill>
-          </div>
-        </PlatformGrid.Mock>
-      </PlatformGrid.Feature>
-
-      <PlatformGrid.Tile icon={<LayoutGrid />} label="Lookalike Apps" href="#" />
-      <PlatformGrid.Tile icon={<Database />} label="Problem Library" href="#" />
-      <PlatformGrid.Tile icon={<Lightbulb />} label="Solution Library" href="#" />
-      <PlatformGrid.Tile icon={<Flame />} label="User Frustrations" href="#" />
-      <PlatformGrid.Tile icon={<MessagesSquare />} label="Complaint Archive" href="#" />
-      <PlatformGrid.Tile icon={<PackageOpen />} label="Product Hunt Launches" href="#" />
-      <PlatformGrid.Tile icon={<StoreBadges />} label="App Store Library" href="#" />
-      <PlatformGrid.Tile icon={<UpworkIcon />} label="Upwork Demand" href="#" />
-      <PlatformGrid.Tile icon={<BadgeDollarSign />} label="Idea Scorer" href="#" />
-      <PlatformGrid.Tile icon={<Radio />} label="Live Feed" href="#" />
-      <PlatformGrid.Tile icon={<ClipboardList />} label="Request a Dataset" href="#" />
-      <PlatformGrid.Tile icon={<Trophy />} label="Rankings" href="#" />
-      <PlatformGrid.Tile icon={<Tag />} label="Feature Requests" href="#" />
-      <PlatformGrid.Tile icon={<Calculator />} label="App Income Estimator" href="#" />
-      <PlatformGrid.Tile icon={<ChartLine />} label="MRR Estimator" href="#" />
-      <PlatformGrid.Tile icon={<Calculator />} label="Valuation Estimator" href="#" />
-      <PlatformGrid.Tile icon={<BarChart3 />} label="Metrics Board" href="#" />
-      <PlatformGrid.Tile icon={<ArrowLeftRight />} label="Idea Spark" href="#" />
-      <PlatformGrid.Tile icon={<Search />} label="Keyword Finder" href="#" />
-      <PlatformGrid.Tile icon={<Globe />} label="Domain Finder" href="#" />
-      <PlatformGrid.Tile icon={<Wrench />} label="Free Utilities" href="#" />
-      <PlatformGrid.Tile icon={<BookOpen />} label="Docs" href="#" />
-    </PlatformGrid>
-  );
+export default function PlatformGridPlansDemo() {
+  return <PlatformGridPlans />;
 }
 ```
 
@@ -222,6 +42,8 @@ export default function Platform() {
 **What it is.** Everything a product offers as one hairline grid: small tiles with an icon and a name, and a few 2×2 features that show a piece of the product on a tilting card. The tiles rise in as a wave from the centre when the section scrolls into view, then a soft spotlight follows the pointer.
 
 **How it is built.** It is built on [Tilted Card](https://avaraui.com/docs/nextjs/tilted-card) for the feature cards, and platform marks come from the library's `icons` item. Everything else is Tailwind with theme tokens and no animation library. The spotlight is two CSS variables written to the grid element, so moving the mouse never re-renders the tiles. Reduced motion skips the wave and the spotlight.
+
+**Showcase siblings.** Four more items share this page, each a bento of live-looking cards with its own layout: `platform-grid-segments`, `platform-grid-compose`, `platform-grid-growth` and `platform-grid-plans`. They are plain CSS and Web Animations with no animation library, follow light and dark through the nearest `.dark`, and take only `className` and the usual div props; their copy lives in the component, so edit it there.
 
 **When to use it.** Use it for an integrations or "works with" section, a feature catalogue or a tools directory. Cells are named parts (`Tile`, `Feature`, plus `Mock` and `Pill` for a feature's card). Tiles with an `href` are real links.
 
@@ -242,6 +64,7 @@ export default function Platform() {
 - Import `{ PlatformGrid }` and its `Tile` and `Feature` parts from `@/components/custom/blocks/PlatformGridBlock`. `heading` is required.
 - Order the children for the widest layout. The grid uses `grid-auto-flow: dense` and sorts narrower layouts itself.
 - `accent` colours the spotlight and hovered icons; `reveal` and `fadeEdges` tune the entrance and edges.
+- Four showcase siblings live on this page: ask which look the user wants, then install only that item. `platform-grid-segments` (rollout board with a map), `platform-grid-compose` (AI assistant and live preview), `platform-grid-growth` (three-column proof points), `platform-grid-plans` (four-card feature bento). Each exports `PlatformGrid<Name>` from `@/components/custom/blocks/PlatformGrid<Name>Block` and takes only `className`.
 
 ## Props Reference
 
@@ -271,6 +94,10 @@ export default function Platform() {
 
 `Mock` is a small white card with a little padding and a vertical gap between its children. `Pill` takes a `tone` — `"ink"` (default, solid black), `"accent"` (the primary colour) or `"soft"` (a grey chip) — and both accept `className`.
 
+### PlatformGridSegments, PlatformGridCompose, PlatformGridGrowth and PlatformGridPlans
+
+Each takes `className` and any other `div` attribute. The copy, figures and faces are written in the component file, so change them there.
+
 ## Works with other components
 
 - Pair with [Data Flow](https://avaraui.com/docs/nextjs/data-flow) to show how the platforms connect.
@@ -286,6 +113,14 @@ Every tile is `aspect-square`, so a feature spanning two columns is exactly two 
 ## Why is every tile square?
 
 Every tile is `aspect-square`, so a feature spanning two columns is exactly two tiles tall and the rows stay even.
+
+## Which Platform Grid do I install?
+
+Install `platform-grid` for a hairline wall of tiles. Install `platform-grid-segments`, `-compose`, `-growth` or `-plans` for a bento of cards, matching the layout you want.
+
+## How do the showcase items handle dark mode?
+
+They read the nearest `.dark` ancestor, so the shadcn dark-mode switch restyles them.
 
 ## Can tiles be links?
 

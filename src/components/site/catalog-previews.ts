@@ -109,7 +109,7 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
   "image-viewer": { width: LARGE_WIDTH, props: { variant: "viewer", defaultImage: 2 } },
   newsletter: { width: LARGE_WIDTH, props: { variant: "portraits", rounded: true } },
   pricing: { width: LARGE_WIDTH, props: { layout: "plans-pro", variant: "plans-pro", counting: true } },
-  "profile-page": { width: LARGE_WIDTH, props: { rounded: true, variant: "solid" } },
+  "profile-page": { width: LARGE_WIDTH },
   reviews: { width: LARGE_WIDTH, props: { variant: "interactive-testimonial-switcher" } },
   waitlist: { width: LARGE_WIDTH, props: { variant: "launch" } },
   footer: { width: LARGE_WIDTH, props: { variant: "architectural-liquid", blueprintWordmark: "Avara UI" } },

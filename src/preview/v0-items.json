@@ -808,13 +808,17 @@
     "pile": "Modern Scroll Stack — Pile"
   },
   "navbar": {
-    "spotlight-pill-navbar": "Navbar — Spotlight Pill Navbar",
-    "navbar": "Navbar",
-    "centered": "Navbar — Centered",
-    "floating": "Navbar — Floating",
-    "minimal": "Navbar — Minimal",
-    "glass": "Navbar — Glass",
-    "e-commerce-mega-nav": "Navbar — E-Commerce Mega Nav"
+    "store-navbar": "Navbar — Store navbar"
+  },
+  "navbar-pill": {
+    "navbar-pill-floating-bar-with-a-sliding-indicator": "Navbar Pill — Navbar Pill: floating bar with a sliding indicator"
+  },
+  "navbar-mega": {
+    "navbar-mega-one-panel-that-morphs-between-sections": "Navbar Mega — Navbar Mega: one panel that morphs between sections"
+  },
+  "navbar-simple": {
+    "navbar-simple-logo-links-and-dropdowns": "Navbar Simple — Navbar Simple: logo, links and dropdowns",
+    "centered-and-glass": "Navbar Simple — Centered and glass"
   },
   "navigation-menu": {
     "with-dropdown-panels": "Navigation Menu — With dropdown panels",
@@ -833,6 +837,9 @@
     "portraits": "Newsletter — Portraits",
     "spotlight": "Newsletter — Spotlight",
     "issues": "Newsletter — Issues"
+  },
+  "newsletter-crowd": {
+    "crowd": "Newsletter Crowd — Crowd"
   },
   "not-found": {
     "component-wall-mosaic-404": "Not Found — Component Wall Mosaic 404",
@@ -866,6 +873,18 @@
   },
   "platform-grid": {
     "fifty-six-cells-four-features": "Platform Grid — Fifty-six cells, four features"
+  },
+  "platform-grid-segments": {
+    "platform-grid-segments-a-rollout-board-live-figure-dot-map-workspace-and-a-form": "Platform Grid Segments — Platform Grid Segments: A rollout board: live figure, dot map, workspace and a form."
+  },
+  "platform-grid-compose": {
+    "platform-grid-compose-an-ai-writing-assistant-beside-a-live-preview-with-comments": "Platform Grid Compose — Platform Grid Compose: An AI writing assistant beside a live preview with comments."
+  },
+  "platform-grid-growth": {
+    "platform-grid-growth-a-three-column-bento-of-proof-points": "Platform Grid Growth — Platform Grid Growth: A three-column bento of proof points."
+  },
+  "platform-grid-plans": {
+    "platform-grid-plans-four-cards-workspaces-reach-analytics-and-delivery": "Platform Grid Plans — Platform Grid Plans: Four cards: workspaces, reach, analytics and delivery."
   },
   "popover": {
     "account-menu": "Popover — Account menu",
@@ -901,9 +920,10 @@
     "account-menu": "Profile Card — Account Menu"
   },
   "profile-page": {
-    "profile-page": "Profile Page",
-    "solid": "Profile Page — Solid",
-    "liquid-glass": "Profile Page — Liquid glass"
+    "profile-page-cover-and-tabs": "Profile Page — Profile page: cover and tabs"
+  },
+  "profile-page-split": {
+    "profile-page-split-identity-column": "Profile Page Split — Profile page split: identity column"
   },
   "progress": {
     "upload-queue": "Progress — Upload queue",
@@ -947,12 +967,45 @@
     "revenue-dashboard": "Resizable — Revenue dashboard",
     "notes": "Resizable — Notes"
   },
+  "reviews-chamfer": {
+    "reviews-chamfer-a-cut-corner-portrait-with-headline-numbers": "Reviews Chamfer — Reviews Chamfer: a cut-corner portrait with headline numbers"
+  },
+  "reviews-editorial": {
+    "reviews-editorial-a-sliding-portrait-and-a-quote-that-arrives-line-by-line": "Reviews Editorial — Reviews Editorial: a sliding portrait and a quote that arrives line by line"
+  },
   "reviews": {
     "interactive-testimonial-switcher": "Reviews — Interactive Testimonial Switcher",
     "testimonial-loom-pro-envelope-carousel": "Reviews — Testimonial Loom Pro (Envelope Carousel)",
     "updown-vertical-marquee": "Reviews — UpDown Vertical Marquee",
     "3d-stacked-cards-carousel-with-rolling-motion-arrows": "Reviews — 3D Stacked Cards Carousel with Rolling Motion & Arrows",
     "interactive-brand-logo-carousel": "Reviews — Interactive Brand Logo Carousel"
+  },
+  "reviews-arc": {
+    "reviews-arc-three-cards-on-a-tilted-arc": "Reviews Arc — Reviews Arc: three cards on a tilted arc"
+  },
+  "reviews-counter": {
+    "reviews-counter-a-three-line-quote-with-a-01-05-counter": "Reviews Counter — Reviews Counter: a three-line quote with a 01/05 counter"
+  },
+  "reviews-wall": {
+    "reviews-wall-posts-from-x-linkedin-and-the-web": "Reviews Wall — Reviews Wall: posts from X, LinkedIn and the web"
+  },
+  "reviews-inset": {
+    "reviews-inset-review-cards-in-a-drifting-marquee": "Reviews Inset — Reviews Inset: review cards in a drifting marquee"
+  },
+  "reviews-spotlight": {
+    "reviews-spotlight-one-big-quote-with-its-result": "Reviews Spotlight — Reviews Spotlight: one big quote with its result"
+  },
+  "reviews-bento": {
+    "reviews-bento-mixed-tiles-for-a-landing-page": "Reviews Bento — Reviews Bento: mixed tiles for a landing page"
+  },
+  "reviews-summary": {
+    "reviews-summary-ratings-you-can-filter-and-sort": "Reviews Summary — Reviews Summary: ratings you can filter and sort"
+  },
+  "reviews-atelier": {
+    "reviews-atelier-a-small-portrait-and-a-large-quote": "Reviews Atelier — Reviews Atelier: a small portrait and a large quote"
+  },
+  "reviews-stagger": {
+    "reviews-stagger-soft-cards-in-a-staggered-loop": "Reviews Stagger — Reviews Stagger: soft cards in a staggered loop"
   },
   "ribbon-drift": {
     "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card",
@@ -1083,8 +1136,7 @@
   "support": {
     "ticket-workspace": "Shadcn Support Dashboard — Ticket workspace",
     "table-view": "Shadcn Support Dashboard — Table view",
-    "glass": "Shadcn Support Dashboard — Glass",
-    "support-liquid-glass": "Shadcn Support Dashboard — Liquid glass"
+    "glass": "Shadcn Support Dashboard — Glass"
   },
   "table": {
     "team-members": "Table — Team members"
@@ -1200,10 +1252,13 @@
     "field-help": "Tooltip — Field help"
   },
   "top-destinations": {
-    "dual-row-parallax-travel": "Top Destinations — Dual-row parallax travel"
+    "top-destinations-scroll-driven-rows": "Top Destinations — Top Destinations: scroll-driven rows"
   },
   "top-destinations-motion": {
-    "dual-row-parallax-travel": "Top Destinations — Dual-row parallax travel"
+    "top-destinations-scroll-driven-rows": "Top Destinations — Top Destinations: scroll-driven rows"
+  },
+  "destination-bento": {
+    "destination-bento-glass-cards-and-stat-banner": "Destination Bento — Destination Bento: glass cards and stat banner"
   },
   "user-graph": {
     "user-graph": "User Graph"
@@ -1247,6 +1302,12 @@
   },
   "voice-note": {
     "voice-note": "Voice Note"
+  },
+  "waitlist-pass": {
+    "waitlist-pass-referral-ladder": "Waitlist Pass — Waitlist Pass: referral ladder"
+  },
+  "waitlist-eclipse": {
+    "waitlist-eclipse-coming-soon-scene": "Waitlist Eclipse — Waitlist Eclipse: coming-soon scene"
   },
   "waitlist": {
     "launch": "Waitlist — Launch",

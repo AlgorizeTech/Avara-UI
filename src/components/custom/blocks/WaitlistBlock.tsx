@@ -287,10 +287,10 @@ function Form({
           role="status"
           className={cn(
             !reduced && "waitlist-done-in",
-            "rounded-2xl bg-card p-5 text-left text-card-foreground",
+            "rounded-[1.25rem] p-5 text-left text-card-foreground",
             stacked
-              ? "border border-border"
-              : "shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_32px_-16px_rgba(0,0,0,0.25)] dark:shadow-none dark:ring-1 dark:ring-foreground/10",
+              ? "bg-[#F7F7F6] dark:bg-background/50"
+              : "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:shadow-none dark:ring-1 dark:ring-foreground/10",
           )}
         >
           <p className="flex items-center gap-2.5 text-[15px] font-semibold leading-tight">
@@ -531,9 +531,9 @@ export function Waitlist({
           className={cn(
             "waitlist-reveal mx-auto flex flex-col items-stretch",
             variant === "card" &&
-              "max-w-sm rounded-2xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_30px_-18px_rgba(0,0,0,0.25)] dark:shadow-none sm:p-7",
+              "max-w-sm rounded-[1.75rem] bg-card p-5 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-7",
             variant === "launch" &&
-              "max-w-4xl rounded-[28px] border border-border bg-card px-6 py-12 sm:px-12 sm:py-16",
+              "max-w-4xl rounded-[1.75rem] bg-card px-5 py-10 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:px-12 sm:py-16",
             variant === "queue" && "max-w-xl px-6 py-16 sm:py-24",
           )}
         >

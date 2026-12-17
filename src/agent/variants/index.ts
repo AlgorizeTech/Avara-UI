@@ -11,7 +11,6 @@ import { fileUpload } from "./file-upload";
 import { footer } from "./footer";
 import { hero } from "./hero";
 import { loader } from "./loader";
-import { navbar } from "./navbar";
 import { newsletter } from "./newsletter";
 import { notFound } from "./not-found";
 import { pricing } from "./pricing";
@@ -96,7 +95,6 @@ export const pageVariants: PageVariants[] = [
   error,
   hero,
   footer,
-  navbar,
   pricing,
   scrollStack,
   fileUpload,
@@ -210,8 +208,10 @@ export const NO_CHOICE_NEEDED: string[] = [
   // One look and one `<Installation>`; sorting, tabs, search, paging and
   // selection are props, not variants (audited 2026-12-05).
   "table",
-  // One example and one `<Installation>` each, no `variant` prop (audited 2026-11-09).
+  // Scroll rows and a bento grid: different structure, data and motion, each its own item
+  // (audited 2026-12-17).
   "top-destinations",
+  // One example and one `<Installation>` each, no `variant` prop (audited 2026-11-09).
   "bento-showcase",
   "flavour-carousel",
   "platform-grid",

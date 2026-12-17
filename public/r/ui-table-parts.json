@@ -24,7 +24,7 @@
       "target": "lib/animate.ts"
     }
   ],
-  "docs": "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onSelect, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula.",
+  "docs": "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onItemClick, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula.",
   "categories": [
     "data-display",
     "utilities"

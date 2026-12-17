@@ -196,7 +196,7 @@ const COMPONENT_META: Record<
 	gallery: { countText: "5 Carousel & Gallery Variants", illustrationType: "gallery" },
 	"data-flow": { countText: "Sources → Node → Results", illustrationType: "data-flow" },
 	"platform-grid": { countText: "Hairline Feature Grid", illustrationType: "platform-grid" },
-	"profile-page": { countText: "Glass Bento & 24h Dial", illustrationType: "profile-page" },
+	"profile-page": { countText: "Cover & Split Layouts", illustrationType: "profile-page" },
 	newsletter: { countText: "3 Sign-up Layouts", illustrationType: "newsletter" },
 	waitlist: { countText: "Countdown & Queue", illustrationType: "waitlist" },
 
@@ -3228,39 +3228,19 @@ function MiniatureIllustration({
 				)}
 
 				{type === "profile-page" && (
-					<div className="w-full h-full relative rounded-lg overflow-hidden my-auto border border-border/60">
-						<div className="absolute -top-4 -left-3 size-16 rounded-full bg-violet-400/50 blur-md" />
-						<div className="absolute -bottom-5 right-0 size-16 rounded-full bg-sky-400/50 blur-md" />
-						<div className="absolute inset-0 grid grid-cols-3 gap-1 p-1.5">
-							<div className="rounded-full aspect-square w-full bg-white/50 dark:bg-white/15 backdrop-blur-sm border border-white/70 dark:border-white/25 flex items-center justify-center text-[7px] font-bold text-foreground">
-								SR
+					<div className="w-full h-full relative rounded-lg overflow-hidden my-auto bg-card shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_18px_-10px_rgba(0,0,0,0.25)]">
+						<div className="h-7 bg-gradient-to-br from-primary/45 via-sky-300/50 to-amber-200/60" />
+						<div className="px-2">
+							<div className="-mt-3 flex items-end justify-between">
+								<span className="size-6 rounded-full bg-primary ring-2 ring-card flex items-center justify-center text-[6px] font-bold text-primary-foreground">AO</span>
+								<span className="h-2.5 w-7 rounded-full bg-primary" />
 							</div>
-							<div className="col-span-2 rounded-md bg-white/50 dark:bg-white/15 backdrop-blur-sm border border-white/70 dark:border-white/25 p-1">
-								<div className="text-[6px] font-extrabold text-foreground leading-tight">
-									Sadiq Rahman
-								</div>
-								<div className="text-[4.5px] text-muted-foreground">Design Engineer · Dhaka</div>
-							</div>
-							<div className="col-span-2 rounded-md bg-white/50 dark:bg-white/15 backdrop-blur-sm border border-white/70 dark:border-white/25 flex items-center gap-1 px-1">
-								<span className="size-1 rounded-full bg-emerald-500" />
-								<span className="text-[5px] font-semibold text-foreground">At work · 14:20</span>
-							</div>
-							{/* 24h dial */}
-							<div className="rounded-full aspect-square w-full bg-white/50 dark:bg-white/15 backdrop-blur-sm border border-white/70 dark:border-white/25 relative">
-								<svg viewBox="0 0 24 24" className="absolute inset-0.5 text-primary">
-									<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="2.5" />
-									<circle
-										cx="12"
-										cy="12"
-										r="9"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="2.5"
-										strokeDasharray="20 56.5"
-										strokeLinecap="round"
-										transform="rotate(-90 12 12)"
-									/>
-								</svg>
+							<div className="mt-1 text-[6px] font-extrabold text-foreground leading-tight">Amara Okonkwo</div>
+							<div className="text-[4.5px] text-muted-foreground">Staff product designer</div>
+							<div className="mt-1.5 flex gap-0.5 rounded-full bg-[#EDEDEB] dark:bg-white/10 p-0.5">
+								<span className="flex-1 rounded-full bg-card py-0.5 text-center text-[4.5px] font-semibold shadow-sm">Overview</span>
+								<span className="flex-1 py-0.5 text-center text-[4.5px] text-muted-foreground">Work</span>
+								<span className="flex-1 py-0.5 text-center text-[4.5px] text-muted-foreground">Activity</span>
 							</div>
 						</div>
 					</div>

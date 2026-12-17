@@ -1,236 +1,116 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { SelectBlock } from "./SelectBlock";
 import {
-  AlertCircle,
-  ArrowLeft,
-  Check,
-  ChevronDown,
-  Clock,
-  Image as ImageIcon,
-  Inbox,
-  LayoutGrid,
-  LifeBuoy,
-  List,
-  MessageSquare,
-  MoreVertical,
-  Paperclip,
-  Plus,
-  Send,
-  Smile,
-  User,
-  X,
-} from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-
-const SORT_OPTIONS = ["Newest", "Oldest"];
-const FALLBACK_STATUSES = ["Open", "Pending", "Resolved", "Closed"];
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
+import { blurIn, prefersReducedMotion, useActivePill, useHoverPill } from "@/lib/animate";
+import { cn } from "@/lib/utils";
+import {
+  ArrowLeftIcon,
+  CircleAlertIcon,
+  ClockIcon,
+  InboxIcon,
+  LayoutGridIcon,
+  LifeBuoyIcon,
+  LockIcon,
+  MessageSquareIcon,
+  PlusIcon,
+  ReplyIcon,
+  SendIcon,
+  UserPlusIcon,
+  FlagIcon,
+  type IconComponent,
+} from "../ui/animated-icons";
+import {
+  FOCUS,
+  SOFT,
+  TD,
+  TH,
+  TRAY,
+  WELL,
+  WELL_HOVER,
+  TableAction,
+  TableBadge,
+  TableMenu,
+  TablePillTrack,
+  TableSearch,
+  type TableBadgeTone,
+} from "../ui/table-parts";
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "./DialogBlock";
 
 // ==========================================
-// VARIANT & COLOR CONFIGURATION
+// VARIANTS, COLOURS AND TYPES
 // ==========================================
-export type SupportVariant = "default" | "minimal" | "glass" | "liquid-glass";
+export type SupportVariant = "default" | "minimal" | "glass";
 export type SupportColor = "primary" | "indigo" | "rose" | "emerald" | "zinc";
 export type SupportLayout = "chat" | "table";
 
-import {
-  LiquidGlassSvgFilter,
-  LiquidGlassWrapper,
-  formatRadius,
-} from "@/components/custom/ui/liquid-glass";
-export { LiquidGlassSvgFilter };
-
-const supportVariants: Record<SupportVariant, Record<string, string>> = {
+/**
+ * Every surface a variant changes, in one place. The tray is the card the whole
+ * dashboard sits on, the well is the soft fill inside it, and the modal is the
+ * card that floats over it.
+ */
+const SURFACES: Record<SupportVariant, { tray: string; well: string; wellHover: string; row: string; dialog: string }> = {
   default: {
-    wrapper:
-      "bg-background text-foreground border border-border shadow-xl",
-    header:
-      "bg-muted border-b border-border",
-    sidebar:
-      "bg-card text-card-foreground border-r border-border",
-    filterBar:
-      "bg-muted/50 border-b border-border",
-    main: "bg-background text-foreground",
-    chatHeader:
-      "bg-muted/50 backdrop-blur-md border-b border-border",
-    chatFooter:
-      "bg-muted/50 border-t border-border",
-    detailsPane:
-      "bg-muted/50 border-l border-border",
-    card: "bg-card text-card-foreground border border-border shadow-sm rounded-xl",
-    cardHeader:
-      "bg-muted border-b border-border rounded-t-[inherit]",
-    input:
-      "bg-muted border border-border",
-    chatBubbleReceived:
-      "bg-muted text-foreground border border-border/50",
-    tableRow:
-      "hover:bg-muted border-b border-border transition-colors cursor-pointer",
-    tableHead:
-      "bg-muted border-b border-border text-muted-foreground",
+    tray: TRAY,
+    well: WELL,
+    wellHover: WELL_HOVER,
+    row: "group-hover:bg-[#F7F7F6] dark:group-hover:bg-background/50",
+    dialog: "",
   },
   minimal: {
-    wrapper: "bg-transparent border-none shadow-none rounded-none",
-    header:
-      "bg-transparent border-b border-border mb-4 pb-2",
-    sidebar:
-      "bg-muted/50 rounded-2xl border border-border lg:mr-4 overflow-hidden",
-    filterBar:
-      "bg-transparent border-b border-border",
-    main: "bg-transparent",
-    chatHeader:
-      "bg-transparent border-b border-border mb-2",
-    chatFooter:
-      "bg-transparent border-t border-border mt-2",
-    detailsPane:
-      "bg-transparent border-l border-border pl-4",
-    card: "bg-muted/50 border border-border rounded-xl",
-    cardHeader:
-      "bg-transparent border-b border-border rounded-t-[inherit]",
-    input:
-      "bg-muted border border-border",
-    chatBubbleReceived:
-      "bg-muted text-foreground",
-    tableRow:
-      "hover:bg-muted/50 border-b border-border transition-colors cursor-pointer",
-    tableHead:
-      "bg-transparent border-b border-border text-muted-foreground",
+    tray: "rounded-none bg-transparent",
+    well: WELL,
+    wellHover: WELL_HOVER,
+    row: "group-hover:bg-[#F7F7F6] dark:group-hover:bg-background/50",
+    dialog: "",
   },
   glass: {
-    wrapper:
-      "bg-transparent text-foreground border-0 shadow-none",
-    header:
-      "bg-white/10 dark:bg-black/10 border-b border-white/20 dark:border-white/10 backdrop-blur-md",
-    sidebar:
-      "bg-white/10 dark:bg-black/10 border-r border-white/20 dark:border-white/10",
-    filterBar:
-      "bg-white/5 dark:bg-black/5 border-b border-white/10 dark:border-white/5",
-    main: "bg-transparent",
-    chatHeader:
-      "bg-white/5 dark:bg-black/5 border-b border-white/10 dark:border-white/5 backdrop-blur-md",
-    chatFooter:
-      "bg-white/5 dark:bg-black/5 border-t border-white/10 dark:border-white/5 backdrop-blur-md",
-    detailsPane:
-      "bg-white/5 dark:bg-black/5 border-l border-white/20 dark:border-white/10",
-    card: "bg-white/20 dark:bg-black/20 border border-white/20 dark:border-white/10 shadow-lg rounded-xl",
-    cardHeader:
-      "bg-white/10 dark:bg-black/10 border-b border-white/10 dark:border-white/5 rounded-t-[inherit]",
-    input:
-      "bg-white/30 dark:bg-black/30 border border-white/30 dark:border-white/10",
-    chatBubbleReceived:
-      "bg-white/50 dark:bg-black/50 backdrop-blur-md text-foreground border border-white/30 dark:border-white/10",
-    tableRow:
-      "hover:bg-white/10 dark:hover:bg-white/5 border-b border-white/10 dark:border-white/5 transition-colors cursor-pointer",
-    tableHead:
-      "bg-white/5 dark:bg-white/5 border-b border-white/20 dark:border-white/10 text-foreground",
-  },
-  "liquid-glass": {
-    wrapper:
-      "bg-transparent text-white border-0 shadow-none",
-    header:
-      "bg-white/10 border-b border-white/20 text-white",
-    sidebar:
-      "bg-white/10 border-r border-white/20 text-white",
-    filterBar:
-      "bg-white/10 border-b border-white/15 text-white",
-    main: "bg-transparent text-white",
-    chatHeader:
-      "bg-white/10 border-b border-white/20 text-white",
-    chatFooter:
-      "bg-white/10 border-t border-white/20 text-white",
-    detailsPane:
-      "bg-white/10 border-l border-white/20 text-white",
-    card: "bg-white/10 border border-white/20 shadow-lg rounded-xl text-white",
-    cardHeader:
-      "bg-white/10 border-b border-white/15 text-white/90 rounded-t-[inherit]",
-    input:
-      "bg-white/10 border border-white/20 text-white placeholder:text-white/60 focus:bg-white/20 focus:border-white/40",
-    chatBubbleReceived:
-      "bg-white/15 text-white border border-white/20 shadow-md",
-    tableRow:
-      "hover:bg-white/10 border-b border-white/15 text-white transition-colors cursor-pointer",
-    tableHead:
-      "bg-white/10 border-b border-white/20 text-white font-semibold",
+    tray: "rounded-[1.75rem] bg-card/65 ring-1 ring-white/40 backdrop-blur-2xl dark:ring-white/10 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.5)]",
+    well: "bg-foreground/[0.05] dark:bg-white/[0.07]",
+    wellHover: "hover:bg-foreground/[0.09] dark:hover:bg-white/[0.11]",
+    row: "group-hover:bg-foreground/[0.05] dark:group-hover:bg-white/[0.07]",
+    dialog:
+      "bg-card/50 backdrop-blur-lg backdrop-saturate-150 ring-white/60 dark:bg-card/40 dark:ring-white/15 [&_.text-muted-foreground]:text-foreground/70",
   },
 };
 
-const PRIORITY_OPTIONS = ["Low", "Medium", "High", "Urgent"].map((p) => ({
-  label: p,
-  value: p,
-}));
-
-const colorThemes: Record<SupportColor, Record<string, string>> = {
-  primary: {
-    text: "text-primary",
-    bg: "bg-primary hover:bg-primary/90 text-primary-foreground shadow-primary/20",
-    lightBg: "bg-primary/10 text-primary",
-    border: "border-primary/30",
-    activeBorder: "border-b-2 border-primary/30",
-    focusRing: "focus:ring-primary/20 focus:border-primary/30",
-    iconBg: "bg-primary/10 text-primary",
-  },
-  indigo: {
-    text: "text-indigo-600 dark:text-indigo-400",
-    bg: "bg-indigo-500 hover:bg-indigo-600 text-white shadow-indigo-500/20",
-    lightBg: "bg-indigo-50/50 dark:bg-indigo-500/10",
-    border: "border-indigo-500",
-    activeBorder: "border-b-2 border-indigo-500",
-    focusRing: "focus:ring-indigo-500/20 focus:border-indigo-500",
-    iconBg: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
-  },
-  rose: {
-    text: "text-rose-600 dark:text-rose-400",
-    bg: "bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/20",
-    lightBg: "bg-rose-50/50 dark:bg-rose-500/10",
-    border: "border-rose-500",
-    activeBorder: "border-b-2 border-rose-500",
-    focusRing: "focus:ring-rose-500/20 focus:border-rose-500",
-    iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-  },
-  emerald: {
-    text: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-500/20",
-    lightBg: "bg-emerald-50/50 dark:bg-emerald-500/10",
-    border: "border-emerald-500",
-    activeBorder: "border-b-2 border-emerald-500",
-    focusRing: "focus:ring-emerald-500/20 focus:border-emerald-500",
-    iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  },
-  zinc: {
-    text: "text-zinc-900 dark:text-zinc-100",
-    bg: "bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900 shadow-zinc-900/10",
-    lightBg: "bg-zinc-100 dark:bg-zinc-800/50",
-    border: "border-zinc-900 dark:border-white",
-    activeBorder: "border-b-2 border-zinc-900 dark:border-zinc-100",
-    focusRing: "focus:ring-zinc-500/20 focus:border-zinc-500",
-    iconBg: "bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100",
-  },
+/**
+ * The accent is the theme's `--primary`, so choosing a colour restyles the
+ * send button, the bubbles and the badges together. `primary` leaves the
+ * theme alone.
+ */
+const ACCENTS: Record<SupportColor, CSSProperties | undefined> = {
+  primary: undefined,
+  indigo: { "--primary": "oklch(0.585 0.2 277)", "--primary-foreground": "oklch(0.985 0 0)" } as CSSProperties,
+  rose: { "--primary": "oklch(0.645 0.22 16)", "--primary-foreground": "oklch(0.985 0 0)" } as CSSProperties,
+  emerald: { "--primary": "oklch(0.6 0.15 163)", "--primary-foreground": "oklch(0.985 0 0)" } as CSSProperties,
+  zinc: { "--primary": "var(--foreground)", "--primary-foreground": "var(--background)" } as CSSProperties,
 };
 
-const liquidGlassStyles = {
-  btn: "bg-white/20 hover:bg-white/30 text-white border border-white/35 transition-all active:scale-95 cursor-pointer",
-  bubbleSent:
-    "rounded-2xl rounded-tl-sm bg-white/20 text-white border border-white/30 shadow-[0_4px_16px_rgba(0,0,0,0.25),inset_0_1px_1px_rgba(255,255,255,0.35)]",
-  bubbleReceived:
-    "rounded-2xl rounded-tr-sm bg-black/35 text-white/95 border border-white/15 shadow-md",
-  activeItem:
-    "bg-white/10 border-l-2 border-white text-white font-semibold",
-  activeTab:
-    "bg-white/10 text-white border-b-2 border-white font-semibold",
-  iconBg:
-    "bg-white/15 border border-white/25 text-white shadow-inner",
-  badge:
-    "bg-white/20 text-white border border-white/30 font-semibold",
-  input:
-    "bg-white/10 border border-white/25 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-white/50 shadow-inner",
-  dropdown:
-    "bg-black/70 text-white border border-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.3)]",
-};
+const GLASS_BACKDROP =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg";
 
-// ==========================================
-// TYPESCRIPT DEFINITIONS
-// ==========================================
+const SORT_OPTIONS = ["Newest", "Oldest"];
+const FALLBACK_STATUSES = ["Open", "Pending", "Resolved", "Closed"];
+const PRIORITY_LEVELS = ["Low", "Medium", "High", "Urgent"];
+
 export type TicketContact = {
   name: string;
   email: string;
@@ -243,10 +123,13 @@ export type TicketMessage = {
   type: "received" | "sent";
   sender: string;
   initials: string;
+  /** A Tailwind background class for the face, such as `bg-blue-600`. */
   color?: string;
   message: string;
   time: string;
   showAvatar: boolean;
+  /** An internal note: shown to the team only and drawn in amber. */
+  internal?: boolean;
 };
 export type Ticket = {
   id: string;
@@ -254,6 +137,7 @@ export type Ticket = {
   author: string;
   company: string;
   initials: string;
+  /** A Tailwind background class for the face. Leave empty for a colour picked from the name. */
   color: string;
   status: string;
   time: string;
@@ -272,40 +156,505 @@ export type SupportData = {
   tickets: Ticket[];
 };
 
-const ICON_MAP: Record<string, React.ElementType> = {
-  Inbox: Inbox,
-  Clock: Clock,
-};
-
-const BulletproofAvatar = ({
-  initials,
-  color,
-  size = 40,
-}: {
-  initials: string;
-  color: string;
-  size?: number;
-}) => (
-  <div
-    className={`relative shrink-0 flex-none rounded-full shadow-sm flex items-center justify-center font-semibold text-white tracking-wider ${color}`}
-    style={{ width: size, height: size, minWidth: size, minHeight: size }}
-  >
-    {initials}
-  </div>
-);
-
 export interface SupportDashboardProps {
   data?: SupportData;
   variant?: SupportVariant;
   color?: SupportColor;
   layout?: SupportLayout;
+  /** The photo behind the `glass` variant. */
   bgImage?: string;
-  /** Optional dynamic corner rounding radius value or Tailwind class */
+  /** Corner rounding of the card: a number of pixels, a CSS length, or a Tailwind class. */
   rounded?: string | number;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
+const FILTER_ICONS: Record<string, IconComponent> = { Inbox: InboxIcon, Clock: ClockIcon };
+
+/** The icon a filter names in the data, or the inbox when it names none we know. */
+function FilterIcon({ name }: { name?: string }) {
+  const Icon = (name && FILTER_ICONS[name]) || InboxIcon;
+  return <Icon className="size-4" />;
+}
+
+// ==========================================
+// SMALL PARTS
+// ==========================================
+function hue(name: string) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+  return h;
+}
+
+function initialsOf(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
+const capitalise = (text: string) => (text ? text[0].toUpperCase() + text.slice(1) : text);
+
+function statusTone(status: string): TableBadgeTone {
+  const key = status.toLowerCase();
+  if (key === "open") return "info";
+  if (key === "pending") return "warning";
+  if (key === "resolved" || key === "solved") return "success";
+  return "neutral";
+}
+
+function priorityTone(priority: string | undefined): TableBadgeTone {
+  const key = (priority ?? "").toLowerCase();
+  if (key === "urgent") return "danger";
+  if (key === "high") return "warning";
+  if (key === "medium") return "info";
+  return "neutral";
+}
+
+function radiusOf(rounded?: string | number): { className?: string; style?: CSSProperties } {
+  if (rounded === undefined) return {};
+  if (typeof rounded === "number") return { style: { borderRadius: rounded } };
+  if (/^[\d.]+(px|rem|em|%)$/.test(rounded) || /^(var|calc)\(/.test(rounded)) return { style: { borderRadius: rounded } };
+  return { className: rounded };
+}
+
+/** The colour class from the data when there is one, otherwise a colour that stays the same for the name. */
+function Face({ name, color, text, className }: { name: string; color?: string; text?: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid shrink-0 place-items-center overflow-hidden rounded-full text-xs font-medium text-white",
+        className ?? "size-10",
+        color,
+      )}
+      style={color ? undefined : { background: `oklch(0.62 0.15 ${hue(name)})` }}
+    >
+      {text || initialsOf(name)}
+    </span>
+  );
+}
+
+/** A number that blurs in again when it changes, so a count never just flips. */
+function Stat({
+  label,
+  value,
+  tone,
+  icon: Icon,
+  well,
+}: {
+  label: string;
+  value: number;
+  tone?: "danger" | "accent";
+  icon: IconComponent;
+  well: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const last = useRef(value);
+  useEffect(() => {
+    if (last.current === value || !ref.current) return;
+    last.current = value;
+    blurIn([ref.current], 0, 0, 1.7);
+  }, [value]);
+  return (
+    <div className={cn("flex min-w-0 flex-col gap-1 rounded-[1.25rem] px-4 py-3", well)}>
+      <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <Icon className="size-3.5 shrink-0" animated={false} />
+        <span className="truncate">{label}</span>
+      </span>
+      <span
+        ref={ref}
+        className={cn(
+          "text-2xl font-semibold tabular-nums",
+          tone === "danger" ? "text-rose-600 dark:text-rose-400" : tone === "accent" ? "text-primary" : "text-foreground",
+        )}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+// ==========================================
+// THREAD AND COMPOSER
+// ==========================================
+function Thread({ messages, well }: { messages: TicketMessage[]; well: string }) {
+  return (
+    <>
+      {messages.map((m) => {
+        const agent = m.type === "sent";
+        return (
+          <div key={m.id} data-msg className={cn("flex gap-2.5", agent && "flex-row-reverse")}>
+            <span className={cn("shrink-0", !m.showAvatar && "invisible")}>
+              <Face name={m.sender} color={m.color} text={m.initials} className="size-8" />
+            </span>
+            <div className={cn("flex min-w-0 max-w-[85%] flex-col gap-1", agent ? "items-end" : "items-start")}>
+              <span className="flex items-center gap-2 px-1 text-xs">
+                <span className="font-medium">{m.sender}</span>
+                <span className="text-muted-foreground">{m.time}</span>
+                {m.internal && (
+                  <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300">
+                    <LockIcon className="size-3" animated={false} />
+                    Note
+                  </span>
+                )}
+              </span>
+              <div
+                className={cn(
+                  "whitespace-pre-wrap break-words rounded-[1.25rem] px-4 py-2.5 text-[13px] leading-relaxed",
+                  m.internal ? "rounded-tr-md bg-amber-500/10" : agent ? "rounded-tr-md bg-primary/10" : cn("rounded-tl-md", well),
+                )}
+              >
+                {m.message}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+function Composer({
+  tabs,
+  placeholder,
+  buttonText,
+  well,
+  onSend,
+}: {
+  tabs: string[];
+  placeholder: string;
+  buttonText: string;
+  well: string;
+  onSend: (text: string, internal: boolean) => void;
+}) {
+  const [tab, setTab] = useState(tabs[0] ?? "Reply");
+  const [text, setText] = useState("");
+  const internal = tabs.indexOf(tab) > 0;
+
+  const submit = () => {
+    const value = text.trim();
+    if (!value) return;
+    onSend(value, internal);
+    setText("");
+  };
+
+  return (
+    <div data-swap className="pt-3">
+      {tabs.length > 1 && (
+        <div className="mb-2">
+          <TablePillTrack
+            kind="tabs"
+            label="Reply type"
+            value={tab}
+            onChange={setTab}
+            items={tabs.map((name, index) => ({
+              value: name,
+              label: (
+                <>
+                  {index === 0 ? <ReplyIcon className="size-4" /> : <LockIcon className="size-4" />}
+                  {name}
+                </>
+              ),
+            }))}
+          />
+        </div>
+      )}
+      <div
+        className={cn(
+          "rounded-[1.25rem] p-3 transition-[background-color,box-shadow] duration-500 focus-within:ring-2 focus-within:ring-ring/30",
+          SOFT,
+          internal ? "bg-amber-500/10" : well,
+        )}
+      >
+        <textarea
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          onKeyDown={(event: KeyboardEvent<HTMLTextAreaElement>) => {
+            if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+              event.preventDefault();
+              submit();
+            }
+          }}
+          rows={3}
+          aria-label={internal ? "Internal note" : "Reply"}
+          placeholder={internal ? "Only your team will see this" : placeholder}
+          className="block max-h-40 w-full resize-none bg-transparent text-[13px] leading-relaxed outline-none placeholder:text-muted-foreground"
+        />
+        <div className="mt-2 flex items-center justify-end gap-2">
+          <span className="hidden text-xs text-muted-foreground @xl:inline">Ctrl Enter to send</span>
+          <TableAction primary disabled={!text.trim()} onClick={submit} icon={<SendIcon className="size-4" />}>
+            {internal ? "Add note" : buttonText}
+          </TableAction>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// CONVERSATION
+// ==========================================
+function Conversation({
+  ticket,
+  data,
+  well,
+  onPatch,
+  onSend,
+  onBack,
+  bare,
+}: {
+  ticket: Ticket;
+  data: SupportData;
+  well: string;
+  onPatch: (id: string, change: (t: Ticket) => Ticket) => void;
+  onSend: (id: string, text: string, internal: boolean) => void;
+  /** Shown on narrow screens, to return to the list. */
+  onBack?: () => void;
+  /** Leaves out the ticket's own title row, for a dialog that already shows it. */
+  bare?: boolean;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  const count = ticket.chatHistory.length;
+  const seen = useRef(count);
+  const options = data.detailsSection.dropdownOptions;
+
+  // The ticket arrives in parts. This pane is keyed by ticket, so it plays once per ticket.
+  useEffect(() => {
+    blurIn(Array.from(rootRef.current?.querySelectorAll<HTMLElement>("[data-swap]") ?? []), 55, 30, 1.5);
+    threadRef.current?.scrollTo({ top: threadRef.current.scrollHeight });
+  }, []);
+
+  // A message added to the open ticket blurs in on its own and the thread follows it down.
+  useEffect(() => {
+    if (count <= seen.current) {
+      seen.current = count;
+      return;
+    }
+    seen.current = count;
+    const el = threadRef.current;
+    if (!el) return;
+    el.scrollTo({ top: el.scrollHeight, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    const parts = el.querySelectorAll<HTMLElement>("[data-msg]");
+    const last = parts[parts.length - 1];
+    if (last) blurIn([last], 0, 0, 1.4);
+  }, [count]);
+
+  const setProperty = (key: string, value: string) =>
+    onPatch(ticket.id, (t) => ({
+      ...t,
+      status: key === "status" ? value.toLowerCase() : t.status,
+      properties: { ...t.properties, [key]: value },
+    }));
+
+  const statuses = options.status ?? FALLBACK_STATUSES;
+  const people = options.assignedTo ?? [];
+  const priorities = options.priority ?? PRIORITY_LEVELS;
+  const status = ticket.properties.status ?? capitalise(ticket.status);
+
+  return (
+    <div ref={rootRef} className="flex min-h-0 flex-1 flex-col">
+      {!bare && (
+      <div data-swap className="flex items-center gap-3 pb-3">
+        {onBack && (
+          <button
+            type="button"
+            aria-label="Back to tickets"
+            onClick={onBack}
+            className={cn("grid size-8 shrink-0 place-items-center rounded-full @3xl:hidden", well, "transition-colors duration-500", SOFT, FOCUS)}
+          >
+            <ArrowLeftIcon className="size-4" />
+          </button>
+        )}
+        <Face name={ticket.author} color={ticket.color} text={ticket.initials} className="size-9" />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span className="tabular-nums">{ticket.id}</span>
+            <TableBadge tone={statusTone(status)}>{status}</TableBadge>
+          </p>
+          <h3 className="truncate text-[15px] font-semibold">{ticket.title}</h3>
+        </div>
+      </div>
+
+      )}
+
+      <div data-swap className="flex flex-wrap items-center gap-2 pb-3">
+        <span className="mr-1 truncate text-xs text-muted-foreground">
+          {ticket.author} · {ticket.company}
+        </span>
+        <TableMenu
+          title="Status"
+          aria-label="Change status"
+          icon={<CircleAlertIcon className="size-4" />}
+          items={statuses.map((s) => ({
+            label: s,
+            checked: s.toLowerCase() === ticket.status.toLowerCase(),
+            onSelect: () => setProperty("status", s),
+          }))}
+        >
+          {status}
+        </TableMenu>
+        {people.length > 0 && (
+          <TableMenu
+            title="Assign to"
+            aria-label="Assign ticket"
+            icon={<UserPlusIcon className="size-4" />}
+            items={people.map((p) => ({ label: p, checked: ticket.properties.assignedTo === p, onSelect: () => setProperty("assignedTo", p) }))}
+          >
+            {ticket.properties.assignedTo || "Assign"}
+          </TableMenu>
+        )}
+        <TableMenu
+          title="Priority"
+          aria-label="Change priority"
+          icon={<FlagIcon className="size-4" />}
+          items={priorities.map((p) => ({ label: p, checked: ticket.properties.priority === p, onSelect: () => setProperty("priority", p) }))}
+        >
+          {ticket.properties.priority || "Priority"}
+        </TableMenu>
+      </div>
+
+      <div
+        ref={threadRef}
+        data-swap
+        className="min-h-0 flex-1 space-y-4 [overflow-x:hidden] [overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <Thread messages={ticket.chatHistory} well={well} />
+      </div>
+
+      <Composer
+        tabs={data.replySection.tabs}
+        placeholder={data.replySection.placeholder}
+        buttonText={data.replySection.buttonText}
+        well={well}
+        onSend={(text, internal) => onSend(ticket.id, text, internal)}
+      />
+    </div>
+  );
+}
+
+// ==========================================
+// DETAILS PANE
+// ==========================================
+function Details({ ticket, tickets, tabs, well }: { ticket: Ticket; tickets: Ticket[]; tabs: string[]; well: string }) {
+  const [tab, setTab] = useState(tabs[0] ?? "User");
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    blurIn(Array.from(ref.current?.querySelectorAll<HTMLElement>("[data-swap]") ?? []), 55, 40, 1.6);
+  }, [tab]);
+
+  const same = tickets.filter((t) => t.company === ticket.company);
+  const sections: { title: string; rows: [string, string][] }[] =
+    tab.toLowerCase() === "company"
+      ? [
+          {
+            title: "Company",
+            rows: [
+              ["Name", ticket.company],
+              ["Domain", `${ticket.company.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com`],
+              ["Tickets", String(same.length)],
+            ],
+          },
+          {
+            title: "Team",
+            rows: [
+              ["Group", ticket.properties.group || "Support"],
+              ["Assigned to", ticket.properties.assignedTo || "Unassigned"],
+              ["Category", ticket.properties.type || "Question"],
+            ],
+          },
+        ]
+      : [
+          {
+            title: "Contact",
+            rows: [
+              ["Name", ticket.contact.name],
+              ["Email", ticket.contact.email],
+              ["Phone", ticket.contact.phone],
+              ["Username", ticket.contact.identifier],
+            ],
+          },
+          {
+            title: "Response targets",
+            rows: [
+              ["First reply", ticket.sla.firstResponse],
+              ["Resolution", ticket.sla.resolution],
+            ],
+          },
+          {
+            title: "Activity",
+            rows: [
+              ["Started", ticket.chatHistory[0]?.time ?? ticket.time],
+              ["Updated", ticket.time],
+              ["Messages", String(ticket.chatHistory.length)],
+            ],
+          },
+        ];
+
+  return (
+    <div ref={ref} className="flex flex-col gap-3">
+      <div data-swap className="flex flex-col items-center gap-2 pt-1 text-center">
+        <Face name={ticket.author} color={ticket.color} text={ticket.initials} className="size-14 text-base" />
+        <div>
+          <p className="text-sm font-semibold">{ticket.author}</p>
+          <p className="text-xs text-muted-foreground">{ticket.company}</p>
+        </div>
+      </div>
+      {tabs.length > 1 && (
+        <TablePillTrack kind="tabs" label="Details" value={tab} onChange={setTab} items={tabs.map((name) => ({ value: name, label: name }))} />
+      )}
+      {sections.map((section) => (
+        <div key={section.title} data-swap className={cn("rounded-[1.25rem] p-3.5", well)}>
+          <p className="mb-2.5 text-xs font-medium text-muted-foreground">{section.title}</p>
+          <dl className="flex flex-col gap-2 text-[13px]">
+            {section.rows.map(([label, value]) => (
+              <div key={label} className="flex items-start justify-between gap-3">
+                <dt className="shrink-0 text-muted-foreground">{label}</dt>
+                <dd className="min-w-0 truncate text-right font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ==========================================
+// QUEUE ROW
+// ==========================================
+function TicketRow({ ticket: t, active, onSelect }: { ticket: Ticket; active: boolean; onSelect: () => void }) {
+  const priority = t.properties.priority;
+  return (
+    <button
+      type="button"
+      role="option"
+      aria-selected={active}
+      data-id={t.id}
+      data-pill
+      data-active={active}
+      onClick={onSelect}
+      className={cn("relative z-10 flex w-full shrink-0 gap-3 rounded-[1.25rem] px-3 py-3 text-left", SOFT, FOCUS)}
+    >
+      <Face name={t.author} color={t.color} text={t.initials} className="size-10" />
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="flex items-center gap-2">
+          <span className="truncate text-sm font-medium">{t.author}</span>
+          <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">{t.time}</span>
+        </span>
+        <span className="truncate text-[13px] text-muted-foreground">{t.title}</span>
+        <span className="flex items-center gap-1.5 pt-0.5">
+          <span className="text-xs tabular-nums text-muted-foreground">{t.id}</span>
+          {priority && <TableBadge tone={priorityTone(priority)}>{priority}</TableBadge>}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+// ==========================================
+// THE DASHBOARD
+// ==========================================
 export default function SupportDashboard({
   data,
   variant = "default",
@@ -316,1828 +665,478 @@ export default function SupportDashboard({
   className,
   style: customStyle,
 }: SupportDashboardProps) {
-  const formattedRadius = formatRadius(rounded);
-  const dynamicRadiusStyle: React.CSSProperties =
-    formattedRadius !== undefined
-      ? { borderRadius: formattedRadius }
-      : typeof rounded === "string" && !formatRadius(rounded)
-        ? {}
-        : { borderRadius: "var(--radius-2xl, 1rem)" };
-  // === STATE MANAGEMENT ===
-  const [tickets, setTickets] = useState<Ticket[]>(data?.tickets || []);
-  const [selectedTicketId, setSelectedTicketId] = useState<string | null>(null);
-  const [activeReplyTab, setActiveReplyTab] = useState("Reply");
-  const [activeDetailsTab, setActiveDetailsTab] = useState(
-    () => data?.detailsSection?.tabs?.[0] ?? "User",
-  );
+  const [tickets, setTickets] = useState<Ticket[]>(data?.tickets ?? []);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [reading, setReading] = useState(false);
+  const [modalId, setModalId] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState(() => data?.filters?.find((f) => f.id === "status")?.label ?? "All");
+  const [sortOrder, setSortOrder] = useState(() => data?.filters?.find((f) => f.id === "sort")?.label ?? "Newest");
+  const [form, setForm] = useState({ title: "", author: "", priority: "Medium", message: "" });
 
+  const listRef = useRef<HTMLDivElement>(null);
+  const newTicketRef = useRef<HTMLButtonElement | null>(null);
+  const rowRef = useRef<HTMLElement | null>(null);
+  const tableRef = useRef<HTMLTableSectionElement>(null);
+  const { containerProps, pillRef: hoverPill } = useHoverPill<HTMLDivElement>();
+  const activePill = useActivePill();
+
+  const surface = SURFACES[variant] ?? SURFACES.default;
+  const statusOptions = useMemo(() => ["All", ...(data?.detailsSection?.dropdownOptions?.status ?? FALLBACK_STATUSES)], [data]);
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const matches = tickets.filter(
+      (t) =>
+        (statusFilter === "All" || t.status.toLowerCase() === statusFilter.toLowerCase()) &&
+        (!needle || [t.id, t.title, t.author, t.company].join(" ").toLowerCase().includes(needle)),
+    );
+    // `time` is a display string ("10m ago"), not a timestamp, so the incoming order is the only chronology: newest first.
+    return sortOrder === "Oldest" ? [...matches].reverse() : matches;
+  }, [tickets, statusFilter, sortOrder, query]);
+
+  const tableRows = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return needle ? tickets.filter((t) => [t.id, t.title, t.author, t.company].join(" ").toLowerCase().includes(needle)) : tickets;
+  }, [tickets, query]);
+
+  const selected = tickets.find((t) => t.id === selectedId) ?? null;
+  const modalTicket = tickets.find((t) => t.id === modalId) ?? null;
+  const viewKey = `${layout}|${statusFilter}|${sortOrder}|${query}`;
+
+  // Rows arrive when the view changes. Replying or editing a ticket does not replay it.
   useEffect(() => {
-    if (data?.detailsSection?.tabs?.length) {
-      setActiveDetailsTab(data.detailsSection.tabs[0]);
-    }
-  }, [data?.detailsSection?.tabs]);
+    const root = layout === "table" ? tableRef.current : listRef.current;
+    const rows = Array.from(root?.querySelectorAll<HTMLElement>("[data-id]") ?? []);
+    blurIn(rows.slice(0, 8), 40, 40, 1.4);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewKey]);
 
-  // Create Ticket State
-  const [isCreatingTicket, setIsCreatingTicket] = useState(false);
-  const [newTicketForm, setNewTicketForm] = useState({
-    title: "",
-    author: "",
-    priority: "Medium",
-    message: "",
-  });
+  const patchTicket = useCallback((id: string, change: (t: Ticket) => Ticket) => {
+    setTickets((prev) => prev.map((t) => (t.id === id ? change(t) : t)));
+  }, []);
 
-  // Reply State
-  const [replyText, setReplyText] = useState("");
+  const closeModal = useCallback(() => setModalId(null), []);
+  const closeForm = useCallback(() => setCreating(false), []);
 
-  // Sidebar filter bar. Both buttons already drew a chevron but did nothing —
-  // these back them with real dropdowns. Defaults come from the data's own
-  // labels so the bar reads exactly as before on first paint.
-  const [statusFilter, setStatusFilter] = useState(
-    () => data?.filters?.find((f) => f.id === "status")?.label ?? "All",
-  );
-  const [sortOrder, setSortOrder] = useState(
-    () => data?.filters?.find((f) => f.id === "sort")?.label ?? "Newest",
-  );
-  const [openFilterId, setOpenFilterId] = useState<string | null>(null);
-  const filterBarRef = useRef<HTMLDivElement>(null);
-
-  // Table view: which ticket is open in the email modal, plus its own composer
-  // state so typing there never bleeds into the chat view's reply box.
-  const [modalTicketId, setModalTicketId] = useState<string | null>(null);
-  const [modalReplyText, setModalReplyText] = useState("");
-  const [modalReplyTab, setModalReplyTab] = useState("Reply");
-
-  useEffect(() => {
-    if (!openFilterId) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (!filterBarRef.current?.contains(e.target as Node)) {
-        setOpenFilterId(null);
-      }
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [openFilterId]);
-
-  const statusOptions = useMemo(
-    () => [
-      "All",
-      ...(data?.detailsSection?.dropdownOptions?.status ?? FALLBACK_STATUSES),
-    ],
-    [data],
-  );
-
-  const visibleTickets = useMemo(() => {
-    const byStatus =
-      statusFilter === "All"
-        ? tickets
-        : tickets.filter(
-            (t) => t.status.toLowerCase() === statusFilter.toLowerCase(),
-          );
-    // `time` is a display string ("10m ago"), not a timestamp, so the incoming
-    // order is the only reliable chronology — authored newest-first.
-    return sortOrder === "Oldest" ? [...byStatus].reverse() : byStatus;
-  }, [tickets, statusFilter, sortOrder]);
-
-  if (!data || !data.tickets)
+  if (!data || !data.tickets) {
     return (
-      <div className="w-full h-[500px] flex items-center justify-center bg-muted border border-border rounded-xl text-muted-foreground">
+      <div className={cn("flex h-[500px] w-full items-center justify-center text-sm text-muted-foreground", surface.tray)}>
         Please pass the data prop to SupportDashboard
       </div>
     );
+  }
 
-  const theme = colorThemes[color] || colorThemes.indigo;
-  const styles = supportVariants[variant] || supportVariants.default;
-  const isLiquidGlass = variant === "liquid-glass";
-  const isGlassLike = variant === "glass" || isLiquidGlass;
-  const liquidBg =
-    bgImage ||
-    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg";
+  const sendReply = (id: string, text: string, internal: boolean) => {
+    const agent = data.emptyState.userName || "Agent";
+    patchTicket(id, (t) => ({
+      ...t,
+      time: "Just now",
+      chatHistory: [
+        ...t.chatHistory,
+        {
+          id: Date.now(),
+          type: "sent",
+          sender: agent,
+          initials: initialsOf(agent),
+          message: text,
+          time: "Just now",
+          showAvatar: false,
+          internal,
+        },
+      ],
+    }));
+  };
 
-  // Derive active ticket and metrics from STATE, not static data
-  const selectedTicket = tickets.find((t) => t.id === selectedTicketId);
-  const modalTicket = tickets.find((t) => t.id === modalTicketId);
-  const totalTickets = tickets.length;
-  const openTickets = tickets.filter(
-    (t) => t.status.toLowerCase() === "open",
-  ).length;
-  const highPriority = tickets.filter(
-    (t) =>
-      t.properties.priority === "High" || t.properties.priority === "Urgent",
-  ).length;
-
-  // === HANDLERS ===
-  const handleCreateTicket = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTicketForm.title || !newTicketForm.author) return;
-
-    const newTicket: Ticket = {
+  const createTicket = (event: FormEvent) => {
+    event.preventDefault();
+    const title = form.title.trim();
+    const author = form.author.trim();
+    if (!title || !author) return;
+    const made: Ticket = {
       id: `#${Math.floor(1000 + Math.random() * 9000)}`,
-      title: newTicketForm.title,
-      author: newTicketForm.author,
-      company: "New Customer",
-      initials: newTicketForm.author.substring(0, 2).toUpperCase(),
-      color: "bg-purple-500", // Default new ticket color
+      title,
+      author,
+      company: "New customer",
+      initials: initialsOf(author),
+      color: "",
       status: "open",
       time: "Just now",
-      contact: {
-        name: newTicketForm.author,
-        email: `${newTicketForm.author.toLowerCase().replace(" ", ".")}@example.com`,
-        phone: "Pending",
-        identifier: "new_user",
-      },
-      sla: {
-        firstResponse: "Pending",
-        resolution: "Pending",
-      },
-      properties: {
-        status: "Open",
-        group: "Support",
-        assignedTo: "Unassigned",
-        priority: newTicketForm.priority,
-        type: "Question",
-      },
+      contact: { name: author, email: `${author.toLowerCase().replace(/\s+/g, ".")}@example.com`, phone: "Not added", identifier: "new_user" },
+      sla: { firstResponse: "Pending", resolution: "Pending" },
+      properties: { status: "Open", group: "Support", assignedTo: "Unassigned", priority: form.priority, type: "Question" },
       chatHistory: [
         {
           id: Date.now(),
           type: "received",
-          sender: newTicketForm.author,
-          initials: newTicketForm.author.substring(0, 2).toUpperCase(),
-          color: "bg-purple-500",
-          message: newTicketForm.message || "No description provided.",
+          sender: author,
+          initials: initialsOf(author),
+          message: form.message.trim() || "No description provided.",
           time: "Just now",
           showAvatar: true,
-        } as TicketMessage,
+        },
       ],
     };
-
-    setTickets([newTicket, ...tickets]);
-    setIsCreatingTicket(false);
-    setNewTicketForm({
-      title: "",
-      author: "",
-      priority: "Medium",
-      message: "",
-    });
+    setTickets((prev) => [made, ...prev]);
+    setCreating(false);
+    setForm({ title: "", author: "", priority: "Medium", message: "" });
+    if (layout === "chat") {
+      setStatusFilter("All");
+      setSelectedId(made.id);
+      setReading(true);
+    }
   };
 
-  // Shared by the chat view's composer and the table view's modal composer, so
-  // a reply sent from either place lands in the same conversation.
-  const appendReply = (ticketId: string, text: string) => {
-    setTickets((prev) =>
-      prev.map((ticket) =>
-        ticket.id === ticketId
-          ? {
-              ...ticket,
-              chatHistory: [
-                ...ticket.chatHistory,
-                {
-                  id: Date.now(),
-                  type: "sent",
-                  sender: data.emptyState.userName || "Agent",
-                  initials: "ME",
-                  color: "bg-indigo-500",
-                  message: text,
-                  time: "Just now",
-                  showAvatar: false, // Hide avatar for consecutive agent messages for clean UI
-                } as TicketMessage,
-              ],
-            }
-          : ticket,
-      ),
-    );
+  const open = (id: string, from?: HTMLElement) => {
+    if (layout === "table") {
+      rowRef.current = from ?? null;
+      setModalId(id);
+    } else {
+      setSelectedId(id);
+      setReading(true);
+    }
   };
 
-  const handleSendReply = () => {
-    if (!replyText.trim() || !selectedTicketId) return;
-    appendReply(selectedTicketId, replyText);
-    setReplyText("");
+  const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (layout !== "chat" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if ((event.target as HTMLElement).closest("input, textarea, [role='menu'], [role='dialog']")) return;
+    const step = event.key === "j" ? 1 : event.key === "k" ? -1 : 0;
+    if (!step || visible.length === 0) return;
+    event.preventDefault();
+    const index = visible.findIndex((t) => t.id === selectedId);
+    const next = visible[Math.min(visible.length - 1, Math.max(0, index + step))];
+    setSelectedId(next.id);
   };
 
-  const handleSendModalReply = () => {
-    if (!modalReplyText.trim() || !modalTicketId) return;
-    appendReply(modalTicketId, modalReplyText);
-    setModalReplyText("");
-  };
+  // ---- derived numbers for the table's header ------------------------------
+  const openCount = tickets.filter((t) => t.status.toLowerCase() === "open").length;
+  const urgentCount = tickets.filter((t) => ["high", "urgent"].includes((t.properties.priority ?? "").toLowerCase())).length;
+  const iconOf = (id: string) => data.filters.find((f) => f.id === id)?.icon;
+  const radius = radiusOf(rounded);
+  const accent = ACCENTS[color] ?? ACCENTS.primary;
 
-  const closeTicketModal = () => {
-    setModalTicketId(null);
-    setModalReplyText("");
-  };
-
-  const dashboardCard = (
+  const card = (
     <div
+      onKeyDown={onKey}
+      style={{ ...accent, ...(variant === "glass" ? undefined : customStyle), ...radius.style }}
       className={cn(
-        "relative not-prose w-full max-w-full h-[700px] flex flex-col overflow-hidden font-sans box-border text-base m-0 p-0 leading-normal transition-colors duration-300 rounded-[inherit]",
-        variant === "default" && "rounded-xl",
-        variant === "minimal" && "rounded-none",
-        (variant === "glass" || isLiquidGlass) && "rounded-2xl",
-        styles.wrapper,
+        "@container not-prose relative flex h-[700px] w-full min-w-0 flex-col overflow-hidden text-foreground",
+        surface.tray,
+        radius.className,
         className,
       )}
-      style={!isLiquidGlass && variant !== "glass" ? customStyle : undefined}
     >
-      {/* === TABLE VIEW: EMAIL / CONVERSATION MODAL === */}
-      {modalTicket && (
-        <div
-          onClick={closeTicketModal}
-          className="absolute inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 animate-in fade-in duration-200"
-        >
-          {isLiquidGlass ? (
-            <LiquidGlassWrapper
-              radius="1.5rem"
-              bgImage={liquidBg}
-              filterId="glass-blur-support"
-              contrastOverlayClassName="bg-black/55 backdrop-blur-md"
-              className="relative w-full max-w-2xl max-h-full text-white shadow-[0_30px_70px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="relative z-10 flex flex-col h-full max-h-full overflow-hidden">
-                <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-white/15 bg-white/10 shrink-0">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <BulletproofAvatar
-                      initials={modalTicket.initials}
-                      color={modalTicket.color}
-                      size={40}
-                    />
-                    <div className="min-w-0">
-                      <div className="text-sm font-semibold truncate text-white">
-                        {modalTicket.title}
-                      </div>
-                      <div className="text-xs font-medium truncate text-white/70">
-                        {modalTicket.author} ({modalTicket.company}) •{" "}
-                        <span className="text-white font-semibold">{modalTicket.id}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    onClick={closeTicketModal}
-                    className="p-1.5 rounded-lg shrink-0 transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/15"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Same bubble treatment as the chat view */}
-                <div className="flex-1 min-h-0 overflow-y-auto p-5">
-                  <div className="flex flex-col gap-6">
-                    {modalTicket.chatHistory.map((msg) => {
-                      const isAgent = msg.type === "sent";
-                      return (
-                        <div
-                          key={msg.id}
-                          className={`flex gap-3 w-full ${isAgent ? "flex-row-reverse" : "flex-row"}`}
-                        >
-                          <div
-                            className={`shrink-0 ${!msg.showAvatar && "invisible"}`}
-                          >
-                            <BulletproofAvatar
-                              initials={msg.initials}
-                              color={msg.color || "bg-zinc-600 dark:bg-zinc-700"}
-                              size={32}
-                            />
-                          </div>
-                          <div
-                            className={`flex flex-col gap-1 min-w-0 max-w-[85%] ${isAgent ? "items-end" : "items-start"}`}
-                          >
-                            <div className="flex items-baseline gap-2 px-1">
-                              <span className="text-[11px] font-semibold text-white/90">
-                                {msg.sender}
-                              </span>
-                              <span className="text-[10px] font-medium text-white/60">
-                                {msg.time}
-                              </span>
-                            </div>
-                            <div
-                              className={cn(
-                                "px-4 sm:px-5 py-3 shadow-sm text-sm whitespace-pre-wrap break-words leading-relaxed",
-                                isAgent
-                                  ? liquidGlassStyles.bubbleSent
-                                  : liquidGlassStyles.bubbleReceived,
-                              )}
-                            >
-                              {msg.message}
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Composer */}
-                <div className="p-4 shrink-0 flex-none border-t border-white/15 bg-white/5">
-                  <div className="border border-white/20 rounded-2xl flex flex-col overflow-hidden transition-all m-0 p-0 bg-white/10 text-white">
-                    <div className="flex border-b border-white/15 bg-white/10 m-0 p-0">
-                      {data.replySection.tabs.map((tab) => (
-                        <button
-                          key={tab}
-                          onClick={() => setModalReplyTab(tab)}
-                          className={cn(
-                            "px-5 py-2.5 text-[13px] font-semibold transition-colors m-0 cursor-pointer",
-                            modalReplyTab === tab
-                              ? liquidGlassStyles.activeTab
-                              : "text-white/60 hover:text-white border-b-2 border-transparent",
-                          )}
-                        >
-                          {tab}
-                        </button>
-                      ))}
-                    </div>
-                    <textarea
-                      value={modalReplyText}
-                      onChange={(e) => setModalReplyText(e.target.value)}
-                      rows={3}
-                      placeholder={
-                        modalReplyTab === "Reply"
-                          ? data.replySection.placeholder
-                          : "Type an internal note..."
-                      }
-                      className={cn(
-                        "w-full p-4 text-sm resize-none outline-none bg-transparent text-white placeholder:text-white/50 focus:ring-0",
-                        modalReplyTab !== "Reply" && "bg-amber-500/10 text-amber-200",
-                      )}
-                    />
-                    <div className="flex items-center justify-between px-3 py-2 border-t border-white/15 bg-white/5">
-                      <div className="flex items-center gap-1">
-                        <button className="p-2 rounded-lg transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
-                          <Smile className="w-4 h-4" />
-                        </button>
-                        <button className="p-2 rounded-lg transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
-                          <Paperclip className="w-4 h-4" />
-                        </button>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={closeTicketModal}
-                          className="px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer text-white/70 hover:bg-white/10 hover:text-white"
-                        >
-                          Close
-                        </button>
-                        <button
-                          onClick={handleSendModalReply}
-                          disabled={!modalReplyText.trim()}
-                          className={cn(
-                            "flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg transition-all active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white",
-                            modalReplyTab === "Reply"
-                              ? liquidGlassStyles.btn
-                              : "bg-amber-500/30 hover:bg-amber-500/40 border border-amber-400/40 text-amber-100",
-                          )}
-                        >
-                          {modalReplyTab === "Reply"
-                            ? data.replySection.buttonText
-                            : "Add Note"}{" "}
-                          <Send className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </LiquidGlassWrapper>
-          ) : (
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className={cn(
-                "relative w-full max-w-2xl max-h-full rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200",
-                isGlassLike
-                  ? "bg-white/40 dark:bg-black/40 border border-white/20 dark:border-white/10 backdrop-blur-2xl"
-                  : "bg-background border border-border",
-              )}
-            >
-              <div className="relative z-10 flex flex-col h-full max-h-full overflow-hidden">
-                <div
-                  className={cn(
-                    "flex items-start justify-between gap-3 px-5 py-4 border-b shrink-0",
-                    "border-border",
-                  )}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <BulletproofAvatar
-                      initials={modalTicket.initials}
-                      color={modalTicket.color}
-                      size={40}
-                    />
-                    <div className="min-w-0">
-                      <div className="text-sm font-semibold truncate text-foreground">
-                        {modalTicket.title}
-                      </div>
-                      <div className="text-xs font-medium truncate text-muted-foreground">
-                        {modalTicket.author} ({modalTicket.company}) •{" "}
-                        <span className={theme.text}>{modalTicket.id}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <button
-                    onClick={closeTicketModal}
-                    className="p-1.5 rounded-lg shrink-0 transition-colors cursor-pointer text-muted-foreground hover:text-foreground"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Same bubble treatment as the chat view */}
-                <div className="flex-1 min-h-0 overflow-y-auto p-5">
-                  <div className="flex flex-col gap-6">
-                    {modalTicket.chatHistory.map((msg) => {
-                      const isAgent = msg.type === "sent";
-                      return (
-                        <div
-                          key={msg.id}
-                          className={`flex gap-3 w-full ${isAgent ? "flex-row-reverse" : "flex-row"}`}
-                        >
-                          <div
-                            className={`shrink-0 ${!msg.showAvatar && "invisible"}`}
-                          >
-                            <BulletproofAvatar
-                              initials={msg.initials}
-                              color={msg.color || "bg-zinc-600 dark:bg-zinc-700"}
-                              size={32}
-                            />
-                          </div>
-                          <div
-                            className={`flex flex-col gap-1 min-w-0 max-w-[85%] ${isAgent ? "items-end" : "items-start"}`}
-                          >
-                            <div className="flex items-baseline gap-2 px-1">
-                              <span className="text-[11px] font-semibold text-foreground/70">
-                                {msg.sender}
-                              </span>
-                              <span className="text-[10px] font-medium text-muted-foreground">
-                                {msg.time}
-                              </span>
-                            </div>
-                            <div
-                              className={cn(
-                                "px-4 sm:px-5 py-3 shadow-sm text-sm whitespace-pre-wrap break-words leading-relaxed",
-                                isAgent
-                                  ? cn(
-                                      "rounded-2xl rounded-tl-sm text-white font-medium shadow-md",
-                                      theme.bg,
-                                    )
-                                  : cn(styles.chatBubbleReceived),
-                              )}
-                            >
-                              {msg.message}
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Composer */}
-                <div className={cn("p-4 shrink-0 flex-none", styles.chatFooter)}>
-                  <div
-                    className={cn(
-                      "border rounded-2xl flex flex-col overflow-hidden shadow-sm transition-all m-0 p-0",
-                      variant === "glass"
-                        ? "bg-white/40 dark:bg-black/40 backdrop-blur-md border-white/20 dark:border-white/10"
-                        : "bg-card border-border",
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        "flex border-b m-0 p-0",
-                        variant === "glass"
-                          ? "border-white/10 dark:border-white/10 bg-white/20 dark:bg-black/20"
-                          : "border-border bg-muted/50",
-                      )}
-                    >
-                      {data.replySection.tabs.map((tab) => (
-                        <button
-                          key={tab}
-                          onClick={() => setModalReplyTab(tab)}
-                          className={cn(
-                            "px-5 py-2.5 text-[13px] font-semibold transition-colors m-0 cursor-pointer",
-                            modalReplyTab === tab
-                              ? cn(
-                                  variant === "glass"
-                                    ? "bg-white/40 dark:bg-black/40"
-                                    : "bg-card",
-                                  theme.text,
-                                  theme.activeBorder,
-                                )
-                              : "text-muted-foreground hover:text-foreground border-b-2 border-transparent",
-                          )}
-                        >
-                          {tab}
-                        </button>
-                      ))}
-                    </div>
-                    <textarea
-                      value={modalReplyText}
-                      onChange={(e) => setModalReplyText(e.target.value)}
-                      rows={3}
-                      placeholder={
-                        modalReplyTab === "Reply"
-                          ? data.replySection.placeholder
-                          : "Type an internal note..."
-                      }
-                      className={cn(
-                        "w-full p-4 text-sm resize-none outline-none bg-transparent text-foreground placeholder:text-muted-foreground focus:ring-0",
-                        modalReplyTab !== "Reply" && "bg-amber-50/30 dark:bg-amber-900/5",
-                      )}
-                    />
-                    <div className={cn("flex items-center justify-between px-3 py-2 border-t", "border-border")}>
-                      <div className="flex items-center gap-1">
-                        <button className={cn("p-2 rounded-lg transition-colors cursor-pointer", "text-muted-foreground hover:bg-muted")}>
-                          <Smile className="w-4 h-4" />
-                        </button>
-                        <button className={cn("p-2 rounded-lg transition-colors cursor-pointer", "text-muted-foreground hover:bg-muted")}>
-                          <Paperclip className="w-4 h-4" />
-                        </button>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <button onClick={closeTicketModal} className="px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer text-muted-foreground hover:bg-muted">
-                          Close
-                        </button>
-                        <button
-                          onClick={handleSendModalReply}
-                          disabled={!modalReplyText.trim()}
-                          className={cn(
-                            "flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg transition-all active:scale-95 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed text-white",
-                            modalReplyTab === "Reply" ? theme.bg : "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20 text-white",
-                          )}
-                        >
-                          {modalReplyTab === "Reply" ? data.replySection.buttonText : "Add Note"} <Send className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
+      {/* ---- header ---- */}
+      <header className="flex items-center gap-3 px-4 pb-3 pt-4 @3xl:px-5">
+        <span className={cn("grid size-9 shrink-0 place-items-center rounded-full text-primary", surface.well)}>
+          {layout === "table" ? <LayoutGridIcon className="size-4" /> : <MessageSquareIcon className="size-4" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-base font-semibold">{data.header.title}</h2>
+          <p className="truncate text-xs text-muted-foreground">{layout === "table" ? "System overview" : data.header.subtitle}</p>
         </div>
-      )}
-
-      {/* === CREATE TICKET MODAL OVERLAY === */}
-      {isCreatingTicket && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 animate-in fade-in duration-200">
-          {isLiquidGlass ? (
-            <LiquidGlassWrapper
-              radius="1.5rem"
-              bgImage={liquidBg}
-              filterId="glass-blur-support"
-              contrastOverlayClassName="bg-black/55 backdrop-blur-md"
-              className="relative w-full max-w-md p-6 sm:p-7 text-white shadow-[0_30px_70px_rgba(0,0,0,0.6)] flex flex-col gap-4 animate-in zoom-in-95 duration-200"
-            >
-              <div className="relative z-10 flex flex-col gap-4">
-                <div className="flex justify-between items-center pb-2 border-b border-white/15">
-                  <div className="flex items-center gap-2.5">
-                    <div className={cn(
-                      "w-7 h-7 rounded-lg flex items-center justify-center text-white",
-                      liquidGlassStyles.iconBg,
-                    )}>
-                      <Plus className="w-4 h-4" />
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-white">
-                      Create New Ticket
-                    </h3>
-                  </div>
-                  <button
-                    onClick={() => setIsCreatingTicket(false)}
-                    className="p-1.5 rounded-lg transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/15"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-                <form onSubmit={handleCreateTicket} className="flex flex-col gap-4">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-white/80">
-                      Subject
-                    </label>
-                    <input
-                      required
-                      value={newTicketForm.title}
-                      onChange={(e) =>
-                        setNewTicketForm({
-                          ...newTicketForm,
-                          title: e.target.value,
-                        })
-                      }
-                      className="p-3 text-sm rounded-xl outline-none transition-all bg-white/10 border border-white/25 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-white/50 shadow-inner"
-                      placeholder="E.g. Cannot access account"
-                    />
-                  </div>
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                    <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-white/80">
-                        Customer Name
-                      </label>
-                      <input
-                        required
-                        value={newTicketForm.author}
-                        onChange={(e) =>
-                          setNewTicketForm({
-                            ...newTicketForm,
-                            author: e.target.value,
-                          })
-                        }
-                        className="p-3 text-sm rounded-xl outline-none transition-all bg-white/10 border border-white/25 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-white/50 shadow-inner"
-                        placeholder="John Doe"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-white/80">
-                        Priority
-                      </label>
-                      <SelectBlock
-                        options={PRIORITY_OPTIONS}
-                        value={newTicketForm.priority}
-                        onChange={(v) =>
-                          setNewTicketForm({
-                            ...newTicketForm,
-                            priority: Array.isArray(v) ? (v[0] ?? "") : v,
-                          })
-                        }
-                        variant="default"
-                        placeholder="Select priority"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-white/80">
-                      Initial Message
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={newTicketForm.message}
-                      onChange={(e) =>
-                        setNewTicketForm({
-                          ...newTicketForm,
-                          message: e.target.value,
-                        })
-                      }
-                      className="p-3 text-sm rounded-xl outline-none resize-none transition-all bg-white/10 border border-white/25 text-white placeholder:text-white/50 focus:bg-white/20 focus:border-white/50 shadow-inner"
-                      placeholder="Describe the issue..."
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className={cn(
-                      "mt-2 py-3 px-4 rounded-xl font-bold text-white transition-all duration-200 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2",
-                      liquidGlassStyles.btn,
-                    )}
-                  >
-                    <Plus className="w-4 h-4" /> Create Ticket
-                  </button>
-                </form>
-              </div>
-            </LiquidGlassWrapper>
-          ) : (
-            <div
-              className={cn(
-                "relative w-full max-w-md p-6 sm:p-7 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col gap-4 animate-in zoom-in-95 duration-200 overflow-hidden",
-                isGlassLike
-                  ? "bg-white/40 dark:bg-black/40 border border-white/20 dark:border-white/10 backdrop-blur-2xl"
-                  : "bg-background border border-border",
-              )}
-            >
-              <div className="relative z-10 flex flex-col gap-4">
-                <div className="flex justify-between items-center pb-2 border-b border-border">
-                  <div className="flex items-center gap-2.5">
-                    <div className={cn("w-7 h-7 rounded-lg flex items-center justify-center text-white", theme.bg)}>
-                      <Plus className="w-4 h-4" />
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-foreground">
-                      Create New Ticket
-                    </h3>
-                  </div>
-                  <button
-                    onClick={() => setIsCreatingTicket(false)}
-                    className="p-1.5 rounded-lg transition-colors cursor-pointer text-muted-foreground hover:text-foreground"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-                <form onSubmit={handleCreateTicket} className="flex flex-col gap-4">
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                      Subject
-                    </label>
-                    <input
-                      required
-                      value={newTicketForm.title}
-                      onChange={(e) =>
-                        setNewTicketForm({
-                          ...newTicketForm,
-                          title: e.target.value,
-                        })
-                      }
-                      className={cn("p-3 text-sm rounded-xl outline-none transition-all", styles.input, theme.focusRing)}
-                      placeholder="E.g. Cannot access account"
-                    />
-                  </div>
-                  <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                    <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                        Customer Name
-                      </label>
-                      <input
-                        required
-                        value={newTicketForm.author}
-                        onChange={(e) =>
-                          setNewTicketForm({
-                            ...newTicketForm,
-                            author: e.target.value,
-                          })
-                        }
-                        className={cn("p-3 text-sm rounded-xl outline-none transition-all", styles.input, theme.focusRing)}
-                        placeholder="John Doe"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                        Priority
-                      </label>
-                      <SelectBlock
-                        options={PRIORITY_OPTIONS}
-                        value={newTicketForm.priority}
-                        onChange={(v) =>
-                          setNewTicketForm({
-                            ...newTicketForm,
-                            priority: Array.isArray(v) ? (v[0] ?? "") : v,
-                          })
-                        }
-                        variant="well"
-                        placeholder="Select priority"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                      Initial Message
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={newTicketForm.message}
-                      onChange={(e) =>
-                        setNewTicketForm({
-                          ...newTicketForm,
-                          message: e.target.value,
-                        })
-                      }
-                      className={cn("p-3 text-sm rounded-xl outline-none resize-none transition-all", styles.input, theme.focusRing)}
-                      placeholder="Describe the issue..."
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    className={cn(
-                      "mt-2 py-3 px-4 rounded-xl font-bold text-white transition-all duration-200 active:scale-[0.98] shadow-lg cursor-pointer flex items-center justify-center gap-2",
-                      theme.bg,
-                    )}
-                  >
-                    <Plus className="w-4 h-4" /> Create Ticket
-                  </button>
-                </form>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* === GLOBAL HEADER === */}
-      <header
-        className={cn(
-          "h-[56px] sm:h-[60px] flex items-center justify-between px-3.5 sm:px-5 shrink-0 flex-none z-10 transition-colors duration-300 gap-2 rounded-t-[inherit]",
-          styles.header,
-        )}
-      >
-        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 overflow-hidden m-0 p-0">
-          <div
-            className={cn(
-              "w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 m-0",
-              isLiquidGlass ? liquidGlassStyles.iconBg : theme.iconBg,
-            )}
-          >
-            {layout === "table" ? (
-              <LayoutGrid className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            ) : (
-              <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            )}
-          </div>
-          <div className={cn(
-            "min-w-0 flex items-center gap-1.5 sm:gap-2 overflow-hidden m-0 p-0",
-            isLiquidGlass ? "text-white" : "text-foreground",
-          )}>
-            <span className="text-xs sm:text-sm font-bold sm:font-semibold truncate">
-              {data.header.title}
-            </span>
-            <span className={cn(
-              "hidden sm:inline-flex items-center font-medium border-l pl-2 text-xs truncate shrink-0",
-              isLiquidGlass
-                ? "text-white/70 border-white/20"
-                : "text-muted-foreground border-border",
-            )}>
-              {layout === "table" ? "System Overview" : data.header.subtitle}
-            </span>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={() => setIsCreatingTicket(true)}
-            className={cn(
-              "flex items-center gap-1 sm:gap-1.5 px-3 py-1.5 sm:px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-all active:scale-95 shadow-sm text-white cursor-pointer",
-              isLiquidGlass ? liquidGlassStyles.btn : theme.bg,
-            )}
-          >
-            <Plus className="w-3.5 h-3.5 shrink-0" />
-            <span className="whitespace-nowrap">New Ticket</span>
-          </button>
-        </div>
+        <TableAction ref={newTicketRef} primary icon={<PlusIcon className="size-4" />} onClick={() => setCreating(true)}>
+          New ticket
+        </TableAction>
       </header>
 
-      {/* === CONDITIONAL LAYOUT === */}
       {layout === "table" ? (
         /* ---------------------------------------------------------
-           TICKET SYSTEM TABLE LAYOUT
+           TABLE LAYOUT
            --------------------------------------------------------- */
-        <div
-          className={cn(
-            "flex flex-1 flex-col overflow-y-auto p-4 sm:p-6 lg:p-8 gap-6 m-0 rounded-b-[inherit] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]",
-            isGlassLike ? "bg-transparent" : "bg-muted",
-          )}
-        >
-          {/* Metrics Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div
-              className={cn(
-                "p-5 flex flex-col gap-2 transition-all",
-                styles.card,
-              )}
-            >
-              <div className={cn(
-                "flex items-center gap-2 text-sm font-semibold uppercase tracking-wider",
-                isLiquidGlass ? "text-white/80" : "text-muted-foreground"
-              )}>
-                <Inbox className="w-4 h-4" /> Total Tickets
-              </div>
-              <div className={cn(
-                "text-3xl font-bold",
-                isLiquidGlass ? "text-white" : "text-foreground"
-              )}>
-                {totalTickets}
-              </div>
-            </div>
-            <div
-              className={cn(
-                "p-5 flex flex-col gap-2 transition-all",
-                styles.card,
-              )}
-            >
-              <div className={cn(
-                "flex items-center gap-2 text-sm font-semibold uppercase tracking-wider",
-                isLiquidGlass ? "text-white/80" : "text-muted-foreground"
-              )}>
-                <Clock className="w-4 h-4" /> Open Tickets
-              </div>
-              <div className={cn("text-3xl font-bold", theme.text)}>
-                {openTickets}
-              </div>
-            </div>
-            <div
-              className={cn(
-                "p-5 flex flex-col gap-2 transition-all",
-                styles.card,
-              )}
-            >
-              <div className={cn(
-                "flex items-center gap-2 text-sm font-semibold uppercase tracking-wider",
-                isLiquidGlass ? "text-white/80" : "text-muted-foreground"
-              )}>
-                <AlertCircle className="w-4 h-4" /> High Priority
-              </div>
-              <div className={cn(
-                "text-3xl font-bold",
-                isLiquidGlass ? "text-rose-300" : "text-red-500 dark:text-red-400"
-              )}>
-                {highPriority}
-              </div>
-            </div>
+        <div className="flex min-h-0 flex-1 flex-col gap-3 px-3 pb-3 @3xl:px-4 @3xl:pb-4">
+          <div className="grid grid-cols-1 gap-2 @xl:grid-cols-3">
+            <Stat label="Total tickets" value={tickets.length} icon={InboxIcon} well={surface.well} />
+            <Stat label="Open" value={openCount} icon={ClockIcon} tone="accent" well={surface.well} />
+            <Stat label="High priority" value={urgentCount} icon={CircleAlertIcon} tone="danger" well={surface.well} />
           </div>
-
-          {/* Table Container */}
-          <div
-            className={cn(
-              "flex-1 overflow-hidden flex flex-col transition-all",
-              styles.card,
-            )}
-          >
-            <div className="overflow-x-auto min-w-full">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className={styles.tableHead}>
-                    <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider">
-                      Ticket ID
-                    </th>
-                    <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider">
-                      Subject & Requester
-                    </th>
-                    <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider">
-                      Priority
-                    </th>
-                    <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider">
-                      Status
-                    </th>
-                    <th className="px-6 py-4 text-xs font-semibold uppercase tracking-wider text-right">
-                      Last Updated
-                    </th>
-                  </tr>
-                </thead>
-                <tbody
-                  className={cn(
-                    "divide-y",
-                    isLiquidGlass
-                      ? "divide-white/10"
-                      : isGlassLike
-                        ? "divide-white/5"
-                        : "divide-border",
-                  )}
-                >
-                  {tickets.map((ticket) => (
-                    <tr
-                      key={ticket.id}
-                      onClick={() => setModalTicketId(ticket.id)}
-                      className={styles.tableRow}
+          <TableSearch value={query} onChange={setQuery} placeholder="Search tickets" className="sm:w-full @3xl:w-72" />
+          <div className="min-h-0 flex-1 [overflow-x:auto] [overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-left text-sm">
+              <thead>
+                <tr>
+                  {["Ticket", "Subject and requester", "Priority", "Status", "Updated"].map((label, i) => (
+                    <th
+                      key={label}
+                      scope="col"
+                      className={cn(TH, "px-4", surface.well, i === 4 && "text-right", i === 0 && "w-20")}
                     >
-                      <td
-                        className={cn(
-                          "px-6 py-4 text-sm font-semibold whitespace-nowrap",
-                          isLiquidGlass ? "text-white/80" : "text-muted-foreground",
-                        )}
-                      >
-                        {ticket.id}
-                      </td>
-                      <td className="px-6 py-4 min-w-[300px]">
-                        <div className="flex flex-col gap-1">
-                          <span className={cn(
-                            "text-sm font-semibold truncate",
-                            isLiquidGlass ? "text-white" : "text-foreground"
-                          )}>
-                            {ticket.title}
-                          </span>
-                          <div className="flex items-center gap-2 mt-1">
-                            <div
-                              className={`w-5 h-5 rounded-full flex items-center justify-center text-[8px] font-semibold text-white ${ticket.color}`}
-                            >
-                              {ticket.initials}
-                            </div>
-                            <span className={cn(
-                              "text-xs font-medium",
-                              isLiquidGlass ? "text-white/70" : "text-muted-foreground"
-                            )}>
-                              {ticket.author} ({ticket.company})
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody ref={tableRef}>
+                {tableRows.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-4 py-12 text-center text-sm text-muted-foreground">
+                      No tickets match
+                    </td>
+                  </tr>
+                )}
+                {tableRows.map((t) => {
+                  const status = t.properties.status ?? capitalise(t.status);
+                  return (
+                    <tr
+                      key={t.id}
+                      data-id={t.id}
+                      tabIndex={0}
+                      onClick={(event) => open(t.id, event.currentTarget)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter") open(t.id, event.currentTarget);
+                      }}
+                      className={cn("group cursor-pointer outline-none", FOCUS)}
+                    >
+                      <td className={cn(TD, surface.row, SOFT, "tabular-nums text-muted-foreground")}>{t.id}</td>
+                      <td className={cn(TD, surface.row, SOFT, "min-w-[14rem]")}>
+                        <span className="flex items-center gap-3">
+                          <Face name={t.author} color={t.color} text={t.initials} className="size-8" />
+                          <span className="flex min-w-0 flex-col">
+                            <span className="truncate font-medium">{t.title}</span>
+                            <span className="truncate text-xs text-muted-foreground">
+                              {t.author} · {t.company}
                             </span>
-                          </div>
-                        </div>
+                          </span>
+                        </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        {ticket.properties.priority === "High" ||
-                        ticket.properties.priority === "Urgent" ? (
-                          <span className={cn(
-                            "inline-flex px-2.5 py-1 rounded-md text-xs font-semibold",
-                            isLiquidGlass
-                              ? "bg-rose-500/20 text-rose-200 border border-rose-400/30"
-                              : "bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400"
-                          )}>
-                            {ticket.properties.priority}
-                          </span>
-                        ) : (
-                          <span className={cn(
-                            "inline-flex px-2.5 py-1 rounded-md text-xs font-semibold",
-                            isLiquidGlass
-                              ? "bg-white/15 text-white/90 border border-white/20"
-                              : "bg-muted text-muted-foreground"
-                          )}>
-                            {ticket.properties.priority}
-                          </span>
-                        )}
+                      <td className={cn(TD, surface.row, SOFT)}>
+                        <TableBadge tone={priorityTone(t.properties.priority)}>{t.properties.priority ?? "Normal"}</TableBadge>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        {ticket.status.toLowerCase() === "open" ? (
-                          <span
-                            className={cn(
-                              "inline-flex px-2.5 py-1 rounded-md text-xs font-semibold",
-                              isLiquidGlass
-                                ? liquidGlassStyles.badge
-                                : cn(theme.lightBg, theme.text),
-                            )}
-                          >
-                            Open
-                          </span>
-                        ) : (
-                          <span className={cn(
-                            "inline-flex px-2.5 py-1 rounded-md text-xs font-semibold",
-                            isLiquidGlass
-                              ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 backdrop-blur-md"
-                              : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                          )}>
-                            Resolved
-                          </span>
-                        )}
+                      <td className={cn(TD, surface.row, SOFT)}>
+                        <TableBadge tone={statusTone(status)}>{status}</TableBadge>
                       </td>
-                      <td className={cn(
-                        "px-6 py-4 whitespace-nowrap text-right text-xs font-semibold",
-                        isLiquidGlass ? "text-white/70" : "text-muted-foreground"
-                      )}>
-                        {ticket.time}
+                      <td className={cn(TD, surface.row, SOFT, "whitespace-nowrap text-right text-xs tabular-nums text-muted-foreground")}>
+                        {t.time}
                       </td>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
       ) : (
         /* ---------------------------------------------------------
-           3-PANE CHAT LAYOUT
+           CHAT LAYOUT: queue, conversation, details
            --------------------------------------------------------- */
-        <div
-          className={cn(
-            "flex flex-1 overflow-hidden min-h-0 m-0 p-0 rounded-b-[inherit]",
-            isGlassLike ? "bg-transparent" : "bg-muted",
-          )}
-        >
-          <aside
+        <div className="flex min-h-0 flex-1 gap-3 px-3 pb-3 @3xl:px-4 @3xl:pb-4">
+          <section
+            aria-label="Ticket queue"
             className={cn(
-              `w-full md:w-[320px] shrink-0 flex-none flex flex-col transition-all m-0 p-0 rounded-bl-[inherit] overflow-hidden ${selectedTicket ? "hidden md:flex" : "flex"}`,
-              styles.sidebar,
+              "min-h-0 min-w-0 flex-1 flex-col gap-3 @3xl:flex @3xl:w-[19rem] @3xl:flex-none @5xl:w-[20rem]",
+              reading ? "hidden" : "flex",
             )}
           >
-            <div
-              ref={filterBarRef}
-              className={cn(
-                "flex items-center shrink-0 flex-none m-0 p-0",
-                styles.filterBar,
-              )}
-            >
-              {data.filters.map((filter, idx) => {
-                const Icon = ICON_MAP[filter.icon] || List;
-                const isStatus = filter.id === "status";
-                const isSort = filter.id === "sort";
-                // Anything the component doesn't know how to drive keeps its
-                // original inert-label behaviour rather than opening an empty menu.
-                const options = isStatus
-                  ? statusOptions
-                  : isSort
-                    ? SORT_OPTIONS
-                    : null;
-                const selected = isStatus
-                  ? statusFilter
-                  : isSort
-                    ? sortOrder
-                    : filter.label;
-                const isOpen = openFilterId === filter.id;
-
-                return (
-                  <div
-                    key={filter.id}
-                    className={cn(
-                      "relative flex-1 m-0 p-0",
-                      idx !== 0 &&
-                        (isLiquidGlass
-                          ? "border-l border-white/15"
-                          : isGlassLike
-                            ? "border-l border-white/10"
-                            : "border-l border-border"),
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        options && setOpenFilterId(isOpen ? null : filter.id)
-                      }
-                      className={cn(
-                        "w-full flex items-center justify-center gap-2 py-3 text-xs font-semibold transition-colors m-0 cursor-pointer",
-                        isLiquidGlass
-                          ? "text-white/80 hover:text-white hover:bg-white/10"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                      )}
-                    >
-                      <Icon className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">
-                        {selected} {filter.count && `(${filter.count})`}
-                      </span>
-                      <ChevronDown
-                        className={cn(
-                          "w-3 h-3 opacity-50 shrink-0 transition-transform",
-                          isOpen && "rotate-180",
-                        )}
-                      />
-                    </button>
-
-                    {options && isOpen && (
-                      <div
-                        className={cn(
-                          "absolute left-1 right-1 top-full z-30 mt-1 p-1 rounded-xl border shadow-2xl flex flex-col gap-0.5 animate-in fade-in zoom-in-95 duration-150",
-                          isLiquidGlass
-                            ? "bg-black/60 text-white border-white/30 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.3)]"
-                            : isGlassLike
-                              ? "bg-white/80 dark:bg-zinc-900/90 text-foreground border-white/40 dark:border-white/20 backdrop-blur-2xl shadow-xl"
-                              : "bg-background border-border",
-                        )}
-                      >
-                        {options.map((opt) => {
-                          const active = opt === selected;
-                          return (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => {
-                                if (isStatus) setStatusFilter(opt);
-                                else setSortOrder(opt);
-                                setOpenFilterId(null);
-                              }}
-                              className={cn(
-                                "w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer",
-                                active
-                                  ? isLiquidGlass
-                                    ? "bg-white/25 text-white font-bold border border-white/30 shadow-xs"
-                                    : cn(theme.lightBg, theme.text, "font-semibold")
-                                  : isLiquidGlass
-                                    ? "text-white/70 hover:bg-white/10 hover:text-white"
-                                    : isGlassLike
-                                      ? "text-foreground hover:bg-black/10 dark:hover:bg-white/10"
-                                      : "text-muted-foreground hover:bg-muted",
-                              )}
-                            >
-                              {opt}
-                              {active && (
-                                <Check className="w-3.5 h-3.5 shrink-0" />
-                              )}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] m-0 p-0">
-              <div
-                className={cn(
-                  "divide-y m-0 p-0",
-                  isLiquidGlass
-                    ? "divide-white/10"
-                    : isGlassLike
-                      ? "divide-white/10"
-                      : "divide-border",
-                )}
+            <TableSearch value={query} onChange={setQuery} placeholder="Search tickets" className="sm:w-full" />
+            <div className="flex flex-wrap items-center gap-2">
+              <TableMenu
+                title="Status"
+                aria-label="Filter by status"
+                align="start"
+                icon={<FilterIcon name={iconOf("status")} />}
+                items={statusOptions.map((option) => ({
+                  label: option,
+                  checked: option.toLowerCase() === statusFilter.toLowerCase(),
+                  hint: option === "All" ? tickets.length : tickets.filter((t) => t.status.toLowerCase() === option.toLowerCase()).length,
+                  onSelect: () => setStatusFilter(option),
+                }))}
               >
-                {visibleTickets.length === 0 && (
-                  <div className={cn(
-                    "px-4 py-10 text-center text-xs font-medium",
-                    isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                  )}>
-                    No tickets match this filter.
-                  </div>
-                )}
-                {visibleTickets.map((ticket) => {
-                  const isActive = selectedTicketId === ticket.id;
-                  return (
-                    <div
-                      key={ticket.id}
-                      onClick={() => setSelectedTicketId(ticket.id)}
-                      className={cn(
-                        "flex items-start gap-3 p-4 cursor-pointer transition-all border-l-2 m-0",
-                        isActive
-                          ? isLiquidGlass
-                            ? liquidGlassStyles.activeItem
-                            : isGlassLike
-                              ? "bg-white/20 dark:bg-white/10 border-white/60 dark:border-white/40"
-                              : cn(theme.lightBg, theme.border)
-                          : isLiquidGlass
-                            ? "border-transparent text-white/90 hover:bg-white/10"
-                            : cn(
-                                "border-transparent hover:bg-muted",
-                                isGlassLike &&
-                                  "hover:bg-white/10 dark:hover:bg-white/5",
-                              ),
-                      )}
-                    >
-                      <BulletproofAvatar
-                        initials={ticket.initials}
-                        color={ticket.color}
-                        size={36}
-                      />
-                      <div className="flex-1 min-w-0 m-0 p-0">
-                        <div className="flex justify-between items-start mb-1 m-0 p-0">
-                          <div
-                            className={cn(
-                              "text-sm truncate pr-2 m-0 p-0",
-                              isActive
-                                ? isLiquidGlass
-                                  ? "font-bold text-white"
-                                  : cn("font-semibold", theme.text)
-                                : isLiquidGlass
-                                  ? "font-semibold text-white"
-                                  : "font-semibold text-foreground",
-                            )}
-                          >
-                            {ticket.title}
-                          </div>
-                        </div>
-                        <div className="flex justify-between items-center mt-1 m-0 p-0">
-                          <div className={cn(
-                            "text-xs font-medium truncate m-0 p-0",
-                            isLiquidGlass ? "text-white/70" : "text-muted-foreground"
-                          )}>
-                            {ticket.author} •{" "}
-                            <span className={isLiquidGlass ? "text-white/60 font-medium" : "text-muted-foreground font-medium"}>{ticket.id}</span>
-                          </div>
-                          <span className={cn(
-                            "text-[10px] font-medium shrink-0 ml-2 m-0 p-0",
-                            isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                          )}>
-                            {ticket.time}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+                {statusFilter}
+              </TableMenu>
+              <TableMenu
+                title="Sort by"
+                aria-label="Sort tickets"
+                align="start"
+                icon={<FilterIcon name={iconOf("sort")} />}
+                items={SORT_OPTIONS.map((option) => ({ label: option, checked: option === sortOrder, onSelect: () => setSortOrder(option) }))}
+              >
+                {sortOrder}
+              </TableMenu>
             </div>
-          </aside>
+            <div
+              ref={listRef}
+              {...containerProps}
+              role="listbox"
+              aria-label="Tickets"
+              className="relative -mx-1 flex min-h-0 flex-1 flex-col gap-1 px-1 pb-1 [overflow-x:hidden] [overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <span ref={hoverPill} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.04] opacity-0" />
+              <span ref={activePill} aria-hidden className={cn("pointer-events-none absolute left-0 top-0 rounded-[1.25rem] opacity-0", surface.well)} />
+              {visible.length === 0 && (
+                <div className="grid flex-1 place-items-center px-6 py-10 text-center">
+                  <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                    <InboxIcon className="size-6" animated={false} />
+                    <p className="text-sm font-medium text-foreground">No tickets match</p>
+                    <p className="text-xs">Try another filter or search.</p>
+                  </div>
+                </div>
+              )}
+              {visible.map((t) => (
+                <TicketRow key={t.id} ticket={t} active={t.id === selectedId} onSelect={() => open(t.id)} />
+              ))}
+            </div>
+          </section>
 
-          <div
-            className={cn(
-              `flex-1 flex overflow-hidden m-0 p-0 ${!selectedTicket ? "hidden md:flex" : "flex"}`,
-              styles.main,
-            )}
+          <section
+            aria-label="Conversation"
+            className={cn("min-h-0 min-w-0 flex-1 flex-col @3xl:flex", reading ? "flex" : "hidden")}
           >
-            {!selectedTicket ? (
-              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-in fade-in duration-500 m-0">
-                <div className={cn(
-                  "w-24 h-24 rounded-full flex items-center justify-center shadow-md mb-6 border m-0",
-                  isLiquidGlass
-                    ? "bg-white/15 border-white/25 text-white backdrop-blur-md"
-                    : "bg-card border-border",
-                )}>
-                  <LifeBuoy
-                    className={cn("w-10 h-10", theme.text)}
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <div className={cn(
-                  "text-2xl font-semibold mb-2 m-0 p-0",
-                  isLiquidGlass ? "text-white" : "text-foreground"
-                )}>
-                  {data.emptyState.greetingPrefix} {data.emptyState.userName}!
-                </div>
-                <div className={cn(
-                  "text-sm max-w-sm m-0 p-0",
-                  isLiquidGlass ? "text-white/70" : "text-muted-foreground"
-                )}>
-                  {data.emptyState.message}
+            {selected ? (
+              <Conversation
+                key={selected.id}
+                ticket={selected}
+                data={data}
+                well={surface.well}
+                onPatch={patchTicket}
+                onSend={sendReply}
+                onBack={() => setReading(false)}
+              />
+            ) : (
+              <div className="grid flex-1 place-items-center px-6 text-center">
+                <div className="flex max-w-xs flex-col items-center gap-3">
+                  <span className={cn("grid size-16 place-items-center rounded-full text-primary", surface.well)}>
+                    <LifeBuoyIcon className="size-7" />
+                  </span>
+                  <p className="text-lg font-semibold">
+                    {data.emptyState.greetingPrefix} {data.emptyState.userName}!
+                  </p>
+                  <p className="text-sm text-muted-foreground">{data.emptyState.message}</p>
+                  <p className="hidden text-xs text-muted-foreground @xl:block">
+                    <kbd className="font-sans">J</kbd> / <kbd className="font-sans">K</kbd> move between tickets
+                  </p>
                 </div>
               </div>
-            ) : (
-              <>
-                <div
-                  className={cn(
-                    "flex-1 flex flex-col min-w-0 animate-in fade-in slide-in-from-right-4 duration-300 m-0 p-0 rounded-b-[inherit] overflow-hidden",
-                    isGlassLike ? "bg-transparent" : "bg-background",
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "flex items-center justify-between p-4 shrink-0 flex-none m-0",
-                      styles.chatHeader,
-                    )}
-                  >
-                    <div className="flex items-center gap-3 min-w-0 m-0 p-0">
-                      <button
-                        className={cn(
-                          "md:hidden p-1.5 -ml-1.5 transition-colors shrink-0 flex-none cursor-pointer",
-                          isLiquidGlass ? "text-white/70 hover:text-white" : "text-muted-foreground hover:text-foreground"
-                        )}
-                        onClick={() => setSelectedTicketId(null)}
-                      >
-                        <ArrowLeft className="w-5 h-5" />
-                      </button>
-                      <BulletproofAvatar
-                        initials={selectedTicket.initials}
-                        color={selectedTicket.color}
-                        size={32}
-                      />
-                      <div className="min-w-0 flex-1 m-0 p-0">
-                        <div className={cn(
-                          "text-sm font-semibold truncate m-0 p-0",
-                          isLiquidGlass ? "text-white" : "text-foreground"
-                        )}>
-                          {selectedTicket.author}
-                        </div>
-                        <div className={cn(
-                          "text-xs font-medium truncate m-0 p-0",
-                          isLiquidGlass ? "text-white/70" : "text-muted-foreground"
-                        )}>
-                          {selectedTicket.company}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 shrink-0 flex-none ml-2 m-0 p-0">
-                      <button className={cn(
-                        "p-2 rounded-lg transition-colors cursor-pointer",
-                        isLiquidGlass ? "text-white/70 hover:text-white hover:bg-white/10" : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                      )}>
-                        <MoreVertical className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex-1 p-4 sm:p-6 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] m-0">
-                    <div className="flex flex-col gap-6 max-w-3xl mx-auto w-full m-0 p-0">
-                      {selectedTicket.chatHistory.map((msg) => {
-                        const isAgent = msg.type === "sent";
-                        return (
-                          <div
-                            key={msg.id}
-                            className={`flex gap-3 sm:gap-4 w-full m-0 p-0 ${isAgent ? "flex-row-reverse" : "flex-row"}`}
-                          >
-                            <div
-                              className={`shrink-0 flex-none m-0 p-0 ${!msg.showAvatar && "invisible"}`}
-                            >
-                              <BulletproofAvatar
-                                initials={msg.initials}
-                                color={
-                                  msg.color || "bg-zinc-600 dark:bg-zinc-700"
-                                }
-                                size={32}
-                              />
-                            </div>
-                            <div
-                              className={`flex flex-col gap-1 min-w-0 max-w-[85%] sm:max-w-[80%] m-0 p-0 ${isAgent ? "items-end" : "items-start"}`}
-                            >
-                              <div className="flex items-baseline gap-2 px-1 m-0 p-0">
-                                <span className={cn(
-                                  "text-[11px] font-semibold m-0 p-0",
-                                  isLiquidGlass ? "text-white/90" : "text-foreground/70"
-                                )}>
-                                  {msg.sender}
-                                </span>
-                                <span className={cn(
-                                  "text-[10px] font-medium m-0 p-0",
-                                  isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                                )}>
-                                  {msg.time}
-                                </span>
-                              </div>
-                              <div
-                                className={cn(
-                                  "px-4 sm:px-5 py-3 shadow-sm text-sm whitespace-pre-wrap break-words leading-relaxed m-0",
-                                  isAgent
-                                    ? isLiquidGlass
-                                      ? liquidGlassStyles.bubbleSent
-                                      : cn(
-                                          "rounded-2xl rounded-tl-sm border border-transparent",
-                                          theme.bg,
-                                        )
-                                    : isLiquidGlass
-                                      ? liquidGlassStyles.bubbleReceived
-                                      : cn(styles.chatBubbleReceived),
-                                )}
-                              >
-                                {msg.message}
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div
-                    className={cn(
-                      "p-4 shrink-0 flex-none z-10 m-0 rounded-b-[inherit]",
-                      styles.chatFooter,
-                    )}
-                  >
-                    {isLiquidGlass ? (
-                      <div className="max-w-3xl mx-auto rounded-xl flex flex-col overflow-hidden transition-all m-0 p-0 border border-white/20 bg-white/10 text-white">
-                        <div className="flex border-b border-white/15 bg-white/10 m-0 p-0">
-                          {data.replySection.tabs.map((tab) => (
-                            <button
-                              key={tab}
-                              onClick={() => setActiveReplyTab(tab)}
-                              className={cn(
-                                "px-5 py-2.5 text-[13px] font-semibold transition-colors m-0 cursor-pointer",
-                                activeReplyTab === tab
-                                  ? liquidGlassStyles.activeTab
-                                  : "text-white/60 hover:text-white border-b-2 border-transparent",
-                              )}
-                            >
-                              {tab}
-                            </button>
-                          ))}
-                        </div>
-                        <textarea
-                          value={replyText}
-                          onChange={(e) => setReplyText(e.target.value)}
-                          rows={3}
-                          placeholder={
-                            activeReplyTab === "Reply"
-                              ? data.replySection.placeholder
-                              : "Type an internal note..."
-                          }
-                          className={cn(
-                            "w-full p-4 text-sm resize-none outline-none bg-transparent text-white placeholder:text-white/50 m-0 focus:ring-0",
-                            activeReplyTab !== "Reply" && "bg-amber-500/10 text-amber-200",
-                          )}
-                        />
-                        <div className="flex items-center justify-between p-3 border-t border-white/15 bg-white/5 m-0">
-                          <div className="flex gap-1 m-0 p-0">
-                            <button className="p-2 rounded-md transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
-                              <Smile className="w-4 h-4" />
-                            </button>
-                            <button className="p-2 rounded-md transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
-                              <ImageIcon className="w-4 h-4" />
-                            </button>
-                            <button className="p-2 rounded-md transition-colors cursor-pointer text-white/70 hover:text-white hover:bg-white/10">
-                              <Paperclip className="w-4 h-4" />
-                            </button>
-                          </div>
-                          <button
-                            onClick={handleSendReply}
-                            disabled={!replyText.trim()}
-                            className={cn(
-                              "flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg transition-all active:scale-95 m-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-white",
-                              activeReplyTab === "Reply"
-                                ? liquidGlassStyles.btn
-                                : "bg-amber-500/30 hover:bg-amber-500/40 border border-amber-400/40 text-amber-100",
-                            )}
-                          >
-                            {activeReplyTab === "Reply"
-                              ? data.replySection.buttonText
-                              : "Add Note"}{" "}
-                            <Send className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div
-                        className={cn(
-                          "max-w-3xl mx-auto rounded-xl flex flex-col overflow-hidden shadow-sm transition-all m-0 p-0 border",
-                          variant === "glass"
-                            ? "bg-white/40 dark:bg-black/40 backdrop-blur-md border-white/20 dark:border-white/10"
-                            : "bg-card border-border",
-                        )}
-                      >
-                        <div className={cn("flex border-b m-0 p-0", variant === "glass" ? "border-white/10 dark:border-white/10 bg-white/20 dark:bg-black/20" : "border-border bg-muted/50")}>
-                          {data.replySection.tabs.map((tab) => (
-                            <button
-                              key={tab}
-                              onClick={() => setActiveReplyTab(tab)}
-                              className={cn(
-                                "px-5 py-2.5 text-[13px] font-semibold transition-colors m-0 cursor-pointer",
-                                activeReplyTab === tab
-                                  ? cn(variant === "glass" ? "bg-white/40 dark:bg-black/40" : "bg-card", theme.text, theme.activeBorder)
-                                  : "text-muted-foreground hover:text-foreground border-b-2 border-transparent",
-                              )}
-                            >
-                              {tab}
-                            </button>
-                          ))}
-                        </div>
-                        <textarea
-                          value={replyText}
-                          onChange={(e) => setReplyText(e.target.value)}
-                          rows={3}
-                          placeholder={activeReplyTab === "Reply" ? data.replySection.placeholder : "Type an internal note..."}
-                          className={cn("w-full p-4 text-sm resize-none outline-none bg-transparent text-foreground placeholder:text-muted-foreground m-0 focus:ring-0", activeReplyTab !== "Reply" && "bg-amber-50/30 dark:bg-amber-900/5")}
-                        />
-                        <div className={cn("flex items-center justify-between p-3 border-t m-0", "border-border")}>
-                          <div className="flex gap-1 m-0 p-0">
-                            <button className={cn("p-2 rounded-md transition-colors cursor-pointer", theme.focusRing, `hover:${theme.text}`, isGlassLike ? "hover:bg-white/10" : "hover:bg-muted")}>
-                              <Smile className="w-4 h-4" />
-                            </button>
-                            <button className={cn("p-2 rounded-md transition-colors cursor-pointer", theme.focusRing, `hover:${theme.text}`, isGlassLike ? "hover:bg-white/10" : "hover:bg-muted")}>
-                              <ImageIcon className="w-4 h-4" />
-                            </button>
-                            <button className={cn("p-2 rounded-md transition-colors cursor-pointer", theme.focusRing, `hover:${theme.text}`, isGlassLike ? "hover:bg-white/10" : "hover:bg-muted")}>
-                              <Paperclip className="w-4 h-4" />
-                            </button>
-                          </div>
-                          <button
-                            onClick={handleSendReply}
-                            disabled={!replyText.trim()}
-                            className={cn(
-                              "flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg transition-all active:scale-95 m-0 cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed text-white",
-                              activeReplyTab === "Reply" ? theme.bg : "bg-amber-500 hover:bg-amber-600 shadow-amber-500/20 text-white",
-                            )}
-                          >
-                            {activeReplyTab === "Reply" ? data.replySection.buttonText : "Add Note"} <Send className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div
-                  className={cn(
-                    "hidden xl:flex w-[280px] shrink-0 flex-none flex-col h-full m-0 p-0 rounded-br-[inherit] overflow-hidden",
-                    styles.detailsPane,
-                  )}
-                >
-                  <div className={cn(
-                    "flex px-2 pt-2 border-b shrink-0 flex-none m-0 p-0",
-                    isLiquidGlass ? "border-white/15" : "border-border"
-                  )}>
-                    {data.detailsSection.tabs.map((tab) => (
-                      <button
-                        key={tab}
-                        onClick={() => setActiveDetailsTab(tab)}
-                        className={cn(
-                          "px-4 py-3 text-[12px] font-semibold transition-colors m-0 cursor-pointer",
-                          activeDetailsTab === tab
-                            ? isLiquidGlass
-                              ? liquidGlassStyles.activeTab
-                              : cn(theme.text, "border-b-2 font-semibold", theme.activeBorder)
-                            : isLiquidGlass
-                              ? "text-white/60 hover:text-white border-b-2 border-transparent"
-                              : "text-muted-foreground hover:text-foreground border-b-2 border-transparent",
-                        )}
-                      >
-                        {tab}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="flex-1 overflow-y-auto p-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] flex flex-col gap-4 m-0">
-                    {activeDetailsTab.toLowerCase() === "company" ? (
-                      <>
-                        {/* Company Info Card */}
-                        <div className={cn("m-0 p-0", styles.card)}>
-                          <div
-                            className={cn(
-                              "px-4 py-3 text-[11px] font-semibold uppercase tracking-wider flex justify-between items-center m-0",
-                              styles.cardHeader,
-                              isLiquidGlass ? "text-white/80" : "text-muted-foreground",
-                            )}
-                          >
-                            Company Info{" "}
-                            <User className="w-3.5 h-3.5 text-muted-foreground" />
-                          </div>
-                          <div className="p-4 flex flex-col gap-3 m-0">
-                            {[
-                              { label: "Company", val: selectedTicket.company },
-                              { label: "Domain", val: `${selectedTicket.company.toLowerCase().replace(/\s+/g, "")}.com` },
-                              { label: "Account Tier", val: "Enterprise Plan" },
-                              { label: "Total Tickets", val: `${tickets.filter((t) => t.company === selectedTicket.company).length} Active` },
-                            ].map((field) => (
-                              <div key={field.label} className="m-0 p-0">
-                                <div className={cn(
-                                  "text-[10px] font-semibold uppercase tracking-wider mb-0.5 m-0 p-0",
-                                  isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                                )}>
-                                  {field.label}
-                                </div>
-                                <div className={cn(
-                                  "text-xs font-semibold truncate m-0 p-0",
-                                  isLiquidGlass ? "text-white" : "text-foreground"
-                                )}>
-                                  {field.val}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Team Assignment Card */}
-                        <div className={cn("m-0 p-0", styles.card)}>
-                          <div
-                            className={cn(
-                              "px-4 py-3 text-[11px] font-semibold uppercase tracking-wider flex justify-between items-center m-0",
-                              styles.cardHeader,
-                              isLiquidGlass ? "text-white/80" : "text-muted-foreground",
-                            )}
-                          >
-                            Team Assignment{" "}
-                            <List className="w-3.5 h-3.5 text-muted-foreground" />
-                          </div>
-                          <div className="p-4 flex flex-col gap-3 m-0">
-                            {[
-                              { label: "Department", val: selectedTicket.properties.group || "Support" },
-                              { label: "Assigned Lead", val: selectedTicket.properties.assignedTo || "Unassigned" },
-                              { label: "Priority Level", val: selectedTicket.properties.priority || "Medium" },
-                              { label: "Ticket Category", val: selectedTicket.properties.type || "Question" },
-                            ].map((field) => (
-                              <div key={field.label} className="m-0 p-0">
-                                <div className={cn(
-                                  "text-[10px] font-semibold uppercase tracking-wider mb-0.5 m-0 p-0",
-                                  isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                                )}>
-                                  {field.label}
-                                </div>
-                                <div className={cn(
-                                  "text-xs font-semibold truncate m-0 p-0",
-                                  isLiquidGlass ? "text-white" : "text-foreground"
-                                )}>
-                                  {field.val}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        {/* Contact Info Card */}
-                        <div className={cn("m-0 p-0", styles.card)}>
-                          <div
-                            className={cn(
-                              "px-4 py-3 text-[11px] font-semibold uppercase tracking-wider flex justify-between items-center m-0",
-                              styles.cardHeader,
-                              isLiquidGlass ? "text-white/80" : "text-muted-foreground",
-                            )}
-                          >
-                            Contact Info{" "}
-                            <User className="w-3.5 h-3.5 text-muted-foreground" />
-                          </div>
-                          <div className="p-4 flex flex-col gap-3 m-0">
-                            {[
-                              { label: "Name", val: selectedTicket.contact.name },
-                              { label: "Email", val: selectedTicket.contact.email },
-                              { label: "Phone", val: selectedTicket.contact.phone },
-                              {
-                                label: "Identifier",
-                                val: selectedTicket.contact.identifier,
-                              },
-                            ].map((field) => (
-                              <div key={field.label} className="m-0 p-0">
-                                <div className={cn(
-                                  "text-[10px] font-semibold uppercase tracking-wider mb-0.5 m-0 p-0",
-                                  isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                                )}>
-                                  {field.label}
-                                </div>
-                                <div className={cn(
-                                  "text-xs font-semibold truncate m-0 p-0",
-                                  isLiquidGlass ? "text-white" : "text-foreground"
-                                )}>
-                                  {field.val}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-
-
-                        {/* Ticket Details Info Card */}
-                        <div className={cn("m-0 p-0", styles.card)}>
-                          <div
-                            className={cn(
-                              "px-4 py-3 text-[11px] font-semibold uppercase tracking-wider flex justify-between items-center m-0",
-                              styles.cardHeader,
-                              isLiquidGlass ? "text-white/80" : "text-muted-foreground",
-                            )}
-                          >
-                            Ticket Details{" "}
-                            <List className="w-3.5 h-3.5 text-muted-foreground" />
-                          </div>
-                          <div className="p-4 flex flex-col gap-3 m-0">
-                            {[
-                              { label: "Status", val: selectedTicket.status.toUpperCase() },
-                              { label: "Group", val: selectedTicket.properties.group || "Support" },
-                              { label: "Assigned Agent", val: selectedTicket.properties.assignedTo || "Unassigned" },
-                              { label: "Priority", val: selectedTicket.properties.priority || "Medium" },
-                            ].map((field) => (
-                              <div key={field.label} className="m-0 p-0">
-                                <div className={cn(
-                                  "text-[10px] font-semibold uppercase tracking-wider mb-0.5 m-0 p-0",
-                                  isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                                )}>
-                                  {field.label}
-                                </div>
-                                <div className={cn(
-                                  "text-xs font-semibold truncate m-0 p-0",
-                                  isLiquidGlass ? "text-white" : "text-foreground"
-                                )}>
-                                  {field.val}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Quick Activity Summary Card (2 lines) */}
-                        <div className={cn("m-0 p-0", styles.card)}>
-                          <div
-                            className={cn(
-                              "px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider flex justify-between items-center m-0",
-                              styles.cardHeader,
-                              isLiquidGlass ? "text-white/80" : "text-muted-foreground",
-                            )}
-                          >
-                            Activity{" "}
-                            <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                          </div>
-                          <div className="p-3.5 flex flex-col gap-2.5 m-0">
-                            {[
-                              { label: "Created", val: selectedTicket.time || "2 days ago" },
-                              { label: "Last Response", val: "5 minutes ago" },
-                            ].map((field) => (
-                              <div key={field.label} className="m-0 p-0">
-                                <div className={cn(
-                                  "text-[10px] font-semibold uppercase tracking-wider mb-0.5 m-0 p-0",
-                                  isLiquidGlass ? "text-white/60" : "text-muted-foreground"
-                                )}>
-                                  {field.label}
-                                </div>
-                                <div className={cn(
-                                  "text-xs font-semibold truncate m-0 p-0",
-                                  isLiquidGlass ? "text-white" : "text-foreground"
-                                )}>
-                                  {field.val}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </>
             )}
-          </div>
+          </section>
+
+          {selected && (
+            <aside
+              aria-label="Details"
+              className="hidden min-h-0 w-[17rem] shrink-0 flex-col [overflow-x:hidden] [overflow-y:auto] [scrollbar-width:none] @5xl:flex [&::-webkit-scrollbar]:hidden"
+            >
+              <Details key={selected.id} ticket={selected} tickets={tickets} tabs={data.detailsSection.tabs} well={surface.well} />
+            </aside>
+          )}
         </div>
       )}
+
+      {/* ---- table layout: the conversation opens as a dialog, growing out of its row ---- */}
+      <Dialog open={modalTicket !== null} onOpenChange={(next) => !next && closeModal()} triggerRef={rowRef}>
+        <DialogContent size="lg" style={accent} className={cn("h-[40rem]", surface.dialog)} dropClassName={surface.dialog}>
+          {modalTicket && (
+            <>
+              <DialogHeader>
+                <DialogTitle className="max-w-full truncate">{modalTicket.title}</DialogTitle>
+                <DialogDescription>
+                  {modalTicket.id} · {modalTicket.author}, {modalTicket.company}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="@container flex min-h-0 flex-1 flex-col px-6 pb-6">
+                <Conversation
+                  key={modalTicket.id}
+                  bare
+                  ticket={modalTicket}
+                  data={data}
+                  well={surface.well}
+                  onPatch={patchTicket}
+                  onSend={sendReply}
+                />
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* ---- new ticket ---- */}
+      <Dialog open={creating} onOpenChange={(next) => !next && closeForm()} triggerRef={newTicketRef}>
+        <DialogContent size="md" style={accent} className={surface.dialog} dropClassName={surface.dialog}>
+          <DialogHeader>
+            <DialogTitle>New ticket</DialogTitle>
+            <DialogDescription>Log a request for a customer. It opens in the queue straight away.</DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            <form id="new-support-ticket" onSubmit={createTicket} className="flex flex-col gap-4 pb-2">
+              {(
+                [
+                  ["Subject", "title", "Cannot access my account"],
+                  ["Customer name", "author", "Jordan Lee"],
+                ] as const
+              ).map(([label, key, hint]) => (
+                <label key={key} className="flex flex-col gap-1.5 text-xs font-medium text-muted-foreground">
+                  {label}
+                  <input
+                    required
+                    value={form[key]}
+                    onChange={(event) => setForm({ ...form, [key]: event.target.value })}
+                    placeholder={hint}
+                    className={cn(
+                      "rounded-2xl px-3.5 py-2.5 text-sm font-normal text-foreground outline-none transition-shadow duration-500 placeholder:text-muted-foreground focus:ring-2 focus:ring-ring/30",
+                      surface.well,
+                    )}
+                  />
+                </label>
+              ))}
+              <div className="flex flex-col gap-1.5 text-xs font-medium text-muted-foreground">
+                Priority
+                <TablePillTrack
+                  kind="tabs"
+                  label="Priority"
+                  value={form.priority}
+                  onChange={(priority) => setForm({ ...form, priority })}
+                  items={PRIORITY_LEVELS.map((p) => ({ value: p, label: p }))}
+                />
+              </div>
+              <label className="flex flex-col gap-1.5 text-xs font-medium text-muted-foreground">
+                First message
+                <textarea
+                  rows={3}
+                  value={form.message}
+                  onChange={(event) => setForm({ ...form, message: event.target.value })}
+                  placeholder="Describe the issue"
+                  className={cn(
+                    "resize-none rounded-2xl px-3.5 py-2.5 text-sm font-normal text-foreground outline-none transition-shadow duration-500 placeholder:text-muted-foreground focus:ring-2 focus:ring-ring/30",
+                    surface.well,
+                  )}
+                />
+              </label>
+            </form>
+          </DialogBody>
+          <DialogFooter>
+            <DialogClose variant="soft">Cancel</DialogClose>
+            <DialogClose
+              variant="primary"
+              onClick={(event) => {
+                // Stay open until the form is valid: requestSubmit runs the browser's checks and then createTicket.
+                event.preventDefault();
+                (document.getElementById("new-support-ticket") as HTMLFormElement | null)?.requestSubmit();
+              }}
+            >
+              Create ticket
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 
-  if (isLiquidGlass) {
-    const liquidBg =
-      bgImage ||
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg";
-
-    return (
-      <div
-        className={cn(
-          "relative w-full min-h-[720px] flex items-center justify-center overflow-hidden rounded-3xl p-2 sm:p-6 md:p-8 isolate [contain:paint] [transform:translateZ(0)]",
-          className,
-        )}
-        style={customStyle}
-      >
-        <LiquidGlassSvgFilter id="glass-blur-support" bgImage={liquidBg} />
-
-        {/* Full-bleed background image covering the entire container */}
-        <img
-          src={liquidBg}
-          alt="Liquid glass backdrop"
-          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
-        />
-
-        {/* Floating Liquid Glass Card */}
-        <LiquidGlassWrapper
-          radius={formattedRadius ?? "var(--radius-2xl, 1rem)"}
-          bgImage={liquidBg}
-          filterId="glass-blur-support"
-          contrastOverlayClassName="bg-black/30 dark:bg-black/45"
-          className={cn(
-            "relative z-10 w-full h-[700px] text-white transition-all duration-300 overflow-hidden flex flex-col",
-            typeof rounded === "string" && !formatRadius(rounded) ? rounded : "rounded-2xl",
-            "shadow-[0_25px_60px_rgba(0,0,0,0.5)] [--foreground:#ffffff] [--muted-foreground:rgba(255,255,255,0.75)] [--color-foreground:#ffffff] [--color-muted-foreground:rgba(255,255,255,0.75)] [--border:rgba(255,255,255,0.2)] [--background:rgba(255,255,255,0.12)] [--card:rgba(255,255,255,0.12)]",
-          )}
-          style={dynamicRadiusStyle}
-        >
-          {dashboardCard}
-        </LiquidGlassWrapper>
-      </div>
-    );
-  }
-
   if (variant === "glass") {
-    const glassBg =
-      bgImage ||
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg";
-
     return (
       <div
-        className="relative w-full min-h-[720px] flex items-center justify-center overflow-hidden rounded-3xl p-2 sm:p-6 md:p-8"
+        className="relative isolate flex min-h-[720px] w-full items-center justify-center overflow-hidden rounded-3xl p-2 sm:p-6 md:p-8"
         style={customStyle}
       >
-        {/* Full-bleed glass backdrop */}
         <img
-          src={glassBg}
-          alt="Glass landscape backdrop"
-          className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
+          src={bgImage || GLASS_BACKDROP}
+          alt=""
+          className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover"
+          draggable={false}
         />
-        <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px] pointer-events-none" />
-
-        {/* Floating Glass Card */}
-        <div className="relative z-10 w-full h-[700px] bg-background/65 backdrop-blur-xl rounded-2xl shadow-2xl border border-foreground/10 overflow-hidden flex flex-col transition-colors duration-300">
-          {dashboardCard}
-        </div>
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-black/35" />
+        {card}
       </div>
     );
   }
 
-  return dashboardCard;
+  return card;
 }

@@ -298,7 +298,7 @@ All 4 options as live previews: https://avaraui.com/view/product-details
 
 - Pair with [Cart](https://avaraui.com/docs/nextjs/cart) so the add-to-cart button leads somewhere.
 - Add the [Review Section](https://avaraui.com/docs/nextjs/reviews) underneath for social proof.
-- Use [Navbar](https://avaraui.com/docs/nextjs/navbar) with its `ecommerce-mega-nav` design above it for a full store.
+- Use [Navbar](https://avaraui.com/docs/nextjs/navbar) above it for a full store.
 
 ## Which product layout should I pick?
 

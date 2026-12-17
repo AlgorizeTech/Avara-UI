@@ -734,7 +734,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Navbar",
         slug: "navbar",
-        keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "navigation", "top bar"],
+        keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "store", "cart", "search", "pill navbar", "floating navbar", "saas", "dropdown", "navigation", "top bar"],
       },
       {
         label: "Platform Grid",
@@ -750,20 +750,29 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Profile Page",
         slug: "profile-page",
-        keywords: ["profile", "user profile", "member", "team", "bento", "glass", "glassmorphism"],
+        badge: "Updated",
+        updatedOn: "2026-12-17",
+        keywords: ["profile", "user profile", "profile page", "member", "team", "creator", "portfolio", "cover", "banner", "avatar", "follow", "tabs", "split", "sidebar", "identity", "developer", "maintainer"],
       },
       { label: "Orbital Timeline", slug: "radial-orbital-timeline", badge: "New", addedOn: "2026-12-08" },
       {
         label: "Review Section",
         slug: "reviews",
-        keywords: ["reviews", "testimonials", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
+        badge: "Updated",
+        updatedOn: "2026-12-17",
+        keywords: ["reviews", "testimonials", "inset", "spotlight", "bento", "wall of love", "editorial quote", "arc carousel", "staggered marquee", "portrait testimonial", "rating summary", "social posts", "review filter", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
       },
       {
         label: "Sidebar Section",
         slug: "sidebar",
         keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher"],
       },
-      { label: "Support Dashboard", slug: "support-dashboard" },
+      {
+        label: "Support Dashboard",
+        slug: "support-dashboard",
+        badge: "Updated",
+        keywords: ["support dashboard", "support desk", "helpdesk", "help desk", "ticket", "tickets", "inbox", "sla", "zendesk", "intercom", "customer support", "ai reply", "macros"],
+      },
       {
         label: "Newsletter",
         slug: "newsletter",
@@ -772,8 +781,12 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Top Destinations",
         slug: "top-destinations",
+        badge: "Updated",
+        updatedOn: "2026-12-17",
         keywords: [
           "top destinations",
+          "destination bento",
+          "destination showcase",
           "destinations",
           "travel",
           "marquee",
@@ -788,7 +801,8 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Waitlist",
         slug: "waitlist",
-        keywords: ["waitlist", "early access", "coming soon", "launch", "countdown", "signup", "email", "pre-launch", "queue"],
+        keywords: ["waitlist", "waitlist pass", "referral", "invite", "rewards", "early access", "coming soon", "launch", "countdown", "signup", "email", "pre-launch", "queue"],
+        badge: "Updated",
       },
     ],
   },

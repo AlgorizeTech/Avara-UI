@@ -1476,7 +1476,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."
+      "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onItemClick`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."
     },
     {
       "name": "card",
@@ -2271,7 +2271,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts."
+      "docs": "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onItemClick`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts."
     },
     {
       "name": "command-palette-linear",
@@ -2296,7 +2296,7 @@
           "target": "components/custom/blocks/CommandPaletteLinearBlock.tsx"
         }
       ],
-      "docs": "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts."
+      "docs": "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onItemClick?, disabled? }[] }[]), `placeholder` and `onItemClick`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts."
     },
     {
       "name": "command-palette-nested",
@@ -2326,7 +2326,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts."
+      "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onItemClick`. Installs ui-command-palette-parts."
     },
     {
       "name": "component-wall",
@@ -2439,7 +2439,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ConversationTimeline (plus the TimelineCheckpoint type). `checkpoints` is `{ id, label, sublabel?, role? }[]`, `activeId` marks the selected row with `accent` and `onSelect` receives a clicked id. `side` puts labels left or right; `rowHeight` / `collapsedRowHeight` set the expanded and resting row sizes, `visibleCount` caps rows before scrolling and `labelWidth` fixes the label column. Hover or focus expands it; touch devices stay expanded; respects prefers-reduced-motion."
+      "docs": "Named export: ConversationTimeline (plus the TimelineCheckpoint type). `checkpoints` is `{ id, label, sublabel?, role? }[]`, `activeId` marks the selected row with `accent` and `onItemClick` receives a clicked id. `side` puts labels left or right; `rowHeight` / `collapsedRowHeight` set the expanded and resting row sizes, `visibleCount` caps rows before scrolling and `labelWidth` fixes the label column. Hover or focus expands it; touch devices stay expanded; respects prefers-reduced-motion."
     },
     {
       "name": "copy-button",
@@ -2704,7 +2704,7 @@
           "target": "components/custom/blocks/CoverageMapBlock.tsx"
         }
       ],
-      "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`."
+      "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`."
     },
     {
       "name": "cta-section",
@@ -2964,7 +2964,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: DataTable, createDataTableColumns, dataTableFeatures, plus TableAction, TableBadge, TableMenu, TablePerson, downloadCsv and the types DataTableProps, DataTableColumn, DataTableFilter, DataTableQuery, DataTableColumnMeta. Needs `@tanstack/react-table` v9 (installed with the item). Build columns with `createDataTableColumns<Row>()` (the v9 column helper bound to this table's features): `.accessor`, `.display`, `.columns([...])`. A column's `meta` takes { align, label, className }; use `filterFn: \"oneOf\"` on a column that a `filters` entry targets, and `enableHiding: false` or `enableSorting: false` on utility columns. Props: `data`, `columns`, `getRowId` (defaults to `id`), `title`, `description`, `actions`, `searchable`, `filters` ([{ column, title?, options? }], counts come from the rows), `columnToggle`, `exportable` and `exportFileName`, `selectable` with `selectionActions(rows, clear, ids)` and `onSelectionChange(ids)`, `renderExpanded(row)` (adds an expand chevron), `pageSize`, `pageSizeOptions`, `empty`. Server mode: pass `query` ({ pageIndex, pageSize, sorting, search, filters }), `onQueryChange`, `rowCount` and one page of `data`; add `loading` for placeholders and `onExportAll` to fetch every row for the CSV. Keep `columns` and `data` stable references. Shared parts install alongside as ui-table-parts. For simple lists with tabs and no TanStack, use `table`."
+      "docs": "Named exports: DataTable, createDataTableColumns, dataTableFeatures, plus TableAction, TableBadge, TableMenu, TablePerson, downloadCsv and the types DataTableProps, DataTableColumn, DataTableFilter, DataTableQuery, DataTableColumnMeta. Needs `@tanstack/react-table` v9 (installed with the item). Build columns with `createDataTableColumns<Row>()` (the v9 column helper bound to this table's features): `.accessor`, `.display`, `.columns([...])`. A column's `meta` takes { align, label, className }; use `filterFn: \"oneOf\"` on a column that a `filters` entry targets, and `enableHiding: false` or `enableSorting: false` on utility columns. Props: `data`, `columns`, `getRowId` (defaults to `id`), `title`, `description`, `actions`, `searchable`, `filters` ([{ column, title?, options? }], counts come from the rows), `columnToggle`, `exportable` and `exportFileName`, `selectable` with `selectionActions(rows, clear, ids)` and `onItemClickionChange(ids)`, `renderExpanded(row)` (adds an expand chevron), `pageSize`, `pageSizeOptions`, `empty`. Server mode: pass `query` ({ pageIndex, pageSize, sorting, search, filters }), `onQueryChange`, `rowCount` and one page of `data`; add `loading` for placeholders and `onExportAll` to fetch every row for the CSV. Keep `columns` and `data` stable references. Shared parts install alongside as ui-table-parts. For simple lists with tabs and no TanStack, use `table`."
     },
     {
       "name": "date-picker",
@@ -3166,6 +3166,35 @@
         }
       ],
       "docs": "Named export: DesignsToolkitGrid (plus the brand logos and item sets such as DribbbleLogo and CREATIVE_TOOLKIT_ITEMS). `items` are ToolkitItem[] ({ number, title, description, icon, accentColor, pinColor, onClick }, from ui-pin-board); `showDashedLine`, `showGrid` and `showLines` toggle the decoration; `animated`, `autoStartOnView` and `animationDuration` control the card emergence."
+    },
+    {
+      "name": "destination-bento",
+      "type": "registry:component",
+      "title": "Destination Bento",
+      "author": "AlgorizeTech",
+      "description": "A bento grid of destination photos with frosted-glass info panels (name, location, price per person), a sliding category filter, a save heart on every card and a primary-colour stat banner with an Explore button.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DestinationBentoBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DestinationBentoBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: DestinationBento (also default), DEFAULT_DESTINATION_BENTO_ITEMS and the DestinationBentoItem and DestinationBentoProps types. Props: items (id, title, location, image, category, price, priceNote, rating, duration, href), eyebrow, title, subtitle, showFilters, allLabel, defaultCategory, defaultSaved (ids), statValue, statLabel, actionLabel, actionHref, onAction, onItemClick, onSaveChange, linkComponent, imageComponent. The grid shows the first four items of the chosen category. CSS only for motion; no animation library."
     },
     {
       "name": "dialog",
@@ -3954,7 +3983,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary."
+      "docs": "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onItemClick }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary."
     },
     {
       "name": "flow-gallery",
@@ -6108,7 +6137,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onSelect` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens."
+      "docs": "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onItemClick` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens."
     },
     {
       "name": "metrics-overview-chart",
@@ -6245,16 +6274,17 @@
       "type": "registry:component",
       "title": "Navbar",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This item holds 7 of them as looks of one component (default, centered, minimal, glass, floating, spotlight, ecommerce-mega-nav). Skip the question if the user already named one. A responsive marketing navbar with logo, links, mobile menu and GSAP entrance animation. Use it as the top bar of a landing page.",
+      "description": "A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
       "categories": [
         "navigation",
-        "marketing"
+        "commerce"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/drawer.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6264,12 +6294,155 @@
           "target": "components/custom/blocks/NavbarBlock.tsx"
         },
         {
+          "path": "src/components/custom/blocks/navbar-data.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-data.ts"
+        },
+        {
           "path": "src/components/custom/blocks/navbar-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/navbar-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: NavbarBlock, getThemeStyles (from navbar-theme.ts, which installs alongside). Variants: default | floating | centered | minimal | glass | spotlight | ecommerce-mega-nav. Links render through `linkComponent` (a plain `a` by default; pass next/link in Next.js). The mobile menu toggles are the `button` item, which installs alongside. For app chrome with dropdown panels, use `navigation-menu`."
+      "docs": "Named exports: NavbarBlock and the types NavbarProps, NavbarCategory, NavbarProduct, NavbarLinkGroup, NavbarPromo, NavbarLink, NavbarSearchItem, NavbarCartItem. Sample data (DEFAULT_CATEGORIES, DEFAULT_CART and more) lives in navbar-data.ts, which installs alongside: replace it or pass `categories`, `links`, `searchItems`, `cartItems`. Prices are numbers formatted with `currency`. The live cart is kept inside; `onCartChange` reports it. `color` themes the accent, `logo` replaces `logoText`, `announcement={null}` removes the strip. Links render through `linkComponent` (a plain `a` by default; pass next/link in Next.js) and images through `imageComponent`. Search is the dialog item, the cart is the popover item and the mobile menu is the drawer item; all install alongside. For app chrome use `navigation-menu`."
+    },
+    {
+      "name": "navbar-mega",
+      "type": "registry:component",
+      "title": "Navbar Mega",
+      "author": "AlgorizeTech",
+      "description": "A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+      "categories": [
+        "navigation",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/navbar-nav-data.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-navbar-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavbarMegaBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavbarMegaBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/navbar-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: NavbarMegaBlock (also default) and the type NavbarMegaProps. Props: items (NavItem: label, href for a link or items for a dropdown, optional featured card; each NavLeaf has title, description, href, icon, badge), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns open on hover, click, Enter or ArrowDown and close on Escape. Below md everything moves into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside."
+    },
+    {
+      "name": "navbar-nav-data",
+      "type": "registry:component",
+      "title": "Navbar Nav Data",
+      "author": "AlgorizeTech",
+      "description": "The sample menu behind the Pill, Mega and Simple navbars: a Product, Solutions and Resources menu with icons, plus five pill links. Installs with them; replace it with your own.",
+      "categories": [
+        "navigation",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-navbar-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/navbar-nav-data.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-nav-data.tsx"
+        }
+      ],
+      "docs": "Not used on its own. Named exports: DEFAULT_NAV_ITEMS (NavItem[], with dropdown rows, icons, badges and a featured card) and DEFAULT_PILL_LINKS ({ label, href }[]). Edit the data, or pass your own `items` or `links` to the navbars."
+    },
+    {
+      "name": "navbar-pill",
+      "type": "registry:component",
+      "title": "Navbar Pill",
+      "author": "AlgorizeTech",
+      "description": "A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
+      "categories": [
+        "navigation",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/navbar-nav-data.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-navbar-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavbarPillBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavbarPillBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/navbar-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: NavbarPillBlock (also default) and the types NavbarPillProps, NavbarPillLink. Props: links ({ label, href }, about six at most), activeHref or defaultActiveHref with onActiveChange, cta, signIn, color, logoText or logo, sticky, linkComponent. The active link gets aria-current=page. Below md the links move into the mobile menu (the drawer item, installed with ui-navbar-kit). Sample links live in navbar-nav-data.tsx, which installs alongside."
+    },
+    {
+      "name": "navbar-simple",
+      "type": "registry:component",
+      "title": "Navbar Simple",
+      "author": "AlgorizeTech",
+      "description": "A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+      "categories": [
+        "navigation",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/navbar-nav-data.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-navbar-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavbarSimpleBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavbarSimpleBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/navbar-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: NavbarSimpleBlock (also default) and the types NavbarSimpleProps, NavbarSimpleVariant. Props: items (NavItem), layout ('left' | 'center'), variant ('default' | 'glass'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside."
     },
     {
       "name": "navigation-menu",
@@ -6371,7 +6544,7 @@
       "type": "registry:component",
       "title": "Newsletter",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 newsletter variants: https://avaraui.com/view/newsletter. This item holds 3 of them as looks of one component (portraits, spotlight, issues). Skip the question if the user already named one. A sign-up section in three layouts: readers' faces drifting around a centred form, a panel with a pointer glow and a ticker of who just joined, or the form beside a fanned stack of recent issues. The form becomes a thank-you when your promise resolves.",
+      "description": "Ask the user to pick one of 4 newsletter variants: https://avaraui.com/view/newsletter. This item holds 3 of them as looks of one component (portraits, spotlight, issues). Skip the question if the user already named one. A sign-up section in three layouts: readers' faces drifting around a centred form, a panel with a pointer glow and a ticker of who just joined, or the form beside a fanned stack of recent issues. The form becomes a thank-you when your promise resolves.",
       "categories": [
         "marketing",
         "forms"
@@ -6407,11 +6580,38 @@
       "docs": "Named export: Newsletter, with parts Heading, Intro, Form, Proof, Ticker and Issues. Composed from the input, button, marquee and tilted-card items, which install alongside it. `variant` is portraits | spotlight | issues, each styled for light and dark mode; `portraits` takes up to four faces; `Form` takes `onSubscribe(email)` (a promise holds the busy state), `action`, `successTitle`/`successText`; `accent` pins the glow and button colour; `reveal` is in-view or immediate."
     },
     {
+      "name": "newsletter-crowd",
+      "type": "registry:component",
+      "title": "Newsletter Crowd",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 newsletter variants: https://avaraui.com/view/newsletter. This is the Crowd. Skip the question if the user already named one. A sign-up on a soft panel: a group photograph rising out of the top edge, a headline over its fade, a pill form with the button inside, a privacy line and a slow row of company logos. The form becomes a thank-you when your promise resolves.",
+      "categories": [
+        "marketing",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/marquee.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NewsletterCrowdBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NewsletterCrowdBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: NewsletterCrowd (also default) and NewsletterCrowdProps. Composed from the marquee and ui-hero-reveal items, which install alongside it. Pass `image` (a studio group photo on a white or light ground: it is multiplied into the panel, and inverted in dark mode), `imageAlt`, `title`, `description`, `placeholder`, `action`, `note`, `logos` ({ name, mark? }[]) and `onSubscribe(email)` (a promise holds the busy state; resolve for the thank-you, throw an Error to show its message). `successTitle`/`successText` set the thank-you. Plain CSS, no animation library; reduced motion shows the finished state."
+    },
+    {
       "name": "newsletter-motion",
       "type": "registry:component",
       "title": "Newsletter (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 newsletter variants: https://avaraui.com/view/newsletter. This item holds 3 of them as looks of one component (portraits, spotlight, issues). Skip the question if the user already named one. A sign-up section in three layouts: readers' faces drifting around a centred form, a panel with a pointer glow and a ticker of who just joined, or the form beside a fanned stack of recent issues. The form becomes a thank-you when your promise resolves.",
+      "description": "Ask the user to pick one of 4 newsletter variants: https://avaraui.com/view/newsletter. This item holds 3 of them as looks of one component (portraits, spotlight, issues). Skip the question if the user already named one. A sign-up section in three layouts: readers' faces drifting around a centred form, a panel with a pointer glow and a ticker of who just joined, or the form beside a fanned stack of recent issues. The form becomes a thank-you when your promise resolves.",
       "categories": [
         "marketing",
         "forms"
@@ -7097,6 +7297,116 @@
       "docs": "Named export: PlatformGrid, with parts Tile, Feature, Mock and Pill. Composed from the tilted-card item, which installs alongside it. Cells pack densely (grid-auto-flow: dense) so features stay square at 8, 6, 4, 3 or 2 columns; `reveal` is in-view or immediate; `fadeEdges` masks the outer columns; `accent` pins the hover/spotlight colour, otherwise it follows --primary. Tiles with `href` are links (`linkComponent` for a router Link)."
     },
     {
+      "name": "platform-grid-compose",
+      "type": "registry:component",
+      "title": "Platform Grid Compose",
+      "author": "AlgorizeTech",
+      "description": "Two rounded cards side by side: an AI writing assistant with a suggested headline, an approval row and an insert action, and a live-preview card with a view counter, a stack of members and a comment thread floating over it. Use it to show an assistant plus review workflow.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-platform-grid-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PlatformGridComposeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PlatformGridComposeBlock.tsx"
+        }
+      ],
+      "docs": "Named export: PlatformGridCompose. A sibling of platform-grid. The suggest button cycles three headlines, the view counter ticks up with flipping digits, and the icons draw themselves on a loop. Text is written inline in the component. Light and dark follow the nearest `.dark`; reduced motion shows the end state."
+    },
+    {
+      "name": "platform-grid-growth",
+      "type": "registry:component",
+      "title": "Platform Grid Growth",
+      "author": "AlgorizeTech",
+      "description": "A three-column bento: an illustrated intro card with a call to action, a tall centre card with a portrait, a floating bar chart and rating chips, and a stack of a happy-teams counter with a like button and a shared-workspace row. Use it to open a product page with proof points.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-platform-grid-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PlatformGridGrowthBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PlatformGridGrowthBlock.tsx"
+        }
+      ],
+      "docs": "Named export: PlatformGridGrowth. A sibling of platform-grid. The counter flips its digits when you press the heart and every few seconds, the chart bars highlight on hover and the intro illustration floats. Composed from the avatar-stack item, which installs alongside it. Text is written inline in the component. Light and dark follow the nearest `.dark`; reduced motion shows the end state."
+    },
+    {
+      "name": "platform-grid-plans",
+      "type": "registry:component",
+      "title": "Platform Grid Plans",
+      "author": "AlgorizeTech",
+      "description": "An asymmetric four-card bento in two columns: flexible workspaces as a list of rows, targeted reach as five icon tiles, live analytics with a collage of mini cards, and team delivery with a cycling option picker and a form popover. Use it as the 'what you get' section of a product site.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-platform-grid-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PlatformGridPlansBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PlatformGridPlansBlock.tsx"
+        }
+      ],
+      "docs": "Named export: PlatformGridPlans. A sibling of platform-grid. The option picker steps through its choices on a timer, chart bars highlight on hover and the icons replay on a loop. Text is written inline in the component. Light and dark follow the nearest `.dark`; cards fade in as they scroll into view and reduced motion shows the end state."
+    },
+    {
+      "name": "platform-grid-segments",
+      "type": "registry:component",
+      "title": "Platform Grid Segments",
+      "author": "AlgorizeTech",
+      "description": "A bento of four cards on one soft tray: a live account figure with a device split and a dot map of active countries, a shared-workspace card with stacked faces, and a rollout form with removable segment tags and a reach meter you can click. Use it to show how a product targets and rolls out to audiences.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-platform-grid-kit.json",
+        "utils",
+        "https://avaraui.com/r/world-map.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PlatformGridSegmentsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PlatformGridSegmentsBlock.tsx"
+        }
+      ],
+      "docs": "Named export: PlatformGridSegments. A sibling of platform-grid: same idea (what the platform does), a different layout. The figure counts up on first view, the dot map is the library's data-maps item and loads after mount, tags can be added and removed, and the reach meter loops until you click a step. Text is written inline in the component; edit it there. Light and dark follow the nearest `.dark`; cards enter with a short stagger and reduced motion shows the end state."
+    },
+    {
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
@@ -7606,15 +7916,14 @@
       "type": "registry:component",
       "title": "Profile Page",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 profile page variants: https://avaraui.com/view/profile-page. This item holds 3 of them as looks of one component (glass, solid, liquid-glass). Skip the question if the user already named one. A person's profile as a glass bento page: an aurora backdrop, frosted panels, and a 24-hour dial that shows their working window live. Use it for team directories, member pages and public profiles.",
+      "description": "Ask the user to pick one of 2 profile page variants: https://avaraui.com/view/profile-page. This is the Cover and tabs. Skip the question if the user already named one. A profile page with a soft cover banner, an overlapping avatar, a follow button and Overview, Work and Activity tabs on one sliding pill. Use it for member, creator and portfolio pages.",
       "categories": [
         "layout",
         "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/glass-panel.json",
-        "https://avaraui.com/r/social-links.json",
+        "https://avaraui.com/r/profile-page-parts.json",
         "utils",
         "https://avaraui.com/r/verify-badge.json"
       ],
@@ -7625,17 +7934,72 @@
           "target": "components/custom/blocks/ProfilePageBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/glass-panel-context.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/glass-panel-context.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/profile-page-hooks.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/profile-page-hooks.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ProfilePage, WorkdayDial (GlassPanel is re-exported from the glass-panel item, which installs alongside; useSurface comes from its glass-panel-context.ts). useLocalTime is exported from profile-page-hooks.ts, which installs alongside. `ProfilePage` is the glass backdrop and 12-column grid; place `GlassPanel`s inside with `shape` and column spans. `WorkdayDial` takes `timeZone`, `start`, `end`, `place`, `name`."
+      "docs": "Named exports: ProfilePage, DEFAULT_PROFILE and the ProfileData type. `profile` takes name, handle, role, company, bio, about, avatar (photo URL, initials fallback), cover (image URL, a theme gradient without it), verified, status, location, website, joined, stats ({ value, label }[]), skills (string[]), links, projects (title, summary, status, hue, icon, href) and activity (text, when, icon). With no `profile` it shows a finished sample. Also takes defaultTab (overview | work | activity), onFollowChange, onMessage, onShare and className. profile-page-parts.tsx installs alongside and exports the building blocks (ProfileAvatar, ProfileCover, ProfileActions, ProfileStats, ProfileMeta, ProfileStatus, ProfileTabs). Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers; CSS and Web Animations only."
+    },
+    {
+      "name": "profile-page-parts",
+      "type": "registry:component",
+      "title": "Profile Page Parts",
+      "author": "AlgorizeTech",
+      "description": "The building blocks the profile pages share: avatar, cover, follow actions, stats, meta row, status chip and the Overview, Work and Activity tabs. Install it to rebuild a profile page your own way.",
+      "categories": [
+        "layout",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/tabs.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/profile-page-parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/profile-page-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: ProfileData (and ProfileStat, ProfileLink, ProfileProject, ProfileActivityItem), DEFAULT_PROFILE, ProfileAvatar, ProfileCover, ProfileStatus, ProfileMeta, ProfileStats, ProfileActions, ProfileTabs, and the WELL and TRAY class strings. It installs automatically with profile-page and profile-page-split."
+    },
+    {
+      "name": "profile-page-split",
+      "type": "registry:component",
+      "title": "Profile Page Split",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 profile page variants: https://avaraui.com/view/profile-page. This is the Identity column and tabs. Skip the question if the user already named one. A profile page with a sticky identity column beside Overview, Work and Activity tabs on one sliding pill. Use it for developer, maintainer and team-member pages.",
+      "categories": [
+        "layout",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/profile-page-parts.json",
+        "utils",
+        "https://avaraui.com/r/verify-badge.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProfilePageSplitBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProfilePageSplitBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: ProfilePageSplit and its props type. Takes the same `profile` (ProfileData), defaultTab, onFollowChange, onMessage, onShare and className as profile-page, and shows a finished sample with no `profile`. The identity column sticks on screens from 1024 px up and stacks above the tabs below that. profile-page-parts.tsx installs alongside. Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers."
     },
     {
       "name": "progress",
@@ -7718,7 +8082,7 @@
           "target": "components/custom/blocks/PropertyMapBlock.tsx"
         }
       ],
-      "docs": "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`. Saving a listing is local state; wire it up through `onSelect` if you need to persist."
+      "docs": "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. Saving a listing is local state; wire it up through `onItemClick` if you need to persist."
     },
     {
       "name": "qr-code-generator",
@@ -8126,11 +8490,226 @@
       "docs": "Named exports: ReviewsBlock (default), ReviewsMarquee, ReviewsStacked, ReviewsLogoCarousel, ReviewsLoom, ReviewsSwitcher and the ReviewItem, ReviewsVariant and ReviewsProps types. `variant` is up-down-vertical-marquee (default) | stacked-carousel | logo-carousel | testimonial-loom | interactive-testimonial-switcher | testimonial-switcher; both switcher values render ReviewsSwitcher. Import the per-layout files in new code."
     },
     {
+      "name": "reviews-arc",
+      "type": "registry:component",
+      "title": "Reviews Arc",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Tilted arc cards. Skip the question if the user already named one. Three cards on a tilted arc: the middle one leads and arrows or a tap on a neighbour slide the next in. Use it for consumer and service brands.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsArcBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsArcBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsArc and the ReviewsArcProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `title` and `subtitle` and `className`. Arrows, a tap on a side card, or Enter on it move the arc; on small screens long quotes fold behind See more. Taken from a template on this site, rebuilt on theme tokens. No animation library."
+    },
+    {
+      "name": "reviews-atelier",
+      "type": "registry:component",
+      "title": "Reviews Atelier",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Atelier quote. Skip the question if the user already named one. A small square portrait with a pill arrow, a large quote that arrives line by line and a quiet proof row with a face stack. Use it for a minimal studio page.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsAtelierBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsAtelierBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsAtelier and the ReviewsAtelierProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `proof` (the line next to the face stack) and `className`. Pill arrows step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library."
+    },
+    {
+      "name": "reviews-bento",
+      "type": "registry:component",
+      "title": "Reviews Bento",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Bento wall. Skip the question if the user already named one. A bento wall of mixed tiles: a large featured quote, the average rating with faces, a result stat and short quotes. Use it for a landing page proof section.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsBentoBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsBentoBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsBento and the ReviewsBentoProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `totalReviews` (the count shown on the rating tile when it is larger than reviews.length) and `className`. The first review fills the featured tile, the first other review with a `metric` fills the stat tile, and the next four fill the quote tiles. No animation library."
+    },
+    {
+      "name": "reviews-chamfer",
+      "type": "registry:component",
+      "title": "Reviews Chamfer",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Chamfered portrait. Skip the question if the user already named one. A portrait cut with a chamfered corner, a large quote, pagination dots and two headline numbers worked out from the reviews. Use it for a fashion or product brand.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsChamferBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsChamferBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsChamfer and the ReviewsChamferProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), no other props and `className`. A next button and dots step through the list; the average rating and review count are computed from `reviews`. Taken from a template on this site, rebuilt on theme tokens. No animation library."
+    },
+    {
+      "name": "reviews-counter",
+      "type": "registry:component",
+      "title": "Reviews Counter",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Counter quote. Skip the question if the user already named one. A three-line quote with a 01/05 counter, a stack of grayscale faces that name themselves on hover and a tall portrait. Use it for a refined agency or studio page.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsCounterBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsCounterBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsCounter and the ReviewsCounterProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `title` and `caption` and `className`. Prev and next buttons step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library."
+    },
+    {
+      "name": "reviews-editorial",
+      "type": "registry:component",
+      "title": "Reviews Editorial",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Editorial quote. Skip the question if the user already named one. A square portrait that slides in beside a large quote whose lines arrive out of order, with a preview of the next story. Use it for a few long, editorial quotes.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsEditorialBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsEditorialBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsEditorial and the ReviewsEditorialProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `label` (the small text under the portrait) and `className`. Prev and next buttons, dots and a next-story preview step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library."
+    },
+    {
+      "name": "reviews-inset",
+      "type": "registry:component",
+      "title": "Reviews Inset",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Inset review rows. Skip the question if the user already named one. Full review cards, one per customer, drifting upward like a marquee (hover to pause), each with the review in a soft well and a result chip. Use it for many reviews beside a heading and an average rating.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsInsetBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsInsetBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsInset and the ReviewsInsetProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content, title?, metric?, verified? }[]; sample reviews when omitted), `title`, `subtitle`, `speed` (pixels per second, default 28) and `className`. Every card is fully shown; the list drifts upward in a CSS loop and pauses on hover or focus. Under reduced motion it stops and scrolls by hand. Built on the Accordion inset look, with the animated icons, no animation library."
+    },
+    {
       "name": "reviews-logo-carousel",
       "type": "registry:component",
       "title": "Reviews Logo Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive brand logo carousel. Skip the question if the user already named one. A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Interactive brand logo carousel. Skip the question if the user already named one. A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
       "categories": [
         "marketing",
         "data-display"
@@ -8157,7 +8736,7 @@
       "type": "registry:component",
       "title": "Reviews Loom",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Testimonial loom (envelope carousel). Skip the question if the user already named one. A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Testimonial loom (envelope carousel). Skip the question if the user already named one. A 3D envelope that opens, slides a ruled testimonial letter out and settles it on the front with a postmark. Use it for a few personal testimonials.",
       "categories": [
         "marketing",
         "data-display"
@@ -8183,7 +8762,7 @@
       "type": "registry:component",
       "title": "Reviews Marquee",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Up-down vertical marquee. Skip the question if the user already named one. Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Up-down vertical marquee. Skip the question if the user already named one. Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
       "categories": [
         "marketing",
         "data-display"
@@ -8203,11 +8782,42 @@
       "docs": "Named exports: ReviewsMarquee and the ReviewsMarqueeProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content }[]; sample reviews when omitted), `title`, `subtitle`, `marqueeSpeed` (seconds per loop, default 100) and `className`. Columns pause on hover. No animation library."
     },
     {
+      "name": "reviews-spotlight",
+      "type": "registry:component",
+      "title": "Reviews Spotlight",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Spotlight quote. Skip the question if the user already named one. One large quote at a time with the result the customer got beside it, and a rail of faces whose active pill fills as the timer runs. Use it for a few strong results-led quotes.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsSpotlightBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsSpotlightBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsSpotlight and the ReviewsSpotlightProps and ReviewItem types. Pass `reviews` (each can add `metric` { value, label }), `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 7000) and `className`. Autoplay pauses on hover and focus and is off under reduced motion; the rail is a tablist with arrow-key support. Quotes stack in one grid cell so the height never jumps. No animation library."
+    },
+    {
       "name": "reviews-stacked",
       "type": "registry:component",
       "title": "Reviews Stacked",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the 3D stacked cards carousel. Skip the question if the user already named one. Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the 3D stacked cards carousel. Skip the question if the user already named one. Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
       "categories": [
         "marketing",
         "data-display"
@@ -8236,11 +8846,68 @@
       "docs": "Named exports: ReviewsStacked and the ReviewsStackedProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 4000) and `className`. Motion is a spring-driven CSS transform; no animation library."
     },
     {
+      "name": "reviews-stagger",
+      "type": "registry:component",
+      "title": "Reviews Stagger",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Staggered card loop. Skip the question if the user already named one. Soft cards in a slow right-to-left loop with every other card dropped lower. Pauses on hover. Use it as a quiet row of proof under a headline.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsStaggerBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsStaggerBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsStagger and the ReviewsStaggerProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `title` and `duration` (seconds per loop, default 40) and `className`. A CSS loop; it pauses on hover or focus and scrolls by hand under reduced motion. Taken from a template on this site, rebuilt on theme tokens. No animation library."
+    },
+    {
+      "name": "reviews-summary",
+      "type": "registry:component",
+      "title": "Reviews Summary",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Rating summary. Skip the question if the user already named one. A product-page review block: the average, a bar per star level that filters the list, a sliding sort control and review rows with a helpful vote. Use it where buyers decide.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pill-tabs.json",
+        "https://avaraui.com/r/ui-review-item.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsSummaryBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsSummaryBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsSummary and the ReviewsSummaryProps and ReviewItem types. Pass `reviews` (each can add `title`, `date` as YYYY-MM-DD, `verified` and `helpful`), `title`, `listHeight` (default 28rem, the review list scrolls inside it) and `className`. The bars count whole-star ratings from `reviews` and filter on press; sort is Newest, Most helpful or Highest; a helpful vote is local state, wire it to your API if you store votes. Composed from the pill-tabs item. No animation library."
+    },
+    {
       "name": "reviews-switcher",
       "type": "registry:component",
       "title": "Reviews Switcher",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive Testimonial Switcher. Skip the question if the user already named one. A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Interactive Testimonial Switcher. Skip the question if the user already named one. A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
       "categories": [
         "marketing",
         "data-display"
@@ -8260,6 +8927,36 @@
         }
       ],
       "docs": "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library."
+    },
+    {
+      "name": "reviews-wall",
+      "type": "registry:component",
+      "title": "Reviews Wall",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Wall of posts. Skip the question if the user already named one. A masonry wall of posts and reviews from X, LinkedIn and the web, with linked cards and a show more button. Use it for a wall of love.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsWallBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsWallBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: ReviewsWall, DEFAULT_POSTS and the ReviewsWallProps, ReviewPost and ReviewPostSource types. Posts take { id, name, message, source? (x | linkedin | web), handle?, avatar?, rating?, url?, profile? }; only id, name and message are required and a card drops the row it has no data for. `highlight` bolds a word wherever a message mentions it, `initialCount` (default 6) sets how many show before Show more. With `url` the whole card opens the post; URLs in a message become links, and @mentions on X posts link to x.com. Composed from the shared review-parts item. No animation library."
     },
     {
       "name": "ribbon-drift",
@@ -9421,24 +10118,23 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onSelect`. The locate button asks the browser for position and falls back to `center`."
+      "docs": "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. The locate button asks the browser for position and falls back to `center`."
     },
     {
       "name": "support-dashboard",
       "type": "registry:component",
       "title": "Support Dashboard",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 support dashboard variants: https://avaraui.com/view/support-dashboard. This item holds 4 of them as looks of one component (ticket-workspace, table-view, glass, liquid-glass). Skip the question if the user already named one. A full help-desk dashboard with tickets, SLA tracking, contact details and chat or table layouts. Use it as the agent-facing side of a support product.",
+      "description": "Ask the user to pick one of 4 support dashboard variants: https://avaraui.com/view/support-dashboard. This item holds 3 of them as looks of one component (ticket-workspace, table-view, glass). Skip the question if the user already named one. A help-desk dashboard with a three-pane ticket workspace or a table view over the same tickets, in default, minimal and glass styles. Use it as the agent-facing side of a support product.",
       "categories": [
         "communication",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/select.json",
-        "https://avaraui.com/r/ui-liquid-glass.json",
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
       "files": [
@@ -9446,9 +10142,45 @@
           "path": "src/components/custom/blocks/Support-dashboard.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/Support-dashboard.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: SupportDashboard, plus Ticket, TicketContact, TicketSLA, TicketMessage and SupportData types. `layout` switches between chat and table views over the same ticket data. Depends on `select`. The most feature-complete block in the registry — expect to replace its demo data wholesale."
+      "docs": "Named exports: SupportDashboard, plus Ticket, TicketContact, TicketSLA, TicketMessage and SupportData types. `layout` switches between chat and table views over the same ticket data, `variant` is default, minimal or glass, and `color` sets the accent. Replies and notes, status, assignee and priority edits, and new tickets all work in the component; replace the demo data wholesale. Uses theme tokens and no animation library. Shared parts install alongside as ui-table-parts."
+    },
+    {
+      "name": "support-desk",
+      "type": "registry:component",
+      "title": "Support Desk",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 support dashboard variants: https://avaraui.com/view/support-dashboard. This is the Support desk. Skip the question if the user already named one. A modern support inbox: a prioritised ticket queue with SLA timers, a conversation with reply and internal-note modes, AI summary and suggested reply, macros, and a customer panel. Use it as the agent-facing side of a SaaS helpdesk.",
+      "categories": [
+        "communication",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-table-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SupportDeskBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SupportDeskBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SupportDesk (also the default), plus DeskTicket, DeskMessage, DeskCustomer, DeskAgent, DeskMacro, DeskStatus, DeskPriority, DeskChannel and SupportDeskProps types. Pass `initialTickets` (read once) and `user`; `agents` fills the Assign menu and `macros` the composer's Macros menu (`{{name}}` becomes the customer's first name). A ticket's `dueIn` is minutes to its SLA target (negative is overdue), `aiSummary` and `aiReply` come from your own AI. The New ticket button opens a dialog (customer, email, subject, channel, priority, message), adds the ticket to the open queue, ordered by its priority, with a response timer and shows an Undo bar; `onCreate` gets the ticket. `onChange` gets the full list after every change and `onSend` the message a reply or note produced. The first reply claims an unassigned ticket and a reply to a solved one reopens it. J and K move, E solves, Ctrl Enter sends. Layout follows its own container width (one pane, then queue plus thread from 48rem, then the customer panel from 64rem). Uses theme tokens and no animation library. Shared parts install alongside as ui-table-parts."
     },
     {
       "name": "support-hero",
@@ -9510,7 +10242,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Table, TablePerson, TableBadge, TableAction, TableMenu, downloadCsv and the types TableProps, TableColumn, TableTab, TableMenuItem. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className?, label?, exportValue?, hideable? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } - counts follow the search), `searchable`, `pageSize` (0 turns paging off), `exportable` and `exportFileName` (an Export menu: all rows, the rows left after search and tabs, or the selection), `columnToggle` (a Columns menu), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange` (the actions float up in a popup at the bottom), `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Shared parts install alongside as ui-table-parts. For TanStack-powered filters, server-side paging and expandable rows, use `data-table`."
+      "docs": "Named exports: Table, TablePerson, TableBadge, TableAction, TableMenu, downloadCsv and the types TableProps, TableColumn, TableTab, TableMenuItem. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className?, label?, exportValue?, hideable? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } - counts follow the search), `searchable`, `pageSize` (0 turns paging off), `exportable` and `exportFileName` (an Export menu: all rows, the rows left after search and tabs, or the selection), `columnToggle` (a Columns menu), `selectable` with `selectionActions(selected, clear)` and `onItemClickionChange` (the actions float up in a popup at the bottom), `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Shared parts install alongside as ui-table-parts. For TanStack-powered filters, server-side paging and expandable rows, use `data-table`."
     },
     {
       "name": "table-of-contents",
@@ -9539,7 +10271,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onSelectHeading`."
+      "docs": "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onItemClickHeading`."
     },
     {
       "name": "tabs",
@@ -11281,6 +12013,36 @@
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
     },
     {
+      "name": "ui-navbar-kit",
+      "type": "registry:ui",
+      "title": "UI Navbar Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared parts of the Pill, Mega and Simple navbars: the NavItem types, class tokens, a scroll hook, the logo slot and the phone menu. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "navigation",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/drawer.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/navbar-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/navbar-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/navbar-theme.ts",
+          "type": "registry:ui",
+          "target": "components/custom/blocks/navbar-theme.ts"
+        }
+      ],
+      "docs": "Not used on its own. Named exports: NavMobileMenu, NavLogo, useScrolled, the NavItem, NavLeaf and NavAction types, and the NAV_* class tokens. NavMobileMenu renders a menu button that opens the drawer item, with dropdown items as an accordion."
+    },
+    {
       "name": "ui-pill-tabs",
       "type": "registry:ui",
       "title": "UI Pill Tabs",
@@ -11335,6 +12097,30 @@
       "docs": "Named exports: ToolkitItem, FooterNote, SOFT, NO_MOTION, reveal, pinDrop, usePostMount."
     },
     {
+      "name": "ui-platform-grid-kit",
+      "type": "registry:ui",
+      "title": "UI Platform Grid Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared parts of the Platform Grid showcase items: a dependency-free entrance layer, the dark-mode flag, the flipping and counting numbers, and the looping icons.",
+      "categories": [
+        "marketing",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/platform-grid-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/platform-grid-kit.tsx"
+        }
+      ],
+      "docs": "Not used on its own: the platform-grid-segments, -compose, -growth and -plans items import it. Named exports include m (div, span, p, h3, button, img, svg, path, circle with initial, animate, whileInView and transition props), useReducedMotion, useIsDark, AnimatedCounter, FlipCounter, LoopingAnimatedIcon, RadarIconBadge, AnimatedEyeIcon and AnimatedTransactionalIcon."
+    },
+    {
       "name": "ui-pricing-parts",
       "type": "registry:ui",
       "title": "UI Pricing Parts",
@@ -11387,11 +12173,10 @@
         "marketing",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-review-parts.json",
         "utils"
       ],
       "files": [
@@ -11399,9 +12184,43 @@
           "path": "src/components/custom/ui/review-item.tsx",
           "type": "registry:ui",
           "target": "components/custom/ui/review-item.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/overlay.ts"
         }
       ],
       "docs": "Named exports: ReviewItem, DEFAULT_REVIEWS, ReviewCard and ReviewsHeading. Not used on its own: the reviews-* items import it."
+    },
+    {
+      "name": "ui-review-parts",
+      "type": "registry:ui",
+      "title": "UI Review Parts",
+      "author": "AlgorizeTech",
+      "description": "The surfaces, Face, Stars, blur-in Reveal and heading shared by the newer reviews items.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/review-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/review-parts.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named exports: REVIEW_TRAY, REVIEW_SURFACE, Face, Stars, Reveal, ReviewsIntro and initialsOf. Not used on its own: the reviews-* items import it."
     },
     {
       "name": "ui-review-swap",
@@ -11572,7 +12391,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onSelect, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula."
+      "docs": "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onItemClick, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula."
     },
     {
       "name": "ui-toast-stack",
@@ -11782,7 +12601,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons."
+      "docs": "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onItemClick. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons."
     },
     {
       "name": "veloce-hero",
@@ -12258,6 +13077,63 @@
         }
       ],
       "docs": "Motion build of `waitlist-button` — same props, markup and install path; install one or the other. Named exports: WaitlistButton and the WaitlistButtonProps and WaitlistResult types. `action(email)` submits and may return `{ position }`, which the odometer rolls in; `label`, `submitLabel`, `placeholder`, `successLabel`, `successMessage` and `errorMessage` set the copy. A rejected action shows `errorMessage`. Installs ui-action-button-kit."
+    },
+    {
+      "name": "waitlist-eclipse",
+      "type": "registry:component",
+      "title": "Waitlist Eclipse",
+      "author": "AlgorizeTech",
+      "description": "A full-bleed coming-soon scene: a dark stage with silk ridges and drifting stars, a pill badge, a gradient headline, a frosted glass sign-up panel and round social links. Use it as the whole page of a launch teaser.",
+      "categories": [
+        "marketing",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/input.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WaitlistEclipseBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WaitlistEclipseBlock.tsx"
+        }
+      ],
+      "docs": "Named export: WaitlistEclipse, with the WaitlistSocial type and the InstagramIcon, DiscordIcon, TikTokIcon and FigmaIcon marks. Composed from the input item. The scene is always dark and drawn with fixed colours. `badge`, `title`, `heading` and `description` are the copy; `onJoin(email)` may resolve a number shown as the place in line, or throw an Error whose message shows under the field; `socials` is `{ label, href, icon }[]`; `successTitle`/`successText` set the thank-you; `reveal` is in-view or immediate."
+    },
+    {
+      "name": "waitlist-pass",
+      "type": "registry:component",
+      "title": "Waitlist Pass",
+      "author": "AlgorizeTech",
+      "description": "A referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, their invite link and share buttons once they join. Use it when each friend invited should move people up.",
+      "categories": [
+        "marketing",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/copy-button.json",
+        "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WaitlistPassBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WaitlistPassBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/progress-hooks.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/progress-hooks.ts"
+        }
+      ],
+      "docs": "Named export: WaitlistPass, with the WaitlistTier and WaitlistMember types. Composed from the input, button, avatar-stack and copy-button items, which install alongside it. `tiers` are the rewards (`title`, `description`, `referrals`); `onJoin(email)` resolves `{ position, referrals, shareUrl }` or throws an Error whose message shows under the field; `onRefresh(member)` powers Check my spot and returns the same shape. `avatars` and `proof` add the faces line, `placesPerReferral` the line under the number, `shareText` the message in the Post, WhatsApp and Email links; `accent` pins the colour; `reveal` is in-view or immediate."
     },
     {
       "name": "wallet",

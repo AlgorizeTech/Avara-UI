@@ -1521,3 +1521,33 @@ export const HandshakeIcon = defineIcon("Handshake", "pulse", [
   ["path", {"d":"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"}],
   ["path", {"d":"M3 4h8"}],
 ]);
+
+export const CoinsIcon = defineIcon("Coins", "pop", [
+  ["path", {"d":"M13.744 17.736a6 6 0 1 1-7.48-7.48"}],
+  ["path", {"d":"M15 6h1v4"}],
+  ["path", {"d":"m6.134 14.768.866-.5 2 3.464"}],
+  ["circle", {"cx":"16","cy":"8","r":"6"}],
+]);
+
+export const CopyCheckIcon = defineIcon("CopyCheck", "pop", [
+  ["path", {"d":"m12 15 2 2 4-4"}],
+  ["rect", {"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],
+  ["path", {"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}],
+]);
+
+export const RadarIcon = defineIcon("Radar", "spinSlow", [
+  ["path", {"d":"M19.07 4.93A10 10 0 0 0 6.99 3.34"}],
+  ["path", {"d":"M4 6h.01"}],
+  ["path", {"d":"M2.29 9.62A10 10 0 1 0 21.31 8.35"}],
+  ["path", {"d":"M16.24 7.76A6 6 0 1 0 8.23 16.67"}],
+  ["path", {"d":"M12 18h.01"}],
+  ["path", {"d":"M17.99 11.66A6 6 0 0 1 15.77 16.67"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+  ["path", {"d":"m13.41 10.59 5.66-5.66"}],
+]);
+
+export const TargetIcon = defineIcon("Target", "pulse", [
+  ["circle", {"cx":"12","cy":"12","r":"10"}],
+  ["circle", {"cx":"12","cy":"12","r":"6"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+]);
