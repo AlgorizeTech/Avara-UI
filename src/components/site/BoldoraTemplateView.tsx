@@ -57,28 +57,28 @@ const SERVICES = [
 
 const CASE_STUDIES = [
   {
-    tag: "iOS Product",
-    title: "Veltro - Pay",
+    tag: "iOS App",
+    title: "Veltro - Mobile Banking",
     image:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/997f4335935585ec4647ab410e16054a-1797488336002.jpg",
   },
   {
-    tag: "Launch Site",
-    title: "Kinetix - AI Workflow",
+    tag: "Mobile App",
+    title: "Kinetix - Smart Tasks",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/848e356c08c32bc8ec0d39899e0b9b36-1797488336009.jpg",
   },
   {
-    tag: "Web Platform",
-    title: "Veritas - Cloud Compliance Automation",
+    tag: "Fintech App",
+    title: "Payloom - Instant Wallet",
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/fccf7835b6cabc702c82a9100c64d277-1797488336013.jpg",
   },
   {
-    tag: "Fintech Web",
-    title: "Payloom - Instant Billing",
+    tag: "Health App",
+    title: "Pulsea - Daily Fitness",
     image:
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/2967b8255b2f4f111786b74e5d154c6b-1797488336018.jpg",
   },
 ] as const;
 const CUSTOMER_AVATARS = [
@@ -340,89 +340,125 @@ function PlatformBadgeIcon({
 function LeftRibbonFlowerBadge() {
   return (
     <svg
-      viewBox="0 0 110 110"
-      className="size-12 @sm:size-15 @lg:size-18"
+      viewBox="0 0 116 116"
+      className="size-16 drop-shadow-[0_12px_20px_rgba(0,0,0,0.6)] @sm:size-20 @lg:size-24"
       aria-hidden
     >
       <defs>
+        <linearGradient id="boldora-cream" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fef9c3" />
+          <stop offset="55%" stopColor="#f5e6b3" />
+          <stop offset="100%" stopColor="#d4b483" />
+        </linearGradient>
         <linearGradient id="boldora-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fde047" />
-          <stop offset="55%" stopColor="#facc15" />
-          <stop offset="100%" stopColor="#ca8a04" />
+          <stop offset="50%" stopColor="#facc15" />
+          <stop offset="100%" stopColor="#b45309" />
         </linearGradient>
-        <linearGradient id="boldora-cream" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fffbeb" />
-          <stop offset="100%" stopColor="#fde68a" />
+        <linearGradient id="boldora-ribbon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#c4b5fd" />
+          <stop offset="55%" stopColor="#a78bfa" />
+          <stop offset="100%" stopColor="#fbcfe8" />
         </linearGradient>
-        <linearGradient id="boldora-petal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#e9d5ff" />
-          <stop offset="100%" stopColor="#a855f7" />
+        <linearGradient id="boldora-petal-light" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fef3c7" />
+          <stop offset="55%" stopColor="#ddd6fe" />
+          <stop offset="100%" stopColor="#a78bfa" />
         </linearGradient>
       </defs>
-      {/* Back cream ring */}
+
+      {/* Back Cream Textured Torus */}
       <circle
         cx="46"
         cy="42"
-        r="20"
+        r="21"
         fill="none"
         stroke="url(#boldora-cream)"
-        strokeWidth="12"
+        strokeWidth="13"
       />
-      {/* Bottom golden ring */}
       <circle
-        cx="64"
-        cy="66"
-        r="19"
+        cx="46"
+        cy="42"
+        r="21"
+        fill="none"
+        stroke="#92754c"
+        strokeWidth="12.5"
+        strokeDasharray="1.8 3.2"
+        opacity="0.28"
+      />
+      <circle
+        cx="46"
+        cy="42"
+        r="15"
+        fill="none"
+        stroke="#000000"
+        strokeWidth="2.5"
+        opacity="0.18"
+      />
+
+      {/* Bottom Golden Torus */}
+      <circle
+        cx="65"
+        cy="70"
+        r="20"
         fill="none"
         stroke="url(#boldora-gold)"
-        strokeWidth="11"
+        strokeWidth="12"
       />
-      {/* Left pastel ribbon fold */}
+      <circle
+        cx="65"
+        cy="70"
+        r="20"
+        fill="none"
+        stroke="#fef08a"
+        strokeWidth="3"
+        strokeDasharray="24 90"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <circle
+        cx="65"
+        cy="70"
+        r="14.5"
+        fill="none"
+        stroke="#78350f"
+        strokeWidth="2.5"
+        opacity="0.25"
+      />
+
+      {/* Wavy Pastel Purple-to-Blush Ribbon */}
       <path
-        d="M22 68 C26 52, 42 54, 48 64 C42 78, 28 84, 18 76 Z"
-        fill="#f5d0fe"
+        d="M21 82 C25 68, 37 68, 43 60 C49 52, 57 52, 62 59 L55 70 C50 64, 43 66, 38 74 C33 82, 26 88, 19 85 Z"
+        fill="url(#boldora-ribbon)"
       />
       <path
-        d="M32 62 C38 56, 46 60, 48 68 L36 78 C30 74, 28 66, 32 62 Z"
-        fill="#fb7185"
-        opacity="0.85"
+        d="M21 82 C25 75, 32 75, 38 71 C34 80, 26 86, 19 85 Z"
+        fill="#fda4af"
+        opacity="0.75"
       />
-      {/* Top-right 3D flower */}
-      <g transform="translate(62 34)">
-        <ellipse cx="0" cy="-12" rx="6.5" ry="9" fill="url(#boldora-petal)" />
-        <ellipse
-          cx="11"
-          cy="-4"
-          rx="6.5"
-          ry="9"
-          transform="rotate(72 11 -4)"
-          fill="url(#boldora-petal)"
-        />
-        <ellipse
-          cx="7"
-          cy="10"
-          rx="6.5"
-          ry="9"
-          transform="rotate(144 7 10)"
-          fill="url(#boldora-petal)"
-        />
-        <ellipse
-          cx="-7"
-          cy="10"
-          rx="6.5"
-          ry="9"
-          transform="rotate(216 -7 10)"
-          fill="url(#boldora-petal)"
-        />
-        <ellipse
-          cx="-11"
-          cy="-4"
-          rx="6.5"
-          ry="9"
-          transform="rotate(288 -11 -4)"
-          fill="url(#boldora-petal)"
-        />
-        <circle cx="0" cy="0" r="5.5" fill="#fbbf24" />
+
+      {/* Top-Right Sculpted 5-Petal 3D Flower */}
+      <g transform="translate(65 36)">
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <g key={deg} transform={`rotate(${deg})`}>
+            <path
+              d="M0 -3 C-7 -9, -7 -21, 0 -22 C7 -21, 7 -9, 0 -3 Z"
+              fill="url(#boldora-petal-light)"
+              stroke="#7c3aed"
+              strokeWidth="0.6"
+              strokeOpacity="0.25"
+            />
+            <path
+              d="M0 -5 L0 -15"
+              stroke="#5b21b6"
+              strokeWidth="0.9"
+              strokeLinecap="round"
+              opacity="0.35"
+            />
+          </g>
+        ))}
+        <circle cx="0" cy="0" r="5" fill="#fbbf24" />
+        <circle cx="-1.5" cy="-1.5" r="1.8" fill="#fef3c7" opacity="0.8" />
       </g>
     </svg>
   );
@@ -432,7 +468,7 @@ function RightMemojiBadge() {
   return (
     <svg
       viewBox="0 0 96 104"
-      className="size-11 @sm:size-14 @lg:size-16"
+      className="size-16 drop-shadow-[0_12px_20px_rgba(0,0,0,0.6)] @sm:size-20 @lg:size-24"
       aria-hidden
     >
       <defs>
@@ -548,31 +584,39 @@ function BoldoraHeroPreview({
       )}
     >
       {/* Hero Section */}
-      <section className="relative min-h-[520px] w-full overflow-hidden">
+      <section className="relative min-h-[580px] w-full overflow-hidden @md:min-h-[640px]">
       {/* Layered Diagonal Geometric Architectural Facets */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
           className={cn(
-            "absolute -right-24 -top-20 h-[135%] w-[62%] -rotate-[26deg]",
+            "absolute right-[26%] -top-24 h-[140%] w-[30%] -rotate-[26deg]",
             isLight
-              ? "bg-gradient-to-br from-black/[0.03] via-black/[0.06] to-transparent border-l border-black/[0.06]"
-              : "bg-gradient-to-br from-white/[0.05] via-white/[0.015] to-transparent border-l border-white/[0.05]",
+              ? "bg-gradient-to-br from-black/[0.025] via-black/[0.04] to-transparent border-l border-black/[0.05]"
+              : "bg-gradient-to-br from-white/[0.04] via-[#0b0b0e]/85 to-transparent border-l border-white/[0.06] shadow-[-24px_0_48px_rgba(0,0,0,0.7)]",
           )}
         />
         <div
           className={cn(
-            "absolute right-[10%] top-[12%] h-[115%] w-[36%] -rotate-[26deg]",
+            "absolute right-[12%] -top-12 h-[135%] w-[34%] -rotate-[26deg]",
+            isLight
+              ? "bg-gradient-to-br from-black/[0.03] via-black/[0.05] to-transparent border-l border-black/[0.06]"
+              : "bg-gradient-to-br from-white/[0.055] via-[#0d0d10]/85 to-transparent border-l border-white/[0.07] shadow-[-24px_0_48px_rgba(0,0,0,0.75)]",
+          )}
+        />
+        <div
+          className={cn(
+            "absolute -right-12 top-[8%] h-[125%] w-[36%] -rotate-[26deg]",
             isLight
               ? "bg-gradient-to-b from-black/[0.04] to-transparent border-l border-black/[0.05]"
-              : "bg-gradient-to-b from-white/[0.04] via-black/40 to-transparent border-l border-white/[0.05]",
+              : "bg-gradient-to-b from-white/[0.05] via-black/60 to-transparent border-l border-white/[0.06] shadow-[-24px_0_48px_rgba(0,0,0,0.75)]",
           )}
         />
         <div
           className={cn(
-            "absolute -bottom-24 right-[-6%] h-[72%] w-[44%] -rotate-[26deg]",
+            "absolute -bottom-24 right-[-8%] h-[78%] w-[42%] -rotate-[26deg]",
             isLight
               ? "bg-gradient-to-tl from-black/[0.05] to-transparent border-l border-black/[0.05]"
-              : "bg-gradient-to-tl from-white/[0.04] to-transparent border-l border-white/[0.04]",
+              : "bg-gradient-to-tl from-white/[0.045] via-[#0b0b0d]/80 to-transparent border-l border-white/[0.06] shadow-[-20px_0_40px_rgba(0,0,0,0.7)]",
           )}
         />
         <div
@@ -580,13 +624,19 @@ function BoldoraHeroPreview({
           style={{
             background: isLight
               ? "radial-gradient(circle, rgba(255,77,36,0.16), transparent 70%)"
-              : "radial-gradient(circle, rgba(254,240,138,0.12), transparent 70%)",
+              : "radial-gradient(circle, rgba(254,240,138,0.14), transparent 70%)",
           }}
         />
       </div>
 
       {/* Top Navigation Bar */}
-      <header className="relative z-20 mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-4 @md:px-10 @md:py-5">
+      <header
+        className={cn(
+          "relative z-20 w-full border-b",
+          isLight ? "border-black/[0.06]" : "border-white/[0.07]",
+        )}
+      >
+        <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-4 @md:px-10 @md:py-4.5">
         {/* Left: Brand Mark */}
         <a
           href="#boldora-home"
@@ -676,6 +726,7 @@ function BoldoraHeroPreview({
             <span className="h-[1.5px] w-4 rounded-full bg-current" />
           </button>
         </div>
+        </div>
       </header>
 
       {/* Mobile / Quick Drawer Overlay */}
@@ -737,9 +788,11 @@ function BoldoraHeroPreview({
       </AnimatePresence>
 
       {/* Main Hero Canvas */}
-      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-5 pb-8 pt-6 @md:px-10 @md:pb-10 @md:pt-10">
+      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-5 pb-10 pt-10 @md:px-10 @md:pb-14 @md:pt-14">
+        {/* Width-matched Hero Title + Top Row Wrapper */}
+        <div className="mx-auto flex w-fit max-w-full flex-col">
         {/* Top Row: Sub-headline Left + Get Started Pill Right */}
-        <div className="flex flex-wrap items-end justify-between gap-4 @md:px-16 @lg:px-20">
+        <div className="mb-[15px] flex w-full flex-wrap items-end justify-between gap-4">
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -799,7 +852,7 @@ function BoldoraHeroPreview({
         </div>
 
         {/* Centerpiece: Massive Condensed Display Headline + Side Badges */}
-        <div className="relative mb-3 mt-1 flex items-center justify-center @md:mb-4 @md:mt-1.5 @md:px-14 @lg:px-20">
+        <div className="relative mb-3 mt-1 flex items-center justify-center @md:mb-4 @md:mt-1.5">
           {/* Soft Reddish Radial Glow Behind Title */}
           <div
             aria-hidden
@@ -812,7 +865,7 @@ function BoldoraHeroPreview({
           />
 
           {/* Left 3D Ribbon/Flower */}
-          <div className="pointer-events-none absolute -left-2 top-0 z-20 @md:left-0 @md:top-1 @lg:left-1">
+          <div className="pointer-events-none absolute -left-12 -top-4 z-20 @sm:-left-16 @md:-left-20 @md:-top-5 @lg:-left-24 @lg:-top-6">
             <LeftRibbonFlowerBadge />
           </div>
 
@@ -826,8 +879,8 @@ function BoldoraHeroPreview({
               ease: [0.22, 1, 0.36, 1],
             }}
             className={cn(
-              "relative z-10 select-none whitespace-nowrap text-center font-medium leading-[0.82] tracking-[-0.03em] [text-box-trim:trim-both] [text-box-edge:cap_text]",
-              "text-[clamp(2.8rem,13.4cqw,10rem)]",
+              "relative z-10 select-none whitespace-nowrap text-center font-medium leading-[0.86] tracking-[-0.03em] [text-box-trim:trim-both] [text-box-edge:cap_text]",
+              "text-[clamp(3rem,14cqw,10.6rem)]",
               oswald.className,
               isLight
                 ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#09090b] bg-clip-text text-transparent"
@@ -838,14 +891,14 @@ function BoldoraHeroPreview({
           </motion.h1>
 
           {/* Right 3D Character Sticker */}
-          <div className="pointer-events-none absolute -right-2 top-0 z-20 @md:right-0 @md:top-1 @lg:right-1">
+          <div className="pointer-events-none absolute -right-12 -top-4 z-20 @sm:-right-16 @md:-right-20 @md:-top-5 @lg:-right-24 @lg:-top-6">
             <RightMemojiBadge />
           </div>
 
         </div>
 
         {/* Bottom 3-Column Strip */}
-        <div className="mt-5 grid grid-cols-1 items-end gap-6 @md:mt-7 @2xl:grid-cols-12 @md:px-16 @lg:px-20">
+        <div className="mt-8 grid w-full grid-cols-1 items-end gap-6 @md:mt-12 @2xl:grid-cols-12">
           {/* Bottom Left: Overlapping Avatars + + Button + 18k+ */}
           <div className="flex items-center gap-3 @2xl:col-span-4">
             <div className="flex items-center -space-x-2">
@@ -894,7 +947,7 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Bottom Center: Agency Copy */}
-          <div className="@2xl:col-span-4">
+          <div className="@2xl:col-span-5 @2xl:flex @2xl:justify-end @2xl:pr-6">
             <p
               className={cn(
                 "max-w-[235px] text-[11px] leading-[1.55]",
@@ -906,7 +959,7 @@ function BoldoraHeroPreview({
           </div>
 
           {/* Bottom Right: Interactive Vertical Service List */}
-          <div className="flex flex-col @2xl:col-span-4 @2xl:items-end">
+          <div className="flex flex-col @2xl:col-span-3 @2xl:items-end">
             <ul className="space-y-1">
               {SERVICES.map((srv) => {
                 const isActive = srv.id === activeService;
@@ -942,12 +995,13 @@ function BoldoraHeroPreview({
           </div>
 
         </div>
+        </div>
       </main>
 
       {/* Far-Right Vertical Social Rail */}
       <aside
         aria-label="Social links"
-        className="absolute right-2.5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-3 @md:flex"
+        className="absolute right-2.5 top-[42%] z-20 hidden -translate-y-1/2 flex-col items-center gap-3 @md:right-4 @md:flex"
       >
         <button
           type="button"
@@ -998,10 +1052,10 @@ function BoldoraHeroPreview({
       <section
         id="about-us"
         className={cn(
-          "relative w-full border-t px-5 py-12 @md:px-10 @md:py-16",
+          "relative w-full px-5 py-12 @md:px-10 @md:py-16",
           isLight
-            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            ? "bg-[#efeee9] text-[#09090b]"
+            : "bg-[#141414] text-white",
         )}
       >
         <div className="mx-auto max-w-[1220px] @md:px-8">
@@ -1163,7 +1217,7 @@ function BoldoraHeroPreview({
           "relative w-full overflow-hidden border-t py-6 @md:py-8",
           isLight
             ? "border-black/[0.06] bg-[#efeee9]"
-            : "border-white/[0.06] bg-[#141416]",
+            : "border-white/[0.06] bg-[#141414]",
         )}
       >
         {/* Back Strip: Left to Right */}
@@ -1202,7 +1256,7 @@ function BoldoraHeroPreview({
           "relative w-full border-t px-5 py-14 @md:px-10 @md:py-20",
           isLight
             ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
         <div className="mx-auto max-w-[1060px] @md:px-6">
@@ -1376,7 +1430,7 @@ function BoldoraHeroPreview({
           "relative w-full overflow-hidden border-t",
           isLight
             ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
         {/* Silky Satin Header Backdrop */}
@@ -1582,7 +1636,7 @@ function BoldoraHeroPreview({
           "relative w-full overflow-hidden",
           isLight
             ? "bg-[#efeee9] text-[#09090b]"
-            : "bg-[#141416] text-white",
+            : "bg-[#141414] text-white",
         )}
       >
         {/* Giant Outlined Marquee (Right to Left) with Fixed Center Active Zone */}
@@ -1900,7 +1954,7 @@ function BoldoraHeroPreview({
           "relative w-full overflow-hidden border-t pt-12 @md:pt-16",
           isLight
             ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
         <div className="mx-auto max-w-[1140px] px-5 @md:px-14">
