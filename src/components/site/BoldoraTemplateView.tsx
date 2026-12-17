@@ -198,6 +198,84 @@ const PLATFORM_RECOGNITIONS = [
   },
 ] as const;
 
+const MARQUEE_SERVICES = [
+  "IT CONSULTATION",
+  "DATA SECURITY",
+  "WEBSITE DEVELOPMENT",
+  "CLOUD SERVICES",
+  "UI/UX DESIGN",
+  "CYBERSECURITY",
+  "NETWORK",
+] as const;
+
+function FourPointStar({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={cn("size-2.5 shrink-0", className)}
+      fill="currentColor"
+      aria-hidden
+    >
+      <path d="M8 0L9.9 6.1L16 8L9.9 9.9L8 16L6.1 9.9L0 8L6.1 6.1L8 0Z" />
+    </svg>
+  );
+}
+
+function MarqueeRibbonTrack({
+  direction,
+  duration = 42,
+  prefersReducedMotion,
+  className,
+  style,
+}: {
+  direction: "left" | "right";
+  duration?: number;
+  prefersReducedMotion: boolean;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const fromX = direction === "left" ? "0%" : "-50%";
+  const toX = direction === "left" ? "-50%" : "0%";
+
+  return (
+    <div className={cn("w-full overflow-hidden py-3 @md:py-3.5", className)} style={style}>
+      <motion.div
+        className="flex w-max items-center"
+        animate={prefersReducedMotion ? undefined : { x: [fromX, toX] }}
+        transition={
+          prefersReducedMotion
+            ? undefined
+            : {
+                x: {
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  duration,
+                  ease: "linear",
+                },
+              }
+        }
+      >
+        {[0, 1].map((copyIdx) => (
+          <div
+            key={copyIdx}
+            aria-hidden={copyIdx === 1}
+            className="flex shrink-0 items-center gap-5 pr-5 @sm:gap-7 @sm:pr-7"
+          >
+            {MARQUEE_SERVICES.map((label) => (
+              <React.Fragment key={`${copyIdx}-${label}`}>
+                <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.06em] @sm:text-[12px]">
+                  {label}
+                </span>
+                <FourPointStar className="opacity-90" />
+              </React.Fragment>
+            ))}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 function LaurelHalf({ flip = false, className }: { flip?: boolean; className?: string }) {
   return (
     <svg
@@ -1074,6 +1152,44 @@ function BoldoraHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* Dual Crossed Service Marquee Ribbons */}
+      <div
+        className={cn(
+          "relative w-full overflow-hidden border-t py-6 @md:py-8",
+          isLight
+            ? "border-black/[0.06] bg-[#f6f5f0]"
+            : "border-white/[0.06] bg-[#0b0b0d]",
+        )}
+      >
+        {/* Back Strip: Left to Right */}
+        <div
+          className={cn(
+            "-mx-4 border-y",
+            isLight
+              ? "border-black/10 bg-[#e9e8e3] text-[#09090b]"
+              : "border-white/[0.08] bg-[#111114] text-white",
+          )}
+        >
+          <MarqueeRibbonTrack
+            direction="right"
+            duration={44}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        </div>
+
+        {/* Front Tilted Accent Strip: Right to Left */}
+        <div
+          className="relative z-10 -mx-6 -mt-4 -rotate-[1.8deg] text-[#09090b] shadow-[0_14px_34px_rgba(0,0,0,0.45)] @md:-mt-5"
+          style={{ backgroundColor: "var(--primary)" }}
+        >
+          <MarqueeRibbonTrack
+            direction="left"
+            duration={40}
+            prefersReducedMotion={prefersReducedMotion}
+          />
+        </div>
+      </div>
 
       {/* Our Services Accordion Section */}
       <section
