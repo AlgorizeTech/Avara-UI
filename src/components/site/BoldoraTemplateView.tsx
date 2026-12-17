@@ -124,6 +124,140 @@ const OUR_SERVICES_LIST = [
   },
 ] as const;
 
+const AWARDS_LIST = [
+  {
+    num: "01.",
+    title: "BBM design awards",
+    date: "Feb 15, 2024",
+    badgeTitle: "Site of the Day",
+    rank: "1st",
+    cardDate: "Feb 15, 2024",
+  },
+  {
+    num: "02.",
+    title: "Creative mind design awards",
+    date: "Feb 15, 2024",
+    badgeTitle: "Product of the week",
+    rank: "4th",
+    cardDate: "June 14, 2024",
+  },
+  {
+    num: "03.",
+    title: "The new creative UI Website awards",
+    date: "Feb 15, 2024",
+    badgeTitle: "Best UI Direction",
+    rank: "2nd",
+    cardDate: "Mar 08, 2024",
+  },
+  {
+    num: "04.",
+    title: "FCM most creative UI/UX",
+    date: "Feb 15, 2024",
+    badgeTitle: "Creative Excellence",
+    rank: "1st",
+    cardDate: "Apr 22, 2024",
+  },
+  {
+    num: "05.",
+    title: "UI/UX design awards",
+    date: "Feb 15, 2024",
+    badgeTitle: "Design Honor",
+    rank: "3rd",
+    cardDate: "May 19, 2024",
+  },
+  {
+    num: "06.",
+    title: "UI/UX design awards",
+    date: "Feb 15, 2024",
+    badgeTitle: "Studio Pick",
+    rank: "1st",
+    cardDate: "Jul 04, 2024",
+  },
+] as const;
+
+const PLATFORM_RECOGNITIONS = [
+  {
+    id: "dribbble",
+    line1: "#1 Team in the world",
+    line2: "on Dribbble",
+  },
+  {
+    id: "clutch",
+    line1: "Top 100 Global Companies",
+    line2: "on Clutch",
+  },
+  {
+    id: "goodfirms",
+    line1: "5 Stars Rating on",
+    line2: "GoodFirms",
+  },
+  {
+    id: "upwork",
+    line1: "100% Job Success on",
+    line2: "Upwork",
+  },
+] as const;
+
+function LaurelHalf({ flip = false, className }: { flip?: boolean; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 44"
+      className={cn("h-7 w-4 shrink-0", flip && "-scale-x-100", className)}
+      fill="none"
+      aria-hidden
+    >
+      <path
+        d="M17 39C10 34 6 26 7 16C7.5 11 10 6 14 3"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <path d="M12 35C7 34 4 31 4 27C8 27 11 30 12 35Z" fill="currentColor" opacity="0.9" />
+      <path d="M9 28C4 27 2 23 3 19C7 20 9 23 9 28Z" fill="currentColor" opacity="0.9" />
+      <path d="M9 20C4 18 3 14 5 10C8 12 10 15 9 20Z" fill="currentColor" opacity="0.9" />
+      <path d="M11 12C7 9 7 5 10 2C12 5 13 8 11 12Z" fill="currentColor" opacity="0.9" />
+    </svg>
+  );
+}
+
+function PlatformBadgeIcon({
+  id,
+  isLight,
+}: {
+  id: (typeof PLATFORM_RECOGNITIONS)[number]["id"];
+  isLight: boolean;
+}) {
+  if (id === "dribbble") {
+    return (
+      <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32" />
+      </svg>
+    );
+  }
+  if (id === "clutch") {
+    return (
+      <span className="text-[13px] font-extrabold leading-none tracking-tight">C</span>
+    );
+  }
+  if (id === "goodfirms") {
+    return (
+      <span
+        className={cn(
+          "inline-flex size-4 items-center justify-center rounded-[4px] text-[10px] font-black leading-none",
+          isLight ? "bg-[#09090b] text-white" : "bg-white text-[#0b0b0d]",
+        )}
+      >
+        F
+      </span>
+    );
+  }
+  return (
+    <span className="text-[11px] font-bold leading-none tracking-tight">Up</span>
+  );
+}
+
 function LeftRibbonFlowerBadge() {
   return (
     <svg
@@ -315,6 +449,10 @@ function BoldoraHeroPreview({
   const [startedPulse, setStartedPulse] = useState(false);
   const [activeServiceRow, setActiveServiceRow] = useState<string>("02");
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<string | null>(null);
+  const [activeAwardNum, setActiveAwardNum] = useState<string>("02.");
+
+  const selectedAward =
+    AWARDS_LIST.find((a) => a.num === activeAwardNum) ?? AWARDS_LIST[1];
 
   const selectedService =
     SERVICES.find((s) => s.id === activeService) ?? SERVICES[1];
@@ -1425,6 +1563,155 @@ function BoldoraHeroPreview({
               </div>
             </div>
           </div>
+
+          {/* Interactive Awards Showcase: Tilted Card + Numbered List */}
+          <div className="mt-12 grid grid-cols-1 items-center gap-10 @2xl:mt-16 @2xl:grid-cols-12 @2xl:gap-8">
+            {/* Left: Tilted Award Card */}
+            <div className="flex items-center justify-center @2xl:col-span-5">
+              <motion.div
+                key={selectedAward.num}
+                initial={prefersReducedMotion ? false : { opacity: 0.7, scale: 0.97, rotate: -10 }}
+                animate={{ opacity: 1, scale: 1, rotate: -8 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "relative flex h-[270px] w-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border p-6 text-center shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] @sm:h-[295px] @sm:w-[230px]",
+                  isLight
+                    ? "border-black/15 bg-[#121215] text-white"
+                    : "border-white/[0.1] bg-[#0b0b0d] text-white",
+                )}
+              >
+                {/* Abstract Mesh Glow Backdrop */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 75% 65% at 78% 48%, rgba(255, 77, 36, 0.42), transparent 65%), radial-gradient(ellipse 65% 70% at 38% 72%, rgba(216, 180, 254, 0.38), transparent 68%), radial-gradient(ellipse 60% 50% at 25% 22%, rgba(255, 255, 255, 0.06), transparent 60%)",
+                  }}
+                />
+
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="flex items-center gap-2 text-white">
+                    <LaurelHalf />
+                    <div className="flex flex-col items-center leading-tight">
+                      <span className="text-[9.5px] font-medium text-white/85">
+                        {selectedAward.badgeTitle}
+                      </span>
+                      <span
+                        className={cn(
+                          "mt-1 text-[17px] font-bold tracking-tight text-white",
+                          oswald.className,
+                        )}
+                      >
+                        {selectedAward.rank}
+                      </span>
+                    </div>
+                    <LaurelHalf flip />
+                  </div>
+
+                  <span className="mt-4 text-[9px] font-medium tracking-[0.04em] text-white/55">
+                    {selectedAward.cardDate}
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Right: Numbered Awards List */}
+            <div className="flex flex-col gap-1 @2xl:col-span-7">
+              {AWARDS_LIST.map((award) => {
+                const isActive = activeAwardNum === award.num;
+                return (
+                  <button
+                    key={award.num}
+                    type="button"
+                    onMouseEnter={() => setActiveAwardNum(award.num)}
+                    onClick={() => setActiveAwardNum(award.num)}
+                    style={
+                      isActive ? { backgroundColor: "var(--primary)" } : undefined
+                    }
+                    className={cn(
+                      "group flex w-full items-center justify-between rounded-[10px] px-4 py-3 text-left transition-all duration-200 cursor-pointer @sm:px-5 @sm:py-3.5",
+                      isActive
+                        ? "text-white shadow-[0_12px_30px_-8px_rgba(255,77,36,0.45)]"
+                        : isLight
+                          ? "text-[#09090b]/80 hover:bg-black/[0.04]"
+                          : "text-white/85 hover:bg-white/[0.04]",
+                    )}
+                  >
+                    <div className="flex items-center gap-4 @sm:gap-7">
+                      <span
+                        className={cn(
+                          "w-5 text-[10px] font-medium tabular-nums",
+                          isActive
+                            ? "text-white/90"
+                            : isLight
+                              ? "text-black/45"
+                              : "text-white/45",
+                        )}
+                      >
+                        {award.num}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[15px] font-medium tracking-[-0.01em] @sm:text-[17px]",
+                          oswald.className,
+                        )}
+                      >
+                        {award.title}
+                      </span>
+                    </div>
+
+                    <span
+                      className={cn(
+                        "shrink-0 text-[10px] font-medium tabular-nums",
+                        isActive
+                          ? "text-white/90"
+                          : isLight
+                            ? "text-black/45"
+                            : "text-white/50",
+                      )}
+                    >
+                      {award.date}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Bottom 4-Column Platform Recognition Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-3.5 @sm:grid-cols-2 @2xl:mt-12 @2xl:grid-cols-4">
+            {PLATFORM_RECOGNITIONS.map((item) => (
+              <div
+                key={item.id}
+                className={cn(
+                  "flex flex-col items-center justify-center rounded-xl border px-4 py-6 text-center transition-colors duration-200",
+                  isLight
+                    ? "border-black/10 bg-white/80 text-[#09090b] hover:border-black/25"
+                    : "border-white/[0.07] bg-[#0b0b0d]/95 text-white hover:border-white/20",
+                )}
+              >
+                <div className="flex items-center gap-2">
+                  <LaurelHalf className="h-6 w-3.5 opacity-80" />
+                  <div className="flex size-6 items-center justify-center">
+                    <PlatformBadgeIcon id={item.id} isLight={isLight} />
+                  </div>
+                  <LaurelHalf flip className="h-6 w-3.5 opacity-80" />
+                </div>
+
+                <p
+                  className={cn(
+                    "mt-3 text-[10.5px] font-medium leading-[1.45]",
+                    isLight ? "text-black/75" : "text-white/75",
+                  )}
+                >
+                  {item.line1}
+                  <br />
+                  {item.line2}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
@@ -1536,7 +1823,7 @@ export function BoldoraTemplateView() {
             path: "/#awards",
             title: "Awards & Recognition",
             description:
-              "Partner strip, outlined marketing agency. advertisement typography band, and recognition statement.",
+              "Partner strip, outlined marketing agency. advertisement band, interactive tilted award card, numbered awards list, and 4-column platform badges.",
           },
         ],
       }}
