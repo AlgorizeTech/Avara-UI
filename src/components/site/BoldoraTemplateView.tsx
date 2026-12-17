@@ -26,56 +26,56 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const NAV_ITEMS = ["HOME", "PAGE", "PORTFOLIO", "BLOG", "CONTACT"] as const;
+const NAV_ITEMS = ["START", "WORK", "PROJECTS", "NOTES", "HELLO"] as const;
 
 const SERVICES = [
   {
     id: "digital-media",
-    label: "DIGITAL MEDIA",
-    tagline: "High-converting paid acquisition, social campaigns & media buying.",
+    label: "PAID CAMPAIGNS",
+    tagline: "Performance-driven ad funnels, targeted outreach & growth scaling.",
   },
   {
     id: "branding",
-    label: "BRANDING",
+    label: "IDENTITY",
     tagline:
-      "Elevate your brand with Boldora agency — everything from strategy to advertising & scale.",
+      "Transform your presence with Boldora — covering core positioning, visuals & expansion.",
   },
   {
     id: "art-direction",
-    label: "ART DIRECTION",
+    label: "VISUAL DESIGN",
     tagline:
-      "Editorial visual systems, 3D motion direction & campaign storytelling.",
+      "Cohesive graphic frameworks, kinetic storytelling & launch aesthetics.",
   },
   {
     id: "web-development",
-    label: "WEB DEVELOPMENT",
+    label: "WEB ENGINEERING",
     tagline:
-      "Custom interactive websites, commerce experiences & high-speed builds.",
+      "Bespoke responsive platforms, digital storefronts & rapid deployments.",
   },
 ] as const;
 
 const CASE_STUDIES = [
   {
-    tag: "Mobile App",
-    title: "Tarbid - BNPL",
+    tag: "iOS Product",
+    title: "Veltro - Pay",
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
   },
   {
-    tag: "Landing Page",
-    title: "Osciloc - AI Productivity",
+    tag: "Launch Site",
+    title: "Kinetix - AI Workflow",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
   },
   {
-    tag: "Landing Page",
-    title: "Anarisk - SaaS Document Risk Management",
+    tag: "Web Platform",
+    title: "Veritas - Cloud Compliance Automation",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
   },
   {
-    tag: "Landing Page",
-    title: "Flowpay - Online Payment",
+    tag: "Fintech Web",
+    title: "Payloom - Instant Billing",
     image:
       "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
   },
@@ -88,37 +88,37 @@ const CUSTOMER_AVATARS = [
 const OUR_SERVICES_LIST = [
   {
     num: "01",
-    title: "Brand Identity",
-    description: "Brands with clarity, consistency, and character.",
+    title: "Brand Systems",
+    description: "Identities built with focus, poise, and impact.",
     image:
       "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80",
   },
   {
     num: "02",
-    title: "UI/UX Design",
+    title: "Product Craft",
     description:
-      "Intuitive user journeys, interactive prototypes, and scalable design systems.",
+      "Seamless user flows, tactile prototypes, and modular interface libraries.",
     image:
       "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80",
   },
   {
     num: "03",
-    title: "Web Design & Development",
-    description: "High-performing websites designed for growth.",
+    title: "Site Design & Engineering",
+    description: "Fast-loading platforms engineered for scale.",
     image:
       "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
   },
   {
     num: "04",
-    title: "Motion & Visual Content",
-    description: "Visual storytelling that captures attention.",
+    title: "Kinetic & Media Assets",
+    description: "Dynamic narratives built to hold focus.",
     image:
       "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
   },
   {
     num: "05",
-    title: "Creative Direction",
-    description: "Clear visual direction that aligns design with business goals.",
+    title: "Artistic Leadership",
+    description: "Focused creative vision linking aesthetics to revenue targets.",
     image:
       "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=800&q=80",
   },
@@ -127,85 +127,85 @@ const OUR_SERVICES_LIST = [
 const AWARDS_LIST = [
   {
     num: "01.",
-    title: "BBM design awards",
-    date: "Feb 15, 2024",
-    badgeTitle: "Site of the Day",
+    title: "Awwwards Jury Pick",
+    date: "Jan 18, 2025",
+    badgeTitle: "Best Launch",
     rank: "1st",
-    cardDate: "Feb 15, 2024",
+    cardDate: "Jan 18, 2025",
   },
   {
     num: "02.",
-    title: "Creative mind design awards",
-    date: "Feb 15, 2024",
-    badgeTitle: "Product of the week",
-    rank: "4th",
-    cardDate: "June 14, 2024",
+    title: "FWA Digital Craft Honors",
+    date: "Mar 12, 2025",
+    badgeTitle: "Studio of the week",
+    rank: "2nd",
+    cardDate: "July 22, 2025",
   },
   {
     num: "03.",
-    title: "The new creative UI Website awards",
-    date: "Feb 15, 2024",
-    badgeTitle: "Best UI Direction",
+    title: "Next-Gen Web Interface Honors",
+    date: "Apr 09, 2025",
+    badgeTitle: "Top Interface",
     rank: "2nd",
-    cardDate: "Mar 08, 2024",
+    cardDate: "Apr 09, 2025",
   },
   {
     num: "04.",
-    title: "FCM most creative UI/UX",
-    date: "Feb 15, 2024",
-    badgeTitle: "Creative Excellence",
+    title: "CSSDA Best Interaction",
+    date: "May 27, 2025",
+    badgeTitle: "Motion Honor",
     rank: "1st",
-    cardDate: "Apr 22, 2024",
+    cardDate: "May 27, 2025",
   },
   {
     num: "05.",
-    title: "UI/UX design awards",
-    date: "Feb 15, 2024",
-    badgeTitle: "Design Honor",
+    title: "Webby Visual Honor",
+    date: "Aug 14, 2025",
+    badgeTitle: "Design Merit",
     rank: "3rd",
-    cardDate: "May 19, 2024",
+    cardDate: "Aug 14, 2025",
   },
   {
     num: "06.",
-    title: "UI/UX design awards",
-    date: "Feb 15, 2024",
-    badgeTitle: "Studio Pick",
+    title: "Red Dot Digital Pick",
+    date: "Sep 30, 2025",
+    badgeTitle: "Jury Choice",
     rank: "1st",
-    cardDate: "Jul 04, 2024",
+    cardDate: "Sep 30, 2025",
   },
 ] as const;
 
 const PLATFORM_RECOGNITIONS = [
   {
     id: "dribbble",
-    line1: "#1 Team in the world",
+    line1: "#1 Agency globally",
     line2: "on Dribbble",
   },
   {
     id: "clutch",
-    line1: "Top 100 Global Companies",
+    line1: "Top 50 Verified Studios",
     line2: "on Clutch",
   },
   {
     id: "goodfirms",
-    line1: "5 Stars Rating on",
+    line1: "5.0 Client Rating on",
     line2: "GoodFirms",
   },
   {
     id: "upwork",
-    line1: "100% Job Success on",
+    line1: "100% Delivery Score on",
     line2: "Upwork",
   },
 ] as const;
 
 const MARQUEE_SERVICES = [
-  "IT CONSULTATION",
-  "DATA SECURITY",
-  "WEBSITE DEVELOPMENT",
-  "CLOUD SERVICES",
-  "UI/UX DESIGN",
-  "CYBERSECURITY",
-  "NETWORK",
+  "BRAND STRATEGY",
+  "GROWTH AUDITS",
+  "PRODUCT ENGINEERING",
+  "SYSTEM DESIGN",
+  "VISUAL CRAFT",
+  "MOTION SYSTEMS",
+  "LAUNCH",
 ] as const;
 
 function FourPointStar({ className }: { className?: string }) {
@@ -520,7 +520,7 @@ function BoldoraHeroPreview({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const isLight = theme === "light";
 
-  const [activeNav, setActiveNav] = useState<(typeof NAV_ITEMS)[number]>("HOME");
+  const [activeNav, setActiveNav] = useState<(typeof NAV_ITEMS)[number]>("START");
   const [activeService, setActiveService] = useState<string>("branding");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [customerCount, setCustomerCount] = useState(18);
@@ -591,7 +591,7 @@ function BoldoraHeroPreview({
           href="#boldora-home"
           onClick={(e) => {
             e.preventDefault();
-            setActiveNav("HOME");
+            setActiveNav("START");
           }}
           className="flex items-center gap-2"
         >
@@ -646,7 +646,7 @@ function BoldoraHeroPreview({
         {/* Right: Phone + Pill Hamburger Menu */}
         <div className="flex items-center gap-3 @md:gap-4">
           <a
-            href="tel:+17045550127"
+            href="tel:+14158903419"
             onClick={(e) => e.preventDefault()}
             className={cn(
               "hidden items-center gap-1.5 text-[11px] font-medium tabular-nums @sm:inline-flex",
@@ -656,7 +656,7 @@ function BoldoraHeroPreview({
             )}
           >
             <Phone className="size-3 opacity-75" />
-            <span>+(704) 555-0127</span>
+            <span>+(415) 890-3419</span>
           </a>
 
           <button
@@ -694,7 +694,7 @@ function BoldoraHeroPreview({
           >
             <div className="flex items-center justify-between pb-2.5 border-b border-current/10">
               <span className="text-[11px] font-semibold tracking-[0.08em] uppercase opacity-60">
-                Navigation
+                Quick Menu
               </span>
               <button
                 type="button"
@@ -749,9 +749,9 @@ function BoldoraHeroPreview({
               isLight ? "text-black/85" : "text-white/90",
             )}
           >
-            We specialize in building
+            We craft high-impact web
             <br />
-            Website &amp;
+            Brands &amp;
           </motion.p>
 
           <motion.div
@@ -770,7 +770,7 @@ function BoldoraHeroPreview({
                 isLight ? "text-black/75" : "text-white/80",
               )}
             >
-              {startedPulse ? "Let’s launch" : "Get started"}
+              {startedPulse ? "Ready to go" : "Start today"}
             </span>
             <button
               type="button"
@@ -833,7 +833,7 @@ function BoldoraHeroPreview({
                 : "bg-gradient-to-r from-[#fffdf5] via-[#fef08a] to-[#ffffff] bg-clip-text text-transparent",
             )}
           >
-            Digital Marketing
+            Creative Strategy
           </motion.h1>
 
           {/* Right 3D Character Sticker */}
@@ -886,7 +886,7 @@ function BoldoraHeroPreview({
                   isLight ? "text-black/60" : "text-white/60",
                 )}
               >
-                customers worldwide
+                partners globally
               </p>
             </div>
           </div>
@@ -1014,7 +1014,7 @@ function BoldoraHeroPreview({
                   className="size-1.5 rounded-full"
                   style={{ backgroundColor: "var(--primary)" }}
                 />
-                <span>About Us</span>
+                <span>Our Story</span>
               </span>
             </div>
 
@@ -1026,9 +1026,9 @@ function BoldoraHeroPreview({
                   isLight ? "text-black/65" : "text-white/60",
                 )}
               >
-                We combine strategy, creativity, and technology to help brands
-                grow in the modern digital landscape. Every project we take on
-                is fueled by curiosity
+                We blend research, craftsmanship, and engineering to help ventures
+                scale across evolving online markets. Each engagement we lead is
+                driven by precision
               </p>
 
               <div className="mt-5 flex items-center gap-2.5">
@@ -1038,7 +1038,7 @@ function BoldoraHeroPreview({
                     isLight ? "text-black/80" : "text-white/85",
                   )}
                 >
-                  Get started
+                  Start today
                 </span>
                 <button
                   type="button"
@@ -1064,17 +1064,17 @@ function BoldoraHeroPreview({
                   oswald.className,
                 )}
               >
-                We are a forward-thinking design &amp;{" "}
+                We are a results-oriented product &amp;{" "}
                 <span
                   className={isLight ? "text-black/40" : "text-white/45"}
                 >
-                  development
+                  engineering
                 </span>{" "}
-                agency specializing for creating custom{" "}
+                studio dedicated to crafting tailored{" "}
                 <span
                   className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}
                 >
-                  digital solutions
+                  modern platforms
                 </span>
               </h2>
             </div>
@@ -1106,9 +1106,9 @@ function BoldoraHeroPreview({
                 )}
               >
                 {[
-                  { value: "280+", label: "Projects completed" },
-                  { value: "14+", label: "Years of practice" },
-                  { value: "96%", label: "Client satisfaction" },
+                  { value: "340+", label: "Launches delivered" },
+                  { value: "12+", label: "Years in industry" },
+                  { value: "98%", label: "Partner retention" },
                 ].map((stat) => (
                   <div key={stat.label}>
                     <p
@@ -1213,7 +1213,7 @@ function BoldoraHeroPreview({
                   : "bg-gradient-to-r from-[#ffffff] via-[#fef9c3] to-[#fde68a] bg-clip-text text-transparent",
               )}
             >
-              OUR SERVICES
+              CORE SERVICES
             </h2>
             <p
               className={cn(
@@ -1397,11 +1397,11 @@ function BoldoraHeroPreview({
                   className="size-1.5 rounded-full"
                   style={{ backgroundColor: "var(--primary)" }}
                 />
-                <span>Work Showcase</span>
+                <span>Selected Work</span>
               </span>
             </div>
 
-            {/* Right: Giant CASE STUDY + That Shouts + Copy */}
+            {/* Right: Giant WORK INDEX + Built Bold + Copy */}
             <div className="@2xl:col-span-9">
               <h2
                 className={cn(
@@ -1409,7 +1409,7 @@ function BoldoraHeroPreview({
                   oswald.className,
                 )}
               >
-                CASE STUDY
+                WORK INDEX
               </h2>
 
               <div className="mt-4 flex flex-col gap-4 @md:flex-row @md:items-start @md:gap-10">
@@ -1419,7 +1419,7 @@ function BoldoraHeroPreview({
                     oswald.className,
                   )}
                 >
-                  That Shouts
+                  Built Bold
                 </p>
                 <p
                   className={cn(
@@ -1427,9 +1427,9 @@ function BoldoraHeroPreview({
                     isLight ? "text-black/60" : "text-white/55",
                   )}
                 >
-                  We combine strategy, creativity, and technology to craft bold
-                  digital products, high-converting landing pages, and brand
-                  experiences that help ambitious teams scale.
+                  We unite insight, visual craft, and modern code to ship
+                  standout web apps, high-velocity launch pages, and cohesive
+                  identities that help growing teams win.
                 </p>
               </div>
             </div>
@@ -1508,7 +1508,7 @@ function BoldoraHeroPreview({
                     style={{ color: "var(--primary)" }}
                     className="text-[10.5px] font-semibold uppercase tracking-[0.06em]"
                   >
-                    Case Study Preview
+                    Project Quick View
                   </span>
                   <button
                     type="button"
@@ -1523,8 +1523,9 @@ function BoldoraHeroPreview({
                   {selectedCaseStudy}
                 </h3>
                 <p className="mt-2 text-[11.5px] leading-relaxed text-white/65">
-                  Full strategy, UX architecture, high-contrast visual direction,
-                  and responsive front-end engineering delivered by Boldora.
+                  Complete discovery, interface architecture, sharp art
+                  direction, and production front-end engineering shipped by
+                  Boldora.
                 </p>
                 <div className="mt-5 flex justify-end">
                   <button
@@ -1533,7 +1534,7 @@ function BoldoraHeroPreview({
                     style={{ backgroundColor: "var(--primary)" }}
                     className="rounded-full px-4 py-1.5 text-[11px] font-semibold text-white cursor-pointer"
                   >
-                    Close Preview
+                    Exit Preview
                   </button>
                 </div>
               </motion.div>
@@ -1561,7 +1562,7 @@ function BoldoraHeroPreview({
               : "border-white/[0.06] bg-[#070708]",
           )}
         >
-          {["ALOR", "BLOC", "Avenlog"].map((partner) => (
+          {["KOVA", "NEXA", "Veltrix"].map((partner) => (
             <span
               key={partner}
               className={cn(
@@ -1591,13 +1592,13 @@ function BoldoraHeroPreview({
                   : "1px rgba(255,255,255,0.18)",
               }}
             >
-              marketing
+              creative
             </span>
             <span
               style={{ color: "var(--primary)" }}
               className="select-none"
             >
-              agency.
+              studio.
             </span>
             <span
               className="select-none text-transparent"
@@ -1607,7 +1608,7 @@ function BoldoraHeroPreview({
                   : "1px rgba(255,255,255,0.18)",
               }}
             >
-              advertisement
+              architecture
             </span>
           </div>
         </div>
@@ -1625,7 +1626,7 @@ function BoldoraHeroPreview({
                   className="size-1.5 rounded-full"
                   style={{ backgroundColor: "var(--primary)" }}
                 />
-                <span>awards &amp; recognition</span>
+                <span>honors &amp; accolades</span>
               </span>
 
               <h2
@@ -1634,9 +1635,9 @@ function BoldoraHeroPreview({
                   oswald.className,
                 )}
               >
-                Recognized for Excellence{" "}
+                Celebrated for Craftsmanship{" "}
                 <span className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}>
-                  Our work is trusted and awarded by leaders.
+                  Our projects are backed and honored by pioneers.
                 </span>
               </h2>
             </div>
@@ -1649,9 +1650,9 @@ function BoldoraHeroPreview({
                   isLight ? "text-black/65" : "text-white/60",
                 )}
               >
-                We combine strategy, creativity, and technology to help bold
-                brands express their value through sharp visuals, high-impact
-                campaigns, and measurable growth.
+                We unite research, artistry, and engineering to help ambitious
+                teams clarify their edge through crisp design, focused rollouts,
+                and lasting traction.
               </p>
 
               <div className="mt-5 flex items-center gap-2.5">
@@ -1661,7 +1662,7 @@ function BoldoraHeroPreview({
                     isLight ? "text-black/80" : "text-white/85",
                   )}
                 >
-                  Get started
+                  Start today
                 </span>
                 <button
                   type="button"
@@ -1870,8 +1871,8 @@ function BoldoraHeroPreview({
                   isLight ? "text-black/70" : "text-white/75",
                 )}
               >
-                Strategy-led design studio crafting digital experiences that
-                drive growth.
+                Insight-driven creative team building digital products that
+                spark momentum.
               </p>
 
               <p
@@ -1880,11 +1881,11 @@ function BoldoraHeroPreview({
                   isLight ? "text-black/45" : "text-white/45",
                 )}
               >
-                © 2026 Boldora Studio. All rights reserved.
+                © 2026 Boldora Studio. Every right reserved.
               </p>
 
               <div className="mt-5 flex items-center gap-5">
-                {["Term & Condition", "Privacy Policy"].map((legal) => (
+                {["Terms of Service", "Data Privacy"].map((legal) => (
                   <a
                     key={legal}
                     href="#footer"
@@ -1905,12 +1906,12 @@ function BoldoraHeroPreview({
             <div className="w-full max-w-[260px] @2xl:ml-auto">
               <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-[11px]">
                 {[
-                  { label: "About", href: "#about-us" },
-                  { label: "Process", href: "#about-us" },
-                  { label: "Services", href: "#our-services" },
-                  { label: "Testimonials", href: "#awards" },
-                  { label: "Case Studies", href: "#case-study" },
-                  { label: "Contact", href: "#footer" },
+                  { label: "Studio", href: "#about-us" },
+                  { label: "Method", href: "#about-us" },
+                  { label: "Offerings", href: "#our-services" },
+                  { label: "Reviews", href: "#awards" },
+                  { label: "Portfolio", href: "#case-study" },
+                  { label: "Connect", href: "#footer" },
                 ].map((link) => (
                   <a
                     key={link.label}
