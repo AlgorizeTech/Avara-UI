@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronDown, Compass, MapPin, Sparkles } from "lucide-react";
+import { Compass, MapPin } from "lucide-react";
+import { SparklesIcon } from "@/components/custom/ui/animated-icons";
+import { FAQList, FAQ_STYLES, FAQ_SURFACE, type FAQListItem } from "@/components/custom/ui/faq-kit";
 import { cn } from "@/lib/utils";
 import { FAQ_ITEMS, type FAQItem } from "./faq-section-data";
 import { TwoColumnFAQSection } from "./FAQTwoColumnBlock";
@@ -81,9 +83,18 @@ export function AnimatedFAQBlock({
   const activeItem = items.find((i) => i.id === activeId) || items[0];
   const photos = usePhotoLayers(activeItem);
 
-  const handleToggle = (id: string) => {
-    setActiveId(id);
-  };
+  const listItems: FAQListItem[] = items.map((item) => ({
+    id: item.id,
+    question: item.question,
+    answer: item.answer,
+    category: item.category,
+    footer: (
+      <>
+        <MapPin className="size-3 text-primary" />
+        <span>{item.location}</span>
+      </>
+    ),
+  }));
 
   return (
     <div
@@ -93,6 +104,7 @@ export function AnimatedFAQBlock({
       )}
     >
       <style>{STYLES}</style>
+      <style>{FAQ_STYLES}</style>
       {/* ───────────────────────────────────────────────────────────
           LEFT COLUMN: VERTICALLY CENTERED NATURE CANVAS
           ─────────────────────────────────────────────────────────── */}
@@ -220,120 +232,15 @@ export function AnimatedFAQBlock({
       </div>
 
       {/* ───────────────────────────────────────────────────────────
-          RIGHT COLUMN: ACCORDION QUESTIONS LIST
+          RIGHT COLUMN: ONE CARD PER QUESTION
           ─────────────────────────────────────────────────────────── */}
-      <div className="lg:col-span-6 w-full space-y-3 sm:space-y-4">
-        {items.map((item, idx) => {
-          const isActive = item.id === activeId;
-          const num = String(idx + 1).padStart(2, "0");
-
-          return (
-            <div
-              key={item.id}
-              className={cn(
-                "rounded-2xl border transition-all duration-300 overflow-hidden",
-                isActive
-                  ? "border-primary/50 bg-card shadow-lg ring-1 ring-primary/20"
-                  : "border-border/60 bg-card/40 hover:border-border hover:bg-card/80",
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => handleToggle(item.id)}
-                aria-expanded={isActive}
-                className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer select-none transition-colors group"
-              >
-                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
-                  {/* Number Badge */}
-                  <span
-                    className={cn(
-                      "shrink-0 font-mono text-xs font-semibold px-2 py-1 rounded-md border transition-colors mt-0.5",
-                      isActive
-                        ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                        : "bg-muted/80 text-muted-foreground border-border/50 group-hover:text-foreground group-hover:border-primary/30",
-                    )}
-                  >
-                    {num}
-                  </span>
-
-                  <div className="min-w-0">
-                    {/* Category Tag */}
-                    <div className="flex items-center gap-2 mb-1">
-                      <span
-                        className={cn(
-                          "text-[10px] font-medium uppercase tracking-wider",
-                          isActive
-                            ? "text-primary font-semibold"
-                            : "text-muted-foreground",
-                        )}
-                      >
-                        {item.category}
-                      </span>
-                    </div>
-
-                    {/* Question Title */}
-                    <h3
-                      className={cn(
-                        "text-sm sm:text-base font-semibold leading-snug transition-colors",
-                        isActive
-                          ? "text-foreground"
-                          : "text-foreground/80 group-hover:text-foreground",
-                      )}
-                    >
-                      {item.question}
-                    </h3>
-                  </div>
-                </div>
-
-                {/* Animated Expand Chevron */}
-                <div
-                  style={{
-                    rotate: isActive ? "180deg" : "0deg",
-                    transition:
-                      "rotate 0.25s cubic-bezier(0.42, 0, 0.58, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
-                  }}
-                  className={cn(
-                    "shrink-0 size-7 rounded-full flex items-center justify-center border transition-colors mt-0.5",
-                    isActive
-                      ? "bg-primary/10 border-primary/30 text-primary"
-                      : "bg-muted/50 border-border/50 text-muted-foreground group-hover:text-foreground group-hover:border-primary/20",
-                  )}
-                >
-                  <ChevronDown className="size-4" />
-                </div>
-              </button>
-
-              {/* Accordion Expandable Answer */}
-              <div
-                inert={!isActive}
-                style={{
-                  display: "grid",
-                  gridTemplateRows: isActive ? "1fr" : "0fr",
-                  opacity: isActive ? 1 : 0,
-                  transition: `grid-template-rows 0.25s ${EASE}, opacity 0.25s ${EASE}`,
-                }}
-              >
-                <div className="min-h-0 overflow-hidden">
-                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0 border-t border-border/40 text-sm text-muted-foreground leading-relaxed">
-                    <p className="pt-3 text-[13px] sm:text-sm text-foreground/80">
-                      {item.answer}
-                    </p>
-
-                    <div className="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-border/30 text-xs">
-                      <span className="text-xs text-muted-foreground/80 flex items-center gap-1.5">
-                        <MapPin className="size-3 text-primary" />
-                        <span>{item.location}</span>
-                      </span>
-                      <span className="font-mono text-[11px] text-primary/90">
-                        {item.maxWidth}×{item.height}px
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+      <div className="lg:col-span-6 w-full">
+        {/* One question always stays open: the canvas needs a photo to show. */}
+        <FAQList
+          items={listItems}
+          activeId={activeId}
+          onChange={(id) => id && setActiveId(id)}
+        />
       </div>
     </div>
   );
@@ -389,35 +296,37 @@ export function FAQSection({
   return (
     <section
       id={id}
-      className={cn(
-        "py-16 md:py-24 relative overflow-hidden bg-background border-t border-border/40",
-        className
-      )}
+      className={cn("relative overflow-hidden py-16 md:py-24", className)}
     >
       {showGlows && (
         <>
           {/* Ambient background glows */}
-          <div className="pointer-events-none absolute top-10 left-1/4 -translate-x-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-3xl opacity-60" />
-          <div className="pointer-events-none absolute bottom-10 right-1/4 w-[500px] h-[300px] bg-primary/5 rounded-full blur-3xl opacity-50" />
+          <div className="pointer-events-none absolute left-1/4 top-10 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-primary/5 opacity-60 blur-3xl" />
+          <div className="pointer-events-none absolute bottom-10 right-1/4 h-[300px] w-[500px] rounded-full bg-primary/5 opacity-50 blur-3xl" />
         </>
       )}
 
-      <div className="max-w-[1320px] mx-auto px-6 md:px-8 relative z-10">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-6 md:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
           {eyebrow && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.04] backdrop-blur px-3 py-1 text-[12px] text-foreground/90 mb-4 border border-foreground/[0.06]">
-              <Sparkles className="size-3.5 text-primary" />
+            <div
+              className={cn(
+                FAQ_SURFACE,
+                "mb-5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-foreground",
+              )}
+            >
+              <SparklesIcon className="size-3.5 text-primary" animated={false} />
               <span>{eyebrow}</span>
             </div>
           )}
 
-          <h2 className="font-serif font-normal text-[clamp(26px,3.6vw,46px)] leading-[1.15] tracking-[-0.02em] text-foreground mb-3">
+          <h2 className="mb-4 font-serif text-[clamp(28px,3.8vw,48px)] font-normal leading-[1.1] tracking-[-0.02em] text-foreground">
             {title}
           </h2>
 
           {description && (
-            <p className="text-[15px] leading-[1.65] text-foreground/45 max-w-[490px] mx-auto">
+            <p className="mx-auto max-w-[520px] text-[15px] leading-[1.65] text-muted-foreground">
               {description}
             </p>
           )}

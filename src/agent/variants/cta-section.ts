@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * CTA section: 4 looks of one registry item (`cta-section`), chosen with the
+ * CTA section: 5 looks of one registry item (`cta-section`), chosen with the
  * `variant` prop. The block also has `minimal` and `split` variants, but the
  * docs page has no preview for them, so they are not listed. Claims come from
  * src/app/docs/[framework]/cta-section/page.mdx.
@@ -9,7 +9,7 @@ import type { PageVariants } from "./types";
 export const ctaSection: PageVariants = {
   slug: "cta-section",
   intro:
-    "A closing call-to-action block. Four designs, from a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.",
+    "A closing call-to-action block. Five designs, from a newsletter card with a hanging sponsor tab to a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.",
   whenNot: [
     {
       use: "Pricing",
@@ -23,9 +23,35 @@ export const ctaSection: PageVariants = {
     },
   ],
   gotchas: [
-    "All four are looks of the one `cta-section` item: install it once and set `variant` from the index. The default, if you set none, is `brand-pillars`.",
+    "Five looks share the `cta-section` item: install it once and set `variant` from the index. The developer waitlist is the separate `cta-signup` item. The default, if you set none, is `brand-pillars`.",
   ],
   variants: [
+    {
+      id: "developer-waitlist",
+      group: "Sign-up",
+      label: "Developer beta waitlist",
+      summary: "A sign-up section for a developer tool beta, in its own `cta-signup` item with no `variant` prop.",
+      bestFor: ["a beta or waitlist sign-up for a developer product"],
+      avoidIf: ["you want a promotional offer or an app download close"],
+      traits: ["sign-up form", "own item"],
+      item: "cta-signup",
+      demo: "cta-signup",
+      example: "Developer tool beta waitlist",
+    },
+    {
+      id: "subscribe-folder",
+      group: "Sign-up",
+      label: "Subscribe folder",
+      summary: "A newsletter card with an email field, a liquid-fill Subscribe button and a logo marquee, under a folder-tab step.",
+      bestFor: ["a newsletter or waitlist close with a row of sponsors or customers beneath it"],
+      avoidIf: ["there is nothing to put on the tab and you only need a bare form"],
+      traits: ["liquid-fill submit button", "folder-tab step with a concave curve", "blur-in copy"],
+      item: "cta-section",
+      demo: "cta-section",
+      example: 'Subscribe Folder — variant="subscribe-folder"',
+      props: { variant: "subscribe-folder" },
+      setProps: { variant: "subscribe-folder" },
+    },
     {
       id: "offer-showcase",
       group: "Offers and apps",

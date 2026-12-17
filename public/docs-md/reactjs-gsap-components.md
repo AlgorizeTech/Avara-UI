@@ -60,6 +60,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Marketing Sections**
 
+- [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards, a divider grid and two kinds…
 - [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, built from the library's own pieces. (Motion build available)
 
 **More Sections**

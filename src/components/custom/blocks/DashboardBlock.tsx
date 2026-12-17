@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useActivePill, useHoverPill } from "@/lib/animate";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -131,13 +132,6 @@ export interface DashboardPayment {
   date: Date | string;
 }
 
-/** Glass: a tile in the activity pane's shortcut grid. The first one takes the brand fill. */
-export interface DashboardShortcut {
-  label: string;
-  href: string;
-  icon?: React.ReactNode;
-}
-
 export interface DashboardLinks {
   activity?: string;
   traffic?: string;
@@ -172,8 +166,6 @@ export interface DashboardProps
   authors?: Partial<Record<DashboardPeriod, DashboardAuthor[]>>;
   /** Glass: the recent payments table. Leave it out and the pane is not shown. */
   payments?: DashboardPayment[];
-  /** Glass: shortcut tiles beside the activity stages. */
-  shortcuts?: DashboardShortcut[];
   defaultPeriod?: DashboardPeriod;
   /** Replaces the built-in CSV download of the overview series. */
   onExport?: (period: DashboardPeriod) => void;
@@ -342,25 +334,51 @@ function useNow(fixed?: Date) {
 // ==========================================
 // TOKENS & SHARED PIECES
 // ==========================================
-// The section paints its own canvas: a quiet tint of the theme colour with
-// glows at three corners, two of them in neighbouring hues where the browser
-// can derive them.
+// The section sits on the page's own background: no tint, no glows.
 const ROOT_TOKENS =
   "[--dash-accent:var(--primary)] [--dash-well:color-mix(in_oklab,var(--primary)_5%,color-mix(in_oklab,var(--foreground)_5%,var(--card)))] [--dash-track:color-mix(in_oklab,var(--primary)_9%,var(--card))] [--dash-mark-muted:color-mix(in_oklab,var(--primary)_26%,var(--card))] [--dash-cat-1:#6356d1] [--dash-cat-2:#e87ba4] [--dash-cat-3:#eda100] [--dash-cat-4:#1baf7a] [--dash-cat-other:#c2c7d0] [--dash-up:#137a39] [--dash-down:#b91c1c] dark:[--dash-accent:color-mix(in_oklab,var(--primary)_72%,white)] dark:[--dash-cat-1:#8f84ec] dark:[--dash-cat-2:#d55181] dark:[--dash-cat-3:#c98500] dark:[--dash-cat-4:#199e70] dark:[--dash-cat-other:#566072] dark:[--dash-up:#4ade80] dark:[--dash-down:#fa8585]";
-
-const CANVAS_STYLE: React.CSSProperties = {
-  backgroundColor: "color-mix(in oklab, var(--primary) 4%, var(--background))",
-  backgroundImage: [
-    "radial-gradient(56rem 44rem at 0% 0%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%)",
-    "radial-gradient(52rem 38rem at 100% 0%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 70%)",
-    "radial-gradient(46rem 40rem at 0% 100%, color-mix(in oklab, var(--primary) 11%, transparent), transparent 72%)",
-  ].join(", "),
-};
 
 const PANEL =
   "rounded-[24px] bg-card text-card-foreground ring-1 ring-foreground/[0.08] shadow-[0_1px_2px_rgb(16_24_40/0.04),0_16px_32px_-20px_rgb(16_24_40/0.14)] dark:shadow-none";
 const FOCUS =
   "outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--primary)_60%,transparent)]";
+// Content swaps blur in (design.md "Blur recipe"); replay it by changing `key`.
+const BLUR_IN_CSS = `
+@keyframes dash-blur-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.dash-blur-in { animation: dash-blur-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .dash-blur-in { animation: none; } }
+`;
+
+/**
+ * Options with one pill gliding to the active one and a fainter pill that
+ * follows the pointer (design.md "Sliding pill indicator" and "Sliding hover
+ * pill"). Children are `relative z-10`, carry `data-pill`, and the selected one
+ * `data-active="true"`.
+ */
+function PillTrack({
+  hoverClassName = "rounded-xl bg-foreground/[0.06]",
+  activeClassName = "rounded-xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+  className,
+  children,
+  ...rest
+}: React.HTMLAttributes<HTMLDivElement> & { hoverClassName?: string; activeClassName?: string }) {
+  const { containerProps, pillRef: hoverRef } = useHoverPill<HTMLDivElement>();
+  const activeRef = useActivePill();
+  return (
+    <div {...rest} {...containerProps} className={cn("relative", className)}>
+      <span ref={hoverRef} aria-hidden="true" className={cn("pointer-events-none absolute left-0 top-0 opacity-0", hoverClassName)} />
+      <span ref={activeRef} aria-hidden="true" className={cn("pointer-events-none absolute left-0 top-0 opacity-0", activeClassName)} />
+      {children}
+    </div>
+  );
+}
+
+// A list that outgrows its fixed-height card scrolls inside it (thin, themed bar).
+const SCROLL =
+  "[overflow-y:auto] [scrollbar-width:thin] [scrollbar-color:color-mix(in_oklab,var(--foreground)_24%,transparent)_transparent]";
 const SLICE_COLORS = ["var(--dash-cat-1)", "var(--dash-cat-2)", "var(--dash-cat-3)"];
 const OTHER_COLOR = "var(--dash-cat-other)";
 
@@ -380,12 +398,16 @@ function PanelHeader({
   linkComponent: React.ElementType;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4">
+    <div className="flex items-center justify-between gap-3">
       <div className="min-w-0">
-        <h2 id={id} className="text-base font-medium leading-6 text-foreground">
+        <h2 id={id} title={title} className="truncate text-[15px] font-medium leading-5 text-foreground">
           {title}
         </h2>
-        {caption && <p className="text-[13px] leading-5 text-muted-foreground">{caption}</p>}
+        {caption && (
+          <p title={caption} className="truncate text-xs leading-4 text-muted-foreground">
+            {caption}
+          </p>
+        )}
       </div>
       {href && (
         <Link
@@ -393,7 +415,7 @@ function PanelHeader({
           aria-label={linkLabel}
           title={linkLabel}
           className={cn(
-            "grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:bg-[var(--dash-well)] hover:text-foreground",
+            "grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:bg-[var(--dash-well)] hover:text-foreground",
             FOCUS,
           )}
         >
@@ -545,7 +567,7 @@ function TickGauge({
 }) {
   const units = allocateUnits(slices, GAUGE_TICKS);
   return (
-    <div className="relative mx-auto w-full max-w-[20rem]">
+    <div className="relative mx-auto w-full max-w-[9.5rem]">
       <svg viewBox="0 0 300 156" className="block w-full" role="img" aria-label={label}>
         {units.map((unit, index) => {
           const angle = Math.PI - (index / (GAUGE_TICKS - 1)) * Math.PI;
@@ -590,7 +612,7 @@ function Barcode({
   return (
     <div
       aria-hidden="true"
-      className="mt-5 flex h-12 items-stretch gap-[3px]"
+      className="mt-3 flex h-9 items-stretch gap-[3px]"
       onPointerLeave={() => onFocus(null)}
     >
       {units.map((unit, index) => (
@@ -624,13 +646,13 @@ function BreakdownList({
   className?: string;
 }) {
   return (
-    <ul className={cn("space-y-0.5", className)} onPointerLeave={() => onFocus(null)}>
+    <ul className={cn("flex flex-col", className)} onPointerLeave={() => onFocus(null)}>
       {slices.map((slice) => (
         <li
           key={slice.key}
           onPointerEnter={() => onFocus(slice.key)}
           className={cn(
-            "flex items-center gap-3 rounded-xl px-2 py-2 transition-colors duration-150",
+            "flex min-h-7 flex-1 items-center gap-3 rounded-xl px-2 transition-colors duration-150",
             focus === slice.key && "bg-[var(--dash-well)]",
           )}
         >
@@ -672,39 +694,29 @@ function DashboardHeader({
   const greeting = now ? greetingFor(now) : "Welcome back";
 
   return (
-    <header className="relative isolate">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-32 -z-10 h-80 w-[min(40rem,calc(100%+6rem))]"
-        style={{
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, var(--primary) 16%, transparent), transparent)",
-        }}
-      />
-      <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+    <header className="relative">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
         <div className="min-w-0">
           {/* The date only exists once the visitor's clock is read. */}
-          <p className="min-h-5 text-sm text-muted-foreground">{now ? longDate(now) : null}</p>
-          <h1 className="mt-2 text-2xl font-light leading-[1.05] tracking-[-0.03em] text-foreground sm:text-[2.25rem]">
+          <p className="min-h-4 truncate text-xs text-muted-foreground">{now ? longDate(now) : null}</p>
+          <h1 className="mt-1 truncate text-xl font-light leading-tight tracking-[-0.03em] text-foreground sm:text-[1.75rem]">
             {firstName ? `${greeting}, ${firstName}` : greeting}
           </h1>
           {summary && (
-            <p className="mt-3 max-w-[56ch] text-pretty text-[15px] leading-6 text-muted-foreground">
-              {summary}
-            </p>
+            <p className="mt-1 max-w-[56ch] truncate text-sm leading-5 text-muted-foreground">{summary}</p>
           )}
         </div>
         {totals.length > 0 && (
-          <dl className="grid shrink-0 grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 2xl:gap-x-10">
+          <dl className="grid shrink-0 grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 2xl:gap-x-8">
             {totals.map((total) => (
               <div key={total.label} className="min-w-0">
-                <dt className="flex items-center gap-1.5 text-[13px] text-muted-foreground [&_svg]:size-3.5 [&_svg]:shrink-0">
+                <dt className="flex items-center gap-1.5 text-xs text-muted-foreground [&_svg]:size-3.5 [&_svg]:shrink-0">
                   {total.icon}
                   <span className="truncate" title={total.label}>
                     {total.label}
                   </span>
                 </dt>
-                <dd className="mt-2 text-[2rem] font-light leading-none tracking-[-0.03em] text-foreground xl:text-4xl">
+                <dd className="mt-1 text-2xl font-light leading-none tracking-[-0.03em] text-foreground">
                   {formatCompact(total.value)}
                 </dd>
               </div>
@@ -721,7 +733,7 @@ function DashboardHeader({
 // ==========================================
 type ChartForm = "columns" | "line";
 
-const CHART_HEIGHT = 304;
+const CHART_HEIGHT = 208;
 
 function axisTicks(ceiling: number, money: boolean, empty: boolean) {
   if (empty) return [0];
@@ -824,15 +836,15 @@ function OverviewPanel({
   };
 
   return (
-    <section aria-labelledby={`${baseId}-title`} className={cn(PANEL, "overflow-hidden", className)}>
+    <section aria-labelledby={`${baseId}-title`} className={cn(PANEL, "flex flex-col overflow-hidden", className)}>
       <h2 id={`${baseId}-title`} className="sr-only">
         Overview
       </h2>
-      <div
+      <PillTrack
         role="tablist"
         aria-label="Metrics"
         onKeyDown={onTabKeyDown}
-        className="flex gap-px border-b border-foreground/[0.08] bg-foreground/[0.08]"
+        className="m-3 mb-0 flex gap-1 rounded-2xl bg-[var(--dash-well)] p-1"
       >
         {resolved.map((entry) => {
           const selected = entry.metric.id === active?.metric.id;
@@ -846,22 +858,17 @@ function OverviewPanel({
               aria-controls={`${baseId}-panel`}
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveId(entry.metric.id)}
+              data-pill=""
+              data-active={selected}
               className={cn(
-                "group relative flex min-w-0 flex-1 basis-0 flex-col items-start gap-1 bg-card px-2.5 py-3 text-left transition-colors hover:bg-[color-mix(in_oklab,var(--dash-accent)_4%,var(--card))] focus-visible:z-10 sm:flex-auto sm:gap-1.5 sm:px-4 sm:py-3.5",
-                "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color-mix(in_oklab,var(--primary)_60%,transparent)]",
+                "group relative z-10 flex min-w-0 flex-1 basis-0 flex-col items-start gap-0.5 rounded-xl px-2.5 py-2 text-left sm:flex-auto sm:px-3.5",
+                "outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--primary)_60%,transparent)]",
               )}
             >
               <span
-                aria-hidden="true"
                 className={cn(
-                  "absolute inset-x-0 bottom-0 h-[3px] origin-center bg-[var(--dash-accent)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                  selected ? "scale-x-100" : "scale-x-0",
-                )}
-              />
-              <span
-                className={cn(
-                  "flex max-w-full items-center gap-2 text-xs leading-4 transition-colors sm:text-[13px] sm:leading-5",
-                  selected ? "text-foreground" : "text-muted-foreground",
+                  "flex max-w-full items-center gap-2 text-xs leading-4 transition-colors duration-300",
+                  selected ? "text-foreground" : "text-muted-foreground group-hover:text-foreground",
                 )}
               >
                 {entry.metric.icon && (
@@ -871,8 +878,8 @@ function OverviewPanel({
                 )}
                 <span className="truncate">{entry.metric.label}</span>
               </span>
-              <span className="flex min-h-[1.75rem] max-w-full flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1.5">
-                <span className="text-[1.0625rem] font-normal leading-6 tracking-[-0.02em] tabular-nums text-foreground sm:text-[1.3125rem] sm:leading-7">
+              <span className="flex max-w-full flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-x-1.5">
+                <span className="text-base font-normal leading-6 tracking-[-0.02em] tabular-nums text-foreground sm:text-lg">
                   {entry.formatShort(entry.current)}
                 </span>
                 {entry.change !== null && (
@@ -882,16 +889,16 @@ function OverviewPanel({
             </button>
           );
         })}
-      </div>
+      </PillTrack>
 
       {active && (
         <div
           id={`${baseId}-panel`}
           role="tabpanel"
           aria-labelledby={`${baseId}-tab-${active.metric.id}`}
-          className="px-5 pb-5 pt-4 sm:px-6 sm:pb-6"
+          className="min-h-0 flex-1 px-4 pb-4 pt-3 sm:px-5"
         >
-          <figure className="m-0">
+          <figure key={active.metric.id} className="dash-blur-in m-0">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
               <figcaption className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-5">
                 <span className="sr-only">{active.metric.label}, </span>
@@ -942,9 +949,9 @@ function OverviewPanel({
                 </ToggleGroup>
               </div>
             </div>
-            <div className="mt-2 min-h-[304px]">
+            <div className="mt-1 min-h-[208px]">
               {active.points.length === 0 ? (
-                <EmptyState title="No data for this period yet" className="h-[304px]" />
+                <EmptyState title="No data for this period yet" className="h-[208px]" />
               ) : form === "line" ? (
                 <ChartBlock
                   type="line"
@@ -1020,7 +1027,7 @@ function ColumnsChart({ entry }: { entry: ResolvedMetric }) {
         }}
         className={cn("relative rounded-2xl", FOCUS)}
       >
-        <div className="h-[16.5rem] pt-10">
+        <div className="h-[11.5rem] pt-8">
           <div className="relative h-full">
             <div aria-hidden="true" className="absolute inset-y-0 left-0 w-9">
               {ticks.map((tick) => (
@@ -1150,7 +1157,7 @@ const STATUS_STYLES: Record<string, string> = {
   failed: "bg-[color-mix(in_oklab,var(--dash-down)_10%,transparent)] text-[var(--dash-down)]",
 };
 
-const FEED_LENGTH = 6;
+const FEED_LENGTH = 8;
 
 function ActivityPanel({
   activity,
@@ -1174,10 +1181,10 @@ function ActivityPanel({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     tabPaneRef.current?.animate(
       [
-        { opacity: 0, transform: "translateY(3px)" },
-        { opacity: 1, transform: "none" },
+        { opacity: 0, transform: "translateY(8px)", filter: "blur(8px)" },
+        { opacity: 1, transform: "none", filter: "blur(0px)" },
       ],
-      { duration: 220, easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+      { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
     );
   }, [tab]);
   const current = ACTIVITY_TABS.find((option) => option.value === tab) ?? ACTIVITY_TABS[0];
@@ -1202,7 +1209,7 @@ function ActivityPanel({
     : [{ key: "all", label: "", items }];
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-5 sm:p-6 h-[580px] min-h-[580px]", className)}>
+    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-4 sm:p-5", className)}>
       <PanelHeader
         id={`${id}-title`}
         title="Recent activity"
@@ -1211,38 +1218,48 @@ function ActivityPanel({
         linkLabel="Open all activity"
         linkComponent={Link}
       />
-      <div className="shrink-0 w-full mt-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x">
-        <div className="inline-flex w-max items-center gap-1 rounded-lg bg-[var(--tbl-well,color-mix(in_oklab,var(--primary)_5%,color-mix(in_oklab,var(--foreground)_5%,var(--card))))] p-1">
+      <div className="mt-3 w-full shrink-0 touch-pan-x [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <PillTrack
+          role="tablist"
+          aria-label="Activity type"
+          hoverClassName="rounded-full bg-foreground/[0.06]"
+          activeClassName="rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]"
+          className="inline-flex w-max items-center gap-1 rounded-full bg-[var(--dash-well)] p-1"
+        >
           {ACTIVITY_TABS.map((option) => {
             const selected = tab === option.value;
             return (
               <button
                 key={option.value}
                 type="button"
+                role="tab"
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                data-pill=""
+                data-active={selected}
                 onClick={() => setTab(option.value)}
                 className={cn(
-                  "shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150",
-                  selected
-                    ? "bg-card text-foreground shadow-sm ring-1 ring-foreground/[0.08]"
-                    : "text-muted-foreground hover:text-foreground",
+                  "relative z-10 shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition-colors duration-500",
+                  FOCUS,
+                  selected ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {option.label}
               </button>
             );
           })}
-        </div>
+        </PillTrack>
       </div>
-      {/* Permanently fixed height matching all 6 items: zero shrinkage, zero expansion */}
-      <div className="mt-5 h-[420px] min-h-[420px] flex-1 overflow-hidden">
-        <div ref={tabPaneRef} key={tab} className="h-full min-h-[435px]">
+      {/* Fixed card height; a long day list scrolls inside instead of growing the card. */}
+      <div className="mt-3 min-h-0 flex-1 overflow-hidden">
+        <div ref={tabPaneRef} key={tab} className={cn("h-full pr-1", SCROLL)}>
           {items.length ? (
-              <div className="space-y-5">
+              <div className="space-y-3">
                 {groups.map((group) => (
                   <section key={group.key} aria-label={group.label || undefined}>
-                    {group.label && <h3 className="mb-3 text-xs font-medium text-muted-foreground">{group.label}</h3>}
+                    {group.label && <h3 className="mb-2 text-xs font-medium text-muted-foreground">{group.label}</h3>}
                     {/* The rail runs chip centre to chip centre; chips sit on top of it. */}
-                    <ol className="relative space-y-4 before:absolute before:inset-y-4 before:left-4 before:w-px before:bg-foreground/[0.12]">
+                    <ol className="relative space-y-3 before:absolute before:inset-y-4 before:left-4 before:w-px before:bg-foreground/[0.12]">
                       {group.items.map((item) => {
                         const type = ACTIVITY_TYPES[item.type];
                         const Icon = type.icon;
@@ -1302,7 +1319,7 @@ function ActivityPanel({
                 ))}
               </div>
             ) : (
-              <EmptyState icon={<Inbox />} title={current?.empty ?? "No activity yet"} className="h-full min-h-[380px] flex flex-col items-center justify-center">
+              <EmptyState icon={<Inbox />} title={current?.empty ?? "No activity yet"} className="flex h-full flex-col items-center justify-center">
                 New events show up here as they happen.
               </EmptyState>
             )}
@@ -1365,7 +1382,7 @@ function TrafficSourcesPanel({
     : `No visits ${copy.trafficPhrase}`;
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-5 sm:p-6", className)}>
+    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-4 sm:p-5", className)}>
       <PanelHeader
         id={`${id}-title`}
         title="Traffic sources"
@@ -1379,16 +1396,16 @@ function TrafficSourcesPanel({
           Connect visitor tracking to see where people come from.
         </EmptyState>
       ) : (
-        <div className="mt-5 flex flex-1 flex-col">
+        <div className="mt-3 flex flex-1 flex-col">
           <TickGauge slices={slices} focus={focus} onFocus={setFocus} label={gaugeLabel}>
-            <span className="text-[2rem] font-light leading-none tracking-[-0.02em] text-foreground">
+            <span className="text-2xl font-light leading-none tracking-[-0.02em] text-foreground">
               {formatCompact(total)}
             </span>
-            <span className="mt-1.5 text-xs text-muted-foreground">{plural(total, ["visit", "visits"])}</span>
+            <span className="mt-1 text-xs text-muted-foreground">{plural(total, ["visit", "visits"])}</span>
           </TickGauge>
           {total ? (
             <>
-              <BreakdownList slices={slices} focus={focus} onFocus={setFocus} className="mt-5" />
+              <BreakdownList slices={slices} focus={focus} onFocus={setFocus} className="mt-2 flex-1" />
               {signUps !== undefined && <ConversionRate signUps={signUps} visits={total} />}
             </>
           ) : (
@@ -1408,8 +1425,8 @@ function ConversionRate({ signUps, visits }: { signUps: number; visits: number }
   const rate = signUps / visits;
   const valid = rate <= 1;
   return (
-    <div className="mt-auto pt-5">
-      <div className="border-t border-foreground/[0.08] pt-4">
+    <div className="mt-auto pt-3">
+      <div className="border-t border-foreground/[0.08] pt-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-1 text-[13px] text-muted-foreground">
             Visit to sign-up rate
@@ -1420,7 +1437,7 @@ function ConversionRate({ signUps, visits }: { signUps: number; visits: number }
         <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--dash-track)]">
           <div className="h-full rounded-full bg-[var(--dash-accent)]" style={{ width: `${valid ? rate * 100 : 0}%` }} />
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-1.5 truncate text-xs text-muted-foreground">
           {valid
             ? `${formatNumber(signUps)} ${plural(signUps, ["sign-up", "sign-ups"])} from ${formatNumber(visits)} ${plural(visits, ["visit", "visits"])}`
             : `${formatNumber(signUps)} sign-ups outnumber the ${formatNumber(visits)} tracked visits.`}
@@ -1451,7 +1468,7 @@ function CountriesPanel({
   const leader = slices[0];
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-5 sm:p-6", className)}>
+    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-4 sm:p-5", className)}>
       <PanelHeader
         id={`${id}-title`}
         title="Visitors by country"
@@ -1470,19 +1487,19 @@ function CountriesPanel({
         </EmptyState>
       ) : (
         <>
-          <div className="mt-5">
+          <div className="mt-3">
             <p className="flex items-baseline gap-2">
-              <span className="text-[2rem] font-light leading-none tracking-[-0.02em] text-foreground">
+              <span className="text-2xl font-light leading-none tracking-[-0.02em] text-foreground">
                 {formatNumber(countryCount)}
               </span>
               <span className="text-sm text-muted-foreground">{plural(countryCount, ["country", "countries"])}</span>
             </p>
-            <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
+            <p className="mt-1 truncate text-[13px] leading-5 text-muted-foreground">
               {leader.name} accounts for {formatShare(leader.share)} of visits.
             </p>
           </div>
           <Barcode slices={slices} focus={focus} onFocus={setFocus} />
-          <BreakdownList slices={slices} focus={focus} onFocus={setFocus} showCodes className="mt-4" />
+          <BreakdownList slices={slices} focus={focus} onFocus={setFocus} showCodes className="mt-2 flex-1" />
         </>
       )}
     </section>
@@ -1505,12 +1522,12 @@ function TopAuthorsPanel({
   const id = useId();
   const copy = PERIOD_COPY[period];
   const ranked = [...authors].filter((author) => author.posts > 0).sort((a, b) => b.posts - a.posts);
-  const shown = ranked.slice(0, 5);
+  const shown = ranked.slice(0, 10);
   const totalPosts = sum(ranked.map((author) => author.posts));
   const leaderPosts = shown[0]?.posts ?? 0;
 
   return (
-    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-5 sm:p-6", className)}>
+    <section aria-labelledby={`${id}-title`} className={cn(PANEL, "flex flex-col p-4 sm:p-5", className)}>
       <PanelHeader
         id={`${id}-title`}
         title="Top authors"
@@ -1521,13 +1538,13 @@ function TopAuthorsPanel({
       />
       {shown.length ? (
         <>
-          <p className="mt-5 text-[13px] text-muted-foreground">
+          <p className="mt-3 text-[13px] text-muted-foreground">
             <span className="font-medium text-foreground">{formatNumber(totalPosts)}</span>{" "}
             {plural(totalPosts, ["post", "posts"])} from{" "}
             <span className="font-medium text-foreground">{formatNumber(ranked.length)}</span>{" "}
             {plural(ranked.length, ["author", "authors"])}
           </p>
-          <ol className="mt-5 space-y-4">
+          <ol className={cn("mt-3 flex min-h-0 flex-1 flex-col justify-between gap-3 pr-1 [&>li]:shrink-0", SCROLL)}>
             {shown.map((author, index) => {
               const leads = index === 0;
               return (
@@ -1631,6 +1648,7 @@ function describeToday(metrics: DashboardMetric[]) {
 // radius, display) still win. Dark mode re-sets every token the light block
 // sets, because both selectors have the same specificity.
 const GLASS_CSS = `
+${BLUR_IN_CSS}
 [data-dashboard-glass] {
   --dash-accent: var(--primary);
   --muted-foreground: oklch(0.49 0.012 265);
@@ -1727,11 +1745,25 @@ const GLASS_CSS = `
   --dash-sheen: linear-gradient(150deg, var(--dash-sheen-1), var(--dash-sheen-2) 42%, var(--dash-sheen-3));
   --dash-lit: inset 0 1px 0 0 var(--dash-edge), inset 0 0 0 1px var(--dash-rim), 0 0 0 1px var(--dash-border);
   background-color: var(--dash-canvas);
-  background-image:
-    radial-gradient(40rem 30rem at 4% 6%, var(--dash-blob-1), transparent 70%),
-    radial-gradient(44rem 34rem at 98% 28%, var(--dash-blob-2), transparent 70%),
-    radial-gradient(38rem 30rem at 26% 80%, var(--dash-blob-3), transparent 70%),
-    radial-gradient(84rem 34rem at 62% 122%, var(--dash-glow), transparent 72%);
+}
+
+/* Over a photo the panes are frosted: a stronger tint plus a backdrop blur. */
+[data-dashboard-glass]:not([data-liquid="true"]) {
+  --dash-pane: rgb(255 255 255 / 0.58);
+  --dash-card: rgb(255 255 255 / 0.5);
+  --dash-card-strong: rgb(255 255 255 / 0.62);
+}
+
+:where(.dark) [data-dashboard-glass]:not([data-liquid="true"]),
+[data-dashboard-glass]:not([data-liquid="true"]):where(.dark) {
+  --dash-pane: rgb(18 20 26 / 0.58);
+  --dash-card: rgb(18 20 26 / 0.5);
+  --dash-card-strong: rgb(18 20 26 / 0.62);
+}
+
+[data-dashboard-glass]:not([data-liquid="true"]) .dg-pane,
+[data-dashboard-glass]:not([data-liquid="true"]) .dg-card {
+  backdrop-filter: blur(18px) saturate(1.2);
 }
 
 [data-dashboard-glass][data-liquid="true"] {
@@ -1873,10 +1905,13 @@ const GLASS_CSS = `
 }
 `;
 
+const GLASS_BG =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg";
+
 const GLASS_FOCUS =
   "outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--dash-accent)_60%,transparent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
-const GLASS_PANE = "dg-pane rounded-[28px] p-5 sm:p-6";
-const GLASS_CHART_HEIGHT = "h-[15.5rem] @3xl:h-[20.5rem]";
+const GLASS_PANE = "dg-pane rounded-[24px] p-4 sm:p-5";
+const GLASS_CHART_HEIGHT = "h-[10rem] @3xl:h-[12rem]";
 
 // Server and client agree only on markup that never reads the clock or the
 // time zone, so layout effects run on the client alone.
@@ -1897,7 +1932,7 @@ function hueFor(name: string) {
 }
 
 /** A round avatar: the photo when it loads, initials otherwise. Decorative; a name always sits beside it. */
-function GlassAvatar({ name, src, size = "md" }: { name: string; src?: string; size?: "md" | "lg" }) {
+function GlassAvatar({ name, src, size = "md" }: { name: string; src?: string; size?: "sm" | "md" | "lg" }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const showImage = Boolean(src) && failedSrc !== src;
   const hue = hueFor(name);
@@ -1906,7 +1941,7 @@ function GlassAvatar({ name, src, size = "md" }: { name: string; src?: string; s
       aria-hidden="true"
       className={cn(
         "relative grid shrink-0 select-none place-items-center overflow-hidden rounded-full font-medium",
-        size === "lg" ? "size-11 text-sm" : "size-9 text-xs",
+        size === "lg" ? "size-11 text-sm" : size === "sm" ? "size-7 text-[11px]" : "size-9 text-xs",
       )}
       style={
         showImage
@@ -1945,12 +1980,16 @@ function GlassPaneHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4">
+    <div className="flex items-center justify-between gap-3">
       <div className="min-w-0">
-        <h2 id={id} className="text-[17px] font-semibold leading-6 tracking-[-0.01em] text-foreground">
+        <h2 id={id} title={title} className="truncate text-[15px] font-semibold leading-5 tracking-[-0.01em] text-foreground">
           {title}
         </h2>
-        {caption && <p className="mt-0.5 text-[13px] leading-5 text-muted-foreground">{caption}</p>}
+        {caption && (
+          <p title={caption} className="truncate text-xs leading-4 text-muted-foreground">
+            {caption}
+          </p>
+        )}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
     </div>
@@ -2006,14 +2045,14 @@ function GlassHeader({
   const greeting = now ? greetingFor(now) : "Welcome back";
 
   return (
-    <header className="flex flex-col gap-5 @5xl:flex-row @5xl:items-end @5xl:justify-between">
+    <header className="flex flex-col gap-3 @5xl:flex-row @5xl:items-end @5xl:justify-between">
       <div className="min-w-0">
-        <p className="min-h-5 text-[13px] text-muted-foreground">{now ? longDate(now) : null}</p>
-        <h1 className="mt-1.5 text-[1.75rem] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground @xl:text-[2rem]">
+        <p className="min-h-4 truncate text-xs text-muted-foreground">{now ? longDate(now) : null}</p>
+        <h1 className="mt-1 truncate text-xl font-semibold leading-tight tracking-[-0.025em] text-foreground @xl:text-[1.5rem]">
           {firstName ? `${greeting}, ${firstName}` : greeting}
         </h1>
         {summary && (
-          <p className="mt-2 max-w-[60ch] text-pretty text-[15px] leading-6 text-muted-foreground">{summary}</p>
+          <p className="mt-1 max-w-[60ch] truncate text-sm leading-5 text-muted-foreground">{summary}</p>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -2025,7 +2064,7 @@ function GlassHeader({
             if (next === "day" || next === "week" || next === "month") onPeriodChange(next);
           }}
           aria-label="Reporting period"
-          className="dg-seg h-11"
+          className="dg-seg h-10"
         >
           {PERIODS.map((option) => (
             <ToggleGroupItem key={option.value} value={option.value}>
@@ -2036,7 +2075,7 @@ function GlassHeader({
         <button
           type="button"
           onClick={onExport}
-          className="dg-round inline-flex h-11 items-center gap-2 px-5 text-sm font-medium text-foreground"
+          className="dg-round inline-flex h-10 items-center gap-2 px-4 text-sm font-medium text-foreground"
         >
           <Download className="size-4" aria-hidden="true" />
           Export
@@ -2068,7 +2107,7 @@ function GlassKpiCards({
   linkComponent: React.ElementType;
 }) {
   return (
-    <section aria-label="Totals" className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @5xl:grid-cols-4 @5xl:gap-5">
+    <section aria-label="Totals" className="grid grid-cols-1 gap-3 @xl:grid-cols-2 @5xl:grid-cols-4">
       {totals.map((total, index) => {
         const hero = index === 0;
         const metric = total.metric ? metrics.find((entry) => entry.id === total.metric) : undefined;
@@ -2077,11 +2116,11 @@ function GlassKpiCards({
           <article
             key={total.label}
             className={cn(
-              "relative flex min-w-0 flex-col overflow-hidden rounded-[24px] p-5",
+              "relative flex min-w-0 flex-col overflow-hidden rounded-[22px] p-4",
               hero ? "dg-kpi-hero" : "dg-pane text-foreground",
             )}
           >
-            <div className="flex min-h-9 items-start justify-between gap-3">
+            <div className="flex min-h-8 items-center justify-between gap-3">
               <h3 className="flex min-w-0 items-center gap-2 text-[15px] font-medium leading-6 [&_svg]:size-4 [&_svg]:shrink-0">
                 {total.icon && (
                   <span aria-hidden="true" className={hero ? "opacity-80" : "text-muted-foreground"}>
@@ -2096,7 +2135,7 @@ function GlassKpiCards({
                   aria-label={linkLabel}
                   title={linkLabel}
                   className={cn(
-                    "size-9",
+                    "size-8",
                     hero
                       ? "grid shrink-0 place-items-center rounded-full bg-[var(--primary-foreground)] text-[var(--primary)] transition-opacity hover:opacity-90 outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-foreground)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                       : "dg-round",
@@ -2107,13 +2146,13 @@ function GlassKpiCards({
               )}
             </div>
             <p
-              className="mt-4 text-[2.5rem] font-semibold leading-none tracking-[-0.035em] tabular-nums"
+              className="mt-2 text-[2rem] font-semibold leading-none tracking-[-0.035em] tabular-nums"
               title={formatNumber(total.value)}
             >
               {formatCompact(total.value)}
             </p>
             {metric && (
-              <p className={cn("mt-4 text-[13px] leading-5", hero ? "opacity-85" : "text-muted-foreground")}>
+              <p title={describeAdded(metric, period)} className={cn("mt-1.5 truncate text-xs leading-4", hero ? "opacity-85" : "text-muted-foreground")}>
                 {describeAdded(metric, period)}
               </p>
             )}
@@ -2171,13 +2210,15 @@ function GlassOverviewPanel({
         title="Overview"
         caption={`Pick a metric to chart it, ${copy.current} first`}
       />
-      <div className="mt-5 grid flex-1 gap-5 @3xl:grid-cols-[minmax(0,14.5rem)_minmax(0,1fr)] @3xl:gap-6">
-        <div
+      <div className="mt-3 grid flex-1 gap-3 @3xl:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] @3xl:gap-5">
+        <PillTrack
           role="tablist"
           aria-label="Metrics"
           aria-orientation="vertical"
           onKeyDown={onTabKeyDown}
-          className="grid grid-cols-2 gap-2.5 @3xl:grid-cols-1 @3xl:content-start"
+          hoverClassName="rounded-2xl bg-foreground/[0.06]"
+          activeClassName="dg-active rounded-2xl"
+          className="grid grid-cols-2 gap-1 @3xl:grid-cols-1 @3xl:content-start"
         >
           {resolved.map((entry) => {
             const selected = entry.metric.id === active?.metric.id;
@@ -2191,15 +2232,18 @@ function GlassOverviewPanel({
                 aria-controls={`${baseId}-panel`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(entry.metric.id)}
+                data-pill=""
+                data-active={selected}
+                title={`${capitalize(copy.current)}${entry.change !== null ? `, vs ${copy.previous}` : ""}`}
                 className={cn(
-                  "flex min-w-0 flex-col items-start gap-1.5 rounded-2xl px-4 py-3 text-left transition-[background-color,color,box-shadow] duration-200",
+                  "relative z-10 flex min-w-0 flex-col items-start gap-0.5 rounded-2xl px-3.5 py-2 text-left transition-colors duration-500",
                   GLASS_FOCUS,
-                  selected ? "dg-active" : "dg-tile hover:bg-[var(--dash-card)]",
+                  selected && "text-[var(--primary-foreground)]",
                 )}
               >
                 <span
                   className={cn(
-                    "flex max-w-full items-center gap-2 text-[13px] leading-5 [&_svg]:size-4 [&_svg]:shrink-0",
+                    "flex max-w-full items-center gap-2 text-xs leading-4 [&_svg]:size-4 [&_svg]:shrink-0",
                     selected ? "opacity-85" : "text-muted-foreground",
                   )}
                 >
@@ -2209,7 +2253,7 @@ function GlassOverviewPanel({
                 <span className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
                   <span
                     className={cn(
-                      "text-[1.375rem] font-semibold leading-7 tracking-[-0.02em] tabular-nums",
+                      "text-lg font-semibold leading-6 tracking-[-0.02em] tabular-nums",
                       !selected && "text-foreground",
                     )}
                   >
@@ -2217,14 +2261,10 @@ function GlassOverviewPanel({
                   </span>
                   {entry.change !== null && <DeltaBadge change={entry.change} onFill={selected} />}
                 </span>
-                <span className={cn("text-xs leading-4", selected ? "opacity-80" : "text-muted-foreground")}>
-                  {capitalize(copy.current)}
-                  {entry.change !== null ? `, vs ${copy.previous}` : ""}
-                </span>
               </button>
             );
           })}
-        </div>
+        </PillTrack>
 
         {active && (
           <div
@@ -2233,14 +2273,14 @@ function GlassOverviewPanel({
             aria-labelledby={`${baseId}-tab-${active.metric.id}`}
             className="min-w-0"
           >
-            <figure className="m-0 flex h-full flex-col">
+            <figure key={active.metric.id} className="dash-blur-in m-0 flex h-full flex-col">
               <figcaption className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
                 <span className="min-w-0">
                   <span className="sr-only">{active.metric.label}, </span>
-                  <span className="block text-[2rem] font-semibold leading-none tracking-[-0.03em] tabular-nums text-foreground">
+                  <span className="block text-2xl font-semibold leading-none tracking-[-0.03em] tabular-nums text-foreground">
                     {active.format(active.total)}
                   </span>
-                  <span className="mt-2 block text-[13px] text-muted-foreground">
+                  <span className="mt-1 block truncate text-xs text-muted-foreground">
                     {active.metric.label} · {copy.window}
                   </span>
                 </span>
@@ -2257,7 +2297,7 @@ function GlassOverviewPanel({
                   </span>
                 )}
               </figcaption>
-              <div className="mt-auto pt-4">
+              <div className="mt-auto pt-2">
                 {active.points.length === 0 ? (
                   <EmptyState title="No data for this period yet" className={GLASS_CHART_HEIGHT} />
                 ) : (
@@ -2552,18 +2592,20 @@ function GlassTrafficPanel({
           Connect visitor tracking to see where people come from.
         </EmptyState>
       ) : (
-        <div className="mt-6 flex flex-1 flex-col">
-          <HalfRing slices={slices} focus={focus} onFocus={setFocus} label={ringLabel}>
-            <span className="text-[2.125rem] font-semibold leading-none tracking-[-0.03em] text-foreground">
-              {formatCompact(total)}
-            </span>
-            <span className="mt-1.5 text-xs text-muted-foreground">
-              {plural(total, ["visit", "visits"])} {copy.trafficPhrase}
-            </span>
-          </HalfRing>
+        <div className="mt-3 flex flex-1 flex-col">
+          <div className="mx-auto w-full max-w-[10rem]">
+            <HalfRing slices={slices} focus={focus} onFocus={setFocus} label={ringLabel}>
+              <span className="text-2xl font-semibold leading-none tracking-[-0.03em] text-foreground">
+                {formatCompact(total)}
+              </span>
+              <span className="mt-1 text-xs text-muted-foreground">
+                {plural(total, ["visit", "visits"])} {copy.trafficPhrase}
+              </span>
+            </HalfRing>
+          </div>
           {total ? (
             <>
-              <BreakdownList slices={slices} focus={focus} onFocus={setFocus} className="mt-5" />
+              <BreakdownList slices={slices} focus={focus} onFocus={setFocus} className="mt-2 flex-1" />
               {signUps !== undefined && <GlassConversion signUps={signUps} visits={total} />}
             </>
           ) : (
@@ -2583,8 +2625,8 @@ function GlassConversion({ signUps, visits }: { signUps: number; visits: number 
   const rate = signUps / visits;
   const valid = rate <= 1;
   return (
-    <div className="mt-auto pt-5">
-      <div className="dg-card rounded-2xl p-4">
+    <div className="mt-auto pt-3">
+      <div className="border-t border-[var(--dash-hairline)] pt-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-1 text-[13px] text-muted-foreground">
             Visit to sign-up rate
@@ -2592,13 +2634,13 @@ function GlassConversion({ signUps, visits }: { signUps: number; visits: number 
           </div>
           <p className="text-[15px] font-semibold tabular-nums text-foreground">{valid ? formatRate(rate) : "—"}</p>
         </div>
-        <div aria-hidden="true" className="dg-hatch mt-2.5 h-5 overflow-hidden rounded-full bg-[var(--dash-track)]">
+        <div aria-hidden="true" className="dg-hatch mt-2 h-3 overflow-hidden rounded-full bg-[var(--dash-track)]">
           <div
             className="h-full rounded-full bg-[var(--dash-accent)]"
-            style={{ width: valid && rate > 0 ? `max(${rate * 100}%, 1.25rem)` : 0 }}
+            style={{ width: valid && rate > 0 ? `max(${rate * 100}%, 0.75rem)` : 0 }}
           />
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-1.5 truncate text-xs text-muted-foreground">
           {valid
             ? `${formatNumber(signUps)} ${plural(signUps, ["sign-up", "sign-ups"])} from ${formatNumber(visits)} ${plural(visits, ["visit", "visits"])}`
             : `${formatNumber(signUps)} sign-ups outnumber the ${formatNumber(visits)} tracked visits.`}
@@ -2649,9 +2691,9 @@ function GlassCountriesPanel({
         </EmptyState>
       ) : (
         <>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
             <p className="flex items-baseline gap-2">
-              <span className="text-[2rem] font-semibold leading-none tracking-[-0.03em] text-foreground">
+              <span className="text-2xl font-semibold leading-none tracking-[-0.03em] text-foreground">
                 {formatNumber(countryCount)}
               </span>
               <span className="text-sm text-muted-foreground">{plural(countryCount, ["country", "countries"])}</span>
@@ -2660,11 +2702,11 @@ function GlassCountriesPanel({
               {formatNumber(total)} {plural(total, ["visit", "visits"])}
             </p>
           </div>
-          <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
+          <p className="mt-1 truncate text-[13px] leading-5 text-muted-foreground">
             {leader.name} accounts for {formatShare(leader.share)} of visits.
           </p>
           {/* The legend rows below carry every value, so the bar is decoration. */}
-          <div aria-hidden="true" className="mt-5 flex h-9 gap-1" onPointerLeave={() => setFocus(null)}>
+          <div aria-hidden="true" className="mt-3 flex h-8 gap-1" onPointerLeave={() => setFocus(null)}>
             {slices.map((slice) => (
               <span
                 key={slice.key}
@@ -2678,7 +2720,7 @@ function GlassCountriesPanel({
               />
             ))}
           </div>
-          <BreakdownList slices={slices} focus={focus} onFocus={setFocus} showCodes className="mt-4" />
+          <BreakdownList slices={slices} focus={focus} onFocus={setFocus} showCodes className="mt-2 flex-1" />
         </>
       )}
     </section>
@@ -2753,7 +2795,7 @@ function GlassPaymentsPanel({
       payments
         .map((payment) => ({ ...payment, at: toDate(payment.date) }))
         .sort((a, b) => b.at.getTime() - a.at.getTime())
-        .slice(0, 6),
+        .slice(0, 12),
     [payments],
   );
 
@@ -2766,7 +2808,7 @@ function GlassPaymentsPanel({
         actions={href && <GlassRoundLink href={href} label="Open all payments" linkComponent={linkComponent} />}
       />
       {rows.length ? (
-        <div className="-mx-2 mt-5 overflow-x-auto px-2">
+        <div className={cn("-mx-2 mt-3 max-h-[15rem] min-h-0 flex-1 px-2 [overflow-x:auto]", SCROLL)}>
           <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-sm">
             <caption className="sr-only">Recent payments</caption>
             <thead>
@@ -3053,7 +3095,7 @@ function GlassAuthorTray({ authors, period }: { authors: DashboardAuthor[]; peri
             <li key={`${author.name}-${index}`} className="flex flex-col items-center">
               <span tabIndex={0} role="img" aria-label={label} title={label} className={cn("rounded-full p-1", GLASS_FOCUS)}>
                 <span className="dg-tile block rounded-full p-[3px]">
-                  <GlassAvatar name={author.name} src={author.avatar} size="lg" />
+                  <GlassAvatar name={author.name} src={author.avatar} size="md" />
                 </span>
               </span>
               <span
@@ -3108,20 +3150,20 @@ function GlassStageRow({
   const type = ACTIVITY_TYPES[item.type];
   const Icon = type.icon;
   return (
-    <li data-anchor={anchor || undefined} className="flex items-start gap-3 px-3 py-3">
+    <li data-anchor={anchor || undefined} className="flex items-center gap-2.5 px-3 py-2">
       {item.person || item.avatar ? (
-        <GlassAvatar name={item.person ?? item.title} src={item.avatar} size="lg" />
+        <GlassAvatar name={item.person ?? item.title} src={item.avatar} size="sm" />
       ) : (
         <span
           aria-hidden="true"
-          className="dg-tile grid size-11 shrink-0 place-items-center rounded-full text-[var(--dash-ink)]"
+          className="dg-tile grid size-7 shrink-0 place-items-center rounded-full text-[var(--dash-ink)]"
         >
-          <Icon className="size-[18px]" />
+          <Icon className="size-4" />
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <p className="line-clamp-2 text-[13px] font-medium leading-[1.35] text-foreground">
+        <div className="flex items-center justify-between gap-2">
+          <p className="min-w-0 flex-1 truncate text-[13px] font-medium leading-5 text-foreground">
             <span className="sr-only">{type.label}: </span>
             {item.href ? (
               <Link href={item.href} className={cn("rounded-sm hover:underline", FOCUS)}>
@@ -3133,14 +3175,14 @@ function GlassStageRow({
           </p>
           {item.type === "payment" &&
             (isSettled(item.status) ? (
-              <CheckCheck className="mt-px size-4 shrink-0 text-[var(--dash-up)]" role="img" aria-label="Completed" />
+              <CheckCheck className="size-4 shrink-0 text-[var(--dash-up)]" role="img" aria-label="Completed" />
             ) : (
               <GlassStatus status={item.status ?? ""} className="h-5 px-2 text-[11px]" />
             ))}
         </div>
-        {item.subtitle && <p className="mt-0.5 truncate text-xs text-muted-foreground">{item.subtitle}</p>}
+        {item.subtitle && <p className="truncate text-xs leading-4 text-muted-foreground">{item.subtitle}</p>}
         {now && (
-          <time dateTime={item.at.toISOString()} className="mt-0.5 block text-[11px] tabular-nums text-muted-foreground">
+          <time dateTime={item.at.toISOString()} className="block truncate text-[11px] leading-4 tabular-nums text-muted-foreground">
             {stageTime(item.at, now)}
           </time>
         )}
@@ -3222,7 +3264,7 @@ function useConnectors(gridRef: React.RefObject<HTMLDivElement | null>, deps: un
 /**
  * Recent activity as a journey: the top authors sit in the notch with their
  * post counts; below, one card per step a customer takes, the newest few in
- * each, joined by connectors; beside them, the shortcut tiles.
+ * each, joined by connectors.
  */
 function GlassActivityPanel({
   activity,
@@ -3230,7 +3272,6 @@ function GlassActivityPanel({
   period,
   now,
   href,
-  shortcuts,
   linkComponent,
   className,
 }: {
@@ -3239,12 +3280,10 @@ function GlassActivityPanel({
   period: DashboardPeriod;
   now: Date | null;
   href?: string;
-  shortcuts: DashboardShortcut[];
   linkComponent: React.ElementType;
   className?: string;
 }) {
   const id = useId();
-  const Link = linkComponent;
   const stages = useMemo(() => {
     const feed: TimedActivity[] = activity
       .map((item) => ({ ...item, at: toDate(item.date) }))
@@ -3271,13 +3310,8 @@ function GlassActivityPanel({
       tray={authors && <GlassAuthorTray authors={authors} period={period} />}
       actions={href && <GlassRoundLink href={href} label="Open all activity" linkComponent={linkComponent} />}
     >
-      <div
-        className={cn(
-          "mt-6 grid gap-6",
-          shortcuts.length > 0 && "@7xl:grid-cols-[minmax(0,1fr)_14.5rem] @7xl:gap-8",
-        )}
-      >
-        <div ref={gridRef} className="relative grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-4 @5xl:gap-8">
+      <div className="mt-3">
+        <div ref={gridRef} className="relative grid gap-3 @2xl:grid-cols-2 @5xl:grid-cols-4 @5xl:gap-5">
           {connectors.length > 0 && (
             <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 size-full overflow-visible">
               {connectors.map((connector) => (
@@ -3362,30 +3396,6 @@ function GlassActivityPanel({
             );
           })}
         </div>
-
-        {shortcuts.length > 0 && (
-          <nav aria-label="Shortcuts" className="min-w-0">
-            <ul className="grid grid-cols-2 gap-2.5 @2xl:grid-cols-3 @5xl:grid-cols-6 @7xl:grid-cols-2">
-              {shortcuts.map((shortcut, index) => (
-                <li key={`${shortcut.href}-${shortcut.label}`}>
-                  <Link
-                    href={shortcut.href}
-                    className={cn(
-                      "flex h-[5.25rem] flex-col justify-between rounded-[20px] p-3.5 text-[13px] font-medium leading-tight transition-[background-color,box-shadow] [&_svg]:size-[18px]",
-                      GLASS_FOCUS,
-                      index === 0 ? "dg-active" : "dg-tile text-foreground hover:bg-[var(--dash-card)]",
-                    )}
-                  >
-                    <span aria-hidden="true" className={index === 0 ? undefined : "text-[var(--dash-icon)]"}>
-                      {shortcut.icon}
-                    </span>
-                    {shortcut.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
       </div>
     </GlassNotchPane>
   );
@@ -3393,6 +3403,7 @@ function GlassActivityPanel({
 
 function GlassDashboard({
   isLiquid,
+  bgImage,
   userName,
   summary,
   totals,
@@ -3403,7 +3414,6 @@ function GlassDashboard({
   countries,
   authors,
   payments,
-  shortcuts,
   links,
   linkComponent,
   period,
@@ -3419,7 +3429,6 @@ function GlassDashboard({
   totals: DashboardTotal[];
   metrics: DashboardMetric[];
   activity: DashboardActivity[];
-  shortcuts: DashboardShortcut[];
   links: DashboardLinks;
   linkComponent: React.ElementType;
   period: DashboardPeriod;
@@ -3433,14 +3442,29 @@ function GlassDashboard({
       data-dashboard-glass=""
       data-liquid={isLiquid ? "true" : undefined}
       className={cn(
-        "@container relative isolate w-full overflow-hidden rounded-[28px] p-4 text-foreground sm:p-6 lg:p-8",
+        "@container relative isolate w-full overflow-hidden rounded-[28px] p-3 text-foreground sm:p-4 lg:p-5",
         className,
       )}
       style={style}
       {...props}
     >
       <style>{GLASS_CSS}</style>
-      <div className="space-y-5 @5xl:space-y-6">
+      {!isLiquid && (
+        <>
+          <img
+            src={bgImage || GLASS_BG}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{ backgroundColor: "color-mix(in oklab, var(--dash-canvas) 52%, transparent)" }}
+          />
+        </>
+      )}
+      <div className="space-y-4">
         <GlassHeader
           userName={userName}
           summary={summary}
@@ -3456,15 +3480,15 @@ function GlassDashboard({
 
         {/* One grid, so that between @3xl and @5xl traffic and countries pair
             up beside each other; from @5xl the desktop order returns. */}
-        <div className="grid grid-cols-1 gap-5 @3xl:grid-cols-12 @5xl:gap-6">
-          <GlassOverviewPanel metrics={metrics} period={period} className="@3xl:col-span-12 @5xl:col-span-8" />
+        <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-12">
+          <GlassOverviewPanel metrics={metrics} period={period} className="h-[23.5rem] @3xl:col-span-12 @5xl:col-span-8" />
           <GlassTrafficPanel
             shares={sources?.[period]}
             signUps={signUps?.[period]}
             period={period}
             href={links.traffic}
             linkComponent={linkComponent}
-            className="@3xl:col-span-6 @5xl:col-span-4"
+            className="h-[23.5rem] @3xl:col-span-6 @5xl:col-span-4"
           />
           <GlassActivityPanel
             activity={activity}
@@ -3472,7 +3496,6 @@ function GlassDashboard({
             period={period}
             now={now}
             href={links.activity}
-            shortcuts={shortcuts}
             linkComponent={linkComponent}
             className="@3xl:order-4 @3xl:col-span-12 @5xl:order-none"
           />
@@ -3512,7 +3535,6 @@ function LiquidGlassDashboard({
   countries,
   authors,
   payments,
-  shortcuts,
   links,
   linkComponent,
   period,
@@ -3528,7 +3550,6 @@ function LiquidGlassDashboard({
   totals: DashboardTotal[];
   metrics: DashboardMetric[];
   activity: DashboardActivity[];
-  shortcuts: DashboardShortcut[];
   links: DashboardLinks;
   linkComponent: React.ElementType;
   period: DashboardPeriod;
@@ -3536,16 +3557,14 @@ function LiquidGlassDashboard({
   onExport: () => void;
   now: Date | null;
 }) {
-  const liquidBg =
-    bgImage ||
-    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg";
+  const liquidBg = bgImage || GLASS_BG;
 
   const filterId = "glass-blur-dashboard";
 
   return (
     <div
       className={cn(
-        "@container relative w-full overflow-hidden rounded-3xl p-2 sm:p-6 md:p-8 isolate [contain:paint] [transform:translateZ(0)]",
+        "@container relative w-full overflow-hidden rounded-3xl p-2 sm:p-4 md:p-5 isolate [contain:paint] [transform:translateZ(0)]",
         className,
       )}
       style={style}
@@ -3566,7 +3585,7 @@ function LiquidGlassDashboard({
         bgImage={liquidBg}
         filterId={filterId}
         contrastOverlayClassName="bg-black/45 backdrop-blur-md"
-        className="relative z-10 w-full text-white transition-all duration-300 flex flex-col p-4 sm:p-6 lg:p-8 shadow-[0_30px_70px_rgba(0,0,0,0.6)]"
+        className="relative z-10 w-full text-white transition-all duration-300 flex flex-col p-3 sm:p-4 lg:p-5 shadow-[0_30px_70px_rgba(0,0,0,0.6)]"
       >
         <GlassDashboard
           isLiquid={true}
@@ -3580,7 +3599,6 @@ function LiquidGlassDashboard({
           countries={countries}
           authors={authors}
           payments={payments}
-          shortcuts={shortcuts}
           links={links}
           linkComponent={linkComponent}
           period={period}
@@ -3625,7 +3643,6 @@ export function Dashboard({
   countries,
   authors,
   payments,
-  shortcuts = [],
   defaultPeriod = "month",
   onExport,
   links = {},
@@ -3652,13 +3669,13 @@ export function Dashboard({
         countries={countries}
         authors={authors}
         payments={payments}
-        shortcuts={shortcuts}
         links={links}
         linkComponent={linkComponent}
         period={period}
         onPeriodChange={setPeriod}
         onExport={exportReport}
         now={now}
+        bgImage={bgImage}
         className={className}
         style={style}
         {...props}
@@ -3679,7 +3696,6 @@ export function Dashboard({
         countries={countries}
         authors={authors}
         payments={payments}
-        shortcuts={shortcuts}
         links={links}
         linkComponent={linkComponent}
         period={period}
@@ -3698,14 +3714,15 @@ export function Dashboard({
     <section
       aria-label="Dashboard"
       className={cn(
-        "relative isolate w-full overflow-hidden rounded-[28px] p-4 text-foreground sm:p-6 lg:p-8",
+        "relative isolate w-full overflow-hidden rounded-[28px] bg-background p-3 text-foreground sm:p-4 lg:p-5",
         ROOT_TOKENS,
         className,
       )}
-      style={{ ...CANVAS_STYLE, ...style }}
+      style={style}
       {...props}
     >
-      <div className="space-y-6 lg:space-y-8">
+      <style>{BLUR_IN_CSS}</style>
+      <div className="space-y-4">
         <DashboardHeader
           userName={userName}
           summary={summary ?? describeToday(metrics)}
@@ -3733,7 +3750,7 @@ export function Dashboard({
             type="button"
             onClick={exportReport}
             className={cn(
-              "inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-[filter] hover:brightness-110",
+              "inline-flex h-9 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm transition-[filter] hover:brightness-110",
               FOCUS,
             )}
           >
@@ -3742,17 +3759,17 @@ export function Dashboard({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12 xl:gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
           {/* Side by side, the overview sets the row height: `contain: size`
               stops the activity feed from stretching the row, so it fills the
               row and scrolls instead. */}
-          <OverviewPanel metrics={metrics} period={period} className="md:col-span-2 xl:col-span-8" />
+          <OverviewPanel metrics={metrics} period={period} className="h-[22rem] md:col-span-2 xl:col-span-8" />
           <ActivityPanel
             activity={activity}
             now={now}
             href={links.activity}
             linkComponent={linkComponent}
-            className="md:col-span-2 xl:col-span-4"
+            className="h-[22rem] md:col-span-2 xl:col-span-4"
           />
           <TrafficSourcesPanel
             shares={sources?.[period]}
@@ -3760,21 +3777,21 @@ export function Dashboard({
             period={period}
             href={links.traffic}
             linkComponent={linkComponent}
-            className="xl:col-span-4"
+            className="h-[22rem] xl:col-span-4"
           />
           <CountriesPanel
             shares={countries?.[period]}
             period={period}
             href={links.countries}
             linkComponent={linkComponent}
-            className="xl:col-span-4"
+            className="h-[22rem] xl:col-span-4"
           />
           <TopAuthorsPanel
             authors={authors?.[period] ?? []}
             period={period}
             href={links.authors}
             linkComponent={linkComponent}
-            className="md:col-span-2 xl:col-span-4"
+            className="h-[22rem] md:col-span-2 xl:col-span-4"
           />
         </div>
       </div>

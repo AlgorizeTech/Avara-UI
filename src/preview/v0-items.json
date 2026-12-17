@@ -170,8 +170,7 @@
     "managed-call-centre": "Bento Showcase — Managed call centre"
   },
   "book-appointment": {
-    "clinic-booking-page": "Book Appointment — Clinic booking page",
-    "solid": "Book Appointment — Solid"
+    "clinic-booking-page": "Book Appointment — Clinic booking page"
   },
   "book-flip": {
     "book-flip-component": "Book Flip — Book Flip Component"
@@ -368,16 +367,32 @@
     "circular-progress": "Circular Progress"
   },
   "counter-section": {
-    "1-cyber-hud-terminal-telemetry": "Counter Section — 1. Cyber HUD (Terminal & Telemetry)",
-    "2-minimal-slash-agency-studio": "Counter Section — 2. Minimal Slash (Agency / Studio)",
-    "3-halftone-cinema-architectural": "Counter Section — 3. Halftone Cinema (Architectural)",
-    "4-spotlight-gradient-interactive-pointer": "Counter Section — 4. Spotlight Gradient (Interactive Pointer)"
+    "counter-section-growth-cards": "Counter Section — Counter Section: growth cards"
+  },
+  "counter-feature-tiles": {
+    "counter-feature-tiles-feature-tile": "Counter Feature Tiles — Counter Feature Tiles: feature tile"
+  },
+  "counter-impact-cards": {
+    "counter-impact-cards-with-illustrations": "Counter Impact Cards — Counter Impact Cards: with illustrations"
+  },
+  "counter-divider-grid": {
+    "counter-divider-grid-platform-statistics": "Counter Divider Grid — Counter Divider Grid: platform statistics"
+  },
+  "counter-trend-cards": {
+    "counter-trend-cards-insights": "Counter Trend Cards — Counter Trend Cards: insights"
+  },
+  "counter-scrub-cards": {
+    "counter-scrub-cards-orders": "Counter Scrub Cards — Counter Scrub Cards: orders"
   },
   "cta-section": {
+    "subscribe-folder-variant-subscribe-folder": "Cta Section — Subscribe Folder — variant=\"subscribe-folder\"",
     "offer-showcase-variant-offer-showcase": "Cta Section — Offer Showcase — variant=\"offer-showcase\"",
     "concentric-portal-variant-concentric-portal": "Cta Section — Concentric Portal — variant=\"concentric-portal\"",
     "brand-pillars-variant-brand-pillars": "Cta Section — Brand Pillars — variant=\"brand-pillars\"",
     "mobile-app-showcase-variant-mobile-app": "Cta Section — Mobile App Showcase — variant=\"mobile-app\""
+  },
+  "cta-signup": {
+    "developer-tool-beta-waitlist": "Cta Signup — Developer tool beta waitlist"
   },
   "cursor-animation": {
     "image-trail": "Cursor Animation — Image Trail",
@@ -478,6 +493,9 @@
     "1-homepage-faq-section": "Faq Section — 1. Homepage FAQ Section",
     "2-two-column-support-faq": "Faq Section — 2. Two-Column Support FAQ"
   },
+  "faq-veloce": {
+    "3-veloce-faq": "Faq Veloce — 3. Veloce FAQ"
+  },
   "upload": {
     "dropzone": "Upload — Dropzone",
     "upload-queue": "Upload — Upload queue",
@@ -524,15 +542,37 @@
     "smoked-glass": "Glass Folder Cards — Smoked glass"
   },
   "footer": {
-    "architectural-blueprint-liquid-ink-footer-heron-ai-inspired": "Footer — Architectural Blueprint & Liquid Ink Footer (Heron AI Inspired)",
+    "architectural-blueprint-liquid-ink-footer": "Footer — Architectural Blueprint & Liquid Ink Footer",
     "editorial-tilted-card-footer": "Footer — Editorial Tilted Card Footer",
     "snapshot-footer": "Footer — Snapshot Footer",
     "modern-stack-footer": "Footer — Modern Stack Footer",
     "wordmark-glow-footer": "Footer — Wordmark Glow Footer",
     "simple-centered-footer": "Footer — Simple Centered Footer",
-    "glass-dock-footer": "Footer — Glass Dock Footer",
-    "neon-glow-pulse-cyberpunk-footer": "Footer — Neon Glow Pulse Cyberpunk Footer",
     "quantum-particle-beam-lines-footer": "Footer — Quantum Particle Beam Lines Footer"
+  },
+  "footer-veloce": {
+    "footer-veloce-light-product-footer": "Footer Veloce — Footer Veloce: light product footer"
+  },
+  "footer-mailora": {
+    "footer-mailora-product-footer-with-an-inner-panel": "Footer Mailora — Footer Mailora: product footer with an inner panel"
+  },
+  "footer-animora": {
+    "footer-animora-studio-footer": "Footer Animora — Footer Animora: studio footer"
+  },
+  "footer-artora": {
+    "footer-artora-editorial-footer": "Footer Artora — Footer Artora: editorial footer"
+  },
+  "footer-avara": {
+    "footer-avara-brand-led-wordmark-footer": "Footer Avara — Footer Avara: brand-led wordmark footer"
+  },
+  "footer-marvella": {
+    "footer-marvella-fashion-footer": "Footer Marvella — Footer Marvella: fashion footer"
+  },
+  "footer-offgrid": {
+    "footer-offgrid-community-footer-with-a-pill-email-field": "Footer Offgrid — Footer Offgrid: community footer with a pill email field"
+  },
+  "footer-orbique": {
+    "footer-orbique-arched-footer": "Footer Orbique — Footer Orbique: arched footer"
   },
   "form": {
     "sign-up": "Form — Sign up",
@@ -585,18 +625,8 @@
   "homepage-hero": {
     "word-bounce-hero": "Homepage Hero — Word bounce hero"
   },
-  "homepage-hero-typing": {
-    "typing-hero": "Shadcn Hero — Typing hero",
-    "typing-hero-fixed-title": "Shadcn Hero — Typing hero, fixed title"
-  },
-  "homepage-hero-slider": {
-    "split-marquee-slider-hero": "Shadcn Hero — Split marquee slider hero"
-  },
   "homepage-hero-glow-arc": {
     "pet-shop-animal-care-hero": "Shadcn Hero — Pet Shop & Animal Care Hero"
-  },
-  "hero-doctor": {
-    "doctor-portal-healthcare-hero": "Shadcn Hero — Doctor Portal & Healthcare Hero"
   },
   "hero-facility": {
     "precision-facility-cad-grid-hero": "Shadcn Hero — Precision Facility & CAD Grid Hero"
@@ -610,11 +640,26 @@
   "hero-bento-cascade": {
     "bento-cascade-infinite-motion-hero": "Shadcn Hero — Bento Cascade Infinite Motion Hero"
   },
-  "hero-breathe": {
-    "breathe-arch-stagger-hero": "Shadcn Hero — Breathe Arch Stagger Hero"
-  },
   "hero-solar-snapshot": {
     "solar-snapshot-sun-cursor-hero": "Shadcn Hero — Solar Snapshot Sun-Cursor Hero"
+  },
+  "veloce-hero": {
+    "veloce-hero-growth-bento": "Veloce Hero — Veloce Hero: growth bento"
+  },
+  "orbique-hero": {
+    "orbique-hero-studio-on-near-black": "Orbique Hero — Orbique Hero: studio on near-black"
+  },
+  "animora-hero": {
+    "animora-hero-framed-video": "Animora Hero — Animora Hero: framed video"
+  },
+  "artora-hero": {
+    "artora-hero-swiss-grid": "Artora Hero — Artora Hero: Swiss grid"
+  },
+  "wordmark-hero": {
+    "wordmark-hero-calm-interiors": "Wordmark Hero — Wordmark Hero: calm interiors"
+  },
+  "marvella-hero": {
+    "marvella-hero-editorial-fashion": "Marvella Hero — Marvella Hero: editorial fashion"
   },
   "hover-peek": {
     "hover-peek-section": "Hover Peek — Hover Peek Section"

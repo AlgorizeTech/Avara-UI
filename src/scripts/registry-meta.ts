@@ -78,6 +78,11 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "DesignFolderCards.tsx": "design-folder-cards",
   "DesignFolderScene.tsx": "design-folder-scene",
   "CounterSectionBlock.tsx": "counter-section",
+  "CounterFeatureTilesBlock.tsx": "counter-feature-tiles",
+  "CounterImpactCardsBlock.tsx": "counter-impact-cards",
+  "CounterDividerGridBlock.tsx": "counter-divider-grid",
+  "CounterTrendCardsBlock.tsx": "counter-trend-cards",
+  "CounterScrubCardsBlock.tsx": "counter-scrub-cards",
   "CtaSectionBlock.tsx": "cta-section",
   "WalletBlock.tsx": "wallet",
   "WalletStackBlock.tsx": "wallet-stack",
@@ -85,6 +90,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "WalletPotsBlock.tsx": "wallet-pots",
   "FAQSectionBlock.tsx": "faq-section",
   "FAQTwoColumnBlock.tsx": "faq-two-column",
+  "FAQVeloceBlock.tsx": "faq-veloce",
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
   "ScrollSplitCardsBlock.tsx": "scroll-split-cards",
@@ -329,11 +335,23 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "layout"],
     docs: "Named exports: TwoColumnFAQSection (also default), DEFAULT_SUPPORT_TEAM and the TwoColumnFAQItem type; sample data TWO_COLUMN_FAQ_ITEMS lives in faq-two-column-data.ts, which installs alongside. Items are text only ({ id, question, answer, category? }). `supportTeam` ({ name, src }[]) and `supportEmail` fill the contact card; pass an empty `supportTeam` to hide it. `defaultActiveId` sets the open question. No variants: it uses theme tokens.",
   },
+  "faq-veloce": {
+    description:
+      "A centred FAQ section from the Veloce template: a two-line headline over a flat question list where any number of answers stay open, closed by a still-have-questions call-to-action card.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: FAQVeloceSection (also default) and the VeloceFAQItem type; sample data VELOCE_FAQ_ITEMS lives in faq-veloce-data.ts, which installs alongside. Items are { id, question, answer } and the answer can be any node. `title` breaks lines on `\\n`. `defaultOpenIds` sets which questions open first; any number can be open. The card takes `ctaEyebrow` (pass an empty string to drop the card), `ctaTitle`, `ctaLabel` and either `ctaHref` or `onCtaClick`; `ctaAction` replaces the button with your own node. No animation library: all motion is CSS.",
+  },
+  "ui-faq-kit": {
+    description:
+      "The shared question list behind the FAQ items: one card per question, in the Accordion inset style, with the answer in a soft well. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "utilities"],
+    docs: "Not used on its own. Named exports: FAQList, FAQ_STYLES and the FAQ_WELL, FAQ_SURFACE, FAQ_EASE class tokens, plus the FAQListItem type. `FAQList` is controlled (`activeId`, `onChange`) and shows one open question at a time.",
+  },
   "animated-faq": {
     description:
       "An FAQ section pairing an accordion of questions with a picture canvas that resizes and crossfades to each open answer. Use it for landing-page FAQs that should feel editorial rather than list-like.",
     categories: ["marketing", "layout"],
-    docs: "Named export: AnimatedFAQBlock (also the default export); the sample data `FAQ_ITEMS` lives in animated-faq-data.ts, which installs alongside. All motion is CSS — no animation library.",
+    docs: "Named export: AnimatedFAQBlock (also the default export); the sample data `FAQ_ITEMS` lives in animated-faq-data.ts, which installs alongside. All motion is CSS — no animation library. Its question tray and canvas come from the shared ui-faq-kit item.",
   },
   "animated-faq-visuals": {
     description:
@@ -393,23 +411,65 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors. Three looks: classic, glass, and liquid-glass (using LiquidGlassWrapper, LiquidGlassBackground, and LiquidGlassSvgFilter).",
     categories: ["data-display", "layout"],
-    docs: "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardShortcut, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `shortcuts`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree.",
+    docs: "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree.",
   },
   "counter-section": {
     description:
-      "A collection of 4 animated high-impact Counter and Stats Sections with viewport-triggered count-up easing, zero shadows, and full adaptive styling.",
+      "Growth cards: a stats section with one card per stat. The figures count up, roll or blur in when scrolled into view, and each card lifts on hover.",
     categories: ["marketing", "data-display"],
-    docs: "Named export: CounterSection. Accepts variant ('cyber-hud' | 'minimal-slash' | 'halftone-cinema' | 'spotlight-gradient') and custom stats array with value, prefix, suffix, decimals, label, sublabel, and tag.",
+    docs: "Named export: CounterSection (also the default) plus the CounterStat, CounterEffect and CounterSectionProps types. effect: 'blur' (default) | 'roll' | 'count'. `stats` is CounterStat[]: value, prefix, suffix, decimals, label, sublabel, change, trend ('up' | 'down') and icon (an animated icon component). Optional eyebrow, heading and description; children render under the description, for a button. Installs animated-number and ui-counter-section-parts.",
+  },
+  "counter-feature-tiles": {
+    description:
+      "Stat tiles in a row, stacked on a phone. The first tile is solid primary with a huge figure, the others are frosted.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: CounterFeatureTiles (also the default) plus the CounterFeatureTilesProps, CounterStat and CounterEffect types. `stats` is CounterStat[] (value, prefix, suffix, decimals, label as the caption, icon); the first tile is the wide one when there are three. The first tile is the featured one. effect: 'blur' (default) | 'roll' | 'count'. Installs animated-number and ui-counter-section-parts.",
+  },
+  "counter-impact-cards": {
+    description:
+      "Picture cards: a big figure and a caption beside an illustration, with a tint rising from the bottom and a note along the edge. Three across on a desktop, stacked on a phone.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: CounterImpactCards (also the default) plus the CounterImpactStat, CounterImpactCardsProps and CounterEffect types. `stats` is CounterImpactStat[]: value, prefix, suffix, decimals, label, note and media (any node, usually an <img> or <svg>). The picture swaps sides on every other card. Optional heading and description. Installs animated-number and ui-counter-section-parts.",
+  },
+  "counter-divider-grid": {
+    description:
+      "A grid of figures divided by hairlines that fade out toward the edges, under a centred header. A soft highlight slides to the figure under the pointer.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: CounterDividerGrid (also the default) plus the CounterGridStat, CounterDividerGridProps and CounterEffect types. `stats` is CounterGridStat[]: value, prefix, suffix, decimals, label. Three columns from md (the prefix and suffix are drawn smaller, in the theme colour), one column on a phone. Optional badge, heading and description. effect: 'roll' (default) | 'blur' | 'count'. Installs animated-number and ui-counter-section-parts.",
+  },
+  "counter-trend-cards": {
+    description:
+      "Insight cards with a title, a period dropdown, a big figure, a curve that draws itself in and a round button. Three across on a desktop, stacked on a phone.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: CounterTrendCards (also the default) plus the CounterTrendStat, CounterTrendPeriod, CounterTrendShape, CounterTrendCardsProps and CounterEffect types. `stats` is CounterTrendStat[]: title, label, caption, value or periods ({ label, value }[], which fill the dropdown and drive the figure), defaultPeriod, shape ('plateau' | 'wave' | 'rise'), color (any CSS colour, default primary, chart-2, chart-1), href, prefix, suffix, decimals. ctaLabel names the round button. Installs animated-number, select and ui-counter-section-parts.",
+  },
+  "counter-scrub-cards": {
+    description:
+      "Metric cards with a tall figure and a curve in the corner. A dashed rule and a tooltip follow the pointer from point to point; the arrow keys do the same.",
+    categories: ["marketing", "data-display"],
+    docs: "Named export: CounterScrubCards (also the default) plus the CounterScrubStat, CounterScrubPoint, CounterScrubCardsProps and CounterEffect types. `stats` is CounterScrubStat[]: title, value, note, change, trend, period, tone ('positive' green | 'negative' red | 'neutral'), series ({ label, value }[], at least two points), defaultIndex, unit, prefix, suffix, decimals. The curve is a role=slider: pointer or Home, End and arrow keys read a point. Installs animated-number and ui-counter-section-parts.",
+  },
+  "ui-counter-section-parts": {
+    description:
+      "The counting figure, stat cell, change chip and section header shared by the counter sections. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "data-display"],
+    docs: "Not used on its own: the counter-* items import it. Exports StatFigure, StatCell, ChangeChip, CounterHeader, formatStat, columnsFor, TRAY and the CounterStat and CounterEffect types.",
   },
   "cta-section": {
     description:
       "An interconnected Brand Pillars call-to-action component featuring interactive service cards, a synchronized scorecard with animated progress meters, and a highlight popover bar.",
     categories: ["marketing", "layout"],
-    docs: "Named exports: CTASection, CtaSection, and the PillarItem type. Accepts variant ('brand-pillars' | 'minimal' | 'split'), pillars array, custom heading, statement, summary metrics, and active accent color.",
+    docs: "Named exports: CTASection, CtaSection, and the PillarItem type. Accepts variant ('subscribe-folder' | 'brand-pillars' | 'minimal' | 'split' | 'concentric-portal' | 'offer-showcase' | 'mobile-app'). 'subscribe-folder' takes badge, heading (use \n for a line break), subheading, ctaText, placeholder, footnote, sponsors ({ name, logo?, href? }), highlights ({ title, description, icon? }), image, color, successText and onSubscribe(email), which may be async: resolve to pour the confirmation, throw to stay on the form. Also accepts a pillars array, custom heading, statement, summary metrics, and active accent color.",
+  },
+  "cta-signup": {
+    description:
+      "A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
+    categories: ["marketing", "forms", "layout"],
+    docs: "Named exports: CtaSignup (also the default) and the CtaSignupProps, CtaSignupAudience, CtaSignupPreview, CtaSignupProof, CtaSignupTicker and CtaSignupSubmit types. Pass `audiences` ({ id, label, icon?, heading, accent?, description, points, action?, preview }); the switch shows from two and re-aims the copy, button and preview. `preview` is { title, metric, series, activity }. Other props: `badge`, `placeholder`, `note`, `proof` ({ avatars, rating?, label }), `ticker` (up to three { name, action, avatar? }), `successTitle` and `successMessage` ({email} is replaced). `onSubmit({ email, audience })` may be async: resolve to show the confirmation, throw to stay on the form with the message. Without `onSubmit` the form simulates a request. Composed from the pill-tabs, avatar-stack and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state.",
   },
   "homepage-hero": {
     description:
-      "A feature-rich hero section with animated typing text, interactive CLI copy badge, gradient action buttons, and feature list.",
+      "A feature-rich hero section with animated word text, interactive CLI copy badge, gradient action buttons, and feature list.",
     categories: ["marketing", "layout"],
   },
   "horizontal-rail": {
@@ -1188,7 +1248,61 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A collection of 7 modern, animated, fully responsive Footer components for web applications, SaaS platforms, and marketing landing pages.",
     categories: ["marketing", "navigation", "layout"],
-    docs: "Named export: Footer. Accepts `variant` (7 responsive variants: snapshot, modern-stack, wordmark-glow, simple-centered, glass-dock, neon-glow-pulse, quantum-particle-beam), `color`, `brandName`, `tagline`, `logo`, `socialLinks`, `snapshot`, `wordmarkFooter`, `wordmark`, `className`. All variants adapt across mobile, tablet, and desktop screens.",
+    docs: "Named export: Footer. Accepts `variant` (7 responsive variants: architectural-liquid, editorial-card, snapshot, modern-stack, wordmark-glow, simple-centered, quantum-particle-beam), `color`, `brandName`, `tagline`, `logo`, `socialLinks`, `snapshot`, `wordmarkFooter`, `wordmark`, `className`. All variants adapt across mobile, tablet, and desktop screens.",
+  },
+  "footer-veloce": {
+    description:
+      "A light product footer: brand mark and email on the left, link columns and socials on the right, one soft bar with legal links and back to top. Use it to close a SaaS or agency site.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterVeloce (also default) and FooterVeloceProps. Props: brandName, tagline, email, columns (FooterColumn[]: title and links), socials (FooterSocial[]: network, href), legal, copyright, className.",
+  },
+  "footer-mailora": {
+    description:
+      "A product footer built around a soft inner panel with the brand, quick links with arrows and tinted social badges, beside four link columns and a back-to-top pill. Use it for software with a deep site map.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterMailora (also default) and FooterMailoraProps. Props: brandName, quickLinks, columns (a link may carry a `badge`), socials, copyright, className.",
+  },
+  "footer-animora": {
+    description:
+      "A studio footer: a headline with an email field, four contact facts, link columns with socials, and a wordmark that drifts across the base. Use it for studios, agencies and portfolios.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterAnimora (also default) and FooterAnimoraProps. Props: headline, contacts ({ label, lines[] }[]), columns, socials, marquee (the drifting text), copyright, legal, onSubscribe (called with the email), className. The marquee pauses off screen and stops under reduced motion.",
+  },
+  "footer-artora": {
+    description:
+      "An editorial footer: link columns beside a large email with an underline, a mono note, then a card with the wordmark, address, hours and a back-to-top button. Use it for architecture, design and creative studios.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterArtora (also default) and FooterArtoraProps. Props: brandName, invitation, email, columns, note, reading, address, hours, copyright, legal, className.",
+  },
+  "footer-avara": {
+    description:
+      "A brand-led footer: a huge wordmark rising letter by letter, two editorial paragraphs, a soft nav bar, an uppercase statement, social circles and a keyword list. Use it for craft, furniture and lifestyle brands.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterAvara (also default) and FooterAvaraProps. Props: wordmark, lead, paragraphs, navLinks, statement (one entry per line), statementLinks, socials, keywords, closing, closingLinks, className.",
+  },
+  "footer-marvella": {
+    description:
+      "A fashion footer: address and socials, three shop columns, one call to action card and an oversized name drifting across the base. Use it for clothing, jewellery and boutique stores.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterMarvella (also default) and FooterMarvellaProps. Props: address, email, socials, columns, blurb, ctaLabel, ctaHref, marquee, legal, className.",
+  },
+  "footer-offgrid": {
+    description:
+      "An outdoor-brand footer: a community headline with a pill email field, a four-column directory and a giant name that rises letter by letter. Use it for outdoor, apparel and community brands.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterOffgrid (also default) and FooterOffgridProps. Props: headline (one entry per line), columns, wordmark, onSubscribe (called with the email), className.",
+  },
+  "footer-orbique": {
+    description:
+      "A footer under an arch: link columns, a start-a-conversation email, three facts in a soft card and the brand name filling the base. Use it for studios, galleries and luxury goods.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterOrbique (also default) and FooterOrbiqueProps. Props: wordmark, invitation, email, columns, hours, address, directEmail, phone, legal, className.",
+  },
+  "ui-footer-kit": {
+    description:
+      "The FooterColumn, FooterLink and FooterSocial types, the link list with a sliding hover highlight, the social row, the drifting marquee and the rising wordmark shared by the footer-* items. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "navigation"],
+    docs: "Not used on its own. Named exports: FooterLink, FooterColumn, FooterSocial, FooterLinkList, FooterSocials, FooterMarquee, FooterWordmark, useFooterReveal, DEFAULT_FOOTER_SOCIALS and the FOOTER_TRAY, FOOTER_WELL, FOOTER_EASE class tokens.",
   },
   "booking-card": {
     usageDependencies: ["glass-panel"],
@@ -1211,16 +1325,16 @@ export const META: Record<string, ItemMeta> = {
   },
   "book-appointment": {
     description:
-      "A practitioner's page that ends in an appointment: a portrait beside a day and time booker, then a services price list, glass or solid. Use it for clinics, salons, consultations.",
+      "A practitioner's page that ends in an appointment: a profile card beside a short intake wizard (visit, who it is for, what brings them in) that finishes in a day and time booker. Use it for clinics, salons, consultations.",
     categories: ["forms", "marketing"],
-    docs: "Named export: BookAppointment. Composed from the booking-card, glass-panel and star-rating items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `services` adds a price list; `variant` switches glass to solid.",
+    docs: "Named export: BookAppointment. Composed from the profile-card, wizard and booking-card items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook` (it receives the day, time and every answer); `services` adds the first step's choices. One look; no variant prop.",
   },
   "data-flow": {
-    usageDependencies: ["button", "star-rating", "icons"],
+    usageDependencies: ["button", "star-rating", "icons", "ui-animated-icons"],
     description:
-      "A sources → core → outputs section: platform cards on the left feed one node in the middle, which fans out to result cards on the right, with curved connectors that draw in on first view and then carry a moving dash. Use it to explain a pipeline, an integration, or where an AI product's data comes from.",
+      "A sources → core → outputs section: platform cards on the left feed one node in the middle, which fans out to result cards on the right, with curved connectors that draw in on first view and then carry a soft travelling glow. Use it to explain a pipeline, an integration, or where an AI product's data comes from.",
     categories: ["marketing", "data-display"],
-    docs: "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses star-rating and button inside its output cards. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the dash colour, otherwise it follows --primary. Wrap intro phrases in <mark> for black pills.",
+    docs: "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses star-rating and button inside its output cards. Chips and rows share one sliding hover pill. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the glow colour, otherwise it follows --primary.",
   },
   "platform-grid": {
     usageDependencies: ["icons"],
@@ -1290,6 +1404,48 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "commerce", "media"],
     docs: "Named export: FlavourCarousel. Composed from the button item, which installs alongside it. Pass `flavours` ({ name, price?, tint?, product, tile }[] — every product image must share the same crop), `heading`, `interval` in ms (0 turns autoplay off), `initial`, `reveal` (in-view, immediate or none), `onChange` and `onAdd` (omit it to hide the cart button) with `addLabel`. `backgroundImage` is the backdrop and `foregroundImage` the transparent powder cutout laid in front of the cup (`foregroundHeight` of the stage tall); without them the scene is drawn from `background`, `mound` ([light, dark]) and `paper`.",
   },
+  "veloce-hero": {
+    description:
+      "A SaaS and marketing hero: a loud upper-case headline with three icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards. Use it for a growth, analytics or agency product.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: VeloceHero. Pass `headingStart`, `headingEnd`, `headingLine`, `description`, `primaryAction`, `secondaryAction`, `guide` ({ title, text, action, image }), `portrait` ({ src, alt }, a cut-out), `floating` ({ pill, reachLabel, reachValue, campaigns, visits }), `proof` ({ title, text }[]) and `avatars`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link.",
+  },
+  "orbique-hero": {
+    description:
+      "A studio hero on a near-black ground: an atmospheric photograph fading into the page, a proof row with faces, a large headline with a softer second line and two preview cards. Use it for a design or branding studio.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: OrbiqueHero. Pass `backdrop`, `heading`, `headingAccent`, `description`, `proof` ({ label, location }), `avatars` ({ src, name }[]), `cards` (two { src, alt }) and `cta`. The call to action takes the theme's primary. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link.",
+  },
+  "animora-hero": {
+    description:
+      "A creative studio hero in a rounded frame: a full-bleed looping video, a display headline, a line with a connected pill action, a frosted offer badge and a quiet foot with a scroll cue and social links. Use it for a studio or portfolio.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: AnimoraHero. Pass `video` (a short muted loop), `poster`, `heading` (a newline breaks the line), `description`, `cta`, `offer` ({ title, text, label, href }), `scrollLabel`, `copyright` and `socials` ({ label, href, icon }[]). Under reduced motion the video is replaced by `poster` when one is given. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link.",
+  },
+  "artora-hero": {
+    description:
+      "A monochrome agency hero on a Swiss grid: a studio card beside a huge tight-tracked headline, a hairline, an editorial statement and a three-card strip with crosshair corners whose last tile is the call to action.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: ArtoraHero. Pass `badge`, `heading` (string[], one per line), `year`, `studio` ({ src, alt, caption, meta }), `proof` ({ label, avatars }), `statement`, `tiles` (two { src, alt, label }) and `cta`. Images are greyscale and take colour on hover. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link.",
+  },
+  "wordmark-hero": {
+    description:
+      "An interiors and lifestyle hero on a warm dark ground: a giant wordmark across the foot, a portrait card that overlaps it and lifts on hover, a headline and a stack of links, and a foot with a caption, an accent tile and a pill action.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: WordmarkHero. Pass `wordmark` (short; it is sized to the width), `heading`, `words` ({ label, href }[]), `pills`, `portrait`, `caption` ({ avatar, name, text }), `accent` ({ src, alt }) and `cta`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link.",
+  },
+  "marvella-hero": {
+    description:
+      "An editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid, a scroll tag, a chamfered call-to-action card and metadata in both lower corners. With several models they dissolve into one another in a CSS loop.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: MarvellaHero. Pass `word`, `models` ({ src, alt }[], cut-outs on transparent; more than one cross-fades), `interval` in seconds, `description`, `category`, `stat`, `avatars`, `cta`, `scrollLabel` and `year`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link.",
+  },
+  "ui-hero-reveal": {
+    description:
+      "The blur-and-rise entrance the template heroes share: a Reveal wrapper that staggers its children in 70 ms steps on the Soft settle curve. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "layout"],
+    docs: "Not used on its own: the veloce, orbique, animora, artora, wordmark and marvella heroes import it. Exports Reveal ({ as, step, from: up | left | right | pop | fade }), HeroRevealStyles and HERO_REVEAL_CSS. Reduced motion shows the finished state.",
+  },
   "honeycomb-hero": {
     description:
       "A travel hero on a dark ground that shifts colour: a light line over a huge white word whose letters turn the theme's primary where they cross the photographs, and a honeycomb of hexagonal photographs with a primary hexagonal call to action set among them. The large hexagon is the slide on screen; its photograph fills the background, tinted with that photograph's own tone, so the whole section changes colour as, every four seconds or on the arrows at the foot, every hexagon moves one step along the ring, endlessly.",
@@ -1357,20 +1513,6 @@ export const META: Record<string, ItemMeta> = {
       "An infinite vertical bento marquee hero section that loops seamlessly on the browser compositor. Staggered multi-column cards, rich media tiles, soft edge fade masks, and responsive motion with zero visible reset jumps.",
     categories: ["marketing", "layout", "scroll"],
     docs: "Named export: BentoCascadeHero (also available as variant='bento-cascade' in HeroBlock). Pass `title`, `titleAccent`, `subtitle`, `badgeText`, `primaryActionLabel`, `secondaryActionLabel`, `cards`, `images`, `speed`, and `pauseOnHover`.",
-  },
-  "breathe-hero": {
-    title: "Breathe Arch Stagger Hero",
-    description:
-      "An ethereal hero section featuring an elegant serif headline and a staggered 5-card curved arch. On scroll, the center card scales up to 1.4x while surrounding cards gently drift outward and dim, creating a breathtaking focal zoom.",
-    categories: ["marketing", "layout", "scroll"],
-    docs: "Named export: BreatheHero (also available as variant='breathe' in HeroBlock). Pass `title`, `titleAccent`, `description`, `buttonLabel`, `buttonHref`, `cards`, `images`, `scrollMode`, `scrollScale`, `stagger`, `captions`, and `accent`.",
-  },
-  "hero-breathe": {
-    title: "Breathe Arch Stagger Hero",
-    description:
-      "An ethereal hero section featuring an elegant serif headline and a staggered 5-card curved arch. On scroll, the center card scales up to 1.4x while surrounding cards gently drift outward and dim, creating a breathtaking focal zoom.",
-    categories: ["marketing", "layout", "scroll"],
-    docs: "Named export: BreatheHero (also available as variant='breathe' in HeroBlock). Pass `title`, `titleAccent`, `description`, `buttonLabel`, `buttonHref`, `cards`, `images`, `scrollMode`, `scrollScale`, `stagger`, `captions`, and `accent`.",
   },
   "hero-carousel": {
     description:
@@ -1661,9 +1803,9 @@ export const META: Record<string, ItemMeta> = {
   // ---- Phase 4E: marketing & landing blocks ----
   hero: {
     description:
-      "A prop-driven hero section supporting revolving 3D orbit ring, spring word bounce, character typewriter, 3D split marquee slider, pet-shop, doctor, and facility CAD grid variants.",
+      "A prop-driven hero section supporting revolving 3D orbit ring, spring word bounce, pet-shop, facility CAD grid and cyclone radar variants.",
     categories: ["marketing"],
-    docs: "Named export: HeroBlock. Everything is a prop — `variant` switches between 'orbit', 'bounce', 'typing', 'slider', 'pet-shop', 'doctor', and 'facility', with interactive animations, theme color support, and responsive layouts.",
+    docs: "Named export: HeroBlock. Everything is a prop — `variant` switches between 'orbit', 'bounce', 'pet-shop', 'facility' and 'vortex', with interactive animations, theme color support, and responsive layouts.",
   },
   "video-player": {
     description:

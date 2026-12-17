@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 import { AppleSelect } from "./AppleSelectBlock";
 import { FlowCanvas, Flowchart, FlowConnection } from "./FlowchartBlock";
 
@@ -9,9 +10,10 @@ import { FlowCanvas, Flowchart, FlowConnection } from "./FlowchartBlock";
 // DATA FLOW
 // A "sources → core → outputs" section: cards on the left feed one node in
 // the middle, which fans out to cards on the right. The connectors are real
-// curves measured from the cards, so they hold at any width; they draw in
-// once when the section first scrolls into view and then carry a moving
-// dash. Every card is a named part, so the content is entirely yours.
+// curves measured from the cards, so they hold at any width. The section
+// introduces itself once when it scrolls into view (every part blurs in, top
+// to bottom, left to right), after which a soft glow travels along each line.
+// Every card is a named part, so the content is entirely yours.
 // ==========================================
 
 type Point = { x: number; y: number };
@@ -32,24 +34,73 @@ function usePrefersReducedMotion() {
   );
 }
 
-// GSAP's power3.out (sampled) and back.out(1.6) (exact), for Web Animations.
+/** Layout effects must run before paint, but warn when server-rendered. */
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// GSAP's power3.out (sampled) for Web Animations: how content arrives.
 const POWER3_OUT =
   "linear(0, .1945, .3591, .4971, .6115, .7052, .7808, .8409, .8877, .9233, .9497, .9686, .9816, .9901, .9952, .998, .9994, .9999, 1, 1)";
-const BACK_OUT_1_6 = "cubic-bezier(0.33333, 1.53333, 0.66667, 1)";
 
-const cardSurface =
-  "rounded-2xl border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_10px_28px_-14px_rgba(0,0,0,0.16)]";
+// ==========================================
+// SKINS: every colour and class that makes the parts look the way they do
+// ==========================================
+
+/** Soft settle, the house curve for anything that glides or hovers. */
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** Cards: the Tray surface with its near-invisible ring; the shadow deepens on hover. */
+const cardSurface = cn(
+  "rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60",
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+  "transition-shadow duration-[600ms] hover:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+  SOFT,
+);
+
+/** A soft gray well: chips, rows and tags that sit inside a card. */
+const well = "bg-[#F7F7F6] dark:bg-background/50";
+
+/** The sliding hover pill's tint; it travels over the wells under the pointer. */
+const hoverPill =
+  "pointer-events-none absolute left-0 top-0 z-20 bg-foreground/[0.06] opacity-0 motion-reduce:transition-none";
+
+const KEYFRAMES = `
+@keyframes dataflow-breathe { 0%, 100% { opacity: .5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+@keyframes dataflow-spine { 0% { top: -6px; opacity: 0; } 25%, 70% { opacity: 1; } 100% { top: calc(100% - 2px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-dataflow] [class*="dataflow-"] { animation: none !important; } }
+`;
+
+// ------------------------------------------
+// One hover pill for a run of items
+// ------------------------------------------
+
+/** Items marked `data-pill` share one highlight that slides to the one under the pointer. */
+function PillGroup({
+  as: Tag = "div",
+  pillClassName,
+  className,
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLElement> & { as?: "div" | "ul"; /** Radius of the highlight: match the items. */ pillClassName: string }) {
+  const { containerProps, pillRef } = useHoverPill<HTMLElement>();
+  const Root = Tag as React.ElementType;
+  return (
+    <Root {...containerProps} className={cn("relative", className)} {...props}>
+      <span ref={pillRef} aria-hidden className={cn(hoverPill, "transition-[transform,width,height,opacity]", pillClassName)} />
+      {children}
+    </Root>
+  );
+}
 
 // ------------------------------------------
 // Small pieces the cards are made of
 // ------------------------------------------
 
-/** A solid pill in the theme ink — counts and scores. */
+/** A soft chip in the theme tint: counts and scores. */
 function Pill({ className, children, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full bg-foreground px-2.5 py-1 text-[10.5px] font-semibold leading-none tracking-tight text-background",
+        "inline-flex shrink-0 items-center rounded-full bg-primary/10 px-2.5 py-1 text-[10.5px] font-semibold leading-none tracking-tight text-primary tabular-nums",
         className,
       )}
       {...props}
@@ -59,12 +110,13 @@ function Pill({ className, children, ...props }: React.HTMLAttributes<HTMLSpanEl
   );
 }
 
-/** A hairline chip — attributes and facets. */
+/** A well chip: attributes and facets. */
 function Tag({ className, children, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-foreground/10 bg-card px-2.5 py-1 text-[10px] font-medium leading-none text-foreground/70",
+        "inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-medium leading-none text-foreground/70",
+        well,
         className,
       )}
       {...props}
@@ -74,12 +126,14 @@ function Tag({ className, children, ...props }: React.HTMLAttributes<HTMLSpanEle
   );
 }
 
-/** A quiet grey row inside an output card. */
+/** A quiet well row inside an output card. Hovering slides the card's highlight onto it. */
 function Row({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
+      data-pill=""
       className={cn(
-        "flex items-center justify-between gap-3 rounded-lg bg-foreground/[0.04] px-3 py-2 text-[11px] font-medium text-foreground",
+        "flex items-center justify-between gap-3 rounded-2xl px-3 py-2 text-[11px] font-medium text-foreground transition-colors duration-300",
+        well,
         className,
       )}
       {...props}
@@ -106,22 +160,31 @@ export interface DataFlowSourceProps extends React.HTMLAttributes<HTMLDivElement
 
 function Source({ title, count, items, className, ...props }: DataFlowSourceProps) {
   return (
-    <div data-flow="source" className={cn(cardSurface, "p-4", className)} {...props}>
+    <div data-flow="source" className={cn(cardSurface, "p-4 sm:p-5", className)} {...props}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{title}</p>
-        {count && <Pill>{count}</Pill>}
+        <p data-arrive className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          {title}
+        </p>
+        {count && <Pill data-arrive>{count}</Pill>}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <PillGroup as="ul" pillClassName="rounded-full" className="mt-3 flex flex-wrap gap-2">
         {items.map((item) => (
           <li
             key={item.label}
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05),0_4px_12px_-6px_rgba(0,0,0,0.12)]"
+            data-pill=""
+            data-arrive
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3.5 text-[12px] font-medium text-foreground sm:text-[13px]",
+              well,
+            )}
           >
-            {item.icon && <span className="grid h-6 w-6 shrink-0 place-items-center [&>svg]:h-full [&>svg]:w-full">{item.icon}</span>}
+            {item.icon && (
+              <span className="grid size-5 shrink-0 place-items-center sm:size-6 [&>svg]:h-full [&>svg]:w-full">{item.icon}</span>
+            )}
             {item.label}
           </li>
         ))}
-      </ul>
+      </PillGroup>
     </div>
   );
 }
@@ -138,12 +201,25 @@ function Core({ title, subtitle, className, ...props }: DataFlowCoreProps) {
   return (
     <div
       data-flow="core"
-      className={cn(cardSurface, "flex flex-col items-center justify-center px-6 py-9 text-center", className)}
+      className={cn("relative flex flex-col items-center justify-center px-6 py-8 text-center sm:py-9", cardSurface, className)}
       {...props}
     >
-      <p className="text-[1.5rem] font-semibold leading-none tracking-tight text-foreground">{title}</p>
+      {/* A soft halo behind the node: the data is alive. */}
+      <span
+        aria-hidden
+        className="dataflow-halo pointer-events-none absolute inset-x-6 -inset-y-3 -z-10 rounded-full bg-primary/10 blur-2xl animate-[dataflow-breathe_6s_ease-in-out_infinite]"
+      />
+      <span aria-hidden className="relative mb-3 flex size-2">
+        <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/30 motion-reduce:animate-none" />
+        <span className="relative size-2 rounded-full bg-emerald-500" />
+      </span>
+      <p data-arrive className="text-[1.25rem] font-semibold leading-none tracking-tight text-foreground sm:text-[1.5rem]">
+        {title}
+      </p>
       {subtitle && (
-        <p className="mt-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{subtitle}</p>
+        <p data-arrive className="mt-2.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          {subtitle}
+        </p>
       )}
     </div>
   );
@@ -161,12 +237,18 @@ export interface DataFlowOutputProps extends React.HTMLAttributes<HTMLDivElement
 
 function Output({ title, badge, className, children, ...props }: DataFlowOutputProps) {
   return (
-    <div data-flow="output" className={cn(cardSurface, "p-4", className)} {...props}>
+    <div data-flow="output" className={cn(cardSurface, "p-4 sm:p-5", className)} {...props}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] font-semibold tracking-tight text-foreground">{title}</p>
-        {badge && <Pill>{badge}</Pill>}
+        <p data-arrive className="text-[13px] font-semibold tracking-tight text-foreground sm:text-sm">
+          {title}
+        </p>
+        {badge && <Pill data-arrive>{badge}</Pill>}
       </div>
-      {children && <div className="mt-2.5 space-y-2">{children}</div>}
+      {children && (
+        <PillGroup data-flow-body pillClassName="rounded-2xl" className="mt-3 space-y-2">
+          {children}
+        </PillGroup>
+      )}
     </div>
   );
 }
@@ -182,7 +264,7 @@ export interface DataFlowProps extends React.HTMLAttributes<HTMLElement> {
   intro?: string;
   /** Phrases from `intro` to select — each is matched once, in order of appearance. */
   highlights?: string[];
-  /** Colour of the moving dashes and any accent inside; defaults to the theme's primary. */
+  /** Colour of the travelling glow and any accent inside; defaults to the theme's primary. */
   accent?: string;
   /** Play the reveal when the section enters the viewport (default) or immediately. */
   reveal?: "in-view" | "immediate";
@@ -199,6 +281,17 @@ function curve(from: Point, to: Point, vertical: boolean) {
   }
   const k = (to.x - from.x) / 2;
   return `M ${from.x} ${from.y} C ${from.x + k} ${from.y}, ${to.x - k} ${to.y}, ${to.x} ${to.y}`;
+}
+
+/** A short line between stacked cards, with a soft dot drifting down it (below lg, where curves are hidden). */
+function Spine({ active }: { active: boolean }) {
+  return (
+    <span aria-hidden className="relative block h-8 w-px bg-gradient-to-b from-transparent via-foreground/15 to-transparent lg:hidden">
+      {active && (
+        <span className="dataflow-spine absolute left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-primary/70 blur-[1.5px] animate-[dataflow-spine_2.4s_cubic-bezier(0.22,1,0.36,1)_infinite]" />
+      )}
+    </span>
+  );
 }
 
 export function DataFlow({
@@ -222,11 +315,18 @@ export function DataFlow({
   const boardRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(reveal === "immediate");
   const [linesReady, setLinesReady] = useState(false);
+  // True once the client has mounted with motion allowed: parts then wait, hidden, for their turn.
+  const [armed, setArmed] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
   // With reduced motion the lines are simply there once the section is in view.
   const showLines = linesReady || (inView && reducedMotion);
   const [paths, setPaths] = useState<string[]>([]);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+
+  // Hold the parts back until the section is on screen, before the first paint.
+  useIsoLayoutEffect(() => {
+    if (!reducedMotion) setArmed(true);
+  }, [reducedMotion]);
 
   // Wait for the section before anything moves.
   useEffect(() => {
@@ -243,15 +343,16 @@ export function DataFlow({
           io.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     );
     io.observe(el);
     return () => io.disconnect();
   }, [inView]);
 
   // Measure the cards and lay curves between them. Runs again whenever the
-  // board changes size, so the lines follow the layout.
-  useEffect(() => {
+  // board changes size, so the lines follow the layout. Declared before the
+  // reveal so the first read sees the cards at rest, not mid-arrival.
+  useIsoLayoutEffect(() => {
     const board = boardRef.current;
     if (!board) return;
 
@@ -302,36 +403,54 @@ export function DataFlow({
     return () => ro.disconnect();
   }, [sources.length, outputs.length]);
 
-  // The one orchestrated moment: sources arrive, lines draw to the core, the
-  // core lands, lines draw on, outputs arrive. Holds still for reduced motion.
-  useEffect(() => {
+  // The one orchestrated moment: the heading, then sources, lines to the core,
+  // the core, lines on, outputs. Each part blurs in, then its own cells follow
+  // top to bottom. Holds still for reduced motion.
+  useIsoLayoutEffect(() => {
     if (!inView) return;
+    const section = sectionRef.current;
     const board = boardRef.current;
-    if (!board) return;
-    const reduced =
-      typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const src = board.querySelectorAll<HTMLElement>('[data-flow="source"]');
-    const coreEl = board.querySelector<HTMLElement>('[data-flow="core"]');
-    const out = board.querySelectorAll<HTMLElement>('[data-flow="output"]');
-    if (reduced) return;
-    // One timeline, as Web Animations sharing a start: each card waits out its
-    // delay already at its starting pose (`backwards`), then eases home.
+    if (!section || !board) return;
+    if (window.matchMedia?.(REDUCED_MOTION).matches) return;
+
+    // One timeline, as Web Animations sharing a start: each part waits out its
+    // delay already at its starting pose (`backwards`), then eases home. Nothing
+    // keeps a filter afterwards, so no layer is left behind.
     const animations: Animation[] = [];
-    const play = (el: HTMLElement | null, from: Keyframe, delay: number, duration: number, easing: string) => {
-      if (!el || typeof el.animate !== "function") return;
+    const play = (el: Element | null, from: Keyframe, delay: number, duration = 0.5) => {
+      if (!el || typeof (el as HTMLElement).animate !== "function") return;
       animations.push(
-        el.animate([from, { opacity: 1, transform: "none" }], {
+        (el as HTMLElement).animate([{ opacity: 0, filter: "blur(10px)", ...from }, { opacity: 1, filter: "blur(0px)", transform: "none" }], {
           delay: delay * 1000,
           duration: duration * 1000,
-          easing,
+          easing: POWER3_OUT,
           fill: "backwards",
         }),
       );
     };
-    src.forEach((el, i) => play(el, { opacity: 0, transform: "translateX(-28px)" }, i * 0.09, 0.7, POWER3_OUT));
-    const lines = window.setTimeout(() => setLinesReady(true), 350);
-    play(coreEl, { opacity: 0, transform: "scale(0.92)" }, 0.75, 0.6, BACK_OUT_1_6);
-    out.forEach((el, i) => play(el, { opacity: 0, transform: "translateX(28px)" }, 1.35 + i * 0.09, 0.7, POWER3_OUT));
+    // A card, then its cells (title, count, chips, rows) 40 ms apart.
+    const card = (el: HTMLElement, x: number, start: number) => {
+      play(el, { transform: `translateX(${x}px)` }, start, 0.55);
+      const cells = [
+        ...Array.from(el.querySelectorAll("[data-arrive]")),
+        ...Array.from(el.querySelectorAll(":scope > [data-flow-body] > :not([aria-hidden])")),
+      ];
+      cells.forEach((cell, k) => play(cell, { transform: "translateY(10px)" }, start + 0.16 + k * 0.04, 0.45));
+    };
+
+    section.querySelectorAll("[data-head] > *").forEach((el, i) => play(el, { transform: "translateY(14px)" }, i * 0.06));
+    board.querySelectorAll<HTMLElement>('[data-flow="source"]').forEach((el, i) => card(el, -18, 0.3 + i * 0.06));
+    const coreEl = board.querySelector<HTMLElement>('[data-flow="core"]');
+    if (coreEl) card(coreEl, 0, 0.8);
+    board.querySelectorAll<HTMLElement>('[data-flow="output"]').forEach((el, i) => card(el, 18, 1.15 + i * 0.06));
+    // The core scales in from slightly small, on top of the blur.
+    if (coreEl) {
+      animations.push(
+        coreEl.animate({ transform: ["scale(0.94)", "none"] }, { delay: 800, duration: 600, easing: POWER3_OUT, fill: "backwards" }),
+      );
+    }
+
+    const lines = window.setTimeout(() => setLinesReady(true), 450);
     return () => {
       window.clearTimeout(lines);
       animations.forEach((a) => a.cancel());
@@ -353,40 +472,56 @@ export function DataFlow({
     }
   }
 
+  const waiting = armed && !inView;
+  const spinesRun = inView && !reducedMotion;
+
   return (
     <section
       ref={sectionRef}
-      className={cn("w-full bg-background text-foreground", className)}
+      data-dataflow=""
+      className={cn("w-full text-foreground", className)}
       style={accent ? ({ ...style, "--primary": accent } as React.CSSProperties) : style}
       {...props}
     >
+      <style>{KEYFRAMES}</style>
+
       {(eyebrow || heading || intro) && (
-        <header className="mx-auto max-w-2xl px-6 pb-12 pt-14 text-center sm:pb-14 sm:pt-16">
+        <header data-head className="mx-auto max-w-2xl px-4 pb-8 pt-10 text-center sm:px-6 sm:pb-12 sm:pt-14">
           {eyebrow && (
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{eyebrow}</p>
+            <p className={cn("text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground sm:text-[13px]", waiting && "opacity-0")}>
+              {eyebrow}
+            </p>
           )}
-          <h2 className="mt-3 font-sans text-[2.25rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem]">
+          <h2
+            className={cn(
+              "mt-3 font-sans text-[1.75rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[2.25rem] lg:text-[2.75rem]",
+              waiting && "opacity-0",
+            )}
+          >
             {heading}
           </h2>
           {intro && (
-            <AppleSelect
-              text={intro}
-              selection={ranges}
-              animate={inView}
-              className="mx-auto mt-5 max-w-[38rem] text-[17px] leading-[1.85] text-foreground/65 [&_mark]:font-semibold [&_mark]:text-foreground"
-            />
+            <div className={waiting ? "opacity-0" : undefined}>
+              <AppleSelect
+                text={intro}
+                selection={ranges}
+                animate={inView}
+                className="mx-auto mt-4 max-w-[38rem] text-[14.5px] leading-[1.75] text-foreground/65 sm:mt-5 sm:text-[17px] sm:leading-[1.85] [&_mark]:font-semibold [&_mark]:text-foreground"
+              />
+            </div>
           )}
         </header>
       )}
 
-      {/* A hairline with a soft shadow under it, so the board reads as a stage. */}
-      <div className="h-px w-full bg-border shadow-[0_6px_18px_-6px_rgba(0,0,0,0.12)]" aria-hidden />
-
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-8 sm:pb-16 sm:pt-8">
         <Flowchart layout="fluid" initialActivePath="flow" color="primary">
           <div
             ref={boardRef}
-            className="relative grid grid-cols-1 gap-y-3 lg:grid-cols-[minmax(0,1fr)_13rem_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-0 xl:grid-cols-[minmax(0,1fr)_15.5rem_minmax(0,1fr)] xl:gap-x-24 2xl:gap-x-28"
+            className={cn(
+              "relative grid grid-cols-1 gap-y-3 lg:grid-cols-[minmax(0,1fr)_13rem_minmax(0,1fr)] lg:gap-x-12 lg:gap-y-0 xl:grid-cols-[minmax(0,1fr)_15.5rem_minmax(0,1fr)] xl:gap-x-24 2xl:gap-x-28",
+              // Parts wait, hidden, until their turn in the reveal.
+              waiting && "[&_[data-flow]]:opacity-0",
+            )}
           >
             {size.w > 0 && showLines && (
               <FlowCanvas
@@ -402,26 +537,24 @@ export function DataFlow({
                     key={i}
                     id="flow"
                     path={d}
-                    dashed="4 7"
-                    flowDash="14 46"
-                    glow={false}
-                    drawDuration={i < sourceCount ? 0.9 : 1.1}
-                    className="text-foreground/15"
+                    flowDash="22 120"
+                    drawDuration={i < sourceCount ? 0.7 : 0.8}
+                    className="text-foreground/10"
                   />
                 ))}
               </FlowCanvas>
             )}
 
-            <div className="relative z-10 flex flex-col justify-center gap-4">{sources}</div>
+            <div className="relative z-10 flex flex-col justify-center gap-3 sm:gap-4">{sources}</div>
 
-            {/* Below lg the columns stack; short dashed spines stand in for the curves. */}
-            <div className="relative z-10 flex flex-col items-center justify-center gap-3">
-              <span className="h-7 w-px border-l border-dashed border-foreground/25 lg:hidden" aria-hidden />
+            {/* Below lg the columns stack; short spines stand in for the curves. */}
+            <div className="relative z-10 flex flex-col items-center justify-center gap-1 lg:gap-0">
+              <Spine active={spinesRun} />
               <div className="w-full max-w-[15.5rem]">{core}</div>
-              <span className="h-7 w-px border-l border-dashed border-foreground/25 lg:hidden" aria-hidden />
+              <Spine active={spinesRun} />
             </div>
 
-            <div className="relative z-10 flex flex-col justify-center gap-4">{outputs}</div>
+            <div className="relative z-10 flex flex-col justify-center gap-3 sm:gap-4">{outputs}</div>
           </div>
         </Flowchart>
       </div>

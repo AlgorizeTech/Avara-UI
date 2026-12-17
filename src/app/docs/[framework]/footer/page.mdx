@@ -8,7 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Footer
 
-A responsive footer in nine designs, chosen with the `variant` prop.
+A responsive footer in seven designs chosen with `variant`, plus eight more footers taken from the templates, each its own install.
 
 export const usageArchitecturalLiquid = `import { Footer } from "@/components/custom/blocks/FooterBlock";
 
@@ -36,18 +36,6 @@ export const usageSimple = `import { Footer } from "@/components/custom/blocks/F
 
 export default function SimpleFooterDemo() {
   return <Footer variant="simple-centered" />;
-}`;
-
-export const usageGlassDock = `import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function GlassDockFooterDemo() {
-  return <Footer variant="glass-dock" />;
-}`;
-
-export const usageNeonGlow = `import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function NeonGlowFooterDemo() {
-  return <Footer variant="neon-glow-pulse" />;
 }`;
 
 export const usageQuantumBeam = `import { Footer } from "@/components/custom/blocks/FooterBlock";
@@ -101,13 +89,61 @@ export default function WordmarkFooterDemo() {
   );
 }`;
 
+export const usageVeloce = `import { FooterVeloce } from "@/components/custom/blocks/FooterVeloceBlock";
+
+export default function FooterVeloceExample() {
+  return <FooterVeloce />;
+}`;
+
+export const usageMailora = `import { FooterMailora } from "@/components/custom/blocks/FooterMailoraBlock";
+
+export default function FooterMailoraExample() {
+  return <FooterMailora />;
+}`;
+
+export const usageAnimora = `import { FooterAnimora } from "@/components/custom/blocks/FooterAnimoraBlock";
+
+export default function FooterAnimoraExample() {
+  return <FooterAnimora />;
+}`;
+
+export const usageArtora = `import { FooterArtora } from "@/components/custom/blocks/FooterArtoraBlock";
+
+export default function FooterArtoraExample() {
+  return <FooterArtora />;
+}`;
+
+export const usageAvara = `import { FooterAvara } from "@/components/custom/blocks/FooterAvaraBlock";
+
+export default function FooterAvaraExample() {
+  return <FooterAvara />;
+}`;
+
+export const usageMarvella = `import { FooterMarvella } from "@/components/custom/blocks/FooterMarvellaBlock";
+
+export default function FooterMarvellaExample() {
+  return <FooterMarvella />;
+}`;
+
+export const usageOffgrid = `import { FooterOffgrid } from "@/components/custom/blocks/FooterOffgridBlock";
+
+export default function FooterOffgridExample() {
+  return <FooterOffgrid />;
+}`;
+
+export const usageOrbique = `import { FooterOrbique } from "@/components/custom/blocks/FooterOrbiqueBlock";
+
+export default function FooterOrbiqueExample() {
+  return <FooterOrbique />;
+}`;
+
 <ExampleShowcase headingLevel={2}
   name="footer"
   columns={1}
   installation={<Installation name="footer" usage="below" />}
   examples={[
     {
-      title: "Architectural Blueprint & Liquid Ink Footer (Heron AI Inspired)",
+      title: "Architectural Blueprint & Liquid Ink Footer",
       propNotes: [
         {
           lead: "Use",
@@ -187,34 +223,137 @@ export default function WordmarkFooterDemo() {
       code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
     },
     {
-      title: "Glass Dock Footer",
-      propNotes: [
-        { lead: "Use", prop: "variant", value: '"glass-dock"', effect: "floating glassmorphism bar dock card with backdrop blur." },
-        { lead: "Logo", prop: "logo", value: '<img src="/my-logo.svg" />', effect: "replaces default brand icon & text with your full custom logo component or image string." },
-      ],
-      props: { variant: "glass-dock" },
-      usage: usageGlassDock,
-      code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
-    },
-    {
-      title: "Neon Glow Pulse Cyberpunk Footer",
-      propNotes: [
-        { lead: "Use", prop: "variant", value: '"neon-glow-pulse"', effect: "dark cyberpunk theme with glowing border pulse effect." },
-        { lead: "Logo", prop: "logo", value: '<img src="/my-logo.svg" />', effect: "replaces default brand icon & text with your full custom logo component or image string." },
-      ],
-      props: { variant: "neon-glow-pulse" },
-      usage: usageNeonGlow,
-      code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
-    },
-    {
       title: "Quantum Particle Beam Lines Footer",
       propNotes: [
         { lead: "Use", prop: "variant", value: '"quantum-particle-beam"', effect: "high-energy quantum particle beam lines with glowing neon nodes." },
         { lead: "Logo", prop: "logo", value: '<img src="/my-logo.svg" />', effect: "replaces default brand icon & text with your full custom logo component or image string." },
       ],
       props: { variant: "quantum-particle-beam" },
+      ground: "stone",
       usage: usageQuantumBeam,
       code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-veloce"
+  columns={1}
+  installation={<Installation name="footer-veloce" usage="below" />}
+  examples={[
+    {
+      title: "Footer Veloce: light product footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; a light footer with the brand and email on the left, link columns and socials on the right and one soft legal bar." }],
+      props: {},
+      usage: usageVeloce,
+      code: extractCode("src/components/custom/blocks/FooterVeloceBlock.tsx"),
+      ground: "stone",
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-mailora"
+  columns={1}
+  installation={<Installation name="footer-mailora" usage="below" />}
+  examples={[
+    {
+      title: "Footer Mailora: product footer with an inner panel",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; a soft inner panel holding the brand, quick links and tinted social badges beside four link columns." }],
+      props: {},
+      usage: usageMailora,
+      code: extractCode("src/components/custom/blocks/FooterMailoraBlock.tsx"),
+      ground: "stone",
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-animora"
+  columns={1}
+  installation={<Installation name="footer-animora" usage="below" />}
+  examples={[
+    {
+      title: "Footer Animora: studio footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; a headline with an email field, four contact facts, link columns and a wordmark that drifts across the base." }],
+      props: {},
+      usage: usageAnimora,
+      code: extractCode("src/components/custom/blocks/FooterAnimoraBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-artora"
+  columns={1}
+  installation={<Installation name="footer-artora" usage="below" />}
+  examples={[
+    {
+      title: "Footer Artora: editorial footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; link columns beside a large email, a mono note and a card with the wordmark, address, hours and back to top." }],
+      props: {},
+      usage: usageArtora,
+      code: extractCode("src/components/custom/blocks/FooterArtoraBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-avara"
+  columns={1}
+  installation={<Installation name="footer-avara" usage="below" />}
+  examples={[
+    {
+      title: "Footer Avara: brand-led wordmark footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; a huge wordmark rising letter by letter over editorial copy, a soft nav bar, a statement and a keyword list." }],
+      props: {},
+      usage: usageAvara,
+      code: extractCode("src/components/custom/blocks/FooterAvaraBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-marvella"
+  columns={1}
+  installation={<Installation name="footer-marvella" usage="below" />}
+  examples={[
+    {
+      title: "Footer Marvella: fashion footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; address and socials, three shop columns, one call to action card and an oversized drifting name." }],
+      props: {},
+      usage: usageMarvella,
+      code: extractCode("src/components/custom/blocks/FooterMarvellaBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-offgrid"
+  columns={1}
+  installation={<Installation name="footer-offgrid" usage="below" />}
+  examples={[
+    {
+      title: "Footer Offgrid: community footer with a pill email field",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; a headline with a pill email field, a four-column directory and a giant name that rises into place." }],
+      props: {},
+      usage: usageOffgrid,
+      code: extractCode("src/components/custom/blocks/FooterOffgridBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="footer-orbique"
+  columns={1}
+  installation={<Installation name="footer-orbique" usage="below" />}
+  examples={[
+    {
+      title: "Footer Orbique: arched footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterColumn[]", effect: "to set the link columns; link columns and a start-a-conversation email under an arch, a facts card and the brand name filling the base." }],
+      props: {},
+      usage: usageOrbique,
+      code: extractCode("src/components/custom/blocks/FooterOrbiqueBlock.tsx"),
     },
   ]}
 />
@@ -222,11 +361,13 @@ export default function WordmarkFooterDemo() {
 
 ## About Shadcn Footer
 
-**What it is.** One `Footer` component that renders nine different footers: a simple centred one, a glass dock, a neon glow pulse, a quantum particle beam, a snapshot card pile, a modern stack of cards, a giant glowing wordmark, an editorial tilted CTA card and an architectural blueprint with liquid ink type. Pass `sections` for the link columns, `socialLinks` for the social row and per-design objects such as `snapshot` or `editorialCta` for the extra copy.
+**What it is.** One `Footer` component that renders seven different footers: a simple centred one, a quantum particle beam, a snapshot card pile, a modern stack of cards, a giant glowing wordmark, an editorial tilted CTA card and an architectural blueprint with liquid ink type. Pass `sections` for the link columns, `socialLinks` for the social row and per-design objects such as `snapshot` or `editorialCta` for the extra copy.
 
 **How it is built.** Plain React and CSS with theme tokens, `lucide-react` icons and the library's Button and Social Links, and no animation library. Motion comes from the CSS and helpers shipped in the block, and `prefers-reduced-motion` is honoured. The accent follows `color`, which takes a preset name or a hex value.
 
-**When to use it.** Use it as the last section of a marketing site, a product site or a store. Pick `simple-centered` or `glass-dock` for a quiet footer, `wordmark-glow` or `architectural-liquid` for a brand-led finish, and `snapshot`, `modern-stack` or `editorial-card` when the footer should carry a call to action.
+**Template footers.** Veloce, Mailora, Animora, Artora, Avara, Marvella, Offgrid and Orbique are the footers of the Avara UI templates, each its own item (`footer-veloce`, `footer-mailora` and so on) with its own props. They share one small kit (`ui-footer-kit`) and one data shape, `FooterColumn[]`, so you can swap one for another without changing your links. They follow the theme, so each one has a light and a dark look.
+
+**When to use it.** Use it as the last section of a marketing site, a product site or a store. Pick `simple-centered` or `quantum-particle-beam` for a quiet footer, `wordmark-glow` or `architectural-liquid` for a brand-led finish, and `snapshot`, `modern-stack` or `editorial-card` when the footer should carry a call to action.
 
 ## For AI agents
 
@@ -245,6 +386,7 @@ export default function WordmarkFooterDemo() {
 **Agent notes**
 
 - Import `{ Footer }` from `@/components/custom/blocks/FooterBlock`. It is one registry item; pick the design with `variant`. Ask the user which design they want first.
+- The template footers are separate items: `footer-veloce`, `footer-mailora`, `footer-animora`, `footer-artora`, `footer-avara`, `footer-marvella`, `footer-offgrid`, `footer-orbique`. Import `{ FooterVeloce }` (and so on) from `@/components/custom/blocks/Footer<Name>Block`, install only the one the user picks, and pass `columns` as `FooterColumn[]` (`{ title, links: { label, href }[] }`).
 - `sections` takes `FooterLinkSection[]` and `socialLinks` takes `SocialLink[]`; both have defaults, so a first render needs neither.
 - Some designs read an extra object: `snapshot`, `wordmarkFooter`, `editorialCta` or `architecturalLiquid`. `wordmark` and `blueprintWordmark` set the giant text.
 
@@ -267,7 +409,7 @@ export default function WordmarkFooterDemo() {
         <td><code>variant</code></td>
         <td><code>FooterVariant</code></td>
         <td><code>"snapshot"</code></td>
-        <td>Selects from the 9 footer variants (<code>"architectural-liquid"</code>, <code>"editorial-card"</code>, <code>"snapshot"</code>, <code>"modern-stack"</code>, <code>"wordmark-glow"</code>, <code>"simple-centered"</code>, <code>"glass-dock"</code>, <code>"neon-glow-pulse"</code>, <code>"quantum-particle-beam"</code>).</td>
+        <td>Selects from the 7 footer variants (<code>"architectural-liquid"</code>, <code>"editorial-card"</code>, <code>"snapshot"</code>, <code>"modern-stack"</code>, <code>"wordmark-glow"</code>, <code>"simple-centered"</code>, <code>"quantum-particle-beam"</code>).</td>
       </tr>
       <tr>
         <td><code>blueprintWordmark</code></td>
@@ -284,7 +426,7 @@ export default function WordmarkFooterDemo() {
       <tr>
         <td><code>architecturalLiquid</code></td>
         <td><code>ArchitecturalLiquidFooterProps</code></td>
-        <td>Heron AI architectural layout copy</td>
+        <td>Architectural layout copy</td>
         <td>Customization options for the <code>"architectural-liquid"</code> variant: <code>headline</code>, <code>brandWordmark</code>, <code>subscribeText</code>, <code>addressLines</code>, <code>directionHref</code>, <code>businessEmail</code>, <code>inquiryEmail</code>, <code>navColumns</code>, <code>socials</code>, and <code>legalLinks</code>.</td>
       </tr>
       <tr>
@@ -345,6 +487,49 @@ export default function WordmarkFooterDemo() {
   </table>
 </div>
 
+### Template footers
+
+Every template footer takes `className` and its own copy props (headline, email, address, legal and so on, all optional). They share these:
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Used by</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>columns</code></td>
+        <td><code>FooterColumn[]</code></td>
+        <td>All seven</td>
+        <td>Link columns: <code>&#123; title, links: &#123; label, href, badge? &#125;[] &#125;</code>.</td>
+      </tr>
+      <tr>
+        <td><code>socials</code></td>
+        <td><code>FooterSocial[]</code></td>
+        <td>Veloce, Mailora, Animora, Avara, Marvella</td>
+        <td>Social marks: <code>&#123; network, href, label? &#125;</code>, using the same networks as Social Links.</td>
+      </tr>
+      <tr>
+        <td><code>onSubscribe</code></td>
+        <td><code>(email: string) =&gt; void</code></td>
+        <td>Animora, Offgrid</td>
+        <td>Called with the address when the email field is sent.</td>
+      </tr>
+      <tr>
+        <td><code>wordmark</code> / <code>marquee</code></td>
+        <td><code>string</code></td>
+        <td>Avara, Offgrid, Orbique / Animora, Marvella</td>
+        <td>The giant name that rises into place, or the line that drifts across the base.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Put a <DocLink to="newsletter">Newsletter</DocLink> or <DocLink to="cta-section">CTA Section</DocLink> directly above it to end the page on a sign-up.
@@ -353,7 +538,7 @@ export default function WordmarkFooterDemo() {
 
 ## Which footer variant do I install?
 
-There is one `footer` item, and `variant` picks the design: `simple-centered`, `glass-dock`, `neon-glow-pulse`, `quantum-particle-beam`, `snapshot`, `modern-stack`, `wordmark-glow`, `editorial-card` or `architectural-liquid`. You install the component once and switch designs with the prop.
+There is one `footer` item, and `variant` picks the design: `simple-centered`, `quantum-particle-beam`, `snapshot`, `modern-stack`, `wordmark-glow`, `editorial-card` or `architectural-liquid`. You install the component once and switch designs with the prop.
 
 ## How do I change the accent colour?
 
@@ -362,6 +547,14 @@ Pass `color` with a preset name such as `"indigo"` or `"rose"`, or a hex value. 
 ## How do I set the link columns and social icons?
 
 Pass `sections` as an array of `FooterLinkSection` and `socialLinks` as `SocialLink[]`. The social row defaults to X, GitHub, LinkedIn, YouTube and Instagram pointing at `#`.
+
+## Which template footer do I install?
+
+Install only the one you want, for example `footer-veloce` for a product site or `footer-animora` for a studio. All of them have a light and a dark look. They do not need the `footer` item and it does not need them.
+
+## Do the template footers support light and dark mode?
+
+Yes. Veloce, Mailora, Animora, Artora, Avara, Marvella, Offgrid and Orbique use theme tokens only, so they switch with your light or dark mode and follow your theme preset.
 
 ## Can I use it without Next.js?
 

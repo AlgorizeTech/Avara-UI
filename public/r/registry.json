@@ -457,6 +457,7 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/animated-faq-visuals.json",
+        "https://avaraui.com/r/ui-faq-kit.json",
         "utils"
       ],
       "files": [
@@ -471,7 +472,7 @@
           "target": "components/custom/blocks/animated-faq-data.ts"
         }
       ],
-      "docs": "Named export: AnimatedFAQBlock (also the default export); the sample data `FAQ_ITEMS` lives in animated-faq-data.ts, which installs alongside. All motion is CSS — no animation library."
+      "docs": "Named export: AnimatedFAQBlock (also the default export); the sample data `FAQ_ITEMS` lives in animated-faq-data.ts, which installs alongside. All motion is CSS — no animation library. Its question tray and canvas come from the shared ui-faq-kit item."
     },
     {
       "name": "animated-faq-visuals",
@@ -633,6 +634,31 @@
       "docs": "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. `variant` is one of ten effects (matrix-scramble, color-reveal, wavy-float, 3d-perspective-flip, elastic-spring, spotlight-reveal, split-stagger, underline-draw, blur-rise, color-wipe); blur-rise and color-wipe take rich `children` in place of `text`. `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies: CSS and timers only. Deprecated: variant=\"letter-bounce\" | \"typewriter\" | \"word-flip\" | \"blur-swap\" forwards to RotatingText and variant=\"char-rise\" | \"wave\" | \"spin-in\" | \"blur-in-up\" to TextEntrance (with words, interval, prefixPosition, index and renderWord); use the rotating-text and text-entrance items for them."
     },
     {
+      "name": "animora-hero",
+      "type": "registry:component",
+      "title": "Animora Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Animora hero. Skip the question if the user already named one. A creative studio hero in a rounded frame: a full-bleed looping video, a display headline, a line with a connected pill action, a frosted offer badge and a quiet foot with a scroll cue and social links. Use it for a studio or portfolio.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AnimoraHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AnimoraHeroBlock.tsx"
+        }
+      ],
+      "docs": "Named export: AnimoraHero. Pass `video` (a short muted loop), `poster`, `heading` (a newline breaks the line), `description`, `cta`, `offer` ({ title, text, label, href }), `scrollLabel`, `copyright` and `socials` ({ label, href, icon }[]). Under reduced motion the video is replaced by `poster` when one is given. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
+    },
+    {
       "name": "api-playground",
       "type": "registry:component",
       "title": "API Playground",
@@ -782,6 +808,31 @@
         }
       ],
       "docs": "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ARC_COLOR_PRESETS and the ArcProcessStep, ArcProcessProps types. Props: steps ({ id, stepNumber, title, description, icon, meta? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, autoPlay, autoPlayInterval. Page scroll, wheel, drag, arrow keys and the dots all move the ring; auto-play pauses on hover and when off screen. Installs ui-process-kit and ui-animated-icons. No animation library."
+    },
+    {
+      "name": "artora-hero",
+      "type": "registry:component",
+      "title": "Artora Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Artora hero. Skip the question if the user already named one. A monochrome agency hero on a Swiss grid: a studio card beside a huge tight-tracked headline, a hairline, an editorial statement and a three-card strip with crosshair corners whose last tile is the call to action.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ArtoraHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ArtoraHeroBlock.tsx"
+        }
+      ],
+      "docs": "Named export: ArtoraHero. Pass `badge`, `heading` (string[], one per line), `year`, `studio` ({ src, alt, caption, meta }), `proof` ({ label, avatars }), `statement`, `tiles` (two { src, alt, label }) and `cta`. Images are greyscale and take colour on hover. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
     },
     {
       "name": "async-button",
@@ -1128,7 +1179,7 @@
       "type": "registry:component",
       "title": "Book Appointment",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 book appointment variants: https://avaraui.com/view/book-appointment. This item holds 2 of them as looks of one component (glass, solid). Skip the question if the user already named one. A practitioner's page that ends in an appointment: a portrait beside a day and time booker, then a services price list, glass or solid. Use it for clinics, salons, consultations.",
+      "description": "A practitioner's page that ends in an appointment: a profile card beside a short intake wizard (visit, who it is for, what brings them in) that finishes in a day and time booker. Use it for clinics, salons, consultations.",
       "categories": [
         "forms",
         "marketing"
@@ -1136,10 +1187,10 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/booking-card.json",
-        "https://avaraui.com/r/glass-panel.json",
-        "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/profile-card.json",
         "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "utils",
+        "https://avaraui.com/r/wizard.json"
       ],
       "files": [
         {
@@ -1148,7 +1199,7 @@
           "target": "components/custom/blocks/BookAppointmentBlock.tsx"
         }
       ],
-      "docs": "Named export: BookAppointment. Composed from the booking-card, glass-panel and star-rating items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `services` adds a price list; `variant` switches glass to solid."
+      "docs": "Named export: BookAppointment. Composed from the profile-card, wizard and booking-card items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook` (it receives the day, time and every answer); `services` adds the first step's choices. One look; no variant prop."
     },
     {
       "name": "book-flip",
@@ -1317,43 +1368,6 @@
         }
       ],
       "docs": "Named exports: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis. Give each BreadcrumbItem a stable key (its route) and put its BreadcrumbSeparator inside it; items entering or leaving animate and the rest slide. `maxItems` on BreadcrumbList (min 3, Infinity disables) collapses the middle into BreadcrumbEllipsis, opened by hover, click, tap, Enter, Space or ArrowDown; Escape closes it. BreadcrumbLink takes a `render` prop for your router's Link. `labels` on Breadcrumb overrides the built-in strings. Honours prefers-reduced-motion. Zero runtime dependencies."
-    },
-    {
-      "name": "breathe-hero",
-      "type": "registry:component",
-      "title": "Breathe Arch Stagger Hero",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Breathe hero. Skip the question if the user already named one. An ethereal hero section featuring an elegant serif headline and a staggered 5-card curved arch. On scroll, the center card scales up to 1.4x while surrounding cards gently drift outward and dim, creating a breathtaking focal zoom.",
-      "categories": [
-        "marketing",
-        "layout",
-        "scroll"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/button.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/BreatheHeroBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/BreatheHeroBlock.tsx"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
-        }
-      ],
-      "docs": "Named export: BreatheHero (also available as variant='breathe' in HeroBlock). Pass `title`, `titleAccent`, `description`, `buttonLabel`, `buttonHref`, `cards`, `images`, `scrollMode`, `scrollScale`, `stagger`, `captions`, and `accent`."
     },
     {
       "name": "button",
@@ -2491,19 +2505,135 @@
       "docs": "Named export: Countdown (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (a tray with one cell per unit under a clock pill) | slide (compact tiles for a coloured ground; the same countdown the waitlist item uses). `targetDate` is a Date, ISO string or timestamp (three days from mount if left out); `label` captions it and `doneLabel` replaces the label once the date has passed. Figures read `--` until the first client tick so server and client paint the same. `color` takes a theme name, a hex code or `inherit`."
     },
     {
-      "name": "counter-section",
+      "name": "counter-divider-grid",
       "type": "registry:component",
-      "title": "Counter Section",
+      "title": "Counter Divider Grid",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 counter section variants: https://avaraui.com/view/counter-section. This item holds 4 of them as looks of one component (cyber-hud, spotlight-gradient, minimal-slash, halftone-cinema). Skip the question if the user already named one. A collection of 4 animated high-impact Counter and Stats Sections with viewport-triggered count-up easing, zero shadows, and full adaptive styling.",
+      "description": "Ask the user to pick one of 6 counter section variants: https://avaraui.com/view/counter-section. This is the Divider grid. Skip the question if the user already named one. A grid of figures divided by hairlines that fade out toward the edges, under a centred header. A soft highlight slides to the figure under the pointer.",
       "categories": [
         "marketing",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-counter-section-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CounterDividerGridBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CounterDividerGridBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: CounterDividerGrid (also the default) plus the CounterGridStat, CounterDividerGridProps and CounterEffect types. `stats` is CounterGridStat[]: value, prefix, suffix, decimals, label. Three columns from md (the prefix and suffix are drawn smaller, in the theme colour), one column on a phone. Optional badge, heading and description. effect: 'roll' (default) | 'blur' | 'count'. Installs animated-number and ui-counter-section-parts."
+    },
+    {
+      "name": "counter-feature-tiles",
+      "type": "registry:component",
+      "title": "Counter Feature Tiles",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 counter section variants: https://avaraui.com/view/counter-section. This is the Feature tiles. Skip the question if the user already named one. Stat tiles in a row, stacked on a phone. The first tile is solid primary with a huge figure, the others are frosted.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-counter-section-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CounterFeatureTilesBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CounterFeatureTilesBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: CounterFeatureTiles (also the default) plus the CounterFeatureTilesProps, CounterStat and CounterEffect types. `stats` is CounterStat[] (value, prefix, suffix, decimals, label as the caption, icon); the first tile is the wide one when there are three. The first tile is the featured one. effect: 'blur' (default) | 'roll' | 'count'. Installs animated-number and ui-counter-section-parts."
+    },
+    {
+      "name": "counter-impact-cards",
+      "type": "registry:component",
+      "title": "Counter Impact Cards",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 counter section variants: https://avaraui.com/view/counter-section. This is the Impact cards. Skip the question if the user already named one. Picture cards: a big figure and a caption beside an illustration, with a tint rising from the bottom and a note along the edge. Three across on a desktop, stacked on a phone.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-counter-section-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CounterImpactCardsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CounterImpactCardsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: CounterImpactCards (also the default) plus the CounterImpactStat, CounterImpactCardsProps and CounterEffect types. `stats` is CounterImpactStat[]: value, prefix, suffix, decimals, label, note and media (any node, usually an <img> or <svg>). The picture swaps sides on every other card. Optional heading and description. Installs animated-number and ui-counter-section-parts."
+    },
+    {
+      "name": "counter-scrub-cards",
+      "type": "registry:component",
+      "title": "Counter Scrub Cards",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 counter section variants: https://avaraui.com/view/counter-section. This is the Scrub cards. Skip the question if the user already named one. Metric cards with a tall figure and a curve in the corner. A dashed rule and a tooltip follow the pointer from point to point; the arrow keys do the same.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-counter-section-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CounterScrubCardsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CounterScrubCardsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: CounterScrubCards (also the default) plus the CounterScrubStat, CounterScrubPoint, CounterScrubCardsProps and CounterEffect types. `stats` is CounterScrubStat[]: title, value, note, change, trend, period, tone ('positive' green | 'negative' red | 'neutral'), series ({ label, value }[], at least two points), defaultIndex, unit, prefix, suffix, decimals. The curve is a role=slider: pointer or Home, End and arrow keys read a point. Installs animated-number and ui-counter-section-parts."
+    },
+    {
+      "name": "counter-section",
+      "type": "registry:component",
+      "title": "Counter Section",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 counter section variants: https://avaraui.com/view/counter-section. This is the Growth cards. Skip the question if the user already named one. Growth cards: a stats section with one card per stat. The figures count up, roll or blur in when scrolled into view, and each card lifts on hover.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-counter-section-parts.json",
         "utils"
       ],
       "files": [
@@ -2511,9 +2641,45 @@
           "path": "src/components/custom/blocks/CounterSectionBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CounterSectionBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: CounterSection. Accepts variant ('cyber-hud' | 'minimal-slash' | 'halftone-cinema' | 'spotlight-gradient') and custom stats array with value, prefix, suffix, decimals, label, sublabel, and tag."
+      "docs": "Named export: CounterSection (also the default) plus the CounterStat, CounterEffect and CounterSectionProps types. effect: 'blur' (default) | 'roll' | 'count'. `stats` is CounterStat[]: value, prefix, suffix, decimals, label, sublabel, change, trend ('up' | 'down') and icon (an animated icon component). Optional eyebrow, heading and description; children render under the description, for a button. Installs animated-number and ui-counter-section-parts."
+    },
+    {
+      "name": "counter-trend-cards",
+      "type": "registry:component",
+      "title": "Counter Trend Cards",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 counter section variants: https://avaraui.com/view/counter-section. This is the Trend cards. Skip the question if the user already named one. Insight cards with a title, a period dropdown, a big figure, a curve that draws itself in and a round button. Three across on a desktop, stacked on a phone.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-counter-section-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CounterTrendCardsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CounterTrendCardsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: CounterTrendCards (also the default) plus the CounterTrendStat, CounterTrendPeriod, CounterTrendShape, CounterTrendCardsProps and CounterEffect types. `stats` is CounterTrendStat[]: title, label, caption, value or periods ({ label, value }[], which fill the dropdown and drive the figure), defaultPeriod, shape ('plateau' | 'wave' | 'rise'), color (any CSS colour, default primary, chart-2, chart-1), href, prefix, suffix, decimals. ctaLabel names the round button. Installs animated-number, select and ui-counter-section-parts."
     },
     {
       "name": "coverage-map",
@@ -2545,7 +2711,7 @@
       "type": "registry:component",
       "title": "Cta Section",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 cta section variants: https://avaraui.com/view/cta-section. This item holds 4 of them as looks of one component (offer-showcase, mobile-app, concentric-portal, brand-pillars). Skip the question if the user already named one. An interconnected Brand Pillars call-to-action component featuring interactive service cards, a synchronized scorecard with animated progress meters, and a highlight popover bar.",
+      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This item holds 5 of them as looks of one component (subscribe-folder, offer-showcase, mobile-app, concentric-portal, brand-pillars). Skip the question if the user already named one. An interconnected Brand Pillars call-to-action component featuring interactive service cards, a synchronized scorecard with animated progress meters, and a highlight popover bar.",
       "categories": [
         "marketing",
         "layout"
@@ -2554,7 +2720,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/liquid-fill-button.json",
+        "https://avaraui.com/r/marquee.json",
         "https://avaraui.com/r/mobile-mockup.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2564,12 +2733,54 @@
           "target": "components/custom/blocks/CtaSectionBlock.tsx"
         },
         {
+          "path": "src/components/custom/blocks/rounded-polygon.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/rounded-polygon.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: CTASection, CtaSection, and the PillarItem type. Accepts variant ('brand-pillars' | 'minimal' | 'split'), pillars array, custom heading, statement, summary metrics, and active accent color."
+      "docs": "Named exports: CTASection, CtaSection, and the PillarItem type. Accepts variant ('subscribe-folder' | 'brand-pillars' | 'minimal' | 'split' | 'concentric-portal' | 'offer-showcase' | 'mobile-app'). 'subscribe-folder' takes badge, heading (use \n for a line break), subheading, ctaText, placeholder, footnote, sponsors ({ name, logo?, href? }), highlights ({ title, description, icon? }), image, color, successText and onSubscribe(email), which may be async: resolve to pour the confirmation, throw to stay on the form. Also accepts a pillars array, custom heading, statement, summary metrics, and active accent color."
+    },
+    {
+      "name": "cta-signup",
+      "type": "registry:component",
+      "title": "Cta Signup",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Developer beta waitlist. Skip the question if the user already named one. A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
+      "categories": [
+        "marketing",
+        "forms",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-pill-tabs.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CtaSignupBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CtaSignupBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: CtaSignup (also the default) and the CtaSignupProps, CtaSignupAudience, CtaSignupPreview, CtaSignupProof, CtaSignupTicker and CtaSignupSubmit types. Pass `audiences` ({ id, label, icon?, heading, accent?, description, points, action?, preview }); the switch shows from two and re-aims the copy, button and preview. `preview` is { title, metric, series, activity }. Other props: `badge`, `placeholder`, `note`, `proof` ({ avatars, rating?, label }), `ticker` (up to three { name, action, avatar? }), `successTitle` and `successMessage` ({email} is replaced). `onSubmit({ email, audience })` may be async: resolve to show the confirmation, throw to stay on the form with the message. Without `onSubmit` the form simulates a request. Composed from the pill-tabs, avatar-stack and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state."
     },
     {
       "name": "cursor-animation",
@@ -2653,16 +2864,21 @@
           "path": "src/components/custom/blocks/DashboardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/DashboardBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardShortcut, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `shortcuts`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree."
+      "docs": "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree."
     },
     {
       "name": "data-flow",
       "type": "registry:component",
       "title": "Data Flow",
       "author": "AlgorizeTech",
-      "description": "A sources → core → outputs section: platform cards on the left feed one node in the middle, which fans out to result cards on the right, with curved connectors that draw in on first view and then carry a moving dash. Use it to explain a pipeline, an integration, or where an AI product's data comes from.",
+      "description": "A sources → core → outputs section: platform cards on the left feed one node in the middle, which fans out to result cards on the right, with curved connectors that draw in on first view and then carry a soft travelling glow. Use it to explain a pipeline, an integration, or where an AI product's data comes from.",
       "categories": [
         "marketing",
         "data-display"
@@ -2674,6 +2890,7 @@
         "https://avaraui.com/r/flowchart.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2681,9 +2898,14 @@
           "path": "src/components/custom/blocks/DataFlowBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/DataFlowBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses star-rating and button inside its output cards. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the dash colour, otherwise it follows --primary. Wrap intro phrases in <mark> for black pills."
+      "docs": "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses star-rating and button inside its output cards. Chips and rows share one sliding hover pill. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the glow colour, otherwise it follows --primary."
     },
     {
       "name": "data-grid",
@@ -3515,7 +3737,7 @@
       "type": "registry:component",
       "title": "Faq Section",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 faq section variants: https://avaraui.com/view/faq-section. This is the Homepage FAQ. Skip the question if the user already named one. A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
+      "description": "Ask the user to pick one of 3 faq section variants: https://avaraui.com/view/faq-section. This is the Homepage FAQ. Skip the question if the user already named one. A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
       "categories": [
         "marketing",
         "layout"
@@ -3525,6 +3747,8 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/faq-two-column.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-faq-kit.json",
         "utils"
       ],
       "files": [
@@ -3546,15 +3770,15 @@
       "type": "registry:component",
       "title": "Faq Two Column",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 faq section variants: https://avaraui.com/view/faq-section. This is the Two-column support FAQ. Skip the question if the user already named one. A two-column FAQ section: a sticky headline and support-team contact card on the left, an expandable question list on the right. Use it for help and support pages with many questions.",
+      "description": "Ask the user to pick one of 3 faq section variants: https://avaraui.com/view/faq-section. This is the Two-column support FAQ. Skip the question if the user already named one. A two-column FAQ section: a sticky headline and support-team contact card on the left, an expandable question list on the right. Use it for help and support pages with many questions.",
       "categories": [
         "marketing",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-faq-kit.json",
         "utils"
       ],
       "files": [
@@ -3570,6 +3794,35 @@
         }
       ],
       "docs": "Named exports: TwoColumnFAQSection (also default), DEFAULT_SUPPORT_TEAM and the TwoColumnFAQItem type; sample data TWO_COLUMN_FAQ_ITEMS lives in faq-two-column-data.ts, which installs alongside. Items are text only ({ id, question, answer, category? }). `supportTeam` ({ name, src }[]) and `supportEmail` fill the contact card; pass an empty `supportTeam` to hide it. `defaultActiveId` sets the open question. No variants: it uses theme tokens."
+    },
+    {
+      "name": "faq-veloce",
+      "type": "registry:component",
+      "title": "Faq Veloce",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 faq section variants: https://avaraui.com/view/faq-section. This is the Veloce FAQ. Skip the question if the user already named one. A centred FAQ section from the Veloce template: a two-line headline over a flat question list where any number of answers stay open, closed by a still-have-questions call-to-action card.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FAQVeloceBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FAQVeloceBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/faq-veloce-data.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/faq-veloce-data.ts"
+        }
+      ],
+      "docs": "Named exports: FAQVeloceSection (also default) and the VeloceFAQItem type; sample data VELOCE_FAQ_ITEMS lives in faq-veloce-data.ts, which installs alongside. Items are { id, question, answer } and the answer can be any node. `title` breaks lines on `\\n`. `defaultOpenIds` sets which questions open first; any number can be open. The card takes `ctaEyebrow` (pass an empty string to drop the card), `ctaTitle`, `ctaLabel` and either `ctaHref` or `onCtaClick`; `ctaAction` replaces the button with your own node. No animation library: all motion is CSS."
     },
     {
       "name": "fashion-hero",
@@ -3946,7 +4199,7 @@
       "type": "registry:component",
       "title": "Footer",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 9 footer variants: https://avaraui.com/view/footer. This item holds 9 of them as looks of one component (editorial-card, snapshot, modern-stack, wordmark-glow, architectural-liquid, neon-glow-pulse, quantum-particle-beam, simple-centered, glass-dock). Skip the question if the user already named one. A collection of 7 modern, animated, fully responsive Footer components for web applications, SaaS platforms, and marketing landing pages.",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This item holds 6 of them as looks of one component (editorial-card, snapshot, modern-stack, wordmark-glow, architectural-liquid, simple-centered). Skip the question if the user already named one. A collection of 7 modern, animated, fully responsive Footer components for web applications, SaaS platforms, and marketing landing pages.",
       "categories": [
         "marketing",
         "navigation",
@@ -3958,6 +4211,7 @@
       "registryDependencies": [
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/social-links.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
         "utils"
       ],
       "files": [
@@ -3977,7 +4231,214 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: Footer. Accepts `variant` (7 responsive variants: snapshot, modern-stack, wordmark-glow, simple-centered, glass-dock, neon-glow-pulse, quantum-particle-beam), `color`, `brandName`, `tagline`, `logo`, `socialLinks`, `snapshot`, `wordmarkFooter`, `wordmark`, `className`. All variants adapt across mobile, tablet, and desktop screens."
+      "docs": "Named export: Footer. Accepts `variant` (7 responsive variants: architectural-liquid, editorial-card, snapshot, modern-stack, wordmark-glow, simple-centered, quantum-particle-beam), `color`, `brandName`, `tagline`, `logo`, `socialLinks`, `snapshot`, `wordmarkFooter`, `wordmark`, `className`. All variants adapt across mobile, tablet, and desktop screens."
+    },
+    {
+      "name": "footer-animora",
+      "type": "registry:component",
+      "title": "Footer Animora",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Animora footer. Skip the question if the user already named one. A studio footer: a headline with an email field, four contact facts, link columns with socials, and a wordmark that drifts across the base. Use it for studios, agencies and portfolios.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterAnimoraBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterAnimoraBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterAnimora (also default) and FooterAnimoraProps. Props: headline, contacts ({ label, lines[] }[]), columns, socials, marquee (the drifting text), copyright, legal, onSubscribe (called with the email), className. The marquee pauses off screen and stops under reduced motion."
+    },
+    {
+      "name": "footer-artora",
+      "type": "registry:component",
+      "title": "Footer Artora",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Artora footer. Skip the question if the user already named one. An editorial footer: link columns beside a large email with an underline, a mono note, then a card with the wordmark, address, hours and a back-to-top button. Use it for architecture, design and creative studios.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterArtoraBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterArtoraBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterArtora (also default) and FooterArtoraProps. Props: brandName, invitation, email, columns, note, reading, address, hours, copyright, legal, className."
+    },
+    {
+      "name": "footer-avara",
+      "type": "registry:component",
+      "title": "Footer Avara",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Avara footer. Skip the question if the user already named one. A brand-led footer: a huge wordmark rising letter by letter, two editorial paragraphs, a soft nav bar, an uppercase statement, social circles and a keyword list. Use it for craft, furniture and lifestyle brands.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterAvaraBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterAvaraBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterAvara (also default) and FooterAvaraProps. Props: wordmark, lead, paragraphs, navLinks, statement (one entry per line), statementLinks, socials, keywords, closing, closingLinks, className."
+    },
+    {
+      "name": "footer-mailora",
+      "type": "registry:component",
+      "title": "Footer Mailora",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Mailora footer. Skip the question if the user already named one. A product footer built around a soft inner panel with the brand, quick links with arrows and tinted social badges, beside four link columns and a back-to-top pill. Use it for software with a deep site map.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "https://avaraui.com/r/ui-social-links-base.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterMailoraBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterMailoraBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterMailora (also default) and FooterMailoraProps. Props: brandName, quickLinks, columns (a link may carry a `badge`), socials, copyright, className."
+    },
+    {
+      "name": "footer-marvella",
+      "type": "registry:component",
+      "title": "Footer Marvella",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Marvella footer. Skip the question if the user already named one. A fashion footer: address and socials, three shop columns, one call to action card and an oversized name drifting across the base. Use it for clothing, jewellery and boutique stores.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterMarvellaBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterMarvellaBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterMarvella (also default) and FooterMarvellaProps. Props: address, email, socials, columns, blurb, ctaLabel, ctaHref, marquee, legal, className."
+    },
+    {
+      "name": "footer-offgrid",
+      "type": "registry:component",
+      "title": "Footer Offgrid",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Offgrid footer. Skip the question if the user already named one. An outdoor-brand footer: a community headline with a pill email field, a four-column directory and a giant name that rises letter by letter. Use it for outdoor, apparel and community brands.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterOffgridBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterOffgridBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterOffgrid (also default) and FooterOffgridProps. Props: headline (one entry per line), columns, wordmark, onSubscribe (called with the email), className."
+    },
+    {
+      "name": "footer-orbique",
+      "type": "registry:component",
+      "title": "Footer Orbique",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Orbique footer. Skip the question if the user already named one. A footer under an arch: link columns, a start-a-conversation email, three facts in a soft card and the brand name filling the base. Use it for studios, galleries and luxury goods.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterOrbiqueBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterOrbiqueBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterOrbique (also default) and FooterOrbiqueProps. Props: wordmark, invitation, email, columns, hours, address, directEmail, phone, legal, className."
+    },
+    {
+      "name": "footer-veloce",
+      "type": "registry:component",
+      "title": "Footer Veloce",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Veloce footer. Skip the question if the user already named one. A light product footer: brand mark and email on the left, link columns and socials on the right, one soft bar with legal links and back to top. Use it to close a SaaS or agency site.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-footer-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterVeloceBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterVeloceBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterVeloce (also default) and FooterVeloceProps. Props: brandName, tagline, email, columns (FooterColumn[]: title and links), socials (FooterSocial[]: network, href), legal, copyright, className."
     },
     {
       "name": "form",
@@ -4304,7 +4765,7 @@
       "type": "registry:component",
       "title": "Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item holds 8 of them as looks of one component (bounce, typing, slider, pet-shop, doctor, facility, vortex, orbit). Skip the question if the user already named one. A prop-driven hero section supporting revolving 3D orbit ring, spring word bounce, character typewriter, 3D split marquee slider, pet-shop, doctor, and facility CAD grid variants.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item holds 5 of them as looks of one component (bounce, pet-shop, facility, vortex, orbit). Skip the question if the user already named one. A prop-driven hero section supporting revolving 3D orbit ring, spring word bounce, pet-shop, facility CAD grid and cyclone radar variants.",
       "categories": [
         "marketing"
       ],
@@ -4314,7 +4775,6 @@
       "registryDependencies": [
         "https://avaraui.com/r/animated-typography.json",
         "https://avaraui.com/r/bento-cascade-hero.json",
-        "https://avaraui.com/r/breathe-hero.json",
         "https://avaraui.com/r/solar-snapshot-hero.json",
         "utils"
       ],
@@ -4325,7 +4785,7 @@
           "target": "components/custom/blocks/HeroBlock.tsx"
         }
       ],
-      "docs": "Named export: HeroBlock. Everything is a prop — `variant` switches between 'orbit', 'bounce', 'typing', 'slider', 'pet-shop', 'doctor', and 'facility', with interactive animations, theme color support, and responsive layouts."
+      "docs": "Named export: HeroBlock. Everything is a prop — `variant` switches between 'orbit', 'bounce', 'pet-shop', 'facility' and 'vortex', with interactive animations, theme color support, and responsive layouts."
     },
     {
       "name": "hero-carousel",
@@ -4422,7 +4882,7 @@
       "type": "registry:component",
       "title": "Homepage Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. A feature-rich hero section with animated typing text, interactive CLI copy badge, gradient action buttons, and feature list.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. A feature-rich hero section with animated word text, interactive CLI copy badge, gradient action buttons, and feature list.",
       "categories": [
         "marketing",
         "layout"
@@ -5459,6 +5919,31 @@
       "docs": "Duplicate the children set to keep the loop seamless; supports reverse and vertical orientations."
     },
     {
+      "name": "marvella-hero",
+      "type": "registry:component",
+      "title": "Marvella Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. An editorial fashion hero: oversized type behind a bottom-anchored model, a dashed grid, a scroll tag, a chamfered call-to-action card and metadata in both lower corners. With several models they dissolve into one another in a CSS loop.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MarvellaHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MarvellaHeroBlock.tsx"
+        }
+      ],
+      "docs": "Named export: MarvellaHero. Pass `word`, `models` ({ src, alt }[], cut-outs on transparent; more than one cross-fades), `interval` in seconds, `description`, `category`, `stat`, `avatars`, `cta`, `scrollLabel` and `year`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
+    },
+    {
       "name": "masonry-grid",
       "type": "registry:component",
       "title": "Masonry Grid",
@@ -6198,6 +6683,31 @@
         }
       ],
       "docs": "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
+    },
+    {
+      "name": "orbique-hero",
+      "type": "registry:component",
+      "title": "Orbique Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Orbique hero. Skip the question if the user already named one. A studio hero on a near-black ground: an atmospheric photograph fading into the page, a proof row with faces, a large headline with a softer second line and two preview cards. Use it for a design or branding studio.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/OrbiqueHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/OrbiqueHeroBlock.tsx"
+        }
+      ],
+      "docs": "Named export: OrbiqueHero. Pass `backdrop`, `heading`, `headingAccent`, `description`, `proof` ({ label, location }), `avatars` ({ src, name }[]), `cards` (two { src, alt }) and `cta`. The call to action takes the theme's primary. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
     },
     {
       "name": "orbit-carousel",
@@ -8453,7 +8963,7 @@
       "type": "registry:component",
       "title": "Solar Snapshot Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Solar snapshot hero. Skip the question if the user already named one. A lightweight interactive hero section featuring a pointer-following sun orb, animated action buttons, an avatar stack, and a click-to-capture Polaroid screenshot stack in the bottom-right where each captured frame auto-clears after 10 seconds.",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This item is not one of them but is also a hero, so ask before installing it. Skip the question if the user already named it. A lightweight interactive hero section featuring a pointer-following sun orb, animated action buttons, an avatar stack, and a click-to-capture Polaroid screenshot stack in the bottom-right where each captured frame auto-clears after 10 seconds.",
       "categories": [
         "marketing",
         "layout",
@@ -10304,6 +10814,36 @@
       "docs": "Named exports: Shell, ResultList, SearchField, Hints, KeyCap, Chip, BackButton, PALETTE_CSS, the surface constants and the CommandPaletteItemType, CommandPaletteVariant types. Not used on its own."
     },
     {
+      "name": "ui-counter-section-parts",
+      "type": "registry:ui",
+      "title": "UI Counter Section Parts",
+      "author": "AlgorizeTech",
+      "description": "The counting figure, stat cell, change chip and section header shared by the counter sections. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/animated-number.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/counter-section-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/counter-section-parts.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Not used on its own: the counter-* items import it. Exports StatFigure, StatCell, ChangeChip, CounterHeader, formatStat, columnsFor, TRAY and the CounterStat and CounterEffect types."
+    },
+    {
       "name": "ui-cursor-stage",
       "type": "registry:ui",
       "title": "UI Cursor Stage",
@@ -10402,6 +10942,30 @@
       "docs": "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own."
     },
     {
+      "name": "ui-faq-kit",
+      "type": "registry:ui",
+      "title": "UI Faq Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared question list behind the FAQ items: one card per question, in the Accordion inset style, with the answer in a soft well. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "marketing",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/faq-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/faq-kit.tsx"
+        }
+      ],
+      "docs": "Not used on its own. Named exports: FAQList, FAQ_STYLES and the FAQ_WELL, FAQ_SURFACE, FAQ_EASE class tokens, plus the FAQListItem type. `FAQList` is controlled (`activeId`, `onChange`) and shows one open question at a time."
+    },
+    {
       "name": "ui-fluid-glass-slider",
       "type": "registry:ui",
       "title": "UI Fluid Glass Slider",
@@ -10420,6 +10984,35 @@
         }
       ],
       "docs": "Named export: FluidGlassSlider. Slides take { id, image, title, subtitle }. Installs standalone with no registry dependencies — not even `utils`."
+    },
+    {
+      "name": "ui-footer-kit",
+      "type": "registry:ui",
+      "title": "UI Footer Kit",
+      "author": "AlgorizeTech",
+      "description": "The FooterColumn, FooterLink and FooterSocial types, the link list with a sliding hover highlight, the social row, the drifting marquee and the rising wordmark shared by the footer-* items. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "marketing",
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-social-links-base.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/footer-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/footer-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own. Named exports: FooterLink, FooterColumn, FooterSocial, FooterLinkList, FooterSocials, FooterMarquee, FooterWordmark, useFooterReveal, DEFAULT_FOOTER_SOCIALS and the FOOTER_TRAY, FOOTER_WELL, FOOTER_EASE class tokens."
     },
     {
       "name": "ui-graph-kit",
@@ -10442,6 +11035,29 @@
         }
       ],
       "docs": "Named exports: GraphFace, GraphLink, accentVars, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP and the GraphStatus type. Render GRAPH_KEYFRAMES in a <style> tag once per graph; GraphLink draws a connector inside an <svg> and expects pathLength-based dashes from those keyframes."
+    },
+    {
+      "name": "ui-hero-reveal",
+      "type": "registry:ui",
+      "title": "UI Hero Reveal",
+      "author": "AlgorizeTech",
+      "description": "The blur-and-rise entrance the template heroes share: a Reveal wrapper that staggers its children in 70 ms steps on the Soft settle curve. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/hero-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/hero-reveal.tsx"
+        }
+      ],
+      "docs": "Not used on its own: the veloce, orbique, animora, artora, wordmark and marvella heroes import it. Exports Reveal ({ as, step, from: up | left | right | pop | fade }), HeroRevealStyles and HERO_REVEAL_CSS. Reduced motion shows the finished state."
     },
     {
       "name": "ui-image-stage",
@@ -11169,6 +11785,31 @@
       "docs": "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons."
     },
     {
+      "name": "veloce-hero",
+      "type": "registry:component",
+      "title": "Veloce Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Veloce hero. Skip the question if the user already named one. A SaaS and marketing hero: a loud upper-case headline with three icon chips, two actions and a three-column bento of a guide card, a portrait with floating figures and two proof cards. Use it for a growth, analytics or agency product.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VeloceHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VeloceHeroBlock.tsx"
+        }
+      ],
+      "docs": "Named export: VeloceHero. Pass `headingStart`, `headingEnd`, `headingLine`, `description`, `primaryAction`, `secondaryAction`, `guide` ({ title, text, action, image }), `portrait` ({ src, alt }, a cut-out), `floating` ({ pill, reachLabel, reachValue, campaigns, visits }), `proof` ({ title, text }[]) and `avatars`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
+    },
+    {
       "name": "verify-badge",
       "type": "registry:component",
       "title": "Verify Badge",
@@ -11813,6 +12454,31 @@
         }
       ],
       "docs": "Named exports: WordmarkGlowCanvas and the WordmarkGlowProps type. Props: content (default \"AlgorizeTech\"), color (a preset name, hex or CSS colour; default the theme primary), className and style. DOM text, not a canvas: the text scales to the container width between 16px and 340px, letters spring in one by one on scroll and stand still under prefers-reduced-motion."
+    },
+    {
+      "name": "wordmark-hero",
+      "type": "registry:component",
+      "title": "Wordmark Hero",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Wordmark hero. Skip the question if the user already named one. An interiors and lifestyle hero on a warm dark ground: a giant wordmark across the foot, a portrait card that overlaps it and lifts on hover, a headline and a stack of links, and a foot with a caption, an accent tile and a pill action.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WordmarkHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WordmarkHeroBlock.tsx"
+        }
+      ],
+      "docs": "Named export: WordmarkHero. Pass `wordmark` (short; it is sized to the width), `heading`, `words` ({ label, href }[]), `pills`, `portrait`, `caption` ({ avatar, name, text }), `accent` ({ src, alt }) and `cta`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
     },
     {
       "name": "world-map",
