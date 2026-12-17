@@ -1444,42 +1444,38 @@ function BoldoraHeroPreview({
                 key={cs.title}
                 onClick={() => setSelectedCaseStudy(cs.title)}
                 className={cn(
-                  "group relative flex flex-col justify-between overflow-hidden rounded-xl border p-3.5 transition-colors duration-200 cursor-pointer",
+                  "group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-xl border transition-colors duration-200 cursor-pointer @sm:h-[440px] @lg:h-[500px]",
                   isLight
-                    ? "border-black/10 bg-white text-[#09090b] hover:border-black/25"
-                    : "border-white/[0.08] bg-[#111114] text-white hover:border-white/20",
+                    ? "border-black/10 text-white hover:border-black/30"
+                    : "border-white/[0.08] text-white hover:border-white/25",
                 )}
               >
-                {/* Straight Clean Image with Top-Left Tag */}
-                <div className="relative overflow-hidden rounded-lg">
-                  <span className="absolute left-3 top-3 z-10 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-md">
+                {/* Full-Bleed Background Image */}
+                <img
+                  src={cs.image}
+                  alt={cs.title}
+                  className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+
+                {/* Bottom Readability Gradient Overlay */}
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/85 via-black/30 to-black/15"
+                />
+
+                {/* Top-Left Tag */}
+                <div className="relative z-10 p-4">
+                  <span className="inline-flex rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[10px] font-medium text-white backdrop-blur-md">
                     {cs.tag}
                   </span>
-                  <img
-                    src={cs.image}
-                    alt={cs.title}
-                    className="h-[220px] w-full object-cover @sm:h-[250px]"
-                  />
                 </div>
 
-                {/* Footer */}
-                <div className="flex items-center justify-between px-1 pb-0.5 pt-3.5">
-                  <h3
-                    className={cn(
-                      "text-[13px] font-medium",
-                      isLight ? "text-[#09090b]" : "text-white",
-                    )}
-                  >
+                {/* Bottom Content Overlay */}
+                <div className="relative z-10 flex items-center justify-between px-4 pb-4 pt-2">
+                  <h3 className="text-[14px] font-medium text-white">
                     {cs.title}
                   </h3>
-                  <ArrowRight
-                    className={cn(
-                      "size-4 transition-transform duration-200 group-hover:translate-x-1",
-                      isLight
-                        ? "text-black/65 group-hover:text-black"
-                        : "text-white/75 group-hover:text-white",
-                    )}
-                  />
+                  <ArrowRight className="size-4 text-white/85 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" />
                 </div>
               </article>
             ))}
