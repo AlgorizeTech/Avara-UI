@@ -186,6 +186,7 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  "blocks/meet-the-makers",
   // One look, one `book-appointment` item, no `variant` prop.
   "book-appointment",
   // Two different components (glass folder cards and a folder tile), each with its own item and

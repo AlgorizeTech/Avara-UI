@@ -165,6 +165,7 @@ export const sandboxNames = [
   "marvella-hero",
   "masonry-grid",
   "masonry-grid-motion",
+  "meet-the-makers",
   "memories-card",
   "memories-card-motion",
   "menubar",

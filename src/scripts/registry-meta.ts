@@ -99,6 +99,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "DesignsToolkitBlock.tsx": "designs-toolkit",
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
+  "MeetTheMakersBlock.tsx": "meet-the-makers",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -112,6 +113,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "meet-the-makers": {
+    title: "Meet the Makers",
+    description:
+      "An editorial studio team section with four hanging ID cards suspended from a curved wire, with hover shimmer and 3D click-to-flip profiles.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className.",
+  },
   "hover-peek": {
     title: "Hover Peek",
     description:

@@ -6011,6 +6011,31 @@
       "docs": "Motion build of `masonry-grid` — same props, markup and install path; install one or the other. Named exports: MasonryGallery, MasonryGrid, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile and a body a note tile. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
     },
     {
+      "name": "meet-the-makers",
+      "type": "registry:component",
+      "title": "Meet the Makers",
+      "author": "AlgorizeTech",
+      "description": "An editorial studio team section with four hanging ID cards suspended from a curved wire, with hover shimmer and 3D click-to-flip profiles.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MeetTheMakersBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MeetTheMakersBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className."
+    },
+    {
       "name": "memories-card",
       "type": "registry:component",
       "title": "Memories Card",
