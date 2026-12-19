@@ -84,6 +84,7 @@ export const sandboxNames = [
   "data-table-orders",
   "date-picker",
   "date-range-picker",
+  "deck-cascade",
   "design-components-folder",
   "design-folder-cards",
   "designs-toolkit",

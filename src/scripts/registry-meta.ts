@@ -102,6 +102,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "MeetTheMakersBlock.tsx": "meet-the-makers",
   "PrismMetricsBlock.tsx": "prism-metrics",
   "EditorialReelBlock.tsx": "editorial-reel",
+  "DeckCascadeBlock.tsx": "deck-cascade",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -115,6 +116,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "deck-cascade": {
+    title: "Deck Cascade",
+    description:
+      "A tilted Swiss-editorial slide deck cascade with S-curve fanning, vertical drag, wheel scroll, and responsive sizing across all screens.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: DeckCascade, DEFAULT_DECK_SLIDES and the DeckSlideData, DeckSlideKind, DeckCascadeProps types. Props: slides, defaultIndex, accentColor, themeColor, className.",
+  },
   "editorial-reel": {
     title: "Editorial Reel",
     description:

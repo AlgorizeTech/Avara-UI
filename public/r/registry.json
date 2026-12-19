@@ -3037,6 +3037,29 @@
       "docs": "Named exports: DateRangePicker, DateRange, DateRangePreset. `value` is { from, to } (each Date | null) with `onChange`, or uncontrolled when omitted; `onComplete` fires once both ends are set. `months` (1 | 2) shows two side by side from 768 px up, `presets` (true or { label, range }[]) adds quick ranges, `getPrice` puts a note under each day. `inline` draws the calendar on the page; `disablePast`, `minDate`, `maxDate`, `weekStartsOn` and `locale` bound and localise it. One look, themed by tokens: there is no variant or color prop."
     },
     {
+      "name": "deck-cascade",
+      "type": "registry:component",
+      "title": "Deck Cascade",
+      "author": "AlgorizeTech",
+      "description": "A tilted Swiss-editorial slide deck cascade with S-curve fanning, vertical drag, wheel scroll, and responsive sizing across all screens.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DeckCascadeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DeckCascadeBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: DeckCascade, DEFAULT_DECK_SLIDES and the DeckSlideData, DeckSlideKind, DeckCascadeProps types. Props: slides, defaultIndex, accentColor, themeColor, className."
+    },
+    {
       "name": "design-components-folder",
       "type": "registry:component",
       "title": "Design Components Folder",

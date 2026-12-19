@@ -89,6 +89,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "data-table-orders": lazyRetry(() => import("./demos/data-table-orders-demo")),
   "date-picker": lazyRetry(() => import("./demos/date-picker-demo")),
   "date-range-picker": lazyRetry(() => import("./demos/date-range-picker-demo")),
+  "deck-cascade": lazyRetry(() => import("./demos/deck-cascade-demo")),
   "design-components-folder": lazyRetry(() => import("./demos/design-components-folder-demo")),
   "design-folder-cards": lazyRetry(() => import("./demos/design-folder-cards-demo")),
   "designs-toolkit": lazyRetry(() => import("./demos/designs-toolkit-demo")),
