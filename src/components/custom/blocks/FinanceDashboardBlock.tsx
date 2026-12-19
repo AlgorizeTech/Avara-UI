@@ -367,7 +367,7 @@ function MenuButton({
           {icon ?? <EllipsisIcon />}
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" portal={portal}>
+      <PopoverContent align="end" portal={portal} className="w-52">
         <PopoverList>
           {items.map((item) => (
             <PopoverItem
@@ -402,10 +402,10 @@ function FitSelect({
   return (
     <>
       <div className={cn("@2xl/dash:hidden", className)}>
-        <SelectBlock variant="well" size="sm" aria-label={label} options={options} value={value} onChange={onChange} />
+        <SelectBlock menuAlign="end" variant="well" size="sm" aria-label={label} options={options} value={value} onChange={onChange} />
       </div>
       <div className={cn("hidden @2xl/dash:block", className)}>
-        <SelectBlock variant="well" size="xs" aria-label={label} options={options} value={value} onChange={onChange} />
+        <SelectBlock menuAlign="end" variant="well" size="xs" aria-label={label} options={options} value={value} onChange={onChange} />
       </div>
     </>
   );
@@ -503,7 +503,7 @@ function MoneyDialog({
                 value={amount}
                 onChange={(event) => setAmount(event.target.value)}
               />
-              <SelectBlock
+              <SelectBlock menuAlign="end"
                 variant="well"
                 label={labels.currency}
                 options={currencies}
@@ -567,7 +567,7 @@ function AddWalletDialog({
         </DialogHeader>
         <DialogBody>
           <div data-row className="py-2">
-            <SelectBlock
+            <SelectBlock menuAlign="end"
               variant="well"
               label={labels.currency}
               options={available.map((a) => ({ value: a.code, label: `${a.code} · ${a.label}`, leading: <FlagMark code={a.flag} size={20} /> }))}
@@ -724,7 +724,7 @@ export function FinanceDashboard({
                 <ChevronDownIcon className="size-3.5 text-muted-foreground @2xl/dash:size-3" />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="end" portal>
+            <PopoverContent align="end" portal className="w-52">
               <PopoverLabel>{data.user.name}</PopoverLabel>
               <PopoverList>
                 {data.userMenu.map((item) => (
@@ -1061,7 +1061,7 @@ export function FinanceDashboard({
                     )}
                   </button>
                 </PopoverTrigger>
-                <PopoverContent align="end" portal>
+                <PopoverContent align="end" portal className="w-52">
                   <PopoverList>
                     {transactions.filters.map((filter) => {
                       const on = statuses.includes(filter.value);

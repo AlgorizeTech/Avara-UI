@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import {
   LogisticsDashboard,
   type LogisticsDashboardData,
@@ -203,6 +204,7 @@ const DATA: LogisticsDashboardData = {
 };
 
 export default function DashboardLogisticsDemo() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-7xl">
@@ -232,7 +234,8 @@ export default function DashboardLogisticsDemo() {
                   online: true,
                 }}
                 labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
-                onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
+                theme={resolvedTheme === "dark" ? "dark" : "light"}
+                onThemeChange={setTheme}
               />
             )}
           />

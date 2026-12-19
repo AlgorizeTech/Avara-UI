@@ -1,5 +1,23 @@
 "use client";
 
+import { useTheme } from "next-themes";
+import {
+  CompactSidebar,
+  CompactSidebarFooter,
+  CompactSidebarProvider,
+  CompactSidebarTrigger,
+  type CompactSidebarGroup,
+} from "@/components/custom/blocks/SidebarCompactBlock";
+import {
+  ChartColumnBigIcon,
+  CircleHelpIcon,
+  FileTextIcon,
+  LayoutGridIcon,
+  MailIcon,
+  SettingsIcon,
+  UsersIcon,
+} from "@/components/custom/ui/animated-icons";
+
 import {
   CreditCard,
   FileText,
@@ -202,24 +220,78 @@ const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
   ],
 };
 
+const SIDEBAR_GROUPS: CompactSidebarGroup[] = [
+  {
+    id: "main",
+    label: "Main menu",
+    items: [
+      { id: "overview", label: "Overview", icon: <LayoutGridIcon /> },
+      { id: "analytics", label: "Analytics", icon: <ChartColumnBigIcon /> },
+      { id: "posts", label: "Posts", icon: <FileTextIcon /> },
+      { id: "users", label: "Users", icon: <UsersIcon /> },
+      { id: "messages", label: "Messages", icon: <MailIcon />, badge: "12" },
+    ],
+  },
+  {
+    id: "other",
+    label: "Other",
+    items: [
+      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+      { id: "help", label: "Help center", icon: <CircleHelpIcon /> },
+    ],
+  },
+];
+
 export default function AdminDashboard() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
-    <Dashboard
-      className="mx-auto max-w-7xl"
-      userName="Ayesha Rahman"
-      totals={TOTALS}
-      metrics={METRICS}
-      activity={ACTIVITY}
-      sources={SOURCES}
-      signUps={SIGN_UPS}
-      countries={COUNTRIES}
-      authors={AUTHORS}
-      links={{
-        activity: "#activity",
-        traffic: "#traffic",
-        countries: "#countries",
-        authors: "#authors",
-      }}
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-7xl">
+        <CompactSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+          <CompactSidebar
+            groups={SIDEBAR_GROUPS}
+            defaultActiveId="overview"
+            labels={{
+              navigation: "Main navigation",
+              collapse: "Collapse sidebar",
+              expand: "Expand sidebar",
+              openMenu: "Open menu",
+              menuTitle: "Menu",
+            }}
+            brand={{
+              name: "Admin",
+              logo: <span aria-hidden className="size-[18px] rounded-full border-[5px] border-primary" />,
+            }}
+            footer={({ collapsed }) => (
+              <CompactSidebarFooter
+                collapsed={collapsed}
+                user={{ name: "Ayesha Rahman", caption: "Administrator", online: true }}
+                labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
+                theme={resolvedTheme === "dark" ? "dark" : "light"}
+                onThemeChange={setTheme}
+              />
+            )}
+          />
+          <Dashboard
+            className="rounded-none"
+            userName="Ayesha Rahman"
+            totals={TOTALS}
+            metrics={METRICS}
+            activity={ACTIVITY}
+            sources={SOURCES}
+            signUps={SIGN_UPS}
+            countries={COUNTRIES}
+            authors={AUTHORS}
+            links={{
+              activity: "#activity",
+              traffic: "#traffic",
+              countries: "#countries",
+              authors: "#authors",
+            }}
+            leading={<CompactSidebarTrigger label="Open menu" />}
+          />
+        </CompactSidebarProvider>
+      </div>
+    </div>
   );
 }

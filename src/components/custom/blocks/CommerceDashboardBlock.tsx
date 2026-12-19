@@ -13,6 +13,7 @@ import {
   SearchIcon,
 } from "@/components/custom/ui/animated-icons";
 import { DeltaBadge, SURFACE, colorMap } from "@/components/custom/ui/chart-kit";
+import { PillTrack } from "@/components/custom/ui/pill-track";
 import {
   BarcodeBars,
   DashCard,
@@ -210,6 +211,8 @@ export interface CommerceDashboardProps {
   defaultSelectedIds?: string[];
   onSelectionChange?: (ids: string[]) => void;
   onRowAction?: (action: string, id: string) => void;
+  /** Rendered first in the top bar, e.g. the sidebar's drawer trigger. */
+  leading?: ReactNode;
   className?: string;
 }
 
@@ -310,6 +313,7 @@ export function CommerceDashboard({
   defaultSelectedIds,
   onSelectionChange,
   onRowAction,
+  leading,
   className,
 }: CommerceDashboardProps) {
   const { profit, success, orders, sales } = data;
@@ -355,7 +359,7 @@ export function CommerceDashboard({
             className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
           />
         </label>
-        <SelectBlock
+        <SelectBlock menuAlign="end"
           variant="well"
           size="xs"
           className="w-[96px]"
@@ -398,13 +402,15 @@ export function CommerceDashboard({
     <button
       key={item.id}
       type="button"
+      data-pill=""
+      data-active={nav === item.id}
       aria-current={nav === item.id ? "page" : undefined}
       onClick={() => setNav(item.id)}
       className={cn(
-        "h-8 cursor-pointer rounded-full px-3.5 text-[11px] font-medium transition-[background-color,color] duration-500 @3xl/com:h-[30px] @3xl/com:px-[14px] @3xl/com:text-[10.5px]",
+        "relative z-10 h-8 cursor-pointer rounded-full px-3.5 text-[11px] font-medium transition-colors duration-500 @3xl/com:h-[30px] @3xl/com:px-[14px] @3xl/com:text-[10.5px]",
         SETTLE,
         FOCUS,
-        nav === item.id ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-foreground/[0.06]",
+        nav === item.id ? "text-primary-foreground" : "text-foreground",
       )}
     >
       {item.label}
@@ -416,16 +422,20 @@ export function CommerceDashboard({
       <div className={cn("rounded-[1.1rem] p-3 @3xl/com:rounded-xl @3xl/com:px-[10px] @3xl/com:pb-[10px] @3xl/com:pt-[8px]", WELL)}>
         {/* top bar */}
         <header className="relative flex items-center gap-2 @3xl/com:px-[6px]">
+          {leading}
           <div className="flex shrink-0 items-center gap-2 text-foreground">
             {data.brand.logo}
             <span className="text-base font-semibold tracking-tight @3xl/com:text-[15px]">{data.brand.name}</span>
           </div>
-          <nav
+          <PillTrack
+            as="nav"
             aria-label={labels.navigation}
+            hoverClassName="rounded-full bg-foreground/[0.06]"
+            activeClassName="rounded-full bg-primary"
             className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full bg-card p-[5px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] @3xl/com:flex"
           >
             {data.nav.map(navButton)}
-          </nav>
+          </PillTrack>
           <div className="ml-auto flex items-center gap-2 @3xl/com:gap-3">
             <RoundIconButton
               label={labels.notifications}
@@ -462,7 +472,7 @@ export function CommerceDashboard({
                     <MenuIcon />
                   </RoundIconButton>
                 </PopoverTrigger>
-                <PopoverContent align="end" portal>
+                <PopoverContent align="end" portal className="w-52">
                   <PopoverList>
                     {data.nav.map((item) => (
                       <PopoverItem

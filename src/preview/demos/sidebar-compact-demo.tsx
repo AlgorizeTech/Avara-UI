@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import {
   CompactSidebar,
   CompactSidebarFooter,
@@ -32,6 +33,7 @@ const GROUPS: CompactSidebarGroup[] = [
 ];
 
 export default function SidebarCompactDemo() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
@@ -61,7 +63,8 @@ export default function SidebarCompactDemo() {
                   online: true,
                 }}
                 labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
-                onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
+                theme={resolvedTheme === "dark" ? "dark" : "light"}
+                onThemeChange={setTheme}
               />
             )}
           />

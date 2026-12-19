@@ -2856,6 +2856,7 @@
         "https://avaraui.com/r/chart.json",
         "https://avaraui.com/r/popover.json",
         "https://avaraui.com/r/toggle-group.json",
+        "https://avaraui.com/r/ui-pill-track.json",
         "utils"
       ],
       "files": [
@@ -2863,11 +2864,6 @@
           "path": "src/components/custom/blocks/DashboardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/DashboardBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Dashboard (also the default) and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardLinks and DashboardPeriod types. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree."
@@ -2890,6 +2886,7 @@
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-pill-track.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
@@ -2920,6 +2917,7 @@
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-pill-track.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
@@ -2991,6 +2989,7 @@
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-pill-track.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
@@ -3086,6 +3085,7 @@
         "https://avaraui.com/r/ui-button.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-pill-track.json",
         "utils"
       ],
       "files": [
@@ -12479,6 +12479,33 @@
         }
       ],
       "docs": "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs."
+    },
+    {
+      "name": "ui-pill-track",
+      "type": "registry:ui",
+      "title": "UI Pill Track",
+      "author": "AlgorizeTech",
+      "description": "A row of options with one pill that glides to the selected one and a fainter pill that follows the pointer. Installs with the dashboards; you rarely add it yourself.",
+      "categories": [
+        "navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/pill-track.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/pill-track.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: the dashboards import it. Named export: PillTrack. Each option is a direct child that is `relative z-10`, has `data-pill`, and sets `data-active=\"true\"` when selected. Props: `activeClassName` and `hoverClassName` style the two pills, `as` swaps the wrapper element (for example `nav`), `className`."
     },
     {
       "name": "ui-pin-board",

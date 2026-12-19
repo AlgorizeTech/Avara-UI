@@ -61,6 +61,12 @@ interface SelectBlockBaseProps {
   className?: string;
   /** Adds a filter box above the options. */
   searchable?: boolean;
+  /**
+   * The menu is as wide as its longest option (never narrower than the field).
+   * `start` lines its left edge up with the field and grows right; `end` lines
+   * up the right edge and grows left, for a field at the right of its card.
+   */
+  menuAlign?: "start" | "end";
   /** Form field name. Renders hidden inputs so a native form posts the value. */
   name?: string;
   id?: string;
@@ -214,6 +220,7 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
       className,
       multiple = false,
       searchable = false,
+      menuAlign = "start",
       name,
       id,
     },
@@ -606,7 +613,8 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
               ref={panelRef}
               onKeyDown={onPanelKeyDown}
               className={cn(
-                "absolute inset-x-0 z-50 overflow-hidden rounded-[1.5rem]",
+                "absolute z-50 w-max min-w-full max-w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem]",
+                menuAlign === "end" ? "right-0" : "left-0",
                 dropUp ? "bottom-full mb-2" : "top-full mt-2",
                 open ? "" : "pointer-events-none",
                 skin.panel,
@@ -696,7 +704,7 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
                         </span>
                       ) : null}
                       <span data-arrive className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{o.label}</span>
+                        <span className={cn("block truncate", isOn ? "font-medium" : "font-normal")}>{o.label}</span>
                         {o.description ? (
                           <span className={cn("block truncate text-[11px] font-normal sm:text-xs", skin.mute)}>
                             {o.description}

@@ -11,6 +11,7 @@ import {
   SearchIcon,
 } from "@/components/custom/ui/animated-icons";
 import { SegmentedTabs, type TabOption } from "@/components/custom/ui/chart-kit";
+import { PillTrack } from "@/components/custom/ui/pill-track";
 import {
   DashCard,
   HatchedBarChart,
@@ -247,6 +248,8 @@ export interface InvoiceDashboardProps {
   selectedIds?: string[];
   defaultSelectedIds?: string[];
   onSelectionChange?: (ids: string[]) => void;
+  /** Rendered first in the top bar, e.g. the sidebar's drawer trigger. */
+  leading?: ReactNode;
   className?: string;
 }
 
@@ -354,6 +357,7 @@ export function InvoiceDashboard({
   selectedIds: selectedProp,
   defaultSelectedIds,
   onSelectionChange,
+  leading,
   className,
 }: InvoiceDashboardProps) {
   const { balances, reminders, generator, templates, invoices } = data;
@@ -428,13 +432,15 @@ export function InvoiceDashboard({
     <button
       key={item.id}
       type="button"
+      data-pill=""
+      data-active={nav === item.id}
       aria-current={nav === item.id ? "page" : undefined}
       onClick={() => setNav(item.id)}
       className={cn(
-        "h-8 cursor-pointer rounded-full px-3.5 text-[11px] font-medium transition-[background-color,color] duration-500 @4xl/inv:h-[30px] @4xl/inv:px-[17px] @4xl/inv:text-[10.5px]",
+        "relative z-10 h-8 cursor-pointer rounded-full px-3.5 text-[11px] font-medium transition-colors duration-500 @4xl/inv:h-[30px] @4xl/inv:px-[17px] @4xl/inv:text-[10.5px]",
         SETTLE,
         FOCUS,
-        nav === item.id ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-foreground/[0.06]",
+        nav === item.id ? "text-primary-foreground" : "text-foreground",
       )}
     >
       {item.label}
@@ -448,13 +454,20 @@ export function InvoiceDashboard({
       <div className={cn("rounded-[1.1rem] p-3 @3xl/inv:rounded-xl @3xl/inv:px-[8px] @3xl/inv:pb-[14px] @3xl/inv:pt-[14px]", WELL)}>
         {/* top bar */}
         <header className="flex items-center gap-2 @3xl/inv:gap-3 @3xl/inv:px-[6px]">
+          {leading}
           <div className="flex shrink-0 items-center gap-2 text-foreground">
             {data.brand.logo}
             <span className="text-base font-semibold tracking-tight @3xl/inv:text-[15px]">{data.brand.name}</span>
           </div>
-          <nav aria-label={labels.navigation} className="ml-3 hidden flex-1 items-center gap-0.5 @3xl/inv:flex">
+          <PillTrack
+            as="nav"
+            aria-label={labels.navigation}
+            hoverClassName="rounded-full bg-foreground/[0.06]"
+            activeClassName="rounded-full bg-primary"
+            className="ml-3 hidden flex-1 items-center gap-0.5 @3xl/inv:flex"
+          >
             {data.nav.map(navButton)}
-          </nav>
+          </PillTrack>
           <div className="ml-auto flex items-center gap-2 @3xl/inv:ml-0 @3xl/inv:gap-[10px]">
             <label
               className={cn(
@@ -492,7 +505,7 @@ export function InvoiceDashboard({
                     <MenuIcon />
                   </RoundIconButton>
                 </PopoverTrigger>
-                <PopoverContent align="end" portal>
+                <PopoverContent align="end" portal className="w-52">
                   <PopoverList>
                     {data.nav.map((item) => (
                       <PopoverItem
@@ -630,7 +643,7 @@ export function InvoiceDashboard({
                             <ChevronDownIcon className="size-3" />
                           </button>
                         </PopoverTrigger>
-                        <PopoverContent align="end" portal>
+                        <PopoverContent align="end" portal className="w-52">
                           <PopoverList>
                             {more.map((c) => (
                               <PopoverItem key={c.code} compact label={c.code} onClick={() => setCode(c.code)} />
@@ -847,7 +860,7 @@ export function InvoiceDashboard({
             bodyMinHeight={150}
             action={
               <div className="flex flex-wrap items-center justify-end gap-1.5">
-                <SelectBlock
+                <SelectBlock menuAlign="end"
                   variant="well"
                   size="xs"
                   className="w-[92px]"
@@ -856,7 +869,7 @@ export function InvoiceDashboard({
                   value={filters.client}
                   onChange={(value) => setFilters({ ...filters, client: value })}
                 />
-                <SelectBlock
+                <SelectBlock menuAlign="end"
                   variant="well"
                   size="xs"
                   className="w-[92px]"
@@ -865,7 +878,7 @@ export function InvoiceDashboard({
                   value={filters.status}
                   onChange={(value) => setFilters({ ...filters, status: value })}
                 />
-                <SelectBlock
+                <SelectBlock menuAlign="end"
                   variant="well"
                   size="xs"
                   className="w-[92px]"

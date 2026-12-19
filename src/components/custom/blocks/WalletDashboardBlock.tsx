@@ -13,6 +13,7 @@ import {
 } from "@/components/custom/ui/animated-icons";
 import { Button } from "@/components/custom/ui/button";
 import { SegmentedTabs, WELL } from "@/components/custom/ui/chart-kit";
+import { PillTrack } from "@/components/custom/ui/pill-track";
 import {
   AreaLineChart,
   CreditCard,
@@ -296,7 +297,7 @@ function AddWalletDialog({
               value={name}
               onChange={(event) => setName(event.target.value)}
             />
-            <SelectBlock
+            <SelectBlock menuAlign="end"
               variant="well"
               aria-label={dialog.currency}
               value={code}
@@ -386,27 +387,35 @@ export function WalletDashboard({
           <span className="hidden @sm/dash:inline">{data.brand.name}</span>
         </a>
 
-        <nav aria-label={labels.menu} className={cn("mx-auto hidden items-center gap-0.5 rounded-full p-1.5 @3xl/dash:flex", WELL)}>
+        <PillTrack
+          as="nav"
+          aria-label={labels.menu}
+          hoverClassName="rounded-full bg-foreground/[0.06]"
+          activeClassName="rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]"
+          className={cn("mx-auto hidden items-center gap-0.5 rounded-full p-1.5 @3xl/dash:flex", WELL)}
+        >
           {data.nav.map((item) => {
             const active = item.id === activeNav;
             return (
               <LinkComponent
                 key={item.id}
                 href={item.href}
+                data-pill=""
+                data-active={active}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setActiveNav(item.id)}
                 className={cn(
-                  "inline-flex h-9 cursor-pointer items-center rounded-full px-5 text-[13px] font-medium transition-[background-color,color] duration-500",
+                  "relative z-10 inline-flex h-9 cursor-pointer items-center rounded-full px-5 text-[13px] font-medium transition-colors duration-500",
                   SETTLE,
                   FOCUS,
-                  active ? "bg-card text-foreground" : "text-muted-foreground hover:text-foreground",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.label}
               </LinkComponent>
             );
           })}
-        </nav>
+        </PillTrack>
         <div className="@3xl/dash:hidden">
           <Popover>
             <PopoverTrigger>
@@ -415,7 +424,7 @@ export function WalletDashboard({
                 <ChevronDownIcon className="size-3.5 text-muted-foreground" />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="start" portal>
+            <PopoverContent align="start" portal className="w-52">
               <PopoverList>
                 {data.nav.map((item) => (
                   <PopoverItem
@@ -456,7 +465,7 @@ export function WalletDashboard({
                 <ChevronDownIcon className="hidden size-3 text-muted-foreground @md/dash:block" />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="end" portal>
+            <PopoverContent align="end" portal className="w-52">
               <PopoverLabel>{data.user.name}</PopoverLabel>
               <PopoverList>
                 {data.userMenu.map((item) => (
@@ -482,7 +491,7 @@ export function WalletDashboard({
                 <ChevronDownIcon className="!size-3 text-muted-foreground" />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="end" portal>
+            <PopoverContent align="end" portal className="w-52">
               <PopoverList>
                 {data.ranges.map((item) => (
                   <PopoverItem
@@ -675,7 +684,13 @@ export function WalletDashboard({
                 formatValue={(value) => money(value, 0)}
               />
             </div>
-            <div role="radiogroup" aria-label={labels.direction} className={cn("mx-auto mt-1 flex w-fit items-center gap-1 rounded-full p-1", WELL)}>
+            <PillTrack
+              role="radiogroup"
+              aria-label={labels.direction}
+              hoverClassName="rounded-full bg-foreground/[0.06]"
+              activeClassName="rounded-full bg-primary"
+              className={cn("mx-auto mt-1 flex w-fit items-center gap-1 rounded-full p-1", WELL)}
+            >
               {(
                 [
                   ["send", labels.send, <ArrowUpIcon key="u" />],
@@ -686,20 +701,22 @@ export function WalletDashboard({
                   key={id}
                   type="button"
                   role="radio"
+                  data-pill=""
+                  data-active={direction === id}
                   aria-checked={direction === id}
                   onClick={() => setDirection(id)}
                   className={cn(
-                    "inline-flex h-9 min-w-[5.5rem] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[11px] font-medium transition-[background-color,color,transform] duration-500 active:scale-[0.98] motion-reduce:transition-none [&_svg]:size-3",
+                    "relative z-10 inline-flex h-9 min-w-[5.5rem] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[11px] font-medium transition-[color,transform] duration-500 active:scale-[0.98] motion-reduce:transition-none [&_svg]:size-3",
                     SETTLE,
                     FOCUS,
-                    direction === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                    direction === id ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {text}
                   {icon}
                 </button>
               ))}
-            </div>
+            </PillTrack>
           </DashCard>
 
           <DashCard

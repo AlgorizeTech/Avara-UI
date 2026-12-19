@@ -1,6 +1,21 @@
 "use client";
 
 import {
+  IndicatorSidebar,
+  IndicatorSidebarProvider,
+  IndicatorSidebarTrigger,
+  type IndicatorSidebarGroup,
+} from "@/components/custom/blocks/SidebarIndicatorBlock";
+import {
+  CircleHelpIcon,
+  LayoutGridIcon,
+  MessageCircleIcon,
+  PackageIcon,
+  SettingsIcon,
+  ShoppingBagIcon,
+} from "@/components/custom/ui/animated-icons";
+
+import {
   CommerceDashboard,
   type CommerceDashboardData,
   type CommerceLabels,
@@ -131,11 +146,57 @@ const LABELS: CommerceLabels = {
   openMenuFor: "Open menu for",
 };
 
+const SIDEBAR_GROUPS: IndicatorSidebarGroup[] = [
+  {
+    id: "main",
+    label: "Main Menu",
+    items: [
+      { id: "dashboard", label: "Dashboard", icon: <LayoutGridIcon /> },
+      { id: "products", label: "Products", icon: <PackageIcon /> },
+      { id: "orders", label: "Orders", icon: <ShoppingBagIcon /> },
+      { id: "customers", label: "Customers", icon: <UsersIcon /> },
+      { id: "chat", label: "Chat", icon: <MessageCircleIcon />, badge: "16" },
+    ],
+  },
+  {
+    id: "other",
+    label: "Other",
+    items: [
+      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+      { id: "help", label: "Help Center", icon: <CircleHelpIcon /> },
+    ],
+  },
+];
+
 export default function DashboardCommerceDemo() {
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-7xl">
-        <CommerceDashboard data={DATA} labels={LABELS} locale="en-US" currency="USD" unreadNotifications />
+        <IndicatorSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card">
+          <IndicatorSidebar
+            groups={SIDEBAR_GROUPS}
+            defaultActiveId="dashboard"
+            brand={{
+              name: "Shoply",
+              logo: <span className="inline-grid size-5 place-items-center rounded-md bg-foreground text-[10px] font-bold text-background">S</span>,
+            }}
+            labels={{
+              navigation: "Main navigation",
+              collapse: "Collapse sidebar",
+              expand: "Expand sidebar",
+              openMenu: "Open menu",
+              menuTitle: "Menu",
+            }}
+          />
+          <CommerceDashboard
+            data={DATA}
+            labels={LABELS}
+            locale="en-US"
+            currency="USD"
+            unreadNotifications
+            leading={<IndicatorSidebarTrigger label="Open menu" className="bg-card" />}
+          />
+        </IndicatorSidebarProvider>
       </div>
     </div>
   );

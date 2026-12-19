@@ -536,6 +536,7 @@
     "src/components/custom/ui/overlay.ts",
     "src/components/custom/ui/pill-button.ts",
     "src/components/custom/ui/pill-tabs.tsx",
+    "src/components/custom/ui/pill-track.tsx",
     "src/components/custom/ui/pin-board.tsx",
     "src/components/custom/ui/platform-grid-kit.tsx",
     "src/components/custom/ui/pricing-parts.tsx",

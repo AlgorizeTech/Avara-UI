@@ -241,6 +241,11 @@ export const PREVIEW_VARIANTS = {
     imageDark: "/assets/previews/navbar-mega-nav-dark.webp",
     alt: "The e-commerce mega nav with the Protein menu open: product cards, goal chips and a promo card.",
   },
+  "dashboard-logistics": {
+    image: "/assets/previews/dashboard-logistics.webp",
+    imageDark: "/assets/previews/dashboard-logistics-dark.webp",
+    alt: "The logistics overview dashboard: sidebar, order stats, package details, speed gauge, order timeline and route map.",
+  },
   "sidebar-curved": {
     image: "/assets/previews/sidebar-curved.webp",
     imageDark: "/assets/previews/sidebar-curved-dark.webp",
@@ -518,6 +523,7 @@ const SLUG_VARIANT: Record<string, PreviewVariantKey> = {
   hero: "hero-daring-designs",
   navbar: "navbar-mega-nav",
   sidebar: "sidebar-curved",
+  dashboard: "dashboard-logistics",
   "support-dashboard": "support-ticket-workspace",
   "product-details": "product-details-floating-glass",
 };

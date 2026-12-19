@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import {
   FloatingRailProvider,
   FloatingRailSidebar,
@@ -34,6 +35,7 @@ const FOOTER: FloatingRailItem[] = [
 ];
 
 export default function SidebarFloatingRailDemo() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-[880px]">
@@ -53,7 +55,8 @@ export default function SidebarFloatingRailDemo() {
               dark: "Dark",
               theme: "Theme",
             }}
-            onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
+            theme={resolvedTheme === "dark" ? "dark" : "light"}
+            onThemeChange={setTheme}
           />
           <div className="min-w-0 flex-1 p-4">
             <FloatingRailTrigger label="Open menu" className="bg-card" />

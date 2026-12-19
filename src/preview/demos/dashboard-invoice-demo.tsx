@@ -1,6 +1,19 @@
 "use client";
 
 import {
+  GroupedSidebar,
+  GroupedSidebarProvider,
+  GroupedSidebarTrigger,
+  type GroupedSidebarGroup,
+} from "@/components/custom/blocks/SidebarGroupedBlock";
+import {
+  CircleHelpIcon,
+  LayoutGridIcon as SidebarDashboardIcon,
+  LogOutIcon,
+  UsersIcon,
+} from "@/components/custom/ui/animated-icons";
+
+import {
   InvoiceDashboard,
   type InvoiceDashboardData,
   type InvoiceLabels,
@@ -161,27 +174,72 @@ const LABELS: InvoiceLabels = {
   add: "New invoice",
 };
 
+const SIDEBAR_GROUPS: GroupedSidebarGroup[] = [
+  {
+    id: "main",
+    label: "Main menu",
+    items: [
+      { id: "dashboard", label: "Dashboard", icon: <SidebarDashboardIcon /> },
+      { id: "invoices", label: "Invoices", icon: <ReceiptTextIcon />, badge: "8" },
+      { id: "clients", label: "Clients", icon: <UsersIcon /> },
+      { id: "payments", label: "Payments", icon: <CoinsIcon /> },
+    ],
+  },
+  {
+    id: "general",
+    label: "General",
+    items: [
+      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+      { id: "help", label: "Help desk", icon: <CircleHelpIcon /> },
+      { id: "logout", label: "Log out", icon: <LogOutIcon /> },
+    ],
+  },
+];
+
 export default function DashboardInvoiceDemo() {
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-7xl">
-        <InvoiceDashboard
-          data={DATA}
-          labels={LABELS}
-          locale="en-US"
-          unreadNotifications
-          defaultRange={{ from: "2025-06-01", to: "2025-06-26" }}
-          icons={{
-            settings: <SettingsIcon />,
-            notifications: <BellIcon />,
-            views: <LayoutGridIcon />,
-            share: <Share2Icon />,
-            refresh: <RefreshCwIcon />,
-            edit: <PencilIcon />,
-            remove: <Trash2Icon />,
-            generate: <WandSparklesIcon />,
-          }}
-        />
+        <GroupedSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+          <GroupedSidebar
+            variant="solid"
+            groups={SIDEBAR_GROUPS}
+            defaultActiveId="invoices"
+            labels={{
+              navigation: "Main navigation",
+              collapse: "Collapse sidebar",
+              expand: "Expand sidebar",
+              openMenu: "Open menu",
+              menuTitle: "Menu",
+            }}
+            brand={{
+              name: "Invoicely",
+              logo: (
+                <span className="grid size-[22px] place-items-center rounded-md bg-primary text-primary-foreground [&_svg]:size-3.5">
+                  <ReceiptTextIcon animated={false} />
+                </span>
+              ),
+            }}
+          />
+          <InvoiceDashboard
+            data={DATA}
+            labels={LABELS}
+            locale="en-US"
+            unreadNotifications
+            defaultRange={{ from: "2025-06-01", to: "2025-06-26" }}
+            icons={{
+              settings: <SettingsIcon />,
+              notifications: <BellIcon />,
+              views: <LayoutGridIcon />,
+              share: <Share2Icon />,
+              refresh: <RefreshCwIcon />,
+              edit: <PencilIcon />,
+              remove: <Trash2Icon />,
+              generate: <WandSparklesIcon />,
+            }}
+            leading={<GroupedSidebarTrigger label="Open menu" />}
+          />
+        </GroupedSidebarProvider>
       </div>
     </div>
   );

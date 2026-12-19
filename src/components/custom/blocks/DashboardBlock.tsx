@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useActivePill, useHoverPill } from "@/lib/animate";
+import { PillTrack } from "@/components/custom/ui/pill-track";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -129,6 +129,8 @@ export interface DashboardProps
   linkComponent?: React.ElementType;
   /** "Now" for the greeting and the activity times. Defaults to the visitor's clock. */
   now?: Date;
+  /** Rendered beside the greeting, e.g. the sidebar's drawer trigger. */
+  leading?: React.ReactNode;
 }
 
 // ==========================================
@@ -290,10 +292,10 @@ function useNow(fixed?: Date) {
 // ==========================================
 // The section sits on the page's own background: no tint, no glows.
 const ROOT_TOKENS =
-  "[--dash-accent:var(--primary)] [--dash-well:color-mix(in_oklab,var(--primary)_5%,color-mix(in_oklab,var(--foreground)_5%,var(--card)))] [--dash-track:color-mix(in_oklab,var(--primary)_9%,var(--card))] [--dash-mark-muted:color-mix(in_oklab,var(--primary)_26%,var(--card))] [--dash-cat-1:#6356d1] [--dash-cat-2:#e87ba4] [--dash-cat-3:#eda100] [--dash-cat-4:#1baf7a] [--dash-cat-other:#c2c7d0] [--dash-up:#137a39] [--dash-down:#b91c1c] dark:[--dash-accent:color-mix(in_oklab,var(--primary)_72%,white)] dark:[--dash-cat-1:#8f84ec] dark:[--dash-cat-2:#d55181] dark:[--dash-cat-3:#c98500] dark:[--dash-cat-4:#199e70] dark:[--dash-cat-other:#566072] dark:[--dash-up:#4ade80] dark:[--dash-down:#fa8585]";
+  "[--dash-accent:var(--primary)] [--dash-well:#F7F7F6] dark:[--dash-well:color-mix(in_oklab,var(--background)_50%,transparent)] [--dash-track:color-mix(in_oklab,var(--primary)_9%,var(--card))] [--dash-mark-muted:color-mix(in_oklab,var(--primary)_26%,var(--card))] [--dash-cat-1:#6356d1] [--dash-cat-2:#e87ba4] [--dash-cat-3:#eda100] [--dash-cat-4:#1baf7a] [--dash-cat-other:#c2c7d0] [--dash-up:#137a39] [--dash-down:#b91c1c] dark:[--dash-accent:color-mix(in_oklab,var(--primary)_72%,white)] dark:[--dash-cat-1:#8f84ec] dark:[--dash-cat-2:#d55181] dark:[--dash-cat-3:#c98500] dark:[--dash-cat-4:#199e70] dark:[--dash-cat-other:#566072] dark:[--dash-up:#4ade80] dark:[--dash-down:#fa8585]";
 
 const PANEL =
-  "rounded-[24px] bg-card text-card-foreground ring-1 ring-foreground/[0.08] shadow-[0_1px_2px_rgb(16_24_40/0.04),0_16px_32px_-20px_rgb(16_24_40/0.14)] dark:shadow-none";
+  "rounded-[20px] bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:shadow-none";
 const FOCUS =
   "outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--primary)_60%,transparent)]";
 // Content swaps blur in (design.md "Blur recipe"); replay it by changing `key`.
@@ -305,30 +307,6 @@ const BLUR_IN_CSS = `
 .dash-blur-in { animation: dash-blur-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .dash-blur-in { animation: none; } }
 `;
-
-/**
- * Options with one pill gliding to the active one and a fainter pill that
- * follows the pointer (design.md "Sliding pill indicator" and "Sliding hover
- * pill"). Children are `relative z-10`, carry `data-pill`, and the selected one
- * `data-active="true"`.
- */
-function PillTrack({
-  hoverClassName = "rounded-xl bg-foreground/[0.06]",
-  activeClassName = "rounded-xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
-  className,
-  children,
-  ...rest
-}: React.HTMLAttributes<HTMLDivElement> & { hoverClassName?: string; activeClassName?: string }) {
-  const { containerProps, pillRef: hoverRef } = useHoverPill<HTMLDivElement>();
-  const activeRef = useActivePill();
-  return (
-    <div {...rest} {...containerProps} className={cn("relative", className)}>
-      <span ref={hoverRef} aria-hidden="true" className={cn("pointer-events-none absolute left-0 top-0 opacity-0", hoverClassName)} />
-      <span ref={activeRef} aria-hidden="true" className={cn("pointer-events-none absolute left-0 top-0 opacity-0", activeClassName)} />
-      {children}
-    </div>
-  );
-}
 
 // A list that outgrows its fixed-height card scrolls inside it (thin, themed bar).
 const SCROLL =
@@ -369,7 +347,7 @@ function PanelHeader({
           aria-label={linkLabel}
           title={linkLabel}
           className={cn(
-            "grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground ring-1 ring-foreground/[0.08] transition-colors hover:bg-[var(--dash-well)] hover:text-foreground",
+            "grid size-8 shrink-0 place-items-center rounded-full bg-[var(--dash-well)] text-foreground transition-colors hover:bg-[#EFEFED] dark:hover:bg-background/70",
             FOCUS,
           )}
         >
@@ -638,19 +616,23 @@ function DashboardHeader({
   summary,
   totals,
   now,
+  leading,
 }: {
   userName?: string;
   summary: React.ReactNode;
   totals: DashboardTotal[];
   now: Date | null;
+  leading?: React.ReactNode;
 }) {
   const firstName = userName?.trim().split(/\s+/)[0];
   const greeting = now ? greetingFor(now) : "Welcome back";
 
   return (
     <header className="relative">
-      <div className="flex flex-col gap-3 xl:flex-row xl:items-end xl:justify-between">
-        <div className="min-w-0">
+      <div className="flex flex-col gap-3 @4xl/dash:flex-row @4xl/dash:items-end @4xl/dash:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
+          {leading}
+          <div className="min-w-0">
           {/* The date only exists once the visitor's clock is read. */}
           <p className="min-h-4 truncate text-xs text-muted-foreground">{now ? longDate(now) : null}</p>
           <h1 className="mt-1 truncate text-xl font-light leading-tight tracking-[-0.03em] text-foreground sm:text-[1.75rem]">
@@ -659,6 +641,7 @@ function DashboardHeader({
           {summary && (
             <p className="mt-1 max-w-[56ch] truncate text-sm leading-5 text-muted-foreground">{summary}</p>
           )}
+          </div>
         </div>
         {totals.length > 0 && (
           <dl className="grid shrink-0 grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 2xl:gap-x-8">
@@ -1037,7 +1020,7 @@ function ColumnsChart({ entry }: { entry: ResolvedMetric }) {
                             style={{ bottom: `calc(max(${percent}%, 0.625rem) + 0.5rem)` }}
                           >
                             {isInspected ? (
-                              <div className="rounded-xl bg-card px-3 py-1.5 shadow-lg ring-1 ring-foreground/[0.08]">
+                              <div className="rounded-xl bg-card px-3 py-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_32px_-12px_rgba(0,0,0,0.22)]">
                                 <p className="text-sm font-semibold leading-5 text-foreground">{entry.format(point.value)}</p>
                                 <p className="text-[11px] leading-4 text-muted-foreground">{point.fullLabel ?? point.label}</p>
                               </div>
@@ -1072,7 +1055,7 @@ function ColumnsChart({ entry }: { entry: ResolvedMetric }) {
         </div>
         {empty && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <p className="rounded-full bg-card px-4 py-2 text-[13px] text-muted-foreground shadow-sm ring-1 ring-foreground/[0.08]">
+            <p className="rounded-full bg-card px-4 py-2 text-[13px] text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]">
               Nothing recorded in this window yet.
             </p>
           </div>
@@ -1608,6 +1591,7 @@ export function Dashboard({
   links = {},
   linkComponent = "a",
   now: fixedNow,
+  leading,
   className,
   style,
   ...props
@@ -1620,7 +1604,7 @@ export function Dashboard({
     <section
       aria-label="Dashboard"
       className={cn(
-        "relative isolate w-full text-foreground",
+        "@container/dash relative isolate w-full min-w-0 flex-1 rounded-[24px] bg-[#F7F7F6] p-3 text-foreground sm:p-4 dark:bg-background/50",
         ROOT_TOKENS,
         className,
       )}
@@ -1634,6 +1618,7 @@ export function Dashboard({
           summary={summary ?? describeToday(metrics)}
           totals={totals}
           now={now}
+          leading={leading}
         />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1665,17 +1650,17 @@ export function Dashboard({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 @2xl/dash:grid-cols-2 @4xl/dash:grid-cols-12">
           {/* Side by side, the overview sets the row height: `contain: size`
               stops the activity feed from stretching the row, so it fills the
               row and scrolls instead. */}
-          <OverviewPanel metrics={metrics} period={period} className="h-[22rem] md:col-span-2 xl:col-span-8" />
+          <OverviewPanel metrics={metrics} period={period} className="h-[22rem] @2xl/dash:col-span-2 @4xl/dash:col-span-8" />
           <ActivityPanel
             activity={activity}
             now={now}
             href={links.activity}
             linkComponent={linkComponent}
-            className="h-[22rem] md:col-span-2 xl:col-span-4"
+            className="h-[22rem] @2xl/dash:col-span-2 @4xl/dash:col-span-4"
           />
           <TrafficSourcesPanel
             shares={sources?.[period]}
@@ -1683,21 +1668,21 @@ export function Dashboard({
             period={period}
             href={links.traffic}
             linkComponent={linkComponent}
-            className="h-[22rem] xl:col-span-4"
+            className="h-[22rem] @4xl/dash:col-span-4"
           />
           <CountriesPanel
             shares={countries?.[period]}
             period={period}
             href={links.countries}
             linkComponent={linkComponent}
-            className="h-[22rem] xl:col-span-4"
+            className="h-[22rem] @4xl/dash:col-span-4"
           />
           <TopAuthorsPanel
             authors={authors?.[period] ?? []}
             period={period}
             href={links.authors}
             linkComponent={linkComponent}
-            className="h-[22rem] md:col-span-2 xl:col-span-4"
+            className="h-[22rem] @2xl/dash:col-span-2 @4xl/dash:col-span-4"
           />
         </div>
       </div>

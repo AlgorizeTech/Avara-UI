@@ -736,13 +736,14 @@ export function PopoverItem({
           className={cn(
             "grid shrink-0 place-items-center",
             description ? "size-8 sm:size-9" : "size-5",
+            compact && !description && "[&_svg]:size-4",
           )}
         >
           {leading}
         </span>
       )}
       <span data-arrive="" className="min-w-0 flex-1">
-        <span className={cn("block truncate font-medium", compact ? "text-[13px]" : "text-[13px] sm:text-sm")}>
+        <span className={cn("block truncate", compact ? "text-[13px] font-normal" : "text-[13px] font-medium sm:text-sm")}>
           {label}
         </span>
         {description && (

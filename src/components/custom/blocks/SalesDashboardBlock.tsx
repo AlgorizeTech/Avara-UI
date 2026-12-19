@@ -309,7 +309,7 @@ export function SalesDashboard({
                   )}
                 </RoundIconButton>
               </PopoverTrigger>
-              <PopoverContent align="end" portal>
+              <PopoverContent align="end" portal className="w-52">
                 <PopoverList>
                   {transactions.filters.map((filter) => {
                     const on = statuses.includes(filter.value);
@@ -375,7 +375,7 @@ export function SalesDashboard({
             empty={activity.series.length === 0}
             bodyMinHeight={150}
             action={
-              <SelectBlock
+              <SelectBlock menuAlign="end"
                 variant="well"
                 size="xs"
                 aria-label={labels.period}

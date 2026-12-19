@@ -1855,6 +1855,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["navigation", "overlays"],
     docs: "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs.",
   },
+  "ui-pill-track": {
+    description:
+      "A row of options with one pill that glides to the selected one and a fainter pill that follows the pointer. Installs with the dashboards; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: the dashboards import it. Named export: PillTrack. Each option is a direct child that is `relative z-10`, has `data-pill`, and sets `data-active=\"true\"` when selected. Props: `activeClassName` and `hoverClassName` style the two pills, `as` swaps the wrapper element (for example `nav`), `className`.",
+  },
   popover: {
     description:
       "A soft floating panel that blurs in from its trigger, with a sliding hover highlight, logo-ready rows and tabs. Use it for account menus, integration lists and small inboxes.",

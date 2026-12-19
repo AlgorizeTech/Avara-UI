@@ -134,9 +134,6 @@ function ConversionRate({ signUps, visits, noun }: { signUps: number; visits: nu
           }}
         />
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {numberFormat.format(signUps)} sign-ups from {numberFormat.format(visits)} visits
-      </p>
     </div>
   );
 }

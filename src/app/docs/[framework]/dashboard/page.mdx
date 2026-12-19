@@ -12,66 +12,10 @@ import { extractCode } from "@/lib/code";
 An admin dashboard home driven entirely by props.
 
 <ExampleShowcase headingLevel={2}
-  name="dashboard"
-  desktopWidth={1180}
-  columns={1}
-  minHeight={800}
-  installation={<Installation name="dashboard" usage="below" />}
-  examples={[
-    {
-      title: "Admin overview",
-      subheading: "Switch Daily, Weekly and Monthly, open a metric tab, and hover the gauge or a legend row to light up a share.",
-      propNotes: [
-        {
-          lead: "Pass",
-          prop: "metrics",
-          effect: "with one series per period (`day`, `week`, `month`), oldest first. The last point is the current one and wears the accent.",
-        },
-        {
-          prop: "links",
-          effect: "give each panel a round open button. Pass `linkComponent={Link}` from `next/link` in a Next.js app.",
-        },
-      ],
-      usage: extractCode("src/preview/demos/dashboard-demo.tsx"),
-      code: extractCode("src/components/custom/blocks/DashboardBlock.tsx"),
-    },
-  ]}
-/>
-
-
-<ExampleShowcase headingLevel={2}
-  name="dashboard-finance"
-  desktopWidth={1180}
-  columns={1}
-  minHeight={760}
-  installation={<Installation name="dashboard-finance" usage="below" />}
-  examples={[
-    {
-      title: "Finance overview",
-      subheading: "A money dashboard with wallets, a savings plan and a filterable transactions table. Open a wallet menu, send money, or fold the sidebar.",
-      ground: "stone",
-      propNotes: [
-        {
-          lead: "Pass",
-          prop: "data",
-          effect: "with the user, accounts, wallets, stats, overview series, goals and transactions. The block holds no numbers of its own.",
-        },
-        {
-          prop: "labels",
-          effect: "carries every string, so translating the dashboard never touches the component.",
-        },
-      ],
-      usage: extractCode("src/preview/demos/dashboard-finance-demo.tsx"),
-      code: extractCode("src/components/custom/blocks/FinanceDashboardBlock.tsx"),
-    },
-  ]}
-/>
-
-<ExampleShowcase headingLevel={2}
   name="dashboard-logistics"
   desktopWidth={1180}
   columns={1}
-  minHeight={620}
+  minHeight={512}
   installation={<Installation name="dashboard-logistics" usage="below" />}
   examples={[
     {
@@ -96,10 +40,38 @@ An admin dashboard home driven entirely by props.
 />
 
 <ExampleShowcase headingLevel={2}
+  name="dashboard-finance"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={580}
+  installation={<Installation name="dashboard-finance" usage="below" />}
+  examples={[
+    {
+      title: "Finance overview",
+      subheading: "A money dashboard with wallets, a savings plan and a filterable transactions table. Open a wallet menu, send money, or fold the sidebar.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the user, accounts, wallets, stats, overview series, goals and transactions. The block holds no numbers of its own.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string, so translating the dashboard never touches the component.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-finance-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/FinanceDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
   name="dashboard-banking"
   desktopWidth={1180}
   columns={1}
-  minHeight={760}
+  minHeight={620}
   installation={<Installation name="dashboard-banking" usage="below" />}
   examples={[
     {
@@ -127,7 +99,7 @@ An admin dashboard home driven entirely by props.
   name="dashboard-wallet"
   desktopWidth={1180}
   columns={1}
-  minHeight={820}
+  minHeight={700}
   installation={<Installation name="dashboard-wallet" usage="below" />}
   examples={[
     {
@@ -155,7 +127,7 @@ An admin dashboard home driven entirely by props.
   name="dashboard-sales"
   desktopWidth={1180}
   columns={1}
-  minHeight={700}
+  minHeight={580}
   installation={<Installation name="dashboard-sales" usage="below" />}
   examples={[
     {
@@ -183,7 +155,7 @@ An admin dashboard home driven entirely by props.
   name="dashboard-invoice"
   desktopWidth={1180}
   columns={1}
-  minHeight={700}
+  minHeight={580}
   installation={<Installation name="dashboard-invoice" usage="below" />}
   examples={[
     {
@@ -211,7 +183,7 @@ An admin dashboard home driven entirely by props.
   name="dashboard-commerce"
   desktopWidth={1180}
   columns={1}
-  minHeight={700}
+  minHeight={600}
   installation={<Installation name="dashboard-commerce" usage="below" />}
   examples={[
     {
@@ -231,6 +203,33 @@ An admin dashboard home driven entirely by props.
       ],
       usage: extractCode("src/preview/demos/dashboard-commerce-demo.tsx"),
       code: extractCode("src/components/custom/blocks/CommerceDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={700}
+  installation={<Installation name="dashboard" usage="below" />}
+  examples={[
+    {
+      title: "Admin overview",
+      subheading: "Switch Daily, Weekly and Monthly, open a metric tab, and hover the gauge or a legend row to light up a share.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "metrics",
+          effect: "with one series per period (`day`, `week`, `month`), oldest first. The last point is the current one and wears the accent.",
+        },
+        {
+          prop: "links",
+          effect: "give each panel a round open button. Pass `linkComponent={Link}` from `next/link` in a Next.js app.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/DashboardBlock.tsx"),
     },
   ]}
 />
@@ -263,9 +262,9 @@ An admin dashboard home driven entirely by props.
 - `LogisticsDashboard` is its own item, `dashboard-logistics` (`@/components/custom/blocks/LogisticsDashboardBlock`). It takes `data` and `labels`, both required. The route map loads MapLibre in the browser and needs network access to its tiles. The vehicle picture is the `imageSrc` you pass.
 - `BankingDashboard` is its own item, `dashboard-banking` (`@/components/custom/blocks/BankingDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-floating-rail` and pass the drawer trigger as `leading`.
 - `SalesDashboard` is its own item, `dashboard-sales` (`@/components/custom/blocks/SalesDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
-- `InvoiceDashboard` is its own item, `dashboard-invoice` (`@/components/custom/blocks/InvoiceDashboardBlock`). It takes `data`, `labels` and `icons`, all required, and has its own top navigation, so it needs no sidebar.
+- `InvoiceDashboard` is its own item, `dashboard-invoice` (`@/components/custom/blocks/InvoiceDashboardBlock`). It takes `data`, `labels` and `icons`, all required. Pair it with `sidebar-grouped` (`variant="solid"`) and pass the drawer trigger as `leading`.
 - `WalletDashboard` is its own item, `dashboard-wallet` (`@/components/custom/blocks/WalletDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-pill-rail` and pass the drawer trigger as `leading`.
-- `CommerceDashboard` is its own item, `dashboard-commerce` (`@/components/custom/blocks/CommerceDashboardBlock`). It takes `data` and `labels`, both required, and has its own top navigation, so it needs no sidebar.
+- `CommerceDashboard` is its own item, `dashboard-commerce` (`@/components/custom/blocks/CommerceDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
 - `FinanceDashboard` is its own item, `dashboard-finance` (`@/components/custom/blocks/FinanceDashboardBlock`). Ask which dashboard the user wants and install only that item. It takes `data` and `labels`, both required, and holds no sample data.
 - Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
 - `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
@@ -538,6 +537,7 @@ The Logistics overview item. Import `{ LogisticsDashboard }` from `@/components/
 ## Works with other components
 
 - Wrap it in <DocLink to="sidebar">Sidebar Section</DocLink> for app navigation around the content column. `FinanceDashboard` pairs with the Grouped sidebar.
+- `Dashboard` pairs with the Compact sidebar through its `leading` prop; `InvoiceDashboard` with the Grouped one and `CommerceDashboard` with the Indicator one.
 - `LogisticsDashboard` pairs with the Compact sidebar on the <DocLink to="sidebar">Sidebar Section</DocLink> page.
 - Use <DocLink to="support-dashboard">Support Dashboard</DocLink> for the helpdesk side of the same app.
 - The trend line is the <DocLink to="chart">Chart</DocLink> and the period switches are <DocLink to="toggle-group">Toggle Group</DocLink>.

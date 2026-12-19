@@ -12,6 +12,7 @@ import {
   SearchIcon,
 } from "@/components/custom/ui/animated-icons";
 import { DeltaBadge, WELL } from "@/components/custom/ui/chart-kit";
+import { PillTrack } from "@/components/custom/ui/pill-track";
 import {
   CreditCard,
   DashCard,
@@ -290,7 +291,7 @@ function MenuButton({
           <EllipsisIcon />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" portal>
+      <PopoverContent align="end" portal className="w-52">
         <PopoverList>
           {items.map((item) => (
             <PopoverItem
@@ -419,27 +420,35 @@ export function BankingDashboard({
           <span className="hidden @sm/dash:inline">{data.brand.name}</span>
         </a>
 
-        <nav aria-label={labels.menu} className={cn("mx-auto hidden h-11 items-center gap-0.5 p-1 @3xl/dash:flex", pillSurface)}>
+        <PillTrack
+          as="nav"
+          aria-label={labels.menu}
+          hoverClassName="rounded-full bg-foreground/[0.06]"
+          activeClassName="rounded-full bg-foreground"
+          className={cn("mx-auto hidden h-11 items-center gap-0.5 p-1 @3xl/dash:flex", pillSurface)}
+        >
           {data.nav.map((item) => {
             const active = item.id === activeNav;
             return (
               <LinkComponent
                 key={item.id}
                 href={item.href}
+                data-pill=""
+                data-active={active}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setActiveNav(item.id)}
                 className={cn(
-                  "inline-flex h-9 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-[background-color,color] duration-500",
+                  "relative z-10 inline-flex h-9 cursor-pointer items-center rounded-full px-4 text-[13px] font-medium transition-colors duration-500",
                   SETTLE,
                   FOCUS,
-                  active ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground",
+                  active ? "text-background" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {item.label}
               </LinkComponent>
             );
           })}
-        </nav>
+        </PillTrack>
         <div className="@3xl/dash:hidden">
           <Popover>
             <PopoverTrigger>
@@ -452,7 +461,7 @@ export function BankingDashboard({
                 <ChevronDownIcon className="size-3.5 text-muted-foreground" />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="start" portal>
+            <PopoverContent align="start" portal className="w-52">
               <PopoverList>
                 {data.nav.map((item) => (
                   <PopoverItem
@@ -504,7 +513,7 @@ export function BankingDashboard({
               <ChevronDownIcon className="size-3.5 text-muted-foreground" />
             </button>
           </PopoverTrigger>
-          <PopoverContent align="end" portal>
+          <PopoverContent align="end" portal className="w-52">
             <PopoverLabel>{data.user.name}</PopoverLabel>
             <PopoverList>
               {data.userMenu.map((item) => (
@@ -540,7 +549,7 @@ export function BankingDashboard({
             error={errors?.balance}
             bodyMinHeight={200}
             action={
-              <SelectBlock
+              <SelectBlock menuAlign="end"
                 variant="well"
                 size="sm"
                 aria-label={labels.currency}
@@ -795,7 +804,7 @@ export function BankingDashboard({
                     )}
                   </button>
                 </PopoverTrigger>
-                <PopoverContent align="end" portal>
+                <PopoverContent align="end" portal className="w-52">
                   <PopoverList>
                     {activities.filters.map((filter) => {
                       const on = statuses.includes(filter.value);
