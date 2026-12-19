@@ -169,6 +169,12 @@
   "bento-showcase": {
     "managed-call-centre": "Bento Showcase — Managed call centre"
   },
+  "meet-the-makers": {
+    "meet-the-makers-hanging-studio-cards": "Meet the Makers — Meet the Makers: hanging studio cards"
+  },
+  "prism-metrics": {
+    "prism-metrics-webgl-lens-wrap-carousel": "Prism Metrics — Prism Metrics: WebGL lens-wrap carousel"
+  },
   "book-appointment": {
     "clinic-booking-page": "Book Appointment — Clinic booking page"
   },

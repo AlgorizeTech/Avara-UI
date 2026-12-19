@@ -3431,6 +3431,29 @@
       "docs": "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes."
     },
     {
+      "name": "editorial-reel",
+      "type": "registry:component",
+      "title": "Editorial Reel",
+      "author": "AlgorizeTech",
+      "description": "A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas with vertical drag, wheel scroll, and live index updates.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/EditorialReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/EditorialReelBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: EditorialReel, DEFAULT_EDITORIAL_REEL_ITEMS and the EditorialReelItem, EditorialReelProps types. Props: items, defaultIndex, topLeftLines, topRightLines, rightMiddleLines, bottomRightLines, themeColor, className."
+    },
+    {
       "name": "email",
       "type": "registry:component",
       "title": "Email",

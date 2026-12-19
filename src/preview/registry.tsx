@@ -99,6 +99,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "draggable-card-list": lazyRetry(() => import("./demos/draggable-card-list-demo")),
   "draggable-card-list-motion": lazyRetry(() => import("./demos/draggable-card-list-motion-demo")),
   "drawer": lazyRetry(() => import("./demos/drawer-demo")),
+  "editorial-reel": lazyRetry(() => import("./demos/editorial-reel-demo")),
   "error": lazyRetry(() => import("./demos/error-demo")),
   "falling-tags": lazyRetry(() => import("./demos/falling-tags-demo")),
   "fan-stack": lazyRetry(() => import("./demos/fan-stack-demo")),

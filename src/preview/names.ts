@@ -94,6 +94,7 @@ export const sandboxNames = [
   "draggable-card-list",
   "draggable-card-list-motion",
   "drawer",
+  "editorial-reel",
   "error",
   "falling-tags",
   "fan-stack",

@@ -101,6 +101,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "ArcProcessBlock.tsx": "arc-process",
   "MeetTheMakersBlock.tsx": "meet-the-makers",
   "PrismMetricsBlock.tsx": "prism-metrics",
+  "EditorialReelBlock.tsx": "editorial-reel",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -114,6 +115,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "editorial-reel": {
+    title: "Editorial Reel",
+    description:
+      "A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas with vertical drag, wheel scroll, and live index updates.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: EditorialReel, DEFAULT_EDITORIAL_REEL_ITEMS and the EditorialReelItem, EditorialReelProps types. Props: items, defaultIndex, topLeftLines, topRightLines, rightMiddleLines, bottomRightLines, themeColor, className.",
+  },
   "prism-metrics": {
     title: "Prism Metrics",
     description:

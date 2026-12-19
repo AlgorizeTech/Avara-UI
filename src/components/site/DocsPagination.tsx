@@ -18,6 +18,7 @@ const CARD =
 const BLOCK_SEQUENCE = [
   { label: "Meet the Makers", slug: "blocks/meet-the-makers" },
   { label: "Prism Metrics", slug: "blocks/prism-metrics" },
+  { label: "Editorial Reel", slug: "blocks/editorial-reel" },
 ];
 
 export function DocsPagination() {
