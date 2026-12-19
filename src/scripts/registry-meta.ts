@@ -100,6 +100,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
   "MeetTheMakersBlock.tsx": "meet-the-makers",
+  "PrismMetricsBlock.tsx": "prism-metrics",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -113,6 +114,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "prism-metrics": {
+    title: "Prism Metrics",
+    description:
+      "A WebGL lens-wrap metric carousel with six borderless analytics cards, hyperbolic edge flare, 16-tap optical smear, and RGB chromatic aberration.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: PrismMetrics, DEFAULT_PRISM_METRICS and the PrismMetricCardData, PrismMetricCardKind, PrismMetricsProps types. Props: cards, autoPlay, speed, themeColor, className.",
+  },
   "meet-the-makers": {
     title: "Meet the Makers",
     description:

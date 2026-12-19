@@ -191,6 +191,7 @@ export const sandboxNames = [
   "popover",
   "portfolio-showcase",
   "pricing",
+  "prism-metrics",
   "process-stepper",
   "process-timeline",
   "product-details",

@@ -7496,6 +7496,29 @@
       "docs": "Named exports: PricingTypographic and the PricingTypographicPlan, PricingTypographicGroups, PricingTypographicPackages and PricingTypographicProps types. Pass `packages` (grouped plans). `color`, `counting` and `linkComponent` are optional."
     },
     {
+      "name": "prism-metrics",
+      "type": "registry:component",
+      "title": "Prism Metrics",
+      "author": "AlgorizeTech",
+      "description": "A WebGL lens-wrap metric carousel with six borderless analytics cards, hyperbolic edge flare, 16-tap optical smear, and RGB chromatic aberration.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PrismMetricsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PrismMetricsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: PrismMetrics, DEFAULT_PRISM_METRICS and the PrismMetricCardData, PrismMetricCardKind, PrismMetricsProps types. Props: cards, autoPlay, speed, themeColor, className."
+    },
+    {
       "name": "process-stepper",
       "type": "registry:component",
       "title": "Process Stepper",

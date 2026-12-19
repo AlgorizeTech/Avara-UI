@@ -196,6 +196,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "popover": lazyRetry(() => import("./demos/popover-demo")),
   "portfolio-showcase": lazyRetry(() => import("./demos/portfolio-showcase-demo")),
   "pricing": lazyRetry(() => import("./demos/pricing-demo")),
+  "prism-metrics": lazyRetry(() => import("./demos/prism-metrics-demo")),
   "process-stepper": lazyRetry(() => import("./demos/process-stepper-demo")),
   "process-timeline": lazyRetry(() => import("./demos/process-timeline-demo")),
   "product-details": lazyRetry(() => import("./demos/product-details-demo")),
