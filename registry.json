@@ -9669,6 +9669,31 @@
       "docs": "Named exports: Tabs, type TabItem, getThemeStyles (from tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, badge?, disabled?, content }. `variant` is pill (default) | solid | soft | underline | glass | card (one single card: rail on top, inset panel directly under); `color` (theme name or any hex) tints solid, soft and underline, while pill and glass ignore it. `orientation` is horizontal | vertical and stacks below md. Uncontrolled by default (`defaultActiveId`); pass `activeId` with `onActiveChange` to control it. `bare` drops the panel surface and padding. Full tablist semantics: arrow keys along the rail, Home/End, disabled tabs skipped. Pass icons from ui-animated-icons so they animate on hover. Motion is skipped under prefers-reduced-motion."
     },
     {
+      "name": "tactile-wallet",
+      "type": "registry:component",
+      "title": "Tactile Wallet",
+      "author": "AlgorizeTech",
+      "description": "A soft tactile balance wallet block with floating contact avatars, recent transaction card, and glossy Receive / Send action dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TactileWalletBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TactileWalletBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: TactileWallet, DEFAULT_WALLET_CONTACTS, DEFAULT_WALLET_TRANSACTIONS and the WalletContact, WalletTransaction, TactileWalletProps types."
+    },
+    {
       "name": "tech-stack",
       "type": "registry:component",
       "title": "Tech Stack",

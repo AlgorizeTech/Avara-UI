@@ -247,6 +247,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "table": lazyRetry(() => import("./demos/table-demo")),
   "table-of-contents": lazyRetry(() => import("./demos/table-of-contents-demo")),
   "tabs": lazyRetry(() => import("./demos/tabs-demo")),
+  "tactile-wallet": lazyRetry(() => import("./demos/tactile-wallet-demo")),
   "tech-stack": lazyRetry(() => import("./demos/tech-stack-demo")),
   "terminal": lazyRetry(() => import("./demos/terminal-demo")),
   "theme-switcher": lazyRetry(() => import("./demos/theme-switcher-demo")),

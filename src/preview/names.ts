@@ -242,6 +242,7 @@ export const sandboxNames = [
   "table",
   "table-of-contents",
   "tabs",
+  "tactile-wallet",
   "tech-stack",
   "terminal",
   "theme-switcher",

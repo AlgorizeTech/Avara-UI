@@ -103,6 +103,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "PrismMetricsBlock.tsx": "prism-metrics",
   "EditorialReelBlock.tsx": "editorial-reel",
   "DeckCascadeBlock.tsx": "deck-cascade",
+  "TactileWalletBlock.tsx": "tactile-wallet",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -116,6 +117,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "tactile-wallet": {
+    title: "Tactile Wallet",
+    description:
+      "A soft tactile balance wallet block with floating contact avatars, recent transaction card, and glossy Receive / Send action dock.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: TactileWallet, DEFAULT_WALLET_CONTACTS, DEFAULT_WALLET_TRANSACTIONS and the WalletContact, WalletTransaction, TactileWalletProps types.",
+  },
   "deck-cascade": {
     title: "Deck Cascade",
     description:

@@ -186,6 +186,7 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  "blocks/tactile-wallet",
   "blocks/deck-cascade",
   "blocks/editorial-reel",
   "blocks/prism-metrics",

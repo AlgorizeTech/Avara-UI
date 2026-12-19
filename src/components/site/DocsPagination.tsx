@@ -20,6 +20,7 @@ const BLOCK_SEQUENCE = [
   { label: "Prism Metrics", slug: "blocks/prism-metrics" },
   { label: "Editorial Reel", slug: "blocks/editorial-reel" },
   { label: "Deck Cascade", slug: "blocks/deck-cascade" },
+  { label: "Tactile Wallet", slug: "blocks/tactile-wallet" },
 ];
 
 export function DocsPagination() {
