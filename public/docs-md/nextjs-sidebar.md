@@ -13,65 +13,84 @@ A composable app sidebar with a collapsing rail on desktop and a flyout on mobil
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/sidebar-compact.json
+npx shadcn@latest add https://avaraui.com/r/sidebar-indicator.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/sidebar-compact
+npx shadcn@latest add @avara-ui/sidebar-indicator
 ```
 
-### Compact
+### Indicator
 
-A filled active row, a user card and a Light / Dark switch. Fold it to an icon rail with the round toggle, or narrow the preview for the drawer.
+A primary bar marks the active row. Groups sit under sentence-case labels, with a gradient promo card at the bottom.
 
-- `footer` takes CompactSidebarFooter: the user card and the theme switch, which becomes one round button in the rail.
-- `onThemeChange` receives "light" or "dark"; the sidebar does not change the page theme itself.
+- `groups` holds the labelled groups; a divider is drawn between them. `badge` shows a count.
+- `promo` takes `icon` for the round chip and `actionIcon` for the arrow after the label.
 
 ```tsx
 "use client";
 
 import {
-  CompactSidebar,
-  CompactSidebarFooter,
-  CompactSidebarProvider,
-  CompactSidebarTrigger,
-  type CompactSidebarGroup,
-} from "@/components/custom/blocks/SidebarCompactBlock";
+  IndicatorSidebar,
+  IndicatorSidebarProvider,
+  IndicatorSidebarTrigger,
+  type IndicatorSidebarGroup,
+} from "@/components/custom/blocks/SidebarIndicatorBlock";
 import {
-  GlobeIcon,
-  HomeIcon,
-  MailIcon,
-  RouteIcon,
+  ArrowUpRightIcon,
+  CircleHelpIcon,
+  LayoutGridIcon,
+  MessageCircleIcon,
+  PackageIcon,
+  RocketIcon,
   SettingsIcon,
-  TruckIcon,
+  ShoppingBagIcon,
+  UserIcon,
+  UsersIcon,
 } from "@/components/custom/ui/animated-icons";
 
-// SAMPLE DATA: replace with your own routes and user. Nothing below is read by the component itself.
-const GROUPS: CompactSidebarGroup[] = [
+// SAMPLE DATA: replace with your own routes. Nothing below is read by the component itself.
+const GROUPS: IndicatorSidebarGroup[] = [
   {
     id: "main",
+    label: "Main Menu",
     items: [
-      { id: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
-      { id: "orders", label: "Orders", icon: <TruckIcon /> },
-      { id: "shipments", label: "Shipments", icon: <RouteIcon /> },
-      { id: "map", label: "Map Overview", icon: <GlobeIcon /> },
-      { id: "messages", label: "Messages", icon: <MailIcon />, badge: "2" },
+      { id: "dashboard", label: "Dashboard", icon: <LayoutGridIcon /> },
+      { id: "products", label: "Products", icon: <PackageIcon /> },
+      { id: "order", label: "Order", icon: <ShoppingBagIcon /> },
+      { id: "customers", label: "Customers", icon: <UsersIcon /> },
+      { id: "chat", label: "Chat", icon: <MessageCircleIcon />, badge: "16" },
+    ],
+  },
+  {
+    id: "other",
+    label: "Other",
+    items: [
+      { id: "account", label: "Account", icon: <UserIcon /> },
       { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+      { id: "help", label: "Help Center", icon: <CircleHelpIcon /> },
     ],
   },
 ];
 
-export default function SidebarCompactDemo() {
+export default function SidebarIndicatorDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
-        <CompactSidebarProvider className="min-h-[560px] overflow-hidden rounded-[1.75rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
-          <CompactSidebar
+      <div className="mx-auto w-full max-w-[880px]">
+        <IndicatorSidebarProvider className="min-h-[34rem] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
+          <IndicatorSidebar
             groups={GROUPS}
-            defaultActiveId="orders"
+            defaultActiveId="dashboard"
+            brand={{ name: "Brand", logo: <span className="inline-grid size-5 place-items-center rounded-md bg-foreground text-[10px] font-bold text-background">B</span> }}
+            promo={{
+              title: "Start Premium Service",
+              actionLabel: "Upgrade Now",
+              icon: <RocketIcon />,
+              actionIcon: <ArrowUpRightIcon />,
+            }}
             labels={{
               navigation: "Main navigation",
               collapse: "Collapse sidebar",
@@ -79,40 +98,16 @@ export default function SidebarCompactDemo() {
               openMenu: "Open menu",
               menuTitle: "Menu",
             }}
-            brand={{
-              name: "Cargoly",
-              logo: <span aria-hidden className="size-[18px] rounded-full border-[5px] border-primary" />,
-            }}
-            footer={({ collapsed }) => (
-              <CompactSidebarFooter
-                collapsed={collapsed}
-                user={{
-                  name: "Jordan Lee",
-                  caption: "Austin, TX",
-                  image:
-                    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
-                  online: true,
-                }}
-                labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
-                onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
-              />
-            )}
           />
-          <div className="min-w-0 flex-1 bg-[#F7F7F6] p-4 dark:bg-background/50">
-            <div className="flex items-center gap-3">
-              <CompactSidebarTrigger label="Open menu" />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Page content</p>
-                <p className="text-xs text-muted-foreground">Fold the sidebar with the round button, or shrink the preview.</p>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="h-32 rounded-xl bg-card" />
-              <div className="h-32 rounded-xl bg-card" />
-              <div className="h-40 rounded-xl bg-card sm:col-span-2" />
+          <div className="min-w-0 flex-1 p-4">
+            <IndicatorSidebarTrigger label="Open menu" className="bg-card" />
+            <div className="mt-3 h-44 rounded-[20px] bg-card" />
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="h-28 rounded-[20px] bg-card" />
+              <div className="h-28 rounded-[20px] bg-card" />
             </div>
           </div>
-        </CompactSidebarProvider>
+        </IndicatorSidebarProvider>
       </div>
     </div>
   );
@@ -181,6 +176,9 @@ All 3 options as live previews: https://avaraui.com/view/sidebar
    - Install: `npx shadcn@latest add @avara-ui/sidebar`
    - Set these props: `{"variant":"attached"}`
    - Docs: https://avaraui.com/docs/nextjs/sidebar#sidebar
+- `FloatingRailSidebar` is its own item, `sidebar-floating-rail` (`@/components/custom/blocks/SidebarFloatingRailBlock`). Wrap it and the page in `FloatingRailProvider` with the page background, and put `FloatingRailTrigger` in the content for the drawer. Items and their order are data.
+- `PillRailSidebar` is its own item, `sidebar-pill-rail` (`@/components/custom/blocks/SidebarPillRailBlock`). Wrap it and the page in `PillRailProvider` with the page background, and put `PillRailTrigger` in the content for the drawer. Pills are `groups`; `footerItems` is the bottom pill.
+- `IndicatorSidebar` is its own item, `sidebar-indicator` (`@/components/custom/blocks/SidebarIndicatorBlock`). It is the `indicator` skin of `GroupedSidebar`: wrap it and the page in `IndicatorSidebarProvider` and put `IndicatorSidebarTrigger` in the content for the drawer.
 - `CompactSidebar` is its own item, `sidebar-compact` (`@/components/custom/blocks/SidebarCompactBlock`). It is the `solid` skin of `GroupedSidebar`, which installs with it. Pass `CompactSidebarFooter` as `footer` and handle `onThemeChange` yourself.
 
 ## Props Reference

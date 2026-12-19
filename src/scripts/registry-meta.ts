@@ -76,6 +76,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "Support-dashboard.tsx": "support-dashboard",
   "FinanceDashboardBlock.tsx": "dashboard-finance",
   "LogisticsDashboardBlock.tsx": "dashboard-logistics",
+  "BankingDashboardBlock.tsx": "dashboard-banking",
+  "SalesDashboardBlock.tsx": "dashboard-sales",
+  "InvoiceDashboardBlock.tsx": "dashboard-invoice",
+  "CommerceDashboardBlock.tsx": "dashboard-commerce",
+  "SidebarFloatingRailBlock.tsx": "sidebar-floating-rail",
+  "WalletDashboardBlock.tsx": "dashboard-wallet",
+  "SidebarPillRailBlock.tsx": "sidebar-pill-rail",
   "DesignComponentsFolder.tsx": "design-components-folder",
   "DesignFolderCards.tsx": "design-folder-cards",
   "DesignFolderScene.tsx": "design-folder-scene",
@@ -420,9 +427,9 @@ export const META: Record<string, ItemMeta> = {
   },
   dashboard: {
     description:
-      "An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors. Three looks: classic, glass, and liquid-glass (using LiquidGlassWrapper, LiquidGlassBackground, and LiquidGlassSvgFilter).",
+      "An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
     categories: ["data-display", "layout"],
-    docs: "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree.",
+    docs: "Named exports: Dashboard (also the default) and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardLinks and DashboardPeriod types. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree.",
   },
   "counter-section": {
     description:
@@ -985,6 +992,54 @@ export const META: Record<string, ItemMeta> = {
       "A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
     categories: ["data-display", "layout"],
     docs: "Named exports: LogisticsDashboard and the types LogisticsDashboardData, LogisticsLabels, LogisticsDashboardProps, LogisticsStat, LogisticsSeries, LogisticsOrderPayload, LogisticsRegion. Pass `data` (greeting, topActions, stats, package, order, speed, map, vehicle) and `labels` (all fixed text). Times are ISO date-times; `locale` formats numbers and times. `loading` shows skeletons; `errors` is a per-region alert map. Callbacks: onCreateOrder, onTopAction, onViewMore, onCall, onVehicleChange, onMapExpand, onDeliveriesOpenChange. The map is MapLibre, loaded in the browser, with tiles from OpenFreeMap. It does not include the sidebar: put it next to `sidebar-compact` inside its provider and pass the drawer trigger as `leading`. The vehicle picture is the `imageSrc` you supply.",
+  },
+  "sidebar-floating-rail": {
+    description:
+      "A floating icon rail of separate rounded pills: a theme switch, the main navigation with the active item in a foreground circle, and a footer pill. A toggle widens it into a labelled panel; a drawer takes over on narrow shells. Use it beside a dashboard on a gray page.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: FloatingRailSidebar, FloatingRailProvider, FloatingRailTrigger and the types FloatingRailItem, FloatingRailLabels, FloatingRailProps, FloatingRailTheme. Wrap the page in FloatingRailProvider (it is the `@container/shell` the rail and drawer step by, installed with sidebar-grouped) and give it the page background. Pass `items` (the main pill, in order), `footerItems`, `labels`, `activeId` / `onNavigate`, `theme` / `onThemeChange`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen`. Put FloatingRailTrigger in the content for the drawer on phones.",
+  },
+  "sidebar-pill-rail": {
+    description:
+      "A rail of vertical rounded pills: any number of navigation pills with the active item in a primary circle, and a footer pill pinned to the bottom. A toggle widens it into a labelled panel; a drawer takes over on narrow shells.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: PillRailSidebar, PillRailProvider, PillRailTrigger and the types PillRailItem, PillRailLabels, PillRailProps. Wrap the page in PillRailProvider (it is the `@container/shell` the rail and drawer step by, installed with sidebar-grouped) and give it the page background. Pass `groups` (one array of items per pill), `footerItems`, `labels`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange`, `mobileOpen` and `offsetTop` (px above the first pill). Put PillRailTrigger in the content for the drawer on phones.",
+  },
+  "dashboard-wallet": {
+    description:
+      "A wallet overview page: floating top bar, greeting with a date range and an add-wallet dialog, a card face, weekly revenue, an engagement chart with pill bars and a period switch, a balance line with send and receive, credit with a payment group and a payment history table. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: WalletDashboard and the types WalletDashboardData, WalletLabels, WalletDashboardProps, WalletCardData, WalletEngagementDatum, WalletTransaction, WalletRegion, WalletNewWallet. Pass `data` (brand, nav, topActions, user, greeting, ranges, currencies, goal, revenue, engagement, balance, credit, history) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` sets the currency. `activeNav`, `range`, `period` and `direction` are controlled or uncontrolled. Callbacks: onNavChange, onRangeChange, onPeriodChange, onDirectionChange, onTopAction, onUserMenu, onOpen, onAddWallet. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-pill-rail` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "dashboard-banking": {
+    description:
+      "A banking overview page: floating top bar with navigation and user menu, greeting, balance with currency switch and wallet tiles, four KPI tiles, a stacked hatched income chart, a spending limit, card faces and a selectable activities table with search and filter. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: BankingDashboard and the types BankingDashboardData, BankingLabels, BankingDashboardProps, BankingAccount, BankingWallet, BankingKpi, BankingCardData, BankingActivity, BankingRegion. Pass `data` (brand, nav, topActions, user, greeting, balance, kpis, income, limit, cards, activities) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` sets the currency of the tiles, chart and rows. `activeNav`, `balanceCurrency`, `statusFilter` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavChange, onTopAction, onUserMenu, onTransfer, onRequest, onWalletAction, onAddCard, onSearch, onFilterChange, onSelectionChange, onRowAction. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-floating-rail` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "sidebar-indicator": {
+    description:
+      "A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: IndicatorSidebar, IndicatorSidebarProvider, IndicatorSidebarTrigger and the types IndicatorSidebarGroup, IndicatorSidebarItem, IndicatorSidebarProps, IndicatorSidebarPromo. It is the `indicator` skin of GroupedSidebar (installed with it), so props are the same minus `variant`. Wrap the page in IndicatorSidebarProvider; pass `promo` with `icon` (the round chip) and `actionIcon` (after the label).",
+  },
+  "dashboard-sales": {
+    description:
+      "A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: SalesDashboard and the types SalesDashboardData, SalesLabels, SalesDashboardProps, SalesKpi, SalesActivity, SalesPerformance, SalesActiveUsers, SalesOrder, SalesRegion. Pass `data` (title, subtitle, topActions, kpis, activity, performance, users, transactions) and `labels` (all fixed text). `locale` formats numbers; `currency` sets the money. `period`, `statusFilter` and `selectedIds` are controlled or uncontrolled. Callbacks: onExport, onTopAction, onKpiOpen, onPeriodChange, onFilterChange, onSelectionChange, onBarSelect. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-indicator` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "dashboard-invoice": {
+    description:
+      "An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: InvoiceDashboard and the types InvoiceDashboardData, InvoiceLabels, InvoiceDashboardProps, InvoiceStat, InvoiceCurrency, InvoiceReminder, InvoiceTemplate, InvoiceRow, InvoiceRegion, InvoiceNewDraft. Pass `data` (brand, nav, user, greeting, stats, collaborators, balances, reminders, generator, templates, invoices), `labels` (all fixed text) and `icons` (settings, notifications, views, share, refresh, edit, remove, generate). `locale` formats numbers and dates. `activeNav`, `currency`, `filters` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavigate, onRangeChange, onCurrencyChange, onReminderOpen, onGenerate, onTemplateUse, onCreate, onRowAction, onFilterChange, onSelectionChange. `loading` shows skeletons; `errors` is a per-region alert map. Below 768 px of its own width the navigation moves into a menu button.",
+  },
+  "dashboard-commerce": {
+    description:
+      "A commerce home with no sidebar: a top bar whose navigation folds into a menu, a greeting with an export button, four KPI tiles, a hatched profit chart with a two-row tooltip, a segmented success gauge, a searchable, filterable orders table and a sales overview with barcode bars. Every figure arrives as data.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: CommerceDashboard and the types CommerceDashboardData, CommerceLabels, CommerceDashboardProps, CommerceMetric, CommerceProfit, CommerceSuccess, CommerceOrder, CommerceSales, CommerceRegion, CommerceFilters. Pass `data` (brand, nav, user, greeting, subtitle, stats, profit, success, orders, sales) and `labels` (all fixed text and the card and row menu items). `locale` formats numbers and dates; `currency` sets the money. `activeNav`, `filters` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavigate, onExport, onTopAction, onCardAction, onBarSelect, onFilterChange, onSelectionChange, onRowAction. `loading` shows skeletons; `errors` is a per-region alert map. Below 768 px of its own width the navigation moves into a menu button.",
   },
   "sidebar-curved-wave": {
     description:

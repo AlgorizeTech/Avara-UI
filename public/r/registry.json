@@ -2844,7 +2844,7 @@
       "type": "registry:component",
       "title": "Dashboard",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 dashboard variants: https://avaraui.com/view/dashboard. This item holds 3 of them as looks of one component (classic, glass, liquid-glass). Skip the question if the user already named one. An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors. Three looks: classic, glass, and liquid-glass (using LiquidGlassWrapper, LiquidGlassBackground, and LiquidGlassSvgFilter).",
+      "description": "Ask the user to pick one of 1 dashboard variants: https://avaraui.com/view/dashboard. This is the Classic admin overview. Skip the question if the user already named one. An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
       "categories": [
         "data-display",
         "layout"
@@ -2856,7 +2856,6 @@
         "https://avaraui.com/r/chart.json",
         "https://avaraui.com/r/popover.json",
         "https://avaraui.com/r/toggle-group.json",
-        "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
       ],
       "files": [
@@ -2871,7 +2870,67 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree."
+      "docs": "Named exports: Dashboard (also the default) and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardLinks and DashboardPeriod types. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree."
+    },
+    {
+      "name": "dashboard-banking",
+      "type": "registry:component",
+      "title": "Dashboard Banking",
+      "author": "AlgorizeTech",
+      "description": "A banking overview page: floating top bar with navigation and user menu, greeting, balance with currency switch and wallet tiles, four KPI tiles, a stacked hatched income chart, a spending limit, card faces and a selectable activities table with search and filter. Every figure arrives as props.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-table-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/BankingDashboardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/BankingDashboardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: BankingDashboard and the types BankingDashboardData, BankingLabels, BankingDashboardProps, BankingAccount, BankingWallet, BankingKpi, BankingCardData, BankingActivity, BankingRegion. Pass `data` (brand, nav, topActions, user, greeting, balance, kpis, income, limit, cards, activities) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` sets the currency of the tiles, chart and rows. `activeNav`, `balanceCurrency`, `statusFilter` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavChange, onTopAction, onUserMenu, onTransfer, onRequest, onWalletAction, onAddCard, onSearch, onFilterChange, onSelectionChange, onRowAction. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-floating-rail` inside its provider and pass the drawer trigger as `leading`."
+    },
+    {
+      "name": "dashboard-commerce",
+      "type": "registry:component",
+      "title": "Dashboard Commerce",
+      "author": "AlgorizeTech",
+      "description": "A commerce home with no sidebar: a top bar whose navigation folds into a menu, a greeting with an export button, four KPI tiles, a hatched profit chart with a two-row tooltip, a segmented success gauge, a searchable, filterable orders table and a sales overview with barcode bars. Every figure arrives as data.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/skeleton.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-table-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CommerceDashboardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CommerceDashboardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CommerceDashboard and the types CommerceDashboardData, CommerceLabels, CommerceDashboardProps, CommerceMetric, CommerceProfit, CommerceSuccess, CommerceOrder, CommerceSales, CommerceRegion, CommerceFilters. Pass `data` (brand, nav, user, greeting, subtitle, stats, profit, success, orders, sales) and `labels` (all fixed text and the card and row menu items). `locale` formats numbers and dates; `currency` sets the money. `activeNav`, `filters` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavigate, onExport, onTopAction, onCardAction, onBarSelect, onFilterChange, onSelectionChange, onRowAction. `loading` shows skeletons; `errors` is a per-region alert map. Below 768 px of its own width the navigation moves into a menu button."
     },
     {
       "name": "dashboard-finance",
@@ -2909,6 +2968,42 @@
       "docs": "Named exports: FinanceDashboard and the types FinanceDashboardData, FinanceLabels, FinanceDashboardProps, FinanceAccount, FinanceWallet, FinanceStat, FinanceGoal, FinanceTransaction, FinanceSendPayload. Pass `data` (user, greeting, ISO date, accounts, wallets, stats, overview points, goals, rows) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` / `period` / `statusFilter` are controlled or uncontrolled. Callbacks: onSend, onRequest, onAddWallet, onExport, onFilterChange, onRowAction, onCardAction, onSearch. `loading` shows skeletons; `overviewError` shows an alert in the chart card. It does not include the sidebar: put it next to `sidebar-grouped` inside its provider and pass the drawer trigger as `leading`."
     },
     {
+      "name": "dashboard-invoice",
+      "type": "registry:component",
+      "title": "Dashboard Invoice",
+      "author": "AlgorizeTech",
+      "description": "An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/collapsible.json",
+        "https://avaraui.com/r/date-range-picker.json",
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/kbd.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/tabs.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-table-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/InvoiceDashboardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/InvoiceDashboardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: InvoiceDashboard and the types InvoiceDashboardData, InvoiceLabels, InvoiceDashboardProps, InvoiceStat, InvoiceCurrency, InvoiceReminder, InvoiceTemplate, InvoiceRow, InvoiceRegion, InvoiceNewDraft. Pass `data` (brand, nav, user, greeting, stats, collaborators, balances, reminders, generator, templates, invoices), `labels` (all fixed text) and `icons` (settings, notifications, views, share, refresh, edit, remove, generate). `locale` formats numbers and dates. `activeNav`, `currency`, `filters` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavigate, onRangeChange, onCurrencyChange, onReminderOpen, onGenerate, onTemplateUse, onCreate, onRowAction, onFilterChange, onSelectionChange. `loading` shows skeletons; `errors` is a per-region alert map. Below 768 px of its own width the navigation moves into a menu button."
+    },
+    {
       "name": "dashboard-logistics",
       "type": "registry:component",
       "title": "Dashboard Logistics",
@@ -2941,6 +3036,66 @@
         }
       ],
       "docs": "Named exports: LogisticsDashboard and the types LogisticsDashboardData, LogisticsLabels, LogisticsDashboardProps, LogisticsStat, LogisticsSeries, LogisticsOrderPayload, LogisticsRegion. Pass `data` (greeting, topActions, stats, package, order, speed, map, vehicle) and `labels` (all fixed text). Times are ISO date-times; `locale` formats numbers and times. `loading` shows skeletons; `errors` is a per-region alert map. Callbacks: onCreateOrder, onTopAction, onViewMore, onCall, onVehicleChange, onMapExpand, onDeliveriesOpenChange. The map is MapLibre, loaded in the browser, with tiles from OpenFreeMap. It does not include the sidebar: put it next to `sidebar-compact` inside its provider and pass the drawer trigger as `leading`. The vehicle picture is the `imageSrc` you supply."
+    },
+    {
+      "name": "dashboard-sales",
+      "type": "registry:component",
+      "title": "Dashboard Sales",
+      "author": "AlgorizeTech",
+      "description": "A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-table-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SalesDashboardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SalesDashboardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: SalesDashboard and the types SalesDashboardData, SalesLabels, SalesDashboardProps, SalesKpi, SalesActivity, SalesPerformance, SalesActiveUsers, SalesOrder, SalesRegion. Pass `data` (title, subtitle, topActions, kpis, activity, performance, users, transactions) and `labels` (all fixed text). `locale` formats numbers; `currency` sets the money. `period`, `statusFilter` and `selectedIds` are controlled or uncontrolled. Callbacks: onExport, onTopAction, onKpiOpen, onPeriodChange, onFilterChange, onSelectionChange, onBarSelect. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-indicator` inside its provider and pass the drawer trigger as `leading`."
+    },
+    {
+      "name": "dashboard-wallet",
+      "type": "registry:component",
+      "title": "Dashboard Wallet",
+      "author": "AlgorizeTech",
+      "description": "A wallet overview page: floating top bar, greeting with a date range and an add-wallet dialog, a card face, weekly revenue, an engagement chart with pill bars and a period switch, a balance line with send and receive, credit with a payment group and a payment history table. Every figure arrives as props.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-button.json",
+        "https://avaraui.com/r/ui-chart-kit.json",
+        "https://avaraui.com/r/ui-dashboard-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WalletDashboardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WalletDashboardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: WalletDashboard and the types WalletDashboardData, WalletLabels, WalletDashboardProps, WalletCardData, WalletEngagementDatum, WalletTransaction, WalletRegion, WalletNewWallet. Pass `data` (brand, nav, topActions, user, greeting, ranges, currencies, goal, revenue, engagement, balance, credit, history) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` sets the currency. `activeNav`, `range`, `period` and `direction` are controlled or uncontrolled. Callbacks: onNavChange, onRangeChange, onPeriodChange, onDirectionChange, onTopAction, onUserMenu, onOpen, onAddWallet. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-pill-rail` inside its provider and pass the drawer trigger as `leading`."
     },
     {
       "name": "data-flow",
@@ -9555,6 +9710,38 @@
       "docs": "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside."
     },
     {
+      "name": "sidebar-floating-rail",
+      "type": "registry:component",
+      "title": "Sidebar Floating Rail",
+      "author": "AlgorizeTech",
+      "description": "A floating icon rail of separate rounded pills: a theme switch, the main navigation with the active item in a foreground circle, and a footer pill. A toggle widens it into a labelled panel; a drawer takes over on narrow shells. Use it beside a dashboard on a gray page.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/sidebar-grouped.json",
+        "https://avaraui.com/r/tooltip.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-sheet.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SidebarFloatingRailBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SidebarFloatingRailBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/sidebar-context.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/sidebar-context.ts"
+        }
+      ],
+      "docs": "Named exports: FloatingRailSidebar, FloatingRailProvider, FloatingRailTrigger and the types FloatingRailItem, FloatingRailLabels, FloatingRailProps, FloatingRailTheme. Wrap the page in FloatingRailProvider (it is the `@container/shell` the rail and drawer step by, installed with sidebar-grouped) and give it the page background. Pass `items` (the main pill, in order), `footerItems`, `labels`, `activeId` / `onNavigate`, `theme` / `onThemeChange`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen`. Put FloatingRailTrigger in the content for the drawer on phones."
+    },
+    {
       "name": "sidebar-grouped",
       "type": "registry:component",
       "title": "Sidebar Grouped",
@@ -9590,6 +9777,61 @@
         }
       ],
       "docs": "Named exports: GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger and the types GroupedSidebarGroup, GroupedSidebarItem, GroupedSidebarProps. Wrap the page in GroupedSidebarProvider (it is the container the rail and drawer step by, and shares state through sidebar-context.ts). Pass `groups` ({ label?, items: { id, label, icon, href?, badge?, children? }[] }[]), `labels`, `brand`, `promo`, `footer`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by GroupedSidebarTrigger."
+    },
+    {
+      "name": "sidebar-indicator",
+      "type": "registry:component",
+      "title": "Sidebar Indicator",
+      "author": "AlgorizeTech",
+      "description": "A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/sidebar-grouped.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SidebarIndicatorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SidebarIndicatorBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: IndicatorSidebar, IndicatorSidebarProvider, IndicatorSidebarTrigger and the types IndicatorSidebarGroup, IndicatorSidebarItem, IndicatorSidebarProps, IndicatorSidebarPromo. It is the `indicator` skin of GroupedSidebar (installed with it), so props are the same minus `variant`. Wrap the page in IndicatorSidebarProvider; pass `promo` with `icon` (the round chip) and `actionIcon` (after the label)."
+    },
+    {
+      "name": "sidebar-pill-rail",
+      "type": "registry:component",
+      "title": "Sidebar Pill Rail",
+      "author": "AlgorizeTech",
+      "description": "A rail of vertical rounded pills: any number of navigation pills with the active item in a primary circle, and a footer pill pinned to the bottom. A toggle widens it into a labelled panel; a drawer takes over on narrow shells.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/sidebar-grouped.json",
+        "https://avaraui.com/r/tooltip.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-sheet.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SidebarPillRailBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SidebarPillRailBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/sidebar-context.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/sidebar-context.ts"
+        }
+      ],
+      "docs": "Named exports: PillRailSidebar, PillRailProvider, PillRailTrigger and the types PillRailItem, PillRailLabels, PillRailProps. Wrap the page in PillRailProvider (it is the `@container/shell` the rail and drawer step by, installed with sidebar-grouped) and give it the page background. Pass `groups` (one array of items per pill), `footerItems`, `labels`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange`, `mobileOpen` and `offsetTop` (px above the first pill). Put PillRailTrigger in the content for the drawer on phones."
     },
     {
       "name": "skeleton",

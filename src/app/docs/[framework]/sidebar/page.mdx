@@ -773,6 +773,77 @@ export default function RailLayout() {
   ]}
 />
 
+<ExampleShowcase minHeight={620}
+  name="sidebar-floating-rail"
+  columns={1}
+  installation={<Installation name="sidebar-floating-rail" usage="below" />}
+  examples={[
+    {
+      title: "Floating rail",
+      subheading: "Separate rounded pills on a gray page: theme, navigation and footer. Widen it with the toggle, or narrow the preview for the drawer.",
+      ground: "stone",
+      propNotes: [
+        {
+          prop: "items",
+          effect: "is the main pill in order; the active one sits in a foreground circle. `footerItems` fills the bottom pill.",
+        },
+        {
+          prop: "onThemeChange",
+          effect: "receives \"light\" or \"dark\"; the sidebar does not change the page theme itself.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/sidebar-floating-rail-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/SidebarFloatingRailBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={620}
+  name="sidebar-pill-rail"
+  columns={1}
+  installation={<Installation name="sidebar-pill-rail" usage="below" />}
+  examples={[
+    {
+      title: "Pill rail",
+      subheading: "Vertical pills on a gray page, the active item in a primary circle. Widen it with the toggle, or narrow the preview for the drawer.",
+      ground: "stone",
+      propNotes: [
+        {
+          prop: "groups",
+          effect: "is one array of items per pill; `footerItems` fills the last pill, pinned to the bottom.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/sidebar-pill-rail-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/SidebarPillRailBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={620}
+  name="sidebar-indicator"
+  columns={1}
+  installation={<Installation name="sidebar-indicator" usage="below" />}
+  examples={[
+    {
+      title: "Indicator",
+      subheading: "A primary bar marks the active row. Groups sit under sentence-case labels, with a gradient promo card at the bottom.",
+      ground: "stone",
+      propNotes: [
+        {
+          prop: "groups",
+          effect: "holds the labelled groups; a divider is drawn between them. `badge` shows a count.",
+        },
+        {
+          prop: "promo",
+          effect: "takes `icon` for the round chip and `actionIcon` for the arrow after the label.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/sidebar-indicator-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/SidebarIndicatorBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Sidebar Section
 
 **What it is.** A sidebar built from parts: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarItem` and `SidebarFooter`, plus ready layouts `CategorizedSidebar` and `CurvedWaveSidebar`. It collapses to an icon rail on desktop, and a collapsed icon shows its label in a <DocLink to="tooltip">Tooltip</DocLink>. On a phone it becomes a dismissible flyout.
@@ -803,6 +874,9 @@ export default function RailLayout() {
 - `GroupedSidebar` is its own item, `sidebar-grouped` (`@/components/custom/blocks/SidebarGroupedBlock`). Wrap it and the content in `GroupedSidebarProvider`, and put `GroupedSidebarTrigger` in the content for the mobile drawer. Ask which sidebar the user wants and install only that item.
 
 </AgentBrief>
+- `FloatingRailSidebar` is its own item, `sidebar-floating-rail` (`@/components/custom/blocks/SidebarFloatingRailBlock`). Wrap it and the page in `FloatingRailProvider` with the page background, and put `FloatingRailTrigger` in the content for the drawer. Items and their order are data.
+- `PillRailSidebar` is its own item, `sidebar-pill-rail` (`@/components/custom/blocks/SidebarPillRailBlock`). Wrap it and the page in `PillRailProvider` with the page background, and put `PillRailTrigger` in the content for the drawer. Pills are `groups`; `footerItems` is the bottom pill.
+- `IndicatorSidebar` is its own item, `sidebar-indicator` (`@/components/custom/blocks/SidebarIndicatorBlock`). It is the `indicator` skin of `GroupedSidebar`: wrap it and the page in `IndicatorSidebarProvider` and put `IndicatorSidebarTrigger` in the content for the drawer.
 - `CompactSidebar` is its own item, `sidebar-compact` (`@/components/custom/blocks/SidebarCompactBlock`). It is the `solid` skin of `GroupedSidebar`, which installs with it. Pass `CompactSidebarFooter` as `footer` and handle `onThemeChange` yourself.
 
 ## Props Reference

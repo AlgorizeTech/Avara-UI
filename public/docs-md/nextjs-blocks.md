@@ -46,7 +46,7 @@ built from Avara UI's own components, so installing one also installs its pieces
 
 - [Auth Forms](https://avaraui.com/docs-md/nextjs-auth-forms.md): Login and register forms for React, in a passwordless step-by-step flow, a minimal form, glass over a photo, or a split layout with drifting ribbons.
 - [Book Appointment](https://avaraui.com/docs-md/nextjs-book-appointment.md): A booking page that works like a real clinic's: a profile card for the practitioner, a short wizard for the visit and the patient's details, then a…
-- [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home in three looks, driven entirely by props.
+- [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home driven entirely by props.
 - [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): An e-commerce product page section in four layouts, with a synced image gallery.
 - [Profile Page](https://avaraui.com/docs-md/nextjs-profile-page.md): Two profile page layouts on one page: a cover banner with tabs, and a sticky identity column beside tabs.
 - [Support Dashboard](https://avaraui.com/docs-md/nextjs-support-dashboard.md): Helpdesk dashboards: a modern support desk with SLA timers and AI replies, and a classic ticket workspace with a table view, both in the same soft…

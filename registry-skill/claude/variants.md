@@ -86,7 +86,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `newsletter`: 4 variants. All live: https://avaraui.com/view/newsletter
 - `waitlist`: 3 variants. All live: https://avaraui.com/view/waitlist
 - `not-found`: 6 variants. All live: https://avaraui.com/view/not-found
-- `dashboard`: 3 variants. All live: https://avaraui.com/view/dashboard
+- `dashboard`: 1 variants. All live: https://avaraui.com/view/dashboard
 - `faq-section`: 3 variants. All live: https://avaraui.com/view/faq-section
 - `sidebar`: 3 variants. All live: https://avaraui.com/view/sidebar
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader

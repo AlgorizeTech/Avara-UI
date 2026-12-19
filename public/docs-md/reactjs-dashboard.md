@@ -6,274 +6,167 @@ url: https://avaraui.com/docs/nextjs/dashboard
 
 # Shadcn Dashboard
 
-An admin dashboard home in three looks, driven entirely by props.
+An admin dashboard home driven entirely by props.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/dashboard-logistics.json
+npx shadcn@latest add https://avaraui.com/r/dashboard-commerce.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/dashboard-logistics
+npx shadcn@latest add @avara-ui/dashboard-commerce
 ```
 
-## Dashboard: Logistics overview
+## Dashboard: Commerce
 
-Orders, package details, a route with its steps, a speed gauge, a map and a vehicle card. Create an order, open the deliveries or fold the sidebar.
+A top bar that folds into a menu, KPI tiles, a profit chart, a success gauge, orders and a sales breakdown.
 
-- Pass `data` with the greeting, KPI series, package, order steps, speed, map route and vehicle. Times are ISO date-times.
-- `labels` carries every string, including the create-order dialog.
+- Pass `data` with the KPIs, profit series, success rate, order rows and sales shares.
+- `labels` carries every string; narrow widths turn the navigation into a menu.
 
 ```tsx
 import {
-  LogisticsDashboard,
-  type LogisticsDashboardData,
-  type LogisticsLabels,
-} from "@/components/custom/blocks/LogisticsDashboardBlock";
+  CommerceDashboard,
+  type CommerceDashboardData,
+  type CommerceLabels,
+} from "@/components/custom/blocks/CommerceDashboardBlock";
 import {
-  CompactSidebar,
-  CompactSidebarFooter,
-  CompactSidebarProvider,
-  CompactSidebarTrigger,
-  type CompactSidebarGroup,
-} from "@/components/custom/blocks/SidebarCompactBlock";
-import {
-  BellIcon,
-  BoxIcon,
-  ChevronsRightIcon,
-  GiftIcon,
-  GlobeIcon,
-  HomeIcon,
-  MailIcon,
-  MessageCircleIcon,
-  RouteIcon,
-  SearchIcon,
-  SettingsIcon,
-  TruckIcon,
+  ChartLineIcon,
+  CoinsIcon,
+  RotateCcwIcon,
+  UsersIcon,
+  WalletIcon,
 } from "@/components/custom/ui/animated-icons";
 
 // SAMPLE DATA: replace with the response of your API. Nothing below is read by the component itself.
-const SIDEBAR_GROUPS: CompactSidebarGroup[] = [
-  {
-    id: "main",
-    items: [
-      { id: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
-      { id: "orders", label: "Orders", icon: <TruckIcon /> },
-      { id: "shipments", label: "Shipments", icon: <RouteIcon /> },
-      { id: "map", label: "Map Overview", icon: <GlobeIcon /> },
-      { id: "messages", label: "Messages", icon: <MailIcon />, badge: "2" },
-      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
-    ],
+const FACE =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg";
+
+const thumb = (fill: string) =>
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='#f1f1ef'/><rect x='18' y='14' width='28' height='36' rx='7' fill='${fill}'/><rect x='24' y='22' width='16' height='10' rx='3' fill='#fff' fill-opacity='.55'/></svg>`,
+  );
+
+const MONTHS = ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const REVENUE = [38000, 52000, 41000, 30000, 49000, 83000, 47000, 36000];
+const SALES = [61200, 75400, 68100, 52300, 73940, 91200, 70800, 59900];
+
+const DATA: CommerceDashboardData = {
+  brand: {
+    name: "Brand",
+    logo: <span className="inline-grid size-6 place-items-center rounded-md bg-foreground text-[11px] font-bold text-background">B</span>,
   },
-];
-
-const LABELS: LogisticsLabels = {
-  createOrder: "Create new order",
-  loading: "Loading",
-  viewMore: "View more",
-  receiver: "Receiver",
-  callReceiver: "Call",
-  departure: "Departure",
-  arrival: "Arrival",
-  completed: "Completed",
-  deliveries: "Deliveries",
-  emptyDeliveries: "No deliveries yet",
-  routeProgress: "Route progress",
-  speedRings: "Speed",
-  vehiclePrevious: "Previous vehicle",
-  vehicleNext: "Next vehicle",
-  zoomIn: "Zoom in",
-  zoomOut: "Zoom out",
-  fullscreen: "Full screen",
-  dialog: {
-    title: "Create new order",
-    description: "Add the receiver and the route. The order is queued for dispatch.",
-    receiver: "Receiver",
-    receiverPlaceholder: "Full name",
-    origin: "From",
-    destination: "To",
-    weight: "Weight (lbs)",
-    cancel: "Cancel",
-    action: "Create order",
-  },
-};
-
-// A neutral stand-in for the vehicle illustration. Pass your own image URL as `imageSrc`.
-const VEHICLE_IMAGE = `data:image/svg+xml;utf8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170"><ellipse cx="140" cy="150" rx="112" ry="9" fill="#000" opacity=".08"/><rect x="118" y="38" width="130" height="86" rx="16" fill="#d9d9de"/><rect x="118" y="38" width="130" height="14" rx="7" fill="#c4c4cb"/><path d="M14 124V82c0-26 22-46 52-46s52 20 52 46v42z" fill="#ececf0"/><path d="M30 80c0-18 16-32 36-32s36 14 36 32z" fill="#3a3a44"/><rect x="14" y="100" width="104" height="24" rx="8" fill="#c9c9d1"/><circle cx="58" cy="128" r="20" fill="#4a4a55"/><circle cx="58" cy="128" r="8" fill="#a3a3ad"/><circle cx="200" cy="128" r="20" fill="#4a4a55"/><circle cx="200" cy="128" r="8" fill="#a3a3ad"/></svg>`,
-)}`;
-
-const DATA: LogisticsDashboardData = {
-  greeting: { title: "Welcome back, Jordan!", subtitle: "You have 1 new delivered parcels." },
-  topActions: [
-    { id: "notifications", label: "Notifications", icon: <BellIcon /> },
-    { id: "search", label: "Search", icon: <SearchIcon /> },
-    { id: "chat", label: "Chat", icon: <MessageCircleIcon /> },
+  nav: [
+    { id: "dashboard", label: "Dashboard" },
+    { id: "sales", label: "Sales" },
+    { id: "customers", label: "Customers" },
+    { id: "reports", label: "Reports" },
+    { id: "orders", label: "Orders" },
   ],
+  user: { name: "Alex Morgan", role: "Admin", image: FACE },
+  greeting: "Welcome, Alex",
+  greetingEmoji: <span aria-hidden>👋</span>,
+  subtitle: "An overview of customer insights, sales performance, and revenue analytics.",
   stats: [
-    {
-      id: "orders",
-      label: "This month order",
-      icon: <GiftIcon />,
-      value: 132,
-      change: 25,
-      series: {
-        type: "bars",
-        values: [8, 24, 18, 30, 40],
-        labels: ["Jun", "Jul", "Aug", "Sep", "Oct"],
-        ariaLabel: "Orders per month",
-      },
-    },
-    {
-      id: "weight",
-      label: "Average weight",
-      icon: <BoxIcon />,
-      value: 32,
-      unit: "lbs",
-      change: -12,
-      series: {
-        type: "range",
-        values: [[10, 24], [8, 28], [6, 20], [14, 30], [18, 36], [16, 40]],
-        labels: ["04", "05", "06", "07", "08", "09"],
-        ariaLabel: "Weight range per day",
-      },
-    },
-    {
-      id: "distance",
-      label: "Average distance",
-      icon: <ChevronsRightIcon />,
-      value: 872,
-      unit: "mi",
-      series: {
-        type: "dots",
-        values: [3, 6, 4, 8, 5, 10],
-        labels: ["04", "05", "06", "07", "08", "09"],
-        ariaLabel: "Distance per day",
-      },
-    },
+    { id: "sales", label: "Total Sales", value: 12485, kind: "number", icon: <ChartLineIcon />, delta: 3.1, deltaCaption: "vs Last Week" },
+    { id: "revenue", label: "Total Revenue", value: 68837, kind: "money", icon: <CoinsIcon />, delta: 2.4, deltaCaption: "vs Last Week" },
+    { id: "customers", label: "Active Customers", value: 4263, kind: "number", icon: <UsersIcon />, delta: 1.8, deltaCaption: "New Customers" },
+    { id: "refunds", label: "Refund Requests", value: 187, kind: "number", icon: <RotateCcwIcon />, delta: -0.6, deltaCaption: "vs Last Week" },
   ],
-  package: {
-    title: "Package Details",
-    subtitle: ["Electronics", "In progress"],
-    measures: [
-      { id: "weight", label: "Weight", value: 28, unit: "lbs" },
-      { id: "width", label: "Width", value: 10.2, unit: "in" },
-      { id: "length", label: "Length", value: 8.5, unit: "in" },
-    ],
-    receiver: {
-      name: "Marco Reyes",
-      phone: "+1 800 456 2456",
-      image:
-        "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
-    },
+  profit: {
+    title: "Total Profit Overview",
+    total: 98643.24,
+    delta: 8.4,
+    legend: { sales: "Total Sales", revenue: "Total Revenue" },
+    activeIndex: 4,
+    series: MONTHS.map((label, i) => ({ label, fullLabel: `${label} 2026`, value: REVENUE[i], sales: SALES[i] })),
   },
-  order: {
-    title: "Order Info",
-    id: "LGX4523",
-    origin: { code: "NYC", at: "2026-06-08T14:33:00" },
-    destination: { code: "PHI", at: "2026-06-08T16:13:00" },
-    icon: <TruckIcon animated={false} strokeWidth={1.4} />,
-    progress: 0.6,
-    progressLabel: "1 : 40",
-    steps: [
-      { id: "receipt", label: "Receipt", at: "2026-06-08T10:07:00" },
-      { id: "preparation", label: "Preparation", at: "2026-06-08T13:18:00" },
-      { id: "dispatch", label: "Dispatch", at: "2026-06-08T14:33:00" },
-      { id: "receiving", label: "Receiving", at: "2026-06-08T16:13:00" },
-    ],
-    activeStep: 2,
-    deliveries: [
-      { id: "d1", label: "Parcel 1 of 3", detail: "Newark, NJ", at: "2026-06-08T15:05:00" },
-      { id: "d2", label: "Parcel 2 of 3", detail: "Trenton, NJ", at: "2026-06-08T15:40:00" },
-      { id: "d3", label: "Parcel 3 of 3", detail: "Philadelphia, PA", at: "2026-06-08T16:13:00" },
+  success: {
+    title: "Success Rate",
+    value: 72.5,
+    caption: "Sales Growth",
+    stats: [
+      { id: "number", label: "Sales Number", value: 2543, kind: "number", icon: <ChartLineIcon />, delta: 4.2, deltaCaption: "" },
+      { id: "revenue", label: "Total Revenue", value: 31400, kind: "money", icon: <WalletIcon />, delta: 5.1, deltaCaption: "" },
     ],
   },
-  speed: {
-    title: "Speed Statistic",
-    value: 65,
-    average: 58,
-    max: 120,
-    unit: "miles / hour",
-    currentLabel: "Current Speed",
-    averageLabel: "Average Speed",
+  orders: {
+    title: "Recent Orders",
+    subtitle: "Keep track of all orders here",
+    columns: { number: "Order ID", product: "Product Name", customer: "Customer", date: "Date", payment: "Payment", amount: "Amount", status: "Status", action: "Action" },
+    categories: [
+      { value: "wearables", label: "Wearables" },
+      { value: "home", label: "Home Office" },
+      { value: "audio", label: "Audio" },
+    ],
+    statuses: [
+      { value: "completed", label: "Completed" },
+      { value: "pending", label: "Pending" },
+      { value: "cancelled", label: "Cancelled" },
+    ],
+    rows: [
+      { id: "o1", number: "#10248", product: { name: "Smartwatch Pro X", imageSrc: thumb("#e11d48"), extra: "+3 other products" }, customer: "Shakil Ahmed", date: "2026-01-21", payment: "Mastercard", amount: 299, category: "wearables", status: "completed", statusLabel: "Completed" },
+      { id: "o2", number: "#10246", product: { name: "Office Chair Deluxe", imageSrc: thumb("#3f3f46") }, customer: "Arafat Hossain", date: "2026-01-21", payment: "Visa", amount: 450, category: "home", status: "pending", statusLabel: "Pending" },
+      { id: "o3", number: "#10247", product: { name: "Laptop Stand Ergonomic", imageSrc: thumb("#a1a1aa") }, customer: "Nusrat Jahan", date: "2026-01-22", payment: "PayPal", amount: 89.5, category: "home", status: "completed", statusLabel: "Completed" },
+      { id: "o4", number: "#10245", product: { name: "Wireless Earbuds Max", imageSrc: thumb("#27272a"), extra: "+2 other products" }, customer: "Tania Akter", date: "2026-01-22", payment: "Mastercard", amount: 120, category: "audio", status: "cancelled", statusLabel: "Cancelled" },
+    ],
   },
-  map: {
-    title: "Map Overview",
-    center: [-74.596, 40.359],
-    zoom: 6.67,
-    markers: [
-      { id: "nyc", label: "NYC", lngLat: [-74.006, 40.7128], kind: "origin" },
-      { id: "phi", label: "PHI", lngLat: [-75.166, 39.9443], kind: "destination" },
+  sales: {
+    title: "Sales Overview",
+    segments: [
+      { id: "organic", label: "Organic", value: 40.78 },
+      { id: "referral", label: "Referral", value: 28.24 },
+      { id: "direct", label: "Direct", value: 21.16 },
     ],
-    done: [
-      [-74.4755, 40.3559], [-74.4134, 40.4191], [-74.3167, 40.5346], [-74.1648, 40.6552], [-74.0612, 40.7023], [-74.006, 40.7128],
+    columns: { product: "Product Name", percent: "Percent", earnings: "Earnings" },
+    products: [
+      { id: "p1", name: "EcoBottle Smart Flask", imageSrc: thumb("#2563eb"), percent: 40, earnings: 27000 },
+      { id: "p2", name: "ZERO Wireless Earbuds", imageSrc: thumb("#18181b"), percent: 35, earnings: 23600 },
+      { id: "p3", name: "ErgoFlex Standing Desk", imageSrc: thumb("#0ea5e9"), percent: 25, earnings: 16800 },
     ],
-    remaining: [
-      [-75.166, 39.9443], [-74.9934, 40.0342], [-74.8898, 40.1187], [-74.8208, 40.1187], [-74.7448, 40.0818], [-74.5998, 40.1715], [-74.517, 40.2454], [-74.4755, 40.3559],
-    ],
-    distance: { travelled: 44.7, total: 93.9, unit: "mi" },
-  },
-  vehicle: {
-    title: "Wheeled Robot Trailer",
-    model: "WRT-67 Max",
-    specs: [
-      { id: "payload", label: "Payload", value: "568 lbs" },
-      { id: "volume", label: "Load Volume", value: "70 243 in³" },
-      { id: "length", label: "Load Length", value: "24 in" },
-      { id: "width", label: "Load Width", value: "12 in" },
-    ],
-    imageSrc: VEHICLE_IMAGE,
-    imageAlt: "Wheeled robot trailer",
   },
 };
 
-export default function DashboardLogisticsDemo() {
+const LABELS: CommerceLabels = {
+  navigation: "Main navigation",
+  openMenu: "Open menu",
+  notifications: "Notifications",
+  profile: "Your profile",
+  exportReport: "Export Report",
+  details: "Details",
+  search: "Search",
+  filter: "Filter",
+  allCategories: "All Category",
+  allStatuses: "All status",
+  filterCategory: "Filter by category",
+  selectAll: "Select all orders",
+  selectRow: "Select order",
+  emptyOrders: "No orders match.",
+  profitChart: "Revenue by month",
+  gauge: "Success rate",
+  cardMenu: [
+    { id: "export", label: "Export" },
+    { id: "refresh", label: "Refresh" },
+  ],
+  rowMenu: [
+    { id: "view", label: "View order" },
+    { id: "refund", label: "Refund" },
+  ],
+  openMenuFor: "Open menu for",
+};
+
+export default function DashboardCommerceDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
-        <CompactSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
-          <CompactSidebar
-            groups={SIDEBAR_GROUPS}
-            defaultActiveId="orders"
-            labels={{
-              navigation: "Main navigation",
-              collapse: "Collapse sidebar",
-              expand: "Expand sidebar",
-              openMenu: "Open menu",
-              menuTitle: "Menu",
-            }}
-            brand={{
-              name: "Cargoly",
-              logo: <span aria-hidden className="size-[18px] rounded-full border-[5px] border-primary" />,
-            }}
-            footer={({ collapsed }) => (
-              <CompactSidebarFooter
-                collapsed={collapsed}
-                user={{
-                  name: "Jordan Lee",
-                  caption: "Austin, TX",
-                  image:
-                    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
-                  online: true,
-                }}
-                labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
-                onThemeChange={(theme) => document.documentElement.classList.toggle("dark", theme === "dark")}
-              />
-            )}
-          />
-          <LogisticsDashboard
-            data={DATA}
-            labels={LABELS}
-            locale="en-US"
-            leading={<CompactSidebarTrigger label="Open menu" />}
-          />
-        </CompactSidebarProvider>
+      <div className="mx-auto w-full max-w-[930px]">
+        <CommerceDashboard data={DATA} labels={LABELS} locale="en-US" currency="USD" unreadNotifications />
       </div>
     </div>
   );
@@ -282,9 +175,9 @@ export default function DashboardLogisticsDemo() {
 
 ## About Shadcn Dashboard
 
-**What it is.** An admin home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, an activity feed, traffic sources, visitors by country and top authors. Every number arrives through props, so you point it at your API. Three looks read the same props: `classic`, `glass` and `liquid-glass`.
+**What it is.** An admin home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, an activity feed, traffic sources, visitors by country and top authors. Every number arrives through props, so you point it at your API.
 
-**How it is built.** Plain React and CSS with theme tokens, built from the library's Toggle Group, Chart, Popover and Liquid Glass pieces, which install with it. The accent is mixed from `--primary`, so a theme preset repaints the section. The glass look uses a sheen and colour blobs rather than `backdrop-filter`, and its panes go solid under reduced transparency. The greeting and relative times read the visitor's clock after mount; pass `now` to pin them.
+**How it is built.** Plain React and CSS with theme tokens, built from the library's Toggle Group, Chart and Popover pieces, which install with it. The accent is mixed from `--primary`, so a theme preset repaints the section. The greeting and relative times read the visitor's clock after mount; pass `now` to pin them.
 
 **When to use it.** Use it as the landing view of an admin app or SaaS back office. Give it the content column of your app shell. Its grid stacks on phones, pairs up on tablets and settles into the full layout from 1280px.
 
@@ -302,27 +195,28 @@ export default function DashboardLogisticsDemo() {
 
 **Agent notes**
 
-- Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item; pick the look with `variant` (`"classic" | "glass" | "liquid-glass"`) and ask the user which one first.
+- Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item.
 - `LogisticsDashboard` is its own item, `dashboard-logistics` (`@/components/custom/blocks/LogisticsDashboardBlock`). It takes `data` and `labels`, both required. The route map loads MapLibre in the browser and needs network access to its tiles. The vehicle picture is the `imageSrc` you pass.
+- `BankingDashboard` is its own item, `dashboard-banking` (`@/components/custom/blocks/BankingDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-floating-rail` and pass the drawer trigger as `leading`.
+- `SalesDashboard` is its own item, `dashboard-sales` (`@/components/custom/blocks/SalesDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
+- `InvoiceDashboard` is its own item, `dashboard-invoice` (`@/components/custom/blocks/InvoiceDashboardBlock`). It takes `data`, `labels` and `icons`, all required, and has its own top navigation, so it needs no sidebar.
+- `WalletDashboard` is its own item, `dashboard-wallet` (`@/components/custom/blocks/WalletDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-pill-rail` and pass the drawer trigger as `leading`.
+- `CommerceDashboard` is its own item, `dashboard-commerce` (`@/components/custom/blocks/CommerceDashboardBlock`). It takes `data` and `labels`, both required, and has its own top navigation, so it needs no sidebar.
 - `FinanceDashboard` is its own item, `dashboard-finance` (`@/components/custom/blocks/FinanceDashboardBlock`). Ask which dashboard the user wants and install only that item. It takes `data` and `labels`, both required, and holds no sample data.
 - Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
 - `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 1 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/dashboard
+All 1 options as live previews: https://avaraui.com/view/dashboard
 
-**When to use it.** An admin analytics dashboard: period switch, metric tabs, a chart, an activity feed and breakdown panels. Three looks of the same dashboard.
+**When to use it.** An admin analytics dashboard: period switch, metric tabs, a chart, an activity feed and breakdown panels.
 
 **When to use something else:**
 
 - [Support dashboard](https://avaraui.com/docs/reactjs/support-dashboard): for a helpdesk with tickets rather than analytics.
 
-**Gotchas:**
-
-- All three are looks of the one `dashboard` item: install it once and set `variant` from the index (the classic look needs none). All three read the same `metrics`, `activity`, `sources`, `countries` and `authors` data.
-
-### The 3 variants
+### The 1 variants
 
 1. **Classic admin overview** (`classic`): Period switch, metric tabs, a chart that flips between columns and a trend line, and a filterable activity feed.
    - Live: https://avaraui.com/view/dashboard/classic
@@ -331,41 +225,23 @@ All 3 options as live previews: https://avaraui.com/view/dashboard
    - Traits: period switch, metric tabs, column and trend chart, activity filter, gauge and barcode panels
    - Install: `npx shadcn@latest add @avara-ui/dashboard`
    - Docs: https://avaraui.com/docs/nextjs/dashboard#admin-overview
-2. **Glass dashboard** (`glass`): Milky glass panes on a soft canvas; the same data re-presented with a payments table and shortcut tiles.
-   - Live: https://avaraui.com/view/dashboard/glass
-   - Best for: a softer dashboard that sits over a gradient or image
-   - Avoid if: you want flat, dense panels
-   - Traits: milky glass panes, capsule columns, half ring, optional payments table and shortcut tiles
-   - Install: `npx shadcn@latest add @avara-ui/dashboard`
-   - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/dashboard#glass
-3. **Liquid glass dashboard** (`liquid-glass`): Fluid refractive glass from SVG displacement filters, with specular highlights and an ambient backdrop.
-   - Live: https://avaraui.com/view/dashboard/liquid-glass
-   - Best for: a showpiece dashboard where the glass effect is part of the brand
-   - Avoid if: you want a plain, dense working screen
-   - Traits: liquid glass, SVG displacement filters, specular highlights, ambient backdrop
-   - Install: `npx shadcn@latest add @avara-ui/dashboard`
-   - Set these props: `{"variant":"liquid-glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/dashboard#liquid-glass
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"classic" \| "glass" \| "liquid-glass"` | `"classic"` | The look. All variants read the same props. `liquid-glass` wraps the dashboard in fluid SVG displacement filters, specular highlights, and refractive glass backdrops using `LiquidGlassWrapper`, `LiquidGlassBackground`, and `LiquidGlassSvgFilter`. |
 | `userName` | `string` | — | The greeting uses the first name: “Good afternoon, Ayesha”. |
 | `summary` | `ReactNode` | built from today | The line under the greeting. By default it reads the last `day` point of each metric: “So far today: 24 new users…”. |
-| `totals` | `DashboardTotal[]` | `[]` | All-time counts beside the greeting — `{ label, value, icon?, metric?, href? }`. The period switch never changes them. In glass, `metric` (a metric id) adds what the current period brought and `href` adds an open button. |
+| `totals` | `DashboardTotal[]` | `[]` | All-time counts beside the greeting — `{ label, value, icon? }`. The period switch never changes them. |
 | `metrics` | `DashboardMetric[]` | `[]` | The overview tabs. See the shape below. |
-| `activity` | `DashboardActivity[]` | `[]` | The feed, newest shown first, six per filter — `{ id, type: "user" \| "post" \| "payment" \| "message", title, subtitle?, status?, date, href?, person?, avatar? }`. Glass groups it by type into four steps, three rows each, with an avatar when `person` is set. |
+| `activity` | `DashboardActivity[]` | `[]` | The feed, newest shown first, six per filter — `{ id, type: "user" \| "post" \| "payment" \| "message", title, subtitle?, status?, date, href? }`.`person` is set. |
 | `sources` | `Partial<Record<DashboardPeriod, DashboardShare[]>>` | — | Visits by source — `{ id, label, value }`. The top three get their own colour; the rest fold into “Other”. |
 | `signUps` | `Partial<Record<DashboardPeriod, number>>` | — | Sign-ups per period, for the visit-to-sign-up rate under the sources. Omit it to hide the rate. |
 | `countries` | `Partial<Record<DashboardPeriod, DashboardShare[]>>` | — | Visits by country; add `code` (e.g. `"US"`) for the small badge. |
-| `authors` | `Partial<Record<DashboardPeriod, DashboardAuthor[]>>` | — | Posts per author — `{ name, posts, avatar? }`. The top five are ranked against the leader; glass shows the top eight in the activity pane's notch. |
-| `payments` | `DashboardPayment[]` | — | Glass only: the recent payments table, newest six — `{ id, amount, currency, method, status?, person?, avatar?, date }`. Leave it out to hide the pane. |
+| `authors` | `Partial<Record<DashboardPeriod, DashboardAuthor[]>>` | — | Posts per author — `{ name, posts }`. The top five are ranked against the leader. |
 | `defaultPeriod` | `"day" \| "week" \| "month"` | `"month"` | The period selected on first render. |
 | `onExport` | `(period: DashboardPeriod) => void` | CSV download | Replaces the built-in CSV of the overview series for the selected period. |
-| `links` | `{ activity?, traffic?, countries?, authors?, payments? }` | `{}` | Where each panel's round open button goes. A panel without a link shows none. |
+| `links` | `{ activity?, traffic?, countries?, authors? }` | `{}` | Where each panel's round open button goes. A panel without a link shows none. |
 | `linkComponent` | `ElementType` | `"a"` | Renders the panel links and activity titles — pass `next/link` in a Next.js app. |
 | `now` | `Date` | the visitor's clock | Pins “now” for the greeting, the date and the activity times. |
 
@@ -416,10 +292,6 @@ The Logistics overview item. Import `{ LogisticsDashboard }` from `@/components/
 - `LogisticsDashboard` pairs with the Compact sidebar on the [Sidebar Section](https://avaraui.com/docs/reactjs/sidebar) page.
 - Use [Support Dashboard](https://avaraui.com/docs/reactjs/support-dashboard) for the helpdesk side of the same app.
 - The trend line is the [Chart](https://avaraui.com/docs/reactjs/chart) and the period switches are [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group).
-
-## Which dashboard look should I use?
-
-Use `classic` for solid panels on a light canvas, `glass` for milky panes over soft colour blobs, and `liquid-glass` for refractive glass. All three take the same props.
 
 ## How do I feed it my own numbers?
 

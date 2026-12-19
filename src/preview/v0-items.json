@@ -404,15 +404,28 @@
     "glow-trail": "Cursor Animation — Glow Trail"
   },
   "dashboard": {
-    "admin-overview": "Dashboard — Admin overview",
-    "glass": "Dashboard — Glass",
-    "liquid-glass": "Dashboard — Liquid Glass"
+    "admin-overview": "Dashboard — Admin overview"
   },
   "dashboard-finance": {
     "finance-overview": "Dashboard Finance — Finance overview"
   },
   "dashboard-logistics": {
     "dashboard-logistics-overview": "Dashboard Logistics — Dashboard: Logistics overview"
+  },
+  "dashboard-banking": {
+    "dashboard-banking-overview": "Dashboard Banking — Dashboard: Banking overview"
+  },
+  "dashboard-wallet": {
+    "dashboard-wallet": "Dashboard Wallet — Dashboard: Wallet"
+  },
+  "dashboard-sales": {
+    "dashboard-sales-analytics": "Dashboard Sales — Dashboard: Sales analytics"
+  },
+  "dashboard-invoice": {
+    "dashboard-invoices": "Dashboard Invoice — Dashboard: Invoices"
+  },
+  "dashboard-commerce": {
+    "dashboard-commerce": "Dashboard Commerce — Dashboard: Commerce"
   },
   "data-flow": {
     "sources-core-outputs": "Data Flow — Sources, core, outputs"
@@ -1085,6 +1098,15 @@
   },
   "sidebar-compact": {
     "compact": "Sidebar Compact — Compact"
+  },
+  "sidebar-floating-rail": {
+    "floating-rail": "Sidebar Floating Rail — Floating rail"
+  },
+  "sidebar-pill-rail": {
+    "pill-rail": "Sidebar Pill Rail — Pill rail"
+  },
+  "sidebar-indicator": {
+    "indicator": "Sidebar Indicator — Indicator"
   },
   "skeleton": {
     "feed-post": "Skeleton — Feed post",

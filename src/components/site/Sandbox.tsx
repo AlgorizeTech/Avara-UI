@@ -236,6 +236,7 @@ export function Sandbox({
   options = {},
   minHeight = 550,
   maxHeight = 820,
+  desktopWidth = DESKTOP_MIN_PREVIEW_WIDTH,
   motionSwitch = false,
   v0Item,
   minimalBar = false,
@@ -270,6 +271,8 @@ export function Sandbox({
   options?: SandboxOptions;
   minHeight?: number;
   maxHeight?: number;
+  /** Viewport width a desktop visitor lands on when the docs column is narrower. Defaults to 1080. */
+  desktopWidth?: number;
   /**
    * Draws the GSAP / Motion switch in the bar, for a component that
    * ships both builds. The caller swaps `name` and the code tabs; the switch
@@ -365,7 +368,7 @@ export function Sandbox({
   // when the docs column is narrower than one; every other screen keeps the
   // hard 350px floor and its own column width.
   const fluidFloor = isDesktopScreen
-    ? DESKTOP_MIN_PREVIEW_WIDTH
+    ? desktopWidth
     : MIN_PREVIEW_WIDTH;
 
   const viewportWidth =
@@ -1133,6 +1136,7 @@ export function ExampleShowcase({
   options,
   minHeight = 550,
   maxHeight = 1400,
+  desktopWidth,
   align,
   className,
   colorControl = true,
@@ -1169,6 +1173,8 @@ export function ExampleShowcase({
   /** Defaults for all examples (per-example wins). */
   minHeight?: number;
   maxHeight?: number;
+  /** Viewport width a desktop visitor lands on when the docs column is narrower. Defaults to 1080. */
+  desktopWidth?: number;
   align?: SandboxAlign;
   className?: string;
   /**
@@ -1378,6 +1384,7 @@ export function ExampleShowcase({
               options={example.options ?? options}
               minHeight={example.minHeight ?? minHeight}
               maxHeight={example.maxHeight ?? maxHeight}
+              desktopWidth={desktopWidth}
               align={example.align ?? align}
               headingLevel={headingLevel}
               installation={installation}
@@ -1454,6 +1461,7 @@ function ExampleCard({
   options,
   minHeight,
   maxHeight,
+  desktopWidth,
   align,
   headingLevel,
   installation,
@@ -1473,6 +1481,7 @@ function ExampleCard({
   options?: SandboxOptions;
   minHeight: number;
   maxHeight: number;
+  desktopWidth?: number;
 }) {
   // `code` feeds the Code tab below, hidden for now — rename back to `code` with it.
   const { title, props, usage, code: _code, ground } = example;
@@ -1567,6 +1576,7 @@ function ExampleCard({
             options={options}
             minHeight={minHeight}
             maxHeight={maxHeight}
+            desktopWidth={desktopWidth}
             motionSwitch={motionSwitch}
             v0Item={v0Item}
             minimalBar={previewFirst}

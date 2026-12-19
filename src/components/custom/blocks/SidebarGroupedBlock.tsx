@@ -63,8 +63,10 @@ export interface GroupedSidebarPromo {
   title: ReactNode;
   description?: ReactNode;
   actionLabel: string;
-  /** Icon in the action button and in the icon rail. */
+  /** Icon in the action button and in the icon rail. In `indicator` it sits in the round chip. */
   icon?: ReactNode;
+  /** `indicator` only: the arrow after the action label. */
+  actionIcon?: ReactNode;
   href?: string;
   onAction?: () => void;
 }
@@ -83,9 +85,11 @@ export interface GroupedSidebarLabels {
 /**
  * The skin of the same structure. `tint`: a tinted active row with primary text
  * (159 px). `solid`: a filled primary active row with a chevron, dark labels and a
- * footer pinned to the bottom (139 px).
+ * footer pinned to the bottom (139 px). `indicator`: a square tinted row with a
+ * primary bar on the left edge, sentence-case group labels with a divider and a
+ * gradient promo card (165 px).
  */
-export type GroupedSidebarVariant = "tint" | "solid";
+export type GroupedSidebarVariant = "tint" | "solid" | "indicator";
 
 export interface GroupedSidebarProps {
   variant?: GroupedSidebarVariant;
@@ -121,6 +125,7 @@ const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 const METRICS = {
   compact: { row: "h-[26px] text-[11px]", icon: "[&_svg]:size-[14px]", gap: "gap-[5px]", pad: "pl-[10px]", label: "ml-[11px]" },
   compactSolid: { row: "h-[29px] text-[10px]", icon: "[&_svg]:size-[12px]", gap: "gap-[4.6px]", pad: "pl-[10px]", label: "ml-[7px]" },
+  compactIndicator: { row: "h-[26px] text-[9.5px]", icon: "[&_svg]:size-[11px]", gap: "gap-[4px]", pad: "pl-[10px]", label: "ml-[8px]" },
   comfortable: { row: "h-10 text-sm", icon: "[&_svg]:size-[18px]", gap: "gap-1", pad: "pl-3", label: "ml-[11px]" },
 } as const;
 
@@ -142,6 +147,9 @@ const SKINS = {
     brandLabelGap: "ml-[11px]",
     metrics: "compact" as Metrics,
     footer: "mt-3",
+    radius: "rounded-full",
+    indicator: false,
+    groupLabel: "uppercase",
   },
   solid: {
     aside: { expanded: "w-[139px]", rail: "w-[57px]" },
@@ -157,6 +165,27 @@ const SKINS = {
     brandLabelGap: "ml-[6px]",
     metrics: "compactSolid" as Metrics,
     footer: "mt-auto pt-3",
+    radius: "rounded-full",
+    indicator: false,
+    groupLabel: "uppercase",
+  },
+  indicator: {
+    aside: { expanded: "w-[165px]", rail: "w-[66px]" },
+    inner: "pb-[14px] pl-[18px] pr-[14px] pt-[18px]",
+    brandRow: { expanded: "h-[22px]", rail: "h-[58px]" },
+    brandGap: "mb-[22px]",
+    toggle: { expanded: "left-[116px] top-[3px]", rail: "left-[8px] top-[34px]" },
+    activeText: "text-foreground",
+    activePill: "bg-transparent",
+    inactiveText: "text-muted-foreground hover:text-foreground",
+    badge: "bg-[#F7F7F6] text-foreground dark:bg-background/50 h-[18px] min-w-[18px] px-1 text-[8.5px]",
+    brandName: "text-[14px]",
+    brandLabelGap: "ml-[7px]",
+    metrics: "compactIndicator" as Metrics,
+    footer: "mt-3",
+    radius: "rounded-md",
+    indicator: true,
+    groupLabel: "normal-case pl-[10px]",
   },
 } as const;
 
@@ -311,7 +340,8 @@ function NavBody({
 
   const rowClass = (active: boolean) =>
     cn(
-      "relative z-10 flex w-full cursor-pointer items-center rounded-full pr-2.5 text-left font-medium transition-colors duration-300",
+      "relative z-10 flex w-full cursor-pointer items-center pr-2.5 text-left font-medium transition-colors duration-300",
+      skin.radius,
       m.row,
       m.pad,
       m.icon,
@@ -411,20 +441,25 @@ function NavBody({
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute z-0 rounded-full transition-[top,left,width,height,opacity] duration-700 motion-reduce:transition-none",
+            "pointer-events-none absolute z-0 transition-[top,left,width,height,opacity] duration-700 motion-reduce:transition-none",
+            skin.radius,
             SETTLE,
             skin.activePill,
             pill ? "opacity-100" : "opacity-0",
           )}
           style={{ top: pill?.top ?? 0, left: pill?.left ?? 0, width: pill?.width ?? 0, height: pill?.height ?? 0 }}
-        />
+        >
+          {skin.indicator ? <span className="absolute inset-y-[2px] -left-[5px] w-[3px] rounded-full bg-primary" /> : null}
+        </span>
         {groups.map((group, gi) => (
-          <div key={group.id ?? group.label ?? gi} className={cn(gi > 0 && (metrics === "compact" ? "mt-5" : "mt-5"))}>
+          <div key={group.id ?? group.label ?? gi} className={cn(gi > 0 && "mt-[18px]")}>
+            {gi > 0 && skin.indicator ? <div aria-hidden className="mb-4 h-px bg-muted" /> : null}
             {group.label ? (
-              <div className={cn("relative mb-[5px] h-3", metrics === "compact" ? "pl-0" : "pl-1")}>
+              <div className={cn("relative h-3", skin.indicator ? "mb-[10px]" : "mb-[5px]", metrics === "compact" ? "pl-0" : "pl-1")}>
                 <p
                   className={cn(
-                    "absolute inset-0 truncate text-[10px] font-normal uppercase leading-3 tracking-[0.02em] text-muted-foreground transition-[opacity,filter] duration-300",
+                    "absolute inset-0 truncate text-[10px] font-normal leading-3 tracking-[0.02em] text-muted-foreground transition-[opacity,filter] duration-300",
+                    skin.groupLabel,
                     collapsed ? "opacity-0 blur-[3px]" : "opacity-100 delay-150",
                   )}
                 >
@@ -486,7 +521,7 @@ function NavBody({
 // ==========================================
 // PROMO
 // ==========================================
-function Promo({ promo, collapsed, metrics }: { promo: GroupedSidebarPromo; collapsed: boolean; metrics: Metrics }) {
+function Promo({ promo, collapsed, metrics, variant }: { promo: GroupedSidebarPromo; collapsed: boolean; metrics: Metrics; variant: GroupedSidebarVariant }) {
   const compact = metrics !== "comfortable";
   const Action = promo.href ? "a" : "button";
   const actionProps = promo.href ? { href: promo.href } : { type: "button" as const };
@@ -502,6 +537,29 @@ function Promo({ promo, collapsed, metrics }: { promo: GroupedSidebarPromo; coll
         {...(collapsed ? { inert: true } : {})}
       >
         <div className="min-h-0 overflow-hidden">
+          {variant === "indicator" ? (
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary/15 via-card to-primary/5 p-[11px]">
+              <div className="flex items-start justify-between gap-1">
+                <p className={cn("max-w-[5.5rem] font-medium", compact ? "text-[13px] leading-[17px]" : "text-base")}>{promo.title}</p>
+                <span aria-hidden className="inline-grid size-[38px] shrink-0 place-items-center rounded-full bg-foreground text-background [&_svg]:size-4">
+                  {promo.icon}
+                </span>
+              </div>
+              <Action
+                {...actionProps}
+                onClick={promo.onAction}
+                className={cn(
+                  "mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-card font-medium text-foreground transition-[transform,background-color] duration-500 hover:bg-card/90 active:scale-[0.98]",
+                  SETTLE,
+                  FOCUS,
+                  compact ? "h-[27px] text-[9.5px] [&_svg]:size-3" : "h-10 text-sm [&_svg]:size-4",
+                )}
+              >
+                {promo.actionLabel}
+                {promo.actionIcon}
+              </Action>
+            </div>
+          ) : (
           <div className="relative overflow-hidden rounded-[10px] bg-primary px-[13px] pb-3 pt-[14px] text-center text-primary-foreground">
             <span aria-hidden className="pointer-events-none absolute -bottom-5 -left-3 h-8 w-24 rounded-full bg-primary-foreground/20" />
             <p className={cn("relative font-semibold", compact ? "text-[12.5px] leading-4" : "text-sm")}>{promo.title}</p>
@@ -524,6 +582,7 @@ function Promo({ promo, collapsed, metrics }: { promo: GroupedSidebarPromo; coll
               {promo.actionLabel}
             </Action>
           </div>
+          )}
         </div>
       </div>
       <div
@@ -668,7 +727,7 @@ export function GroupedSidebar({
             labelsNavigation={labels.navigation}
           />
 
-          {promo ? <Promo promo={promo} collapsed={collapsed} metrics={skin.metrics} /> : null}
+          {promo ? <Promo promo={promo} collapsed={collapsed} metrics={skin.metrics} variant={variant} /> : null}
           {footer ? <div className={skin.footer}>{footerNode(collapsed)}</div> : null}
         </div>
       </aside>
@@ -689,7 +748,7 @@ export function GroupedSidebar({
               linkComponent={linkComponent}
               labelsNavigation={labels.navigation}
             />
-            {promo ? <Promo promo={promo} collapsed={false} metrics="comfortable" /> : null}
+            {promo ? <Promo promo={promo} collapsed={false} metrics="comfortable" variant={variant} /> : null}
             {footer ? <div className="mt-3">{footerNode(false)}</div> : null}
           </div>
         </SheetContent>

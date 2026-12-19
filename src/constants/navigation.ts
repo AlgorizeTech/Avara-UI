@@ -592,7 +592,7 @@ const rawNavigation: NavigationItem[] = [
         keywords: [
           "dashboard", "admin", "overview", "analytics", "metrics", "kpi",
           "chart", "activity", "feed", "traffic", "sources", "countries",
-          "authors", "stats", "greeting", "home", "finance", "wallet", "balance", "savings", "transactions", "logistics", "orders", "shipments", "delivery", "route", "map", "tracking", "speed",
+          "authors", "stats", "greeting", "home", "finance", "wallet", "balance", "savings", "transactions", "logistics", "orders", "shipments", "delivery", "route", "map", "tracking", "speed", "sales", "analytics", "revenue", "heatmap", "gauge", "banking", "bank", "cards", "credit card", "income", "spending limit", "activities", "invoice", "invoices", "billing", "clients", "reminders", "templates", "commerce", "ecommerce", "orders", "profit", "success rate", "barcode", "wallet dashboard", "payment history", "engagement", "pill rail",
         ],
       },
       {
@@ -765,7 +765,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Sidebar Section",
         slug: "sidebar",
-        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher", "grouped", "drawer", "collapsible", "upgrade card", "compact", "user card", "theme switch", "light dark"],
+        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher", "grouped", "drawer", "collapsible", "upgrade card", "compact", "user card", "theme switch", "light dark", "indicator", "active bar", "promo card", "floating", "pill", "pills", "floating rail", "pill rail"],
         badge: "Updated",
         updatedOn: "2026-12-17",
       },

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-indicator",
+  "title": "Sidebar Indicator",
+  "author": "AlgorizeTech",
+  "description": "A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/sidebar-grouped.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/SidebarIndicatorBlock.tsx",
+      "content": "\"use client\";\n\nimport {\n  GroupedSidebar,\n  GroupedSidebarProvider,\n  GroupedSidebarTrigger,\n  type GroupedSidebarBrand,\n  type GroupedSidebarChild,\n  type GroupedSidebarGroup,\n  type GroupedSidebarItem,\n  type GroupedSidebarLabels,\n  type GroupedSidebarProps,\n  type GroupedSidebarPromo,\n} from \"./SidebarGroupedBlock\";\n\n// ==========================================\n// TYPES\n// ==========================================\nexport type IndicatorSidebarItem = GroupedSidebarItem;\nexport type IndicatorSidebarChild = GroupedSidebarChild;\nexport type IndicatorSidebarGroup = GroupedSidebarGroup;\nexport type IndicatorSidebarBrand = GroupedSidebarBrand;\nexport type IndicatorSidebarLabels = GroupedSidebarLabels;\n/** `icon` fills the round chip, `actionIcon` follows the action label. */\nexport type IndicatorSidebarPromo = GroupedSidebarPromo;\nexport type IndicatorSidebarProps = Omit<GroupedSidebarProps, \"variant\">;\n\n// ==========================================\n// SHELL PARTS: the provider and the drawer trigger are the grouped sidebar's\n// ==========================================\n/** The `@container/shell` that holds the sidebar and the page. Same as `GroupedSidebarProvider`. */\nexport const IndicatorSidebarProvider = GroupedSidebarProvider;\n/** The round button that opens the drawer below the shell's narrow step. */\nexport const IndicatorSidebarTrigger = GroupedSidebarTrigger;\n\n// ==========================================\n// SIDEBAR\n// ==========================================\n/**\n * Navigation with a primary bar on the left edge of the active row, sentence-case\n * group labels split by a divider, count badges and a gradient promo card at the\n * bottom. It is the `indicator` skin of `GroupedSidebar`, so the icon rail, the\n * drawer and the keyboard behaviour are the same.\n */\nexport function IndicatorSidebar(props: IndicatorSidebarProps) {\n  return <GroupedSidebar {...props} variant=\"indicator\" />;\n}\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/SidebarIndicatorBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: IndicatorSidebar, IndicatorSidebarProvider, IndicatorSidebarTrigger and the types IndicatorSidebarGroup, IndicatorSidebarItem, IndicatorSidebarProps, IndicatorSidebarPromo. It is the `indicator` skin of GroupedSidebar (installed with it), so props are the same minus `variant`. Wrap the page in IndicatorSidebarProvider; pass `promo` with `icon` (the round chip) and `actionIcon` (after the label).",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "type": "registry:component"
+}
