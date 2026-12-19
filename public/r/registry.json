@@ -2886,6 +2886,7 @@
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-pill-track.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
@@ -2917,6 +2918,7 @@
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-pill-track.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
@@ -2943,6 +2945,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/collapsible.json",
+        "https://avaraui.com/r/date-range-picker.json",
         "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/input.json",
         "https://avaraui.com/r/kbd.json",
@@ -2953,6 +2956,7 @@
         "https://avaraui.com/r/ui-button.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
@@ -2989,6 +2993,7 @@
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-pill-track.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
@@ -3024,6 +3029,7 @@
         "https://avaraui.com/r/ui-button.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-map-kit.json",
         "utils"
       ],
@@ -3048,10 +3054,12 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/date-range-picker.json",
         "https://avaraui.com/r/popover.json",
         "https://avaraui.com/r/select.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
@@ -3077,6 +3085,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/date-range-picker.json",
         "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/input.json",
         "https://avaraui.com/r/popover.json",
@@ -3085,6 +3094,7 @@
         "https://avaraui.com/r/ui-button.json",
         "https://avaraui.com/r/ui-chart-kit.json",
         "https://avaraui.com/r/ui-dashboard-kit.json",
+        "https://avaraui.com/r/ui-dashboard-menus.json",
         "https://avaraui.com/r/ui-pill-track.json",
         "utils"
       ],
@@ -3741,11 +3751,11 @@
       "docs": "Named exports: Envelope, useEnvelope, the parts EnvelopeSleeve, EnvelopeCard, EnvelopeFront, EnvelopeBack, EnvelopeBadge, EnvelopeEmblem, EnvelopeTitle, EnvelopeBarcode, EnvelopeLabel, EnvelopeStat, EnvelopeStatList, EnvelopeStamp, EnvelopeBand, EnvelopePerforation, EnvelopeLiveDot, and the types. `interactionMode` is step-flip (default, three clicks) or auto-flip; `color`, `fill`, `sleeveTint`, `initialPeek` (capped at 14% of the sleeve), `hoverPeek` (30%) and `cardVariant` (adaptive | ivory) shape it. CSS transforms only; reduced motion skips the movement."
     },
     {
-      "name": "error",
+      "name": "error-maintenance",
       "type": "registry:component",
-      "title": "Error",
+      "title": "Error Maintenance",
       "author": "AlgorizeTech",
-      "description": "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
+      "description": "Ask the user to pick one of 4 error variants: https://avaraui.com/view/error. This is the Maintenance Countdown. Skip the question if the user already named one. A full-page maintenance screen with a live countdown, an animated server rack and a notify-me email field. Use it for planned downtime and 503 pages.",
       "categories": [
         "marketing",
         "layout",
@@ -3753,146 +3763,72 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/error-modern-radar.json",
-        "https://avaraui.com/r/error-prismatic-glass.json",
-        "https://avaraui.com/r/error-quantum-glitch.json",
-        "https://avaraui.com/r/error-service-pipeline.json",
-        "https://avaraui.com/r/error-terminal.json",
-        "https://avaraui.com/r/ui-error-kit.json"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/ErrorBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/ErrorBlock.tsx"
-        }
-      ],
-      "docs": "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code."
-    },
-    {
-      "name": "error-modern-radar",
-      "type": "registry:component",
-      "title": "Error Modern Radar",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Modern Animated Pulse. Skip the question if the user already named one. A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
-      "categories": [
-        "marketing",
-        "layout",
-        "feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-error-kit.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/ErrorModernRadarBlock.tsx",
+          "path": "src/components/custom/blocks/ErrorMaintenanceBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ErrorModernRadarBlock.tsx"
+          "target": "components/custom/blocks/ErrorMaintenanceBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
         }
       ],
-      "docs": "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion."
+      "docs": "Named and default export: ErrorMaintenance and the ErrorMaintenanceProps type. Pass `resumeAt` (Date, timestamp or ISO string; the countdown starts after mount), `errorCode` (default \"503\"), `title`, `description`, `onNotify(email)` (may be async), and `className`. No animation library; motion stops under prefers-reduced-motion."
     },
     {
-      "name": "error-prismatic-glass",
+      "name": "error-status-board",
       "type": "registry:component",
-      "title": "Error Prismatic Glass",
+      "title": "Error Status Board",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Prismatic Aurora Glass. Skip the question if the user already named one. A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
+      "description": "Ask the user to pick one of 4 error variants: https://avaraui.com/view/error. This is the Incident Status Board. Skip the question if the user already named one. A full-page incident screen with a Services tab (health, 30-day bars, latency) and a Timeline tab on a sliding pill. Use it for a 503 page on a platform that publishes its own status.",
       "categories": [
         "marketing",
         "layout",
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-error-kit.json",
+        "https://avaraui.com/r/ui-pill-tabs.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/ErrorPrismaticGlassBlock.tsx",
+          "path": "src/components/custom/blocks/ErrorStatusBoardBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/ErrorPrismaticGlassBlock.tsx"
-        }
-      ],
-      "docs": "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion."
-    },
-    {
-      "name": "error-quantum-glitch",
-      "type": "registry:component",
-      "title": "Error Quantum Glitch",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Quantum Glitch Bento HUD. Skip the question if the user already named one. A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
-      "categories": [
-        "marketing",
-        "layout",
-        "feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/ui-error-kit.json",
-        "utils"
-      ],
-      "files": [
+          "target": "components/custom/blocks/ErrorStatusBoardBlock.tsx"
+        },
         {
-          "path": "src/components/custom/blocks/ErrorQuantumGlitchBlock.tsx",
+          "path": "src/components/custom/ui/overlay.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/ErrorQuantumGlitchBlock.tsx"
+          "target": "components/custom/ui/overlay.ts"
         }
       ],
-      "docs": "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion."
-    },
-    {
-      "name": "error-service-pipeline",
-      "type": "registry:component",
-      "title": "Error Service Pipeline",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Service Pipeline Topology. Skip the question if the user already named one. A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
-      "categories": [
-        "marketing",
-        "layout",
-        "feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/ui-error-kit.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/ErrorServicePipelineBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/ErrorServicePipelineBlock.tsx"
-        }
-      ],
-      "docs": "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion."
+      "docs": "Named and default export: ErrorStatusBoard and the ErrorStatusBoardProps and IncidentUpdate types. Pass `services` (ServiceStatusItem[]: name, status, latency), `updates` (IncidentUpdate[]: time, label, state), `title`, `description`, `errorId` (the incident id), `onRetry`, `onHome`, `onSupport` (the subscribe action) and `className`. Both tabs stay mounted, so the card never changes height. No animation library; motion stops under prefers-reduced-motion."
     },
     {
       "name": "error-terminal",
       "type": "registry:component",
       "title": "Error Terminal",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 error variants: https://avaraui.com/view/error. This is the Cyberpunk Terminal. Skip the question if the user already named one. A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+      "description": "Ask the user to pick one of 4 error variants: https://avaraui.com/view/error. This is the Diagnostic Terminal. Skip the question if the user already named one. A full-page error screen as a soft diagnostic console, with Trace, Request and Runtime tabs on a sliding pill, one-click copy, and retry and home actions. Use it for developer tools and root error boundaries.",
       "categories": [
         "marketing",
         "layout",
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-error-kit.json",
+        "https://avaraui.com/r/ui-pill-tabs.json",
         "utils"
       ],
       "files": [
@@ -3900,9 +3836,49 @@
           "path": "src/components/custom/blocks/ErrorTerminalBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ErrorTerminalBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library."
+      "docs": "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails` (shown on the Trace tab), `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library; motion stops under prefers-reduced-motion."
+    },
+    {
+      "name": "error-unplugged",
+      "type": "registry:component",
+      "title": "Error Unplugged",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 error variants: https://avaraui.com/view/error. This is the Unplugged Illustration. Skip the question if the user already named one. A full-page error screen with an illustration of a cable pulled from its socket, a flickering spark and a large soft status number. Use it for a friendly 500 page in a consumer or SaaS app.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-error-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ErrorUnpluggedBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ErrorUnpluggedBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/overlay.ts"
+        }
+      ],
+      "docs": "Named and default export: ErrorUnplugged and the ErrorUnpluggedProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorId` (shown as a copyable reference), `onRetry`, `onHome`, `onSupport` and `className`. It draws no surface of its own, so it sits on your page background. No animation library; motion stops under prefers-reduced-motion."
     },
     {
       "name": "falling-tags",
@@ -6861,11 +6837,11 @@
       "docs": "Motion build of `newsletter` — same props, markup and install path; install one or the other. Named export: Newsletter, with parts Heading, Intro, Form, Proof, Ticker and Issues. Composed from the input, button, marquee and tilted-card items, which install alongside it. `variant` is portraits | spotlight | issues, each styled for light and dark mode; `portraits` takes up to four faces; `Form` takes `onSubscribe(email)` (a promise holds the busy state), `action`, `successTitle`/`successText`; `accent` pins the glow and button colour; `reveal` is in-view or immediate."
     },
     {
-      "name": "not-found",
+      "name": "not-found-animated-beam",
       "type": "registry:component",
-      "title": "Not Found",
+      "title": "Not Found Blueprint",
       "author": "AlgorizeTech",
-      "description": "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
+      "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Blueprint. Skip the question if the user already named one. A full-page 404 drawn as a CAD floor plan that sketches itself in, with a dimension line, a marked gap where the route is missing, a scan beam and a sheet index of links.",
       "categories": [
         "marketing",
         "layout",
@@ -6873,43 +6849,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/not-found-animated-beam.json",
-        "https://avaraui.com/r/not-found-aurora-glass.json",
-        "https://avaraui.com/r/not-found-component-wall.json",
-        "https://avaraui.com/r/not-found-hyperspace.json",
-        "https://avaraui.com/r/not-found-kinetic-wireframe.json",
-        "https://avaraui.com/r/not-found-quantum-hologram.json"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/NotFoundBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/NotFoundBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/ui/not-found-types.ts",
-          "type": "registry:component",
-          "target": "components/custom/ui/not-found-types.ts"
-        }
-      ],
-      "docs": "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code."
-    },
-    {
-      "name": "not-found-animated-beam",
-      "type": "registry:component",
-      "title": "Not Found Animated Beam",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Architectural CAD blueprint. Skip the question if the user already named one. A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
-      "categories": [
-        "marketing",
-        "layout",
-        "feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-not-found-parts.json"
       ],
       "files": [
         {
@@ -6921,57 +6862,16 @@
           "path": "src/components/custom/ui/not-found-types.ts",
           "type": "registry:component",
           "target": "components/custom/ui/not-found-types.ts"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
+      "docs": "Named and default export: AnimatedBeamNotFoundSection (the blueprint design; the item name is kept so existing installs keep working) and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `sheet` (the title-block label), `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons."
     },
     {
-      "name": "not-found-aurora-glass",
+      "name": "not-found-broken-link",
       "type": "registry:component",
-      "title": "Not Found Aurora Glass",
+      "title": "Not Found Broken Link",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Aurora celestial singularity. Skip the question if the user already named one. A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
-      "categories": [
-        "marketing",
-        "layout",
-        "feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/NotFoundAuroraGlassBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/NotFoundAuroraGlassBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/ui/not-found-types.ts",
-          "type": "registry:component",
-          "target": "components/custom/ui/not-found-types.ts"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
-        }
-      ],
-      "docs": "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types."
-    },
-    {
-      "name": "not-found-component-wall",
-      "type": "registry:component",
-      "title": "Not Found Component Wall",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Component Wall Mosaic 404. Skip the question if the user already named one. A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
+      "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Broken link. Skip the question if the user already named one. A full-page 404 with a plug and a socket that drift toward each other, the failed address in a small chip, and a shortcuts pill track.",
       "categories": [
         "marketing",
         "layout",
@@ -6979,43 +6879,38 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-not-found-parts.json"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/NotFoundComponentWallBlock.tsx",
+          "path": "src/components/custom/blocks/NotFoundBrokenLinkBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/NotFoundComponentWallBlock.tsx"
+          "target": "components/custom/blocks/NotFoundBrokenLinkBlock.tsx"
         },
         {
           "path": "src/components/custom/ui/not-found-types.ts",
           "type": "registry:component",
           "target": "components/custom/ui/not-found-types.ts"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types."
+      "docs": "Named and default export: BrokenLinkNotFoundSection and the BrokenLinkNotFoundSectionProps type. Pass `path` (the failed address, shown struck through), `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons."
     },
     {
       "name": "not-found-hyperspace",
       "type": "registry:component",
       "title": "Not Found Hyperspace",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Hyperspace. Skip the question if the user already named one. A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+      "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Hyperspace. Skip the question if the user already named one. A full-page 404 with light streaks that fly out of a soft glow behind a focus-pulled 404, plus buttons and a shortcuts pill track with a sliding hover pill.",
       "categories": [
         "marketing",
         "layout",
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-not-found-parts.json"
       ],
       "files": [
         {
@@ -7027,37 +6922,63 @@
           "path": "src/components/custom/ui/not-found-types.ts",
           "type": "registry:component",
           "target": "components/custom/ui/not-found-types.ts"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
+      "docs": "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons."
     },
     {
-      "name": "not-found-kinetic-wireframe",
+      "name": "not-found-map",
       "type": "registry:component",
-      "title": "Not Found Kinetic Wireframe",
+      "title": "Not Found Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Infinite Horizon Color 404. Skip the question if the user already named one. A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+      "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Map. Skip the question if the user already named one. A full-page 404 over drifting topographic contours, with a dashed route that draws itself to a bobbing pin marked with a question mark. Good for shops, travel and delivery sites.",
       "categories": [
         "marketing",
         "layout",
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-not-found-parts.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NotFoundMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NotFoundMapBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/not-found-types.ts"
+        }
+      ],
+      "docs": "Named and default export: MapNotFoundSection and the MapNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons."
+    },
+    {
+      "name": "not-found-search",
+      "type": "registry:component",
+      "title": "Not Found Search",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Search. Skip the question if the user already named one. A full-page 404 with a search field and a suggestions card. Category tabs use a sliding pill, the rows filter as you type and share a sliding hover pill.",
+      "categories": [
+        "marketing",
+        "layout",
+        "feedback",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-not-found-parts.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/NotFoundKineticWireframeBlock.tsx",
+          "path": "src/components/custom/blocks/NotFoundSearchBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/NotFoundKineticWireframeBlock.tsx"
+          "target": "components/custom/blocks/NotFoundSearchBlock.tsx"
         },
         {
           "path": "src/components/custom/ui/not-found-types.ts",
@@ -7065,48 +6986,12 @@
           "target": "components/custom/ui/not-found-types.ts"
         },
         {
-          "path": "src/lib/accent.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "lib/accent.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types."
-    },
-    {
-      "name": "not-found-quantum-hologram",
-      "type": "registry:component",
-      "title": "Not Found Quantum Hologram",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 not found variants: https://avaraui.com/view/not-found. This is the Quantum hologram. Skip the question if the user already named one. A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
-      "categories": [
-        "marketing",
-        "layout",
-        "feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/NotFoundQuantumHologramBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/NotFoundQuantumHologramBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/ui/not-found-types.ts",
-          "type": "registry:component",
-          "target": "components/custom/ui/not-found-types.ts"
-        },
-        {
-          "path": "src/lib/accent.ts",
-          "type": "registry:component",
-          "target": "lib/accent.ts"
-        }
-      ],
-      "docs": "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types."
+      "docs": "Named and default export: SearchNotFoundSection and the SearchNotFoundSectionProps type. Pass `suggestions` (NotFoundSuggestion[]: { label, description?, href, category?, icon? }; each category becomes a tab), `placeholder`, `onSearch(query)` for the submit, `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons."
     },
     {
       "name": "orbique-hero",
@@ -7720,7 +7605,7 @@
       "type": "registry:component",
       "title": "Pricing Builder",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
       "categories": [
         "commerce",
         "marketing"
@@ -7752,7 +7637,7 @@
       "type": "registry:component",
       "title": "Pricing Cards",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This item holds 4 of them as looks of one component (tiered-cards, elegant-cards, minimal-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This item holds 3 of them as looks of one component (tiered-cards, elegant-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
       "categories": [
         "commerce",
         "marketing"
@@ -7779,14 +7664,14 @@
           "target": "components/custom/ui/pricing-theme.ts"
         }
       ],
-      "docs": "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | minimal | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group."
+      "docs": "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group."
     },
     {
       "name": "pricing-dot-pattern",
       "type": "registry:component",
       "title": "Pricing Dot Pattern",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
       "categories": [
         "commerce",
         "marketing"
@@ -7814,11 +7699,42 @@
       "docs": "Named exports: PricingDotPattern and the DotPatternPlanItem and PricingDotPatternProps types. Pass `plans` (DotPatternPlanItem[]), `title`, `subtitle` and `badgeText`. `color`, `counting` and `linkComponent` are optional."
     },
     {
+      "name": "pricing-engagement",
+      "type": "registry:component",
+      "title": "Pricing Engagement",
+      "author": "AlgorizeTech",
+      "description": "Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingEngagementBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingEngagementBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingEngagement and the EngagementPlan, EngagementAvatar and PricingEngagementProps types. Pass `plans` (badge, popularBadge, index, monthlyPrice, yearlyPrice, period, fixedTitle, description, features, buttonText, href, featured), `avatars`, `rating`, `proofText`, `titleLines` and `label`. `featuredImage` is an optional photo behind the dark card. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens."
+    },
+    {
       "name": "pricing-plans",
       "type": "registry:component",
       "title": "Pricing Plans",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
       "categories": [
         "commerce",
         "marketing"
@@ -7850,7 +7766,7 @@
       "type": "registry:component",
       "title": "Pricing Plans Pro",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
       "categories": [
         "commerce",
         "marketing"
@@ -7878,11 +7794,42 @@
       "docs": "Named exports: PricingPlansPro and the PlansProItem and PricingPlansProProps types. Pass `plans`, `defaultBillingCycle`, `defaultSelectedPlanId`, `defaultUsers`, `minUsers`, `maxUsers` and `scalePriceWithUsers`; `layoutMode` is responsive | horizontal | vertical and `compact` tightens it. `onOrder` receives { plan, billingCycle, users, totalPrice }; `orderHref` sets the button link."
     },
     {
+      "name": "pricing-retainer",
+      "type": "registry:component",
+      "title": "Pricing Retainer",
+      "author": "AlgorizeTech",
+      "description": "Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingRetainerBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingRetainerBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingRetainer and the RetainerTier and PricingRetainerProps types. Pass `tiers` (title, subtitle, features, price, period, buttonText, href, featured); leave out `price` for a quoted tier. `label`, `titleLines`, `currency` and `featuredImage` set the copy and art. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens."
+    },
+    {
       "name": "pricing-scale",
       "type": "registry:component",
       "title": "Pricing Scale",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
       "categories": [
         "commerce",
         "marketing"
@@ -7914,7 +7861,7 @@
       "type": "registry:component",
       "title": "Pricing Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
       "categories": [
         "commerce",
         "marketing"
@@ -7940,11 +7887,42 @@
       "docs": "Named exports: PricingSlider and PricingSliderProps. Props: basePrice, pricePerStep, minViews, maxViews, buttonText, title, subtitle, badgeText, color, counting and className."
     },
     {
+      "name": "pricing-spotlight",
+      "type": "registry:component",
+      "title": "Pricing Spotlight",
+      "author": "AlgorizeTech",
+      "description": "Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingSpotlightBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingSpotlightBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingSpotlight and the SpotlightPlan and PricingSpotlightProps types. Pass `plans` (id, title, description, monthlyPrice, yearlyPrice, priceLabel, usage, featuresTitle, features, buttonText, href, featured, badge). Write `description` as who the plan is for and when to upgrade. `defaultBilling`, `yearlySaveText`, `currency`, `period` and `footnote` set the copy. `color` themes the accent, `counting` animates prices, `linkComponent` defaults to <a>. Light and dark follow the theme tokens."
+    },
+    {
       "name": "pricing-table",
       "type": "registry:component",
       "title": "Pricing Table",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
       "categories": [
         "commerce",
         "marketing"
@@ -7976,7 +7954,7 @@
       "type": "registry:component",
       "title": "Pricing Typographic",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
+      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
       "categories": [
         "commerce",
         "marketing"
@@ -8089,7 +8067,7 @@
       "type": "registry:component",
       "title": "Product Details",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 product details variants: https://avaraui.com/view/product-details. This item holds 4 of them as looks of one component (color-sync-gallery, modern-split-gallery, floating-card-glass, bento-editorial-showcase). Skip the question if the user already named one. A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components featuring split galleries, floating cards, bento hero showcases, and color-synced image previews.",
+      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This item holds 4 of them as looks of one component (color-sync-gallery, modern-split-gallery, floating-card-glass, bento-editorial-showcase). Skip the question if the user already named one. A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components featuring split galleries, floating cards, bento hero showcases, and color-synced image previews.",
       "categories": [
         "commerce",
         "marketing",
@@ -8109,6 +8087,36 @@
         }
       ],
       "docs": "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `title`, `price`, `originalPrice`, `description`, `className`. Adaptable across mobile, tablet, and desktop viewports."
+    },
+    {
+      "name": "product-details-pro",
+      "type": "registry:component",
+      "title": "Product Details Pro",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This item holds 4 of them as looks of one component (pro-color-sync-gallery, pro-modern-split-gallery, pro-floating-card-glass, pro-bento-editorial-showcase). Skip the question if the user already named one. The product details page in the same four layouts, rebuilt as a calm, shadow-lit, conversion-first page: a swipeable gallery that blurs between photos, a sliding size pill, live savings and delivery dates, a stock bar, a sticky buy bar on phones and a reviews tab with a rating breakdown.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProductDetailsProBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProductDetailsProBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: ProductDetailsPro and the ProductDetailsProProps, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated, ProductQuestion and ProductAddToBag types. Accepts `variant` (modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `zoomMode` (inner or side, color-sync-gallery only), `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `bundle`, `related`, `questions` (the last three on modern-split-gallery only) and `onAddToBag`. The saving and percentage off are worked out from `price` and `originalPrice`. Installs with ui-animated-icons."
     },
     {
       "name": "profile-card",
@@ -12009,6 +12017,37 @@
       "docs": "Not used on its own: the dashboard items import it. Named exports: DashCard, StatTile, IconChip, RoundIconButton, HatchPattern, hatchBackground, HatchedBarChart, SemiGauge, TickGauge, Heatmap, MiniChart, AreaLineChart, BarcodeBars, StripedProgress, CreditCard, RouteCard, StepTimeline, TickRings, FlagBadge, Money, Percent, formatCurrency, formatNumber, formatPercent, formatDate and useControllableState. Every label, number and series arrives as a prop; sizes follow the container with container queries."
     },
     {
+      "name": "ui-dashboard-menus",
+      "type": "registry:ui",
+      "title": "UI Dashboard Menus",
+      "author": "AlgorizeTech",
+      "description": "The top-bar menus the dashboard items share: an account popover with a face, plan chip and entries, a notifications popover with tabs, and a search dialog that opens the nested command palette from the trigger you draw.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/command-palette-nested.json",
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/dashboard-menus.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/dashboard-menus.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: the dashboard items import it. Named exports: DashboardAccountMenu (user, items, onSelect), DashboardNotifications (tabs, onOpenItem), DashboardSearch (render prop with open and ref), TopActionMenu (gives a top-bar button the menu its id calls for) and DEFAULT_ACCOUNT_ITEMS."
+    },
+    {
       "name": "ui-date-picker-kit",
       "type": "registry:ui",
       "title": "UI Date Picker Kit",
@@ -12061,21 +12100,34 @@
       "type": "registry:ui",
       "title": "UI Error Kit",
       "author": "AlgorizeTech",
-      "description": "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+      "description": "The ServiceStatusItem type, shared base props, the copy and retry hook, the arrival and soft-loop hooks, and the status chip, copy chip and action row used by the four error items.",
       "categories": [
         "marketing",
         "feedback"
       ],
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
       "files": [
         {
           "path": "src/components/custom/ui/error-kit.tsx",
           "type": "registry:ui",
           "target": "components/custom/ui/error-kit.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/overlay.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/overlay.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own."
+      "docs": "Named exports: useErrorActions, useErrorArrival, useSoftLoop, ErrorActions, StatusChip, CopyChip, PulseDot, ERROR_TRAY, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own."
     },
     {
       "name": "ui-faq-kit",
@@ -12445,6 +12497,45 @@
         }
       ],
       "docs": "Not used on its own. Named exports: NavMobileMenu, NavLogo, useScrolled, the NavItem, NavLeaf and NavAction types, and the NAV_* class tokens. NavMobileMenu renders a menu button that opens the drawer item, with dropdown items as an accordion."
+    },
+    {
+      "name": "ui-not-found-parts",
+      "type": "registry:ui",
+      "title": "UI Not Found Parts",
+      "author": "AlgorizeTech",
+      "description": "The shared pieces of the not-found designs: the section shell that pauses off screen, the blur-in entrance keyframes, the two action buttons and the shortcuts list with a sliding hover pill.",
+      "categories": [
+        "marketing",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/not-found-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/not-found-parts.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/not-found-types.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/not-found-types.ts"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:ui",
+          "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Exports NotFoundShell, NotFoundActions, NotFoundShortcuts, rise, seeded and the NOT_FOUND_TRAY, NOT_FOUND_WELL and NOT_FOUND_EASE class strings. Not used on its own."
     },
     {
       "name": "ui-pill-tabs",

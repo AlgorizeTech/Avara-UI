@@ -210,6 +210,7 @@ export const sandboxNames = [
   "process-stepper",
   "process-timeline",
   "product-details",
+  "product-details-pro",
   "profile-card",
   "profile-page",
   "profile-page-split",

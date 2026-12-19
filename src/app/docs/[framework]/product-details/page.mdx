@@ -112,6 +112,56 @@ export default function ColorSyncDemo() {
   );
 }`;
 
+export const proData = `const product = {
+  title: "Nike Air Max Pulse 2026",
+  price: "$189.99",
+  originalPrice: "$240.00",
+  description: "Engineered with reactive Air Cushioning and breathable Flyknit upper for high-performance city workouts and daily street style.",
+  badge: "Special Edition",
+  images: [
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg",
+  ],
+  colors: [
+    { name: "Crimson Red", class: "bg-[#BC2433]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg" },
+    { name: "Vibrant Purple", class: "bg-[#4A2C81]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg" },
+    { name: "Cobalt Blue", class: "bg-[#0A53B8]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg" },
+    { name: "Baby Pink", class: "bg-[#E4ADB2]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg" },
+  ],
+  sizes: ["US 8", "US 9", "US 10", "US 11", "US 12"],
+};`;
+
+export const proUsage = (name, variant, extra = "") => `import { ProductDetailsPro } from "@/components/custom/blocks/ProductDetailsProBlock";
+
+${proData}
+
+export default function ${name}() {
+  return (
+    <ProductDetailsPro
+      variant="${variant}"${extra}
+      title={product.title}
+      price={product.price}
+      originalPrice={product.originalPrice}
+      description={product.description}
+      badge={product.badge}
+      images={product.images}
+      colors={product.colors}
+      sizes={product.sizes}
+      soldOutSizes={["US 12"]}
+      stock={4}
+      onAddToBag={(item) => console.log("Added to bag", item)}
+    />
+  );
+}`;
+
+export const proUsage1 = proUsage("ProColorSyncDemo", "color-sync-gallery", `
+      zoomMode="inner"`);
+export const proUsage2 = proUsage("ProSplitGalleryDemo", "modern-split-gallery");
+export const proUsage3 = proUsage("ProFloatingCardDemo", "floating-card-glass");
+export const proUsage4 = proUsage("ProBentoDemo", "bento-editorial-showcase");
+
 <ExampleShowcase headingLevel={2}
   name="product-details"
   columns={1}
@@ -148,12 +198,54 @@ export default function ColorSyncDemo() {
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="product-details-pro"
+  columns={1}
+  installation={<Installation name="product-details-pro" usage="below" />}
+  examples={[
+    {
+      title: "Color Swatch Synced Gallery (Pro)",
+      propNotes: [
+        { lead: "Use", prop: "variant", value: '"color-sync-gallery"', effect: "a colour swatch swaps the photo, with a stock bar, sliding size pill and live delivery dates." },
+        { lead: "Use", prop: "zoomMode", value: '"inner" | "side"', effect: "zoom inside the frame or in a window beside it." }
+      ],
+      props: { variant: "color-sync-gallery", zoomMode: "inner" },
+      ground: "stone",
+      usage: proUsage1,
+      code: extractCode("src/components/custom/blocks/ProductDetailsProBlock.tsx"),
+    },
+    {
+      title: "Modern Split Gallery Slider (Pro)",
+      propNotes: [{ lead: "Use", prop: "variant", value: '"modern-split-gallery"', effect: "a swipeable slider with arrows, dots and a counter, beside one buy tray, with a bought-together offer, specs, reviews, Q&A and related products below." }],
+      props: { variant: "modern-split-gallery" },
+      ground: "stone",
+      usage: proUsage2,
+    },
+    {
+      title: "Floating Card (Pro)",
+      propNotes: [{ lead: "Use", prop: "variant", value: '"floating-card-glass"', effect: "gallery, thumbnails and buy options in one floating tray." }],
+      props: { variant: "floating-card-glass" },
+      ground: "stone",
+      usage: proUsage3,
+    },
+    {
+      title: "Bento Editorial Showcase (Pro)",
+      propNotes: [{ lead: "Use", prop: "variant", value: '"bento-editorial-showcase"', effect: "a full-bleed hero photo with the story over it, and a compact buy tray beside it." }],
+      props: { variant: "bento-editorial-showcase" },
+      ground: "stone",
+      usage: proUsage4,
+    },
+  ]}
+/>
+
 
 ## About Shadcn Product Details
 
 **What it is.** A product details section with four layouts chosen by `variant`: `color-sync-gallery`, `modern-split-gallery`, `floating-card-glass` and `bento-editorial-showcase`. Each shows a title, price, rating, description, colour and size pickers and a gallery that follows the chosen colourway. `zoomMode` switches the image zoom between `inner` and `side`.
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. Content comes from props such as `images`, `colors`, `sizes`, `price` and `originalPrice`, and it ships placeholder shoes so the first render is complete.
+
+**The Pro item.** `product-details-pro` is the same four layouts rebuilt as a separate registry item: soft shadows instead of borders, photos that blur between each other, a swipe gallery, a sliding size pill, savings and delivery dates worked out for you, a stock bar, a sticky buy bar on phones, and on `modern-split-gallery` the store sections under the product: bought together, specs, reviews with a rating breakdown, Q&A and related products. It adds `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `bundle`, `related`, `questions` and `onAddToBag`, and installs with `ui-animated-icons`.
 
 **When to use it.** Use it as the main block of a product page in a store. Pick `modern-split-gallery` for a classic image-and-details page, `floating-card-glass` over a photo, and `bento-editorial-showcase` for a fashion or sneaker launch.
 
@@ -175,6 +267,7 @@ export default function ColorSyncDemo() {
 
 - Import `{ ProductDetails }` from `@/components/custom/blocks/ProductDetailsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
 - Pass `images` as URLs and `colors` as `ProductColor[]` so the gallery can follow the colourway; `sizes` is a string array.
+- For the richer page install `product-details-pro` and import `{ ProductDetailsPro }` from `@/components/custom/blocks/ProductDetailsProBlock`; it takes the same `variant` values and props, plus `stock`, `soldOutSizes`, `specs`, `reviews` and `onAddToBag`. Ask the user which item they want.
 - The block renders plain `<img>` elements. It has no checkout logic, so wire the button yourself.
 
 </AgentBrief>
@@ -274,6 +367,26 @@ export default function ColorSyncDemo() {
   </table>
 </div>
 
+### Product Details Pro
+
+`ProductDetailsPro` takes every prop above except `colors[].bgClass`, and adds these.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>soldOutSizes</code></td><td><code>string[]</code></td><td><code>["US 12"]</code></td><td>Sizes shown crossed out and not selectable.</td></tr>
+      <tr><td><code>stock</code></td><td><code>number</code></td><td><code>4</code></td><td>Units left. Ten or fewer shows the high-demand bar.</td></tr>
+      <tr><td><code>specs</code></td><td><code>ProductSpec[]</code></td><td>Four shoe specs</td><td>Cards in the Specs tab: <code>label</code>, <code>value</code>, optional <code>hint</code>.</td></tr>
+      <tr><td><code>reviews</code></td><td><code>ProductReview[]</code></td><td>Two sample reviews</td><td>Cards in the Reviews tab: <code>author</code>, <code>title</code>, <code>body</code>, <code>date</code>, optional <code>rating</code>.</td></tr>
+      <tr><td><code>breakdown</code></td><td><code>number[]</code></td><td><code>[88, 9, 2, 1, 0]</code></td><td>Percent of 5, 4, 3, 2 and 1 star reviews, for the rating bars.</td></tr>
+      <tr><td><code>onAddToBag</code></td><td><code>(item) =&gt; void</code></td><td>none</td><td>Called with <code>color</code>, <code>size</code>, <code>quantity</code>, <code>paymentMethod</code> and <code>total</code> from either buy button.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair with <DocLink to="cart">Cart</DocLink> so the add-to-cart button leads somewhere.
@@ -291,6 +404,10 @@ Pass `colors` and `images` together. Choosing a colour in the picker selects the
 ## What does zoomMode do?
 
 `zoomMode="inner"` zooms inside the image; `"side"` shows the zoomed view beside it.
+
+## What does the Pro item work out for me?
+
+From `price` and `originalPrice` it shows the saving and the percentage off, and it multiplies `price` by the quantity for the total on the button. The delivery dates are three to five days from today.
 
 ## Can I use it without Next.js?
 

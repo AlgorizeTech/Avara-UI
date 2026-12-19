@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardAccountMenu, TopActionMenu } from "@/components/custom/ui/dashboard-menus";
 import { createElement, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -479,21 +480,21 @@ export function BankingDashboard({
 
         <div className={cn("ml-auto hidden h-11 items-center gap-0.5 p-1 pr-1.5 @md/dash:flex", pillSurface)}>
           {data.topActions.map((action) => (
-            <RoundIconButton
-              key={action.id}
-              label={action.label}
-              tone="well"
-              size="sm"
-              dot={action.dot}
-              className="bg-transparent hover:bg-muted/60 dark:bg-transparent dark:hover:bg-muted/60 [&>span]:right-[9px] [&>span]:top-[9px] [&>span]:size-1.5"
-              onClick={() => onTopAction?.(action.id)}
-            >
-              {action.icon}
-            </RoundIconButton>
+            <TopActionMenu key={action.id} id={action.id} label={action.label}>
+              <RoundIconButton
+                label={action.label}
+                tone="well"
+                size="sm"
+                dot={action.dot}
+                className="bg-transparent hover:bg-muted/60 dark:bg-transparent dark:hover:bg-muted/60 [&>span]:right-[9px] [&>span]:top-[9px] [&>span]:size-1.5"
+                onClick={() => onTopAction?.(action.id)}
+              >
+                {action.icon}
+              </RoundIconButton>
+            </TopActionMenu>
           ))}
         </div>
-        <Popover>
-          <PopoverTrigger>
+        <DashboardAccountMenu user={data.user} items={data.userMenu} onSelect={onUserMenu} imageComponent={imageComponent}>
             <button
               type="button"
               aria-label={labels.userMenu}
@@ -512,23 +513,7 @@ export function BankingDashboard({
               </span>
               <ChevronDownIcon className="size-3.5 text-muted-foreground" />
             </button>
-          </PopoverTrigger>
-          <PopoverContent align="end" portal className="w-52">
-            <PopoverLabel>{data.user.name}</PopoverLabel>
-            <PopoverList>
-              {data.userMenu.map((item) => (
-                <PopoverItem
-                  key={item.id}
-                  compact
-                  leading={item.icon}
-                  label={item.label}
-                  destructive={item.destructive}
-                  onClick={() => onUserMenu?.(item.id)}
-                />
-              ))}
-            </PopoverList>
-          </PopoverContent>
-        </Popover>
+          </DashboardAccountMenu>
       </div>
 
       {/* greeting */}

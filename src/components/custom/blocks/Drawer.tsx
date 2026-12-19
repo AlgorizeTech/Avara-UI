@@ -286,11 +286,13 @@ export const DrawerContent = ({ className, children, ...props }: React.HTMLAttri
   if (!present || typeof document === "undefined") return null;
 
   // A docs preview marks its card as a boundary: the drawer then opens inside it.
-  const boundary = triggerRef.current?.closest<HTMLElement>("[data-overlay-boundary]") ?? null;
+  // It may carry a scaled host, so the drawer keeps the proportions of what it covers.
+  const card = triggerRef.current?.closest<HTMLElement>("[data-overlay-boundary]") ?? null;
+  const boundary = card?.querySelector<HTMLElement>(":scope > [data-overlay-host]") ?? card;
   const pos = boundary ? "absolute" : "fixed";
 
   return createPortal(
-    <div className={cn(pos, "inset-0 z-50")}>
+    <div className={cn(pos, boundary && "pointer-events-auto", "inset-0 z-50")}>
       <div
         ref={veilRef}
         aria-hidden

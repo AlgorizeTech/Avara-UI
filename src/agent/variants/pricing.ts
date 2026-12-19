@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * Pricing: 12 looks across nine registry items (`pricing-cards` has four
+ * Pricing: 12 looks across nine registry items (`pricing-cards` has three
  * card skins chosen with `variant`; every other look is its own item). Every look has a titled example with a live
  * preview. Claims come from src/app/docs/[framework]/pricing/page.mdx.
  */
@@ -48,20 +48,6 @@ export const pricing: PageVariants = {
       example: "Elegant cards",
       props: { layout: "cards", variant: "elegant", counting: false },
       setProps: { variant: "elegant" },
-    },
-    {
-      id: "minimal-cards",
-      group: "Card grids",
-      label: "Minimal cards",
-      summary: "Tiered cards with the borders dropped; the popular plan is marked by a single ring.",
-      bestFor: ["clean pages where heavy card chrome would compete with the content"],
-      avoidIf: ["you want each plan boxed and clearly separated"],
-      traits: ["no card borders", "ring on the popular plan"],
-      item: "pricing-cards",
-      demo: "pricing",
-      example: "Minimal cards",
-      props: { layout: "cards", variant: "minimal", counting: true },
-      setProps: { variant: "minimal" },
     },
     {
       id: "bordered-cards",

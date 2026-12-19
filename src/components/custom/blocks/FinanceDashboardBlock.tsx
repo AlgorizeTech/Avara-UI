@@ -1,13 +1,15 @@
 "use client";
 
+import { DashboardAccountMenu, DashboardSearch, TopActionMenu } from "@/components/custom/ui/dashboard-menus";
 import {
   createElement,
-  useRef,
   useState,
   type ElementType,
+  type MutableRefObject,
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/utils";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
 import {
   ChevronDownIcon,
   CheckIcon,
@@ -189,6 +191,7 @@ export interface FinanceDashboardData {
 export interface FinanceLabels {
   searchPlaceholder: string;
   searchLabel: string;
+  dateRange: string;
   export: string;
   send: string;
   request: string;
@@ -252,10 +255,11 @@ export interface FinanceDashboardProps {
   defaultStatusFilter?: FinanceTransactionStatus[];
   onFilterChange?: (statuses: FinanceTransactionStatus[]) => void;
 
-  onSearch?: (query: string) => void;
   onTopAction?: (id: string) => void;
   onUserMenu?: (id: string) => void;
   onExport?: () => void;
+  /** Called once a start and an end are chosen on the date range. */
+  onDateRangeChange?: (range: { from: Date; to: Date }) => void;
   onSend?: (payload: FinanceSendPayload) => void;
   onRequest?: (payload: FinanceSendPayload) => void;
   onAddWallet?: (code: string) => void;
@@ -620,10 +624,10 @@ export function FinanceDashboard({
   statusFilter: filterProp,
   defaultStatusFilter,
   onFilterChange,
-  onSearch,
   onTopAction,
   onUserMenu,
   onExport,
+  onDateRangeChange,
   onSend,
   onRequest,
   onAddWallet,
@@ -639,13 +643,16 @@ export function FinanceDashboard({
     defaultCurrency ?? account.accounts[0]?.code ?? "",
     onCurrencyChange,
   );
+  const [dates, setDates] = useState<DateRange>(() => {
+    const day = new Date(`${data.date}T00:00:00`);
+    return { from: day, to: day };
+  });
   const [period, setPeriod] = useControllableState(periodProp, defaultPeriod ?? overview.periods[0]?.value ?? "", onPeriodChange);
   const [statuses, setStatuses] = useControllableState<FinanceTransactionStatus[]>(
     filterProp,
     defaultStatusFilter ?? [],
     onFilterChange,
   );
-  const searchRef = useRef<HTMLInputElement>(null);
 
   const selected = account.accounts.find((a) => a.code === currency) ?? account.accounts[0];
   const rows = statuses.length ? transactions.rows.filter((row) => statuses.includes(row.status)) : transactions.rows;
@@ -675,44 +682,44 @@ export function FinanceDashboard({
       {/* top bar */}
       <div className="flex flex-wrap items-center gap-2 px-3 pb-3 pt-3 @2xl/dash:min-h-[45px] @2xl/dash:px-[14px] @2xl/dash:pb-[10px] @2xl/dash:pt-[9px]">
         {leading}
-        <div
-          className={cn(
-            "order-last flex h-10 min-w-0 basis-full items-center gap-2 rounded-full px-3 transition-shadow @sm/dash:order-none @sm/dash:basis-0 @sm/dash:flex-1 duration-500 focus-within:ring-2 focus-within:ring-ring/30 @2xl/dash:h-[23px] @2xl/dash:w-[143px] @2xl/dash:flex-none @2xl/dash:gap-0 @2xl/dash:px-0",
-            WELL,
+        <DashboardSearch label={labels.searchLabel}>
+          {({ open, ref }) => (
+            <button
+              ref={ref as MutableRefObject<HTMLButtonElement | null>}
+              type="button"
+              onClick={open}
+              aria-label={labels.searchLabel}
+              className={cn(
+                "order-last flex h-10 min-w-0 basis-full cursor-pointer items-center gap-2 rounded-full px-3 text-left transition-shadow @sm/dash:order-none @sm/dash:basis-0 @sm/dash:flex-1 duration-500 @2xl/dash:h-[23px] @2xl/dash:w-[143px] @2xl/dash:flex-none @2xl/dash:px-2",
+                WELL,
+                FOCUS,
+              )}
+            >
+              <SearchIcon className="size-4 shrink-0 text-muted-foreground @2xl/dash:size-3" />
+              <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground @2xl/dash:text-[10px]">{labels.searchPlaceholder}</span>
+              <span className="hidden shrink-0 items-center gap-1 @lg/dash:flex">
+                <Kbd size="sm" className="@2xl/dash:h-4 @2xl/dash:min-w-4 @2xl/dash:px-0 @2xl/dash:text-[8px]">⌘</Kbd>
+                <Kbd size="sm" className="@2xl/dash:h-4 @2xl/dash:min-w-4 @2xl/dash:px-0 @2xl/dash:text-[8px]">K</Kbd>
+              </span>
+            </button>
           )}
-        >
-          <InputBlock
-            ref={searchRef}
-            variant="bare"
-            inputSize="xs"
-            type="search"
-            aria-label={labels.searchLabel}
-            placeholder={labels.searchPlaceholder}
-            leftIcon={<SearchIcon className="size-4 @2xl/dash:size-3" />}
-            onChange={(event) => onSearch?.(event.target.value)}
-            className="min-w-0 flex-1 [&_input]:text-sm @2xl/dash:[&_[class*='gap-2.5']]:gap-1 @2xl/dash:[&_input]:text-[10px]"
-          />
-          <span className="hidden shrink-0 items-center gap-1 @lg/dash:flex @2xl/dash:mr-2">
-            <Kbd size="sm" className="@2xl/dash:h-4 @2xl/dash:min-w-4 @2xl/dash:px-0 @2xl/dash:text-[8px]">⌘</Kbd>
-            <Kbd size="sm" className="@2xl/dash:h-4 @2xl/dash:min-w-4 @2xl/dash:px-0 @2xl/dash:text-[8px]">K</Kbd>
-          </span>
-        </div>
+        </DashboardSearch>
         <div className="ml-auto flex shrink-0 items-center gap-1.5 @2xl/dash:gap-[5px]">
           {data.topActions.map((action) => (
-            <RoundIconButton
-              key={action.id}
-              label={action.label}
-              tone="well"
-              dot={action.dot}
-              size="sm"
-              className="@2xl/dash:size-[26px] @2xl/dash:[&_svg:not([class*='size-'])]:size-3"
-              onClick={() => onTopAction?.(action.id)}
-            >
-              {action.icon}
-            </RoundIconButton>
+            <TopActionMenu key={action.id} id={action.id} label={action.label}>
+              <RoundIconButton
+                label={action.label}
+                tone="well"
+                dot={action.dot}
+                size="sm"
+                className="@2xl/dash:size-[26px] @2xl/dash:[&_svg:not([class*='size-'])]:size-3"
+                onClick={() => onTopAction?.(action.id)}
+              >
+                {action.icon}
+              </RoundIconButton>
+            </TopActionMenu>
           ))}
-          <Popover>
-            <PopoverTrigger>
+          <DashboardAccountMenu user={data.user} items={data.userMenu} onSelect={onUserMenu} imageComponent={imageComponent}>
               <button
                 type="button"
                 aria-label={labels.userMenu}
@@ -723,23 +730,7 @@ export function FinanceDashboard({
                 </span>
                 <ChevronDownIcon className="size-3.5 text-muted-foreground @2xl/dash:size-3" />
               </button>
-            </PopoverTrigger>
-            <PopoverContent align="end" portal className="w-52">
-              <PopoverLabel>{data.user.name}</PopoverLabel>
-              <PopoverList>
-                {data.userMenu.map((item) => (
-                  <PopoverItem
-                    key={item.id}
-                    compact
-                    leading={item.icon}
-                    label={item.label}
-                    destructive={item.destructive}
-                    onClick={() => onUserMenu?.(item.id)}
-                  />
-                ))}
-              </PopoverList>
-            </PopoverContent>
-          </Popover>
+            </DashboardAccountMenu>
         </div>
       </div>
 
@@ -755,9 +746,17 @@ export function FinanceDashboard({
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2 @2xl/dash:gap-[10px]">
-            <span className="inline-flex h-10 items-center rounded-full bg-card px-3.5 text-xs font-medium text-foreground @2xl/dash:h-[23px] @2xl/dash:px-3 @2xl/dash:text-[10px]">
-              {formatDate(data.date, locale, { weekday: "short", day: "numeric", month: "long", year: "numeric" })}
-            </span>
+            <div className="h-10 w-[11.5rem] shrink-0 @2xl/dash:h-[23px] @2xl/dash:w-[120px]">
+              <DateRangePicker
+                months={1}
+                locale={locale}
+                placeholder={labels.dateRange}
+                value={dates}
+                onChange={setDates}
+                onComplete={onDateRangeChange}
+                className="[&_.h-14]:h-10 @2xl/dash:[&_.h-14]:h-[23px] [&_.ui-dp[data-state=closed]]:w-full! [&_.ui-dp]:p-0 [&_.ui-dp>button]:h-10 @2xl/dash:[&_.ui-dp>button]:h-[23px] [&_.ui-dp>button]:gap-1 [&_.ui-dp>button]:bg-card [&_.ui-dp>button]:p-[3px] [&_.ui-dp>button]:pr-2 [&_.ui-dp>button]:text-xs @2xl/dash:[&_.ui-dp>button]:text-[9px] [&_.ui-dp>button>span:first-child]:size-8 @2xl/dash:[&_.ui-dp>button>span:first-child]:size-[17px] [&_.ui-dp>button>span:first-child]:shadow-none [&_.ui-dp>button_svg]:size-3.5 @2xl/dash:[&_.ui-dp>button_svg]:size-2.5"
+              />
+            </div>
             <button
               type="button"
               onClick={onExport}

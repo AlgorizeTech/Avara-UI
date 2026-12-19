@@ -327,15 +327,19 @@ export function PopoverContent({
     const vh = doc.documentElement.clientHeight || win.innerHeight;
     const pad = collisionPadding;
     const t = trigger.getBoundingClientRect();
-    const w = panel.offsetWidth;
+    // A scaled page (a docs preview) shrinks every rect but not the panel's own
+    // pixels, so sizes are brought to screen pixels here and the results back.
+    const k = trigger.offsetWidth > 0 ? t.width / trigger.offsetWidth : 1;
+    const w = panel.offsetWidth * k;
     // The panel's uncapped height. The cap below only ever shrinks `maxHeight`.
-    const h = panel.scrollHeight + (panel.offsetHeight - panel.clientHeight);
+    const h = (panel.scrollHeight + (panel.offsetHeight - panel.clientHeight)) * k;
+    const gap = sideOffset * k;
 
     const room: Record<Side, number> = {
-      top: t.top - pad - sideOffset,
-      bottom: vh - t.bottom - pad - sideOffset,
-      left: t.left - pad - sideOffset,
-      right: vw - t.right - pad - sideOffset,
+      top: t.top - pad - gap,
+      bottom: vh - t.bottom - pad - gap,
+      left: t.left - pad - gap,
+      right: vw - t.right - pad - gap,
     };
 
     let next: Side = side;
@@ -356,7 +360,7 @@ export function PopoverContent({
           : align === "end"
             ? t.right - w
             : t.left + t.width / 2 - w / 2;
-      x = clamp(left, pad, vw - w - pad) - left;
+      x = (clamp(left, pad, vw - w - pad) - left) / k;
     } else {
       const top =
         align === "start"
@@ -364,14 +368,14 @@ export function PopoverContent({
           : align === "end"
             ? t.bottom - h
             : t.top + t.height / 2 - h / 2;
-      y = clamp(top, pad, vh - h - pad) - top;
+      y = (clamp(top, pad, vh - h - pad) - top) / k;
     }
     // Cap to the room on the side it landed on and scroll the rest, so the
     // trigger is never covered.
-    const maxHeight = onVertical
+    const maxHeight = (onVertical
       ? Math.max(120, room[next])
-      : Math.max(120, vh - pad * 2);
-    const capped = h > maxHeight ? maxHeight : undefined;
+      : Math.max(120, vh - pad * 2)) / k;
+    const capped = h / k > maxHeight ? maxHeight : undefined;
     setFit((prev) =>
       prev.side === next &&
       prev.x === x &&
@@ -567,6 +571,24 @@ export function PopoverContent({
   );
 
   if (!portal || !box) return content;
+  // A docs preview scales the page it shows: the panel then opens in its scaled host.
+  const host = triggerRef.current
+    ?.closest<HTMLElement>("[data-overlay-boundary]")
+    ?.querySelector<HTMLElement>(":scope > [data-overlay-host]");
+  if (host) {
+    const at = host.getBoundingClientRect();
+    const k = host.offsetWidth > 0 ? at.width / host.offsetWidth : 1;
+    return createPortal(
+      <div
+        data-popover-portal=""
+        className="pointer-events-none absolute z-50"
+        style={{ left: (box.left - at.left) / k, top: (box.top - at.top) / k, width: box.width / k, height: box.height / k }}
+      >
+        {content}
+      </div>,
+      host,
+    );
+  }
   return createPortal(
     <div
       data-popover-portal=""

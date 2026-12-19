@@ -403,14 +403,11 @@
     "magnetic": "Cursor Animation — Magnetic",
     "glow-trail": "Cursor Animation — Glow Trail"
   },
-  "dashboard": {
-    "admin-overview": "Dashboard — Admin overview"
+  "dashboard-logistics": {
+    "dashboard-logistics-overview": "Dashboard Logistics — Dashboard: Logistics overview"
   },
   "dashboard-finance": {
     "finance-overview": "Dashboard Finance — Finance overview"
-  },
-  "dashboard-logistics": {
-    "dashboard-logistics-overview": "Dashboard Logistics — Dashboard: Logistics overview"
   },
   "dashboard-banking": {
     "dashboard-banking-overview": "Dashboard Banking — Dashboard: Banking overview"
@@ -426,6 +423,9 @@
   },
   "dashboard-commerce": {
     "dashboard-commerce": "Dashboard Commerce — Dashboard: Commerce"
+  },
+  "dashboard": {
+    "admin-overview": "Dashboard — Admin overview"
   },
   "data-flow": {
     "sources-core-outputs": "Data Flow — Sources, core, outputs"
@@ -497,11 +497,10 @@
     "left-drawer-product-filters": "Drawer — Left Drawer: Product filters"
   },
   "error": {
-    "cyberpunk-terminal-section": "Error — Cyberpunk Terminal Section",
-    "modern-animated-orbital-pulse": "Error — Modern Animated Orbital Pulse",
-    "service-pipeline-topology": "Error — Service Pipeline Topology",
-    "quantum-glitch-bento-hud": "Error — Quantum Glitch Bento HUD",
-    "prismatic-aurora-glass": "Error — Prismatic Aurora Glass"
+    "error-terminal-diagnostic-console": "Shadcn Error Page — Error Terminal: diagnostic console",
+    "error-unplugged-friendly-500-page": "Shadcn Error Page — Error Unplugged: friendly 500 page",
+    "error-status-board-incident-page": "Shadcn Error Page — Error Status Board: incident page",
+    "error-maintenance-planned-downtime": "Shadcn Error Page — Error Maintenance: planned downtime"
   },
   "falling-tags": {
     "soft": "Falling Tags — Soft",
@@ -861,12 +860,11 @@
     "crowd": "Newsletter Crowd — Crowd"
   },
   "not-found": {
-    "component-wall-mosaic-404": "Not Found — Component Wall Mosaic 404",
-    "architectural-cad-blueprint-404-zero-shadow": "Not Found — Architectural CAD Blueprint 404 (Zero Shadow)",
-    "hyperspace-404-section": "Not Found — Hyperspace 404 Section",
-    "quantum-hologram-404-advanced-animated": "Not Found — Quantum Hologram 404 (Advanced Animated)",
-    "infinite-horizon-animated-color-404": "Not Found — Infinite Horizon Animated Color 404",
-    "aurora-celestial-singularity-404-ultra-animated": "Not Found — Aurora Celestial Singularity 404 (Ultra Animated)"
+    "hyperspace-streaks-out-of-a-soft-glow": "Shadcn 404 Page — Hyperspace: streaks out of a soft glow",
+    "blueprint-a-floor-plan-that-sketches-itself": "Shadcn 404 Page — Blueprint: a floor plan that sketches itself",
+    "search-find-the-page-you-meant": "Shadcn 404 Page — Search: find the page you meant",
+    "broken-link-a-plug-that-never-quite-connects": "Shadcn 404 Page — Broken link: a plug that never quite connects",
+    "map-off-the-map-back-on-a-route": "Shadcn 404 Page — Map: off the map, back on a route"
   },
   "otp-input": {
     "email": "OTP Input — Email",
@@ -915,24 +913,32 @@
     "masonry-portfolio-variant-masonry-portfolio": "Portfolio Showcase — Masonry Portfolio — variant=\"masonry-portfolio\""
   },
   "pricing": {
+    "engagement-tiers": "Pricing — Engagement tiers",
     "selectable-workspace-plans": "Pricing — Selectable workspace plans",
+    "scale-cards": "Pricing — Scale cards",
+    "typographic-menu": "Pricing — Typographic menu",
+    "interactive-service-checklist": "Pricing — Interactive service checklist",
+    "retainer-tiers": "Pricing — Retainer tiers",
+    "spotlight-plans": "Pricing — Spotlight plans",
     "tiered-cards": "Pricing — Tiered cards",
     "elegant-cards": "Pricing — Elegant cards",
-    "minimal-cards": "Pricing — Minimal cards",
     "bordered-cards": "Pricing — Bordered cards",
     "dot-matrix-cards": "Pricing — Dot matrix cards",
-    "scale-cards": "Pricing — Scale cards",
     "quote-builder": "Pricing — Quote builder",
     "comparison-table": "Pricing — Comparison table",
-    "usage-slider": "Pricing — Usage slider",
-    "typographic-menu": "Pricing — Typographic menu",
-    "interactive-service-checklist": "Pricing — Interactive service checklist"
+    "usage-slider": "Pricing — Usage slider"
   },
   "product-details": {
     "color-swatch-synced-image-gallery-details": "Product Details — Color Swatch Synced Image Gallery Details",
     "modern-split-gallery-slider-details": "Product Details — Modern Split Gallery Slider Details",
     "floating-glassmorphism-card-details": "Product Details — Floating Glassmorphism Card Details",
     "bento-editorial-showcase-details": "Product Details — Bento Editorial Showcase Details"
+  },
+  "product-details-pro": {
+    "color-swatch-synced-gallery-pro": "Product Details Pro — Color Swatch Synced Gallery (Pro)",
+    "modern-split-gallery-slider-pro": "Product Details Pro — Modern Split Gallery Slider (Pro)",
+    "floating-card-pro": "Product Details Pro — Floating Card (Pro)",
+    "bento-editorial-showcase-pro": "Product Details Pro — Bento Editorial Showcase (Pro)"
   },
   "profile-card": {
     "aurora": "Profile Card — Aurora",

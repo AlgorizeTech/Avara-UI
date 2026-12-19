@@ -54,7 +54,6 @@ export type PricingVariant =
   | "scale"
   | "plans-pro"
   | "elegant"
-  | "minimal"
   | "bordered"
   | "builder"
   | "table"
@@ -68,7 +67,7 @@ interface LegacyVariant {
   variant?: PricingVariant;
 }
 
-const CARD_VARIANTS: readonly string[] = ["default", "elegant", "minimal", "bordered"];
+const CARD_VARIANTS: readonly string[] = ["default", "elegant", "bordered"];
 
 /**
  * @deprecated Use `PricingCards` from PricingCardsBlock for the four card skins,

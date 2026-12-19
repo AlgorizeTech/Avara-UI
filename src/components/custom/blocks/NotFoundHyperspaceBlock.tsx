@@ -1,191 +1,117 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-import { accentStyle } from "@/lib/accent";
 import {
-  BookOpen,
-  Home,
-  LayoutGrid,
-  Compass,
-} from "lucide-react";
+  BookOpenIcon,
+  HomeIcon,
+  LayoutGridIcon,
+  RocketIcon,
+} from "@/components/custom/ui/animated-icons";
 import {
-  type NotFoundAction,
-  type NotFoundBaseProps,
-  type NotFoundShortcutProps,
+  NotFoundActions,
+  NotFoundShell,
+  NotFoundShortcuts,
+  rise,
+  seeded,
+} from "@/components/custom/ui/not-found-parts";
+import type {
+  NotFoundBaseProps,
+  NotFoundShortcutProps,
 } from "@/components/custom/ui/not-found-types";
 
 export interface HyperspaceNotFoundSectionProps extends NotFoundBaseProps, NotFoundShortcutProps {}
 
+/** Light streaks leaving the centre, each at its own angle, speed and phase. */
+const STREAKS = Array.from({ length: 48 }, (_, i) => ({
+  angle: Math.round((i * 360) / 48 + (seeded(i, 1) - 0.5) * 6),
+  duration: 2.6 + seeded(i, 2) * 3,
+  phase: -seeded(i, 3) * 5,
+  length: 12 + Math.round(seeded(i, 4) * 10),
+}));
+
+function Warp() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(circle_at_center,transparent_0,transparent_16%,#000_42%,#000_62%,transparent_88%)]"
+    >
+      <div className="nf-loop absolute left-1/2 top-1/2 size-[min(70vmin,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[90px] [animation:nf-breathe_7s_ease-in-out_infinite]" />
+      {STREAKS.map((s, i) => (
+        <span
+          key={i}
+          className="absolute left-1/2 top-1/2 block h-0 w-0"
+          style={{ transform: `rotate(${s.angle}deg)` }}
+        >
+          <span
+            className="nf-loop block h-[1.5px] origin-left rounded-full bg-gradient-to-r from-transparent via-primary/60 to-foreground/80 blur-[0.6px]"
+            style={{
+              width: `${s.length}vmin`,
+              animation: `nf-warp ${s.duration}s cubic-bezier(0.5, 0, 0.9, 0.6) ${s.phase}s infinite`,
+            }}
+          />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function HyperspaceNotFoundSection({
   code = "404",
-  badge = "Error 404 • Page Not Found",
-  title = "Lost in Hyperspace?",
-  description = "The page you are looking for doesn't exist, was relocated, or is temporarily unavailable in this documentation.",
-  primaryAction = {
-    label: "Explore Documentation",
-    href: "#",
-    icon: <BookOpen className="h-4 w-4" />,
-  },
-  secondaryAction = {
-    label: "Back to Home",
-    href: "/",
-    icon: <Home className="h-4 w-4" />,
-  },
-  shortcutsTitle = "Popular Shortcuts",
+  title = "This page jumped out of orbit",
+  description = "The link may be old, or the page was moved. Head back to somewhere we know exists.",
+  primaryAction = { label: "Browse the docs", href: "/docs", icon: <BookOpenIcon className="size-4" /> },
+  secondaryAction = { label: "Back to home", href: "/", icon: <HomeIcon className="size-4" /> },
+  shortcutsTitle = "Popular destinations",
   shortcuts = [
-    {
-      label: "All Components",
-      href: "#",
-      icon: <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-primary" />,
-    },
-    {
-      label: "Installation",
-      href: "#",
-      icon: <BookOpen className="h-3.5 w-3.5 shrink-0 text-primary" />,
-    },
+    { label: "Components", href: "/docs/components", icon: <LayoutGridIcon /> },
+    { label: "Installation", href: "/docs/installation", icon: <BookOpenIcon /> },
+    { label: "Changelog", href: "/changelog", icon: <RocketIcon /> },
   ],
   showShortcuts = true,
   color,
+  linkComponent,
   className,
   ...props
 }: HyperspaceNotFoundSectionProps) {
-  const dynamicAccent = accentStyle(color);
-
-  const renderAction = (action?: NotFoundAction, isPrimary = false) => {
-    if (!action) return null;
-
-    const baseClass = isPrimary
-      ? "inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3 text-[14px] font-semibold tracking-[0.3px] text-background transition-all hover:bg-foreground/90 active:scale-[0.98] cursor-pointer"
-      : "inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-foreground/[0.04] px-7 py-3 text-[14px] font-medium text-foreground transition-all hover:bg-foreground/10 active:scale-[0.98] cursor-pointer";
-
-    const defaultIcon = isPrimary ? (
-      <BookOpen className="h-4 w-4" />
-    ) : (
-      <Home className="h-4 w-4" />
-    );
-    const actionIcon = action.icon !== undefined ? action.icon : defaultIcon;
-
-    if (action.href) {
-      return (
-        <a
-          href={action.href}
-          onClick={(e) => {
-            if (action.onClick) {
-              e.preventDefault();
-              action.onClick();
-            }
-          }}
-          className={baseClass}
-        >
-          {actionIcon}
-          <span>{action.label}</span>
-        </a>
-      );
-    }
-
-    return (
-      <button
-        type="button"
-        onClick={action.onClick}
-        className={baseClass}
-      >
-        {actionIcon}
-        <span>{action.label}</span>
-      </button>
-    );
-  };
-
   return (
-    <section
-      style={dynamicAccent}
-      className={cn(
-        "relative flex w-full h-full min-h-full flex-1 min-h-[580px] sm:min-h-[640px] lg:min-h-screen flex-col items-center justify-center overflow-hidden px-4 sm:px-6 py-12 text-center transition-colors duration-300 font-sans",
-        className
-      )}
-      {...props}
-    >
-      {/* Ambient Radial Background Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/3 top-1/3 -z-10 h-[300px] w-[300px] rounded-full bg-primary/5 blur-[100px]"
-      />
-
-      {/* Grid Pattern Background overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"
-      />
-
-      <div className="flex w-full max-w-2xl flex-col items-center justify-center">
-        {/* Status Badge */}
-        {badge && (
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.04] px-3.5 py-1 text-[12px] text-foreground/90 backdrop-blur border border-foreground/[0.06] select-none">
-            <Compass
-              className="h-3.5 w-3.5 animate-spin text-primary"
-              style={{ animationDuration: "10s" }}
-            />
-            <span>{badge}</span>
-          </div>
-        )}
-
-        {/* Big Code Heading */}
-        <h1 className="mt-6 select-none font-serif font-normal text-[clamp(88px,20vw,168px)] leading-none tracking-[-0.04em] text-primary">
+    <NotFoundShell color={color} className={className} {...props}>
+      <Warp />
+      <div className="flex w-full max-w-2xl flex-col items-center">
+        <h1
+          className="nf-focus select-none text-[clamp(4.5rem,19vw,6rem)] font-semibold leading-none tracking-[-0.04em] text-foreground [text-shadow:0_0_64px_color-mix(in_oklab,var(--primary)_40%,transparent)]"
+          style={rise(0)}
+        >
           {code}
         </h1>
-
-        {/* Title & Description */}
-        <div className="mt-6 max-w-lg">
-          <h2 className="font-serif font-normal text-[clamp(26px,3.6vw,46px)] leading-[1.15] tracking-[-0.02em] text-foreground mb-3">
-            {title}
-          </h2>
-          <p className="mx-auto max-w-[490px] text-[14px] sm:text-[15px] leading-[1.65] text-foreground/60">
-            {description}
-          </p>
-        </div>
-
-        {/* Primary Action Buttons */}
-        {(primaryAction || secondaryAction) && (
-          <div className="mt-7 flex w-full flex-col items-center justify-center gap-2.5 sm:flex-row">
-            {renderAction(primaryAction, true)}
-            {renderAction(secondaryAction, false)}
-          </div>
-        )}
-
-        {/* Quick Links Footer Card */}
-        {showShortcuts && shortcuts && shortcuts.length > 0 && (
-          <div className="mt-12 w-full max-w-md border-t border-foreground/[0.06] pt-6">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/30 select-none">
-              {shortcutsTitle}
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              {shortcuts.map((shortcut, idx) => {
-                const ItemTag = shortcut.href ? "a" : "button";
-                return (
-                  <ItemTag
-                    key={idx}
-                    href={shortcut.href}
-                    onClick={(e) => {
-                      if (shortcut.onClick) {
-                        e.preventDefault();
-                        shortcut.onClick();
-                      }
-                    }}
-                    className="flex items-center gap-2.5 rounded-lg bg-foreground/[0.04] p-2.5 text-left text-[13px] text-foreground/70 transition-all hover:bg-foreground/[0.07] hover:text-foreground cursor-pointer border border-transparent hover:border-foreground/[0.04]"
-                  >
-                    {shortcut.icon}
-                    <span className="truncate font-medium">{shortcut.label}</span>
-                  </ItemTag>
-                );
-              })}
-            </div>
-          </div>
+        <h2
+          className="nf-rise mt-6 max-w-lg text-balance text-[clamp(1.5rem,4.4vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.02em]"
+          style={rise(2)}
+        >
+          {title}
+        </h2>
+        <p
+          className="nf-rise mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[15px]"
+          style={rise(3)}
+        >
+          {description}
+        </p>
+        <NotFoundActions
+          className="mt-8"
+          primary={primaryAction}
+          secondary={secondaryAction}
+          linkComponent={linkComponent}
+          index={4}
+        />
+        {showShortcuts && (
+          <NotFoundShortcuts
+            className="mt-10"
+            title={shortcutsTitle}
+            items={shortcuts}
+            linkComponent={linkComponent}
+            index={7}
+          />
         )}
       </div>
-    </section>
+    </NotFoundShell>
   );
 }
 

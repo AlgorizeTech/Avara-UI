@@ -215,6 +215,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "process-stepper": lazyRetry(() => import("./demos/process-stepper-demo")),
   "process-timeline": lazyRetry(() => import("./demos/process-timeline-demo")),
   "product-details": lazyRetry(() => import("./demos/product-details-demo")),
+  "product-details-pro": lazyRetry(() => import("./demos/product-details-pro-demo")),
   "profile-card": lazyRetry(() => import("./demos/profile-card-demo")),
   "profile-page": lazyRetry(() => import("./demos/profile-page-demo")),
   "profile-page-split": lazyRetry(() => import("./demos/profile-page-split-demo")),

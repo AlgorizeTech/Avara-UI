@@ -106,8 +106,6 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
   "ScrollSplitCardsBlock.tsx": "scroll-split-cards",
-  "ErrorBlock.tsx": "error",
-  "NotFoundBlock.tsx": "not-found",
   "DesignsToolkitBlock.tsx": "designs-toolkit",
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
@@ -166,108 +164,86 @@ export const META: Record<string, ItemMeta> = {
     categories: ["scroll", "marketing", "data-display"],
     docs: "Named export: ModernScrollStack (also default export), DEFAULT_MODERN_SCROLL_STACK_ITEMS, ModernScrollStackItem, and ModernScrollStackProps.",
   },
-  "not-found": {
-    title: "Not Found",
-    description:
-      "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code.",
-  },
   "not-found-hyperspace": {
     title: "Not Found Hyperspace",
     description:
-      "A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+      "A full-page 404 with light streaks that fly out of a soft glow behind a focus-pulled 404, plus buttons and a shortcuts pill track with a sliding hover pill.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
   "not-found-animated-beam": {
-    title: "Not Found Animated Beam",
+    title: "Not Found Blueprint",
     description:
-      "A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
+      "A full-page 404 drawn as a CAD floor plan that sketches itself in, with a dimension line, a marked gap where the route is missing, a scan beam and a sheet index of links.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: AnimatedBeamNotFoundSection (the blueprint design; the item name is kept so existing installs keep working) and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `sheet` (the title-block label), `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-quantum-hologram": {
-    title: "Not Found Quantum Hologram",
+  "not-found-search": {
+    title: "Not Found Search",
     description:
-      "A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+      "A full-page 404 with a search field and a suggestions card. Category tabs use a sliding pill, the rows filter as you type and share a sliding hover pill.",
+    categories: ["marketing", "layout", "feedback", "forms"],
+    docs: "Named and default export: SearchNotFoundSection and the SearchNotFoundSectionProps type. Pass `suggestions` (NotFoundSuggestion[]: { label, description?, href, category?, icon? }; each category becomes a tab), `placeholder`, `onSearch(query)` for the submit, `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-kinetic-wireframe": {
-    title: "Not Found Kinetic Wireframe",
+  "not-found-broken-link": {
+    title: "Not Found Broken Link",
     description:
-      "A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+      "A full-page 404 with a plug and a socket that drift toward each other, the failed address in a small chip, and a shortcuts pill track.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: BrokenLinkNotFoundSection and the BrokenLinkNotFoundSectionProps type. Pass `path` (the failed address, shown struck through), `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-aurora-glass": {
-    title: "Not Found Aurora Glass",
+  "not-found-map": {
+    title: "Not Found Map",
     description:
-      "A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
+      "A full-page 404 over drifting topographic contours, with a dashed route that draws itself to a bobbing pin marked with a question mark. Good for shops, travel and delivery sites.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: MapNotFoundSection and the MapNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-component-wall": {
-    title: "Not Found Component Wall",
+  "ui-not-found-parts": {
     description:
-      "A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types.",
+      "The shared pieces of the not-found designs: the section shell that pauses off screen, the blur-in entrance keyframes, the two action buttons and the shortcuts list with a sliding hover pill.",
+    categories: ["marketing", "feedback"],
+    docs: "Exports NotFoundShell, NotFoundActions, NotFoundShortcuts, rise, seeded and the NOT_FOUND_TRAY, NOT_FOUND_WELL and NOT_FOUND_EASE class strings. Not used on its own.",
   },
   "ui-not-found-types": {
     description:
-      "The ShortcutItem and NotFoundAction types and the shared props used by the six not-found items.",
+      "The ShortcutItem, NotFoundAction and NotFoundSuggestion types and the shared props used by the not-found items.",
     categories: ["marketing", "feedback"],
-    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundBaseProps, NotFoundShortcutProps and NotFoundWallProps. Not used on its own.",
-  },
-  error: {
-    title: "Error",
-    description:
-      "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code.",
+    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundSuggestion, NotFoundBaseProps and NotFoundShortcutProps. Not used on its own.",
   },
   "error-terminal": {
     title: "Error Terminal",
     description:
-      "A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+      "A full-page error screen as a soft diagnostic console, with Trace, Request and Runtime tabs on a sliding pill, one-click copy, and retry and home actions. Use it for developer tools and root error boundaries.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library.",
+    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails` (shown on the Trace tab), `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library; motion stops under prefers-reduced-motion.",
   },
-  "error-modern-radar": {
-    title: "Error Modern Radar",
+  "error-unplugged": {
+    title: "Error Unplugged",
     description:
-      "A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
+      "A full-page error screen with an illustration of a cable pulled from its socket, a flickering spark and a large soft status number. Use it for a friendly 500 page in a consumer or SaaS app.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion.",
+    docs: "Named and default export: ErrorUnplugged and the ErrorUnpluggedProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorId` (shown as a copyable reference), `onRetry`, `onHome`, `onSupport` and `className`. It draws no surface of its own, so it sits on your page background. No animation library; motion stops under prefers-reduced-motion.",
   },
-  "error-service-pipeline": {
-    title: "Error Service Pipeline",
+  "error-status-board": {
+    title: "Error Status Board",
     description:
-      "A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
+      "A full-page incident screen with a Services tab (health, 30-day bars, latency) and a Timeline tab on a sliding pill. Use it for a 503 page on a platform that publishes its own status.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion.",
+    docs: "Named and default export: ErrorStatusBoard and the ErrorStatusBoardProps and IncidentUpdate types. Pass `services` (ServiceStatusItem[]: name, status, latency), `updates` (IncidentUpdate[]: time, label, state), `title`, `description`, `errorId` (the incident id), `onRetry`, `onHome`, `onSupport` (the subscribe action) and `className`. Both tabs stay mounted, so the card never changes height. No animation library; motion stops under prefers-reduced-motion.",
   },
-  "error-quantum-glitch": {
-    title: "Error Quantum Glitch",
+  "error-maintenance": {
+    title: "Error Maintenance",
     description:
-      "A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
+      "A full-page maintenance screen with a live countdown, an animated server rack and a notify-me email field. Use it for planned downtime and 503 pages.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
-  },
-  "error-prismatic-glass": {
-    title: "Error Prismatic Glass",
-    description:
-      "A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+    docs: "Named and default export: ErrorMaintenance and the ErrorMaintenanceProps type. Pass `resumeAt` (Date, timestamp or ISO string; the countdown starts after mount), `errorCode` (default \"503\"), `title`, `description`, `onNotify(email)` (may be async), and `className`. No animation library; motion stops under prefers-reduced-motion.",
   },
   "ui-error-kit": {
     description:
-      "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+      "The ServiceStatusItem type, shared base props, the copy and retry hook, the arrival and soft-loop hooks, and the status chip, copy chip and action row used by the four error items.",
     categories: ["marketing", "feedback"],
-    docs: "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
+    docs: "Named exports: useErrorActions, useErrorArrival, useSoftLoop, ErrorActions, StatusChip, CopyChip, PulseDot, ERROR_TRAY, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
   },
   "secure-envelope": {
     description:
@@ -1748,6 +1724,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["commerce", "marketing", "layout"],
     docs: "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `title`, `price`, `originalPrice`, `description`, `className`. Adaptable across mobile, tablet, and desktop viewports.",
   },
+  "product-details-pro": {
+    description:
+      "The product details page in the same four layouts, rebuilt as a calm, shadow-lit, conversion-first page: a swipeable gallery that blurs between photos, a sliding size pill, live savings and delivery dates, a stock bar, a sticky buy bar on phones and a reviews tab with a rating breakdown.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsPro and the ProductDetailsProProps, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated, ProductQuestion and ProductAddToBag types. Accepts `variant` (modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `zoomMode` (inner or side, color-sync-gallery only), `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `bundle`, `related`, `questions` (the last three on modern-split-gallery only) and `onAddToBag`. The saving and percentage off are worked out from `price` and `originalPrice`. Installs with ui-animated-icons.",
+  },
   "image-viewer": {
     description:
       "A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
@@ -2062,7 +2044,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
     categories: ["commerce", "marketing"],
-    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | minimal | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
+    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
   },
   "pricing-builder": {
     description:
@@ -2111,6 +2093,24 @@ export const META: Record<string, ItemMeta> = {
       "Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
     categories: ["commerce", "marketing"],
     docs: "Named exports: PricingPlansPro and the PlansProItem and PricingPlansProProps types. Pass `plans`, `defaultBillingCycle`, `defaultSelectedPlanId`, `defaultUsers`, `minUsers`, `maxUsers` and `scalePriceWithUsers`; `layoutMode` is responsive | horizontal | vertical and `compact` tightens it. `onOrder` receives { plan, billingCycle, users, totalPrice }; `orderHref` sets the button link.",
+  },
+  "pricing-spotlight": {
+    description:
+      "Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingSpotlight and the SpotlightPlan and PricingSpotlightProps types. Pass `plans` (id, title, description, monthlyPrice, yearlyPrice, priceLabel, usage, featuresTitle, features, buttonText, href, featured, badge). Write `description` as who the plan is for and when to upgrade. `defaultBilling`, `yearlySaveText`, `currency`, `period` and `footnote` set the copy. `color` themes the accent, `counting` animates prices, `linkComponent` defaults to <a>. Light and dark follow the theme tokens.",
+  },
+  "pricing-engagement": {
+    description:
+      "Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingEngagement and the EngagementPlan, EngagementAvatar and PricingEngagementProps types. Pass `plans` (badge, popularBadge, index, monthlyPrice, yearlyPrice, period, fixedTitle, description, features, buttonText, href, featured), `avatars`, `rating`, `proofText`, `titleLines` and `label`. `featuredImage` is an optional photo behind the dark card. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens.",
+  },
+  "pricing-retainer": {
+    description:
+      "Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingRetainer and the RetainerTier and PricingRetainerProps types. Pass `tiers` (title, subtitle, features, price, period, buttonText, href, featured); leave out `price` for a quoted tier. `label`, `titleLines`, `currency` and `featuredImage` set the copy and art. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens.",
   },
   "ui-pricing-theme": {
     description:
@@ -2631,6 +2631,12 @@ export const META: Record<string, ItemMeta> = {
       "Shared parts of the dashboard items: a card with header and loading, empty and error states, a stat tile, icon chip and round icon button, hatch textures, hatched bars, semi and tick gauges, a heatmap, mini and area charts, barcode bars, striped progress, a card face, a route card with its step timeline, a flag badge and locale-aware money, percent and date helpers.",
     categories: ["data-display"],
     docs: "Not used on its own: the dashboard items import it. Named exports: DashCard, StatTile, IconChip, RoundIconButton, HatchPattern, hatchBackground, HatchedBarChart, SemiGauge, TickGauge, Heatmap, MiniChart, AreaLineChart, BarcodeBars, StripedProgress, CreditCard, RouteCard, StepTimeline, TickRings, FlagBadge, Money, Percent, formatCurrency, formatNumber, formatPercent, formatDate and useControllableState. Every label, number and series arrives as a prop; sizes follow the container with container queries.",
+  },
+  "ui-dashboard-menus": {
+    description:
+      "The top-bar menus the dashboard items share: an account popover with a face, plan chip and entries, a notifications popover with tabs, and a search dialog that opens the nested command palette from the trigger you draw.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the dashboard items import it. Named exports: DashboardAccountMenu (user, items, onSelect), DashboardNotifications (tabs, onOpenItem), DashboardSearch (render prop with open and ref), TopActionMenu (gives a top-bar button the menu its id calls for) and DEFAULT_ACCOUNT_ITEMS.",
   },
   "ui-wallet-parts": {
     description:

@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useState, type ElementType, type ReactNode } from "react";
+import { createElement, useMemo, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
   ArrowDownIcon,
@@ -42,6 +42,8 @@ import {
   DialogTrigger,
 } from "./DialogBlock";
 import { InputBlock } from "./InputBlock";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+import { DashboardAccountMenu, TopActionMenu } from "@/components/custom/ui/dashboard-menus";
 import { Popover, PopoverContent, PopoverItem, PopoverLabel, PopoverList, PopoverTrigger } from "./PopoverBlock";
 import { SelectBlock } from "./SelectBlock";
 
@@ -71,7 +73,11 @@ export interface WalletMenuItem {
 
 export interface WalletRange {
   id: string;
+  /** Name in the picker's quick list, for example `Summer`. */
   label: string;
+  /** ISO dates, `2025-06-29`. */
+  from: string;
+  to: string;
 }
 
 export interface WalletCardData {
@@ -205,6 +211,8 @@ export interface WalletDashboardProps {
   range?: string;
   defaultRange?: string;
   onRangeChange?: (id: string) => void;
+  /** Called with the dates of any range chosen, quick or typed in. */
+  onDatesChange?: (range: { from: Date; to: Date }) => void;
   period?: string;
   defaultPeriod?: string;
   onPeriodChange?: (id: string) => void;
@@ -228,6 +236,10 @@ const SETTLE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const FOCUS = "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const CARD =
   "rounded-[20px] bg-card shadow-none ring-0 [&>div]:!py-5 [&_h3]:text-[13px] [&_h3]:font-semibold [&_h3]:tracking-tight [&_header_p]:text-xs";
+const isoDay = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, (m ?? 1) - 1, d ?? 1);
+};
 const PILL_BUTTON =
   "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-card px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 hover:bg-card/70 active:scale-[0.98] [&_svg]:size-4";
 const STATUS_DOT: Record<WalletTransactionStatus, string> = {
@@ -345,6 +357,7 @@ export function WalletDashboard({
   range: rangeProp,
   defaultRange,
   onRangeChange,
+  onDatesChange,
   period: periodProp,
   defaultPeriod,
   onPeriodChange,
@@ -366,6 +379,16 @@ export function WalletDashboard({
   const [direction, setDirection] = useControllableState<WalletDirection>(directionProp, defaultDirection, onDirectionChange);
 
   const activeRange = data.ranges.find((r) => r.id === rangeId) ?? data.ranges[0];
+  // A range typed in on the calendar that is none of the quick ones.
+  const [customRange, setCustomRange] = useState<DateRange | null>(null);
+  const rangeValue: DateRange =
+    customRange ?? (activeRange ? { from: isoDay(activeRange.from), to: isoDay(activeRange.to) } : { from: null, to: null });
+  const pickRange = (picked: { from: Date; to: Date }) => {
+    const hit = data.ranges.find((r) => isoDay(r.from).getTime() === picked.from.getTime() && isoDay(r.to).getTime() === picked.to.getTime());
+    setCustomRange(hit ? null : picked);
+    if (hit) setRangeId(hit.id);
+    onDatesChange?.(picked);
+  };
   const series = engagement.series[period] ?? [];
   const money = (value: number, decimals = 2) => formatCurrency(value, { locale, currency, decimals });
   const initials = data.user.name
@@ -442,20 +465,20 @@ export function WalletDashboard({
 
         <div className="ml-auto flex items-center gap-2 @3xl/dash:ml-0">
           {data.topActions.map((action) => (
-            <RoundIconButton
-              key={action.id}
-              label={action.label}
-              tone="well"
-              size="md"
-              dot={action.dot}
-              className={cn("size-10 [&>span]:right-[10px] [&>span]:top-[10px] [&>span]:size-1.5", !action.dot && "hidden @sm/dash:inline-grid")}
-              onClick={() => onTopAction?.(action.id)}
-            >
-              {action.icon}
-            </RoundIconButton>
+            <TopActionMenu key={action.id} id={action.id} label={action.label}>
+              <RoundIconButton
+                label={action.label}
+                tone="well"
+                size="md"
+                dot={action.dot}
+                className={cn("size-10 [&>span]:right-[10px] [&>span]:top-[10px] [&>span]:size-1.5", !action.dot && "hidden @sm/dash:inline-grid")}
+                onClick={() => onTopAction?.(action.id)}
+              >
+                {action.icon}
+              </RoundIconButton>
+            </TopActionMenu>
           ))}
-          <Popover>
-            <PopoverTrigger>
+          <DashboardAccountMenu user={data.user} items={data.userMenu} onSelect={onUserMenu} imageComponent={imageComponent}>
               <button type="button" aria-label={labels.userMenu} className={cn("flex h-10 cursor-pointer items-center gap-1.5 rounded-full", FOCUS)}>
                 <span className="inline-grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-primary/15 text-[11px] font-semibold text-primary">
                   {data.user.image
@@ -464,16 +487,7 @@ export function WalletDashboard({
                 </span>
                 <ChevronDownIcon className="hidden size-3 text-muted-foreground @md/dash:block" />
               </button>
-            </PopoverTrigger>
-            <PopoverContent align="end" portal className="w-52">
-              <PopoverLabel>{data.user.name}</PopoverLabel>
-              <PopoverList>
-                {data.userMenu.map((item) => (
-                  <PopoverItem key={item.id} compact leading={item.icon} label={item.label} destructive={item.destructive} onClick={() => onUserMenu?.(item.id)} />
-                ))}
-              </PopoverList>
-            </PopoverContent>
-          </Popover>
+            </DashboardAccountMenu>
         </div>
       </div>
 
@@ -483,28 +497,17 @@ export function WalletDashboard({
           {data.greeting.lead} <span className="text-muted-foreground">{data.greeting.name}</span>
         </h1>
         <div className="flex items-center gap-2">
-          <Popover>
-            <PopoverTrigger>
-              <button type="button" aria-label={labels.dateRange} className={cn(PILL_BUTTON, SETTLE, FOCUS)}>
-                <CalendarIcon />
-                <span className="tabular-nums">{activeRange?.label}</span>
-                <ChevronDownIcon className="!size-3 text-muted-foreground" />
-              </button>
-            </PopoverTrigger>
-            <PopoverContent align="end" portal className="w-52">
-              <PopoverList>
-                {data.ranges.map((item) => (
-                  <PopoverItem
-                    key={item.id}
-                    compact
-                    label={item.label}
-                    trailing={item.id === rangeId ? <CheckIcon className="size-3.5 text-primary" /> : null}
-                    onClick={() => setRangeId(item.id)}
-                  />
-                ))}
-              </PopoverList>
-            </PopoverContent>
-          </Popover>
+          <div aria-label={labels.dateRange} className="h-10 w-[15.5rem] shrink-0">
+            <DateRangePicker
+              months={1}
+              locale={locale}
+              placeholder={labels.dateRange}
+              value={rangeValue}
+              onChange={setCustomRange}
+              onComplete={pickRange}
+              className="[&_.h-14]:h-10 [&_.ui-dp[data-state=closed]]:w-full! [&_.ui-dp]:p-0 [&_.ui-dp>button]:h-10 [&_.ui-dp>button]:bg-card [&_.ui-dp>button]:text-[13px] [&_.ui-dp>button>span:first-child]:shadow-none"
+            />
+          </div>
           <AddWalletDialog labels={labels} currencies={data.currencies} onCreate={(wallet) => onAddWallet?.(wallet)} />
         </div>
       </div>

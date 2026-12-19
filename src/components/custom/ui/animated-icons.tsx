@@ -1603,3 +1603,13 @@ export const PercentIcon = defineIcon("Percent", "pulse", [
   ["circle", {"cx":"6.5","cy":"6.5","r":"2.5"}],
   ["circle", {"cx":"17.5","cy":"17.5","r":"2.5"}],
 ]);
+
+export const FlameIcon = defineIcon("Flame", "pulse", [
+  ["path", {"d":"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"}],
+]);
+
+export const BanknoteIcon = defineIcon("Banknote", "pulse", [
+  ["rect", {"width":"20","height":"12","x":"2","y":"6","rx":"2"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+  ["path", {"d":"M6 12h.01M18 12h.01"}],
+]);

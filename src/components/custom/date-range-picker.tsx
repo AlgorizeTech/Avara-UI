@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type KeyboardEvent,
 } from "react";
 import { cn } from "@/lib/utils";
@@ -126,7 +127,7 @@ const defaultPresets = (): DateRangePreset[] => {
 // `inline`: the card on the page. `tray`: how far the popover grows past the field.
 // `panel`: the cap on the calendar inside the tray.
 const SIZES = {
-  one: { inline: "max-w-[20rem]", tray: "max-w-[20rem]", panel: "max-w-[20rem]" },
+  one: { inline: "max-w-[20rem]", tray: "w-[max(100%,min(20rem,calc(100vw-2rem)))]", panel: "max-w-[20rem]" },
   oneRail: {
     inline: "max-w-[20rem] sm:max-w-[29rem]",
     tray: "max-w-[20rem] sm:w-[min(29rem,calc(100vw-2rem))] sm:max-w-none",
@@ -281,6 +282,25 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     const fieldText = useSwapIn<HTMLSpanElement>(rangeText, 0, 6);
 
     const size = SIZES[months === 2 ? (presetList ? "twoRail" : "two") : presetList ? "oneRail" : "one"];
+
+    // The tray grows centred on the field. Near an edge that would push it out of the
+    // window (or the preview card), so it slides toward the side that has room.
+    const [shift, setShift] = useState(0);
+    useEffect(() => {
+      const root = rootRef.current;
+      if (!open || !root) return;
+      const box = root.getBoundingClientRect();
+      const k = root.offsetWidth > 0 ? box.width / root.offsetWidth : 1;
+      const card = root.closest<HTMLElement>("[data-overlay-boundary]")?.getBoundingClientRect();
+      const lo = ((card?.left ?? 0) - box.left) / k;
+      const hi = ((card?.right ?? window.innerWidth) - box.left) / k;
+      const room = hi - lo;
+      const up = (px: number) => window.matchMedia(`(min-width: ${px}px)`).matches;
+      const rem = presetList ? (months === 2 && up(768) ? 49 : up(640) ? 29 : 0) : months === 2 && up(768) ? 39 : months === 2 ? 0 : 20;
+      const w = Math.max(root.offsetWidth, Math.min(rem * 16, room - 32));
+      const left = (root.offsetWidth - w) / 2;
+      setShift(Math.round(Math.max(lo + 16 - left, Math.min(0, hi - 16 - (left + w)))));
+    }, [open, months, presetList]);
     const described = helperText ? `${uid}-help` : undefined;
 
     const panel = (
@@ -346,9 +366,11 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             <style>{DATE_PICKER_CSS}</style>
             <div
               data-state={open ? "open" : "closed"}
+              style={{ "--dp-shift": `${open ? shift : 0}px` } as CSSProperties}
               className={cn(
-                "ui-dp absolute left-1/2 top-0 w-full -translate-x-1/2 rounded-[1.75rem] bg-card p-1.5",
-                "transition-[box-shadow,width] duration-700 motion-reduce:transition-none",
+                "ui-dp absolute left-1/2 top-0 w-full rounded-[1.75rem] bg-card p-1.5",
+                "[transform:translateX(calc(-50%_+_var(--dp-shift,0px)))]",
+                "transition-[box-shadow,width,transform] duration-700 motion-reduce:transition-none",
                 SOFT,
                 size.tray,
                 "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] data-[state=open]:ring-1 data-[state=open]:ring-[#F7F7F6] dark:data-[state=open]:ring-border/60",

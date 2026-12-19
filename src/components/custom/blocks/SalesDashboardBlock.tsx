@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { cn } from "@/lib/utils";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
 import { ArrowUpRightIcon, CheckIcon } from "@/components/custom/ui/animated-icons";
 import {
   DashCard,
@@ -16,6 +17,7 @@ import {
   type HatchedBarDatum,
 } from "@/components/custom/ui/dashboard-kit";
 import { TD, TH, TableCheckbox } from "@/components/custom/ui/table-parts";
+import { TopActionMenu } from "@/components/custom/ui/dashboard-menus";
 import { Popover, PopoverContent, PopoverItem, PopoverList, PopoverTrigger } from "./PopoverBlock";
 import { SelectBlock } from "./SelectBlock";
 
@@ -109,6 +111,10 @@ export interface SalesDashboardData {
 
 export interface SalesLabels {
   export: string;
+  /** Placeholder of the date range, for example `Date range`. */
+  dateRange: string;
+  /** The line under each KPI once a range is picked. `{from}` and `{to}` are replaced with the dates. */
+  rangeCaption: string;
   filter: string;
   period: string;
   selectAll: string;
@@ -151,6 +157,9 @@ export interface SalesDashboardProps {
   defaultSelectedIds?: string[];
   onSelectionChange?: (ids: string[]) => void;
 
+  /** ISO dates, `2024-12-01`. The KPI captions follow the range the user picks. */
+  defaultRange?: { from: string; to: string };
+  onRangeChange?: (range: { from: Date; to: Date }) => void;
   onExport?: () => void;
   onTopAction?: (id: string) => void;
   /** The round arrow of a KPI card. */
@@ -242,6 +251,8 @@ export function SalesDashboard({
   selectedIds: selectedProp,
   defaultSelectedIds,
   onSelectionChange,
+  defaultRange,
+  onRangeChange,
   onExport,
   onTopAction,
   onKpiOpen,
@@ -249,6 +260,15 @@ export function SalesDashboard({
   className,
 }: SalesDashboardProps) {
   const { activity, performance, users, transactions } = data;
+  const [range, setRange] = useState<DateRange>(() => {
+    const day = (iso?: string) => (iso ? new Date(`${iso}T00:00:00`) : null);
+    return { from: day(defaultRange?.from), to: day(defaultRange?.to) };
+  });
+  const rangeCaption = (fallback: string) => {
+    if (!range.from || !range.to) return fallback;
+    const fmt = new Intl.DateTimeFormat(locale, { month: "short", day: "2-digit", year: "numeric" });
+    return labels.rangeCaption.replace("{from}", fmt.format(range.from)).replace("{to}", fmt.format(range.to));
+  };
   const [period, setPeriod] = useControllableState(periodProp, defaultPeriod ?? activity.periods[0]?.value ?? "", onPeriodChange);
   const [statuses, setStatuses] = useControllableState<SalesOrderStatus[]>(filterProp, defaultStatusFilter ?? [], onFilterChange);
   const [selected, setSelected] = useControllableState<string[]>(selectedProp, defaultSelectedIds ?? [], onSelectionChange);
@@ -275,6 +295,17 @@ export function SalesDashboard({
             <p className="truncate text-xs text-muted-foreground @2xl/dash:text-[9.5px] @2xl/dash:leading-[14px]">{data.subtitle}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2 @2xl/dash:gap-[10px]">
+            <div className="hidden h-10 w-[12.5rem] shrink-0 @lg/dash:block @2xl/dash:h-8 @2xl/dash:w-[150px]">
+              <DateRangePicker
+                months={1}
+                locale={locale}
+                placeholder={labels.dateRange}
+                value={range}
+                onChange={setRange}
+                onComplete={onRangeChange}
+                className="[&_.h-14]:h-10 @2xl/dash:[&_.h-14]:h-8 [&_.ui-dp[data-state=closed]]:w-full! [&_.ui-dp]:p-0 [&_.ui-dp>button]:h-10 @2xl/dash:[&_.ui-dp>button]:h-8 [&_.ui-dp>button]:gap-1.5 [&_.ui-dp>button]:bg-card [&_.ui-dp>button]:p-[3px] [&_.ui-dp>button]:pr-2.5 [&_.ui-dp>button]:text-xs @2xl/dash:[&_.ui-dp>button]:text-[9px] [&_.ui-dp>button>span:first-child]:size-8 @2xl/dash:[&_.ui-dp>button>span:first-child]:size-[26px] [&_.ui-dp>button>span:first-child]:shadow-none [&_.ui-dp>button_svg]:size-3.5"
+              />
+            </div>
             <button
               type="button"
               onClick={onExport}
@@ -288,16 +319,17 @@ export function SalesDashboard({
               <span className="hidden @md/dash:inline">{labels.export}</span>
             </button>
             {data.topActions.map((action) => (
-              <RoundIconButton
-                key={action.id}
-                label={action.label}
-                tone="card"
-                dot={action.dot}
-                className="@2xl/dash:size-8 @2xl/dash:[&_svg:not([class*='size-'])]:size-3.5"
-                onClick={() => onTopAction?.(action.id)}
-              >
-                {action.icon}
-              </RoundIconButton>
+              <TopActionMenu key={action.id} id={action.id} label={action.label}>
+                <RoundIconButton
+                  label={action.label}
+                  tone="card"
+                  dot={action.dot}
+                  className="@2xl/dash:size-8 @2xl/dash:[&_svg:not([class*='size-'])]:size-3.5"
+                  onClick={() => onTopAction?.(action.id)}
+                >
+                  {action.icon}
+                </RoundIconButton>
+              </TopActionMenu>
             ))}
             <Popover>
               <PopoverTrigger>
@@ -361,7 +393,7 @@ export function SalesDashboard({
                 className="-mt-1 block text-[30px] leading-9 @2xl/dash:-mt-[10px] @2xl/dash:text-[28px] @2xl/dash:leading-[34px]"
               />
               <div aria-hidden className="mb-2 mt-3 h-px bg-muted @2xl/dash:mt-[9px]" />
-              <p className="text-xs text-muted-foreground @2xl/dash:text-[9px] @2xl/dash:leading-[13px]">{kpi.caption}</p>
+              <p className="text-xs text-muted-foreground @2xl/dash:text-[9px] @2xl/dash:leading-[13px]">{rangeCaption(kpi.caption)}</p>
             </DashCard>
           ))}
 

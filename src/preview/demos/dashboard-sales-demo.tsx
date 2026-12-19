@@ -117,6 +117,8 @@ const DATA: SalesDashboardData = {
 
 const LABELS: SalesLabels = {
   export: "Export",
+  dateRange: "Date range",
+  rangeCaption: "From {from} - {to}",
   filter: "Filter",
   period: "Period",
   selectAll: "Select all rows",
@@ -156,6 +158,7 @@ export default function DashboardSalesDemo() {
             data={DATA}
             labels={LABELS}
             locale="en-US"
+            defaultRange={{ from: "2024-12-01", to: "2025-01-30" }}
             exportIcon={<DownloadIcon />}
             filterIcon={<FunnelIcon />}
             leading={<IndicatorSidebarTrigger label="Open menu" className="bg-card" />}

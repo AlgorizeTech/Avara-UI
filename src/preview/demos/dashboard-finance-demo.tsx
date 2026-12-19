@@ -71,6 +71,7 @@ const SIDEBAR_GROUPS: GroupedSidebarGroup[] = [
 
 const LABELS: FinanceLabels = {
   searchPlaceholder: "Search",
+  dateRange: "Date range",
   searchLabel: "Search the dashboard",
   export: "Export",
   send: "Send money",

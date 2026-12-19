@@ -13,162 +13,317 @@ An admin dashboard home driven entirely by props.
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/dashboard-commerce.json
+npx shadcn@latest add https://avaraui.com/r/dashboard.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/dashboard-commerce
+npx shadcn@latest add @avara-ui/dashboard
 ```
 
-## Dashboard: Commerce
+## Admin overview
 
-A top bar that folds into a menu, KPI tiles, a profit chart, a success gauge, orders and a sales breakdown.
+Switch Daily, Weekly and Monthly, open a metric tab, and hover the gauge or a legend row to light up a share.
 
-- Pass `data` with the KPIs, profit series, success rate, order rows and sales shares.
-- `labels` carries every string; narrow widths turn the navigation into a menu.
+- Pass `metrics` with one series per period (`day`, `week`, `month`), oldest first. The last point is the current one and wears the accent.
+- `links` give each panel a round open button. Pass `linkComponent={Link}` from `next/link` in a Next.js app.
 
 ```tsx
 "use client";
 
+import { useTheme } from "next-themes";
 import {
-  CommerceDashboard,
-  type CommerceDashboardData,
-  type CommerceLabels,
-} from "@/components/custom/blocks/CommerceDashboardBlock";
+  CompactSidebar,
+  CompactSidebarFooter,
+  CompactSidebarProvider,
+  CompactSidebarTrigger,
+  type CompactSidebarGroup,
+} from "@/components/custom/blocks/SidebarCompactBlock";
 import {
-  ChartLineIcon,
-  CoinsIcon,
-  RotateCcwIcon,
+  ChartColumnBigIcon,
+  CircleHelpIcon,
+  FileTextIcon,
+  LayoutGridIcon,
+  MailIcon,
+  SettingsIcon,
   UsersIcon,
-  WalletIcon,
 } from "@/components/custom/ui/animated-icons";
 
-// SAMPLE DATA: replace with the response of your API. Nothing below is read by the component itself.
-const FACE =
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg";
+import {
+  CreditCard,
+  FileText,
+  Mail,
+  PenLine,
+  UserPlus,
+  UsersRound,
+  Wallet,
+} from "lucide-react";
+import {
+  Dashboard,
+  type DashboardActivity,
+  type DashboardAuthor,
+  type DashboardMetric,
+  type DashboardPeriod,
+  type DashboardPoint,
+  type DashboardShare,
+  type DashboardTotal,
+} from "@/components/custom/blocks/DashboardBlock";
 
-const thumb = (fill: string) =>
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='#f1f1ef'/><rect x='18' y='14' width='28' height='36' rx='7' fill='${fill}'/><rect x='24' y='22' width='16' height='10' rx='3' fill='#fff' fill-opacity='.55'/></svg>`,
-  );
+// Replace everything below with your API's numbers — the section only reads props.
 
-const MONTHS = ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const REVENUE = [38000, 52000, 41000, 30000, 49000, 83000, 47000, 36000];
-const SALES = [61200, 75400, 68100, 52300, 73940, 91200, 70800, 59900];
+const DAYS = ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"];
+const WEEKS = ["Sep 1", "Sep 8", "Sep 15", "Sep 22", "Sep 29"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
 
-const DATA: CommerceDashboardData = {
-  brand: {
-    name: "Brand",
-    logo: <span className="inline-grid size-6 place-items-center rounded-md bg-foreground text-[11px] font-bold text-background">B</span>,
+/** One series per period from plain numbers, oldest first. */
+const series = (
+  day: number[],
+  week: number[],
+  month: number[],
+): Record<DashboardPeriod, DashboardPoint[]> => ({
+  day: day.map((value, i) => ({ label: DAYS[i] ?? "", shortLabel: DAYS[i]?.charAt(0), value })),
+  week: week.map((value, i) => ({
+    label: WEEKS[i] ?? "",
+    shortLabel: WEEKS[i]?.split(" ")[1],
+    fullLabel: `Week of ${WEEKS[i]}`,
+    value,
+  })),
+  month: month.map((value, i) => ({ label: MONTHS[i] ?? "", shortLabel: MONTHS[i]?.charAt(0), value })),
+});
+
+const TOTALS: DashboardTotal[] = [
+  { label: "Total users", value: 12480, icon: <UsersRound /> },
+  { label: "Published posts", value: 1284, icon: <FileText /> },
+  { label: "Messages received", value: 3906, icon: <Mail /> },
+  { label: "Completed payments", value: 8215, icon: <CreditCard /> },
+];
+
+const METRICS: DashboardMetric[] = [
+  {
+    id: "users",
+    label: "New users",
+    icon: <UserPlus />,
+    noun: ["new user", "new users"],
+    series: series(
+      [38, 42, 29, 51, 47, 58, 24],
+      [212, 248, 231, 265, 96],
+      [820, 910, 1040, 980, 1120, 1210, 1185, 1302, 1094],
+    ),
+    change: { day: 12.5, week: 6.8, month: 9.1 },
   },
-  nav: [
-    { id: "dashboard", label: "Dashboard" },
-    { id: "sales", label: "Sales" },
-    { id: "customers", label: "Customers" },
-    { id: "reports", label: "Reports" },
-    { id: "orders", label: "Orders" },
+  {
+    id: "posts",
+    label: "Posts",
+    icon: <PenLine />,
+    noun: ["post", "posts"],
+    series: series(
+      [6, 9, 4, 7, 8, 11, 3],
+      [34, 41, 38, 45, 12],
+      [120, 134, 151, 142, 160, 171, 166, 184, 149],
+    ),
+    change: { day: -4.2, week: 3.1, month: 5.6 },
+  },
+  {
+    id: "messages",
+    label: "Messages",
+    icon: <Mail />,
+    noun: ["message", "messages"],
+    series: series(
+      [22, 18, 25, 31, 27, 34, 14],
+      [118, 132, 125, 141, 48],
+      [480, 512, 560, 535, 590, 624, 610, 655, 571],
+    ),
+    change: { day: 2.3, week: -1.8, month: 4.4 },
+  },
+  {
+    id: "revenue",
+    label: "Revenue",
+    icon: <Wallet />,
+    currency: "USD",
+    series: series(
+      [3120, 2840, 1960, 4210, 3870, 4520, 1880],
+      [18200, 21400, 19800, 23100, 7400],
+      [62000, 68500, 74200, 71800, 79400, 84100, 82600, 90300, 76800],
+    ),
+    change: { day: 6.2, week: 4.9, month: 7.7 },
+  },
+];
+
+// Times relative to now, so the feed always reads as recent.
+const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);
+
+const ACTIVITY: DashboardActivity[] = [
+  { id: 1, type: "user", title: "Priya Nair", subtitle: "Signed up on the Pro plan", date: minutesAgo(4) },
+  { id: 2, type: "payment", title: "$249.00 from Daniel Brooks", subtitle: "Team plan, yearly", date: minutesAgo(18) },
+  { id: 3, type: "message", title: "Question about invoices", subtitle: "marcus@northwind.io", date: minutesAgo(42) },
+  { id: 4, type: "post", title: "Designing calmer dashboards", subtitle: "By Ayesha Rahman", date: minutesAgo(95) },
+  { id: 5, type: "payment", title: "$49.00 from Sofia Alvarez", subtitle: "Pro plan, monthly", status: "pending", date: minutesAgo(150) },
+  { id: 6, type: "user", title: "Liam O'Connor", subtitle: "Invited by Ayesha Rahman", date: minutesAgo(190) },
+  { id: 7, type: "message", title: "Partnership enquiry", subtitle: "hello@lumen.studio", date: minutesAgo(26 * 60) },
+  { id: 8, type: "post", title: "Release notes: September", subtitle: "By Marcus Chen", date: minutesAgo(28 * 60) },
+  { id: 9, type: "payment", title: "$129.00 from Hana Kobayashi", subtitle: "Team plan, monthly", status: "failed", date: minutesAgo(30 * 60) },
+  { id: 10, type: "user", title: "Omar Haddad", subtitle: "Signed up on the Free plan", date: minutesAgo(50 * 60) },
+  { id: 11, type: "post", title: "Building accessible components", subtitle: "By Daniel Brooks", date: minutesAgo(52 * 60) },
+  { id: 12, type: "message", title: "Feature request: Custom themes", subtitle: "dev@acme.corp", date: minutesAgo(55 * 60) },
+  { id: 13, type: "payment", title: "$399.00 from Acme Corp", subtitle: "Enterprise plan, yearly", date: minutesAgo(58 * 60) },
+  { id: 14, type: "post", title: "State management in 2026", subtitle: "By Priya Nair", date: minutesAgo(65 * 60) },
+  { id: 15, type: "message", title: "Webhook integration bug", subtitle: "support@startup.co", date: minutesAgo(70 * 60) },
+];
+
+const SOURCES: Record<DashboardPeriod, DashboardShare[]> = {
+  day: [
+    { id: "google", label: "Google", value: 412 },
+    { id: "direct", label: "Direct", value: 268 },
+    { id: "linkedin", label: "LinkedIn", value: 131 },
+    { id: "newsletter", label: "Newsletter", value: 74 },
+    { id: "x", label: "X", value: 38 },
   ],
-  user: { name: "Alex Morgan", role: "Admin", image: FACE },
-  greeting: "Welcome, Alex",
-  greetingEmoji: <span aria-hidden>👋</span>,
-  subtitle: "An overview of customer insights, sales performance, and revenue analytics.",
-  stats: [
-    { id: "sales", label: "Total Sales", value: 12485, kind: "number", icon: <ChartLineIcon />, delta: 3.1, deltaCaption: "vs Last Week" },
-    { id: "revenue", label: "Total Revenue", value: 68837, kind: "money", icon: <CoinsIcon />, delta: 2.4, deltaCaption: "vs Last Week" },
-    { id: "customers", label: "Active Customers", value: 4263, kind: "number", icon: <UsersIcon />, delta: 1.8, deltaCaption: "New Customers" },
-    { id: "refunds", label: "Refund Requests", value: 187, kind: "number", icon: <RotateCcwIcon />, delta: -0.6, deltaCaption: "vs Last Week" },
+  week: [
+    { id: "google", label: "Google", value: 2680 },
+    { id: "direct", label: "Direct", value: 1712 },
+    { id: "linkedin", label: "LinkedIn", value: 905 },
+    { id: "newsletter", label: "Newsletter", value: 640 },
+    { id: "x", label: "X", value: 251 },
   ],
-  profit: {
-    title: "Total Profit Overview",
-    total: 98643.24,
-    delta: 8.4,
-    legend: { sales: "Total Sales", revenue: "Total Revenue" },
-    activeIndex: 4,
-    series: MONTHS.map((label, i) => ({ label, fullLabel: `${label} 2026`, value: REVENUE[i], sales: SALES[i] })),
-  },
-  success: {
-    title: "Success Rate",
-    value: 72.5,
-    caption: "Sales Growth",
-    stats: [
-      { id: "number", label: "Sales Number", value: 2543, kind: "number", icon: <ChartLineIcon />, delta: 4.2, deltaCaption: "" },
-      { id: "revenue", label: "Total Revenue", value: 31400, kind: "money", icon: <WalletIcon />, delta: 5.1, deltaCaption: "" },
-    ],
-  },
-  orders: {
-    title: "Recent Orders",
-    subtitle: "Keep track of all orders here",
-    columns: { number: "Order ID", product: "Product Name", customer: "Customer", date: "Date", payment: "Payment", amount: "Amount", status: "Status", action: "Action" },
-    categories: [
-      { value: "wearables", label: "Wearables" },
-      { value: "home", label: "Home Office" },
-      { value: "audio", label: "Audio" },
-    ],
-    statuses: [
-      { value: "completed", label: "Completed" },
-      { value: "pending", label: "Pending" },
-      { value: "cancelled", label: "Cancelled" },
-    ],
-    rows: [
-      { id: "o1", number: "#10248", product: { name: "Smartwatch Pro X", imageSrc: thumb("#e11d48"), extra: "+3 other products" }, customer: "Shakil Ahmed", date: "2026-01-21", payment: "Mastercard", amount: 299, category: "wearables", status: "completed", statusLabel: "Completed" },
-      { id: "o2", number: "#10246", product: { name: "Office Chair Deluxe", imageSrc: thumb("#3f3f46") }, customer: "Arafat Hossain", date: "2026-01-21", payment: "Visa", amount: 450, category: "home", status: "pending", statusLabel: "Pending" },
-      { id: "o3", number: "#10247", product: { name: "Laptop Stand Ergonomic", imageSrc: thumb("#a1a1aa") }, customer: "Nusrat Jahan", date: "2026-01-22", payment: "PayPal", amount: 89.5, category: "home", status: "completed", statusLabel: "Completed" },
-      { id: "o4", number: "#10245", product: { name: "Wireless Earbuds Max", imageSrc: thumb("#27272a"), extra: "+2 other products" }, customer: "Tania Akter", date: "2026-01-22", payment: "Mastercard", amount: 120, category: "audio", status: "cancelled", statusLabel: "Cancelled" },
-    ],
-  },
-  sales: {
-    title: "Sales Overview",
-    segments: [
-      { id: "organic", label: "Organic", value: 40.78 },
-      { id: "referral", label: "Referral", value: 28.24 },
-      { id: "direct", label: "Direct", value: 21.16 },
-    ],
-    columns: { product: "Product Name", percent: "Percent", earnings: "Earnings" },
-    products: [
-      { id: "p1", name: "EcoBottle Smart Flask", imageSrc: thumb("#2563eb"), percent: 40, earnings: 27000 },
-      { id: "p2", name: "ZERO Wireless Earbuds", imageSrc: thumb("#18181b"), percent: 35, earnings: 23600 },
-      { id: "p3", name: "ErgoFlex Standing Desk", imageSrc: thumb("#0ea5e9"), percent: 25, earnings: 16800 },
-    ],
-  },
+  month: [
+    { id: "google", label: "Google", value: 9840 },
+    { id: "direct", label: "Direct", value: 6120 },
+    { id: "linkedin", label: "LinkedIn", value: 3310 },
+    { id: "newsletter", label: "Newsletter", value: 1870 },
+    { id: "x", label: "X", value: 700 },
+  ],
 };
 
-const LABELS: CommerceLabels = {
-  navigation: "Main navigation",
-  openMenu: "Open menu",
-  notifications: "Notifications",
-  profile: "Your profile",
-  exportReport: "Export Report",
-  details: "Details",
-  search: "Search",
-  filter: "Filter",
-  allCategories: "All Category",
-  allStatuses: "All status",
-  filterCategory: "Filter by category",
-  selectAll: "Select all orders",
-  selectRow: "Select order",
-  emptyOrders: "No orders match.",
-  profitChart: "Revenue by month",
-  gauge: "Success rate",
-  cardMenu: [
-    { id: "export", label: "Export" },
-    { id: "refresh", label: "Refresh" },
+const SIGN_UPS: Record<DashboardPeriod, number> = { day: 24, week: 96, month: 1094 };
+
+const COUNTRIES: Record<DashboardPeriod, DashboardShare[]> = {
+  day: [
+    { id: "us", code: "US", label: "United States", value: 341 },
+    { id: "gb", code: "GB", label: "United Kingdom", value: 162 },
+    { id: "de", code: "DE", label: "Germany", value: 118 },
+    { id: "in", code: "IN", label: "India", value: 97 },
+    { id: "ca", code: "CA", label: "Canada", value: 76 },
+    { id: "bd", code: "BD", label: "Bangladesh", value: 59 },
+    { id: "au", code: "AU", label: "Australia", value: 70 },
   ],
-  rowMenu: [
-    { id: "view", label: "View order" },
-    { id: "refund", label: "Refund" },
+  week: [
+    { id: "us", code: "US", label: "United States", value: 2210 },
+    { id: "gb", code: "GB", label: "United Kingdom", value: 1035 },
+    { id: "de", code: "DE", label: "Germany", value: 812 },
+    { id: "in", code: "IN", label: "India", value: 694 },
+    { id: "ca", code: "CA", label: "Canada", value: 503 },
+    { id: "bd", code: "BD", label: "Bangladesh", value: 461 },
+    { id: "au", code: "AU", label: "Australia", value: 473 },
   ],
-  openMenuFor: "Open menu for",
+  month: [
+    { id: "us", code: "US", label: "United States", value: 8120 },
+    { id: "gb", code: "GB", label: "United Kingdom", value: 3940 },
+    { id: "de", code: "DE", label: "Germany", value: 3010 },
+    { id: "in", code: "IN", label: "India", value: 2590 },
+    { id: "ca", code: "CA", label: "Canada", value: 1880 },
+    { id: "bd", code: "BD", label: "Bangladesh", value: 1610 },
+    { id: "au", code: "AU", label: "Australia", value: 690 },
+  ],
 };
 
-export default function DashboardCommerceDemo() {
+const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
+  day: [
+    { name: "Ayesha Rahman", posts: 2 },
+    { name: "Daniel Brooks", posts: 1 },
+    { name: "Priya Nair", posts: 1 },
+    { name: "Marcus Chen", posts: 1 },
+    { name: "Sofia Alvarez", posts: 1 },
+  ],
+  week: [
+    { name: "Ayesha Rahman", posts: 6 },
+    { name: "Daniel Brooks", posts: 4 },
+    { name: "Priya Nair", posts: 3 },
+    { name: "Marcus Chen", posts: 3 },
+    { name: "Sofia Alvarez", posts: 2 },
+  ],
+  month: [
+    { name: "Ayesha Rahman", posts: 18 },
+    { name: "Daniel Brooks", posts: 14 },
+    { name: "Priya Nair", posts: 11 },
+    { name: "Marcus Chen", posts: 9 },
+    { name: "Sofia Alvarez", posts: 7 },
+    { name: "Liam O'Connor", posts: 4 },
+  ],
+};
+
+const SIDEBAR_GROUPS: CompactSidebarGroup[] = [
+  {
+    id: "main",
+    label: "Main menu",
+    items: [
+      { id: "overview", label: "Overview", icon: <LayoutGridIcon /> },
+      { id: "analytics", label: "Analytics", icon: <ChartColumnBigIcon /> },
+      { id: "posts", label: "Posts", icon: <FileTextIcon /> },
+      { id: "users", label: "Users", icon: <UsersIcon /> },
+      { id: "messages", label: "Messages", icon: <MailIcon />, badge: "12" },
+    ],
+  },
+  {
+    id: "other",
+    label: "Other",
+    items: [
+      { id: "settings", label: "Settings", icon: <SettingsIcon /> },
+      { id: "help", label: "Help center", icon: <CircleHelpIcon /> },
+    ],
+  },
+];
+
+export default function AdminDashboard() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[930px]">
-        <CommerceDashboard data={DATA} labels={LABELS} locale="en-US" currency="USD" unreadNotifications />
+      <div className="mx-auto w-full max-w-7xl">
+        <CompactSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+          <CompactSidebar
+            groups={SIDEBAR_GROUPS}
+            defaultActiveId="overview"
+            labels={{
+              navigation: "Main navigation",
+              collapse: "Collapse sidebar",
+              expand: "Expand sidebar",
+              openMenu: "Open menu",
+              menuTitle: "Menu",
+            }}
+            brand={{
+              name: "Admin",
+              logo: <span aria-hidden className="size-[18px] rounded-full border-[5px] border-primary" />,
+            }}
+            footer={({ collapsed }) => (
+              <CompactSidebarFooter
+                collapsed={collapsed}
+                user={{ name: "Ayesha Rahman", caption: "Administrator", online: true }}
+                labels={{ light: "Light", dark: "Dark", theme: "Theme" }}
+                theme={resolvedTheme === "dark" ? "dark" : "light"}
+                onThemeChange={setTheme}
+              />
+            )}
+          />
+          <Dashboard
+            className="rounded-none"
+            userName="Ayesha Rahman"
+            totals={TOTALS}
+            metrics={METRICS}
+            activity={ACTIVITY}
+            sources={SOURCES}
+            signUps={SIGN_UPS}
+            countries={COUNTRIES}
+            authors={AUTHORS}
+            links={{
+              activity: "#activity",
+              traffic: "#traffic",
+              countries: "#countries",
+              authors: "#authors",
+            }}
+            leading={<CompactSidebarTrigger label="Open menu" />}
+          />
+        </CompactSidebarProvider>
       </div>
     </div>
   );
@@ -201,9 +356,9 @@ export default function DashboardCommerceDemo() {
 - `LogisticsDashboard` is its own item, `dashboard-logistics` (`@/components/custom/blocks/LogisticsDashboardBlock`). It takes `data` and `labels`, both required. The route map loads MapLibre in the browser and needs network access to its tiles. The vehicle picture is the `imageSrc` you pass.
 - `BankingDashboard` is its own item, `dashboard-banking` (`@/components/custom/blocks/BankingDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-floating-rail` and pass the drawer trigger as `leading`.
 - `SalesDashboard` is its own item, `dashboard-sales` (`@/components/custom/blocks/SalesDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
-- `InvoiceDashboard` is its own item, `dashboard-invoice` (`@/components/custom/blocks/InvoiceDashboardBlock`). It takes `data`, `labels` and `icons`, all required, and has its own top navigation, so it needs no sidebar.
+- `InvoiceDashboard` is its own item, `dashboard-invoice` (`@/components/custom/blocks/InvoiceDashboardBlock`). It takes `data`, `labels` and `icons`, all required. Pair it with `sidebar-grouped` (`variant="solid"`) and pass the drawer trigger as `leading`.
 - `WalletDashboard` is its own item, `dashboard-wallet` (`@/components/custom/blocks/WalletDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-pill-rail` and pass the drawer trigger as `leading`.
-- `CommerceDashboard` is its own item, `dashboard-commerce` (`@/components/custom/blocks/CommerceDashboardBlock`). It takes `data` and `labels`, both required, and has its own top navigation, so it needs no sidebar.
+- `CommerceDashboard` is its own item, `dashboard-commerce` (`@/components/custom/blocks/CommerceDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
 - `FinanceDashboard` is its own item, `dashboard-finance` (`@/components/custom/blocks/FinanceDashboardBlock`). Ask which dashboard the user wants and install only that item. It takes `data` and `labels`, both required, and holds no sample data.
 - Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
 - `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
@@ -270,7 +425,7 @@ The Finance overview item. Import `{ FinanceDashboard }` from `@/components/cust
 | `currency` / `period` / `statusFilter` | `string` / `string` / `FinanceTransactionStatus[]` | Controlled values. Each has a `default…` twin and an `on…Change` callback. |
 | `loading` / `overviewError` | `boolean` / `string` | Skeleton bodies, or an alert in place of the chart. |
 | `leading` | `ReactNode` | Placed before the search field, usually the sidebar's drawer trigger. |
-| `onSend` / `onRequest` / `onAddWallet` | `(payload) => void` | Fired from the money dialogs. Also `onSearch`, `onExport`, `onTopAction`, `onUserMenu`, `onCardAction`, `onRowAction` and `onGoalToggle`. |
+| `onSend` / `onRequest` / `onAddWallet` | `(payload) => void` | Fired from the money dialogs. Also `onDateRangeChange`, `onExport`, `onTopAction`, `onUserMenu`, `onCardAction`, `onRowAction` and `onGoalToggle`. |
 | `linkComponent` / `imageComponent` | `ElementType` | Defaults to `a` and `img`. |
 
 ### LogisticsDashboard
@@ -291,6 +446,7 @@ The Logistics overview item. Import `{ LogisticsDashboard }` from `@/components/
 ## Works with other components
 
 - Wrap it in [Sidebar Section](https://avaraui.com/docs/nextjs/sidebar) for app navigation around the content column. `FinanceDashboard` pairs with the Grouped sidebar.
+- `Dashboard` pairs with the Compact sidebar through its `leading` prop; `InvoiceDashboard` with the Grouped one and `CommerceDashboard` with the Indicator one.
 - `LogisticsDashboard` pairs with the Compact sidebar on the [Sidebar Section](https://avaraui.com/docs/nextjs/sidebar) page.
 - Use [Support Dashboard](https://avaraui.com/docs/nextjs/support-dashboard) for the helpdesk side of the same app.
 - The trend line is the [Chart](https://avaraui.com/docs/nextjs/chart) and the period switches are [Toggle Group](https://avaraui.com/docs/nextjs/toggle-group).

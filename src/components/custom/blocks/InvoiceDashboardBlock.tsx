@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useMemo, useRef, useState } from "react";
+import { type MutableRefObject, type ReactNode, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   ArrowUpRightIcon,
@@ -26,6 +26,7 @@ import {
   type HatchedBarDatum,
 } from "@/components/custom/ui/dashboard-kit";
 import { TD, TH, TableAction, TableBadge, TableCheckbox, TableSortButton, type TableBadgeTone } from "@/components/custom/ui/table-parts";
+import { DEFAULT_ACCOUNT_ITEMS, DashboardAccountMenu, DashboardNotifications, DashboardSearch } from "@/components/custom/ui/dashboard-menus";
 import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
 import { AvatarStack, type StackAvatar } from "./AvatarStackBlock";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./CollapsibleBlock";
@@ -237,6 +238,8 @@ export interface InvoiceDashboardProps {
   onGenerate?: (input: { tab: string; text: string; file?: File }) => void;
   onTemplateUse?: (id: string) => void;
   onTopAction?: (id: "settings" | "notifications" | "profile") => void;
+  /** The account menu's chosen entry: `profile`, `billing`, `settings` or `logout`. */
+  onUserMenu?: (id: string) => void;
   onControl?: (id: "views" | "share" | "refresh") => void;
   onCreate?: (draft: InvoiceNewDraft) => void;
   onRowAction?: (action: "edit" | "remove", id: string) => void;
@@ -347,6 +350,7 @@ export function InvoiceDashboard({
   onGenerate,
   onTemplateUse,
   onTopAction,
+  onUserMenu,
   onControl,
   onCreate,
   onRowAction,
@@ -469,35 +473,43 @@ export function InvoiceDashboard({
             {data.nav.map(navButton)}
           </PillTrack>
           <div className="ml-auto flex items-center gap-2 @3xl/inv:ml-0 @3xl/inv:gap-[10px]">
-            <label
-              className={cn(
-                "hidden h-8 min-w-0 items-center gap-2 rounded-full bg-card px-3 text-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] focus-within:ring-2 focus-within:ring-ring/30 @xl/inv:flex @3xl/inv:w-[196px]",
+            <DashboardSearch label={labels.search}>
+              {({ open, ref }) => (
+                <button
+                  ref={ref as MutableRefObject<HTMLButtonElement | null>}
+                  type="button"
+                  onClick={open}
+                  aria-label={labels.search}
+                  className={cn(
+                    "hidden h-8 min-w-0 cursor-pointer items-center gap-2 rounded-full bg-card px-3 text-left text-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] @xl/inv:flex @3xl/inv:w-[196px]",
+                    FOCUS,
+                  )}
+                >
+                  <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                  <span className="min-w-0 flex-1 truncate text-muted-foreground">{labels.search}</span>
+                  <Kbd size="sm" className="hidden @3xl/inv:inline-flex">⌘</Kbd>
+                  <Kbd size="sm" className="hidden @3xl/inv:inline-flex">F</Kbd>
+                </button>
               )}
-            >
-              <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              <input
-                type="search"
-                placeholder={labels.search}
-                aria-label={labels.search}
-                className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-              />
-              <Kbd size="sm" className="hidden @3xl/inv:inline-flex">⌘</Kbd>
-              <Kbd size="sm" className="hidden @3xl/inv:inline-flex">F</Kbd>
-            </label>
+            </DashboardSearch>
             <RoundIconButton label={labels.settings} tone="well" className={roundSm} onClick={() => onTopAction?.("settings")}>
               {icons.settings}
             </RoundIconButton>
-            <RoundIconButton label={labels.notifications} tone="well" dot={unreadNotifications} className={roundSm} onClick={() => onTopAction?.("notifications")}>
-              {icons.notifications}
-            </RoundIconButton>
-            <button
-              type="button"
-              aria-label={labels.profile}
-              onClick={() => onTopAction?.("profile")}
-              className={cn("cursor-pointer rounded-full", FOCUS)}
-            >
-              <Face user={data.user} size="size-8 @3xl/inv:size-[27px]" image={Img} />
-            </button>
+            <DashboardNotifications title={labels.notifications}>
+              <RoundIconButton label={labels.notifications} tone="well" dot={unreadNotifications} className={roundSm} onClick={() => onTopAction?.("notifications")}>
+                {icons.notifications}
+              </RoundIconButton>
+            </DashboardNotifications>
+            <DashboardAccountMenu user={data.user} items={DEFAULT_ACCOUNT_ITEMS} onSelect={onUserMenu} imageComponent={Img}>
+              <button
+                type="button"
+                aria-label={labels.profile}
+                onClick={() => onTopAction?.("profile")}
+                className={cn("cursor-pointer rounded-full", FOCUS)}
+              >
+                <Face user={data.user} size="size-8 @3xl/inv:size-[27px]" image={Img} />
+              </button>
+            </DashboardAccountMenu>
             <div className="@3xl/inv:hidden">
               <Popover>
                 <PopoverTrigger>
@@ -561,7 +573,6 @@ export function InvoiceDashboard({
           <div aria-label={labels.dateRange} className="h-8 w-[212px] shrink-0">
             <DateRangePicker
               months={1}
-              presets
               locale={locale}
               placeholder={labels.dateRange}
               value={range}

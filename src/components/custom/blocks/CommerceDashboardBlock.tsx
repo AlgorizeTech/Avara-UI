@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_ACCOUNT_ITEMS, DashboardAccountMenu, DashboardNotifications } from "@/components/custom/ui/dashboard-menus";
 import { type ReactNode, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -201,6 +202,8 @@ export interface CommerceDashboardProps {
   onNavigate?: (id: string) => void;
   onExport?: () => void;
   onTopAction?: (id: "notifications" | "profile") => void;
+  /** The account menu's chosen entry: `profile`, `billing`, `settings` or `logout`. */
+  onUserMenu?: (id: string) => void;
   onCardAction?: (region: CommerceRegion, id: string) => void;
   onBarSelect?: (index: number | null) => void;
   /** Filters, controlled or uncontrolled. `all` means no filter. */
@@ -304,6 +307,7 @@ export function CommerceDashboard({
   onNavigate,
   onExport,
   onTopAction,
+  onUserMenu,
   onCardAction,
   onBarSelect,
   filters: filtersProp,
@@ -437,15 +441,18 @@ export function CommerceDashboard({
             {data.nav.map(navButton)}
           </PillTrack>
           <div className="ml-auto flex items-center gap-2 @3xl/com:gap-3">
-            <RoundIconButton
-              label={labels.notifications}
-              tone="card"
-              dot={unreadNotifications}
-              className="@3xl/com:size-8 @3xl/com:[&_svg:not([class*='size-'])]:size-3.5"
-              onClick={() => onTopAction?.("notifications")}
-            >
-              <BellIcon />
-            </RoundIconButton>
+            <DashboardNotifications title={labels.notifications}>
+              <RoundIconButton
+                label={labels.notifications}
+                tone="card"
+                dot={unreadNotifications}
+                className="@3xl/com:size-8 @3xl/com:[&_svg:not([class*='size-'])]:size-3.5"
+                onClick={() => onTopAction?.("notifications")}
+              >
+                <BellIcon />
+              </RoundIconButton>
+            </DashboardNotifications>
+            <DashboardAccountMenu user={{ name: data.user.name, image: data.user.image, plan: data.user.role }} items={DEFAULT_ACCOUNT_ITEMS} onSelect={onUserMenu} imageComponent={Img}>
             <button
               type="button"
               aria-label={labels.profile}
@@ -465,6 +472,7 @@ export function CommerceDashboard({
               </span>
               <ChevronDownIcon className="hidden size-3 text-muted-foreground @xl/com:block" />
             </button>
+            </DashboardAccountMenu>
             <div className="@3xl/com:hidden">
               <Popover>
                 <PopoverTrigger>

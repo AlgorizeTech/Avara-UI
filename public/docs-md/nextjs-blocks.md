@@ -31,7 +31,7 @@ built from Avara UI's own components, so installing one also installs its pieces
 - [Data Flow](https://avaraui.com/docs-md/nextjs-data-flow.md): A section that draws sources, a core and results, joined by connectors measured from the cards.
 - [FAQ Section](https://avaraui.com/docs-md/nextjs-faq-section.md): An FAQ section with an expandable question list, in three layouts that each install on their own.
 - [Platform Grid](https://avaraui.com/docs-md/nextjs-platform-grid.md): A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
-- [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
+- [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in twelve layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
 - [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): Sixteen testimonial layouts, from a drifting card marquee to a wall of posts and six editorial quotes from our templates, each its own install.
 - [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. (Motion build available)
 - [Waitlist](https://avaraui.com/docs-md/nextjs-waitlist.md): Five waitlists for a pre-launch page: a full-bleed coming-soon scene, a referral pass with a reward ladder, a countdown panel, a compact card and a…
@@ -54,8 +54,8 @@ built from Avara UI's own components, so installing one also installs its pieces
 **More Sections**
 
 - [Arc Process](https://avaraui.com/docs-md/nextjs-arc-process.md): Three ways to show a process on a website: a scroll-driven `ArcProcess`, a vertical `ProcessTimeline` with a filling beam, and a tabbed…
-- [Error](https://avaraui.com/docs-md/nextjs-error.md): A full-page error section in five designs, for error boundaries and maintenance pages.
-- [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): A full-page 404 section in six designs, with a shortcuts list.
+- [Error](https://avaraui.com/docs-md/nextjs-error.md): Full-page error screens in four designs, for error boundaries, incident pages and maintenance windows.
+- [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): Five animated 404 pages with soft blur-in motion and links back into your site.
 - [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement in which hovering a highlighted phrase drops a growing stack of tilted photos under the cursor, then lets them fall away when…
 - [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two destination showcases on one page: `TopDestinations`, scroll-driven rows of photo cards, and `DestinationBento`, a bento grid with glass price… (Motion build available)
 

@@ -1,6 +1,6 @@
 import type React from "react";
 
-/** One quick link in the shortcuts card of a not-found design. */
+/** One quick link in the shortcuts list of a not-found design. */
 export interface ShortcutItem {
   label: string;
   href?: string;
@@ -16,36 +16,44 @@ export interface NotFoundAction {
   icon?: React.ReactNode;
 }
 
-/** The copy props the not-found designs with a headline share. */
-export interface NotFoundBaseProps extends React.HTMLAttributes<HTMLElement> {
-  /** Numerical error code, defaults to "404" */
-  code?: string;
-  /** Floating badge text */
-  badge?: string;
-  /** Main heading title */
-  title?: string;
-  /** Explanatory description */
+/** A page offered by the search design, filed under a category tab. */
+export interface NotFoundSuggestion {
+  label: string;
+  /** One line under the label, usually the path or what the page covers. */
   description?: string;
-  /** Primary button action */
+  href: string;
+  /** Becomes a tab. Suggestions without one only show under "All". */
+  category?: string;
+  icon?: React.ReactNode;
+}
+
+/** The props every not-found design shares. */
+export interface NotFoundBaseProps extends React.HTMLAttributes<HTMLElement> {
+  /** The status code shown large, defaults to "404" */
+  code?: string;
+  /** Main heading */
+  title?: string;
+  /** One or two sentences that explain what happened and what to do */
+  description?: string;
+  /** Primary button */
   primaryAction?: NotFoundAction;
-  /** Secondary button action */
+  /** Secondary button */
   secondaryAction?: NotFoundAction;
-  /** Optional theme accent color string */
+  /** Accent colour. Leave it out to follow the theme's primary. */
   color?: string;
+  /**
+   * Component used for every link, so a router can take over. Defaults to a
+   * plain `<a>`. Pass `Link` from next/link or react-router.
+   */
+  linkComponent?: React.ElementType;
 }
 
-/** The shortcuts card, read only by the hyperspace, animated beam and quantum hologram designs. */
+/** The shortcuts list, read by the designs that have one. */
 export interface NotFoundShortcutProps {
-  /** Section heading for shortcut quicklinks */
+  /** Label above the shortcut links */
   shortcutsTitle?: string;
-  /** List of shortcut links */
+  /** Quick links back into the site */
   shortcuts?: ShortcutItem[];
-  /** Toggle visibility of shortcut quicklinks card */
+  /** Hide the shortcuts without losing the list */
   showShortcuts?: boolean;
-}
-
-/** The component wall is decoration only: it has no copy, just an accent colour. */
-export interface NotFoundWallProps extends React.HTMLAttributes<HTMLElement> {
-  /** Optional theme accent color string */
-  color?: string;
 }

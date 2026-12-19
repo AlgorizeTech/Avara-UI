@@ -83,9 +83,9 @@ const DATA: WalletDashboardData = {
   ],
   greeting: { lead: "Welcome Back,", name: "Jordan" },
   ranges: [
-    { id: "summer", label: "29 Jun, 2025 - 29 August, 2025" },
-    { id: "spring", label: "1 Mar, 2025 - 31 May, 2025" },
-    { id: "year", label: "1 Jan, 2025 - 31 Dec, 2025" },
+    { id: "summer", label: "Summer", from: "2025-06-29", to: "2025-08-29" },
+    { id: "spring", label: "Spring", from: "2025-03-01", to: "2025-05-31" },
+    { id: "year", label: "This year", from: "2025-01-01", to: "2025-12-31" },
   ],
   currencies: ["USD", "EUR", "GBP"],
   goal: {

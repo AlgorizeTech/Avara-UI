@@ -139,7 +139,7 @@ export function PricingPlansPro({
   subtitle = "Configure your billing cycle, pick a workspace tier, and scale team seats effortlessly as you grow.",
   monthlyLabel = "Monthly",
   yearlyLabel = "Annual",
-  discountBadge = "SAVE 20%",
+  discountBadge = "Save 20%",
   plans = defaultPlansProItems,
   defaultBillingCycle = "monthly",
   defaultSelectedPlanId = "scale",
@@ -290,7 +290,7 @@ export function PricingPlansPro({
         </div>
       </div>
 
-      <div className="inline-flex items-center justify-between rounded-lg bg-muted/70 border border-border px-1.5 py-1 min-w-[96px] sm:min-w-[108px] h-[38px] shrink-0">
+      <div className="inline-flex items-center justify-between rounded-lg bg-muted px-1.5 py-1 min-w-[96px] sm:min-w-[108px] h-[38px] shrink-0">
         <button
           type="button"
           aria-label="Decrease users"
@@ -364,7 +364,7 @@ export function PricingPlansPro({
           "w-full mx-auto text-card-foreground transition-all",
           compact
             ? "bg-transparent border-0 shadow-none p-0"
-            : "bg-card rounded-lg border border-border shadow-[0_6px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_30px_rgba(0,0,0,0.3)] p-6 sm:p-8 md:p-9",
+            : "bg-card rounded-[1.75rem] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] p-6 sm:p-8 md:p-9",
           layoutMode === "vertical"
             ? "max-w-[380px]"
             : layoutMode === "horizontal"
@@ -378,10 +378,8 @@ export function PricingPlansPro({
           {badgeText && (
             <div
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold uppercase tracking-wider border",
+                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium",
                 theme.bgSoft,
-                theme.border,
-                theme.text,
               )}
             >
               <Users className="w-3.5 h-3.5 shrink-0" />
@@ -405,13 +403,13 @@ export function PricingPlansPro({
         <div
           role="tablist"
           aria-label="Billing cycle"
-          className="relative w-full rounded-lg bg-muted/70 border border-border p-1.5 grid grid-cols-2 mb-6 sm:mb-7"
+          className="relative w-full rounded-xl bg-muted p-1.5 grid grid-cols-2 mb-6 sm:mb-7"
         >
           {/* Sliding Active Pill Background */}
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-md bg-card shadow-xs border border-border/80 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
+              "pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-lg bg-background shadow-sm transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
               billingCycle === "yearly" ? "translate-x-full" : "translate-x-0",
             )}
           />
@@ -422,7 +420,7 @@ export function PricingPlansPro({
             aria-selected={billingCycle === "monthly"}
             onClick={() => setBillingCycle("monthly")}
             className={cn(
-              "relative z-10 py-2.5 sm:py-3 px-3 rounded-md font-sans text-[13.5px] transition-colors duration-300 flex items-center justify-center cursor-pointer select-none",
+              "relative z-10 py-2.5 sm:py-3 px-3 rounded-lg font-sans text-[13.5px] transition-colors duration-300 flex items-center justify-center cursor-pointer select-none",
               billingCycle === "monthly"
                 ? "text-foreground font-semibold"
                 : "text-muted-foreground font-medium hover:text-foreground",
@@ -437,7 +435,7 @@ export function PricingPlansPro({
             aria-selected={billingCycle === "yearly"}
             onClick={() => setBillingCycle("yearly")}
             className={cn(
-              "relative z-10 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-md font-sans text-[13.5px] transition-colors duration-300 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer select-none",
+              "relative z-10 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-lg font-sans text-[13.5px] transition-colors duration-300 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer select-none",
               billingCycle === "yearly"
                 ? "text-foreground font-semibold"
                 : "text-muted-foreground font-medium hover:text-foreground",
@@ -447,8 +445,8 @@ export function PricingPlansPro({
             {discountBadge && (
               <span
                 className={cn(
-                  "inline-flex items-center justify-center px-2.5 pt-[4px] pb-[3px] rounded-md text-[10px] sm:text-[10.5px] font-semibold tracking-tight leading-none whitespace-nowrap transition-colors",
-                  theme.bg,
+                  "inline-flex items-center justify-center px-2 py-1 rounded-full text-[11px] font-semibold leading-none whitespace-nowrap",
+                  theme.bgSoft,
                 )}
               >
                 {discountBadge}
@@ -502,7 +500,7 @@ export function PricingPlansPro({
                     }
                   }}
                   className={cn(
-                    "relative rounded-lg p-5 cursor-pointer transition-[transform,opacity,border-color,box-shadow] duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform flex flex-col justify-between bg-card outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "relative rounded-lg p-5 cursor-pointer transition-[transform,opacity,border-color,box-shadow] duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform flex flex-col justify-between bg-background outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isCenterCard
                       ? "z-20"
                       : isSelected && cardsSpread
@@ -510,7 +508,7 @@ export function PricingPlansPro({
                         : "z-10",
                     !cardsSpread && !isCenterCard ? "opacity-75" : "opacity-100",
                     isSelected
-                      ? "border border-border shadow-xs"
+                      ? cn("border border-border", theme.bgTint)
                       : "border border-border hover:border-foreground/30",
                   )}
                   style={{
@@ -552,7 +550,7 @@ export function PricingPlansPro({
                         <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2]">
                           {plan.title}
                         </span>
-                        <span className="font-sans text-[12.5px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                        <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5 capitalize">
                           {plan.subtitle}
                         </span>
                       </div>
@@ -562,7 +560,7 @@ export function PricingPlansPro({
                       <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2] tabular-nums">
                         $<AnimatedPrice value={priceStr} counting={counting} />
                       </span>
-                      <span className="font-sans text-[12px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                      <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
                         {periodStr}
                       </span>
                     </div>
@@ -573,7 +571,7 @@ export function PricingPlansPro({
                     {plan.features.map((feature, idx) => (
                       <li
                         key={idx}
-                        className="flex items-center gap-2.5 font-sans text-[12.5px] text-foreground/85 leading-snug"
+                        className="flex items-center gap-2.5 font-sans text-[13px] text-foreground/85 leading-snug"
                       >
                         <Check
                           className={cn(
@@ -634,9 +632,9 @@ export function PricingPlansPro({
                     }
                   }}
                   className={cn(
-                    "relative rounded-lg px-4 sm:px-5 py-5 sm:py-5.5 cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] bg-card outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "relative rounded-lg px-4 sm:px-5 py-5 sm:py-5.5 cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] bg-background outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isSelected
-                      ? "border border-border shadow-xs"
+                      ? cn("border border-border", theme.bgTint)
                       : "border border-border hover:border-foreground/30",
                   )}
                   style={
@@ -675,7 +673,7 @@ export function PricingPlansPro({
                         <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2]">
                           {plan.title}
                         </span>
-                        <span className="font-sans text-[12.5px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                        <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5 capitalize">
                           {plan.subtitle}
                         </span>
                       </div>
@@ -685,7 +683,7 @@ export function PricingPlansPro({
                       <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2] tabular-nums">
                         $<AnimatedPrice value={priceStr} counting={counting} />
                       </span>
-                      <span className="font-sans text-[12px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                      <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
                         {periodStr}
                       </span>
                     </div>
@@ -712,7 +710,7 @@ export function PricingPlansPro({
                           {plan.features.map((feature, idx) => (
                             <li
                               key={idx}
-                              className="flex items-center gap-2.5 font-sans text-[12.5px] text-foreground/85 leading-snug"
+                              className="flex items-center gap-2.5 font-sans text-[13px] text-foreground/85 leading-snug"
                             >
                               <Check
                                 className={cn(

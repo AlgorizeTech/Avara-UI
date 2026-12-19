@@ -67,10 +67,10 @@ Install the chosen variant's own `install` command from the index. Several looks
 
 - `agent-graph`: 3 variants. All live: https://avaraui.com/view/agent-graph
 - `animated-timeline`: 6 variants. All live: https://avaraui.com/view/animated-timeline
-- `error`: 5 variants. All live: https://avaraui.com/view/error
+- `error`: 4 variants. All live: https://avaraui.com/view/error
 - `hero`: 16 variants. All live: https://avaraui.com/view/hero
 - `footer`: 14 variants. All live: https://avaraui.com/view/footer
-- `pricing`: 12 variants. All live: https://avaraui.com/view/pricing
+- `pricing`: 11 variants. All live: https://avaraui.com/view/pricing
 - `scroll-stack`: 6 variants. All live: https://avaraui.com/view/scroll-stack
 - `file-upload`: 5 variants. All live: https://avaraui.com/view/file-upload
 - `video-player`: 5 variants. All live: https://avaraui.com/view/video-player
@@ -82,10 +82,10 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `counter-section`: 6 variants. All live: https://avaraui.com/view/counter-section
 - `cta-section`: 6 variants. All live: https://avaraui.com/view/cta-section
 - `reviews`: 16 variants. All live: https://avaraui.com/view/reviews
-- `product-details`: 4 variants. All live: https://avaraui.com/view/product-details
+- `product-details`: 8 variants. All live: https://avaraui.com/view/product-details
 - `newsletter`: 4 variants. All live: https://avaraui.com/view/newsletter
 - `waitlist`: 3 variants. All live: https://avaraui.com/view/waitlist
-- `not-found`: 6 variants. All live: https://avaraui.com/view/not-found
+- `not-found`: 5 variants. All live: https://avaraui.com/view/not-found
 - `dashboard`: 1 variants. All live: https://avaraui.com/view/dashboard
 - `faq-section`: 3 variants. All live: https://avaraui.com/view/faq-section
 - `sidebar`: 3 variants. All live: https://avaraui.com/view/sidebar

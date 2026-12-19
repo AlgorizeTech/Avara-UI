@@ -1,5 +1,6 @@
 "use client";
 
+import { TopActionMenu } from "@/components/custom/ui/dashboard-menus";
 import {
   createElement,
   useEffect,
@@ -738,17 +739,18 @@ export function LogisticsDashboard({
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2 @2xl/dash:mt-1 @2xl/dash:gap-[10.5px]">
           {data.topActions.map((action) => (
-            <RoundIconButton
-              key={action.id}
-              label={action.label}
-              tone="foreground"
-              dot={action.dot}
-              size="sm"
-              className="size-10 @2xl/dash:size-7 [&_svg:not([class*='size-'])]:size-[18px] @2xl/dash:[&_svg:not([class*='size-'])]:size-[13px]"
-              onClick={() => onTopAction?.(action.id)}
-            >
-              {action.icon}
-            </RoundIconButton>
+            <TopActionMenu key={action.id} id={action.id} label={action.label}>
+              <RoundIconButton
+                label={action.label}
+                tone="foreground"
+                dot={action.dot}
+                size="sm"
+                className="size-10 @2xl/dash:size-7 [&_svg:not([class*='size-'])]:size-[18px] @2xl/dash:[&_svg:not([class*='size-'])]:size-[13px]"
+                onClick={() => onTopAction?.(action.id)}
+              >
+                {action.icon}
+              </RoundIconButton>
+            </TopActionMenu>
           ))}
           <CreateOrderDialog labels={labels} onCreate={(payload) => onCreateOrder?.(payload)} />
         </div>
