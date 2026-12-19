@@ -3431,6 +3431,29 @@
       "docs": "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes."
     },
     {
+      "name": "editorial-reel",
+      "type": "registry:component",
+      "title": "Editorial Reel",
+      "author": "AlgorizeTech",
+      "description": "A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas with vertical drag, wheel scroll, and live index updates.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/EditorialReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/EditorialReelBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: EditorialReel, DEFAULT_EDITORIAL_REEL_ITEMS and the EditorialReelItem, EditorialReelProps types. Props: items, defaultIndex, topLeftLines, topRightLines, rightMiddleLines, bottomRightLines, themeColor, className."
+    },
+    {
       "name": "email",
       "type": "registry:component",
       "title": "Email",
@@ -6011,6 +6034,31 @@
       "docs": "Motion build of `masonry-grid` — same props, markup and install path; install one or the other. Named exports: MasonryGallery, MasonryGrid, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile and a body a note tile. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
     },
     {
+      "name": "meet-the-makers",
+      "type": "registry:component",
+      "title": "Meet the Makers",
+      "author": "AlgorizeTech",
+      "description": "An editorial studio team section with four hanging ID cards suspended from a curved wire, with hover shimmer and 3D click-to-flip profiles.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MeetTheMakersBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MeetTheMakersBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className."
+    },
+    {
       "name": "memories-card",
       "type": "registry:component",
       "title": "Memories Card",
@@ -7469,6 +7517,29 @@
         }
       ],
       "docs": "Named exports: PricingTypographic and the PricingTypographicPlan, PricingTypographicGroups, PricingTypographicPackages and PricingTypographicProps types. Pass `packages` (grouped plans). `color`, `counting` and `linkComponent` are optional."
+    },
+    {
+      "name": "prism-metrics",
+      "type": "registry:component",
+      "title": "Prism Metrics",
+      "author": "AlgorizeTech",
+      "description": "A WebGL lens-wrap metric carousel with six borderless analytics cards, hyperbolic edge flare, 16-tap optical smear, and RGB chromatic aberration.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PrismMetricsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PrismMetricsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: PrismMetrics, DEFAULT_PRISM_METRICS and the PrismMetricCardData, PrismMetricCardKind, PrismMetricsProps types. Props: cards, autoPlay, speed, themeColor, className."
     },
     {
       "name": "process-stepper",

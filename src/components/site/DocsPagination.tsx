@@ -15,6 +15,12 @@ const KBD =
 const CARD =
   "flex items-center gap-3 p-5 rounded-xl border border-foreground/[0.06] bg-foreground/[0.03] hover:bg-foreground/[0.07] transition-colors duration-300 group";
 
+const BLOCK_SEQUENCE = [
+  { label: "Meet the Makers", slug: "blocks/meet-the-makers" },
+  { label: "Prism Metrics", slug: "blocks/prism-metrics" },
+  { label: "Editorial Reel", slug: "blocks/editorial-reel" },
+];
+
 export function DocsPagination() {
   const pathname = usePathname();
   const router = useRouter();
@@ -27,6 +33,9 @@ export function DocsPagination() {
   const framework = frameworkFromPathname(pathname);
   const currentSlug = slugFromPathname(pathname);
 
+  const blockIndex = BLOCK_SEQUENCE.findIndex(item => item.slug === currentSlug);
+  const isBlockPage = blockIndex !== -1;
+
   // Flatten the navigation tree to a 1D array of valid links
   const allLinks = navigation.flatMap(section => 
     section.children.flatMap(child => 
@@ -37,10 +46,13 @@ export function DocsPagination() {
   // Matched on slug, not on a composed href: an href comparison survives the
   // compiler but returns false on every page once the framework segment is
   // dynamic, so prev/next would silently render nothing forever.
-  const currentIndex = allLinks.findIndex(item => item.slug === currentSlug);
+  const activeLinks = isBlockPage ? BLOCK_SEQUENCE : allLinks;
+  const currentIndex = isBlockPage
+    ? blockIndex
+    : allLinks.findIndex(item => item.slug === currentSlug);
   
-  const prev = currentIndex > 0 ? allLinks[currentIndex - 1] : null;
-  const next = currentIndex !== -1 && currentIndex < allLinks.length - 1 ? allLinks[currentIndex + 1] : null;
+  const prev = currentIndex > 0 ? activeLinks[currentIndex - 1] : null;
+  const next = currentIndex !== -1 && currentIndex < activeLinks.length - 1 ? activeLinks[currentIndex + 1] : null;
 
   // Add keyboard navigation
   useEffect(() => {

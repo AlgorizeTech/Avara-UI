@@ -1,0 +1,128 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/prism-metrics");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Prism Metrics
+
+A WebGL lens-wrap metric carousel with six borderless, shadowless analytics cards on a pale cool-gray stage. Cards stay crisp in the center and curve into a chromatic, optically smeared glass wrap along both side edges.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { PrismMetrics } from "@/components/custom/blocks/PrismMetricsBlock";
+
+export default function PrismMetricsExample() {
+  return <PrismMetrics />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="prism-metrics"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={500}
+  installation={<Installation name="prism-metrics" usage="below" />}
+  examples={[
+    {
+      title: "Prism Metrics: WebGL lens-wrap carousel",
+      description:
+        "Six borderless analytics cards rendered via WebGL with hyperbolic edge flare, 16-tap dithered optical smear, and RGB chromatic aberration.",
+      propNotes: [
+        {
+          prop: "autoPlay",
+          value: "true",
+          effect:
+            "glides continuously across the six metric cards and pauses on hover.",
+        },
+        {
+          prop: "speed",
+          value: "0.3",
+          effect:
+            "controls the continuous scroll velocity in cards per second.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/PrismMetricsBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Prism Metrics
+
+**What it is.** **Shadcn Prism Metrics** (`PrismMetrics`) renders a continuous WebGL lens-wrap carousel of six borderless SaaS metric cards (`Conversion`, `Success Rate`, `B2.Score`, `Measure`, `Growth Insights`, and `Operation Performance`).
+
+**How it is built.** Each card is drawn onto a high-DPI offscreen `<canvas>` atlas and sampled in a custom GLSL fragment shader. The central 42% stays 1:1 flat and crisp while the outer edges undergo concave hyperbolic vertical flaring, 16-tap interleaved-noise optical smear, and RGB chromatic dispersion. Supports auto-play, damped momentum dragging, horizontal wheel/trackpad scrolling, and keyboard `← →`.
+
+**When to use it.** Use it for SaaS hero showcases, analytics feature highlights, or tactile KPI carousels where cards enter and exit through curved glass edges.
+
+## For AI agents
+
+<AgentBrief name="prism-metrics">
+
+**When to use**
+
+- A WebGL lens-wrap carousel of borderless analytics and KPI cards
+- A SaaS product showcase with chromatic edge refraction and damped drag momentum
+
+**When not to use**
+
+- Static multi-column KPI grids or dense operational dashboards
+- Interactive data tables requiring sorting, filtering, and CSV export
+
+**Agent notes**
+
+- Import `PrismMetrics`, `DEFAULT_PRISM_METRICS`, and `PrismMetricCardData` from `@/components/custom/blocks/PrismMetricsBlock`.
+- Zero external dependencies — uses native WebGL + Canvas 2D.
+- Automatically adapts to light and dark mode via `document.documentElement.classList.contains("dark")`.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>cards</code></td><td><code>PrismMetricCardData[]</code></td><td><code>DEFAULT_PRISM_METRICS</code></td><td>Array of metric cards rendered in the WebGL atlas.</td></tr>
+      <tr><td><code>autoPlay</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Continuously glides through cards; pauses on hover.</td></tr>
+      <tr><td><code>speed</code></td><td><code>number</code></td><td><code>0.3</code></td><td>Auto-scroll speed in cards per second.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional accent CSS variable.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer stage container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### PrismMetricCardData
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>kind</code></td><td><code>string</code>, <code>PrismMetricCardKind</code></td><td>Required. Unique key and visual template preset.</td></tr>
+      <tr><td><code>title</code>, <code>period</code></td><td><code>string</code></td><td>Required. Card header title and top-right pill label.</td></tr>
+      <tr><td><code>value</code>, <code>caption</code></td><td><code>string</code></td><td>Required. Primary metric value and bottom summary text.</td></tr>
+      <tr><td><code>subValue</code>, <code>eyebrow</code>, <code>badge</code></td><td><code>string</code></td><td>Optional secondary metric label, eyebrow, or pill badge.</td></tr>
+      <tr><td><code>hasArrow</code></td><td><code>boolean</code></td><td>Displays the diagonal up-right arrow next to the value.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## How do I pause or control the rotation speed?
+
+Set `autoPlay={false}` to let visitors drag or scroll through the cards manually, or adjust `speed` (for example `0.15` for slower gliding or `0.5` for faster motion). Hovering over the canvas pauses auto-play automatically.
+
+## Can I customize the metric cards?
+
+Yes. Pass a custom `cards` array of `PrismMetricCardData` objects, choosing any of the six visual `kind` presets (`"conversion"`, `"success-rate"`, `"b2-score"`, `"measure"`, `"growth-insights"`, `"operation-performance"`) with your own titles, values, and captions.
+
+<DocsJsonLd slug="blocks/prism-metrics" />
+<FaqJsonLd slug="blocks/prism-metrics" />

@@ -99,6 +99,9 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "DesignsToolkitBlock.tsx": "designs-toolkit",
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
+  "MeetTheMakersBlock.tsx": "meet-the-makers",
+  "PrismMetricsBlock.tsx": "prism-metrics",
+  "EditorialReelBlock.tsx": "editorial-reel",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -112,6 +115,27 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "editorial-reel": {
+    title: "Editorial Reel",
+    description:
+      "A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas with vertical drag, wheel scroll, and live index updates.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: EditorialReel, DEFAULT_EDITORIAL_REEL_ITEMS and the EditorialReelItem, EditorialReelProps types. Props: items, defaultIndex, topLeftLines, topRightLines, rightMiddleLines, bottomRightLines, themeColor, className.",
+  },
+  "prism-metrics": {
+    title: "Prism Metrics",
+    description:
+      "A WebGL lens-wrap metric carousel with six borderless analytics cards, hyperbolic edge flare, 16-tap optical smear, and RGB chromatic aberration.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: PrismMetrics, DEFAULT_PRISM_METRICS and the PrismMetricCardData, PrismMetricCardKind, PrismMetricsProps types. Props: cards, autoPlay, speed, themeColor, className.",
+  },
+  "meet-the-makers": {
+    title: "Meet the Makers",
+    description:
+      "An editorial studio team section with four hanging ID cards suspended from a curved wire, with hover shimmer and 3D click-to-flip profiles.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className.",
+  },
   "hover-peek": {
     title: "Hover Peek",
     description:
