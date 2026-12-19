@@ -271,7 +271,7 @@ export function Sandbox({
   options?: SandboxOptions;
   minHeight?: number;
   maxHeight?: number;
-  /** Viewport width a desktop visitor lands on when the docs column is narrower. Defaults to 1080. */
+  /** Viewport width a desktop visitor lands on when the docs column is narrower (scaled to fit). Defaults to 1080; `0` follows the column width at full size. */
   desktopWidth?: number;
   /**
    * Draws the GSAP / Motion switch in the bar, for a component that
@@ -368,7 +368,7 @@ export function Sandbox({
   // when the docs column is narrower than one; every other screen keeps the
   // hard 350px floor and its own column width.
   const fluidFloor = isDesktopScreen
-    ? desktopWidth
+    ? Math.max(desktopWidth, MIN_PREVIEW_WIDTH)
     : MIN_PREVIEW_WIDTH;
 
   const viewportWidth =
@@ -391,8 +391,10 @@ export function Sandbox({
 
   // Derived from the MEASURED width, including the fluid "100%" state — so on
   // first load the highlighted button is the visitor's own device class.
+  // On a desktop screen the fluid state stays "desktop" even when the docs
+  // column is narrower than a desktop viewport.
   const activeDevice: Device =
-    viewportWidth === null
+    viewportWidth === null || (isFitted && isDesktopScreen)
       ? "desktop"
       : viewportWidth < TABLET_MIN_WIDTH
         ? "mobile"
@@ -1173,7 +1175,7 @@ export function ExampleShowcase({
   /** Defaults for all examples (per-example wins). */
   minHeight?: number;
   maxHeight?: number;
-  /** Viewport width a desktop visitor lands on when the docs column is narrower. Defaults to 1080. */
+  /** Viewport width a desktop visitor lands on when the docs column is narrower (scaled to fit). Defaults to 1080; `0` follows the column width at full size. */
   desktopWidth?: number;
   align?: SandboxAlign;
   className?: string;
