@@ -1408,7 +1408,7 @@ export function CreditCard({
   className?: string;
 }) {
   return (
-    <div className={cn("@container aspect-[1.586] w-full min-w-[15rem]", className)}>
+    <div className={cn("@container aspect-[1.586] w-full min-w-[11rem]", className)}>
       <div className={cn("relative flex size-full flex-col justify-between overflow-hidden rounded-[1.25rem] p-4 @[20rem]:p-5", CARD_TONES[tone], SURFACE_SHADOW)}>
         <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full bg-current opacity-[0.06]" />
         <span aria-hidden className="pointer-events-none absolute -bottom-16 -left-8 size-40 rounded-full bg-current opacity-[0.05]" />

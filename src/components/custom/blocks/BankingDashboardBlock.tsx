@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useState, type ElementType, type ReactNode } from "react";
+import { createElement, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import {
   ArrowLeftRightIcon,
@@ -321,6 +321,24 @@ function StatusText({ active, children }: { active: boolean; children: ReactNode
  * activities table. It is its own `@container/dash`; every value arrives
  * through `data`.
  */
+/** The income chart takes whatever height its card has left, never less than `min`. */
+function FillChart({ min, children }: { min: number; children: (height: number) => ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(min);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => setHeight(Math.max(Math.round(entry.contentRect.height), min)));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [min]);
+  return (
+    <div ref={ref} className="relative min-h-0 flex-1" style={{ minHeight: min }}>
+      <div className="absolute inset-0">{children(height)}</div>
+    </div>
+  );
+}
+
 export function BankingDashboard({
   data,
   labels,
@@ -512,7 +530,7 @@ export function BankingDashboard({
         <p className="mt-1 text-xs text-muted-foreground @2xl/dash:text-[13px]">{data.greeting.subtitle}</p>
       </div>
 
-      <div className="grid items-start gap-3 @4xl/dash:items-stretch @2xl/dash:grid-cols-2 @4xl/dash:grid-cols-3">
+      <div className="grid items-start gap-3 @4xl/dash:grid-rows-[auto_1fr] @4xl/dash:items-stretch @2xl/dash:grid-cols-2 @4xl/dash:grid-cols-3">
         {/* left column: balance, limit, cards */}
         <div className="flex min-w-0 flex-col gap-3 @4xl/dash:row-span-2">
           <DashCard
@@ -685,16 +703,17 @@ export function BankingDashboard({
 
         {/* income */}
         <DashCard
-          className={cn(CARD, "[&_h3]:text-[15px]")}
+          className={cn(CARD, "flex flex-col [&>div]:flex [&>div]:flex-1 [&>div]:flex-col [&_h3]:text-[15px]")}
+          bodyClassName="flex min-h-0 flex-1 flex-col"
           as="h2"
           title={income.title}
           subtitle={income.subtitle}
           loading={loading}
           error={errors?.income}
           empty={income.series.length === 0}
-          bodyMinHeight={190}
+          bodyMinHeight={150}
         >
-          <div className={cn("rounded-2xl p-3", WELL)}>
+          <div className={cn("flex min-h-0 flex-1 flex-col rounded-2xl p-3", WELL)}>
             <div className="mb-2 flex items-center justify-between gap-2">
               <p className="text-xs font-medium text-foreground">{income.chartTitle}</p>
               <ul className="flex items-center gap-3 text-[10px] text-muted-foreground">
@@ -706,15 +725,19 @@ export function BankingDashboard({
                 ))}
               </ul>
             </div>
-            <HatchedBarChart
-              data={income.series}
-              height={190}
-              ticks={5}
-              shape="rounded"
-              ariaLabel={labels.chartLabel}
-              formatAxis={(value) => formatNumber(value, { locale, compact: true })}
-              formatValue={(value) => formatCurrency(value, { locale, currency, decimals: 0 })}
-            />
+            <FillChart min={150}>
+              {(height) => (
+                <HatchedBarChart
+                  data={income.series}
+                  height={height}
+                  ticks={5}
+                  shape="rounded"
+                  ariaLabel={labels.chartLabel}
+                  formatAxis={(value) => formatNumber(value, { locale, compact: true })}
+                  formatValue={(value) => formatCurrency(value, { locale, currency, decimals: 0 })}
+                />
+              )}
+            </FillChart>
           </div>
         </DashCard>
 

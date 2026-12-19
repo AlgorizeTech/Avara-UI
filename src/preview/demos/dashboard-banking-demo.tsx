@@ -181,6 +181,8 @@ const DATA: BankingDashboardData = {
       { id: "a3", reference: "INV_000074", name: "Flight Ticket Booking", icon: rowIcon(<PlaneIcon />), amount: 40200, status: "completed", statusLabel: "Completed", at: "2026-04-15T12:00:00" },
       { id: "a4", reference: "INV_000073", name: "Grocery Purchase", icon: rowIcon(<ShoppingBagIcon />), amount: 50200, status: "progress", statusLabel: "In Progress", at: "2026-04-14T09:15:00" },
       { id: "a5", reference: "INV_000072", name: "Software License", icon: rowIcon(<ReceiptTextIcon />), amount: 15900, status: "completed", statusLabel: "Completed", at: "2026-04-10T06:00:00" },
+      { id: "a6", reference: "INV_000071", name: "Electricity Bill", icon: rowIcon(<ReceiptTextIcon />), amount: 8400, status: "completed", statusLabel: "Completed", at: "2026-04-09T10:20:00" },
+      { id: "a7", reference: "INV_000070", name: "Restaurant Dinner", icon: rowIcon(<StoreIcon />), amount: 6350, status: "completed", statusLabel: "Completed", at: "2026-04-08T20:10:00" },
     ],
   },
 };

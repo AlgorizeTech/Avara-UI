@@ -500,7 +500,7 @@ export function WalletDashboard({
         </div>
       </div>
 
-      <div className="grid items-stretch gap-5 @5xl/dash:grid-cols-[minmax(0,1fr)_17.75rem]">
+      <div className="grid items-stretch gap-5 @3xl/dash:grid-cols-[minmax(0,1fr)_13.5rem] @4xl/dash:grid-cols-[minmax(0,1fr)_15rem] @5xl/dash:grid-cols-[minmax(0,1fr)_17.75rem]">
         {/* left: goal, revenue, engagement, history */}
         <div className="grid min-w-0 gap-5 @2xl/dash:grid-cols-[minmax(0,263fr)_minmax(0,444fr)] @2xl/dash:gap-y-4">
           <DashCard
