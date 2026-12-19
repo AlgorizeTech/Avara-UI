@@ -205,6 +205,7 @@ const AUTHORS: Record<DashboardPeriod, DashboardAuthor[]> = {
 export default function AdminDashboard() {
   return (
     <Dashboard
+      className="mx-auto max-w-7xl"
       userName="Ayesha Rahman"
       totals={TOTALS}
       metrics={METRICS}

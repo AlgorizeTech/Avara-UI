@@ -315,7 +315,7 @@ const DATA: FinanceDashboardData = {
 export default function DashboardFinanceDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[1100px]">
+      <div className="mx-auto w-full max-w-7xl">
         <GroupedSidebarProvider className="overflow-hidden rounded-xl bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
           <GroupedSidebar
             groups={SIDEBAR_GROUPS}

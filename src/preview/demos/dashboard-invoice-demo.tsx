@@ -164,7 +164,7 @@ const LABELS: InvoiceLabels = {
 export default function DashboardInvoiceDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[990px]">
+      <div className="mx-auto w-full max-w-7xl">
         <InvoiceDashboard
           data={DATA}
           labels={LABELS}

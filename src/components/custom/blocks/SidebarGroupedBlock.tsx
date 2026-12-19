@@ -134,11 +134,11 @@ type Metrics = keyof typeof METRICS;
 /** The lookup table of the two skins (design.md section 9): classes only, one structure. */
 const SKINS = {
   tint: {
-    aside: { expanded: "w-[159px]", rail: "w-[57px]" },
+    aside: { expanded: "w-[159px] @5xl/shell:w-[184px] @7xl/shell:w-[208px]", rail: "w-[57px]" },
     inner: "pb-[13px] pl-[13px] pr-[10px] pt-[13px]",
     brandRow: { expanded: "h-[22px]", rail: "h-[58px]" },
     brandGap: "mb-[14px]",
-    toggle: { expanded: "left-[120px] top-[3px]", rail: "left-[8px] top-[34px]" },
+    toggle: { expanded: "left-[120px] top-[3px] @5xl/shell:left-[145px] @7xl/shell:left-[169px]", rail: "left-[8px] top-[34px]" },
     activeText: "text-primary",
     activePill: "bg-primary/12",
     inactiveText: "text-muted-foreground hover:text-foreground",
@@ -152,11 +152,11 @@ const SKINS = {
     groupLabel: "uppercase",
   },
   solid: {
-    aside: { expanded: "w-[139px]", rail: "w-[57px]" },
+    aside: { expanded: "w-[139px] @5xl/shell:w-[164px] @7xl/shell:w-[188px]", rail: "w-[57px]" },
     inner: "pb-[20px] pl-[14px] pr-[10px] pt-[18px]",
     brandRow: { expanded: "h-[22px]", rail: "h-[58px]" },
     brandGap: "mb-[22px]",
-    toggle: { expanded: "left-[100px] top-[3px]", rail: "left-[9px] top-[34px]" },
+    toggle: { expanded: "left-[100px] top-[3px] @5xl/shell:left-[125px] @7xl/shell:left-[149px]", rail: "left-[9px] top-[34px]" },
     activeText: "text-primary-foreground",
     activePill: "bg-primary",
     inactiveText: "text-foreground hover:text-foreground",
@@ -170,11 +170,11 @@ const SKINS = {
     groupLabel: "uppercase",
   },
   indicator: {
-    aside: { expanded: "w-[165px]", rail: "w-[66px]" },
+    aside: { expanded: "w-[165px] @5xl/shell:w-[190px] @7xl/shell:w-[214px]", rail: "w-[66px]" },
     inner: "pb-[14px] pl-[18px] pr-[14px] pt-[18px]",
     brandRow: { expanded: "h-[22px]", rail: "h-[58px]" },
     brandGap: "mb-[22px]",
-    toggle: { expanded: "left-[116px] top-[3px]", rail: "left-[8px] top-[34px]" },
+    toggle: { expanded: "left-[116px] top-[3px] @5xl/shell:left-[141px] @7xl/shell:left-[165px]", rail: "left-[8px] top-[34px]" },
     activeText: "text-foreground",
     activePill: "bg-transparent",
     inactiveText: "text-muted-foreground hover:text-foreground",

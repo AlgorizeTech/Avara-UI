@@ -671,7 +671,7 @@ export function FinanceDashboard({
   const walletBtn = "inline-flex h-10 min-w-0 flex-1 cursor-pointer whitespace-nowrap items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-[background-color,transform] duration-500 active:scale-[0.98] @2xl/dash:h-[27px] @2xl/dash:text-[11px] [&_svg]:size-4 @2xl/dash:[&_svg]:size-3.5";
 
   return (
-    <div className={cn("@container/dash mx-auto w-full max-w-7xl min-w-0 flex-1 bg-card", className)}>
+    <div className={cn("@container/dash w-full min-w-0 flex-1 bg-card", className)}>
       {/* top bar */}
       <div className="flex flex-wrap items-center gap-2 px-3 pb-3 pt-3 @2xl/dash:min-h-[45px] @2xl/dash:px-[14px] @2xl/dash:pb-[10px] @2xl/dash:pt-[9px]">
         {leading}

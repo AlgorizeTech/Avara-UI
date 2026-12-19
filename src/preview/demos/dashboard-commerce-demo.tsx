@@ -134,7 +134,7 @@ const LABELS: CommerceLabels = {
 export default function DashboardCommerceDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[930px]">
+      <div className="mx-auto w-full max-w-7xl">
         <CommerceDashboard data={DATA} labels={LABELS} locale="en-US" currency="USD" unreadNotifications />
       </div>
     </div>

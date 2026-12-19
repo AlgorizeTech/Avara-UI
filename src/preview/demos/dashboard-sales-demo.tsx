@@ -132,7 +132,7 @@ const LABELS: SalesLabels = {
 export default function DashboardSalesDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
+      <div className="mx-auto w-full max-w-7xl">
         <IndicatorSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card">
           <IndicatorSidebar
             groups={GROUPS}

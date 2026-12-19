@@ -197,7 +197,7 @@ const LABELS: WalletLabels = {
 export default function DashboardWalletDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[1180px]">
+      <div className="mx-auto w-full max-w-7xl">
         <PillRailProvider defaultCollapsed className="overflow-hidden rounded-[1.4rem] bg-[#F1F1F0] dark:bg-background/50">
           <PillRailSidebar
             groups={RAIL_GROUPS}

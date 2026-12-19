@@ -412,7 +412,7 @@ export function CommerceDashboard({
   );
 
   return (
-    <div className={cn("@container/com mx-auto w-full max-w-7xl min-w-0 flex-1", className)}>
+    <div className={cn("@container/com w-full min-w-0 flex-1", className)}>
       <div className={cn("rounded-[1.1rem] p-3 @3xl/com:rounded-xl @3xl/com:px-[10px] @3xl/com:pb-[10px] @3xl/com:pt-[8px]", WELL)}>
         {/* top bar */}
         <header className="relative flex items-center gap-2 @3xl/com:px-[6px]">

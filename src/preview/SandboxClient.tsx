@@ -328,7 +328,7 @@ export function SandboxClient({ name }: { name: string }) {
           "w-full flex flex-col",
           isZeroPadded
             ? "p-0 items-start m-0"
-            : "py-6 px-4 items-center",
+            : ["py-6 items-center", name.startsWith("dashboard") ? "px-0" : "px-4"],
         )}
       >
         <SandboxErrorBoundary key={replay} name={name}>

@@ -726,7 +726,7 @@ export function LogisticsDashboard({
   const receiver = data.package.receiver;
 
   return (
-    <div className={cn("@container/dash mx-auto w-full max-w-7xl min-w-0 flex-1 bg-card", className)}>
+    <div className={cn("@container/dash w-full min-w-0 flex-1 bg-card", className)}>
       {/* greeting and actions */}
       <header className="flex flex-wrap items-start gap-x-3 gap-y-3 px-4 pb-4 pt-4 @2xl/dash:pb-[15px] @2xl/dash:pl-0 @2xl/dash:pr-[19px] @2xl/dash:pt-[15px]">
         {leading}
@@ -940,7 +940,7 @@ export function LogisticsDashboard({
 
             <section
               aria-label={vehicle.title}
-              className={cn("relative isolate overflow-hidden bg-gradient-to-br from-muted to-[#F7F7F6] p-4 dark:to-background/50 @2xl/dash:h-[150px] @2xl/dash:flex-none @2xl/dash:p-0", CARD)}
+              className={cn("relative isolate overflow-hidden bg-gradient-to-br from-muted to-[#F7F7F6] p-4 dark:to-background/50 @2xl/dash:min-h-[150px] @2xl/dash:flex-1 @2xl/dash:p-0", CARD)}
             >
               {loading ? (
                 <Skeleton className="absolute inset-0 rounded-none" />

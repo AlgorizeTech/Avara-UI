@@ -205,7 +205,7 @@ const DATA: LogisticsDashboardData = {
 export default function DashboardLogisticsDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
+      <div className="mx-auto w-full max-w-7xl">
         <CompactSidebarProvider className="overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
           <CompactSidebar
             groups={SIDEBAR_GROUPS}

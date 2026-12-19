@@ -263,7 +263,7 @@ export function SalesDashboard({
   const averageText = activity.average !== undefined ? `${labels.averagePrefix} ${formatNumber(activity.average, { locale, compact: true })}` : undefined;
 
   return (
-    <div className={cn("@container/dash mx-auto w-full max-w-7xl min-w-0 flex-1 bg-card", className)}>
+    <div className={cn("@container/dash w-full min-w-0 flex-1 bg-card", className)}>
       <div className="bg-[#F7F7F6] p-3 dark:bg-background/50 @2xl/dash:ml-[2px] @2xl/dash:mb-[9px] @2xl/dash:mr-[9px] @2xl/dash:mt-[9px] @2xl/dash:rounded-xl @2xl/dash:px-[15px] @2xl/dash:pb-[16px] @2xl/dash:pt-[14px]">
         {/* header */}
         <header className="mb-3 flex items-center gap-3 @2xl/dash:mb-[16px] @2xl/dash:gap-2">

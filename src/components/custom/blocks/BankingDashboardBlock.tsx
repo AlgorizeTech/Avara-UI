@@ -389,7 +389,7 @@ export function BankingDashboard({
   const pillSurface = "rounded-full bg-card";
 
   return (
-    <div className={cn("@container/dash mx-auto w-full max-w-7xl min-w-0 flex-1 p-3 @2xl/dash:p-4", className)}>
+    <div className={cn("@container/dash w-full min-w-0 flex-1 p-3 @2xl/dash:p-4", className)}>
       {/* top bar */}
       <div className="flex items-center gap-2 @2xl/dash:gap-3">
         {leading}
@@ -512,7 +512,7 @@ export function BankingDashboard({
         <p className="mt-1 text-xs text-muted-foreground @2xl/dash:text-[13px]">{data.greeting.subtitle}</p>
       </div>
 
-      <div className="grid items-start gap-3 @2xl/dash:grid-cols-2 @4xl/dash:grid-cols-3">
+      <div className="grid items-start gap-3 @4xl/dash:items-stretch @2xl/dash:grid-cols-2 @4xl/dash:grid-cols-3">
         {/* left column: balance, limit, cards */}
         <div className="flex min-w-0 flex-col gap-3 @4xl/dash:row-span-2">
           <DashCard

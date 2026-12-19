@@ -444,7 +444,7 @@ export function InvoiceDashboard({
   const roundSm = "@3xl/inv:size-8 @3xl/inv:[&_svg:not([class*='size-'])]:size-3.5";
 
   return (
-    <div className={cn("@container/inv mx-auto w-full max-w-7xl min-w-0 flex-1", className)}>
+    <div className={cn("@container/inv w-full min-w-0 flex-1", className)}>
       <div className={cn("rounded-[1.1rem] p-3 @3xl/inv:rounded-xl @3xl/inv:px-[8px] @3xl/inv:pb-[14px] @3xl/inv:pt-[14px]", WELL)}>
         {/* top bar */}
         <header className="flex items-center gap-2 @3xl/inv:gap-3 @3xl/inv:px-[6px]">

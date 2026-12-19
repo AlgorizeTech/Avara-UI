@@ -211,7 +211,7 @@ const LABELS: BankingLabels = {
 export default function DashboardBankingDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[1140px]">
+      <div className="mx-auto w-full max-w-7xl">
         <FloatingRailProvider defaultCollapsed className="overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
           <FloatingRailSidebar
             items={RAIL_ITEMS}

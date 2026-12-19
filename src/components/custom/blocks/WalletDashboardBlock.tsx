@@ -377,7 +377,7 @@ export function WalletDashboard({
   const visible = credit.mandatory.visible ?? 3;
 
   return (
-    <div className={cn("@container/dash mx-auto w-full max-w-7xl min-w-0 flex-1 p-3 @2xl/dash:p-4", className)}>
+    <div className={cn("@container/dash w-full min-w-0 flex-1 p-3 @2xl/dash:p-4", className)}>
       {/* top bar */}
       <div className={cn("flex h-14 items-center gap-2 px-2 @2xl/dash:h-[70px] @2xl/dash:gap-3 @2xl/dash:px-4", pillSurface)}>
         {leading}

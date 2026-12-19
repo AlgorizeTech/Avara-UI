@@ -1620,7 +1620,7 @@ export function Dashboard({
     <section
       aria-label="Dashboard"
       className={cn(
-        "relative isolate mx-auto w-full max-w-7xl text-foreground",
+        "relative isolate w-full text-foreground",
         ROOT_TOKENS,
         className,
       )}
