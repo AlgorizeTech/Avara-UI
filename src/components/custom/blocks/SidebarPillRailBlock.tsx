@@ -2,21 +2,28 @@
 
 import { useContext, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { ChevronLeftIcon } from "@/components/custom/ui/animated-icons";
+import { ChevronDownIcon, ChevronLeftIcon } from "@/components/custom/ui/animated-icons";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/custom/ui/sheet";
 import { GroupedSidebarProvider, GroupedSidebarTrigger } from "./SidebarGroupedBlock";
 import { SidebarContext } from "./sidebar-context";
+import { CollapsibleTrigger } from "./CollapsibleBlock";
+import { SidebarBranch, hasActiveDescendant } from "./SidebarBranch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./TooltipBlock";
 
 // ==========================================
 // TYPES
 // ==========================================
-export interface PillRailItem {
+export interface PillRailChild {
   id: string;
   label: string;
+  href?: string;
+  /** Deeper links, to any depth. The link becomes a toggle. */
+  children?: PillRailChild[];
+}
+
+export interface PillRailItem extends PillRailChild {
   /** An animated icon, `<LayoutGridIcon />` for example. */
   icon: ReactNode;
-  href?: string;
 }
 
 export interface PillRailLabels {
@@ -37,7 +44,7 @@ export interface PillRailProps {
   /** Selected id from any pill. Controlled with `onNavigate`. */
   activeId?: string;
   defaultActiveId?: string;
-  onNavigate?: (id: string, item: PillRailItem) => void;
+  onNavigate?: (id: string, item: PillRailItem | PillRailChild) => void;
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
@@ -87,40 +94,75 @@ function useRailState(props: Pick<PillRailProps, "collapsed" | "defaultCollapsed
 
 function RailButton({
   item,
-  active,
+  activeId,
   rail,
+  depth = 0,
   onSelect,
+  onExpand,
   linkComponent: LinkComponent = "a",
 }: {
-  item: PillRailItem;
-  active: boolean;
+  item: PillRailItem | PillRailChild;
+  activeId: string | undefined;
   /** Icon only, with a tooltip. */
   rail: boolean;
-  onSelect: (item: PillRailItem) => void;
+  /** 0 for a pill item; deeper links are smaller and indented. */
+  depth?: number;
+  onSelect: (item: PillRailItem | PillRailChild) => void;
+  /** Widens the rail, so a toggle clicked in the icon rail has room to open. */
+  onExpand?: () => void;
   linkComponent?: ElementType;
 }) {
+  const icon = "icon" in item ? item.icon : undefined;
+  const branch = Boolean(item.children?.length);
+  const active = branch ? rail && hasActiveDescendant(item, activeId) : item.id === activeId;
   const className = cn(
-    "flex h-11 shrink-0 cursor-pointer items-center rounded-full text-sm transition-[background-color,color,width,transform] duration-500 active:scale-[0.98] motion-reduce:transition-none [&_svg]:size-[18px]",
+    "flex shrink-0 cursor-pointer items-center rounded-full text-sm transition-[background-color,color,width,transform] duration-500 active:scale-[0.98] motion-reduce:transition-none [&_svg]:size-[18px]",
+    depth === 0 ? "h-11" : "h-9 text-[13px]",
     SETTLE,
     FOCUS,
-    rail ? "w-11 justify-center" : "w-full gap-3 pl-[13px] pr-4",
+    rail ? "w-11 justify-center" : cn("w-full gap-3 pr-4", depth === 0 ? "pl-[13px]" : "pl-2.5"),
     active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
   );
   const content = (
     <>
-      <span aria-hidden className="grid shrink-0 place-items-center">{item.icon}</span>
+      {icon ? <span aria-hidden className="grid shrink-0 place-items-center">{icon}</span> : null}
       {rail ? <span className="sr-only">{item.label}</span> : <span className="truncate font-medium">{item.label}</span>}
+      {branch && !rail ? <ChevronDownIcon className="ml-auto size-3.5 transition-transform duration-500 group-data-[state=open]:rotate-180" /> : null}
     </>
   );
-  const node = item.href ? (
-    <LinkComponent href={item.href} aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
-      {content}
-    </LinkComponent>
-  ) : (
-    <button type="button" aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
-      {content}
-    </button>
-  );
+  let node: ReactNode;
+  if (branch) {
+    node = (
+      <SidebarBranch
+        node={item}
+        activeId={activeId}
+        folded={rail}
+        trigger={
+          <CollapsibleTrigger aria-label={rail ? item.label : undefined} onClick={rail ? onExpand : undefined} className={cn(className, "justify-start data-[state=open]:bg-muted/40", rail && "justify-center")}>
+            {content}
+          </CollapsibleTrigger>
+        }
+      >
+        <ul className="ml-[10px] mt-0.5 flex flex-col gap-0.5 border-l border-border/50 pb-1">
+          {item.children!.map((child) => (
+            <li key={child.id}>
+              <RailButton item={child} activeId={activeId} rail={false} depth={depth + 1} onSelect={onSelect} onExpand={onExpand} linkComponent={LinkComponent} />
+            </li>
+          ))}
+        </ul>
+      </SidebarBranch>
+    );
+  } else {
+    node = item.href ? (
+      <LinkComponent href={item.href} aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
+        {content}
+      </LinkComponent>
+    ) : (
+      <button type="button" aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
+        {content}
+      </button>
+    );
+  }
   return rail ? (
     <Tooltip>
       <TooltipTrigger asChild>{node}</TooltipTrigger>
@@ -157,7 +199,7 @@ export function PillRailSidebar({
   const { collapsed, setCollapsed, mobileOpen, setMobileOpen } = useRailState(state);
   const [localActive, setLocalActive] = useState(defaultActiveId ?? groups[0]?.[0]?.id);
   const activeId = activeIdProp ?? localActive;
-  const select = (item: PillRailItem) => {
+  const select = (item: PillRailItem | PillRailChild) => {
     if (activeIdProp === undefined) setLocalActive(item.id);
     onNavigate?.(item.id, item);
     setMobileOpen(false);
@@ -171,7 +213,7 @@ export function PillRailSidebar({
         className={cn(PILL, !rail && !wide && "rounded-[26px]", wide && "rounded-3xl", index === all.length - 1 && footerItems.length > 0 && !wide && "mt-auto")}
       >
         {items.map((item) => (
-          <RailButton key={item.id} item={item} active={item.id === activeId} rail={rail && !wide} onSelect={select} linkComponent={linkComponent} />
+          <RailButton key={item.id} item={item} activeId={activeId} rail={rail && !wide} onSelect={select} onExpand={() => setCollapsed(false)} linkComponent={linkComponent} />
         ))}
       </nav>
     ));

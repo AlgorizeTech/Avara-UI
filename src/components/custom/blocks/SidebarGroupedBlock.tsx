@@ -20,7 +20,8 @@ import {
 } from "@/components/custom/ui/animated-icons";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/custom/ui/sheet";
 import { SidebarContext } from "./sidebar-context";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./CollapsibleBlock";
+import { CollapsibleTrigger } from "./CollapsibleBlock";
+import { SidebarBranch } from "./SidebarBranch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./TooltipBlock";
 
 // ==========================================
@@ -31,6 +32,8 @@ export interface GroupedSidebarChild {
   label: string;
   href?: string;
   badge?: ReactNode;
+  /** Deeper links, to any depth. The link becomes a toggle. */
+  children?: GroupedSidebarChild[];
 }
 
 export interface GroupedSidebarItem {
@@ -41,7 +44,7 @@ export interface GroupedSidebarItem {
   href?: string;
   /** A count or chip at the right edge. Hidden in the icon rail. */
   badge?: ReactNode;
-  /** Nested links. The item becomes a `Collapsible`. */
+  /** Nested links, each of which can nest again. The item becomes a toggle. */
   children?: GroupedSidebarChild[];
 }
 
@@ -286,7 +289,9 @@ function NavBody({
   variant,
   linkComponent: LinkComponent = "a",
   labelsNavigation,
+  onExpand,
 }: {
+  onExpand?: () => void;
   groups: GroupedSidebarGroup[];
   activeId: string | undefined;
   onSelect: (item: GroupedSidebarItem | GroupedSidebarChild) => void;
@@ -430,6 +435,39 @@ function NavBody({
     return withTip(item.label, node);
   };
 
+  // A link with children is a toggle;
+  // its nested list hangs off a faint guide line.
+  const renderNode = (node: GroupedSidebarItem | GroupedSidebarChild, depth: number): ReactNode => {
+    const icon = "icon" in node ? node.icon : undefined;
+    if (!node.children?.length) return renderRow(node, icon);
+    return (
+      <SidebarBranch
+        node={node}
+        activeId={activeId}
+        folded={collapsed}
+        trigger={
+          <CollapsibleTrigger
+            data-pill=""
+            data-nav-row=""
+            aria-label={collapsed ? node.label : undefined}
+            onClick={collapsed ? onExpand : undefined}
+            className={cn(rowClass(false), "justify-start data-[state=open]:bg-foreground/[0.04]")}
+          >
+            {icon ? <span aria-hidden className="inline-grid shrink-0 place-items-center">{icon}</span> : null}
+            <Label>{node.label}</Label>
+            {!collapsed ? <ChevronDownIcon className="ml-auto size-3.5 transition-transform duration-500 group-data-[state=open]:rotate-180" /> : null}
+          </CollapsibleTrigger>
+        }
+      >
+        <ul className={cn("mt-0.5 flex flex-col border-l border-border/50 pb-0.5", m.gap, depth === 0 ? "ml-3" : "ml-1.5")}>
+          {node.children.map((child) => (
+            <li key={child.id}>{renderNode(child, depth + 1)}</li>
+          ))}
+        </ul>
+      </SidebarBranch>
+    );
+  };
+
   return (
     <nav aria-label={labelsNavigation} onKeyDown={onKeyDown} className="min-h-0 flex-[1_0_auto]">
       <div ref={trackRef} {...containerProps} className="relative">
@@ -475,41 +513,9 @@ function NavBody({
               </div>
             ) : null}
             <ul className={cn("flex flex-col", m.gap)}>
-              {group.items.map((item) => {
-                const hasChildren = Boolean(item.children?.length);
-                const childActive = item.children?.some((child) => child.id === activeId) ?? false;
-                return (
-                  <li key={item.id}>
-                    {hasChildren ? (
-                      <Collapsible defaultOpen={childActive}>
-                        <CollapsibleTrigger
-                          data-pill=""
-                          data-nav-row=""
-                          aria-label={collapsed ? item.label : undefined}
-                          className={cn(rowClass(false), "justify-start")}
-                        >
-                          <span aria-hidden className="inline-grid shrink-0 place-items-center">{item.icon}</span>
-                          <Label>{item.label}</Label>
-                          {!collapsed ? <ChevronDownIcon className="ml-auto size-3.5 transition-transform duration-500 group-data-[state=open]:rotate-180" /> : null}
-                        </CollapsibleTrigger>
-                        {!collapsed ? (
-                          <CollapsibleContent>
-                            <ul className={cn("mt-1 flex flex-col", m.gap)}>
-                              {item.children!.map((child) => (
-                                <li key={child.id} className="pl-6">
-                                  {renderRow(child)}
-                                </li>
-                              ))}
-                            </ul>
-                          </CollapsibleContent>
-                        ) : null}
-                      </Collapsible>
-                    ) : (
-                      renderRow(item, item.icon)
-                    )}
-                  </li>
-                );
-              })}
+              {group.items.map((item) => (
+                <li key={item.id}>{renderNode(item, 0)}</li>
+              ))}
             </ul>
           </div>
         ))}
@@ -725,6 +731,7 @@ export function GroupedSidebar({
             variant={variant}
             linkComponent={linkComponent}
             labelsNavigation={labels.navigation}
+            onExpand={() => setCollapsed(false)}
           />
 
           {promo ? <Promo promo={promo} collapsed={collapsed} metrics={skin.metrics} variant={variant} /> : null}

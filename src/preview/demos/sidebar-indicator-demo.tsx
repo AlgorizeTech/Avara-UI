@@ -1,5 +1,6 @@
 "use client";
 
+import { SidebarShellPage } from "@/preview/demos/sidebar-examples/shell-page";
 import {
   IndicatorSidebar,
   IndicatorSidebarProvider,
@@ -26,7 +27,23 @@ const GROUPS: IndicatorSidebarGroup[] = [
     label: "Main Menu",
     items: [
       { id: "dashboard", label: "Dashboard", icon: <LayoutGridIcon /> },
-      { id: "products", label: "Products", icon: <PackageIcon /> },
+      {
+        id: "products",
+        label: "Products",
+        icon: <PackageIcon />,
+        children: [
+          { id: "products-all", label: "All products" },
+          {
+            id: "products-catalog",
+            label: "Catalog",
+            children: [
+              { id: "products-categories", label: "Categories" },
+              { id: "products-brands", label: "Brands" },
+            ],
+          },
+          { id: "products-stock", label: "Stock" },
+        ],
+      },
       { id: "order", label: "Order", icon: <ShoppingBagIcon /> },
       { id: "customers", label: "Customers", icon: <UsersIcon /> },
       { id: "chat", label: "Chat", icon: <MessageCircleIcon />, badge: "16" },
@@ -46,8 +63,8 @@ const GROUPS: IndicatorSidebarGroup[] = [
 export default function SidebarIndicatorDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
-        <IndicatorSidebarProvider className="min-h-[34rem] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
+      <div className="mx-auto w-full max-w-7xl">
+        <IndicatorSidebarProvider className="min-h-[640px] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
           <IndicatorSidebar
             groups={GROUPS}
             defaultActiveId="dashboard"
@@ -66,14 +83,7 @@ export default function SidebarIndicatorDemo() {
               menuTitle: "Menu",
             }}
           />
-          <div className="min-w-0 flex-1 p-4">
-            <IndicatorSidebarTrigger label="Open menu" className="bg-card" />
-            <div className="mt-3 h-44 rounded-[20px] bg-card" />
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div className="h-28 rounded-[20px] bg-card" />
-              <div className="h-28 rounded-[20px] bg-card" />
-            </div>
-          </div>
+          <SidebarShellPage leading={<IndicatorSidebarTrigger label="Open menu" className="bg-card" />} />
         </IndicatorSidebarProvider>
       </div>
     </div>

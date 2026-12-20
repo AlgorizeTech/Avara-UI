@@ -112,6 +112,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
+  "HoverPeekPopupBlock.tsx": "hover-peek-popup",
   "StoreLocatorBlock.tsx": "store-locator",
   "PropertyMapBlock.tsx": "property-map",
   "RouteMapBlock.tsx": "route-map",
@@ -122,12 +123,19 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "hover-peek-popup": {
+    title: "Hover Peek Popup",
+    description:
+      "An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
+    categories: ["marketing", "forms", "typography"],
+    docs: "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the ready-made panels HoverPeekNewsletter, HoverPeekContact and HoverPeekChat, and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. A panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button; forms show their thank-you in place. `logo` takes an image URL or any node. Reduced motion shows the end state.",
+  },
   "hover-peek": {
     title: "Hover Peek",
     description:
-      "An editorial manifesto typography section with interactive word hovers that smoothly reveal a slow-zooming physical deck of 8 stacking nature images.",
+      "An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
     categories: ["marketing", "layout", "typography"],
-    docs: "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Features 8-image progressive card stacking on hover, alternating physical card tilts, smooth modal zoom-in, responsive layout, and theme color accent.",
+    docs: "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Progressive card stacking on hover with alternating tilts, a soft blur-in and blur-out, keyboard focus and tap support, reduced motion, responsive card size and a theme colour accent.",
   },
   "arc-process": {
     title: "Arc Process",
@@ -939,17 +947,23 @@ export const META: Record<string, ItemMeta> = {
     categories: ["navigation"],
     docs: "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onItemClick` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens.",
   },
-  sidebar: {
+  "sidebar-categorized": {
     description:
-      "A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
+      "A categorized dashboard sidebar with a workspace switcher, labelled groups with count badges, a sliding active pill, a profile bar with a Light / Dark switch, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a SaaS or admin dashboard.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release).",
+    docs: "Named exports: CategorizedSidebar, CategorizedSidebarProvider, CategorizedSidebarTrigger and the types CategorizedSidebarProps, CategorizedSidebarWorkspace, CategorizedSidebarGroup, CategorizedSidebarItem, CategorizedSidebarLabels, CategorizedSidebarUser. It is the `tint` skin of GroupedSidebar with a workspace switcher and CompactSidebarFooter (both install alongside). Wrap the page in CategorizedSidebarProvider. Pass `workspaces` ({ id, name, badge?, description? }[]; two or more show the switcher), `groups` (as GroupedSidebar: items with badge or children), `labels`, `user` ({ name, caption?, image?, online? }), `workspaceId` / `onWorkspaceChange`, `activeId` / `onNavigate`, `theme` / `onThemeChange`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by CategorizedSidebarTrigger.",
   },
   "sidebar-grouped": {
     description:
       "A grouped application sidebar with small-caps group labels, count badges, a sliding active pill, an upgrade card and a round toggle that folds it into an icon rail. Becomes a drawer on narrow shells. Use it beside a dashboard.",
     categories: ["navigation", "layout"],
     docs: "Named exports: GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger and the types GroupedSidebarGroup, GroupedSidebarItem, GroupedSidebarProps. Wrap the page in GroupedSidebarProvider (it is the container the rail and drawer step by, and shares state through sidebar-context.ts). Pass `groups` ({ label?, items: { id, label, icon, href?, badge?, children? }[] }[]), `labels`, `brand`, `promo`, `footer`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by GroupedSidebarTrigger.",
+  },
+  "sidebar-branch": {
+    description:
+      "The expandable level shared by the sidebars: a collapsible that opens by itself when the active link is inside it, stays closed in an icon rail, and nests to any depth. Installed with the sidebars; you rarely use it directly.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: SidebarBranch, hasActiveDescendant and the type SidebarTreeNode. Pass `node` (an item with optional `children`), `activeId`, `folded`, a `CollapsibleTrigger` as `trigger` and the nested list as children.",
   },
   "dashboard-finance": {
     description:
@@ -1019,9 +1033,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "sidebar-curved-wave": {
     description:
-      "A slim icon rail with an S-curve wave at both ends, an elevated active tile, badges and tooltip labels. Use it as compact app navigation beside a dashboard.",
+      "A wave rail with an S-curve at both ends, an elevated active tile and badges. A round toggle folds it between icon tiles and tiles with labels, and it becomes a drawer on narrow shells. Use it as app navigation beside a dashboard.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside.",
+    docs: "Named exports: CurvedWaveSidebar, CurvedWaveSidebarProvider, CurvedWaveSidebarTrigger and the types WaveSidebarItem, CurvedWaveSidebarProps, CurvedWaveSidebarLabels. Wrap the page in CurvedWaveSidebarProvider (it is the `@container/shell` the rail steps by, installed with sidebar-grouped). Pass `items` ({ id, label, icon, badge?, badgeClassName?, href?, onClick? }), `labels`, `activeRoute` / `onRouteChange`, `waveColor` (any CSS colour, default the primary token), `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. Folded, labels show in the tooltip item, which installs alongside. Put CurvedWaveSidebarTrigger in the content for the drawer on phones.",
   },
   navbar: {
     description:
@@ -1722,7 +1736,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components featuring split galleries, floating cards, bento hero showcases, and color-synced image previews.",
     categories: ["commerce", "marketing", "layout"],
-    docs: "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `title`, `price`, `originalPrice`, `description`, `className`. Adaptable across mobile, tablet, and desktop viewports.",
+    docs: "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `zoomMode`, `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart`, `className`. Each layout has its own top section; all share the Description, Specification and Reviews tabs and a built-in cart. Installs with the Add to cart button, Cart, Star Rating and Tabs.",
   },
   "product-details-pro": {
     description:
@@ -1830,6 +1844,12 @@ export const META: Record<string, ItemMeta> = {
       "The rounded primary, soft or plain button used by overlay triggers and close buttons. Installs with the drawer; you rarely add it yourself.",
     categories: ["overlays"],
     docs: "Not used on its own: drawer imports it. Exports pillClass(variant) and the PillButtonProps type (variant is primary, soft or plain).",
+  },
+  "ui-product-details-kit": {
+    description:
+      "The shared parts of the product details layouts: cart state, swatches, size picker, price tag, stock bar, lightbox, and the Description, Specification and Reviews tabs. Installs with product details; you rarely add it yourself.",
+    categories: ["commerce"],
+    docs: "Not used on its own: product-details imports it. Named exports include useProductBuy, StoreBar, Swatches, SizePicker, PriceTag, BuyButton, Lightbox and ProductTabs, plus the ProductColor, ProductSpec and ProductReview types.",
   },
   "ui-pill-tabs": {
     description:

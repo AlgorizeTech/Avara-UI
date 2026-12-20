@@ -179,19 +179,19 @@ export const proUsage4 = proUsage("ProBentoDemo", "bento-editorial-showcase");
     },
     {
       title: "Modern Split Gallery Slider Details",
-      propNotes: [{ lead: "Use", prop: "variant", value: '"modern-split-gallery"', effect: "features floating left/right slider arrows over main image, colorways, stock urgency bar, and specs tabs." }],
+      propNotes: [{ lead: "Use", prop: "variant", value: '"modern-split-gallery"', effect: "a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column." }],
       props: { variant: "modern-split-gallery" },
       usage: usage1,
     },
     {
       title: "Floating Glassmorphism Card Details",
-      propNotes: [{ lead: "Use", prop: "variant", value: '"floating-card-glass"', effect: "clean floating card layout with US shoe size pills and express shipping." }],
+      propNotes: [{ lead: "Use", prop: "variant", value: '"floating-card-glass"', effect: "one compact card with the photo and the buy options side by side." }],
       props: { variant: "floating-card-glass" },
       usage: usage2,
     },
     {
       title: "Bento Editorial Showcase Details",
-      propNotes: [{ lead: "Use", prop: "variant", value: '"bento-editorial-showcase"', effect: "features a full-bleed dark hero image backdrop with compact buy panel." }],
+      propNotes: [{ lead: "Use", prop: "variant", value: '"bento-editorial-showcase"', effect: "a full-bleed hero photo with the story over it, and a column of buy tiles beside it." }],
       props: { variant: "bento-editorial-showcase" },
       usage: usage3,
     },
@@ -268,7 +268,7 @@ export const proUsage4 = proUsage("ProBentoDemo", "bento-editorial-showcase");
 - Import `{ ProductDetails }` from `@/components/custom/blocks/ProductDetailsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
 - Pass `images` as URLs and `colors` as `ProductColor[]` so the gallery can follow the colourway; `sizes` is a string array.
 - For the richer page install `product-details-pro` and import `{ ProductDetailsPro }` from `@/components/custom/blocks/ProductDetailsProBlock`; it takes the same `variant` values and props, plus `stock`, `soldOutSizes`, `specs`, `reviews` and `onAddToBag`. Ask the user which item they want.
-- The block renders plain `<img>` elements. It has no checkout logic, so wire the button yourself.
+- The block renders plain `<img>` elements. The Add to cart button feeds a built-in cart (the bag at the top right); listen with `onAddToCart` and send the order to your own checkout.
 
 </AgentBrief>
 
@@ -358,6 +358,42 @@ export const proUsage4 = proUsage("ProBentoDemo", "bento-editorial-showcase");
         <td>Array of shoe or apparel size strings (e.g. <code>["US 8", "US 9", "US 10", "US 11", "US 12"]</code>) for size picker grids.</td>
       </tr>
       <tr>
+        <td><code>stock</code></td>
+        <td><code>number</code></td>
+        <td><code>4</code></td>
+        <td>Units left, shown in the stock bar.</td>
+      </tr>
+      <tr>
+        <td><code>highlights</code></td>
+        <td><code>string[]</code></td>
+        <td>Four shoe points</td>
+        <td>Bullets in the Description tab.</td>
+      </tr>
+      <tr>
+        <td><code>specs</code></td>
+        <td><code>ProductSpec[]</code></td>
+        <td>Eight shoe specs</td>
+        <td>Rows of the Specification tab: <code>label</code> and <code>value</code>.</td>
+      </tr>
+      <tr>
+        <td><code>reviews</code></td>
+        <td><code>ProductReview[]</code></td>
+        <td>Six sample reviews</td>
+        <td>Cards of the Reviews tab: <code>author</code>, <code>title</code>, <code>body</code>, <code>rating</code>, <code>date</code>, optional <code>verified</code>. They filter by star, sort and verified buyers.</td>
+      </tr>
+      <tr>
+        <td><code>breakdown</code></td>
+        <td><code>number[]</code></td>
+        <td><code>[88, 9, 2, 1, 0]</code></td>
+        <td>Percent of 5, 4, 3, 2 and 1 star reviews. Each bar filters the list when clicked.</td>
+      </tr>
+      <tr>
+        <td><code>onAddToCart</code></td>
+        <td><code>(item) =&gt; void</code></td>
+        <td>none</td>
+        <td>Called with <code>color</code>, <code>size</code>, <code>quantity</code> and <code>total</code> each time the cart quantity goes up.</td>
+      </tr>
+      <tr>
         <td><code>className</code></td>
         <td><code>string</code></td>
         <td><code>""</code></td>
@@ -389,7 +425,7 @@ export const proUsage4 = proUsage("ProBentoDemo", "bento-editorial-showcase");
 
 ## Works with other components
 
-- Pair with <DocLink to="cart">Cart</DocLink> so the add-to-cart button leads somewhere.
+- It already includes the <DocLink to="cart">Cart</DocLink> and the <DocLink to="action-buttons">Add to cart button</DocLink>; add the <DocLink to="star-rating">Star Rating</DocLink> elsewhere for the same stars.
 - Add the <DocLink to="reviews">Review Section</DocLink> underneath for social proof.
 - Use <DocLink to="navbar">Navbar</DocLink> above it for a full store.
 

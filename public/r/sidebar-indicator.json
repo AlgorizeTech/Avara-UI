@@ -3,7 +3,7 @@
   "name": "sidebar-indicator",
   "title": "Sidebar Indicator",
   "author": "AlgorizeTech",
-  "description": "A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+  "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Indicator sidebar. Skip the question if the user already named one. A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/sidebar-grouped.json"

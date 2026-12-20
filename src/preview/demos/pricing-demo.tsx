@@ -135,40 +135,36 @@ const sampleCardsData: PricingData = {
 
 const sampleTableData: PricingTableData = {
   plans: [
-    { id: "basic", title: "Basic", price: "$19", buttonText: "Get Started" },
+    { id: "starter", title: "Starter", price: "$12", buttonText: "Start free" },
     {
-      id: "pro",
-      title: "Pro",
-      price: "$49",
-      buttonText: "Upgrade to Pro",
+      id: "team",
+      title: "Team",
+      price: "$36",
+      buttonText: "Upgrade to Team",
       featured: true,
     },
     {
-      id: "ent",
-      title: "Enterprise",
-      price: "$99",
-      buttonText: "Contact Sales",
+      id: "business",
+      title: "Business",
+      price: "$89",
+      buttonText: "Talk to sales",
     },
   ],
   sections: [
     {
-      title: "Core Features",
       features: [
-        { name: "Projects", values: ["5", "25", "Unlimited"] },
-        { name: "Users", values: ["1", "5", "Unlimited"] },
+        { name: "Team seats", values: ["Up to 3", "Up to 25", "Unlimited"] },
+        { name: "Active projects", values: ["5", "50", "Unlimited"] },
         {
           name: "Storage",
           helpText: "Total storage across all projects",
-          values: ["10GB", "100GB", "1TB"],
+          values: ["10 GB", "250 GB", "2 TB"],
         },
-      ],
-    },
-    {
-      title: "Advanced",
-      features: [
-        { name: "Custom Domains", values: [false, true, true] },
-        { name: "Analytics API", values: [false, false, true] },
-        { name: "Priority Support", values: [false, "Email", "24/7 Phone"] },
+        { name: "Version history", values: ["7 days", "90 days", "1 year"] },
+        { name: "Custom domain", values: [false, true, true] },
+        { name: "Single sign-on (SSO)", values: [false, false, true] },
+        { name: "Audit logs", values: [false, false, true] },
+        { name: "Support", values: ["Community", "Email, 24h", "Priority, 1h"] },
       ],
     },
   ],

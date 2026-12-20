@@ -680,7 +680,10 @@
     "marvella-hero-editorial-fashion": "Marvella Hero — Marvella Hero: editorial fashion"
   },
   "hover-peek": {
-    "hover-peek-section": "Hover Peek — Hover Peek Section"
+    "hover-peek-section": "Hover Peek — Hover Peek Section",
+    "hover-peek-popup-newsletter": "Hover Peek — Hover Peek Popup: newsletter",
+    "hover-peek-popup-contact": "Hover Peek — Hover Peek Popup: contact",
+    "hover-peek-popup-chatbot": "Hover Peek — Hover Peek Popup: chatbot"
   },
   "image-compare": {
     "elastic": "Image Compare — Elastic",
@@ -1093,11 +1096,11 @@
     "select-layers": "Selection Frame — Select layers",
     "block-radius": "Selection Frame — Block & radius"
   },
-  "sidebar": {
-    "categorized-dashboard-sidebar": "Sidebar — Categorized Dashboard Sidebar",
-    "curved": "Sidebar — Curved",
-    "sidebar": "Sidebar",
-    "collapsed-rail": "Sidebar — Collapsed rail"
+  "sidebar-categorized": {
+    "categorized": "Sidebar Categorized — Categorized"
+  },
+  "sidebar-curved-wave": {
+    "curved": "Sidebar Curved Wave — Curved"
   },
   "sidebar-grouped": {
     "grouped": "Sidebar Grouped — Grouped"

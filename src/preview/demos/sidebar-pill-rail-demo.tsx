@@ -1,5 +1,6 @@
 "use client";
 
+import { SidebarShellPage } from "@/preview/demos/sidebar-examples/shell-page";
 import {
   PillRailProvider,
   PillRailSidebar,
@@ -22,7 +23,22 @@ import {
 const GROUPS: PillRailItem[][] = [
   [
     { id: "overview", label: "Overview", icon: <LayoutGridIcon /> },
-    { id: "reports", label: "Reports", icon: <ChartColumnBigIcon /> },
+    {
+      id: "reports",
+      label: "Reports",
+      icon: <ChartColumnBigIcon />,
+      children: [
+        { id: "reports-sales", label: "Sales" },
+        {
+          id: "reports-finance",
+          label: "Finance",
+          children: [
+            { id: "reports-revenue", label: "Revenue" },
+            { id: "reports-expenses", label: "Expenses" },
+          ],
+        },
+      ],
+    },
     { id: "wallets", label: "Wallets", icon: <WalletIcon /> },
     { id: "tasks", label: "Tasks", icon: <ListTodoIcon /> },
   ],
@@ -40,22 +56,15 @@ const FOOTER: PillRailItem[] = [
 export default function SidebarPillRailDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
-        <PillRailProvider defaultCollapsed className="min-h-[34rem] overflow-hidden rounded-[1.4rem] bg-[#F1F1F0] dark:bg-background/50">
+      <div className="mx-auto w-full max-w-7xl">
+        <PillRailProvider defaultCollapsed className="min-h-[640px] overflow-hidden rounded-[1.4rem] bg-[#F1F1F0] dark:bg-background/50">
           <PillRailSidebar
             groups={GROUPS}
             footerItems={FOOTER}
             defaultActiveId="overview"
             labels={{ navigation: "Main navigation", collapse: "Collapse sidebar", expand: "Expand sidebar", menuTitle: "Menu" }}
           />
-          <div className="min-w-0 flex-1 p-4">
-            <PillRailTrigger label="Open menu" className="bg-card" />
-            <div className="mt-3 h-44 rounded-[20px] bg-card" />
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div className="h-28 rounded-[20px] bg-card" />
-              <div className="h-28 rounded-[20px] bg-card" />
-            </div>
-          </div>
+          <SidebarShellPage leading={<PillRailTrigger label="Open menu" className="bg-card" />} />
         </PillRailProvider>
       </div>
     </div>

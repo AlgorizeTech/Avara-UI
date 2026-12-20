@@ -40,7 +40,7 @@ built from Avara UI's own components, so installing one also installs its pieces
 
 - [Footer](https://avaraui.com/docs-md/nextjs-footer.md): A responsive footer in seven designs chosen with `variant`, plus eight more footers taken from the templates, each its own install.
 - [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
-- [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
+- [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): App sidebars that fold to an icon rail on desktop and open as a drawer on a phone.
 
 **Pages & App Screens**
 
@@ -56,7 +56,7 @@ built from Avara UI's own components, so installing one also installs its pieces
 - [Arc Process](https://avaraui.com/docs-md/nextjs-arc-process.md): Three ways to show a process on a website: a scroll-driven `ArcProcess`, a vertical `ProcessTimeline` with a filling beam, and a tabbed…
 - [Error](https://avaraui.com/docs-md/nextjs-error.md): Full-page error screens in four designs, for error boundaries, incident pages and maintenance windows.
 - [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): Five animated 404 pages with soft blur-in motion and links back into your site.
-- [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement in which hovering a highlighted phrase drops a growing stack of tilted photos under the cursor, then lets them fall away when…
+- [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement where a highlighted phrase blurs in a stack of photos under the cursor, or opens a soft newsletter, contact or chat panel.
 - [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two destination showcases on one page: `TopDestinations`, scroll-driven rows of photo cards, and `DestinationBento`, a bento grid with glass price… (Motion build available)
 
 ## What is a shadcn block?

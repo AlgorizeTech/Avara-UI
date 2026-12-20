@@ -16,7 +16,8 @@ export interface TableFeature {
   helpText?: string;
 }
 export interface TableSection {
-  title: string;
+  /** Optional group label. Leave it out for one continuous table. */
+  title?: string;
   features: TableFeature[];
 }
 export interface PricingTableData {
@@ -135,9 +136,11 @@ export function PricingTable({
             </div>
             {data.sections.map((section, sIdx) => (
               <div key={sIdx}>
-                <div className="px-6 py-2.5 bg-muted/50 text-xs font-semibold text-foreground">
-                  {section.title}
-                </div>
+                {section.title && (
+                  <div className="px-6 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {section.title}
+                  </div>
+                )}
                 {section.features.map((feature, fIdx) => (
                   <div
                     key={fIdx}
@@ -226,9 +229,11 @@ export function PricingTable({
             </div>
             {data.sections.map((section, sIdx) => (
               <div key={sIdx}>
-                <div className="px-4 py-3 mt-6 first:mt-0 bg-muted/50 rounded-lg text-sm font-semibold text-foreground">
-                  {section.title}
-                </div>
+                {section.title && (
+                  <div className="px-4 pb-2 pt-6 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {section.title}
+                  </div>
+                )}
                 {section.features.map((feature, fIdx) => (
                   <div
                     key={fIdx}

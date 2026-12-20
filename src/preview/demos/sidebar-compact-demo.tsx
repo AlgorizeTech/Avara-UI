@@ -1,5 +1,6 @@
 "use client";
 
+import { SidebarShellPage } from "@/preview/demos/sidebar-examples/shell-page";
 import { useTheme } from "next-themes";
 import {
   CompactSidebar,
@@ -23,7 +24,23 @@ const GROUPS: CompactSidebarGroup[] = [
     id: "main",
     items: [
       { id: "dashboard", label: "Dashboard", icon: <HomeIcon /> },
-      { id: "orders", label: "Orders", icon: <TruckIcon /> },
+      {
+        id: "orders",
+        label: "Orders",
+        icon: <TruckIcon />,
+        children: [
+          { id: "orders-all", label: "All orders" },
+          {
+            id: "orders-open",
+            label: "Open",
+            children: [
+              { id: "orders-pending", label: "Pending" },
+              { id: "orders-packed", label: "Packed" },
+            ],
+          },
+          { id: "orders-returns", label: "Returns" },
+        ],
+      },
       { id: "shipments", label: "Shipments", icon: <RouteIcon /> },
       { id: "map", label: "Map Overview", icon: <GlobeIcon /> },
       { id: "messages", label: "Messages", icon: <MailIcon />, badge: "2" },
@@ -36,8 +53,8 @@ export default function SidebarCompactDemo() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
-        <CompactSidebarProvider className="min-h-[560px] overflow-hidden rounded-[1.75rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+      <div className="mx-auto w-full max-w-7xl">
+        <CompactSidebarProvider className="min-h-[640px] overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
           <CompactSidebar
             groups={GROUPS}
             defaultActiveId="orders"
@@ -68,20 +85,7 @@ export default function SidebarCompactDemo() {
               />
             )}
           />
-          <div className="min-w-0 flex-1 bg-[#F7F7F6] p-4 dark:bg-background/50">
-            <div className="flex items-center gap-3">
-              <CompactSidebarTrigger label="Open menu" />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Page content</p>
-                <p className="text-xs text-muted-foreground">Fold the sidebar with the round button, or shrink the preview.</p>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="h-32 rounded-xl bg-card" />
-              <div className="h-32 rounded-xl bg-card" />
-              <div className="h-40 rounded-xl bg-card sm:col-span-2" />
-            </div>
-          </div>
+          <SidebarShellPage leading={<CompactSidebarTrigger label="Open menu" />} className="bg-[#F7F7F6] dark:bg-background/50" />
         </CompactSidebarProvider>
       </div>
     </div>

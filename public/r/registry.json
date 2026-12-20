@@ -5251,7 +5251,7 @@
       "type": "registry:component",
       "title": "Hover Peek",
       "author": "AlgorizeTech",
-      "description": "An editorial manifesto typography section with interactive word hovers that smoothly reveal a slow-zooming physical deck of 8 stacking nature images.",
+      "description": "An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
       "categories": [
         "marketing",
         "layout",
@@ -5273,7 +5273,44 @@
           "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Features 8-image progressive card stacking on hover, alternating physical card tilts, smooth modal zoom-in, responsive layout, and theme color accent."
+      "docs": "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Progressive card stacking on hover with alternating tilts, a soft blur-in and blur-out, keyboard focus and tap support, reduced motion, responsive card size and a theme colour accent."
+    },
+    {
+      "name": "hover-peek-popup",
+      "type": "registry:component",
+      "title": "Hover Peek Popup",
+      "author": "AlgorizeTech",
+      "description": "An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
+      "categories": [
+        "marketing",
+        "forms",
+        "typography"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-logo-plate.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/HoverPeekPopupBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HoverPeekPopupBlock.tsx"
+        },
+        {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the ready-made panels HoverPeekNewsletter, HoverPeekContact and HoverPeekChat, and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. A panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button; forms show their thank-you in place. `logo` takes an image URL or any node. Reduced motion shows the end state."
     },
     {
       "name": "icon-button",
@@ -7776,6 +7813,9 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/quantity-stepper.json",
+        "https://avaraui.com/r/tabs.json",
+        "https://avaraui.com/r/ui-avatar-stack-kit.json",
         "https://avaraui.com/r/ui-pricing-parts.json",
         "utils"
       ],
@@ -8073,10 +8113,10 @@
         "marketing",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-product-details-kit.json",
         "utils"
       ],
       "files": [
@@ -8086,7 +8126,7 @@
           "target": "components/custom/blocks/ProductDetailsBlock.tsx"
         }
       ],
-      "docs": "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `title`, `price`, `originalPrice`, `description`, `className`. Adaptable across mobile, tablet, and desktop viewports."
+      "docs": "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `zoomMode`, `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart`, `className`. Each layout has its own top section; all share the Description, Specification and Reviews tabs and a built-in cart. Installs with the Add to cart button, Cart, Star Rating and Tabs."
     },
     {
       "name": "product-details-pro",
@@ -9624,43 +9664,61 @@
       "docs": "Named and default export: ShardsControl and the ShardsControlProps, ShardsEffect and ShardsEffectMode types. `controlType` is color | select | slider | toggle (select by default); `label` names the tile; `value` and `options` feed the select, `min`, `max` and `step` the slider, `checked` and `onCheckedChange` the toggle, `colorHex` and `onColorChange` the colour picker; `onValueChange` reports a select or slider change. `effect` is none | sparkle | orbit | beacon | shimmer, `effectMode` is once | continuous and `effectActive` says when a continuous effect runs. `color` sets the accent. Continuous effects stand still under reduced motion."
     },
     {
-      "name": "sidebar",
+      "name": "sidebar-branch",
       "type": "registry:component",
-      "title": "Sidebar",
+      "title": "Sidebar Branch",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 sidebar variants: https://avaraui.com/view/sidebar. This item holds 2 of them as looks of one component (categorized, attached). Skip the question if the user already named one. A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
+      "description": "The expandable level shared by the sidebars: a collapsible that opens by itself when the active link is inside it, stays closed in an icon rail, and nests to any depth. Installed with the sidebars; you rarely use it directly.",
       "categories": [
         "navigation",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/sidebar-curved-wave.json",
-        "https://avaraui.com/r/tooltip.json",
+        "https://avaraui.com/r/collapsible.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SidebarBranch.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SidebarBranch.tsx"
+        }
+      ],
+      "docs": "Named exports: SidebarBranch, hasActiveDescendant and the type SidebarTreeNode. Pass `node` (an item with optional `children`), `activeId`, `folded`, a `CollapsibleTrigger` as `trigger` and the nested list as children."
+    },
+    {
+      "name": "sidebar-categorized",
+      "type": "registry:component",
+      "title": "Sidebar Categorized",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Categorized dashboard sidebar. Skip the question if the user already named one. A categorized dashboard sidebar with a workspace switcher, labelled groups with count badges, a sliding active pill, a profile bar with a Light / Dark switch, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a SaaS or admin dashboard.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/sidebar-compact.json",
+        "https://avaraui.com/r/sidebar-grouped.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/SidebarBlock.tsx",
+          "path": "src/components/custom/blocks/SidebarCategorizedBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/SidebarBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/sidebar-context.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/sidebar-context.ts"
+          "target": "components/custom/blocks/SidebarCategorizedBlock.tsx"
         }
       ],
-      "docs": "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release)."
+      "docs": "Named exports: CategorizedSidebar, CategorizedSidebarProvider, CategorizedSidebarTrigger and the types CategorizedSidebarProps, CategorizedSidebarWorkspace, CategorizedSidebarGroup, CategorizedSidebarItem, CategorizedSidebarLabels, CategorizedSidebarUser. It is the `tint` skin of GroupedSidebar with a workspace switcher and CompactSidebarFooter (both install alongside). Wrap the page in CategorizedSidebarProvider. Pass `workspaces` ({ id, name, badge?, description? }[]; two or more show the switcher), `groups` (as GroupedSidebar: items with badge or children), `labels`, `user` ({ name, caption?, image?, online? }), `workspaceId` / `onWorkspaceChange`, `activeId` / `onNavigate`, `theme` / `onThemeChange`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by CategorizedSidebarTrigger."
     },
     {
       "name": "sidebar-compact",
       "type": "registry:component",
       "title": "Sidebar Compact",
       "author": "AlgorizeTech",
-      "description": "A compact application sidebar with a filled active row, a user card and a Light / Dark switch at the bottom, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Compact sidebar. Skip the question if the user already named one. A compact application sidebar with a filled active row, a user card and a Light / Dark switch at the bottom, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
       "categories": [
         "navigation",
         "layout"
@@ -9691,16 +9749,19 @@
       "type": "registry:component",
       "title": "Sidebar Curved Wave",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 sidebar variants: https://avaraui.com/view/sidebar. This is the Curved wave rail. Skip the question if the user already named one. A slim icon rail with an S-curve wave at both ends, an elevated active tile, badges and tooltip labels. Use it as compact app navigation beside a dashboard.",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Curved wave rail. Skip the question if the user already named one. A wave rail with an S-curve at both ends, an elevated active tile and badges. A round toggle folds it between icon tiles and tiles with labels, and it becomes a drawer on narrow shells. Use it as app navigation beside a dashboard.",
       "categories": [
         "navigation",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/collapsible.json",
+        "https://avaraui.com/r/sidebar-branch.json",
+        "https://avaraui.com/r/sidebar-grouped.json",
         "https://avaraui.com/r/tooltip.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-sheet.json",
         "utils"
       ],
       "files": [
@@ -9715,20 +9776,22 @@
           "target": "components/custom/blocks/sidebar-context.ts"
         }
       ],
-      "docs": "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside."
+      "docs": "Named exports: CurvedWaveSidebar, CurvedWaveSidebarProvider, CurvedWaveSidebarTrigger and the types WaveSidebarItem, CurvedWaveSidebarProps, CurvedWaveSidebarLabels. Wrap the page in CurvedWaveSidebarProvider (it is the `@container/shell` the rail steps by, installed with sidebar-grouped). Pass `items` ({ id, label, icon, badge?, badgeClassName?, href?, onClick? }), `labels`, `activeRoute` / `onRouteChange`, `waveColor` (any CSS colour, default the primary token), `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. Folded, labels show in the tooltip item, which installs alongside. Put CurvedWaveSidebarTrigger in the content for the drawer on phones."
     },
     {
       "name": "sidebar-floating-rail",
       "type": "registry:component",
       "title": "Sidebar Floating Rail",
       "author": "AlgorizeTech",
-      "description": "A floating icon rail of separate rounded pills: a theme switch, the main navigation with the active item in a foreground circle, and a footer pill. A toggle widens it into a labelled panel; a drawer takes over on narrow shells. Use it beside a dashboard on a gray page.",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Floating rail. Skip the question if the user already named one. A floating icon rail of separate rounded pills: a theme switch, the main navigation with the active item in a foreground circle, and a footer pill. A toggle widens it into a labelled panel; a drawer takes over on narrow shells. Use it beside a dashboard on a gray page.",
       "categories": [
         "navigation",
         "layout"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/collapsible.json",
+        "https://avaraui.com/r/sidebar-branch.json",
         "https://avaraui.com/r/sidebar-grouped.json",
         "https://avaraui.com/r/tooltip.json",
         "https://avaraui.com/r/ui-animated-icons.json",
@@ -9754,7 +9817,7 @@
       "type": "registry:component",
       "title": "Sidebar Grouped",
       "author": "AlgorizeTech",
-      "description": "A grouped application sidebar with small-caps group labels, count badges, a sliding active pill, an upgrade card and a round toggle that folds it into an icon rail. Becomes a drawer on narrow shells. Use it beside a dashboard.",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Grouped sidebar. Skip the question if the user already named one. A grouped application sidebar with small-caps group labels, count badges, a sliding active pill, an upgrade card and a round toggle that folds it into an icon rail. Becomes a drawer on narrow shells. Use it beside a dashboard.",
       "categories": [
         "navigation",
         "layout"
@@ -9762,6 +9825,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/collapsible.json",
+        "https://avaraui.com/r/sidebar-branch.json",
         "https://avaraui.com/r/tooltip.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-sheet.json",
@@ -9791,7 +9855,7 @@
       "type": "registry:component",
       "title": "Sidebar Indicator",
       "author": "AlgorizeTech",
-      "description": "A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Indicator sidebar. Skip the question if the user already named one. A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
       "categories": [
         "navigation",
         "layout"
@@ -9814,13 +9878,15 @@
       "type": "registry:component",
       "title": "Sidebar Pill Rail",
       "author": "AlgorizeTech",
-      "description": "A rail of vertical rounded pills: any number of navigation pills with the active item in a primary circle, and a footer pill pinned to the bottom. A toggle widens it into a labelled panel; a drawer takes over on narrow shells.",
+      "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Pill rail. Skip the question if the user already named one. A rail of vertical rounded pills: any number of navigation pills with the active item in a primary circle, and a footer pill pinned to the bottom. A toggle widens it into a labelled panel; a drawer takes over on narrow shells.",
       "categories": [
         "navigation",
         "layout"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/collapsible.json",
+        "https://avaraui.com/r/sidebar-branch.json",
         "https://avaraui.com/r/sidebar-grouped.json",
         "https://avaraui.com/r/tooltip.json",
         "https://avaraui.com/r/ui-animated-icons.json",
@@ -12684,6 +12750,38 @@
         }
       ],
       "docs": "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable."
+    },
+    {
+      "name": "ui-product-details-kit",
+      "type": "registry:ui",
+      "title": "UI Product Details Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared parts of the product details layouts: cart state, swatches, size picker, price tag, stock bar, lightbox, and the Description, Specification and Reviews tabs. Installs with product details; you rarely add it yourself.",
+      "categories": [
+        "commerce"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/add-to-cart-button.json",
+        "https://avaraui.com/r/cart.json",
+        "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/tabs.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/product-details-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/product-details-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: product-details imports it. Named exports include useProductBuy, StoreBar, Swatches, SizePicker, PriceTag, BuyButton, Lightbox and ProductTabs, plus the ProductColor, ProductSpec and ProductReview types."
     },
     {
       "name": "ui-review-item",

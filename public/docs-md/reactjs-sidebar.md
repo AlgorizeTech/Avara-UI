@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Sidebar"
-description: "A composable sidebar that handles the mobile flyout and the desktop collapse, with a collapsed icon-rail variant. Free shadcn/ui Sidebar block."
+description: "Shadcn Sidebar. App sidebars that fold to an icon rail on desktop and open as a drawer on mobile, in categorized, grouped, compact, indicator and curved styles."
 url: https://avaraui.com/docs/nextjs/sidebar
 ---
 
 # Shadcn Sidebar
 
-A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
+App sidebars that fold to an icon rail on desktop and open as a drawer on a phone.
 
 ## Installation
 
@@ -31,6 +31,7 @@ A primary bar marks the active row. Groups sit under sentence-case labels, with 
 - `promo` takes `icon` for the round chip and `actionIcon` for the arrow after the label.
 
 ```tsx
+import { SidebarShellPage } from "@/preview/demos/sidebar-examples/shell-page";
 import {
   IndicatorSidebar,
   IndicatorSidebarProvider,
@@ -57,7 +58,23 @@ const GROUPS: IndicatorSidebarGroup[] = [
     label: "Main Menu",
     items: [
       { id: "dashboard", label: "Dashboard", icon: <LayoutGridIcon /> },
-      { id: "products", label: "Products", icon: <PackageIcon /> },
+      {
+        id: "products",
+        label: "Products",
+        icon: <PackageIcon />,
+        children: [
+          { id: "products-all", label: "All products" },
+          {
+            id: "products-catalog",
+            label: "Catalog",
+            children: [
+              { id: "products-categories", label: "Categories" },
+              { id: "products-brands", label: "Brands" },
+            ],
+          },
+          { id: "products-stock", label: "Stock" },
+        ],
+      },
       { id: "order", label: "Order", icon: <ShoppingBagIcon /> },
       { id: "customers", label: "Customers", icon: <UsersIcon /> },
       { id: "chat", label: "Chat", icon: <MessageCircleIcon />, badge: "16" },
@@ -77,8 +94,8 @@ const GROUPS: IndicatorSidebarGroup[] = [
 export default function SidebarIndicatorDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
-        <IndicatorSidebarProvider className="min-h-[34rem] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
+      <div className="mx-auto w-full max-w-7xl">
+        <IndicatorSidebarProvider className="min-h-[640px] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
           <IndicatorSidebar
             groups={GROUPS}
             defaultActiveId="dashboard"
@@ -97,14 +114,7 @@ export default function SidebarIndicatorDemo() {
               menuTitle: "Menu",
             }}
           />
-          <div className="min-w-0 flex-1 p-4">
-            <IndicatorSidebarTrigger label="Open menu" className="bg-card" />
-            <div className="mt-3 h-44 rounded-[20px] bg-card" />
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div className="h-28 rounded-[20px] bg-card" />
-              <div className="h-28 rounded-[20px] bg-card" />
-            </div>
-          </div>
+          <SidebarShellPage leading={<IndicatorSidebarTrigger label="Open menu" className="bg-card" />} />
         </IndicatorSidebarProvider>
       </div>
     </div>
@@ -114,18 +124,18 @@ export default function SidebarIndicatorDemo() {
 
 ## About Shadcn Sidebar Section
 
-**What it is.** A sidebar built from parts: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarItem` and `SidebarFooter`, plus ready layouts `CategorizedSidebar` and `CurvedWaveSidebar`. It collapses to an icon rail on desktop, and a collapsed icon shows its label in a [Tooltip](https://avaraui.com/docs/reactjs/tooltip). On a phone it becomes a dismissible flyout.
+**What it is.** A family of app sidebars that share one structure: a brand, labelled groups with a sliding active pill, and a footer. Each folds to an icon rail on desktop, shows a collapsed icon's label in a [Tooltip](https://avaraui.com/docs/reactjs/tooltip), and becomes a drawer on a phone. `CategorizedSidebar` adds a workspace switcher and a profile bar; `CurvedWaveSidebar` keeps a curved wave rail.
 
-**How it is built.** Plain React and CSS with theme tokens, with the library's Tooltip, and no animation library. A React context inside `SidebarProvider` holds the open state, so the trigger, the groups and the mobile flyout stay in sync with no wiring. `variant` takes `attached` or `floating`.
+**How it is built.** Plain React and CSS with theme tokens, with the library's Tooltip, and no animation library. The provider is the `@container/shell` the sidebar steps by, so it follows the width of the shell it sits in and not the window. Rail and drawer state live in a React context, so the trigger and the sidebar stay in sync with no wiring.
 
-**When to use it.** Use it for the navigation of a dashboard or admin app. Use `CategorizedSidebar` for a workspace with grouped routes, and `CurvedWaveSidebar` for a compact icon rail with a curved indicator.
+**When to use it.** Use it for the navigation of a dashboard or admin app. Pick `CategorizedSidebar` for workspaces with grouped routes and `CurvedWaveSidebar` for a rail with a curved edge.
 
 ## For AI agents
 
 **When to use**
 
 - The primary navigation of a dashboard, admin panel or SaaS app
-- A collapsible rail that turns into a flyout on mobile
+- A collapsible rail that turns into a drawer on mobile
 
 **When not to use**
 
@@ -134,71 +144,100 @@ export default function SidebarIndicatorDemo() {
 
 **Agent notes**
 
-- Import the parts from `@/components/custom/blocks/SidebarBlock`. Wrap everything in `SidebarProvider`; the trigger and the mobile trigger read it.
-- `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`; it is its own item (`sidebar-curved-wave`, import from `@/components/custom/blocks/SidebarCurvedWaveBlock`) and needs no other sidebar part.
-- `Sidebar` takes `variant="attached" | "floating"`. Groups take `collapsible` and `defaultOpen`.
-- `GroupedSidebar` is its own item, `sidebar-grouped` (`@/components/custom/blocks/SidebarGroupedBlock`). Wrap it and the content in `GroupedSidebarProvider`, and put `GroupedSidebarTrigger` in the content for the mobile drawer. Ask which sidebar the user wants and install only that item.
-
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 3 options as live previews: https://avaraui.com/view/sidebar
-
-**When to use it.** A collapsible app sidebar: a composable shell, a categorized dashboard layout and a curved wave rail.
-
-**Gotchas:**
-
-- `sidebar` ships the composable shell and the categorized dashboard layout; `sidebar-curved-wave` is its own item for the curved rail. Install only the one the user picks.
-
-### The 3 variants
-
-1. **Categorized dashboard sidebar** (`categorized`): A SaaS sidebar with a workspace switcher, collapsible category groups, counter badges and a user footer.
-   - Live: https://avaraui.com/view/sidebar/categorized
-   - Best for: a SaaS or admin dashboard with many sections
-   - Avoid if: you want a slim icon-only rail
-   - Traits: workspace switcher, collapsible groups, counter badges, profile footer
-   - Install: `npx shadcn@latest add @avara-ui/sidebar`
-   - Set these props: `{"variant":"categorized"}`
-   - Docs: https://avaraui.com/docs/nextjs/sidebar#categorized-dashboard-sidebar
-2. **Curved wave rail** (`curved-wave`): A floating icon rail with smooth S-curve contours, an elevated active squircle and tooltip labels.
-   - Live: https://avaraui.com/view/sidebar/curved-wave
-   - Best for: a compact app that wants a distinctive, organic navigation rail
-   - Avoid if: you need text labels always visible
-   - Traits: icon rail, bezier S-curve, elevated active item, tooltips
-   - Install: `npx shadcn@latest add @avara-ui/sidebar-curved-wave`
-   - Docs: https://avaraui.com/docs/nextjs/sidebar#curved
-3. **Composable sidebar** (`attached`): A plain shell you compose from header, groups and items, with an icon-rail collapsed state.
-   - Live: https://avaraui.com/view/sidebar/attached
-   - Best for: an app that wants its own sections inside a standard collapsible sidebar
-   - Avoid if: you want the ready-made categorized dashboard layout
-   - Traits: SidebarProvider, groups and items, collapsible to a rail
-   - Install: `npx shadcn@latest add @avara-ui/sidebar`
-   - Set these props: `{"variant":"attached"}`
-   - Docs: https://avaraui.com/docs/nextjs/sidebar#sidebar
-- `FloatingRailSidebar` is its own item, `sidebar-floating-rail` (`@/components/custom/blocks/SidebarFloatingRailBlock`). Wrap it and the page in `FloatingRailProvider` with the page background, and put `FloatingRailTrigger` in the content for the drawer. Items and their order are data.
-- `PillRailSidebar` is its own item, `sidebar-pill-rail` (`@/components/custom/blocks/SidebarPillRailBlock`). Wrap it and the page in `PillRailProvider` with the page background, and put `PillRailTrigger` in the content for the drawer. Pills are `groups`; `footerItems` is the bottom pill.
+- `CategorizedSidebar` is its own item, `sidebar-categorized` (`@/components/custom/blocks/SidebarCategorizedBlock`). It is the `tint` skin of `GroupedSidebar` with a workspace switcher and `CompactSidebarFooter`, so both install with it. Pass `workspaces`, `groups`, `labels` and `user`; wrap it and the page in `CategorizedSidebarProvider` and put `CategorizedSidebarTrigger` in the content for the drawer.
+- `CurvedWaveSidebar` is its own item, `sidebar-curved-wave` (`@/components/custom/blocks/SidebarCurvedWaveBlock`). It takes `WaveSidebarItem[]` and `labels`; wrap it in `CurvedWaveSidebarProvider` and put `CurvedWaveSidebarTrigger` in the content.
+- `GroupedSidebar` is its own item, `sidebar-grouped` (`@/components/custom/blocks/SidebarGroupedBlock`). Wrap it and the content in `GroupedSidebarProvider`, and put `GroupedSidebarTrigger` in the content for the mobile drawer. Ask which sidebar the user wants before installing: they are separate items.
+- `FloatingRailSidebar` is its own item, `sidebar-floating-rail` (`@/components/custom/blocks/SidebarFloatingRailBlock`). Wrap it and the page in `FloatingRailProvider` with the page background, and put `FloatingRailTrigger` in the content for the drawer.
+- `PillRailSidebar` is its own item, `sidebar-pill-rail` (`@/components/custom/blocks/SidebarPillRailBlock`). Wrap it and the page in `PillRailProvider` with the page background, and put `PillRailTrigger` in the content for the drawer. Pills are `groups`; `footerItems` fills the last one.
 - `IndicatorSidebar` is its own item, `sidebar-indicator` (`@/components/custom/blocks/SidebarIndicatorBlock`). It is the `indicator` skin of `GroupedSidebar`: wrap it and the page in `IndicatorSidebarProvider` and put `IndicatorSidebarTrigger` in the content for the drawer.
 - `CompactSidebar` is its own item, `sidebar-compact` (`@/components/custom/blocks/SidebarCompactBlock`). It is the `solid` skin of `GroupedSidebar`, which installs with it. Pass `CompactSidebarFooter` as `footer` and handle `onThemeChange` yourself.
 
+**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 7 options as live previews: https://avaraui.com/view/sidebar
+
+**When to use it.** App sidebars that fold to an icon rail and open as a drawer on a phone: a categorized dashboard sidebar and a curved wave rail.
+
+**Gotchas:**
+
+- `sidebar-categorized` and `sidebar-curved-wave` are separate items; install only the one the user picks. Both need their provider around the sidebar and the page, and the matching trigger in the page for the drawer.
+
+### The 7 variants
+
+1. **Categorized dashboard sidebar** (`categorized`): A SaaS sidebar with a workspace switcher, labelled categories, counter badges and a profile bar.
+   - Live: https://avaraui.com/view/sidebar/categorized
+   - Best for: a SaaS or admin dashboard with many sections
+   - Avoid if: you want a slim icon-only rail
+   - Traits: workspace switcher, labelled groups, counter badges, profile bar
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-categorized`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#categorized
+2. **Curved wave rail** (`curved-wave`): A rail with S-curve contours, an elevated active tile and tooltip labels when folded.
+   - Live: https://avaraui.com/view/sidebar/curved-wave
+   - Best for: a compact app that wants a distinctive, organic navigation rail
+   - Avoid if: you need a workspace switcher or a profile bar
+   - Traits: icon rail, bezier S-curve, elevated active item, expands to labels
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-curved-wave`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#curved
+3. **Grouped sidebar** (`grouped`): Small-caps group labels, count badges, a sliding active pill and an upgrade card.
+   - Live: https://avaraui.com/view/sidebar/grouped
+   - Best for: a dashboard with several labelled sections
+   - Avoid if: you want a user card and theme switch at the bottom
+   - Traits: group labels, sliding pill, upgrade card, icon rail
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-grouped`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#grouped
+4. **Compact sidebar** (`compact`): A filled active row, a user card and a Light / Dark switch at the bottom.
+   - Live: https://avaraui.com/view/sidebar/compact
+   - Best for: a tool or logistics app that needs a theme switch in the sidebar
+   - Avoid if: you need labelled groups
+   - Traits: filled active row, user card, theme switch, icon rail
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-compact`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#compact
+5. **Floating rail** (`floating-rail`): Separate rounded pills for theme, navigation and footer on a gray page.
+   - Live: https://avaraui.com/view/sidebar/floating-rail
+   - Best for: a light app shell where the sidebar floats on the page
+   - Avoid if: the sidebar must sit flush against the page edge
+   - Traits: floating pills, active circle, theme pill, icon rail
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-floating-rail`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#floating-rail
+6. **Pill rail** (`pill-rail`): Vertical pills on a gray page with the active item in a primary circle.
+   - Live: https://avaraui.com/view/sidebar/pill-rail
+   - Best for: a minimal app shell with a few destinations
+   - Avoid if: you need group labels or a promo card
+   - Traits: vertical pills, primary circle, footer pill, icon rail
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-pill-rail`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#pill-rail
+7. **Indicator sidebar** (`indicator`): A primary bar marks the active row, with sentence-case groups and a gradient promo card.
+   - Live: https://avaraui.com/view/sidebar/indicator
+   - Best for: a product dashboard with a clear upgrade prompt
+   - Avoid if: you want a filled or tinted active row
+   - Traits: left active bar, divided groups, promo card, icon rail
+   - Install: `npx shadcn@latest add @avara-ui/sidebar-indicator`
+   - Docs: https://avaraui.com/docs/nextjs/sidebar#indicator
+
 ## Props Reference
 
-| Component | Prop | Type | Description |
-| --- | --- | --- | --- |
-| `SidebarProvider` | `defaultExpanded` | `boolean` | Sets the initial desktop state. Defaults to `true`. |
-| `SidebarProvider` | `color` | `string` | Applies the UI kit's theme color to active items. (e.g. `"indigo"`, `"rose"`). |
-| `Sidebar` | `variant` | `"attached" \| "floating"` | Determines if the sidebar is pinned flat against the edge (attached) or acts like an elevated, floating island panel. |
-| `SidebarBrand` | `icon` | `ReactNode` | The logo icon. The text children passed to this component will automatically hide with a smooth transition when the sidebar collapses. |
-| `SidebarGroup` | `label` | `string` | Optional uppercase header text for a cluster of links. Automatically hides when the sidebar collapses. |
-| `SidebarItem` | `icon` | `ReactNode` | The icon graphic placed on the left side of the item. Automatically centers when collapsed. |
-| `SidebarItem` | `active` | `boolean` | Highlights the item using the Provider's selected theme `color`. |
-| `CategorizedSidebar` | `groups` | `SidebarRouteGroup[]` | Array of categories/groups with label, collapsible state, and route items (id, label, icon, badge). |
-| `CategorizedSidebar` | `workspace` | `SidebarWorkspace` | Workspace details including name, plan badge (Pro/Free), privacy, user name, and email. |
-| `CategorizedSidebar` | `activeRoute` | `string` | The ID of the currently selected route. |
-| `CategorizedSidebar` | `onRouteChange` | `(routeId: string) => void` | Callback fired when a route is clicked. |
-| `CurvedSidebar` | `items` | `WaveSidebarItem[]` | Array of navigation items with id, label, icon, and optional badge/badgeClassName. |
-| `CurvedSidebar` | `activeRoute` | `string` | The ID of the currently selected route. |
-| `CurvedSidebar` | `onRouteChange` | `(routeId: string) => void` | Callback fired when an item is clicked. |
-| `CurvedSidebar` | `waveColor` | `string` | Optional custom color class. Defaults to theme primary. |
-| All Components | `className` | `string` | Standard Tailwind overrides for layout, margin, or padding. |
+### CategorizedSidebar
+
+Import `{ CategorizedSidebar, CategorizedSidebarProvider, CategorizedSidebarTrigger }` from `@/components/custom/blocks/SidebarCategorizedBlock`. It takes the same props as `GroupedSidebar` except `brand`, `promo` and `footer`, plus the ones below.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `workspaces` | `CategorizedSidebarWorkspace[]` | The switcher entries (`id`, `name`, `badge`, `description`). Two or more show the switcher. Required. |
+| `workspaceId` / `onWorkspaceChange` | `string` / `(workspace) => void` | Controlled workspace. `defaultWorkspaceId` leaves it uncontrolled. |
+| `user` | `CategorizedSidebarUser` | Name, caption, image and online dot of the profile bar. Required. |
+| `theme` / `onThemeChange` | `"light" \| "dark"` | The Light / Dark switch in the profile bar. The sidebar does not change the page theme itself. |
+
+### CurvedWaveSidebar
+
+Import `{ CurvedWaveSidebar, CurvedWaveSidebarProvider, CurvedWaveSidebarTrigger }` from `@/components/custom/blocks/SidebarCurvedWaveBlock`.
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `items` | `WaveSidebarItem[]` | Tiles with `id`, `label`, `icon` and an optional `badge`. Required. |
+| `labels` | `CurvedWaveSidebarLabels` | The toggle, drawer and navigation names. Required. |
+| `activeRoute` / `onRouteChange` | `string` / `(id) => void` | Controlled selection. `defaultActiveRoute` leaves it uncontrolled. |
+| `collapsed` / `mobileOpen` | `boolean` | Controlled rail and drawer, with `defaultCollapsed` and `on…Change` twins. |
+| `waveColor` | `string` | Any CSS colour for the wave. Defaults to the primary token. |
 
 ### GroupedSidebar
 
@@ -230,15 +269,15 @@ Import `{ CompactSidebar, CompactSidebarFooter, CompactSidebarProvider, CompactS
 
 ## How do I collapse the sidebar?
 
-Place a `SidebarTrigger` in the header. Labels hide and the icons centre, and hovering a collapsed icon shows its label in a tooltip.
+Use the round toggle on the sidebar. Labels fade, the icons stay, and hovering a collapsed icon shows its label in a tooltip. `collapsed` and `onCollapsedChange` drive it from outside.
 
 ## What happens on a phone?
 
-Below the mobile breakpoint the sidebar becomes a dismissible flyout, opened with `MobileSidebarTrigger` and closed with the close button in the header.
+Below the shell's narrow width the sidebar becomes a drawer, opened with the provider's trigger and closed with its close button or Escape.
 
 ## Do I have to wire state between the parts?
 
-No. `SidebarProvider` holds the state in a React context, so the trigger, groups and mobile flyout stay in sync.
+No. The provider holds the state in a React context, so the trigger and the sidebar stay in sync.
 
 ## Can I use it without Next.js?
 

@@ -2,21 +2,28 @@
 
 import { useContext, useState, type ElementType, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { ChevronLeftIcon, MoonIcon, SunIcon } from "@/components/custom/ui/animated-icons";
+import { ChevronDownIcon, ChevronLeftIcon, MoonIcon, SunIcon } from "@/components/custom/ui/animated-icons";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/custom/ui/sheet";
 import { GroupedSidebarProvider, GroupedSidebarTrigger } from "./SidebarGroupedBlock";
 import { SidebarContext } from "./sidebar-context";
+import { CollapsibleTrigger } from "./CollapsibleBlock";
+import { SidebarBranch, hasActiveDescendant } from "./SidebarBranch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./TooltipBlock";
 
 // ==========================================
 // TYPES
 // ==========================================
-export interface FloatingRailItem {
+export interface FloatingRailChild {
   id: string;
   label: string;
+  href?: string;
+  /** Deeper links, to any depth. The link becomes a toggle. */
+  children?: FloatingRailChild[];
+}
+
+export interface FloatingRailItem extends FloatingRailChild {
   /** An animated icon, `<LayoutGridIcon />` for example. */
   icon: ReactNode;
-  href?: string;
 }
 
 export type FloatingRailTheme = "light" | "dark";
@@ -45,7 +52,7 @@ export interface FloatingRailProps {
   /** Selected id from `items` or `footerItems`. Controlled with `onNavigate`. */
   activeId?: string;
   defaultActiveId?: string;
-  onNavigate?: (id: string, item: FloatingRailItem) => void;
+  onNavigate?: (id: string, item: FloatingRailItem | FloatingRailChild) => void;
   theme?: FloatingRailTheme;
   defaultTheme?: FloatingRailTheme;
   onThemeChange?: (theme: FloatingRailTheme) => void;
@@ -102,43 +109,81 @@ function useRailState(props: Pick<FloatingRailProps, "collapsed" | "defaultColla
 // ==========================================
 function RailButton({
   item,
-  active,
+  activeId,
   collapsed,
+  depth = 0,
   onSelect,
+  onExpand,
   comfortable,
   linkComponent: LinkComponent = "a",
 }: {
-  item: FloatingRailItem;
-  active: boolean;
+  item: FloatingRailItem | FloatingRailChild;
+  activeId: string | undefined;
   collapsed: boolean;
-  onSelect: (item: FloatingRailItem) => void;
+  /** 0 for a pill item; deeper links are smaller and indented. */
+  depth?: number;
+  onSelect: (item: FloatingRailItem | FloatingRailChild) => void;
+  /** Widens the rail, so a toggle clicked in the icon rail has room to open. */
+  onExpand?: () => void;
   comfortable?: boolean;
   linkComponent?: ElementType;
 }) {
+  const icon = "icon" in item ? item.icon : undefined;
+  const branch = Boolean(item.children?.length);
+  const iconOnly = collapsed && !comfortable;
+  const active = branch ? iconOnly && hasActiveDescendant(item, activeId) : item.id === activeId;
+  const nested = depth > 0;
   const className = cn(
     "flex shrink-0 cursor-pointer items-center rounded-full transition-[background-color,color,width,transform] duration-500 active:scale-[0.98] motion-reduce:transition-none",
     SETTLE,
     FOCUS,
     comfortable ? "h-10 gap-3 px-3 text-sm [&_svg]:size-[18px]" : "h-8 [&_svg]:size-[15px]",
-    !comfortable && (collapsed ? "w-8 justify-center" : "w-full gap-2 pl-[8.5px] pr-3 text-xs"),
+    nested && !comfortable && "h-7",
+    !comfortable && (collapsed ? "w-8 justify-center" : "w-full gap-2 pr-3 text-xs"),
+    !comfortable && !collapsed && (nested ? "pl-2.5" : "pl-[8.5px]"),
     active ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted/60 hover:text-foreground",
   );
   const content = (
     <>
-      <span aria-hidden className="grid shrink-0 place-items-center">{item.icon}</span>
+      {icon ? <span aria-hidden className="grid shrink-0 place-items-center">{icon}</span> : null}
       {!collapsed || comfortable ? <span className="truncate font-medium">{item.label}</span> : <span className="sr-only">{item.label}</span>}
+      {branch && !iconOnly ? <ChevronDownIcon className="ml-auto size-3 transition-transform duration-500 group-data-[state=open]:rotate-180" /> : null}
     </>
   );
-  const node = item.href ? (
-    <LinkComponent href={item.href} aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
-      {content}
-    </LinkComponent>
-  ) : (
-    <button type="button" aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
-      {content}
-    </button>
-  );
-  return collapsed && !comfortable ? (
+  let node: ReactNode;
+  if (branch) {
+    node = (
+      <SidebarBranch
+        node={item}
+        activeId={activeId}
+        folded={iconOnly}
+        trigger={
+          <CollapsibleTrigger aria-label={iconOnly ? item.label : undefined} onClick={iconOnly ? onExpand : undefined} className={cn(className, iconOnly ? "justify-center" : "justify-start data-[state=open]:bg-muted/40")}>
+            {content}
+          </CollapsibleTrigger>
+        }
+      >
+        <ul className="ml-2.5 mt-0.5 flex flex-col gap-0.5 border-l border-border/50 pb-1">
+          {item.children!.map((child) => (
+            <li key={child.id}>
+              <RailButton item={child} activeId={activeId} collapsed={false} depth={depth + 1} comfortable={comfortable} onSelect={onSelect} onExpand={onExpand} linkComponent={LinkComponent} />
+            </li>
+          ))}
+        </ul>
+      </SidebarBranch>
+    );
+  } else {
+    node = item.href ? (
+      <LinkComponent href={item.href} aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
+        {content}
+      </LinkComponent>
+    ) : (
+      <button type="button" aria-current={active ? "page" : undefined} onClick={() => onSelect(item)} className={className}>
+        {content}
+      </button>
+    );
+  }
+  return iconOnly ? (
     <Tooltip>
       <TooltipTrigger asChild>{node}</TooltipTrigger>
       <TooltipContent side="right" sideOffset={10}>
@@ -226,7 +271,7 @@ export function FloatingRailSidebar({
     if (themeProp === undefined) setLocalTheme(next);
     onThemeChange?.(next);
   };
-  const select = (item: FloatingRailItem) => {
+  const select = (item: FloatingRailItem | FloatingRailChild) => {
     if (activeIdProp === undefined) setLocalActive(item.id);
     onNavigate?.(item.id, item);
     setMobileOpen(false);
@@ -237,13 +282,13 @@ export function FloatingRailSidebar({
       <ThemePill theme={theme} setTheme={setTheme} labels={labels} collapsed={rail} comfortable={comfortable} />
       <nav aria-label={labels.navigation} className={cn(PILL, comfortable && "gap-0.5 rounded-3xl p-2", !comfortable && "my-auto", !rail && !comfortable && "rounded-[22px]")}>
         {items.map((item) => (
-          <RailButton key={item.id} item={item} active={item.id === activeId} collapsed={rail} comfortable={comfortable} onSelect={select} linkComponent={linkComponent} />
+          <RailButton key={item.id} item={item} activeId={activeId} collapsed={rail} comfortable={comfortable} onSelect={select} onExpand={() => setCollapsed(false)} linkComponent={linkComponent} />
         ))}
       </nav>
       {footerItems.length ? (
         <div className={cn(PILL, comfortable && "gap-0.5 rounded-3xl p-2", !rail && !comfortable && "rounded-[22px]")}>
           {footerItems.map((item) => (
-            <RailButton key={item.id} item={item} active={item.id === activeId} collapsed={rail} comfortable={comfortable} onSelect={select} linkComponent={linkComponent} />
+            <RailButton key={item.id} item={item} activeId={activeId} collapsed={rail} comfortable={comfortable} onSelect={select} onExpand={() => setCollapsed(false)} linkComponent={linkComponent} />
           ))}
         </div>
       ) : null}

@@ -1,5 +1,6 @@
 "use client";
 
+import { SidebarShellPage } from "@/preview/demos/sidebar-examples/shell-page";
 import {
   GroupedSidebar,
   GroupedSidebarProvider,
@@ -29,7 +30,23 @@ const GROUPS: GroupedSidebarGroup[] = [
     items: [
       { id: "dashboard", label: "Dashboard", icon: <LayoutGridIcon /> },
       { id: "analytics", label: "Analytics", icon: <ChartColumnBigIcon />, badge: "20" },
-      { id: "transactions", label: "Transactions", icon: <CreditCardIcon /> },
+      {
+        id: "transactions",
+        label: "Transactions",
+        icon: <CreditCardIcon />,
+        children: [
+          { id: "tx-all", label: "All activity" },
+          {
+            id: "tx-payments",
+            label: "Payments",
+            children: [
+              { id: "tx-incoming", label: "Incoming" },
+              { id: "tx-outgoing", label: "Outgoing" },
+            ],
+          },
+          { id: "tx-refunds", label: "Refunds" },
+        ],
+      },
       { id: "invoices", label: "Invoices", icon: <FileTextIcon /> },
     ],
   },
@@ -56,8 +73,8 @@ const GROUPS: GroupedSidebarGroup[] = [
 export default function SidebarGroupedDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
-        <GroupedSidebarProvider className="min-h-[600px] overflow-hidden rounded-[1.75rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+      <div className="mx-auto w-full max-w-7xl">
+        <GroupedSidebarProvider className="min-h-[640px] overflow-hidden rounded-[1.4rem] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
           <GroupedSidebar
             groups={GROUPS}
             defaultActiveId="dashboard"
@@ -83,20 +100,7 @@ export default function SidebarGroupedDemo() {
               icon: <CrownIcon />,
             }}
           />
-          <div className="min-w-0 flex-1 bg-[#F7F7F6] p-4 dark:bg-background/50">
-            <div className="flex items-center gap-3">
-              <GroupedSidebarTrigger label="Open menu" />
-              <div>
-                <p className="text-sm font-semibold text-foreground">Page content</p>
-                <p className="text-xs text-muted-foreground">Fold the sidebar with the round button, or shrink the preview.</p>
-              </div>
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="h-32 rounded-xl bg-card" />
-              <div className="h-32 rounded-xl bg-card" />
-              <div className="h-40 rounded-xl bg-card sm:col-span-2" />
-            </div>
-          </div>
+          <SidebarShellPage leading={<GroupedSidebarTrigger label="Open menu" />} className="bg-[#F7F7F6] dark:bg-background/50" />
         </GroupedSidebarProvider>
       </div>
     </div>

@@ -91,7 +91,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "live-pulse-pill": "An interactive live presence pill with animated soundwave pulse and modal participant roster for active calls, streams, spaces, and huddles.",
   navbar: "Four navbars: an e-commerce store header, a floating pill with a sliding indicator, a SaaS mega menu with a morphing panel, and a conventional bar with dropdowns.",
   pricing: "Pricing sections: tiered, dot-matrix, scale, elegant and bordered plan cards, a quote builder, a comparison table and a usage slider.",
-  sidebar: "A composable sidebar that handles the mobile flyout and the desktop collapse, with a collapsed icon-rail variant.",
+  sidebar: "App sidebars that fold to an icon rail on desktop and open as a drawer on mobile, in categorized, grouped, compact, indicator and curved styles.",
   skeleton: "Soft, content-shaped skeleton loading placeholders for posts, product grids, profiles, dashboards, tables and chats, with a shimmer, pulse or static look and a blur swap to loaded content.",
   "social-links": "Social media icon links for X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble and email, each named for screen readers.",
   "support-dashboard": "Helpdesk and support dashboards: a modern support desk with SLA timers, AI replies and a customer panel, plus a ticket workspace and table view in default, minimal and glass styles.",

@@ -75,7 +75,7 @@ export default function ProColorSyncDemo() {
 
 ## Modern Split Gallery Slider (Pro)
 
-- Use `variant="modern-split-gallery"` a swipeable slider with arrows, dots and a counter, beside one buy tray, with spec, shipping and review tabs.
+- Use `variant="modern-split-gallery"` a swipeable slider with arrows, dots and a counter, beside one buy tray, with a bought-together offer, specs, reviews, Q&A and related products below.
 
 ```tsx
 import { ProductDetailsPro } from "@/components/custom/blocks/ProductDetailsProBlock";
@@ -223,7 +223,7 @@ export default function ProBentoDemo() {
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. Content comes from props such as `images`, `colors`, `sizes`, `price` and `originalPrice`, and it ships placeholder shoes so the first render is complete.
 
-**The Pro item.** `product-details-pro` is the same four layouts rebuilt as a separate registry item: soft shadows instead of borders, photos that blur between each other, a swipe gallery, a sliding size pill, savings and delivery dates worked out for you, a stock bar, a reviews tab with a rating breakdown and a sticky buy bar on phones. It adds `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown` and `onAddToBag`, and installs with `tabs` and `ui-animated-icons`.
+**The Pro item.** `product-details-pro` is the same four layouts rebuilt as a separate registry item: soft shadows instead of borders, photos that blur between each other, a swipe gallery, a sliding size pill, savings and delivery dates worked out for you, a stock bar, a sticky buy bar on phones, and on `modern-split-gallery` the store sections under the product: bought together, specs, reviews with a rating breakdown, Q&A and related products. It adds `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `bundle`, `related`, `questions` and `onAddToBag`, and installs with `ui-animated-icons`.
 
 **When to use it.** Use it as the main block of a product page in a store. Pick `modern-split-gallery` for a classic image-and-details page, `floating-card-glass` over a photo, and `bento-editorial-showcase` for a fashion or sneaker launch.
 
@@ -244,7 +244,7 @@ export default function ProBentoDemo() {
 - Import `{ ProductDetails }` from `@/components/custom/blocks/ProductDetailsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
 - Pass `images` as URLs and `colors` as `ProductColor[]` so the gallery can follow the colourway; `sizes` is a string array.
 - For the richer page install `product-details-pro` and import `{ ProductDetailsPro }` from `@/components/custom/blocks/ProductDetailsProBlock`; it takes the same `variant` values and props, plus `stock`, `soldOutSizes`, `specs`, `reviews` and `onAddToBag`. Ask the user which item they want.
-- The block renders plain `<img>` elements. It has no checkout logic, so wire the button yourself.
+- The block renders plain `<img>` elements. The Add to cart button feeds a built-in cart (the bag at the top right); listen with `onAddToCart` and send the order to your own checkout.
 
 **Ask before you pick.** This page has 8 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -266,27 +266,27 @@ All 8 options as live previews: https://avaraui.com/view/product-details
    - Install: `npx shadcn@latest add @avara-ui/product-details`
    - Set these props: `{"variant":"color-sync-gallery"}`
    - Docs: https://avaraui.com/docs/nextjs/product-details#color-swatch-synced-image-gallery-details
-2. **Modern split gallery slider** (`modern-split-gallery`): A split layout with arrows floating over the main image, colourways, a stock-urgency bar and spec tabs.
+2. **Modern split gallery slider** (`modern-split-gallery`): A thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes.
    - Live: https://avaraui.com/view/product-details/modern-split-gallery
    - Best for: a conventional product page with several photos, stock urgency and a specs section
    - Avoid if: you have a single product photo
-   - Traits: floating slider arrows, colourways, stock urgency bar, spec tabs
+   - Traits: thumbnail rail, slider arrows and counter, sticky buy column, delivery notes
    - Install: `npx shadcn@latest add @avara-ui/product-details`
    - Set these props: `{"variant":"modern-split-gallery"}`
    - Docs: https://avaraui.com/docs/nextjs/product-details#modern-split-gallery-slider-details
-3. **Floating glassmorphism card** (`floating-card-glass`): A clean floating glass card with shoe-size pills and express shipping.
+3. **Floating glassmorphism card** (`floating-card-glass`): One compact card with the photo and the buy options side by side, and thumbnails floating over the photo.
    - Live: https://avaraui.com/view/product-details/floating-card-glass
    - Best for: footwear and apparel, where picking a size is the main action
    - Avoid if: your product has no sizes; you need a gallery of many photos
-   - Traits: floating glass card, US shoe-size pills, express shipping
+   - Traits: single card, floating thumbnails, size pills
    - Install: `npx shadcn@latest add @avara-ui/product-details`
    - Set these props: `{"variant":"floating-card-glass"}`
    - Docs: https://avaraui.com/docs/nextjs/product-details#floating-glassmorphism-card-details
-4. **Bento editorial showcase** (`bento-editorial-showcase`): A full-bleed dark hero image behind a compact buy panel, laid out as an editorial bento.
+4. **Bento editorial showcase** (`bento-editorial-showcase`): A full-bleed hero photo with the story over it, a column of buy tiles beside it and a thumbnail strip below.
    - Live: https://avaraui.com/view/product-details/bento-editorial-showcase
    - Best for: a hero product with one standout photograph
    - Avoid if: you only have small or low-resolution product images
-   - Traits: full-bleed dark hero image, compact buy panel, editorial bento
+   - Traits: full-bleed hero, buy tiles, thumbnail strip
    - Install: `npx shadcn@latest add @avara-ui/product-details`
    - Set these props: `{"variant":"bento-editorial-showcase"}`
    - Docs: https://avaraui.com/docs/nextjs/product-details#bento-editorial-showcase-details
@@ -297,7 +297,7 @@ All 8 options as live previews: https://avaraui.com/view/product-details
    - Traits: image follows the swatch, sliding size pill, stock bar, sticky buy bar on phones
    - Install: `npx shadcn@latest add @avara-ui/product-details-pro`
    - Set these props: `{"variant":"color-sync-gallery","zoomMode":"inner"}`
-   - Docs: https://avaraui.com/docs/nextjs/product-details
+   - Docs: https://avaraui.com/docs/nextjs/product-details#color-swatch-synced-gallery-pro
 6. **Pro split gallery slider** (`pro-modern-split-gallery`): The split gallery with a swipeable, blur-crossfading slider and a full buy panel in one soft tray.
    - Live: https://avaraui.com/view/product-details/pro-modern-split-gallery
    - Best for: a conventional product page with several photos
@@ -339,6 +339,12 @@ All 8 options as live previews: https://avaraui.com/view/product-details
 | `images` | `string[]` | `DEFAULT_IMAGES` | Array of high-resolution product image URLs for image slider arrows, thumbnail galleries, and colorway syncing. |
 | `colors` | `ProductColor[]` | `DEFAULT_COLORS` | Array of colorway objects (containing `name`, `class`, `bgClass`, `image`). Selecting a color swatch dynamically updates active state and swaps main preview image in `"color-sync-gallery"`. |
 | `sizes` | `string[]` | `DEFAULT_SIZES` | Array of shoe or apparel size strings (e.g. `["US 8", "US 9", "US 10", "US 11", "US 12"]`) for size picker grids. |
+| `stock` | `number` | `4` | Units left, shown in the stock bar. |
+| `highlights` | `string[]` | Four shoe points | Bullets in the Description tab. |
+| `specs` | `ProductSpec[]` | Eight shoe specs | Rows of the Specification tab: `label` and `value`. |
+| `reviews` | `ProductReview[]` | Six sample reviews | Cards of the Reviews tab: `author`, `title`, `body`, `rating`, `date`, optional `verified`. They filter by star, sort and verified buyers. |
+| `breakdown` | `number[]` | `[88, 9, 2, 1, 0]` | Percent of 5, 4, 3, 2 and 1 star reviews. Each bar filters the list when clicked. |
+| `onAddToCart` | `(item) => void` | none | Called with `color`, `size`, `quantity` and `total` each time the cart quantity goes up. |
 | `className` | `string` | `""` | Custom Tailwind CSS class overrides applied to wrapper container section. |
 
 ### Product Details Pro
@@ -356,7 +362,7 @@ All 8 options as live previews: https://avaraui.com/view/product-details
 
 ## Works with other components
 
-- Pair with [Cart](https://avaraui.com/docs/nextjs/cart) so the add-to-cart button leads somewhere.
+- It already includes the [Cart](https://avaraui.com/docs/nextjs/cart) and the [Add to cart button](https://avaraui.com/docs/nextjs/action-buttons); add the [Star Rating](https://avaraui.com/docs/nextjs/star-rating) elsewhere for the same stars.
 - Add the [Review Section](https://avaraui.com/docs/nextjs/reviews) underneath for social proof.
 - Use [Navbar](https://avaraui.com/docs/nextjs/navbar) above it for a full store.
 

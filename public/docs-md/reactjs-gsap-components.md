@@ -63,6 +63,10 @@ runs on GSAP. Prefer Motion? Many of these also have a
 - [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards, a divider grid and two kinds…
 - [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. (Motion build available)
 
+**Pages & App Screens**
+
+- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): An e-commerce product page section in four layouts, with a synced image gallery.
+
 **More Sections**
 
 - [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two destination showcases on one page: `TopDestinations`, scroll-driven rows of photo cards, and `DestinationBento`, a bento grid with glass price… (Motion build available)

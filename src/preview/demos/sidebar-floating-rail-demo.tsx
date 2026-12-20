@@ -1,5 +1,6 @@
 "use client";
 
+import { SidebarShellPage } from "@/preview/demos/sidebar-examples/shell-page";
 import { useTheme } from "next-themes";
 import {
   FloatingRailProvider,
@@ -24,7 +25,22 @@ const ITEMS: FloatingRailItem[] = [
   { id: "overview", label: "Overview", icon: <LayoutGridIcon /> },
   { id: "calendar", label: "Calendar", icon: <CalendarIcon /> },
   { id: "inbox", label: "Inbox", icon: <MailIcon /> },
-  { id: "documents", label: "Documents", icon: <FileTextIcon /> },
+  {
+    id: "documents",
+    label: "Documents",
+    icon: <FileTextIcon />,
+    children: [
+      { id: "docs-recent", label: "Recent" },
+      {
+        id: "docs-shared",
+        label: "Shared",
+        children: [
+          { id: "docs-with-me", label: "With me" },
+          { id: "docs-by-me", label: "By me" },
+        ],
+      },
+    ],
+  },
   { id: "team", label: "Team", icon: <UsersIcon /> },
   { id: "products", label: "Products", icon: <LayersIcon /> },
   { id: "settings", label: "Settings", icon: <SettingsIcon /> },
@@ -38,8 +54,8 @@ export default function SidebarFloatingRailDemo() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-[880px]">
-        <FloatingRailProvider defaultCollapsed className="min-h-[34rem] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
+      <div className="mx-auto w-full max-w-7xl">
+        <FloatingRailProvider defaultCollapsed className="min-h-[640px] overflow-hidden rounded-[1.4rem] bg-[#F7F7F6] dark:bg-background/50">
           <FloatingRailSidebar
             items={ITEMS}
             footerItems={FOOTER}
@@ -58,14 +74,7 @@ export default function SidebarFloatingRailDemo() {
             theme={resolvedTheme === "dark" ? "dark" : "light"}
             onThemeChange={setTheme}
           />
-          <div className="min-w-0 flex-1 p-4">
-            <FloatingRailTrigger label="Open menu" className="bg-card" />
-            <div className="mt-3 h-44 rounded-[20px] bg-card" />
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div className="h-28 rounded-[20px] bg-card" />
-              <div className="h-28 rounded-[20px] bg-card" />
-            </div>
-          </div>
+          <SidebarShellPage leading={<FloatingRailTrigger label="Open menu" className="bg-card" />} />
         </FloatingRailProvider>
       </div>
     </div>

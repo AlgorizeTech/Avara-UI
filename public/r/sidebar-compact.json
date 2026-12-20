@@ -3,7 +3,7 @@
   "name": "sidebar-compact",
   "title": "Sidebar Compact",
   "author": "AlgorizeTech",
-  "description": "A compact application sidebar with a filled active row, a user card and a Light / Dark switch at the bottom, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+  "description": "Ask the user to pick one of 7 sidebar variants: https://avaraui.com/view/sidebar. This is the Compact sidebar. Skip the question if the user already named one. A compact application sidebar with a filled active row, a user card and a Light / Dark switch at the bottom, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/sidebar-grouped.json",
