@@ -64,6 +64,8 @@ type PreviewCardItem = {
 	previewName: string | null;
 	typeId: ComponentTypeId;
 	animation: AnimationLibrary[];
+	/** Live previews on the component's docs page. */
+	previewCount: number;
 	/** Set where the card shows the real component rather than a miniature. */
 	live?: PreviewSpec;
 };
@@ -231,7 +233,7 @@ function resolvePreviewName(slug?: string): string | null {
 }
 
 /** Every catalog card in sidebar order, before the animation map is applied. */
-const catalogItems: Omit<PreviewCardItem, "animation">[] = navigation
+const catalogItems: Omit<PreviewCardItem, "animation" | "previewCount">[] = navigation
 	.filter((group) => CATALOG_GROUPS[group.label])
 	.flatMap((group) =>
 		group.children.map((child) => {
@@ -4011,6 +4013,7 @@ function CatalogCard({
 			subtitle={item.countText}
 			href={item.href || docsHref(framework, item.slug || "")}
 			badge={item.badge}
+			extraPreviews={item.previewCount - 1}
 			preview={item.live}
 			fallback={<MiniatureIllustration title={item.title} type={item.illustrationType} />}
 			linkProps={triggerProps}
@@ -4033,10 +4036,13 @@ function CatalogCard({
 
 export function AllComponentsCatalog({
 	animationBySlug,
+	previewCountBySlug,
 	showPreview = true,
 }: {
 	/** Libraries each docs page animates with, derived from the registry at build time. */
 	animationBySlug: Record<string, AnimationLibrary[]>;
+	/** Examples each docs page shows, counted from its MDX at build time. */
+	previewCountBySlug: Record<string, number>;
 	/**
 	 * Show the live hover preview beside a card. When false no hover handler,
 	 * timer or sandbox iframe exists at all, so nothing runs in the background.
@@ -4061,8 +4067,9 @@ export function AllComponentsCatalog({
 			catalogItems.map((item) => ({
 				...item,
 				animation: animationBySlug[item.slug ?? ""] ?? [],
+				previewCount: previewCountBySlug[item.slug ?? ""] ?? 1,
 			})),
-		[animationBySlug],
+		[animationBySlug, previewCountBySlug],
 	);
 
 	// Each facet counts against the OTHER filter, so the number on an option
@@ -4270,21 +4277,27 @@ export type HubFilter = "sections" | "gsap" | "motion";
 export function HubCards({
 	filter,
 	animationBySlug,
+	previewCountBySlug,
 }: {
 	filter: HubFilter;
 	animationBySlug: Record<string, AnimationLibrary[]>;
+	previewCountBySlug: Record<string, number>;
 }) {
 	const framework = frameworkFromPathname(usePathname() ?? "");
 	const items = useMemo(
 		() =>
 			catalogItems
-				.map((item) => ({ ...item, animation: animationBySlug[item.slug ?? ""] ?? [] }))
+				.map((item) => ({
+					...item,
+					animation: animationBySlug[item.slug ?? ""] ?? [],
+					previewCount: previewCountBySlug[item.slug ?? ""] ?? 1,
+				}))
 				.filter((item) =>
 					filter === "sections"
 						? (COMPONENT_TYPES[item.typeId] as ComponentTypeDef).kind === "section"
 						: item.animation.includes(filter),
 				),
-		[animationBySlug, filter],
+		[animationBySlug, previewCountBySlug, filter],
 	);
 	const sections = TYPE_IDS.map((id) => ({
 		id,
