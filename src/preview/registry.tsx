@@ -77,6 +77,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "counter-section": lazyRetry(() => import("./demos/counter-section-demo")),
   "counter-trend-cards": lazyRetry(() => import("./demos/counter-trend-cards-demo")),
   "coverage-map": lazyRetry(() => import("./demos/coverage-map-demo")),
+  "creator-cards": lazyRetry(() => import("./demos/creator-cards-demo")),
   "cta-section": lazyRetry(() => import("./demos/cta-section-demo")),
   "cta-signup": lazyRetry(() => import("./demos/cta-signup-demo")),
   "cursor-animation": lazyRetry(() => import("./demos/cursor-animation-demo")),

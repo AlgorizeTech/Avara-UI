@@ -21,6 +21,7 @@ const BLOCK_SEQUENCE = [
   { label: "Editorial Reel", slug: "blocks/editorial-reel" },
   { label: "Deck Cascade", slug: "blocks/deck-cascade" },
   { label: "Tactile Wallet", slug: "blocks/tactile-wallet" },
+  { label: "Creator Cards", slug: "blocks/creator-cards" },
 ];
 
 export function DocsPagination() {

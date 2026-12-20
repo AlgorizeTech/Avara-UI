@@ -72,6 +72,7 @@ export const sandboxNames = [
   "counter-section",
   "counter-trend-cards",
   "coverage-map",
+  "creator-cards",
   "cta-section",
   "cta-signup",
   "cursor-animation",

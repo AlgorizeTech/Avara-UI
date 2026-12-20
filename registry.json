@@ -2707,6 +2707,32 @@
       "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`."
     },
     {
+      "name": "creator-cards",
+      "type": "registry:component",
+      "title": "Creator Cards",
+      "author": "AlgorizeTech",
+      "description": "A pair of dark and light creator profile cards with gradient banners, overlapping avatars, tool badges, and 3-column metrics.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/liquid-fill-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CreatorCardsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CreatorCardsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CreatorCards, DEFAULT_CREATOR_CARDS and the CreatorCardData, CreatorCardStat, CreatorCardsProps types."
+    },
+    {
       "name": "cta-section",
       "type": "registry:component",
       "title": "Cta Section",

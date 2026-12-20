@@ -104,6 +104,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "EditorialReelBlock.tsx": "editorial-reel",
   "DeckCascadeBlock.tsx": "deck-cascade",
   "TactileWalletBlock.tsx": "tactile-wallet",
+  "CreatorCardsBlock.tsx": "creator-cards",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -117,6 +118,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "creator-cards": {
+    title: "Creator Cards",
+    description:
+      "A pair of dark and light creator profile cards with gradient banners, overlapping avatars, tool badges, and 3-column metrics.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CreatorCards, DEFAULT_CREATOR_CARDS and the CreatorCardData, CreatorCardStat, CreatorCardsProps types.",
+  },
   "tactile-wallet": {
     title: "Tactile Wallet",
     description:

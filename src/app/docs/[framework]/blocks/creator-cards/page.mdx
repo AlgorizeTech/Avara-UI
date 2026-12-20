@@ -1,0 +1,97 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/creator-cards");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Creator Cards
+
+An adaptive light and dark creator profile card with a gradient banner, overlapping avatar, frosted tool badge, bookmark toggle, and 3-column rating/rate/tenure metrics.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { CreatorCards } from "@/components/custom/blocks/CreatorCardsBlock";
+
+export default function CreatorCardsExample() {
+  return <CreatorCards />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="creator-cards"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={500}
+  installation={<Installation name="creator-cards" usage="below" />}
+  examples={[
+    {
+      title: "Creator Card: adaptive light & dark profile",
+      description:
+        "A squircle profile card that adapts between crisp white (light mode) and matte black (dark mode), featuring aurora/cosmic header banners, an overlapping Cloudinary avatar, tool badge, and interactive bookmark and contact buttons.",
+      propNotes: [
+        {
+          prop: "card",
+          effect:
+            "accepts a CreatorCardData object with avatar URL, tool badge, banner kind, and stats.",
+        },
+        {
+          prop: "themeColor",
+          effect: "tints the primary Get In Touch button in dark mode.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/CreatorCardsBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Creator Cards
+
+**What it is.** **Shadcn Creator Cards** (`CreatorCards`) presents a squircle creator profile card that automatically switches between a crisp white surface with an outlined CTA in light mode and a matte-black surface with a cosmic banner and blue CTA in dark mode.
+
+**How it is built.** The card renders an upper rounded banner, an overlapping circular avatar, a floating tool pill (`Things` or `Sketch`), an interactive bookmark button, a 3-column metric row (`Rating`, `hours`, `Month`), and a stateful `Get In Touch` button.
+
+**When to use it.** Use it for creative marketplaces, freelancer directories, agency talent rosters, or pricing/booking showcases.
+
+## For AI agents
+
+<AgentBrief name="creator-cards">
+
+**When to use**
+
+- Adaptive light and dark creator/freelancer profile card with hourly rates and ratings
+- A talent showcase block with overlapping avatar and tool badge
+
+**When not to use**
+
+- Large searchable staff directories or tabular rosters
+- Single full-page user bio dashboards
+
+**Agent notes**
+
+- Import `CreatorCards`, `DEFAULT_CREATOR_CARD`, and `CreatorCardData` from `@/components/custom/blocks/CreatorCardsBlock`.
+- Works zero-config with `<CreatorCards />` using a verified Cloudinary avatar.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>card</code></td><td><code>CreatorCardData</code></td><td><code>DEFAULT_CREATOR_CARD</code></td><td>Creator profile card data (name, role, avatar, tool badge, stats).</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional fill override for the dark mode CTA button.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/creator-cards" />
+<FaqJsonLd slug="blocks/creator-cards" />
