@@ -202,6 +202,33 @@ export default function TravelAgencyDestinations() {
 - Two components live on this page. Ask the user which look they want, then install only that item: `top-destinations` (scroll rows, import `{ TopDestinations }` from `@/components/custom/blocks/TopDestinationsBlock`) or `destination-bento` (bento grid with prices, import `{ DestinationBento }` from `@/components/custom/blocks/DestinationBentoBlock`).
 - `DestinationBento` takes `items` as `{ id, title, location, image, category?, price?, priceNote?, rating?, duration?, href? }[]` and shows the first four of the selected category. Links and images arrive through `linkComponent` and `imageComponent`.
 
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/top-destinations
+
+**When to use it.** A travel destinations section, as scroll-driven rows of photo cards or a filterable bento of glass cards.
+
+**Gotchas:**
+
+- `top-destinations` and `destination-bento` are separate items; install only the one the user picks.
+
+### The 2 variants
+
+1. **Scroll-driven rows** (`scroll-rows`): Top and bottom rows of destination cards travel in opposite directions as the page scrolls.
+   - Live: https://avaraui.com/view/top-destinations/scroll-rows
+   - Best for: a travel landing page that wants motion tied to scrolling
+   - Avoid if: you want the visitor to filter or save destinations
+   - Traits: scroll-driven, two opposing rows, needs photos
+   - Install: `npx shadcn@latest add @avara-ui/top-destinations`
+   - Docs: https://avaraui.com/docs/nextjs/top-destinations#top-destinations-scroll-driven-rows
+2. **Glass bento** (`bento`): Glass cards with a stat banner, a category filter, a save heart and a rating on hover.
+   - Live: https://avaraui.com/view/top-destinations/bento
+   - Best for: a destinations browser where visitors filter and save trips
+   - Avoid if: you want a purely decorative, scroll-led strip
+   - Traits: category filter, save heart, hover details, stat banner
+   - Install: `npx shadcn@latest add @avara-ui/destination-bento`
+   - Docs: https://avaraui.com/docs/nextjs/top-destinations#destination-bento-glass-cards-and-stat-banner
+
 ## Props Reference
 
 ### TopDestinations

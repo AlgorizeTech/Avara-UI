@@ -3,7 +3,7 @@
   "name": "pricing-builder",
   "title": "Pricing Builder",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
   "dependencies": [
     "lucide-react"
   ],

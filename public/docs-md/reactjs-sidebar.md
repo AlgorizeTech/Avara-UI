@@ -233,7 +233,7 @@ Import `{ CurvedWaveSidebar, CurvedWaveSidebarProvider, CurvedWaveSidebarTrigger
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `items` | `WaveSidebarItem[]` | Tiles with `id`, `label`, `icon` and an optional `badge`. Required. |
+| `items` | `WaveSidebarItem[]` | Tiles with `id`, `label`, `icon` and an optional `badge` or `children`, nested to any depth. Required. |
 | `labels` | `CurvedWaveSidebarLabels` | The toggle, drawer and navigation names. Required. |
 | `activeRoute` / `onRouteChange` | `string` / `(id) => void` | Controlled selection. `defaultActiveRoute` leaves it uncontrolled. |
 | `collapsed` / `mobileOpen` | `boolean` | Controlled rail and drawer, with `defaultCollapsed` and `on…Change` twins. |
@@ -245,7 +245,7 @@ Import `{ GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger }` from 
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `groups` | `GroupedSidebarGroup[]` | Labelled groups of items. An item may carry a `badge` or `children`. Required. |
+| `groups` | `GroupedSidebarGroup[]` | Labelled groups of items. An item may carry a `badge` or `children`, which can nest again to any depth. Required. |
 | `labels` | `GroupedSidebarLabels` | The toggle, drawer and navigation names. Required. |
 | `brand` / `promo` / `footer` | `object` / `object` / `ReactNode` | Header mark, upgrade card and a bottom slot. The footer may be a function receiving `{ collapsed }`. |
 | `activeId` / `onNavigate` | `string` / `(id, item) => void` | Controlled selection. `defaultActiveId` leaves it uncontrolled. |

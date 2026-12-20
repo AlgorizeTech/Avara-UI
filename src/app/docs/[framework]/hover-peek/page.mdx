@@ -115,7 +115,14 @@ export default function HoverPeekExample() {
   ]}
 />
 
-export const popupExamples = [
+<ExampleShowcase headingLevel={2}
+  name="hover-peek"
+  colorControl
+  columns={1}
+  minHeight={560}
+  maxHeight={760}
+  installation={<Installation name="hover-peek-popup" usage="below" />}
+  examples={[
   {
     title: "Hover Peek Popup: newsletter",
     ground: "stone",
@@ -148,16 +155,7 @@ export const popupExamples = [
     props: { example: "chat" },
     usage: extractCode("src/preview/demos/hover-peek-examples/chat.tsx"),
   },
-];
-
-<ExampleShowcase headingLevel={2}
-  name="hover-peek"
-  colorControl
-  columns={1}
-  minHeight={560}
-  maxHeight={760}
-  installation={<Installation name="hover-peek-popup" usage="below" />}
-  examples={popupExamples}
+]}
 />
 
 ## About Shadcn Hover Peek

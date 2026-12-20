@@ -3,7 +3,7 @@
   "name": "pricing-table",
   "title": "Pricing Table",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
   "dependencies": [
     "lucide-react"
   ],

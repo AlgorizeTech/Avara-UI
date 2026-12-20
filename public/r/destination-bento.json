@@ -3,7 +3,7 @@
   "name": "destination-bento",
   "title": "Destination Bento",
   "author": "AlgorizeTech",
-  "description": "A bento grid of destination photos with frosted-glass info panels (name, location, price per person), a sliding category filter, a save heart on every card and a primary-colour stat banner with an Explore button.",
+  "description": "Ask the user to pick one of 2 top destinations variants: https://avaraui.com/view/top-destinations. This is the Glass bento. Skip the question if the user already named one. A bento grid of destination photos with frosted-glass info panels (name, location, price per person), a sliding category filter, a save heart on every card and a primary-colour stat banner with an Explore button.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

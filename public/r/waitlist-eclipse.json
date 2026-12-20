@@ -3,7 +3,7 @@
   "name": "waitlist-eclipse",
   "title": "Waitlist Eclipse",
   "author": "AlgorizeTech",
-  "description": "A full-bleed coming-soon scene: a dark stage with silk ridges and drifting stars, a pill badge, a gradient headline, a frosted glass sign-up panel and round social links. Use it as the whole page of a launch teaser.",
+  "description": "Ask the user to pick one of 5 waitlist variants: https://avaraui.com/view/waitlist. This is the Eclipse. Skip the question if the user already named one. A full-bleed coming-soon scene: a dark stage with silk ridges and drifting stars, a pill badge, a gradient headline, a frosted glass sign-up panel and round social links. Use it as the whole page of a launch teaser.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/input.json",

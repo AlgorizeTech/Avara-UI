@@ -3,7 +3,7 @@
   "name": "pricing-plans-pro",
   "title": "Pricing Plans Pro",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
   "dependencies": [
     "lucide-react"
   ],

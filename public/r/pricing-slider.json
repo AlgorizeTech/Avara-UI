@@ -3,7 +3,7 @@
   "name": "pricing-slider",
   "title": "Pricing Slider",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/button.json",

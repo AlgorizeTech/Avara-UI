@@ -185,6 +185,34 @@ export default function HoverPeekChatExample() {
 - `HoverPeek` opens on hover, tap and keyboard focus and closes on leave or Escape. `HoverPeekPopup` opens the same way but closes only on Escape, an outside press or its close button. The photos are `aria-hidden`, so keep the statement readable without them.
 - `HoverPeekPopup` imports `PopoverBlock`, `animated-icons`, `logo-plate` and `@/lib/animate`, which install with the item.
 
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/hover-peek
+
+**When to use it.** An editorial statement where hovering a bold phrase reveals something: a deck of photos or a small panel.
+
+**Gotchas:**
+
+- `hover-peek` and `hover-peek-popup` are separate items; install only the one the user picks.
+- The popup's panel content (newsletter form, contact form, chatbot) is a child you pick, not a variant of the item.
+
+### The 2 variants
+
+1. **Photo deck** (`photo-deck`): Hovering a bold phrase piles a tilted deck of photos in under the cursor.
+   - Live: https://avaraui.com/view/hover-peek/photo-deck
+   - Best for: a brand philosophy or case study intro with strong photography
+   - Avoid if: you have no images for each phrase
+   - Traits: statement typography, tilted photo deck, needs images
+   - Install: `npx shadcn@latest add @avara-ui/hover-peek`
+   - Docs: https://avaraui.com/docs/nextjs/hover-peek#hover-peek-section
+2. **Popup panel** (`popup`): Hovering, tapping or tabbing to a phrase blurs open a panel: a sign-up, a contact form or a small chatbot.
+   - Live: https://avaraui.com/view/hover-peek/popup
+   - Best for: a quiet call to action inside a sentence
+   - Avoid if: you want photography to carry the section
+   - Traits: newsletter, contact or chat panel, keyboard and touch friendly, built on the Popover
+   - Install: `npx shadcn@latest add @avara-ui/hover-peek-popup`
+   - Docs: https://avaraui.com/docs/nextjs/hover-peek#hover-peek-popup-newsletter
+
 ## Props Reference
 
 ### HoverPeek

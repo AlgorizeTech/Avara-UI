@@ -3,7 +3,7 @@
   "name": "waitlist-pass",
   "title": "Waitlist Pass",
   "author": "AlgorizeTech",
-  "description": "A referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, their invite link and share buttons once they join. Use it when each friend invited should move people up.",
+  "description": "Ask the user to pick one of 5 waitlist variants: https://avaraui.com/view/waitlist. This is the Referral pass. Skip the question if the user already named one. A referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, their invite link and share buttons once they join. Use it when each friend invited should move people up.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/avatar-stack.json",

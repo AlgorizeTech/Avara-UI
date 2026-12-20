@@ -3,7 +3,7 @@
   "name": "pricing-engagement",
   "title": "Pricing Engagement",
   "author": "AlgorizeTech",
-  "description": "Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Engagement tiers. Skip the question if the user already named one. Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
   "dependencies": [
     "lucide-react"
   ],

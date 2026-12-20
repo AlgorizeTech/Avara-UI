@@ -75,6 +75,55 @@ export default function SiteHeader() {
 - Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }` or `{ NavbarSimpleBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
 - The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 5 options as live previews: https://avaraui.com/view/navbar
+
+**When to use it.** A site header in four designs: a store header, a floating pill, a mega-menu bar and a simple everyday header.
+
+**Gotchas:**
+
+- Each design is its own item; install only the one the user picks. For `navbar-simple`, set `layout` and `variant` from the index.
+
+### The 5 variants
+
+1. **Store navbar** (`store`): An announcement strip, search, a live cart and product mega menus with promos.
+   - Live: https://avaraui.com/view/navbar/store
+   - Best for: an online shop
+   - Avoid if: you have no products or cart
+   - Traits: announcement strip, command search, live cart, product mega menus
+   - Install: `npx shadcn@latest add @avara-ui/navbar`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#store-navbar
+2. **Floating pill** (`pill`): A floating pill with a sliding active indicator that narrows once the page scrolls.
+   - Live: https://avaraui.com/view/navbar/pill
+   - Best for: a landing page with up to six links
+   - Avoid if: you have many sections or dropdowns
+   - Traits: floating, sliding indicator, shrinks on scroll
+   - Install: `npx shadcn@latest add @avara-ui/navbar-pill`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-pill-floating-bar-with-a-sliding-indicator
+3. **Morphing mega menu** (`mega`): One panel that resizes and slides under each trigger instead of swapping.
+   - Live: https://avaraui.com/view/navbar/mega
+   - Best for: a product with sections worth browsing
+   - Avoid if: you have only a few plain links
+   - Traits: mega menu, morphing panel, hover triggers
+   - Install: `npx shadcn@latest add @avara-ui/navbar-mega`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-mega-one-panel-that-morphs-between-sections
+4. **Simple header** (`simple`): Logo, links after the logo and Popover dropdowns, with a slot at the right for extras.
+   - Live: https://avaraui.com/view/navbar/simple
+   - Best for: most sites that need a plain header
+   - Avoid if: you want a mega menu or a floating bar
+   - Traits: left links, dropdowns, right-hand slot
+   - Install: `npx shadcn@latest add @avara-ui/navbar-simple`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-simple-logo-links-and-dropdowns
+5. **Centered glass header** (`simple-glass`): The simple header with centered links on a frosted bar that blurs the page scrolling under it.
+   - Live: https://avaraui.com/view/navbar/simple-glass
+   - Best for: a header over imagery or a gradient
+   - Avoid if: your page background is a flat opaque colour
+   - Traits: centered links, frosted glass, backdrop blur
+   - Install: `npx shadcn@latest add @avara-ui/navbar-simple`
+   - Set these props: `{"layout":"center","variant":"glass"}`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#centered-and-glass
+
 ## Props Reference
 
 ### Navbar (store)

@@ -3,7 +3,7 @@
   "name": "pricing-spotlight",
   "title": "Pricing Spotlight",
   "author": "AlgorizeTech",
-  "description": "Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Spotlight plans. Skip the question if the user already named one. Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
   "dependencies": [
     "lucide-react"
   ],

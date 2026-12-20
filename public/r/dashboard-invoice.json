@@ -3,7 +3,7 @@
   "name": "dashboard-invoice",
   "title": "Dashboard Invoice",
   "author": "AlgorizeTech",
-  "description": "An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
+  "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Invoices. Skip the question if the user already named one. An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/avatar-stack.json",

@@ -35,7 +35,6 @@ import {
   Popover,
   PopoverContent,
   PopoverItem,
-  PopoverLabel,
   PopoverList,
   PopoverTrigger,
 } from "./PopoverBlock";

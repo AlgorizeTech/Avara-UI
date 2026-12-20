@@ -3,7 +3,7 @@
   "name": "dashboard",
   "title": "Dashboard",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 1 dashboard variants: https://avaraui.com/view/dashboard. This is the Classic admin overview. Skip the question if the user already named one. An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
+  "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Classic admin overview. Skip the question if the user already named one. An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
   "dependencies": [
     "lucide-react"
   ],

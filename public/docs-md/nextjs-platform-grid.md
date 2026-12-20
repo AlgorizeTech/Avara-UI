@@ -66,6 +66,54 @@ export default function PlatformGridPlansDemo() {
 - `accent` colours the spotlight and hovered icons; `reveal` and `fadeEdges` tune the entrance and edges.
 - Four showcase siblings live on this page: ask which look the user wants, then install only that item. `platform-grid-segments` (rollout board with a map), `platform-grid-compose` (AI assistant and live preview), `platform-grid-growth` (three-column proof points), `platform-grid-plans` (four-card feature bento). Each exports `PlatformGrid<Name>` from `@/components/custom/blocks/PlatformGrid<Name>Block` and takes only `className`.
 
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 5 options as live previews: https://avaraui.com/view/platform-grid
+
+**When to use it.** A feature-board section on a grid of tiles: a tile field with four featured cards, or a finished board of product mocks.
+
+**Gotchas:**
+
+- Each board is its own item with its own data; install only the one the user picks.
+
+### The 5 variants
+
+1. **Tile field** (`tile-field`): Fifty-six icon tiles with four tilting feature cards that stay 2x2 as the grid narrows.
+   - Live: https://avaraui.com/view/platform-grid/tile-field
+   - Best for: a platform page with many integrations and a few headline features
+   - Avoid if: you want finished product mocks rather than a blank frame
+   - Traits: icon tile grid, four tilting feature cards, you supply the card content
+   - Install: `npx shadcn@latest add @avara-ui/platform-grid`
+   - Docs: https://avaraui.com/docs/nextjs/platform-grid#fifty-six-cells-four-features
+2. **Segments board** (`segments`): A rollout board with a live count-up figure, a pulsing dot map, a tag workspace and a form.
+   - Live: https://avaraui.com/view/platform-grid/segments
+   - Best for: a product page about audience segments or rollout
+   - Avoid if: you have no figures to show
+   - Traits: count-up figure, dot map, editable tags, reach meter
+   - Install: `npx shadcn@latest add @avara-ui/platform-grid-segments`
+   - Docs: https://avaraui.com/docs/nextjs/platform-grid#platform-grid-segments-a-rollout-board-live-figure-dot-map-workspace-and-a-form
+3. **Compose board** (`compose`): An AI writing assistant beside a live preview with comments and a flipping view counter.
+   - Live: https://avaraui.com/view/platform-grid/compose
+   - Best for: an AI writing or content tool
+   - Avoid if: your product is not about authoring content
+   - Traits: AI suggestion, live preview, comments, flip counter
+   - Install: `npx shadcn@latest add @avara-ui/platform-grid-compose`
+   - Docs: https://avaraui.com/docs/nextjs/platform-grid#platform-grid-compose-an-ai-writing-assistant-beside-a-live-preview-with-comments
+4. **Growth board** (`growth`): A three-column bento of proof points with a like counter and a bar chart.
+   - Live: https://avaraui.com/view/platform-grid/growth
+   - Best for: showing growth and social proof in one block
+   - Avoid if: you need to compare plans
+   - Traits: three-column bento, flip counter, hover bar chart
+   - Install: `npx shadcn@latest add @avara-ui/platform-grid-growth`
+   - Docs: https://avaraui.com/docs/nextjs/platform-grid#platform-grid-growth-a-three-column-bento-of-proof-points
+5. **Plans board** (`plans`): Four cards for workspaces, reach, analytics and delivery, with an option picker that steps on a timer.
+   - Live: https://avaraui.com/view/platform-grid/plans
+   - Best for: presenting product capabilities or tiers as four cards
+   - Avoid if: you want no auto-advancing motion
+   - Traits: four cards, auto-stepping option picker, click to take over
+   - Install: `npx shadcn@latest add @avara-ui/platform-grid-plans`
+   - Docs: https://avaraui.com/docs/nextjs/platform-grid#platform-grid-plans-four-cards-workspaces-reach-analytics-and-delivery
+
 ## Props Reference
 
 ### PlatformGrid

@@ -3,7 +3,7 @@
   "name": "navbar",
   "title": "Navbar",
   "author": "AlgorizeTech",
-  "description": "A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
+  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/dialog.json",

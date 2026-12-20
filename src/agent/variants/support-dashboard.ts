@@ -18,9 +18,9 @@ export const supportDashboard: PageVariants = {
   variants: [
     {
       id: "support-desk",
-      group: "Modern desk",
+      group: "Desk and workspace",
       label: "Support desk",
-      summary: "A queue sorted by urgency with SLA timers, a thread with reply and internal-note modes, AI summary and suggested reply, macros and a customer panel.",
+      summary: "An urgency-sorted queue with SLA timers, AI summary and reply, internal notes, macros and a customer panel.",
       bestFor: ["a SaaS agent inbox working against response targets", "teams that want AI-assisted replies"],
       avoidIf: ["you want a glass look", "you only need a table overview of tickets"],
       traits: ["SLA timers", "internal notes", "AI summary and reply", "macros", "customer panel", "keyboard shortcuts", "uses the `support-desk` item"],
@@ -31,7 +31,7 @@ export const supportDashboard: PageVariants = {
     },
     {
       id: "ticket-workspace",
-      group: "Plain layouts",
+      group: "Desk and workspace",
       label: "Ticket workspace",
       summary: "A three-pane drill-down: inbox, conversation thread and a details pane, with status, assignee and priority menus.",
       bestFor: ["agents who work through tickets one conversation at a time"],
@@ -44,7 +44,7 @@ export const supportDashboard: PageVariants = {
     },
     {
       id: "table-view",
-      group: "Plain layouts",
+      group: "Table and glass",
       label: "Table view",
       summary: "The same tickets as a list under three totals that are computed from the ticket data. A row opens the conversation.",
       bestFor: ["managers who want an overview of many tickets"],
@@ -58,7 +58,7 @@ export const supportDashboard: PageVariants = {
     },
     {
       id: "glass",
-      group: "Glass styles",
+      group: "Table and glass",
       label: "Glass workspace",
       summary: "The ticket workspace as a frosted card floating over a photo.",
       bestFor: ["an atmospheric dashboard over a gradient or image background"],

@@ -3,7 +3,7 @@
   "name": "pricing-plans",
   "title": "Pricing Plans",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
   "dependencies": [
     "lucide-react"
   ],

@@ -3,7 +3,7 @@
   "name": "pricing-typographic",
   "title": "Pricing Typographic",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
   "dependencies": [
     "lucide-react"
   ],

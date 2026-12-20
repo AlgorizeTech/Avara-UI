@@ -137,11 +137,11 @@ export default function GetInLine() {
 - `launch` needs a `date`; `queue` uses `avatars` and a spots bar; `shareUrl` enables the invite link.
 - No animation library is needed.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/waitlist
+All 5 options as live previews: https://avaraui.com/view/waitlist
 
-**When to use it.** A pre-launch sign-up section in three layouts: a brand mark with a live countdown, a compact card, or a pill with a bar of early spots claimed.
+**When to use it.** A pre-launch sign-up section: a countdown panel, a compact card, a pill with early spots claimed, a referral ladder or a full-bleed coming-soon scene.
 
 **When to use something else:**
 
@@ -149,9 +149,9 @@ All 3 options as live previews: https://avaraui.com/view/waitlist
 
 **Gotchas:**
 
-- All three are layouts of the one `waitlist` item: install it once and set `variant` from the index.
+- Launch, Card and Queue are layouts of the one `waitlist` item: install it once and set `variant` from the index. Referral pass and Eclipse are their own items.
 
-### The 3 variants
+### The 5 variants
 
 1. **Launch** (`launch`): Your mark, a live countdown to the opening date, and the form beside its button on a wide panel.
    - Live: https://avaraui.com/view/waitlist/launch
@@ -177,6 +177,20 @@ All 3 options as live previews: https://avaraui.com/view/waitlist
    - Install: `npx shadcn@latest add @avara-ui/waitlist`
    - Set these props: `{"variant":"queue"}`
    - Docs: https://avaraui.com/docs/nextjs/waitlist#queue
+4. **Referral pass** (`referral-pass`): Join for your place in line and an invite link, with a referral ladder that unlocks rewards as friends join.
+   - Live: https://avaraui.com/view/waitlist/referral-pass
+   - Best for: a launch that grows by referral and rewards invites
+   - Avoid if: you have no rewards to offer for referrals
+   - Traits: place in line, invite link and share buttons, referral reward tiers
+   - Install: `npx shadcn@latest add @avara-ui/waitlist-pass`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#waitlist-pass-referral-ladder
+5. **Eclipse** (`eclipse`): A full-bleed dark coming-soon scene with a frosted glass panel that turns into a thank-you with your place in line.
+   - Live: https://avaraui.com/view/waitlist/eclipse
+   - Best for: a teaser page that is the whole site until launch
+   - Avoid if: the sign-up sits inside a larger page
+   - Traits: full-bleed dark scene, frosted glass panel, social links, thank-you state
+   - Install: `npx shadcn@latest add @avara-ui/waitlist-eclipse`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#waitlist-eclipse-coming-soon-scene
 
 ## Props Reference
 

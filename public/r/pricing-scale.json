@@ -3,7 +3,7 @@
   "name": "pricing-scale",
   "title": "Pricing Scale",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
   "dependencies": [
     "lucide-react"
   ],

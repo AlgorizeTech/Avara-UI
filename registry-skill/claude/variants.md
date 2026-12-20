@@ -70,7 +70,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `error`: 4 variants. All live: https://avaraui.com/view/error
 - `hero`: 16 variants. All live: https://avaraui.com/view/hero
 - `footer`: 14 variants. All live: https://avaraui.com/view/footer
-- `pricing`: 11 variants. All live: https://avaraui.com/view/pricing
+- `pricing`: 14 variants. All live: https://avaraui.com/view/pricing
 - `scroll-stack`: 6 variants. All live: https://avaraui.com/view/scroll-stack
 - `file-upload`: 5 variants. All live: https://avaraui.com/view/file-upload
 - `video-player`: 5 variants. All live: https://avaraui.com/view/video-player
@@ -84,9 +84,9 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `reviews`: 16 variants. All live: https://avaraui.com/view/reviews
 - `product-details`: 8 variants. All live: https://avaraui.com/view/product-details
 - `newsletter`: 4 variants. All live: https://avaraui.com/view/newsletter
-- `waitlist`: 3 variants. All live: https://avaraui.com/view/waitlist
+- `waitlist`: 5 variants. All live: https://avaraui.com/view/waitlist
 - `not-found`: 5 variants. All live: https://avaraui.com/view/not-found
-- `dashboard`: 1 variants. All live: https://avaraui.com/view/dashboard
+- `dashboard`: 8 variants. All live: https://avaraui.com/view/dashboard
 - `faq-section`: 3 variants. All live: https://avaraui.com/view/faq-section
 - `sidebar`: 7 variants. All live: https://avaraui.com/view/sidebar
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader
@@ -151,5 +151,9 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
 - `video-accordion`: 2 variants. All live: https://avaraui.com/view/video-accordion
+- `hover-peek`: 2 variants. All live: https://avaraui.com/view/hover-peek
+- `navbar`: 5 variants. All live: https://avaraui.com/view/navbar
+- `platform-grid`: 5 variants. All live: https://avaraui.com/view/platform-grid
+- `top-destinations`: 2 variants. All live: https://avaraui.com/view/top-destinations
 
 An index entry with `choose: true` is the authority: it lists every variant and its live link.

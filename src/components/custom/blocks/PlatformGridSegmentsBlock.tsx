@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Plus, X } from "lucide-react";
 import { DataMaps, type DataPoint } from "@/components/custom/blocks/DataMapsBlock";

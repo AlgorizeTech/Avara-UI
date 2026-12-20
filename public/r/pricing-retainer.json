@@ -3,7 +3,7 @@
   "name": "pricing-retainer",
   "title": "Pricing Retainer",
   "author": "AlgorizeTech",
-  "description": "Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Retainer tiers. Skip the question if the user already named one. Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
   "dependencies": [
     "lucide-react"
   ],

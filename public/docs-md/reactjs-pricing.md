@@ -76,11 +76,11 @@ export default function UsagePricing() {
 - The old `Pricing` file still re-exports every layout (and the old `variant` values) for one release. Do not use it in new code.
 - Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
 
-**Ask before you pick.** This page has 11 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 14 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 11 options as live previews: https://avaraui.com/view/pricing
+All 14 options as live previews: https://avaraui.com/view/pricing
 
-**When to use it.** A pricing section. Twelve designs of one component: four card styles, three distinctive card layouts, three interactive calculators and builders, and two comparison or editorial formats.
+**When to use it.** A pricing section. Fifteen designs: card grids, distinctive card layouts, interactive calculators and builders, and comparison or editorial formats.
 
 **When to use something else:**
 
@@ -88,10 +88,10 @@ All 11 options as live previews: https://avaraui.com/view/pricing
 
 **Gotchas:**
 
-- Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks; the old `pricing` item is a deprecated wrapper that ships all nine.
+- Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.
 - Each look takes its plans in its own shape (`plans`, `tabs`, a `{ monthly, annually }` pair, modules for the builder). Read the page's Markdown for the data shape of the chosen look.
 
-### The 11 variants
+### The 14 variants
 
 1. **Tiered cards** (`tiered-cards`): The classic three-column subscription layout: one card per plan with a billing-cycle tab strip above.
    - Live: https://avaraui.com/view/pricing/tiered-cards
@@ -116,62 +116,83 @@ All 11 options as live previews: https://avaraui.com/view/pricing
    - Install: `npx shadcn@latest add @avara-ui/pricing-cards`
    - Set these props: `{"variant":"bordered"}`
    - Docs: https://avaraui.com/docs/nextjs/pricing#bordered-cards
-4. **Dot matrix cards** (`dot-matrix-cards`): Minimalist cards with a dot-matrix header pattern, corner angle brackets and a glow on the featured plan.
+4. **Spotlight plans** (`spotlight-plans`): Three plans with a sliding billing switch, a pointer-following glow and a highlighted recommended plan.
+   - Live: https://avaraui.com/view/pricing/spotlight-plans
+   - Best for: a SaaS pricing page that wants a recommended plan to stand out
+   - Avoid if: you want a static, quiet layout
+   - Traits: billing switch, pointer-following glow, recommended plan
+   - Install: `npx shadcn@latest add @avara-ui/pricing-spotlight`
+   - Docs: https://avaraui.com/docs/nextjs/pricing#spotlight-plans
+5. **Dot matrix cards** (`dot-matrix-cards`): Minimalist cards with a dot-matrix header pattern, corner angle brackets and a glow on the featured plan.
    - Live: https://avaraui.com/view/pricing/dot-matrix-cards
    - Best for: technical and developer products that want a crafted, minimalist look
    - Avoid if: you want conventional, friendly cards
    - Traits: dot-matrix pattern, corner frame accents, featured glow
    - Install: `npx shadcn@latest add @avara-ui/pricing-dot-pattern`
    - Docs: https://avaraui.com/docs/nextjs/pricing#dot-matrix-cards
-5. **Scale cards** (`scale-cards`): Two-plan launch and scale cards with a monthly or annual toggle and a strategy-call banner below.
+6. **Scale cards** (`scale-cards`): Two-plan launch and scale cards with a monthly or annual toggle and a strategy-call banner below.
    - Live: https://avaraui.com/view/pricing/scale-cards
    - Best for: services or products with two clear plans and a sales call as the next step
    - Avoid if: you have three or more plans
    - Traits: two plans, monthly and annual toggle, bottom call-to-action banner
    - Install: `npx shadcn@latest add @avara-ui/pricing-scale`
    - Docs: https://avaraui.com/docs/nextjs/pricing#scale-cards
-6. **Selectable workspace plans** (`selectable-plans`): Selectable plans with a monthly or annual switch, a team-seat stepper and an orbiting border on the chosen plan.
+7. **Selectable workspace plans** (`selectable-plans`): Selectable plans with a monthly or annual switch, a team-seat stepper and an orbiting border on the chosen plan.
    - Live: https://avaraui.com/view/pricing/selectable-plans
    - Best for: team products priced per seat, where the visitor picks a plan and a team size
    - Avoid if: your pricing is not per seat
    - Traits: selectable plans, monthly and annual switch, seat stepper, mobile accordion view
    - Install: `npx shadcn@latest add @avara-ui/pricing-plans-pro`
    - Docs: https://avaraui.com/docs/nextjs/pricing#selectable-workspace-plans
-7. **Quote builder** (`quote-builder`): A modular quote calculator: pick modules and an animated total recalculates.
+8. **Engagement tiers** (`engagement-tiers`): Agency and studio tiers in square cards, with a social-proof row and a monthly or annual switch.
+   - Live: https://avaraui.com/view/pricing/engagement-tiers
+   - Best for: agencies and studios selling engagement tiers
+   - Avoid if: you sell a self-serve subscription
+   - Traits: square cards, social-proof row, monthly and annual switch, fixed-title custom plan
+   - Install: `npx shadcn@latest add @avara-ui/pricing-engagement`
+   - Docs: https://avaraui.com/docs/nextjs/pricing#engagement-tiers
+9. **Quote builder** (`quote-builder`): A modular quote calculator: pick modules and an animated total recalculates.
    - Live: https://avaraui.com/view/pricing/quote-builder
    - Best for: custom-priced services where the visitor assembles the scope
    - Avoid if: you have fixed plans with set prices
    - Traits: modules, animated total, interactive
    - Install: `npx shadcn@latest add @avara-ui/pricing-builder`
    - Docs: https://avaraui.com/docs/nextjs/pricing#quote-builder
-8. **Interactive service checklist** (`service-checklist`): A checklist of services the visitor toggles, with a live quote card that estimates the cost.
+10. **Interactive service checklist** (`service-checklist`): A checklist of services the visitor toggles, with a live quote card that estimates the cost.
    - Live: https://avaraui.com/view/pricing/service-checklist
    - Best for: agencies and studios that price by selected services
    - Avoid if: you have fixed subscription plans
    - Traits: service toggles, live quote card, estimated cost
    - Install: `npx shadcn@latest add @avara-ui/pricing-plans`
    - Docs: https://avaraui.com/docs/nextjs/pricing#interactive-service-checklist
-9. **Usage slider** (`usage-slider`): A volume range slider: dragging updates the tier, the price and the included limits together.
+11. **Usage slider** (`usage-slider`): A volume range slider: dragging updates the tier, the price and the included limits together.
    - Live: https://avaraui.com/view/pricing/usage-slider
    - Best for: usage-based products priced by volume tiers
    - Avoid if: you charge a flat price per plan
    - Traits: range slider, volume tiers, live price and limits
    - Install: `npx shadcn@latest add @avara-ui/pricing-slider`
    - Docs: https://avaraui.com/docs/nextjs/pricing#usage-slider
-10. **Comparison table** (`comparison-table`): A multi-column feature matrix: plans as columns, features as grouped rows with ticks, crosses or text.
+12. **Comparison table** (`comparison-table`): A multi-column feature matrix: plans as columns, features as grouped rows with ticks, crosses or text.
    - Live: https://avaraui.com/view/pricing/comparison-table
    - Best for: products with many features where buyers compare plans line by line
    - Avoid if: you have only a few features per plan
    - Traits: plans as columns, grouped feature rows, true, false or text values
    - Install: `npx shadcn@latest add @avara-ui/pricing-table`
    - Docs: https://avaraui.com/docs/nextjs/pricing#comparison-table
-11. **Typographic menu** (`typographic-menu`): An editorial horizontal list of plans, with a monthly or yearly toggle.
+13. **Typographic menu** (`typographic-menu`): An editorial horizontal list of plans, with a monthly or yearly toggle.
    - Live: https://avaraui.com/view/pricing/typographic-menu
    - Best for: design-led or editorial sites that want pricing set like a menu
    - Avoid if: you want boxed cards that stand out visually
    - Traits: editorial list, billing-cycle toggle, type-led
    - Install: `npx shadcn@latest add @avara-ui/pricing-typographic`
    - Docs: https://avaraui.com/docs/nextjs/pricing#typographic-menu
+14. **Retainer tiers** (`retainer-tiers`): Three monthly retainers that slide in one after another, with a proposal-only third tier.
+   - Live: https://avaraui.com/view/pricing/retainer-tiers
+   - Best for: service businesses selling monthly retainers with a quoted top tier
+   - Avoid if: every plan has a public price
+   - Traits: staggered slide-in, proposal-only tier, light and dark mode
+   - Install: `npx shadcn@latest add @avara-ui/pricing-retainer`
+   - Docs: https://avaraui.com/docs/nextjs/pricing#retainer-tiers
 
 ## Props Reference: PricingCards
 

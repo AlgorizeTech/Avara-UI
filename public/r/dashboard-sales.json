@@ -3,7 +3,7 @@
   "name": "dashboard-sales",
   "title": "Dashboard Sales",
   "author": "AlgorizeTech",
-  "description": "A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
+  "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Sales analytics. Skip the question if the user already named one. A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/date-range-picker.json",

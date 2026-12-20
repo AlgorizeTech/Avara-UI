@@ -458,7 +458,7 @@ All 4 options as live previews: https://avaraui.com/view/support-dashboard
 
 ### The 4 variants
 
-1. **Support desk** (`support-desk`): A queue sorted by urgency with SLA timers, a thread with reply and internal-note modes, AI summary and suggested reply, macros and a customer panel.
+1. **Support desk** (`support-desk`): An urgency-sorted queue with SLA timers, AI summary and reply, internal notes, macros and a customer panel.
    - Live: https://avaraui.com/view/support-dashboard/support-desk
    - Best for: a SaaS agent inbox working against response targets; teams that want AI-assisted replies
    - Avoid if: you want a glass look; you only need a table overview of tickets

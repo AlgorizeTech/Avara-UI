@@ -2844,7 +2844,7 @@
       "type": "registry:component",
       "title": "Dashboard",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 1 dashboard variants: https://avaraui.com/view/dashboard. This is the Classic admin overview. Skip the question if the user already named one. An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Classic admin overview. Skip the question if the user already named one. An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
       "categories": [
         "data-display",
         "layout"
@@ -2873,7 +2873,7 @@
       "type": "registry:component",
       "title": "Dashboard Banking",
       "author": "AlgorizeTech",
-      "description": "A banking overview page: floating top bar with navigation and user menu, greeting, balance with currency switch and wallet tiles, four KPI tiles, a stacked hatched income chart, a spending limit, card faces and a selectable activities table with search and filter. Every figure arrives as props.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Banking overview. Skip the question if the user already named one. A banking overview page: floating top bar with navigation and user menu, greeting, balance with currency switch and wallet tiles, four KPI tiles, a stacked hatched income chart, a spending limit, card faces and a selectable activities table with search and filter. Every figure arrives as props.",
       "categories": [
         "data-display",
         "layout"
@@ -2905,7 +2905,7 @@
       "type": "registry:component",
       "title": "Dashboard Commerce",
       "author": "AlgorizeTech",
-      "description": "A commerce home with no sidebar: a top bar whose navigation folds into a menu, a greeting with an export button, four KPI tiles, a hatched profit chart with a two-row tooltip, a segmented success gauge, a searchable, filterable orders table and a sales overview with barcode bars. Every figure arrives as data.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Commerce. Skip the question if the user already named one. A commerce home with no sidebar: a top bar whose navigation folds into a menu, a greeting with an export button, four KPI tiles, a hatched profit chart with a two-row tooltip, a segmented success gauge, a searchable, filterable orders table and a sales overview with barcode bars. Every figure arrives as data.",
       "categories": [
         "data-display",
         "layout"
@@ -2937,7 +2937,7 @@
       "type": "registry:component",
       "title": "Dashboard Finance",
       "author": "AlgorizeTech",
-      "description": "A finance overview page: top bar, greeting, account balance with currency switch and wallet tiles, two KPI cards, an earnings bar chart, savings goals and a transaction table, with dialogs to send and request money and add a wallet. Every figure arrives as props.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Finance overview. Skip the question if the user already named one. A finance overview page: top bar, greeting, account balance with currency switch and wallet tiles, two KPI cards, an earnings bar chart, savings goals and a transaction table, with dialogs to send and request money and add a wallet. Every figure arrives as props.",
       "categories": [
         "data-display",
         "layout"
@@ -2974,7 +2974,7 @@
       "type": "registry:component",
       "title": "Dashboard Invoice",
       "author": "AlgorizeTech",
-      "description": "An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Invoices. Skip the question if the user already named one. An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
       "categories": [
         "data-display",
         "layout"
@@ -3012,7 +3012,7 @@
       "type": "registry:component",
       "title": "Dashboard Logistics",
       "author": "AlgorizeTech",
-      "description": "A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Logistics overview. Skip the question if the user already named one. A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
       "categories": [
         "data-display",
         "layout"
@@ -3047,7 +3047,7 @@
       "type": "registry:component",
       "title": "Dashboard Sales",
       "author": "AlgorizeTech",
-      "description": "A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Sales analytics. Skip the question if the user already named one. A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
       "categories": [
         "data-display",
         "layout"
@@ -3077,7 +3077,7 @@
       "type": "registry:component",
       "title": "Dashboard Wallet",
       "author": "AlgorizeTech",
-      "description": "A wallet overview page: floating top bar, greeting with a date range and an add-wallet dialog, a card face, weekly revenue, an engagement chart with pill bars and a period switch, a balance line with send and receive, credit with a payment group and a payment history table. Every figure arrives as props.",
+      "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Wallet. Skip the question if the user already named one. A wallet overview page: floating top bar, greeting with a date range and an add-wallet dialog, a card face, weekly revenue, an engagement chart with pill bars and a period switch, a balance line with send and receive, credit with a payment group and a payment history table. Every figure arrives as props.",
       "categories": [
         "data-display",
         "layout"
@@ -3406,7 +3406,7 @@
       "type": "registry:component",
       "title": "Destination Bento",
       "author": "AlgorizeTech",
-      "description": "A bento grid of destination photos with frosted-glass info panels (name, location, price per person), a sliding category filter, a save heart on every card and a primary-colour stat banner with an Explore button.",
+      "description": "Ask the user to pick one of 2 top destinations variants: https://avaraui.com/view/top-destinations. This is the Glass bento. Skip the question if the user already named one. A bento grid of destination photos with frosted-glass info panels (name, location, price per person), a sliding category filter, a save heart on every card and a primary-colour stat banner with an Explore button.",
       "categories": [
         "marketing",
         "data-display"
@@ -5251,7 +5251,7 @@
       "type": "registry:component",
       "title": "Hover Peek",
       "author": "AlgorizeTech",
-      "description": "An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
+      "description": "Ask the user to pick one of 2 hover peek variants: https://avaraui.com/view/hover-peek. This is the Photo deck. Skip the question if the user already named one. An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
       "categories": [
         "marketing",
         "layout",
@@ -5280,7 +5280,7 @@
       "type": "registry:component",
       "title": "Hover Peek Popup",
       "author": "AlgorizeTech",
-      "description": "An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
+      "description": "Ask the user to pick one of 2 hover peek variants: https://avaraui.com/view/hover-peek. This is the Popup panel. Skip the question if the user already named one. An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
       "categories": [
         "marketing",
         "forms",
@@ -6511,7 +6511,7 @@
       "type": "registry:component",
       "title": "Navbar",
       "author": "AlgorizeTech",
-      "description": "A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
+      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
       "categories": [
         "navigation",
         "commerce"
@@ -6553,7 +6553,7 @@
       "type": "registry:component",
       "title": "Navbar Mega",
       "author": "AlgorizeTech",
-      "description": "A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
       "categories": [
         "navigation",
         "marketing"
@@ -6613,7 +6613,7 @@
       "type": "registry:component",
       "title": "Navbar Pill",
       "author": "AlgorizeTech",
-      "description": "A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
+      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
       "categories": [
         "navigation",
         "marketing"
@@ -6649,7 +6649,7 @@
       "type": "registry:component",
       "title": "Navbar Simple",
       "author": "AlgorizeTech",
-      "description": "A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This item holds 2 of them as looks of one component (simple, simple-glass). Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
       "categories": [
         "navigation",
         "marketing"
@@ -7422,7 +7422,7 @@
       "type": "registry:component",
       "title": "Platform Grid",
       "author": "AlgorizeTech",
-      "description": "Everything a product offers as one hairline grid: small icon-and-name tiles and a few 2×2 features that show a piece of the product on a tilting card. Reveals as a wave from the centre, then a spotlight follows the pointer. Use it as the 'full platform' section of a product site.",
+      "description": "Ask the user to pick one of 5 platform grid variants: https://avaraui.com/view/platform-grid. This is the Tile field. Skip the question if the user already named one. Everything a product offers as one hairline grid: small icon-and-name tiles and a few 2×2 features that show a piece of the product on a tilting card. Reveals as a wave from the centre, then a spotlight follows the pointer. Use it as the 'full platform' section of a product site.",
       "categories": [
         "marketing",
         "navigation"
@@ -7447,7 +7447,7 @@
       "type": "registry:component",
       "title": "Platform Grid Compose",
       "author": "AlgorizeTech",
-      "description": "Two rounded cards side by side: an AI writing assistant with a suggested headline, an approval row and an insert action, and a live-preview card with a view counter, a stack of members and a comment thread floating over it. Use it to show an assistant plus review workflow.",
+      "description": "Ask the user to pick one of 5 platform grid variants: https://avaraui.com/view/platform-grid. This is the Compose board. Skip the question if the user already named one. Two rounded cards side by side: an AI writing assistant with a suggested headline, an approval row and an insert action, and a live-preview card with a view counter, a stack of members and a comment thread floating over it. Use it to show an assistant plus review workflow.",
       "categories": [
         "marketing",
         "layout"
@@ -7474,7 +7474,7 @@
       "type": "registry:component",
       "title": "Platform Grid Growth",
       "author": "AlgorizeTech",
-      "description": "A three-column bento: an illustrated intro card with a call to action, a tall centre card with a portrait, a floating bar chart and rating chips, and a stack of a happy-teams counter with a like button and a shared-workspace row. Use it to open a product page with proof points.",
+      "description": "Ask the user to pick one of 5 platform grid variants: https://avaraui.com/view/platform-grid. This is the Growth board. Skip the question if the user already named one. A three-column bento: an illustrated intro card with a call to action, a tall centre card with a portrait, a floating bar chart and rating chips, and a stack of a happy-teams counter with a like button and a shared-workspace row. Use it to open a product page with proof points.",
       "categories": [
         "marketing",
         "layout"
@@ -7502,7 +7502,7 @@
       "type": "registry:component",
       "title": "Platform Grid Plans",
       "author": "AlgorizeTech",
-      "description": "An asymmetric four-card bento in two columns: flexible workspaces as a list of rows, targeted reach as five icon tiles, live analytics with a collage of mini cards, and team delivery with a cycling option picker and a form popover. Use it as the 'what you get' section of a product site.",
+      "description": "Ask the user to pick one of 5 platform grid variants: https://avaraui.com/view/platform-grid. This is the Plans board. Skip the question if the user already named one. An asymmetric four-card bento in two columns: flexible workspaces as a list of rows, targeted reach as five icon tiles, live analytics with a collage of mini cards, and team delivery with a cycling option picker and a form popover. Use it as the 'what you get' section of a product site.",
       "categories": [
         "marketing",
         "layout"
@@ -7529,7 +7529,7 @@
       "type": "registry:component",
       "title": "Platform Grid Segments",
       "author": "AlgorizeTech",
-      "description": "A bento of four cards on one soft tray: a live account figure with a device split and a dot map of active countries, a shared-workspace card with stacked faces, and a rollout form with removable segment tags and a reach meter you can click. Use it to show how a product targets and rolls out to audiences.",
+      "description": "Ask the user to pick one of 5 platform grid variants: https://avaraui.com/view/platform-grid. This is the Segments board. Skip the question if the user already named one. A bento of four cards on one soft tray: a live account figure with a device split and a dot map of active countries, a shared-workspace card with stacked faces, and a rollout form with removable segment tags and a reach meter you can click. Use it to show how a product targets and rolls out to audiences.",
       "categories": [
         "marketing",
         "layout"
@@ -7642,7 +7642,7 @@
       "type": "registry:component",
       "title": "Pricing Builder",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
       "categories": [
         "commerce",
         "marketing"
@@ -7674,7 +7674,7 @@
       "type": "registry:component",
       "title": "Pricing Cards",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This item holds 3 of them as looks of one component (tiered-cards, elegant-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This item holds 3 of them as looks of one component (tiered-cards, elegant-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
       "categories": [
         "commerce",
         "marketing"
@@ -7708,7 +7708,7 @@
       "type": "registry:component",
       "title": "Pricing Dot Pattern",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
       "categories": [
         "commerce",
         "marketing"
@@ -7740,7 +7740,7 @@
       "type": "registry:component",
       "title": "Pricing Engagement",
       "author": "AlgorizeTech",
-      "description": "Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Engagement tiers. Skip the question if the user already named one. Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
       "categories": [
         "commerce",
         "marketing"
@@ -7771,7 +7771,7 @@
       "type": "registry:component",
       "title": "Pricing Plans",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
       "categories": [
         "commerce",
         "marketing"
@@ -7803,7 +7803,7 @@
       "type": "registry:component",
       "title": "Pricing Plans Pro",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
       "categories": [
         "commerce",
         "marketing"
@@ -7838,7 +7838,7 @@
       "type": "registry:component",
       "title": "Pricing Retainer",
       "author": "AlgorizeTech",
-      "description": "Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Retainer tiers. Skip the question if the user already named one. Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
       "categories": [
         "commerce",
         "marketing"
@@ -7869,7 +7869,7 @@
       "type": "registry:component",
       "title": "Pricing Scale",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
       "categories": [
         "commerce",
         "marketing"
@@ -7901,7 +7901,7 @@
       "type": "registry:component",
       "title": "Pricing Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
       "categories": [
         "commerce",
         "marketing"
@@ -7931,7 +7931,7 @@
       "type": "registry:component",
       "title": "Pricing Spotlight",
       "author": "AlgorizeTech",
-      "description": "Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Spotlight plans. Skip the question if the user already named one. Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
       "categories": [
         "commerce",
         "marketing"
@@ -7962,7 +7962,7 @@
       "type": "registry:component",
       "title": "Pricing Table",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
       "categories": [
         "commerce",
         "marketing"
@@ -7994,7 +7994,7 @@
       "type": "registry:component",
       "title": "Pricing Typographic",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
+      "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
       "categories": [
         "commerce",
         "marketing"
@@ -11300,7 +11300,7 @@
       "type": "registry:component",
       "title": "Top Destinations",
       "author": "AlgorizeTech",
-      "description": "A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
+      "description": "Ask the user to pick one of 2 top destinations variants: https://avaraui.com/view/top-destinations. This is the Scroll-driven rows. Skip the question if the user already named one. A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
       "categories": [
         "marketing",
         "data-display",
@@ -11327,7 +11327,7 @@
       "type": "registry:component",
       "title": "Top Destinations (Motion)",
       "author": "AlgorizeTech",
-      "description": "A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
+      "description": "Ask the user to pick one of 2 top destinations variants: https://avaraui.com/view/top-destinations. This is the Scroll-driven rows. Skip the question if the user already named one. A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
       "categories": [
         "marketing",
         "data-display",
@@ -13604,7 +13604,7 @@
       "type": "registry:component",
       "title": "Waitlist",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 waitlist variants: https://avaraui.com/view/waitlist. This item holds 3 of them as looks of one component (launch, card, queue). Skip the question if the user already named one. A pre-launch sign-up in three layouts: a compact card, a brand mark with a live countdown over the form, or a pill on a soft ground with the faces already in and a bar of the spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
+      "description": "Ask the user to pick one of 5 waitlist variants: https://avaraui.com/view/waitlist. This item holds 3 of them as looks of one component (launch, card, queue). Skip the question if the user already named one. A pre-launch sign-up in three layouts: a compact card, a brand mark with a live countdown over the form, or a pill on a soft ground with the faces already in and a bar of the spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
       "categories": [
         "marketing",
         "forms"
@@ -13703,7 +13703,7 @@
       "type": "registry:component",
       "title": "Waitlist Eclipse",
       "author": "AlgorizeTech",
-      "description": "A full-bleed coming-soon scene: a dark stage with silk ridges and drifting stars, a pill badge, a gradient headline, a frosted glass sign-up panel and round social links. Use it as the whole page of a launch teaser.",
+      "description": "Ask the user to pick one of 5 waitlist variants: https://avaraui.com/view/waitlist. This is the Eclipse. Skip the question if the user already named one. A full-bleed coming-soon scene: a dark stage with silk ridges and drifting stars, a pill badge, a gradient headline, a frosted glass sign-up panel and round social links. Use it as the whole page of a launch teaser.",
       "categories": [
         "marketing",
         "forms"
@@ -13727,7 +13727,7 @@
       "type": "registry:component",
       "title": "Waitlist Pass",
       "author": "AlgorizeTech",
-      "description": "A referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, their invite link and share buttons once they join. Use it when each friend invited should move people up.",
+      "description": "Ask the user to pick one of 5 waitlist variants: https://avaraui.com/view/waitlist. This is the Referral pass. Skip the question if the user already named one. A referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, their invite link and share buttons once they join. Use it when each friend invited should move people up.",
       "categories": [
         "marketing",
         "forms"

@@ -3,7 +3,7 @@
   "name": "dashboard-logistics",
   "title": "Dashboard Logistics",
   "author": "AlgorizeTech",
-  "description": "A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
+  "description": "Ask the user to pick one of 8 dashboard variants: https://avaraui.com/view/dashboard. This is the Logistics overview. Skip the question if the user already named one. A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/collapsible.json",

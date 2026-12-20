@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, Copy, Flag, MoreVertical, TrendingUp, Wand2 } from "lucide-react";
 import { TrendingUpIcon } from "@/components/custom/ui/animated-icons";

@@ -3,7 +3,7 @@
   "name": "pricing-cards",
   "title": "Pricing Cards",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This item holds 3 of them as looks of one component (tiered-cards, elegant-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This item holds 3 of them as looks of one component (tiered-cards, elegant-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
   "dependencies": [
     "lucide-react"
   ],

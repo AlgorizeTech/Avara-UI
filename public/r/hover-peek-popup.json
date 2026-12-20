@@ -3,7 +3,7 @@
   "name": "hover-peek-popup",
   "title": "Hover Peek Popup",
   "author": "AlgorizeTech",
-  "description": "An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
+  "description": "Ask the user to pick one of 2 hover peek variants: https://avaraui.com/view/hover-peek. This is the Popup panel. Skip the question if the user already named one. An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/popover.json",

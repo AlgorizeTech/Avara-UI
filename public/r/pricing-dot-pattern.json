@@ -3,7 +3,7 @@
   "name": "pricing-dot-pattern",
   "title": "Pricing Dot Pattern",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 11 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
   "dependencies": [
     "lucide-react"
   ],

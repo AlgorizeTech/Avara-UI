@@ -363,25 +363,78 @@ export default function AdminDashboard() {
 - Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
 - `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
 
-**Ask before you pick.** This page has 1 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 8 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 1 options as live previews: https://avaraui.com/view/dashboard
+All 8 options as live previews: https://avaraui.com/view/dashboard
 
-**When to use it.** An admin analytics dashboard: period switch, metric tabs, a chart, an activity feed and breakdown panels.
+**When to use it.** An app dashboard home driven by props. Eight designs: a classic admin overview and seven themed ones for money, shipping, sales, invoices and shopping.
 
 **When to use something else:**
 
 - [Support dashboard](https://avaraui.com/docs/nextjs/support-dashboard): for a helpdesk with tickets rather than analytics.
 
-### The 1 variants
+**Gotchas:**
 
-1. **Classic admin overview** (`classic`): Period switch, metric tabs, a chart that flips between columns and a trend line, and a filterable activity feed.
+- Each design is its own item with its own `data` shape and `labels`; install only the one the user picks and read the page's Markdown for its data.
+
+### The 8 variants
+
+1. **Finance overview** (`finance`): Wallets, a savings plan and a filterable transactions table, with a foldable sidebar.
+   - Live: https://avaraui.com/view/dashboard/finance
+   - Best for: a personal or business finance app
+   - Avoid if: you track shipments or web traffic rather than money
+   - Traits: wallets, savings goal, transactions table, foldable sidebar
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-finance`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#finance-overview
+2. **Banking overview** (`banking`): A floating top bar, balance with wallets, KPI tiles, stacked income bars, card faces and an activities table.
+   - Live: https://avaraui.com/view/dashboard/banking
+   - Best for: a banking or neobank web app
+   - Avoid if: you want a sidebar-led admin layout
+   - Traits: floating top bar, KPI tiles, stacked income bars, card faces, selectable table
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-banking`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#dashboard-banking-overview
+3. **Wallet** (`wallet`): A card face, a pill-bar engagement chart, a balance line and payment history, beside a pill rail.
+   - Live: https://avaraui.com/view/dashboard/wallet
+   - Best for: a payments or card wallet app
+   - Avoid if: you need dense tables of records
+   - Traits: card face, pill-bar chart, payment history, pill rail
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-wallet`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#dashboard-wallet
+4. **Invoices** (`invoices`): Balances by currency, reminders, an invoice generator, templates and a sortable table under a collapsing top bar.
+   - Live: https://avaraui.com/view/dashboard/invoices
+   - Best for: a freelancer or billing tool
+   - Avoid if: you do not issue invoices
+   - Traits: balances by currency, invoice generator, templates, sortable table, top bar folds into a menu
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-invoice`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#dashboard-invoices
+5. **Classic admin overview** (`classic`): Period switch, metric tabs, a chart that flips between columns and a trend line, and a filterable activity feed.
    - Live: https://avaraui.com/view/dashboard/classic
    - Best for: a conventional admin or analytics screen
-   - Avoid if: you want translucent panes over a backdrop
+   - Avoid if: you want a themed, domain-specific dashboard
    - Traits: period switch, metric tabs, column and trend chart, activity filter, gauge and barcode panels
    - Install: `npx shadcn@latest add @avara-ui/dashboard`
    - Docs: https://avaraui.com/docs/nextjs/dashboard#admin-overview
+6. **Logistics overview** (`logistics`): Orders, package details, a route with its steps, a speed gauge, a map and a vehicle card.
+   - Live: https://avaraui.com/view/dashboard/logistics
+   - Best for: a delivery, fleet or shipping product
+   - Avoid if: you have nothing to place on a map
+   - Traits: orders, route steps, speed gauge, map, create-order dialog
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-logistics`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#dashboard-logistics-overview
+7. **Sales analytics** (`sales`): KPI cards, hatched bars with an average line, a semi gauge, a heatmap and a selectable transactions table.
+   - Live: https://avaraui.com/view/dashboard/sales
+   - Best for: a sales or revenue analytics tool
+   - Avoid if: you only need a few headline numbers
+   - Traits: KPI cards, hatched bars, semi gauge, heatmap, selectable table
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-sales`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#dashboard-sales-analytics
+8. **Commerce** (`commerce`): KPI tiles, a profit chart, a success gauge, orders and a sales breakdown under a collapsing top bar.
+   - Live: https://avaraui.com/view/dashboard/commerce
+   - Best for: a store or marketplace seller dashboard
+   - Avoid if: you do not sell products
+   - Traits: KPI tiles, profit chart, success gauge, orders, top bar folds into a menu
+   - Install: `npx shadcn@latest add @avara-ui/dashboard-commerce`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#dashboard-commerce
 
 ## Props Reference
 
