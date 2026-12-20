@@ -69,7 +69,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `animated-timeline`: 6 variants. All live: https://avaraui.com/view/animated-timeline
 - `error`: 4 variants. All live: https://avaraui.com/view/error
 - `hero`: 16 variants. All live: https://avaraui.com/view/hero
-- `footer`: 14 variants. All live: https://avaraui.com/view/footer
+- `footer`: 15 variants. All live: https://avaraui.com/view/footer
 - `pricing`: 14 variants. All live: https://avaraui.com/view/pricing
 - `scroll-stack`: 6 variants. All live: https://avaraui.com/view/scroll-stack
 - `file-upload`: 5 variants. All live: https://avaraui.com/view/file-upload
@@ -77,7 +77,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `audio-player`: 7 variants. All live: https://avaraui.com/view/audio-player
 - `auth-forms`: 11 variants. All live: https://avaraui.com/view/auth-forms
 - `profile-page`: 2 variants. All live: https://avaraui.com/view/profile-page
-- `component-wall`: 2 variants. All live: https://avaraui.com/view/component-wall
+- `component-wall`: 5 variants. All live: https://avaraui.com/view/component-wall
 - `support-dashboard`: 4 variants. All live: https://avaraui.com/view/support-dashboard
 - `counter-section`: 6 variants. All live: https://avaraui.com/view/counter-section
 - `cta-section`: 6 variants. All live: https://avaraui.com/view/cta-section
@@ -85,7 +85,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `product-details`: 8 variants. All live: https://avaraui.com/view/product-details
 - `newsletter`: 4 variants. All live: https://avaraui.com/view/newsletter
 - `waitlist`: 5 variants. All live: https://avaraui.com/view/waitlist
-- `not-found`: 5 variants. All live: https://avaraui.com/view/not-found
+- `not-found`: 4 variants. All live: https://avaraui.com/view/not-found
 - `dashboard`: 8 variants. All live: https://avaraui.com/view/dashboard
 - `faq-section`: 3 variants. All live: https://avaraui.com/view/faq-section
 - `sidebar`: 7 variants. All live: https://avaraui.com/view/sidebar
@@ -151,7 +151,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
 - `video-accordion`: 2 variants. All live: https://avaraui.com/view/video-accordion
-- `hover-peek`: 2 variants. All live: https://avaraui.com/view/hover-peek
+- `hover-peek`: 4 variants. All live: https://avaraui.com/view/hover-peek
 - `navbar`: 5 variants. All live: https://avaraui.com/view/navbar
 - `platform-grid`: 5 variants. All live: https://avaraui.com/view/platform-grid
 - `top-destinations`: 2 variants. All live: https://avaraui.com/view/top-destinations

@@ -1,9 +1,10 @@
 import type { PageVariants } from "./types";
 
 /**
- * CTA section: 5 looks of one registry item (`cta-section`), chosen with the
- * `variant` prop. The block also has `minimal` and `split` variants, but the
- * docs page has no preview for them, so they are not listed. Claims come from
+ * CTA section: 5 designs, each its own registry item (`cta-section-<design>`).
+ * The legacy `cta-section` router item (all designs plus `minimal` and `split`,
+ * with its variant aliases) stays published for existing installs, but the docs
+ * page has no preview for it, so it is not listed. Claims come from
  * src/app/docs/[framework]/cta-section/page.mdx.
  */
 export const ctaSection: PageVariants = {
@@ -23,7 +24,7 @@ export const ctaSection: PageVariants = {
     },
   ],
   gotchas: [
-    "Five looks share the `cta-section` item: install it once and set `variant` from the index. The developer waitlist is the separate `cta-signup` item. The default, if you set none, is `brand-pillars`.",
+    "Each design is its own `cta-section-<design>` item: install only the one you want. The developer waitlist is the separate `cta-signup` item.",
   ],
   variants: [
     {
@@ -46,11 +47,9 @@ export const ctaSection: PageVariants = {
       bestFor: ["a newsletter or waitlist close with a row of sponsors or customers beneath it"],
       avoidIf: ["there is nothing to put on the tab and you only need a bare form"],
       traits: ["liquid-fill submit button", "folder-tab step with a concave curve", "blur-in copy"],
-      item: "cta-section",
-      demo: "cta-section",
-      example: 'Subscribe Folder — variant="subscribe-folder"',
-      props: { variant: "subscribe-folder" },
-      setProps: { variant: "subscribe-folder" },
+      item: "cta-section-subscribe-folder",
+      demo: "cta-section-subscribe-folder",
+      example: "Subscribe Folder",
     },
     {
       id: "offer-showcase",
@@ -60,11 +59,9 @@ export const ctaSection: PageVariants = {
       bestFor: ["a launch offer, lifetime deal or limited-time promotion"],
       avoidIf: ["you have no offer or price to promote", "you have no images for the reels"],
       traits: ["animated price count-up", "compare-at price and discount badge", "four moving image reels"],
-      item: "cta-section",
-      demo: "cta-section",
-      example: 'Offer Showcase — variant="offer-showcase"',
-      props: { variant: "offer-showcase" },
-      setProps: { variant: "offer-showcase" },
+      item: "cta-section-offer-showcase",
+      demo: "cta-section-offer-showcase",
+      example: "Offer Showcase",
     },
     {
       id: "mobile-app",
@@ -74,11 +71,9 @@ export const ctaSection: PageVariants = {
       bestFor: ["driving downloads of a mobile app"],
       avoidIf: ["you do not have a mobile app"],
       traits: ["Pixel 8 phone mockup", "App Store and Google Play buttons", "serif italic headline phrase"],
-      item: "cta-section",
-      demo: "cta-section",
-      example: 'Mobile App Showcase — variant="mobile-app"',
-      props: { variant: "mobile-app" },
-      setProps: { variant: "mobile-app" },
+      item: "cta-section-mobile-app",
+      demo: "cta-section-mobile-app",
+      example: "Mobile App Showcase",
     },
     {
       id: "concentric-portal",
@@ -88,11 +83,9 @@ export const ctaSection: PageVariants = {
       bestFor: ["a memorable closing moment for a launch or event page"],
       avoidIf: ["you want a plain, quick-to-read call to action"],
       traits: ["scroll-scrubbed expansion", "rotating text orbits", "monospace orbit text"],
-      item: "cta-section",
-      demo: "cta-section",
-      example: 'Concentric Portal — variant="concentric-portal"',
-      props: { variant: "concentric-portal" },
-      setProps: { variant: "concentric-portal" },
+      item: "cta-section-concentric-portal",
+      demo: "cta-section-concentric-portal",
+      example: "Concentric Portal",
     },
     {
       id: "brand-pillars",
@@ -101,12 +94,10 @@ export const ctaSection: PageVariants = {
       summary: "An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.",
       bestFor: ["agencies and services that want to show what they offer before the ask"],
       avoidIf: ["you want a single headline and button"],
-      traits: ["interactive pillars", "live score recalculation", "accent colour", "the default variant"],
-      item: "cta-section",
-      demo: "cta-section",
-      example: 'Brand Pillars — variant="brand-pillars"',
-      props: { variant: "brand-pillars" },
-      setProps: { variant: "brand-pillars" },
+      traits: ["interactive pillars", "live score recalculation", "accent colour", "the original default design"],
+      item: "cta-section-brand-pillars",
+      demo: "cta-section-brand-pillars",
+      example: "Brand Pillars",
     },
   ],
 };

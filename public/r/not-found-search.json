@@ -3,7 +3,7 @@
   "name": "not-found-search",
   "title": "Not Found Search",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Search. Skip the question if the user already named one. A full-page 404 with a search field and a suggestions card. Category tabs use a sliding pill, the rows filter as you type and share a sliding hover pill.",
+  "description": "Ask the user to pick one of 4 not found variants: https://avaraui.com/view/not-found. This is the Search. Skip the question if the user already named one. A full-page 404 with a search field and a suggestions card. Category tabs use a sliding pill, the rows filter as you type and share a sliding hover pill.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

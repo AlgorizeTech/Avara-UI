@@ -8,11 +8,9 @@
  * working for one release. Import from the per-design files in new code.
  */
 import { PricingBuilder as PricingBuilderBase, type PricingBuilderProps } from "./PricingBuilderBlock";
-import {
-  PricingCards as PricingCardsBase,
-  type PricingCardsProps,
-  type PricingCardsVariant,
-} from "./PricingCardsBlock";
+import { PricingCards as PricingCardsBase, type PricingCardsProps } from "./PricingCardsBlock";
+import { PricingElegantCards as PricingElegantCardsBase } from "./PricingElegantCardsBlock";
+import { PricingBorderedCards as PricingBorderedCardsBase } from "./PricingBorderedCardsBlock";
 import {
   PricingDotPattern as PricingDotPatternBase,
   type DotPatternPlanItem,
@@ -28,7 +26,9 @@ import {
   type PricingTypographicProps,
 } from "./PricingTypographicBlock";
 
-export type { Plan, PricingData, PricingCardsProps, PricingCardsVariant } from "./PricingCardsBlock";
+export type { Plan, PricingData, PricingCardsProps } from "./PricingCardsBlock";
+/** @deprecated Each skin is its own component now. */
+export type PricingCardsVariant = "default" | "elegant" | "bordered";
 export type { PricingBuilderModule, PricingBuilderProps } from "./PricingBuilderBlock";
 export type {
   TableFeature,
@@ -67,8 +67,6 @@ interface LegacyVariant {
   variant?: PricingVariant;
 }
 
-const CARD_VARIANTS: readonly string[] = ["default", "elegant", "bordered"];
-
 /**
  * @deprecated Use `PricingCards` from PricingCardsBlock for the four card skins,
  * and PricingScale, PricingDotPattern or PricingPlansPro for the other designs.
@@ -76,7 +74,7 @@ const CARD_VARIANTS: readonly string[] = ["default", "elegant", "bordered"];
 export function PricingCards({
   variant = "default",
   ...props
-}: Omit<PricingCardsProps, "variant"> & { variant?: PricingVariant }) {
+}: PricingCardsProps & { variant?: PricingVariant }) {
   const { data, title, subtitle, badgeText, color = "primary", counting = true, linkComponent: LinkComp = "a" } = props;
 
   if (variant === "dot-pattern") {
@@ -150,8 +148,9 @@ export function PricingCards({
     );
   }
 
-  const skin: PricingCardsVariant = CARD_VARIANTS.includes(variant) ? (variant as PricingCardsVariant) : "default";
-  return <PricingCardsBase {...props} variant={skin} />;
+  if (variant === "elegant") return <PricingElegantCardsBase {...props} />;
+  if (variant === "bordered") return <PricingBorderedCardsBase {...props} />;
+  return <PricingCardsBase {...props} />;
 }
 
 /** @deprecated Import `PricingBuilder` from PricingBuilderBlock. */

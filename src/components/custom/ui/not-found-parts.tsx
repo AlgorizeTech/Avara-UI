@@ -35,7 +35,6 @@ const STYLES = `
 @keyframes nf-warp{0%{transform:translateX(4vmin) scaleX(.1);opacity:0}18%{opacity:.85}100%{transform:translateX(64vmin) scaleX(1.7);opacity:0}}
 @keyframes nf-plug-l{0%,100%{transform:translateX(-5px)}50%{transform:translateX(3px)}}
 @keyframes nf-plug-r{0%,100%{transform:translateX(5px)}50%{transform:translateX(-3px)}}
-@keyframes nf-spark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
 .nf-rise{animation:nf-rise .5s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--nf-d,0ms)}
 .nf-focus{animation:nf-focus .9s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--nf-d,0ms)}
 .nf-draw{stroke-dasharray:1;animation:nf-draw 1.1s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--nf-d,0ms)}

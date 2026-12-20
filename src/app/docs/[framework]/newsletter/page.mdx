@@ -12,6 +12,8 @@ A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, b
 
 export const toMotion = (code) => code.replace("/blocks/NewsletterBlock", "/blocks/motion/NewsletterBlock");
 
+export const toMotionIssues = (code) => code.replace("/blocks/NewsletterIssuesBlock", "/blocks/motion/NewsletterIssuesBlock");
+
 export const newsletterFaces = `// Faces from Pexels, free to use.
 const FACES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
@@ -97,7 +99,7 @@ export default function Signup() {
 
 export const usageIssues = `"use client";
 
-import { Newsletter } from "@/components/custom/blocks/NewsletterBlock";
+import { NewsletterIssues } from "@/components/custom/blocks/NewsletterIssuesBlock";
 
 const ISSUES = [
   {
@@ -117,15 +119,15 @@ ${newsletterSubscribe}
 
 export default function Signup() {
   return (
-    <Newsletter variant="issues" reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
-      <Newsletter.Heading>Notes on building with care</Newsletter.Heading>
-      <Newsletter.Intro>
+    <NewsletterIssues reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
+      <NewsletterIssues.Heading>Notes on building with care</NewsletterIssues.Heading>
+      <NewsletterIssues.Intro>
         Writing on product, craft and the little choices that add up over time. Try the newest one before you commit.
-      </Newsletter.Intro>
-      <Newsletter.Form action="Subscribe" onSubscribe={subscribe} />
-      <Newsletter.Proof avatars={FACES}>24,000 readers and counting</Newsletter.Proof>
-      <Newsletter.Issues items={ISSUES} />
-    </Newsletter>
+      </NewsletterIssues.Intro>
+      <NewsletterIssues.Form action="Subscribe" onSubscribe={subscribe} />
+      <NewsletterIssues.Proof avatars={FACES}>24,000 readers and counting</NewsletterIssues.Proof>
+      <NewsletterIssues.Issues items={ISSUES} />
+    </NewsletterIssues>
   );
 }
 `;
@@ -254,25 +256,27 @@ export default function Signup() {
       usage: { gsap: usageSpotlight, motion: toMotion(usageSpotlight) },
       minHeight: 410,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="newsletter-issues"
+  columns={1}
+  installation={<Installation name="newsletter-issues" usage="below" />}
+  examples={[
     {
       title: "Issues",
       subheading: "Copy and form on the left, the latest three issues fanned on the right. Hover the stack — it spreads, and the top card tilts.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"issues"',
-          effect:
-            "for the two-column layout, left-aligned copy, on a white ground.",
-        },
         {
           prop: "Issues",
           effect:
             "takes `items` of `{ title, date, excerpt, cover?, tag? }`: the first is the card in front — on a `TiltedCard`, with its cover and tag — and the next two sit behind it, turned.",
         },
       ],
-      props: { variant: "issues", rounded: true },
-      usage: { gsap: usageIssues, motion: toMotion(usageIssues) },
+      props: { rounded: true },
+      usage: { gsap: usageIssues, motion: toMotionIssues(usageIssues) },
+      code: extractMotionCode("src/components/custom/blocks/NewsletterIssuesBlock.tsx"),
       minHeight: 330,
     },
   ]}
@@ -303,9 +307,9 @@ export default function Signup() {
 
 **Agent notes**
 
-- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. `newsletter` takes the layout with `variant` (`portraits` or `spotlight`); for the Issues layout install `newsletter-issues` instead and import `{ NewsletterIssues }` from `@/components/custom/blocks/NewsletterIssuesBlock`, which has no `variant`. Ask the user which one first.
 - `onSubscribe(email)` may return a promise. Resolve it for the thank-you, reject it to return to the form with your message.
-- Uses GSAP. For the Motion library install `newsletter-motion` instead; never both.
+- Uses GSAP. For the Motion library install `newsletter-motion` (or `newsletter-issues-motion`) instead; never both.
 - `portraits`, `ticker` and `issues` take your own images and entries; the defaults are placeholders.
 
 </AgentBrief>

@@ -13,7 +13,7 @@ const DEFAULT_TITLE = "We lost the connection";
 const DEFAULT_DESCRIPTION =
   "Something unplugged on our end while loading this page. Nothing you did caused it, and nothing was lost. Give it another go.";
 
-/** A cable pulled out of its socket: the plug and socket drift, a spark flickers between them. */
+/** A cable pulled out of its socket: the plug and socket drift apart. */
 function UnpluggedArt() {
   const plug = useSoftLoop<SVGGElement>(
     [{ transform: "translateX(0px)" }, { transform: "translateX(-9px)" }],
@@ -22,13 +22,6 @@ function UnpluggedArt() {
   const socket = useSoftLoop<SVGGElement>(
     [{ transform: "translateX(0px)" }, { transform: "translateX(9px)" }],
     3600,
-  );
-  const spark = useSoftLoop<SVGGElement>(
-    [
-      { opacity: 0.15, transform: "scale(0.85)" },
-      { opacity: 1, transform: "scale(1.1)" },
-    ],
-    1100,
   );
   const shadow = useSoftLoop<SVGEllipseElement>(
     [{ opacity: 0.5, transform: "scaleX(1)" }, { opacity: 0.25, transform: "scaleX(1.12)" }],
@@ -67,18 +60,6 @@ function UnpluggedArt() {
         <rect x="178" y="64" width="16" height="8" rx="4" className="fill-foreground/15" />
         <rect x="178" y="84" width="16" height="8" rx="4" className="fill-foreground/15" />
         <rect x="206" y="68" width="18" height="6" rx="3" className="fill-foreground/10" />
-      </g>
-      {/* spark */}
-      <g ref={spark} style={{ transformOrigin: "171px 78px", transformBox: "fill-box" }}>
-        <path
-          d="M165 58 l-7 15 h11 l-6 15"
-          fill="none"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="stroke-destructive"
-        />
-        <circle cx="171" cy="78" r="16" className="fill-destructive/20 blur-[8px]" />
       </g>
     </svg>
   );

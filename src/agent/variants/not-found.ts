@@ -1,13 +1,13 @@
 import type { PageVariants } from "./types";
 
 /**
- * Not found (404): five designs, each its own registry item. Claims come from
+ * Not found (404): four designs, each its own registry item. Claims come from
  * src/app/docs/[framework]/not-found/page.mdx.
  */
 export const notFound: PageVariants = {
   slug: "not-found",
   intro:
-    "A full-page 404 in five animated designs: a hyperspace warp, an architectural blueprint, a search with suggestions, a broken link and a lost map.",
+    "A full-page 404 in four animated designs: a broken link, a hyperspace warp, a search with suggestions and a lost map.",
   whenNot: [
     {
       use: "Error",
@@ -16,9 +16,22 @@ export const notFound: PageVariants = {
     },
   ],
   gotchas: [
-    "Each design is its own item (`not-found-hyperspace`, `not-found-animated-beam`, `not-found-search`, `not-found-broken-link`, `not-found-map`): install only the one the user picks. Pass `linkComponent` to use a router link and `className=\"min-h-screen\"` to fill the page.",
+    "Each design is its own item (`not-found-broken-link`, `not-found-hyperspace`, `not-found-search`, `not-found-map`): install only the one the user picks. Pass `linkComponent` to use a router link and `className=\"min-h-screen\"` to fill the page.",
   ],
   variants: [
+    {
+      id: "broken-link",
+      group: "Atmospheric",
+      label: "Broken link",
+      summary: "A plug and socket that drift toward each other, with the failed address struck through.",
+      bestFor: ["developer tools, APIs and connected products"],
+      avoidIf: ["you want a calm, text-led page"],
+      traits: ["plug and socket", "address chip", "shortcuts"],
+      item: "not-found-broken-link",
+      demo: "not-found",
+      example: "Broken link: a plug that never quite connects",
+      props: { variant: "broken-link" },
+    },
     {
       id: "search",
       group: "Helpful",
@@ -46,19 +59,6 @@ export const notFound: PageVariants = {
       props: { variant: "map" },
     },
     {
-      id: "broken-link",
-      group: "Atmospheric",
-      label: "Broken link",
-      summary: "A plug and socket that drift toward each other, with the failed address struck through.",
-      bestFor: ["developer tools, APIs and connected products"],
-      avoidIf: ["you want a calm, text-led page"],
-      traits: ["plug and socket", "spark in the gap", "address chip", "shortcuts"],
-      item: "not-found-broken-link",
-      demo: "not-found",
-      example: "Broken link: a plug that never quite connects",
-      props: { variant: "broken-link" },
-    },
-    {
       id: "hyperspace",
       group: "Atmospheric",
       label: "Hyperspace",
@@ -70,19 +70,6 @@ export const notFound: PageVariants = {
       demo: "not-found",
       example: "Hyperspace: streaks out of a soft glow",
       props: { variant: "hyperspace" },
-    },
-    {
-      id: "blueprint",
-      group: "Atmospheric",
-      label: "Blueprint",
-      summary: "A CAD floor plan that draws itself, with a marked gap where the route is missing.",
-      bestFor: ["architecture, engineering and design-tool sites"],
-      avoidIf: ["you want a playful or cosmic 404"],
-      traits: ["self-drawing plan", "dimension line", "scan beam", "sheet index"],
-      item: "not-found-animated-beam",
-      demo: "not-found",
-      example: "Blueprint: a floor plan that sketches itself",
-      props: { variant: "blueprint" },
     },
   ],
 };

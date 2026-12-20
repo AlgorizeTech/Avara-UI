@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-bordered-cards",
+  "title": "Pricing Bordered Cards",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 14 pricing variants: https://avaraui.com/view/pricing. This is the Bordered cards. Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, square corners, thick borders and offset shadows. Use it for a bold, neo-brutalist pricing section.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-pricing-cards-kit.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/PricingBorderedCardsBlock.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\nimport { Zap } from \"lucide-react\";\nimport {\n  PricingCardsEngine,\n  type PricingCardsProps,\n  type PricingCardsSkin,\n} from \"@/components/custom/ui/pricing-cards-kit\";\n\nexport type { Plan, PricingData, PricingCardsProps } from \"@/components/custom/ui/pricing-cards-kit\";\n\nconst SKIN: PricingCardsSkin = {\n  header: {\n    badge: \"NO-NONSENSE PRICING\",\n    title: \"Bold plans with zero surprises\",\n    subtitle:\n      \"Hard-hitting features, transparent flat rates, and instant setup for ambitious builders.\",\n  },\n  titleWeight: \"font-extrabold uppercase tracking-tighter\",\n  secondaryButton: \"pricing-muted\",\n  cardSurface: (isPopular, border) =>\n    isPopular\n      ? cn(\n          \"border-2\",\n          border,\n          \"shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[10px_10px_0px_0px_rgba(255,255,255,1)] hover:-translate-x-1 hover:-translate-y-1 z-10\",\n        )\n      : \"border-2 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] dark:shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] hover:-translate-x-1 hover:-translate-y-1\",\n  badge: (theme, label) => (\n    <div\n      className={cn(\n        \"inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg border-2 border-foreground text-[11px] font-extrabold uppercase tracking-wider shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,1)]\",\n        theme.bg,\n      )}\n    >\n      <Zap className=\"w-3.5 h-3.5 fill-current\" />\n      <span>{label}</span>\n    </div>\n  ),\n  tiltPopular: false,\n};\n\n/** Bordered cards: square, thick borders with offset shadows. */\nexport function PricingBorderedCards(props: PricingCardsProps) {\n  return <PricingCardsEngine skin={SKIN} {...props} />;\n}\n\nexport default PricingBorderedCards;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/PricingBorderedCardsBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: PricingBorderedCards (also default) and the Plan, PricingData and PricingCardsProps types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. Pulls in ui-pricing-cards-kit.",
+  "categories": [
+    "commerce",
+    "marketing"
+  ],
+  "type": "registry:component"
+}

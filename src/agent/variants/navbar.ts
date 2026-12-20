@@ -1,14 +1,14 @@
 import type { PageVariants } from "./types";
 
 /**
- * Navbar: four separate registry items (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple`);
- * `navbar-simple` has a left and a centered glass look chosen with `layout` and `variant`.
+ * Navbar: five separate registry items (`navbar`, `navbar-pill`, `navbar-mega`,
+ * `navbar-simple`, `navbar-simple-glass`).
  * Claims come from src/app/docs/[framework]/navbar/page.mdx.
  */
 export const navbar: PageVariants = {
   slug: "navbar",
   intro: "A site header in four designs: a store header, a floating pill, a mega-menu bar and a simple everyday header.",
-  gotchas: ["Each design is its own item; install only the one the user picks. For `navbar-simple`, set `layout` and `variant` from the index."],
+  gotchas: ["Each design is its own item; install only the one the user picks. Both simple headers take `layout`; set it from the index."],
   variants: [
     {
       id: "store",
@@ -57,7 +57,7 @@ export const navbar: PageVariants = {
       item: "navbar-simple",
       demo: "navbar-simple",
       example: "Navbar Simple: logo, links and dropdowns",
-      props: { layout: "left", variant: "default" },
+      props: { layout: "left" },
     },
     {
       id: "simple-glass",
@@ -67,11 +67,11 @@ export const navbar: PageVariants = {
       bestFor: ["a header over imagery or a gradient"],
       avoidIf: ["your page background is a flat opaque colour"],
       traits: ["centered links", "frosted glass", "backdrop blur"],
-      item: "navbar-simple",
-      demo: "navbar-simple",
+      item: "navbar-simple-glass",
+      demo: "navbar-simple-glass",
       example: "Centered and glass",
-      props: { layout: "center", variant: "glass" },
-      setProps: { layout: "center", variant: "glass" },
+      props: { layout: "center" },
+      setProps: { layout: "center" },
     },
   ],
 };

@@ -1,12 +1,12 @@
 ---
 title: "Shadcn 404 Page"
-description: "Shadcn 404 Page. Five animated full-page 404 designs: hyperspace, blueprint, search, broken link and map."
+description: "Four animated full-page 404 designs: broken link, hyperspace, search and map, with soft blur-in motion and links back into your site. Free shadcn/ui 404 Page."
 url: https://avaraui.com/docs/nextjs/not-found
 ---
 
 # Shadcn 404 Page
 
-Five animated 404 pages with soft blur-in motion and links back into your site.
+Four animated 404 pages with soft blur-in motion and links back into your site.
 
 ## Installation
 
@@ -40,11 +40,11 @@ export default function NotFound() {
 
 ## About Shadcn 404 Page
 
-**What it is.** A full-page "page not found" screen in five designs, each its own item: `HyperspaceNotFoundSection`, `AnimatedBeamNotFoundSection` (the blueprint), `SearchNotFoundSection`, `BrokenLinkNotFoundSection` and `MapNotFoundSection`.
+**What it is.** A full-page "page not found" screen in four designs, each its own item: `BrokenLinkNotFoundSection`, `HyperspaceNotFoundSection`, `SearchNotFoundSection` and `MapNotFoundSection`.
 
 **How it is built.** Plain React and CSS keyframes with theme tokens, and animated icons from `ui-animated-icons`. Everything blurs in top to bottom, loops pause while the page is off screen, and `prefers-reduced-motion` shows the end state. The accent follows `color` or your theme's primary.
 
-**When to use it.** As the missing-route page of a site. Pick Search for large sites, Map for shops and travel, Blueprint for builders and design tools, Hyperspace or Broken link for developer products.
+**When to use it.** As the missing-route page of a site. Pick Search for large sites, Map for shops and travel, Hyperspace or Broken link for developer products.
 
 ## For AI agents
 
@@ -60,15 +60,15 @@ export default function NotFound() {
 
 **Agent notes**
 
-- Five items: ask the user which design they want, then install only that one. `not-found-hyperspace`, `not-found-animated-beam` (blueprint), `not-found-search`, `not-found-broken-link` and `not-found-map` export `HyperspaceNotFoundSection`, `AnimatedBeamNotFoundSection`, `SearchNotFoundSection`, `BrokenLinkNotFoundSection` and `MapNotFoundSection`.
+- Four items: ask the user which design they want, then install only that one. `not-found-broken-link`, `not-found-hyperspace`, `not-found-search` and `not-found-map` export `BrokenLinkNotFoundSection`, `HyperspaceNotFoundSection`, `SearchNotFoundSection` and `MapNotFoundSection`.
 - `primaryAction` and `secondaryAction` take `NotFoundAction`, and `shortcuts` takes `ShortcutItem[]`. Search takes `suggestions` (`NotFoundSuggestion[]`) instead, and Broken link takes `path`.
 - Pass `linkComponent` (for example `Link` from `next/link`) so links use the router, and `className="min-h-screen"` to fill the page.
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/not-found
+All 4 options as live previews: https://avaraui.com/view/not-found
 
-**When to use it.** A full-page 404 in five animated designs: a hyperspace warp, an architectural blueprint, a search with suggestions, a broken link and a lost map.
+**When to use it.** A full-page 404 in four animated designs: a broken link, a hyperspace warp, a search with suggestions and a lost map.
 
 **When to use something else:**
 
@@ -76,31 +76,31 @@ All 5 options as live previews: https://avaraui.com/view/not-found
 
 **Gotchas:**
 
-- Each design is its own item (`not-found-hyperspace`, `not-found-animated-beam`, `not-found-search`, `not-found-broken-link`, `not-found-map`): install only the one the user picks. Pass `linkComponent` to use a router link and `className="min-h-screen"` to fill the page.
+- Each design is its own item (`not-found-broken-link`, `not-found-hyperspace`, `not-found-search`, `not-found-map`): install only the one the user picks. Pass `linkComponent` to use a router link and `className="min-h-screen"` to fill the page.
 
-### The 5 variants
+### The 4 variants
 
-1. **Search** (`search`): A search field and a suggestions card with category tabs, so visitors find the page they meant.
-   - Live: https://avaraui.com/view/not-found/search
-   - Best for: docs, SaaS and content sites with many pages
-   - Avoid if: you have only a few pages to point to
-   - Traits: search field, sliding pill tabs, filtering suggestions, hover pill rows
-   - Install: `npx shadcn@latest add @avara-ui/not-found-search`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#search-find-the-page-you-meant
-2. **Map** (`map`): Drifting topographic contours with a route that draws itself to a bobbing question-mark pin.
-   - Live: https://avaraui.com/view/not-found/map
-   - Best for: shops, travel, delivery and store-locator sites
-   - Avoid if: your product has nothing to do with places or routes
-   - Traits: topographic contours, self-drawing route, bobbing pin, shortcuts
-   - Install: `npx shadcn@latest add @avara-ui/not-found-map`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#map-off-the-map-back-on-a-route
-3. **Broken link** (`broken-link`): A plug and socket that drift toward each other, with the failed address struck through.
+1. **Broken link** (`broken-link`): A plug and socket that drift toward each other, with the failed address struck through.
    - Live: https://avaraui.com/view/not-found/broken-link
    - Best for: developer tools, APIs and connected products
    - Avoid if: you want a calm, text-led page
    - Traits: plug and socket, spark in the gap, address chip, shortcuts
    - Install: `npx shadcn@latest add @avara-ui/not-found-broken-link`
    - Docs: https://avaraui.com/docs/nextjs/not-found#broken-link-a-plug-that-never-quite-connects
+2. **Search** (`search`): A search field and a suggestions card with category tabs, so visitors find the page they meant.
+   - Live: https://avaraui.com/view/not-found/search
+   - Best for: docs, SaaS and content sites with many pages
+   - Avoid if: you have only a few pages to point to
+   - Traits: search field, sliding pill tabs, filtering suggestions, hover pill rows
+   - Install: `npx shadcn@latest add @avara-ui/not-found-search`
+   - Docs: https://avaraui.com/docs/nextjs/not-found#search-find-the-page-you-meant
+3. **Map** (`map`): Drifting topographic contours with a route that draws itself to a bobbing question-mark pin.
+   - Live: https://avaraui.com/view/not-found/map
+   - Best for: shops, travel, delivery and store-locator sites
+   - Avoid if: your product has nothing to do with places or routes
+   - Traits: topographic contours, self-drawing route, bobbing pin, shortcuts
+   - Install: `npx shadcn@latest add @avara-ui/not-found-map`
+   - Docs: https://avaraui.com/docs/nextjs/not-found#map-off-the-map-back-on-a-route
 4. **Hyperspace** (`hyperspace`): Light streaks fly out of a soft glow behind a focus-pulled 404.
    - Live: https://avaraui.com/view/not-found/hyperspace
    - Best for: a classic, atmospheric 404 for tech and product sites
@@ -108,17 +108,10 @@ All 5 options as live previews: https://avaraui.com/view/not-found
    - Traits: warp streaks, soft glow, blur-in 404, shortcut pills
    - Install: `npx shadcn@latest add @avara-ui/not-found-hyperspace`
    - Docs: https://avaraui.com/docs/nextjs/not-found#hyperspace-streaks-out-of-a-soft-glow
-5. **Blueprint** (`blueprint`): A CAD floor plan that draws itself, with a marked gap where the route is missing.
-   - Live: https://avaraui.com/view/not-found/blueprint
-   - Best for: architecture, engineering and design-tool sites
-   - Avoid if: you want a playful or cosmic 404
-   - Traits: self-drawing plan, dimension line, scan beam, sheet index
-   - Install: `npx shadcn@latest add @avara-ui/not-found-animated-beam`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#blueprint-a-floor-plan-that-sketches-itself
 
 ## Props Reference
 
-All five share the first group. The second group is read by Hyperspace, Blueprint, Broken link and Map only.
+All four share the first group. The second group is read by Hyperspace, Broken link and Map only.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -142,12 +135,11 @@ All five share the first group. The second group is read by Hyperspace, Blueprin
 | `placeholder` | `string` | per design | Search field placeholder. |
 | `onSearch` | `(query: string) => void` | `undefined` | Runs when the search is submitted. |
 
-### BrokenLinkNotFoundSection and AnimatedBeamNotFoundSection
+### BrokenLinkNotFoundSection
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `path` | `string` | `"/docs/old-page"` | Broken link: the failed address, shown struck through. |
-| `sheet` | `string` | `"Sheet 404 · Route not found"` | Blueprint: label in the drawing's title block. |
 
 ## Works with other components
 
@@ -156,7 +148,7 @@ All five share the first group. The second group is read by Hyperspace, Blueprin
 
 ## Which 404 design should I pick?
 
-Search for big sites where visitors know what they wanted, Map for shops, travel and delivery, Blueprint for builders and design tools, Hyperspace and Broken link for developer products.
+Search for big sites where visitors know what they wanted, Map for shops, travel and delivery, Hyperspace and Broken link for developer products.
 
 ## How do I use it as not-found.tsx?
 

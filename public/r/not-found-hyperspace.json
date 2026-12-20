@@ -3,7 +3,7 @@
   "name": "not-found-hyperspace",
   "title": "Not Found Hyperspace",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Hyperspace. Skip the question if the user already named one. A full-page 404 with light streaks that fly out of a soft glow behind a focus-pulled 404, plus buttons and a shortcuts pill track with a sliding hover pill.",
+  "description": "Ask the user to pick one of 4 not found variants: https://avaraui.com/view/not-found. This is the Hyperspace. Skip the question if the user already named one. A full-page 404 with light streaks that fly out of a soft glow behind a focus-pulled 404, plus buttons and a shortcuts pill track with a sliding hover pill.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

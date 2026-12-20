@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "component-wall-single-background",
+  "title": "Component Wall Single Background",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 5 component wall variants: https://avaraui.com/view/component-wall. This is the One full-width background wall. Skip the question if the user already named one. Component wall hero, single background design: the centred copy over one continuous full-width wall of screenshots, hidden below lg so phones stay clean.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/icons.json",
+    "https://avaraui.com/r/tech-stack.json",
+    "https://avaraui.com/r/ui-component-wall-kit.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/ComponentWallSingleBackgroundBlock.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\nimport {\n  ComponentWallBase,\n  type ComponentWallProps as ComponentWallBaseProps,\n} from \"@/components/custom/ui/component-wall-kit\";\n\nexport type { ComponentWallItem } from \"@/components/custom/ui/component-wall-kit\";\n\nexport type ComponentWallSingleBackgroundProps = Omit<ComponentWallBaseProps, \"layout\" | \"singleBackground\" | \"showMobileWall\">;\n\n/** Centred copy over one full-width background wall, hidden below lg. */\nexport const ComponentWallSingleBackground = forwardRef<HTMLElement, ComponentWallSingleBackgroundProps>((props, ref) => (\n  <ComponentWallBase {...props} ref={ref} layout=\"center\" singleBackground showMobileWall={false} />\n));\nComponentWallSingleBackground.displayName = \"ComponentWallSingleBackground\";\n\nexport default ComponentWallSingleBackground;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/ComponentWallSingleBackgroundBlock.tsx"
+    }
+  ],
+  "docs": "Named export: ComponentWallSingleBackground (plus the ComponentWallSingleBackgroundProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add @avara-ui/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is centred over one continuous full-width background wall, hidden below lg; `singleBackground` and `showMobileWall={false}` are already set, so do not pass them. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  "categories": [
+    "marketing",
+    "layout"
+  ],
+  "type": "registry:component"
+}

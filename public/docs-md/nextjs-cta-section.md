@@ -10,72 +10,24 @@ A closing call-to-action section: a newsletter card with a liquid-fill subscribe
 
 ## CTA layouts
 
-The `cta-section` item: five designs picked with `variant`.
+Five designs, each its own install.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/cta-section.json
+npx shadcn@latest add https://avaraui.com/r/cta-section-mobile-app.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/cta-section
+npx shadcn@latest add @avara-ui/cta-section-mobile-app
 ```
 
-### Concentric Portal — variant="concentric-portal"
-
-A circular lens that expands as you scroll, ringed by orbiting monospace text.
-
-- `phrase="THE CONTENT ARCHITECTURE"` is the text repeated around the portal's rings.
-- `autoRotate=true` keeps the rings spinning; `false` holds them still.
-
-```tsx
-import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
-
-export default function ConcentricPortalExample() {
-  return (
-    <CTASection
-      variant="concentric-portal"
-      heading="The next 5 days are yours."
-      subheading="Access Portal"
-      phrase="THE CONTENT ARCHITECTURE"
-      ctaText="GET ACCESS"
-      ctaHref="#"
-      autoRotate={true}
-    />
-  );
-}
-```
-
-### Brand Pillars — variant="brand-pillars"
-
-A scorecard synced to the pillar cards: pick a pillar and its scores and meters animate.
-
-- `color="#f95716"` is the accent for the active card, meters and badges.
-
-```tsx
-import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
-
-export default function BrandPillarsExample() {
-  return (
-    <CTASection
-      variant="brand-pillars"
-      color="#f95716"
-      statement="A strong brand isn't built from a single element. Branding, website, social, and data reinforce each other — together creating a brand that's recognizable, consistent, and effective."
-      summaryText='One complete, consistent brand" — 100%'
-      ctaText="Boek a demo"
-      ctaHref="#"
-    />
-  );
-};
-```
-
-### Mobile App Showcase — variant="mobile-app"
+## Mobile App Showcase
 
 Scrolling glides an iPhone from the centre to the left while the headline and app store badges appear on the right.
 
@@ -83,14 +35,13 @@ Scrolling glides an iPhone from the centre to the left while the headline and ap
 - `showAppStoreBadges=true` adds the App Store and Google Play download badges.
 
 ```tsx
-import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+import { CtaSectionMobileApp } from "@/components/custom/blocks/CtaSectionMobileAppBlock";
 
 export default function MobileAppExample() {
   return (
     <div className="w-full max-w-full flex items-center justify-center transition-colors duration-300 relative rounded-2xl">
       <div className="relative z-10 w-full max-w-full min-w-0 flex justify-center">
-        <CTASection
-          variant="mobile-app"
+        <CtaSectionMobileApp
           badge="Mobile App Available"
           heading={"Aura Clearmind..\nYour partner in wellness."}
           subheading="Find and book your favorite yoga classes, guided meditation, and daily mindful wellness sessions from anywhere with our all-in-one mobile app, designed to bring balance, clarity, and peace to your life."
@@ -226,9 +177,9 @@ export default function Signup() {
 
 **Agent notes**
 
-- Two items: `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and `cta-section` (import `{ CTASection }` from `@/components/custom/blocks/CtaSectionBlock`). Ask which one the user wants, then install only that item.
+- `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and five `cta-section-*` designs, each its own item and block: `cta-section-subscribe-folder`, `-offer-showcase`, `-concentric-portal`, `-brand-pillars`, `-mobile-app` (import `{ CtaSection<Design> }` from `@/components/custom/blocks/CtaSection<Design>Block`). Ask which one the user wants, then install only that item.
 - `cta-signup` takes `audiences` (one is enough) with a `preview` each; pass `onSubmit` to post the email, or the form only simulates a request. Keep it in a column no wider than `max-w-6xl`.
-- `cta-section` picks its layout with `variant`; ask the user which one first. `subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
+- `cta-section-subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
 
 **Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -243,7 +194,7 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
 
 **Gotchas:**
 
-- Five looks share the `cta-section` item: install it once and set `variant` from the index. The developer waitlist is the separate `cta-signup` item. The default, if you set none, is `brand-pillars`.
+- Each design is its own `cta-section-<design>` item: install only the one you want. The developer waitlist is the separate `cta-signup` item.
 
 ### The 6 variants
 
@@ -259,41 +210,36 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
    - Best for: a newsletter or waitlist close with a row of sponsors or customers beneath it
    - Avoid if: there is nothing to put on the tab and you only need a bare form
    - Traits: liquid-fill submit button, folder-tab step with a concave curve, blur-in copy
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"subscribe-folder"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#subscribe-folder-variant-subscribe-folder
+   - Install: `npx shadcn@latest add @avara-ui/cta-section-subscribe-folder`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#subscribe-folder
 3. **Offer showcase** (`offer-showcase`): A central promotional offer card with an animated price count-up, flanked by moving image reels.
    - Live: https://avaraui.com/view/cta-section/offer-showcase
    - Best for: a launch offer, lifetime deal or limited-time promotion
    - Avoid if: you have no offer or price to promote; you have no images for the reels
    - Traits: animated price count-up, compare-at price and discount badge, four moving image reels
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"offer-showcase"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#offer-showcase-variant-offer-showcase
+   - Install: `npx shadcn@latest add @avara-ui/cta-section-offer-showcase`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#offer-showcase
 4. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
    - Live: https://avaraui.com/view/cta-section/mobile-app
    - Best for: driving downloads of a mobile app
    - Avoid if: you do not have a mobile app
    - Traits: Pixel 8 phone mockup, App Store and Google Play buttons, serif italic headline phrase
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"mobile-app"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#mobile-app-showcase-variant-mobile-app
+   - Install: `npx shadcn@latest add @avara-ui/cta-section-mobile-app`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#mobile-app-showcase
 5. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
    - Live: https://avaraui.com/view/cta-section/concentric-portal
    - Best for: a memorable closing moment for a launch or event page
    - Avoid if: you want a plain, quick-to-read call to action
    - Traits: scroll-scrubbed expansion, rotating text orbits, monospace orbit text
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"concentric-portal"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#concentric-portal-variant-concentric-portal
+   - Install: `npx shadcn@latest add @avara-ui/cta-section-concentric-portal`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#concentric-portal
 6. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
    - Live: https://avaraui.com/view/cta-section/brand-pillars
    - Best for: agencies and services that want to show what they offer before the ask
    - Avoid if: you want a single headline and button
-   - Traits: interactive pillars, live score recalculation, accent colour, the default variant
-   - Install: `npx shadcn@latest add @avara-ui/cta-section`
-   - Set these props: `{"variant":"brand-pillars"}`
-   - Docs: https://avaraui.com/docs/nextjs/cta-section#brand-pillars-variant-brand-pillars
+   - Traits: interactive pillars, live score recalculation, accent colour, the original default design
+   - Install: `npx shadcn@latest add @avara-ui/cta-section-brand-pillars`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#brand-pillars
 
 ## Props Reference
 
@@ -315,8 +261,7 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"brand-pillars" \| "minimal" \| "split" \| "concentric-portal" \| "orbital-lens"` | `"brand-pillars"` | Visual mode. `"concentric-portal"` renders the scroll-driven expanding circular lens with gyroscopic monospace orbital text and segmented actions; `"brand-pillars"` renders the interactive scorecard ecosystem. |
-| `phrase` | `string` | `"THE CONTENT ARCHITECTURE"` | Monospace uppercase text string repeated around the concentric orbital rings in `concentric-portal` variant. |
+| `phrase` | `string` | `"THE CONTENT ARCHITECTURE"` | Monospace uppercase text string repeated around the concentric orbital rings in the Concentric Portal design. |
 | `autoRotate` | `boolean` | `true` | Controls continuous automatic ambient spinning of the concentric text rings. Set to `false` to keep them static. |
 | `scrollProgress` | `number` | `undefined` | Optional manual scroll progress (`0` to `1`). When provided, locks the concentric portal expansion to a specific progression without requiring scroll track. |
 | `color` | `string` | `"#f95716"` | Primary accent color. Accepts hex colors (e.g. `"#f95716"`), CSS variables (`"var(--primary)"`), or preset names (`"orange"`, `"primary"`, `"indigo"`, `"rose"`, `"emerald"`). |
@@ -343,7 +288,7 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
 
 ## Which CTA do I install?
 
-Install `cta-section` with `variant="subscribe-folder"` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section` for `offer-showcase` (a promotion), `mobile-app` (an app download), `concentric-portal` (a scroll-led close) or `brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
+Install `cta-section-subscribe-folder` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section-offer-showcase` (a promotion), `cta-section-mobile-app` (an app download), `cta-section-concentric-portal` (a scroll-led close) or `cta-section-brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
 
 ## How do I send the email to my backend?
 

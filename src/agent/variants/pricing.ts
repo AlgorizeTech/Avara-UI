@@ -1,8 +1,8 @@
 import type { PageVariants } from "./types";
 
 /**
- * Pricing: 15 looks across fourteen registry items (`pricing-cards` has three
- * card skins chosen with `variant`; every other look is its own item). Every look has a titled example with a live
+ * Pricing: 15 looks, each its own registry item (the three card skins are
+ * `pricing-cards`, `pricing-elegant-cards` and `pricing-bordered-cards`). Every look has a titled example with a live
  * preview. Claims come from src/app/docs/[framework]/pricing/page.mdx.
  */
 export const pricing: PageVariants = {
@@ -17,7 +17,7 @@ export const pricing: PageVariants = {
     },
   ],
   gotchas: [
-    "Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.",
+    "Each look installs as its own item (`pricing-cards`, `pricing-elegant-cards`, `pricing-bordered-cards`, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.",
     "Each look takes its plans in its own shape (`plans`, `tabs`, a `{ monthly, annually }` pair, modules for the builder). Read the page's Markdown for the data shape of the chosen look.",
   ],
   variants: [
@@ -43,11 +43,10 @@ export const pricing: PageVariants = {
       bestFor: ["refined brands that want a quieter pricing section"],
       avoidIf: ["you want a bold, high-contrast pricing section"],
       traits: ["light type", "top-border accent", "static numbers (no price counting)"],
-      item: "pricing-cards",
+      item: "pricing-elegant-cards",
       demo: "pricing",
       example: "Elegant cards",
       props: { layout: "cards", variant: "elegant", counting: false },
-      setProps: { variant: "elegant" },
     },
     {
       id: "bordered-cards",
@@ -57,11 +56,10 @@ export const pricing: PageVariants = {
       bestFor: ["bold, playful or developer-leaning brands"],
       avoidIf: ["your brand is soft, formal or luxury"],
       traits: ["square corners", "thick borders", "offset shadows"],
-      item: "pricing-cards",
+      item: "pricing-bordered-cards",
       demo: "pricing",
       example: "Bordered cards",
       props: { layout: "cards", variant: "bordered", counting: true },
-      setProps: { variant: "bordered" },
     },
 
     {

@@ -3,7 +3,7 @@
   "name": "footer-veloce",
   "title": "Footer Veloce",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Veloce footer. Skip the question if the user already named one. A light product footer: brand mark and email on the left, link columns and socials on the right, one soft bar with legal links and back to top. Use it to close a SaaS or agency site.",
+  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Veloce footer. Skip the question if the user already named one. A light product footer: brand mark and email on the left, link columns and socials on the right, one soft bar with legal links and back to top. Use it to close a SaaS or agency site.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",
