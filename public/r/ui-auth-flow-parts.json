@@ -16,7 +16,7 @@
       "target": "components/custom/ui/auth-flow-parts.tsx"
     }
   ],
-  "docs": "Named exports: AuthStage, AuthCard, StepBadge, CodeField, useCountdown, SuccessMark, Divider, ResendRow and the stagger, WELL and linkClass helpers. Not used on its own: `login-flow` and `register-flow` import it. Keyframes ship inline and honour prefers-reduced-motion.",
+  "docs": "Named exports: AuthStage, AuthCard, StepBadge, CodeField, useCountdown, SuccessMark, Divider, ResendRow and the stagger, WELL and linkClass helpers. Not used on its own: `login-form-passwordless` and `register-form-stepped` import it. Keyframes ship inline and honour prefers-reduced-motion.",
   "categories": [
     "authentication",
     "utilities"

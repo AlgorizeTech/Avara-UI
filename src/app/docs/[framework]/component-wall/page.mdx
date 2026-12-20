@@ -80,9 +80,9 @@ export const wallGroups = `    <TechStackGroup>
 
 {/* The preview renders the default <a>, so both frameworks get the same snippet. Pass linkComponent={Link} from next/link yourself for client-side routing in Next.js. */}
 
-export const wallUsage = ({ next, layout, comment, stackVariant, singleBackground, persistentBackground, showMobileWall, interval = true, draggable, focus = true }) => `"use client";
+export const wallUsage = ({ name, comment, stackVariant, interval = true, draggable, focus = true }) => `"use client";
 
-import { ComponentWall, type ComponentWallItem } from "@/components/custom/blocks/ComponentWallBlock";
+import { ComponentWall${name}, type ComponentWallItem } from "@/components/custom/blocks/ComponentWall${name}Block";
 import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
 import { GitHubIcon, MotionIcon, GsapIcon } from "@/components/custom/blocks/Icons";
 
@@ -97,8 +97,7 @@ ${wallGroups}  </TechStack>
 export default function Hero() {
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border">
-    <ComponentWall
-      layout="${layout}"${singleBackground ? "\n      singleBackground" : ""}${persistentBackground ? "\n      persistentBackground" : ""}${showMobileWall !== undefined ? `\n      showMobileWall={${showMobileWall}}` : ""}
+    <ComponentWall${name}
       badge={{ label: "Next-gen React components", href: "#" }}
       heading="Build interactive {word}."
       headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
@@ -118,20 +117,19 @@ export default function Hero() {
 `;
 
 export const wallCenter = {
-  layout: "center",
-  stackVariant: ' variant="compact"',
+  name: "",
+  stackVariant: ' variant="marks" interval={3600}',
   interval: true,
   draggable: false,
   focus: true,
   comment: `// Four to eight related tools per group; an odd group sits three over four. Add
 // more <TechStackGroup>s and they take turns. Any node works as the icon — an <img> too.
-// The centred column is narrow, so the compact variant (marks only) fits it.`,
+// The centred column is narrow, so the marks variant (logos only) fits it.`,
 };
 
 export const wallPersistent = {
-  layout: "center",
-  persistentBackground: true,
-  stackVariant: ' variant="compact"',
+  name: "PersistentBackground",
+  stackVariant: ' variant="marks" interval={3600}',
   interval: false,
   draggable: true,
   focus: true,
@@ -140,22 +138,18 @@ export const wallPersistent = {
 };
 
 export const wallNoMobile = {
-  layout: "center",
-  showMobileWall: false,
-  stackVariant: ' variant="compact"',
+  name: "CleanMobile",
+  stackVariant: ' variant="marks" interval={3600}',
   interval: true,
   draggable: true,
   focus: true,
   comment: `// Hides the background image animation on mobile and small screens (<lg),
-// keeping the hero clean and focused while retaining full animation on desktop.
-// You can use showMobileWall={false} across ALL variants (center, split, persistentBackground).`,
+// keeping the hero clean and focused while retaining full animation on desktop.`,
 };
 
 export const wallSingleBackground = {
-  layout: "center",
-  singleBackground: true,
-  showMobileWall: false,
-  stackVariant: ' variant="compact"',
+  name: "SingleBackground",
+  stackVariant: ' variant="marks" interval={3600}',
   interval: true,
   draggable: true,
   focus: true,
@@ -164,38 +158,38 @@ export const wallSingleBackground = {
 };
 
 export const wallSplit = {
-  layout: "split",
-  stackVariant: ' variant="labelled"',
+  name: "Split",
+  stackVariant: ' variant="marks" interval={3600}',
   interval: true,
   draggable: false,
   focus: true,
-  comment: `// Beside the wall there is room for names from xl up, so the labelled
-// (default) TechStack variant fits here.`,
+  comment: `// The marks variant shows only the logos and takes turns between groups
+// every few seconds.`,
 };
 
 export const usage = {
-  nextjs: wallUsage({ ...wallCenter, next: true }),
-  reactjs: wallUsage({ ...wallCenter, next: false }),
+  nextjs: wallUsage({ ...wallCenter }),
+  reactjs: wallUsage({ ...wallCenter }),
 };
 
 export const usagePersistent = {
-  nextjs: wallUsage({ ...wallPersistent, next: true }),
-  reactjs: wallUsage({ ...wallPersistent, next: false }),
+  nextjs: wallUsage({ ...wallPersistent }),
+  reactjs: wallUsage({ ...wallPersistent }),
 };
 
 export const usageNoMobile = {
-  nextjs: wallUsage({ ...wallNoMobile, next: true }),
-  reactjs: wallUsage({ ...wallNoMobile, next: false }),
+  nextjs: wallUsage({ ...wallNoMobile }),
+  reactjs: wallUsage({ ...wallNoMobile }),
 };
 
 export const usageSingleBackground = {
-  nextjs: wallUsage({ ...wallSingleBackground, next: true }),
-  reactjs: wallUsage({ ...wallSingleBackground, next: false }),
+  nextjs: wallUsage({ ...wallSingleBackground }),
+  reactjs: wallUsage({ ...wallSingleBackground }),
 };
 
 export const usageSplit = {
-  nextjs: wallUsage({ ...wallSplit, next: true }),
-  reactjs: wallUsage({ ...wallSplit, next: false }),
+  nextjs: wallUsage({ ...wallSplit }),
+  reactjs: wallUsage({ ...wallSplit }),
 };
 
 <ExampleShowcase headingLevel={2}
@@ -212,11 +206,6 @@ export const usageSplit = {
       subheading: "The copy in the middle, a wall on each side. Wait a few seconds: each camera glides to a new card in turn, and the install line changes to name it.",
       propNotes: [
         {
-          prop: "layout",
-          value: '"center"',
-          effect: "centres the copy between two walls. The default, `\"split\"`, puts it beside one wall — see More Examples.",
-        },
-        {
           prop: "install",
           effect:
             `is the command in the box. Write \`{item}\` where the card's name goes — \`"npx shadcn@latest add ${REGISTRY_NAMESPACE}/{item}"\` — and it fills in with the card a camera has just landed on.`,
@@ -226,85 +215,101 @@ export const usageSplit = {
           effect: "is revealed word by word. Write `{word}` where `headingWords` take turns, and name one word in `accent` to colour it.",
         },
       ],
-      props: { layout: "center", interval: true, intervalTime: 5500, draggable: false, highlightFocus: true },
+      props: { interval: true, intervalTime: 5500, draggable: false, highlightFocus: true },
       usage,
       code: extractCode("src/components/custom/blocks/ComponentWallBlock.tsx"),
     },
   ]}
 />
 
-<ExampleShowcase
-  name="component-wall"
+<ExampleShowcase headingLevel={2}
+  name="component-wall-persistent-background"
   columns={1}
   minHeight={550}
-  installation={<Installation name="component-wall" usage="below" />}
+  installation={<Installation name="component-wall-persistent-background" usage="below" />}
   examples={[
     {
       title: "Centred with persistent background",
       subheading: "The same centred layout, with the walls kept behind the copy on small screens instead of dropping below the buttons.",
       propNotes: [
         {
-          prop: "persistentBackground",
-          value: "true",
-          effect: "keeps the walls behind the content on small screens.",
-        },
-        {
-          prop: "mobileZoom",
-          value: "0.30",
-          effect: "scales the background cards down on phones so they stay unobtrusive.",
-        },
-        {
           prop: "interval",
           value: "false",
           effect: "holds both cameras still; the walls can still be dragged.",
         },
       ],
-      props: { layout: "center", persistentBackground: true, interval: false, draggable: true, highlightFocus: true },
+      props: { interval: false, draggable: true, highlightFocus: true },
       usage: usagePersistent,
+      code: extractCode("src/components/custom/blocks/ComponentWallPersistentBackgroundBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="component-wall-clean-mobile"
+  columns={1}
+  minHeight={550}
+  installation={<Installation name="component-wall-clean-mobile" usage="below" />}
+  examples={[
     {
       title: "Clean mobile view (no background animation)",
       subheading: "The centred hero with the walls hidden below `lg`, so phones stay clean while desktop keeps both walls moving.",
       propNotes: [
         {
-          prop: "showMobileWall",
-          value: "false",
-          effect: "hides the walls on small screens, in every layout. `mobileBackground={false}` does the same.",
+          prop: "draggable",
+          value: "true",
+          effect: "lets visitors drag both walls on desktop.",
         },
       ],
-      props: { layout: "center", showMobileWall: false, interval: true, intervalTime: 5500, draggable: true, highlightFocus: true },
+      props: { interval: true, intervalTime: 5500, draggable: true, highlightFocus: true },
       usage: usageNoMobile,
+      code: extractCode("src/components/custom/blocks/ComponentWallCleanMobileBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="component-wall-single-background"
+  columns={1}
+  minHeight={550}
+  installation={<Installation name="component-wall-single-background" usage="below" />}
+  examples={[
     {
       title: "Clean mobile view with single full-width background wall",
       subheading: "One full-width wall behind the centred copy, instead of a wall on each side.",
       propNotes: [
         {
-          prop: "singleBackground",
+          prop: "draggable",
           value: "true",
-          effect: "draws one wall across the whole hero and gives it every card. `singleWall` is an alias.",
+          effect: "lets visitors drag the wall on desktop.",
         },
       ],
-      props: { layout: "center", singleBackground: true, showMobileWall: false, interval: true, intervalTime: 5500, draggable: true, highlightFocus: true },
+      props: { interval: true, intervalTime: 5500, draggable: true, highlightFocus: true },
       usage: usageSingleBackground,
+      code: extractCode("src/components/custom/blocks/ComponentWallSingleBackgroundBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="component-wall-split"
+  columns={1}
+  minHeight={520}
+  installation={<Installation name="component-wall-split" usage="below" />}
+  examples={[
     {
       title: "Copy beside the wall",
       subheading: "The copy on the left, one wall filling the right. With one camera, the install line follows it card by card.",
       propNotes: [
         {
-          prop: "layout",
-          value: '"split"',
-          effect: "is the default. Below `lg` the wall becomes a band under the copy.",
-        },
-        {
           prop: "stack",
           effect: "sits over the lower edge of the wall on desktop and under the band on smaller screens.",
         },
       ],
-      props: { layout: "split", interval: true, intervalTime: 5500, draggable: false, highlightFocus: true },
+      props: { interval: true, intervalTime: 5500, draggable: false, highlightFocus: true },
       usage: usageSplit,
       minHeight: 520,
+      code: extractCode("src/components/custom/blocks/ComponentWallSplitBlock.tsx"),
     },
   ]}
 />
@@ -312,7 +317,7 @@ export const usageSplit = {
 
 ## About Shadcn Component Wall
 
-**What it is.** A hero for a component library: the headline, install command, actions and a line of trust sit between two walls of screenshots that never end. Each wall has a camera that glides from card to card, and the install line always names the card the camera has just landed on. `layout` chooses `center` (copy between two walls) or `split` (copy beside one wall), plus `center-background`.
+**What it is.** A hero for a component library: the headline, install command, actions and a line of trust sit between two walls of screenshots that never end. Each wall has a camera that glides from card to card, and the install line always names the card the camera has just landed on. Five designs, each its own install: centred between two walls, centred with the walls behind, centred with phones kept clean, one full-width wall, or the copy beside one wall.
 
 **How it is built.** Composed from <DocLink to="image-wall">Image Wall</DocLink>, <DocLink to="animated-typography">Animated Typography</DocLink>, <DocLink to="copy-button">Copy Button</DocLink>, <DocLink to="avatar-stack">Avatar Stack</DocLink>, <DocLink to="star-rating">Star Rating</DocLink> and <DocLink to="tech-stack">Tech Stack</DocLink> (passed as `stack`), and no animation library. Colours read theme tokens, and the headline uses `font-serif` and the command `font-mono`. Under `prefers-reduced-motion` everything is simply there and words cut instead of moving.
 
@@ -334,7 +339,7 @@ export const usageSplit = {
 
 **Agent notes**
 
-- Import `{ ComponentWall }` from `@/components/custom/blocks/ComponentWallBlock`. It is one registry item; ask the user which `layout` they want first.
+- Each design is its own registry item with its own block: `component-wall` (`ComponentWall`), `component-wall-persistent-background`, `component-wall-clean-mobile`, `component-wall-single-background` and `component-wall-split`. Ask the user which one they want, then install only that.
 - `items` is required (`ComponentWallItem[]`, each with its slug). `install.command` sets the command, `heading` and `headingWords` set the headline.
 - Pass a Tech Stack as `stack`; group the marks so the strip shows one group at a time. Links render through `linkComponent`, which defaults to `<a>`.
 
@@ -417,7 +422,7 @@ export const usageSplit = {
         <td><code>stack</code></td>
         <td><code>ReactNode</code></td>
         <td>—</td>
-        <td>The tools — a <DocLink to="tech-stack">Tech Stack</DocLink>, over the wall or closing the centred column (use <code>variant="compact"</code> there). Omit to drop the strip.</td>
+        <td>The tools — a <DocLink to="tech-stack">Tech Stack</DocLink>, over the wall or closing the centred column (use <code>variant="marks"</code> there). Omit to drop the strip.</td>
       </tr>
       <tr>
         <td><code>columns</code></td>
@@ -456,40 +461,34 @@ export const usageSplit = {
         <td>Called when the camera settles on a card.</td>
       </tr>
       <tr>
-        <td><code>layout</code></td>
-        <td><code>"split" | "center" | "center-background"</code></td>
-        <td><code>"split"</code></td>
-        <td><code>"split"</code>: copy on the left and wall on the right; <code>"center"</code>: copy centred between two walls; <code>"center-background"</code>: walls in the background across all screens.</td>
-      </tr>
-      <tr>
         <td><code>showMobileWall</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Whether to show the background image animations on mobile and small screens (&lt;lg). When <code>false</code>, the wall animations are completely hidden on small screens across <strong>all variants</strong> (<code>center</code>, <code>split</code>, and <code>center-background</code>), leaving only the clean content copy and tools on phones while retaining full interactive animations on desktop.</td>
+        <td>Whether the walls show below <code>lg</code>. Already <code>false</code> in Clean mobile view and Single background, which do not take it.</td>
       </tr>
       <tr>
         <td><code>mobileBackground</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Alias for <code>showMobileWall</code>. Set to <code>false</code> to disable the background image animation on small screens across all variants.</td>
+        <td>Alias for <code>showMobileWall</code>.</td>
       </tr>
       <tr>
         <td><code>persistentBackground</code></td>
         <td><code>boolean</code></td>
         <td><code>false</code></td>
-        <td>When true (or with <code>layout="center-background"</code>), the animated screenshot walls remain in the background layer behind the copy on small screens instead of dropping below the action buttons as a separate band.</td>
+        <td>Keeps the walls behind the copy on small screens instead of a band under it. Already on in Persistent background, which does not take it.</td>
       </tr>
       <tr>
         <td><code>singleBackground</code></td>
         <td><code>boolean</code></td>
         <td><code>false</code></td>
-        <td>Centred layout only: when <code>true</code>, renders <strong>one single continuous background wall</strong> across the entire hero instead of splitting into two separate walls on the left and right. Can also be written as <code>singleWall</code>.</td>
+        <td>Draws one wall across the whole hero instead of one on each side. Already on in Single background, which does not take it; <code>singleWall</code> is an alias.</td>
       </tr>
       <tr>
         <td><code>compactWall</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Centred layout only: whether that band shows below <code>lg</code>. Deprecated in favor of <code>showMobileWall</code> which works across all layouts.</td>
+        <td>Deprecated; use <code>showMobileWall</code>.</td>
       </tr>
       <tr>
         <td><code>linkComponent</code></td>
@@ -509,7 +508,7 @@ export const usageSplit = {
 
 ## Which layout should I use?
 
-`center` puts the copy between two walls, `split` puts it beside one wall on the right, and `center-background` places the walls behind the copy. Below `lg` the walls become bands around the copy.
+Centred puts the copy between two walls, Split puts it beside one wall on the right, and Persistent background keeps the walls behind the copy. Single background and Clean mobile view hide the walls below `lg`.
 
 ## How does the install line change?
 

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "footer-modern-stack",
+  "title": "Footer Modern Stack",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Modern stack footer. Skip the question if the user already named one. A studio footer of multi-coloured cards inspired by a scroll stack, with spring hover physics. Each card takes its own bgColor and textColor. Use it to close a playful brand or creative studio site.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-footer-snapshot-kit.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/FooterModernStackBlock.tsx",
+      "content": "\"use client\";\n\nimport { SnapshotFooterRoot, type FooterSnapshotProps } from \"@/components/custom/ui/footer-snapshot-kit\";\n\nexport type { SnapshotFooterContent, SnapshotCardData } from \"@/components/custom/ui/footer-snapshot-kit\";\n\nexport type FooterModernStackProps = FooterSnapshotProps;\n\n/** Studio footer with multi-coloured cards and spring hover physics, in the style of a scroll stack. */\nexport function FooterModernStack(props: FooterModernStackProps) {\n  return <SnapshotFooterRoot {...props} isModernStack />;\n}\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/FooterModernStackBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: FooterModernStack and its FooterModernStackProps type, plus SnapshotFooterContent and SnapshotCardData. Accepts `color`, `brandName`, `logo`, `copyrightText`, `sections` (FooterLinkSection[]), `socialLinks`, `snapshot` (headingLines, description, taglineLines, cards, address, hours, stickerText, legalLinks) and `className`. Adapts across mobile, tablet and desktop.",
+  "categories": [
+    "marketing",
+    "navigation",
+    "layout"
+  ],
+  "type": "registry:component"
+}

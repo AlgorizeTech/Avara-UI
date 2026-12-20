@@ -2,31 +2,27 @@
 
 import { CounterImpactCards } from "@/components/custom/blocks/CounterImpactCardsBlock";
 
-// Photos from Pexels (free to use). Any <img> or <svg> works as `media`.
-const photo = (id: number, alt: string) => (
-  <img
-    src={`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=500`}
-    alt={alt}
-    loading="lazy"
-    className="size-full object-cover object-top"
-  />
+// Cut-outs (transparent background) of free Pexels photos, so they sit on the card in light and dark.
+// Any <img> or <svg> with a transparent background works as `media`.
+const photo = (file: string, alt: string) => (
+  <img src={`/assets/previews/impact/${file}.webp`} alt={alt} loading="lazy" />
 );
 
 const stats = [
   {
     value: 200, suffix: "k", label: "Classes/month",
     note: "We conducted more than 200k classes every month",
-    media: photo(4145146, "A child learning on a tablet"),
+    media: photo("learning-tablet", "A child learning on a tablet"),
   },
   {
     value: 30, suffix: "+", label: "Countries",
     note: "We operate globally in 30+ countries",
-    media: photo(11286160, "A girl holding a globe above her head"),
+    media: photo("globe-girl", "A girl holding a globe above her head"),
   },
   {
     value: 80, suffix: "k+", label: "Students",
     note: "We teach more than 80k+ classes every year",
-    media: photo(9428572, "A boy in a superhero mask and cape"),
+    media: photo("hero-boy", "A boy in a superhero mask and cape"),
   },
 ];
 

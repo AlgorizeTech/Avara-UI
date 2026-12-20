@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waitlist-queue",
+  "title": "Waitlist Queue",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 5 waitlist variants: https://avaraui.com/view/waitlist. This is the Queue. Skip the question if the user already named one. A pre-launch sign-up as a pill on a soft ground, with the faces already in line under it and a bar of early spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/waitlist.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/WaitlistQueueBlock.tsx",
+      "content": "\"use client\";\n\nimport {\n  Waitlist,\n  type WaitlistFormProps,\n  type WaitlistProofProps,\n  type WaitlistProps,\n  type WaitlistSpotsProps,\n} from \"./WaitlistBlock\";\n\nexport type { WaitlistFormProps, WaitlistProofProps, WaitlistSpotsProps };\n\nexport type WaitlistQueueProps = Omit<WaitlistProps, \"variant\">;\n\n/** Sign-up as a pill on a soft ground, with the faces already in line and a bar of early spots claimed. */\nexport function WaitlistQueue(props: WaitlistQueueProps) {\n  return <Waitlist {...props} variant=\"queue\" />;\n}\n\nWaitlistQueue.Heading = Waitlist.Heading;\nWaitlistQueue.Intro = Waitlist.Intro;\nWaitlistQueue.Form = Waitlist.Form;\nWaitlistQueue.Proof = Waitlist.Proof;\nWaitlistQueue.Spots = Waitlist.Spots;\n\nexport default WaitlistQueue;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/WaitlistQueueBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: WaitlistQueue (also the default), with parts Heading, Intro, Form, Proof and Spots, plus the WaitlistQueueProps, WaitlistFormProps, WaitlistProofProps and WaitlistSpotsProps types. It is the waitlist item locked to its queue layout, so it takes no `variant`; the waitlist item installs alongside it, with the countdown, input, button, avatar-stack, progress and copy-button items. `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate.",
+  "categories": [
+    "marketing",
+    "forms"
+  ],
+  "type": "registry:component"
+}

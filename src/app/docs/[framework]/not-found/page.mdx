@@ -8,7 +8,18 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn 404 Page
 
-Five animated 404 pages with soft blur-in motion and links back into your site.
+Four animated 404 pages with soft blur-in motion and links back into your site.
+
+export const usageBrokenLink = `import { BrokenLinkNotFoundSection } from "@/components/custom/blocks/NotFoundBrokenLinkBlock";
+
+export default function NotFound() {
+  return (
+    <BrokenLinkNotFoundSection
+      title="That link is no longer connected"
+      description="The page was moved, renamed or removed. Nothing is wrong on your end."
+    />
+  );
+}`;
 
 export const usageHyperspace = `import { HyperspaceNotFoundSection } from "@/components/custom/blocks/NotFoundHyperspaceBlock";
 
@@ -21,17 +32,6 @@ export default function NotFound() {
   );
 }`;
 
-export const usageAnimatedBeam = `import { AnimatedBeamNotFoundSection } from "@/components/custom/blocks/NotFoundAnimatedBeamBlock";
-
-export default function NotFound() {
-  return (
-    <AnimatedBeamNotFoundSection
-      title="This page isn't on the plan"
-      description="The route you followed leads to a wall that was never built. Pick a room we did draw."
-    />
-  );
-}`;
-
 export const usageSearch = `import { SearchNotFoundSection } from "@/components/custom/blocks/NotFoundSearchBlock";
 
 export default function NotFound() {
@@ -39,17 +39,6 @@ export default function NotFound() {
     <SearchNotFoundSection
       title="We couldn't find that page"
       description="It may have moved or never existed. Search the site, or jump to one of these."
-    />
-  );
-}`;
-
-export const usageBrokenLink = `import { BrokenLinkNotFoundSection } from "@/components/custom/blocks/NotFoundBrokenLinkBlock";
-
-export default function NotFound() {
-  return (
-    <BrokenLinkNotFoundSection
-      title="That link is no longer connected"
-      description="The page was moved, renamed or removed. Nothing is wrong on your end."
     />
   );
 }`;
@@ -70,6 +59,26 @@ export default function NotFound() {
   columns={1}
   colorControl={true}
   minHeight={640}
+  installation={<Installation name="not-found-broken-link" usage="below" />}
+  examples={[
+    {
+      title: "Broken link: a plug that never quite connects",
+      props: {
+        variant: "broken-link",
+        title: "That link is no longer connected",
+        description: "The page was moved, renamed or removed. Nothing is wrong on your end.",
+      },
+      usage: usageBrokenLink,
+      code: extractCode("src/components/custom/blocks/NotFoundBrokenLinkBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  name="not-found"
+  columns={1}
+  colorControl={true}
+  minHeight={640}
   installation={<Installation name="not-found-hyperspace" usage="below" />}
   examples={[
     {
@@ -81,26 +90,6 @@ export default function NotFound() {
       },
       usage: usageHyperspace,
       code: extractCode("src/components/custom/blocks/NotFoundHyperspaceBlock.tsx"),
-    },
-  ]}
-/>
-
-<ExampleShowcase
-  name="not-found"
-  columns={1}
-  colorControl={true}
-  minHeight={640}
-  installation={<Installation name="not-found-animated-beam" usage="below" />}
-  examples={[
-    {
-      title: "Blueprint: a floor plan that sketches itself",
-      props: {
-        variant: "blueprint",
-        title: "This page isn't on the plan",
-        description: "The route you followed leads to a wall that was never built. Pick a room we did draw.",
-      },
-      usage: usageAnimatedBeam,
-      code: extractCode("src/components/custom/blocks/NotFoundAnimatedBeamBlock.tsx"),
     },
   ]}
 />
@@ -130,26 +119,6 @@ export default function NotFound() {
   columns={1}
   colorControl={true}
   minHeight={640}
-  installation={<Installation name="not-found-broken-link" usage="below" />}
-  examples={[
-    {
-      title: "Broken link: a plug that never quite connects",
-      props: {
-        variant: "broken-link",
-        title: "That link is no longer connected",
-        description: "The page was moved, renamed or removed. Nothing is wrong on your end.",
-      },
-      usage: usageBrokenLink,
-      code: extractCode("src/components/custom/blocks/NotFoundBrokenLinkBlock.tsx"),
-    },
-  ]}
-/>
-
-<ExampleShowcase
-  name="not-found"
-  columns={1}
-  colorControl={true}
-  minHeight={640}
   installation={<Installation name="not-found-map" usage="below" />}
   examples={[
     {
@@ -167,11 +136,11 @@ export default function NotFound() {
 
 ## About Shadcn 404 Page
 
-**What it is.** A full-page "page not found" screen in five designs, each its own item: `HyperspaceNotFoundSection`, `AnimatedBeamNotFoundSection` (the blueprint), `SearchNotFoundSection`, `BrokenLinkNotFoundSection` and `MapNotFoundSection`.
+**What it is.** A full-page "page not found" screen in four designs, each its own item: `BrokenLinkNotFoundSection`, `HyperspaceNotFoundSection`, `SearchNotFoundSection` and `MapNotFoundSection`.
 
 **How it is built.** Plain React and CSS keyframes with theme tokens, and animated icons from `ui-animated-icons`. Everything blurs in top to bottom, loops pause while the page is off screen, and `prefers-reduced-motion` shows the end state. The accent follows `color` or your theme's primary.
 
-**When to use it.** As the missing-route page of a site. Pick Search for large sites, Map for shops and travel, Blueprint for builders and design tools, Hyperspace or Broken link for developer products.
+**When to use it.** As the missing-route page of a site. Pick Search for large sites, Map for shops and travel, Hyperspace or Broken link for developer products.
 
 ## For AI agents
 
@@ -189,7 +158,7 @@ export default function NotFound() {
 
 **Agent notes**
 
-- Five items: ask the user which design they want, then install only that one. `not-found-hyperspace`, `not-found-animated-beam` (blueprint), `not-found-search`, `not-found-broken-link` and `not-found-map` export `HyperspaceNotFoundSection`, `AnimatedBeamNotFoundSection`, `SearchNotFoundSection`, `BrokenLinkNotFoundSection` and `MapNotFoundSection`.
+- Four items: ask the user which design they want, then install only that one. `not-found-broken-link`, `not-found-hyperspace`, `not-found-search` and `not-found-map` export `BrokenLinkNotFoundSection`, `HyperspaceNotFoundSection`, `SearchNotFoundSection` and `MapNotFoundSection`.
 - `primaryAction` and `secondaryAction` take `NotFoundAction`, and `shortcuts` takes `ShortcutItem[]`. Search takes `suggestions` (`NotFoundSuggestion[]`) instead, and Broken link takes `path`.
 - Pass `linkComponent` (for example `Link` from `next/link`) so links use the router, and `className="min-h-screen"` to fill the page.
 
@@ -197,7 +166,7 @@ export default function NotFound() {
 
 ## Props Reference
 
-All five share the first group. The second group is read by Hyperspace, Blueprint, Broken link and Map only.
+All four share the first group. The second group is read by Hyperspace, Broken link and Map only.
 
 <div className="overflow-x-auto">
   <table>
@@ -235,7 +204,7 @@ All five share the first group. The second group is read by Hyperspace, Blueprin
   </table>
 </div>
 
-### BrokenLinkNotFoundSection and AnimatedBeamNotFoundSection
+### BrokenLinkNotFoundSection
 
 <div className="overflow-x-auto">
   <table>
@@ -244,7 +213,6 @@ All five share the first group. The second group is read by Hyperspace, Blueprin
     </thead>
     <tbody>
       <tr><td><code>path</code></td><td><code>string</code></td><td><code>"/docs/old-page"</code></td><td>Broken link: the failed address, shown struck through.</td></tr>
-      <tr><td><code>sheet</code></td><td><code>string</code></td><td><code>"Sheet 404 · Route not found"</code></td><td>Blueprint: label in the drawing's title block.</td></tr>
     </tbody>
   </table>
 </div>
@@ -256,7 +224,7 @@ All five share the first group. The second group is read by Hyperspace, Blueprin
 
 ## Which 404 design should I pick?
 
-Search for big sites where visitors know what they wanted, Map for shops, travel and delivery, Blueprint for builders and design tools, Hyperspace and Broken link for developer products.
+Search for big sites where visitors know what they wanted, Map for shops, travel and delivery, Hyperspace and Broken link for developer products.
 
 ## How do I use it as not-found.tsx?
 

@@ -91,7 +91,7 @@ export function FooterAvara({
         ref={ref}
         data-reveal-root
         className={cn(
-          "mx-auto w-full max-w-7xl rounded-[1.75rem] bg-background p-6 text-foreground sm:p-10",
+          "mx-auto w-full max-w-7xl rounded-[1.75rem] bg-card p-6 text-foreground sm:p-10",
           FOOTER_TRAY,
         )}
       >
@@ -111,7 +111,7 @@ export function FooterAvara({
           </div>
         </div>
 
-        <div data-reveal className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-full bg-card py-2 pl-6 pr-3">
+        <div data-reveal className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-full bg-[#F7F7F6] dark:bg-background/50 py-2 pl-6 pr-3">
           <span className="text-sm font-semibold uppercase tracking-[0.04em]">{wordmark}</span>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-2">
             {navLinks.map((link) => (

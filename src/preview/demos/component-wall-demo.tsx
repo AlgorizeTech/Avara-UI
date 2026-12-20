@@ -1,29 +1,14 @@
 "use client";
 
 import { REGISTRY_NAMESPACE } from "@/lib/registry";
+import type { ElementType } from "react";
 import { ComponentWall } from "@/components/custom/blocks/ComponentWallBlock";
 import { GitHubIcon } from "@/components/custom/blocks/Icons";
 import { WALL_AVATARS, WALL_ITEMS, WallStack } from "@/constants/component-wall";
 
-export default function ComponentWallDemo({
-  interval,
-  intervalTime = 5500,
-  order,
-  layout = "center",
-  persistentBackground = false,
-  showMobileWall = true,
-  mobileBackground,
-  mobileZoom,
-  gap,
-  stagger,
-  draggable,
-  drift,
-  cardDim,
-  highlightFocus,
-  cardShadow,
-  singleBackground,
-  singleWall,
-}: {
+export type ComponentWallHeroProps = {
+  /** The wall item to render; each design installs its own. */
+  Wall?: ElementType;
   /** Milliseconds the camera rests on a card, or boolean (`true` = auto-slide, `false` = still). */
   interval?: number | boolean;
   /** Custom interval duration in milliseconds when `interval={true}`. Defaults to 5500. */
@@ -58,11 +43,33 @@ export default function ComponentWallDemo({
   highlightFocus?: boolean;
   /** Whether cards render with elevated drop shadows. */
   cardShadow?: boolean;
-}) {
+};
+
+/** The hero every component-wall design previews, so only the item under test changes. */
+export function ComponentWallHero({
+  Wall = ComponentWall,
+  interval,
+  intervalTime = 5500,
+  order,
+  layout = "center",
+  persistentBackground = false,
+  showMobileWall = true,
+  mobileBackground,
+  mobileZoom,
+  gap,
+  stagger,
+  draggable,
+  drift,
+  cardDim,
+  highlightFocus,
+  cardShadow,
+  singleBackground,
+  singleWall,
+}: ComponentWallHeroProps) {
   const resolvedInterval = interval ?? 5500;
   return (
     <div className="w-full overflow-hidden rounded-2xl border border-border">
-      <ComponentWall
+      <Wall
         badge={{ label: "Next-gen React components", href: "#" }}
         heading="Build interactive {word}."
         headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
@@ -93,4 +100,8 @@ export default function ComponentWallDemo({
       />
     </div>
   );
+}
+
+export default function ComponentWallDemo(props: ComponentWallHeroProps) {
+  return <ComponentWallHero {...props} />;
 }

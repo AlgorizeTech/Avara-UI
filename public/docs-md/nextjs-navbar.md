@@ -13,49 +13,35 @@ Four navbars: an online-store header, a floating pill, a SaaS mega menu and a pl
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/navbar-simple.json
+npx shadcn@latest add https://avaraui.com/r/navbar-simple-glass.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/navbar-simple
-```
-
-### Navbar Simple: logo, links and dropdowns
-
-The everyday header: dropdowns are Popovers, and a slot at the right takes extras such as a theme switch.
-
-- Set `layout="left" | "center"` to place the links after the logo or in the middle.
-
-```tsx
-import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
-
-export default function SiteHeader() {
-  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="left" variant="default" />;
-}
+npx shadcn@latest add @avara-ui/navbar-simple-glass
 ```
 
 ### Centered and glass
 
-- Set `variant="glass"` for a frosted bar that blurs the page scrolling under it.
+- Set `layout="center"` to put the links in the middle, with the logo and actions at the ends.
 
 ```tsx
-import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
+import { NavbarSimpleGlassBlock } from "@/components/custom/blocks/NavbarSimpleGlassBlock";
 
 export default function SiteHeader() {
-  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="center" variant="glass" />;
+  return <NavbarSimpleGlassBlock color="primary" logoText="Lumen" layout="center" />;
 }
 ```
 
 ## About Shadcn Navbar
 
-**What it is.** Four navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns, a `layout` of `left` or `center` and a `glass` surface. All collapse into a slide-in menu on phones.
+**What it is.** Five navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns and a `layout` of `left` or `center`, and `navbar-simple-glass` is the same bar on a frosted surface. All collapse into a slide-in menu on phones.
 
 **How it is built.** Composed from this library's own [Popover](https://avaraui.com/docs/nextjs/popover), [Dialog](https://avaraui.com/docs/nextjs/dialog) and [Drawer](https://avaraui.com/docs/nextjs/drawer), with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The three SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
 
-**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
+**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else, or `navbar-simple-glass` over imagery. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
 
 ## For AI agents
 
@@ -71,8 +57,8 @@ export default function SiteHeader() {
 
 **Agent notes**
 
-- These are four separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega` or `navbar-simple`), then install only that one.
-- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }` or `{ NavbarSimpleBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
+- These are five separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple` or `navbar-simple-glass`), then install only that one.
+- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }` or `{ NavbarSimpleGlassBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
 - The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
 **Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
@@ -83,7 +69,7 @@ All 5 options as live previews: https://avaraui.com/view/navbar
 
 **Gotchas:**
 
-- Each design is its own item; install only the one the user picks. For `navbar-simple`, set `layout` and `variant` from the index.
+- Each design is its own item; install only the one the user picks. Both simple headers take `layout`; set it from the index.
 
 ### The 5 variants
 
@@ -120,8 +106,8 @@ All 5 options as live previews: https://avaraui.com/view/navbar
    - Best for: a header over imagery or a gradient
    - Avoid if: your page background is a flat opaque colour
    - Traits: centered links, frosted glass, backdrop blur
-   - Install: `npx shadcn@latest add @avara-ui/navbar-simple`
-   - Set these props: `{"layout":"center","variant":"glass"}`
+   - Install: `npx shadcn@latest add @avara-ui/navbar-simple-glass`
+   - Set these props: `{"layout":"center"}`
    - Docs: https://avaraui.com/docs/nextjs/navbar#centered-and-glass
 
 ## Props Reference
@@ -160,13 +146,12 @@ All 5 options as live previews: https://avaraui.com/view/navbar
 | `signIn` / `cta` | `{ label, href }` | Sign in / Start free | The actions at the right. Pass `null` to remove one. |
 | `color`, `logoText`, `logo`, `homeHref`, `sticky`, `linkComponent` |  |  | As in the store navbar. |
 
-### Navbar Simple
+### Navbar Simple and Navbar Simple Glass
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `NavItem[]` | Sample menu | Links and Popover dropdowns, in the same shape as Navbar Mega. |
 | `layout` | `"left" \| "center"` | `"left"` | Links after the logo, or in the middle. |
-| `variant` | `"default" \| "glass"` | `"default"` | A solid bar, or a frosted one. |
 | `children` | `ReactNode` |  | A slot at the right, before the buttons. |
 | `signIn`, `cta`, `color`, `logoText`, `logo`, `homeHref`, `sticky`, `linkComponent` |  |  | As in Navbar Mega. |
 
@@ -178,7 +163,7 @@ All 5 options as live previews: https://avaraui.com/view/navbar
 
 ## Which navbar do I install?
 
-A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`. Each installs on its own.
+A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`, or `navbar-simple-glass` for a frosted bar. Each installs on its own.
 
 ## How do I connect my own cart?
 

@@ -99,7 +99,7 @@ export function FooterAnimora({
         ref={ref}
         data-reveal-root
         className={cn(
-          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-background px-6 pt-10 text-foreground sm:px-10 sm:pt-14",
+          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-card px-6 pt-10 text-foreground sm:px-10 sm:pt-14",
           FOOTER_TRAY,
         )}
       >
@@ -111,7 +111,7 @@ export function FooterAnimora({
             <form
               data-reveal
               onSubmit={submit}
-              className="mt-8 flex max-w-sm items-center gap-2 rounded-full bg-card p-1.5 pl-5 transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring/30"
+              className="mt-8 flex max-w-sm items-center gap-2 rounded-full bg-[#F7F7F6] dark:bg-background/50 p-1.5 pl-5 transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring/30"
             >
               <input
                 type="email"
@@ -165,7 +165,7 @@ export function FooterAnimora({
           {marquee}
         </FooterMarquee>
 
-        <div className="-mx-6 mt-4 flex flex-col gap-3 bg-card px-6 py-4 text-xs text-muted-foreground sm:-mx-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div className="-mx-6 mt-4 flex flex-col gap-3 bg-[#F7F7F6] dark:bg-background/50 px-6 py-4 text-xs text-muted-foreground sm:-mx-10 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <p>{copyright}</p>
           <div className="flex items-center gap-6">
             {legal.map((item) => (

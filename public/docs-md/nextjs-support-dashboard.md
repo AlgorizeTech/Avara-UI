@@ -420,7 +420,7 @@ function SupportDeskExample() {
 
 **What it is.** Two helpdesk interfaces that share one page. **Support Desk** (`support-desk`) is the modern one: a queue sorted by urgency with SLA timers, a conversation with reply and internal-note modes, an AI summary and suggested reply, macros, and a customer panel with plan, revenue and other tickets. **Support Dashboard** (`support-dashboard`) is the classic ticket workspace. It is a complete helpdesk interface. The `chat` layout is a three-pane workspace with a sortable inbox, a chat thread and a collapsible details pane. The `table` layout is a ticket list with totals for all, open and high-priority tickets, and a row opens the conversation over it. Status, assignee and priority change from menus, and replies, notes and new tickets work in place. Both read the same `data` object, so swapping `layout` re-presents the same tickets and you can route `/inbox` to the table and `/inbox/[id]` to the chat. Every preview is live: open a ticket, reply or create a new one.
 
-**How it is built.** Support Desk is plain React and CSS on theme tokens, with animated Lucide icons and the Table block's shared parts (pill tabs, search, popover menus, Undo bar). Rows blur in and glide up when one leaves, the selected row follows a sliding pill, and the layout follows its own container width. It has no animation library and honours `prefers-reduced-motion`. Support Dashboard is built the same way: `variant` chooses `default`, `minimal` or `glass`, and `color` sets the accent through the theme's primary colour.
+**How it is built.** Support Desk is plain React and CSS on theme tokens, with animated Lucide icons and the Table block's shared parts (pill tabs, search, popover menus, Undo bar). Rows blur in and glide up when one leaves, the selected row follows a sliding pill, and the layout follows its own container width. It has no animation library and honours `prefers-reduced-motion`. Support Dashboard is built the same way, and `color` sets the accent through the theme's primary colour.
 
 **When to use it.** Use Support Desk as the agent inbox of a SaaS product, where agents work a queue against SLA targets. Use Support Dashboard when your tickets are plain records with a thread, or when you want a glass look over a photo. Use `table` for an overview page and `chat` for resolving one ticket.
 
@@ -438,11 +438,12 @@ function SupportDeskExample() {
 
 **Agent notes**
 
-- Two items live here: `support-desk` (a modern queue, thread and customer panel with SLA timers and AI replies) and `support-dashboard` (the classic workspace with a table view and a glass look). Ask the user which one they want, then install only that item.
+- Two items live here: `support-desk` (a modern queue, thread and customer panel with SLA timers and AI replies) and `support-dashboard` (the classic workspace with a table view) and `support-dashboard-glass` (the same workspace as a frosted card over a photo). Ask the user which one they want, then install only that item.
 - Support Desk: import `SupportDesk` from `@/components/custom/blocks/SupportDeskBlock`. Pass `initialTickets` (`DeskTicket[]`, read once) and `user`; add `agents` and `macros` for the Assign and Macros menus, and `onChange`, `onSend` and `onCreate` to save changes. A ticket's `dueIn` is minutes to its SLA target, negative when overdue.
 - Import the default export `SupportDashboard` from `@/components/custom/blocks/Support-dashboard`. It is one registry item; ask the user which look they want first.
 - Pass `data` (`SupportData`) once and switch `layout` between `"chat"` and `"table"`; both read the same tickets.
-- `variant` takes `"default" | "minimal" | "glass"` and `color` takes `"primary" | "indigo" | "rose" | "emerald" | "zinc"`. `bgImage` sets the photo behind the glass look.
+- `support-dashboard-glass` imports `{ SupportDashboardGlass }` from `@/components/custom/blocks/SupportDashboardGlassBlock`; it takes the same props except `variant`, and `bgImage` sets its photo.
+- `variant` on `support-dashboard` takes `"default" | "minimal" | "glass"` and `color` takes `"primary" | "indigo" | "rose" | "emerald" | "zinc"`. `bgImage` sets the photo behind the glass look.
 
 **Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -452,8 +453,8 @@ All 4 options as live previews: https://avaraui.com/view/support-dashboard
 
 **Gotchas:**
 
-- `support-desk` is its own item with its own data (`DeskTicket[]`); the other three are looks of the one `support-dashboard` item (`SupportData`). Install only the one the user picks.
-- For the three `support-dashboard` looks, set `layout` and `variant` from the index (the default ticket workspace needs neither).
+- `support-desk` is its own item with its own data (`DeskTicket[]`); `support-dashboard-glass` is its own item too; both take `SupportData`. Install only the one the user picks.
+- For `support-dashboard`, set `layout` from the index (the default ticket workspace needs none).
 - `color` is a fixed set of presets (`primary`, `indigo`, `rose`, `emerald`, `zinc`), not a hex value. `bgImage` sets the photo behind the glass look.
 
 ### The 4 variants
@@ -484,9 +485,8 @@ All 4 options as live previews: https://avaraui.com/view/support-dashboard
    - Live: https://avaraui.com/view/support-dashboard/glass
    - Best for: an atmospheric dashboard over a gradient or image background
    - Avoid if: you want flat, opaque panes
-   - Traits: frosted card, backdrop blur, photo backdrop, uses the `support-dashboard` item
-   - Install: `npx shadcn@latest add @avara-ui/support-dashboard`
-   - Set these props: `{"variant":"glass"}`
+   - Traits: frosted card, backdrop blur, photo backdrop, uses the `support-dashboard-glass` item
+   - Install: `npx shadcn@latest add @avara-ui/support-dashboard-glass`
    - Docs: https://avaraui.com/docs/nextjs/support-dashboard#glass
 
 ## Props Reference
@@ -523,7 +523,7 @@ All 4 options as live previews: https://avaraui.com/view/support-dashboard
 
 ## Which support component do I install?
 
-Install `support-desk` for a working agent inbox with SLA timers, internal notes and AI replies. Install `support-dashboard` for the classic three-pane workspace, the table view or the glass look. They take different data, so a project uses one or the other.
+Install `support-desk` for a working agent inbox with SLA timers, internal notes and AI replies. Install `support-dashboard` for the classic three-pane workspace or the table view, or `support-dashboard-glass` for the frosted look over a photo. They take different data, so a project uses one or the other.
 
 ## How do the SLA timers work?
 
@@ -551,7 +551,7 @@ Pass `data` as a `SupportData` object with tickets, their contacts, messages and
 
 ## What are the variants?
 
-`default`, `minimal` and `glass`. The glass look sits over a photo, which you can set with `bgImage`.
+`support-dashboard` takes `default` and `minimal`, and `glass` too. For the glass look, install `support-dashboard-glass`: it has no `variant` prop and sits over a photo you can set with `bgImage`.
 
 ## Can I use it without Next.js?
 

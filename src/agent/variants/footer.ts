@@ -1,17 +1,17 @@
 import type { PageVariants } from "./types";
 
 /**
- * Footer: 9 looks of one registry item (`footer`, FooterBlock), chosen with the
- * `variant` prop. Every look has a titled example with a live preview on the
+ * Footer: 15 designs, each its own registry item (`footer-<design>`, one
+ * Footer<Design>Block file). Every design has a titled example with a live preview on the
  * docs page, which is the test for being listed here.
  *
  * Claims come from src/app/docs/[framework]/footer/page.mdx and
- * FooterBlock.tsx. Do not add a "best for" the component cannot deliver.
+ * the Footer<Design>Block.tsx files. Do not add a "best for" the component cannot deliver.
  */
 export const footer: PageVariants = {
   slug: "footer",
   intro:
-    "The closing section of a page or app. Nine designs of one component, from a plain centred footer to a blueprint grid with liquid-ink type; each is a different layout, not a restyle.",
+    "The closing section of a page or app. Fifteen designs, each its own install, from a plain centred footer to a blueprint grid with liquid-ink type; each is a different layout, not a restyle.",
   whenNot: [
     {
       use: "Newsletter",
@@ -30,10 +30,9 @@ export const footer: PageVariants = {
     },
   ],
   gotchas: [
-    "The component's own default is `simple-centered`, but the docs preview defaults to `snapshot`. Always pass `variant` explicitly; the chosen look's `props` in the index are the values to set.",
-    "All seven are looks of the one `footer` item: install it once, then set `variant`. Do not install it again per look.",
-    "Each look takes its content through its own prop: `sections` for the link columns of most looks, `editorialCta` for `editorial-card`, `architecturalLiquid` for `architectural-liquid`, `wordmarkFooter` for `wordmark-glow`, `snapshot` for `snapshot` and `modern-stack`. A `sections` array does not reach `editorial-card` or `architectural-liquid`.",
-    "Several names are aliases of a look: `tilted-cta` is `editorial-card`, `heron-blueprint` and `blueprint-liquid` are `architectural-liquid`, `snapshot-stack` is `modern-stack`.",
+    "Every design is its own item with its own component: `footer-snapshot` exports `FooterSnapshot`, and so on. There is no `variant` prop and no `footer` item; install only the design the user picks.",
+    "Each design takes its content through its own prop: `sections` for the link columns of simple-centered, quantum-particle-beam, snapshot and modern-stack, `editorialCta` for `editorial-card`, `architecturalLiquid` for `architectural-liquid`, `wordmarkFooter` for `wordmark-glow`, `snapshot` for `snapshot` and `modern-stack`.",
+    "The template footers (`footer-veloce` and so on) take `columns` as `FooterColumn[]`, not `sections`.",
   ],
   variants: [
     // --- Studio and brand: footers with a personality ------------------------
@@ -51,12 +50,11 @@ export const footer: PageVariants = {
         "you need several columns of grouped links (it takes a flat menu list, not columns)",
         "you want a quiet footer that stays out of the way",
       ],
-      traits: ["tabs", "live clock", "tilted card", "newsletter field", "interactive", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
+      traits: ["tabs", "live clock", "tilted card", "newsletter field", "interactive", "its own item `footer-editorial-card`"],
+      item: "footer-editorial-card",
+      demo: "footer-editorial-card",
       example: "Editorial Tilted Card Footer",
-      props: { variant: "editorial-card" },
-      setProps: { variant: "editorial-card" },
+      props: {},
     },
     {
       id: "snapshot",
@@ -72,12 +70,11 @@ export const footer: PageVariants = {
         "you want a plain list of links and nothing else",
         "you want no hover effects",
       ],
-      traits: ["interactive cards", "sticker", "address and hours", "custom logo", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
+      traits: ["interactive cards", "sticker", "address and hours", "custom logo", "its own item `footer-snapshot`"],
+      item: "footer-snapshot",
+      demo: "footer-snapshot",
       example: "Snapshot Footer",
-      props: { variant: "snapshot" },
-      setProps: { variant: "snapshot" },
+      props: {},
     },
     {
       id: "modern-stack",
@@ -93,12 +90,11 @@ export const footer: PageVariants = {
         "your brand is sober or single-colour, unless you set each card's `bgColor` and `textColor`",
         "you want a quiet footer",
       ],
-      traits: ["multi-coloured cards", "spring hover", "interactive", "custom logo", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
+      traits: ["multi-coloured cards", "spring hover", "interactive", "custom logo", "its own item `footer-modern-stack`"],
+      item: "footer-modern-stack",
+      demo: "footer-modern-stack",
       example: "Modern Stack Footer",
-      props: { variant: "modern-stack" },
-      setProps: { variant: "modern-stack" },
+      props: {},
     },
     {
       id: "wordmark-glow",
@@ -114,12 +110,11 @@ export const footer: PageVariants = {
         "you want a compact footer (the wordmark takes a lot of height)",
         "you have no brand name or logo to feature",
       ],
-      traits: ["giant wordmark", "scroll reveal", "pointer glow", "link columns", "contact info", "legal row", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
+      traits: ["giant wordmark", "scroll reveal", "pointer glow", "link columns", "contact info", "legal row", "its own item `footer-wordmark-glow`"],
+      item: "footer-wordmark-glow",
+      demo: "footer-wordmark-glow",
       example: "Wordmark Glow Footer",
-      props: { variant: "wordmark-glow" },
-      setProps: { variant: "wordmark-glow" },
+      props: {},
     },
 
     // --- Technical and animated: footers that make a statement ---------------
@@ -137,12 +132,11 @@ export const footer: PageVariants = {
         "you want a quiet footer that stays out of the way",
         "you need only a row of links and social icons",
       ],
-      traits: ["blueprint grid", "3D cube", "liquid-ink wordmark", "email sign-up", "address", "interactive", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
+      traits: ["blueprint grid", "3D cube", "liquid-ink wordmark", "email sign-up", "address", "interactive", "its own item `footer-architectural-liquid`"],
+      item: "footer-architectural-liquid",
+      demo: "footer-architectural-liquid",
       example: "Architectural Blueprint & Liquid Ink Footer",
-      props: { variant: "architectural-liquid" },
-      setProps: { variant: "architectural-liquid" },
+      props: {},
     },
 
     // --- Clean: footers that stay out of the way -----------------------------
@@ -160,12 +154,31 @@ export const footer: PageVariants = {
         "you want a footer that makes a statement or carries a sign-up form",
         "you need rich contact details in the footer",
       ],
-      traits: ["centred", "navigation pills", "social row", "minimal", "custom logo", "uses the `footer` item"],
-      item: "footer",
-      demo: "footer",
+      traits: ["centred", "navigation pills", "social row", "minimal", "custom logo", "its own item `footer-simple-centered`"],
+      item: "footer-simple-centered",
+      demo: "footer-simple-centered",
       example: "Simple Centered Footer",
-      props: { variant: "simple-centered" },
-      setProps: { variant: "simple-centered" },
+      props: {},
+    },
+    {
+      id: "quantum-particle-beam",
+      group: "Clean and light",
+      label: "Quantum particle beam footer",
+      summary:
+        "A footer card with a beam of light sweeping along its top edge, the brand, a social row and four link columns.",
+      bestFor: [
+        "product and developer sites that want a calm footer with a touch of motion",
+        "a footer with several columns of grouped links",
+      ],
+      avoidIf: [
+        "you want no motion at all (the beam stops under reduced motion, but is still there otherwise)",
+        "you want a footer that carries a sign-up form or a large wordmark",
+      ],
+      traits: ["beam of light", "link columns", "social row", "custom logo", "its own item `footer-quantum-particle-beam`"],
+      item: "footer-quantum-particle-beam",
+      demo: "footer-quantum-particle-beam",
+      example: "Quantum Particle Beam Lines Footer",
+      props: {},
     },
     {
       id: "veloce",

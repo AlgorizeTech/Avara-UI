@@ -3,7 +3,7 @@
 import { Newsletter, type NewsletterVariant } from "@/components/custom/blocks/NewsletterBlock";
 import { cn } from "@/lib/utils";
 
-const FACES = [
+export const FACES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
@@ -27,7 +27,7 @@ const JOINED = [
   { name: "Omar", when: "15 min ago" },
 ];
 
-const ISSUES = [
+export const ISSUES = [
   {
     title: "Defaults do the heavy lifting",
     date: "Issue 42 · This week",

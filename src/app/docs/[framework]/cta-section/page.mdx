@@ -11,14 +11,13 @@ import { extractCode, extractSnippet } from "@/lib/code";
 
 A closing call-to-action section: a newsletter card with a liquid-fill subscribe button and a hanging sponsor tab, plus the scorecard, portal, offer and app layouts.
 
-export const usageSubscribeFolder = `import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+export const usageSubscribeFolder = `import { CtaSectionSubscribeFolder } from "@/components/custom/blocks/CtaSectionSubscribeFolderBlock";
 
 export default function SubscribeFolderExample() {
   return (
-    <CTASection
-      variant="subscribe-folder"
+    <CtaSectionSubscribeFolder
       badge="Inside every issue"
-      heading={"Get The Best Design\nIdeas Every Week"}
+      heading={"Get The Best Design\\nIdeas Every Week"}
       subheading="Short emails on interfaces, motion and shipping. Free for 24,000+ readers."
       ctaText="Subscribe"
       placeholder="Enter your email"
@@ -51,7 +50,7 @@ export const natureImages = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790166049/pexels-photo-7709086-1790166052228.jpg",
 ];
 
-export const usageOfferShowcase = `import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+export const usageOfferShowcase = `import { CtaSectionOfferShowcase } from "@/components/custom/blocks/CtaSectionOfferShowcaseBlock";
 
 // Cloudinary Nature Imagery Collection
 const natureImages = [
@@ -71,8 +70,7 @@ const natureImages = [
 
 export default function OfferShowcaseExample() {
   return (
-    <CTASection
-      variant="offer-showcase"
+    <CtaSectionOfferShowcase
       badge="Limited launch offer"
       heading="Everything you need, one payment"
       subheading="Lifetime access to every current and future release. No subscription, no renewals."
@@ -87,12 +85,11 @@ export default function OfferShowcaseExample() {
   );
 }`;
 
-export const usageConcentricPortal = `import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+export const usageConcentricPortal = `import { CtaSectionConcentricPortal } from "@/components/custom/blocks/CtaSectionConcentricPortalBlock";
 
 export default function ConcentricPortalExample() {
   return (
-    <CTASection
-      variant="concentric-portal"
+    <CtaSectionConcentricPortal
       heading="The next 5 days are yours."
       subheading="Access Portal"
       phrase="THE CONTENT ARCHITECTURE"
@@ -103,12 +100,11 @@ export default function ConcentricPortalExample() {
   );
 }`;
 
-export const usageBrandPillars = `import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+export const usageBrandPillars = `import { CtaSectionBrandPillars } from "@/components/custom/blocks/CtaSectionBrandPillarsBlock";
 
 export default function BrandPillarsExample() {
   return (
-    <CTASection
-      variant="brand-pillars"
+    <CtaSectionBrandPillars
       color="#f95716"
       statement="A strong brand isn't built from a single element. Branding, website, social, and data reinforce each other — together creating a brand that's recognizable, consistent, and effective."
       summaryText='One complete, consistent brand" — 100%'
@@ -118,14 +114,13 @@ export default function BrandPillarsExample() {
   );
 };`;
 
-export const usageMobileApp = `import { CTASection } from "@/components/custom/blocks/CtaSectionBlock";
+export const usageMobileApp = `import { CtaSectionMobileApp } from "@/components/custom/blocks/CtaSectionMobileAppBlock";
 
 export default function MobileAppExample() {
   return (
     <div className="w-full max-w-full flex items-center justify-center transition-colors duration-300 relative rounded-2xl">
       <div className="relative z-10 w-full max-w-full min-w-0 flex justify-center">
-        <CTASection
-          variant="mobile-app"
+        <CtaSectionMobileApp
           badge="Mobile App Available"
           heading={"Aura Clearmind..\\nYour partner in wellness."}
           subheading="Find and book your favorite yoga classes, guided meditation, and daily mindful wellness sessions from anywhere with our all-in-one mobile app, designed to bring balance, clarity, and peace to your life."
@@ -143,15 +138,15 @@ export default function MobileAppExample() {
 
 ## CTA layouts
 
-The `cta-section` item: five designs picked with `variant`.
+Five designs, each its own install.
 
 <ExampleShowcase minHeight={620} headingLevel={2}
-  name="cta-section"
+  name="cta-section-subscribe-folder"
   columns={1}
-  installation={<Installation name="cta-section" usage="below" />}
+  installation={<Installation name="cta-section-subscribe-folder" usage="below" />}
   examples={[
     {
-      title: 'Subscribe Folder — variant="subscribe-folder"',
+      title: "Subscribe Folder",
       subheading: "A newsletter card whose Subscribe button pours liquid when the address is in, with a sponsor tab hanging off the bottom edge like an upside-down folder.",
       propNotes: [
         {
@@ -164,7 +159,6 @@ The `cta-section` item: five designs picked with `variant`.
         },
       ],
       props: {
-        variant: "subscribe-folder",
         badge: "Inside every issue",
         heading: "Get The Best Design\nIdeas Every Week",
         subheading: "Short emails on interfaces, motion and shipping. Free for 24,000+ readers.",
@@ -174,10 +168,18 @@ The `cta-section` item: five designs picked with `variant`.
       },
       ground: "stone",
       usage: usageSubscribeFolder,
-      code: extractCode("src/components/custom/blocks/CtaSectionBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/CtaSectionSubscribeFolderBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={620} headingLevel={2}
+  name="cta-section-offer-showcase"
+  columns={1}
+  installation={<Installation name="cta-section-offer-showcase" usage="below" />}
+  examples={[
     {
-      title: 'Offer Showcase — variant="offer-showcase"',
+      title: "Offer Showcase",
       subheading: "A promotional offer card flanked by moving reels of photos, with the price counting up.",
       propNotes: [
         {
@@ -192,7 +194,6 @@ The `cta-section` item: five designs picked with `variant`.
         },
       ],
       props: {
-        variant: "offer-showcase",
         badge: "Limited launch offer",
         heading: "Everything you need, one payment",
         subheading: "Lifetime access to every current and future release. No subscription, no renewals.",
@@ -205,17 +206,18 @@ The `cta-section` item: five designs picked with `variant`.
         images: natureImages,
       },
       usage: usageOfferShowcase,
+      code: extractCode("src/components/custom/blocks/CtaSectionOfferShowcaseBlock.tsx"),
     },
   ]}
 />
 
-<ExampleShowcase minHeight={480}
-  name="cta-section"
+<ExampleShowcase minHeight={480} headingLevel={2}
+  name="cta-section-concentric-portal"
   columns={1}
-  installation={<Installation name="cta-section" usage="below" />}
+  installation={<Installation name="cta-section-concentric-portal" usage="below" />}
   examples={[
     {
-      title: 'Concentric Portal — variant="concentric-portal"',
+      title: "Concentric Portal",
       subheading: "A circular lens that expands as you scroll, ringed by orbiting monospace text.",
       propNotes: [
         {
@@ -230,7 +232,6 @@ The `cta-section` item: five designs picked with `variant`.
         },
       ],
       props: {
-        variant: "concentric-portal",
         heading: "The next 5 days are yours.",
         subheading: "Access Portal",
         phrase: "THE CONTENT ARCHITECTURE",
@@ -238,9 +239,18 @@ The `cta-section` item: five designs picked with `variant`.
         autoRotate: true,
       },
       usage: usageConcentricPortal,
+      code: extractCode("src/components/custom/blocks/CtaSectionConcentricPortalBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480} headingLevel={2}
+  name="cta-section-brand-pillars"
+  columns={1}
+  installation={<Installation name="cta-section-brand-pillars" usage="below" />}
+  examples={[
     {
-      title: 'Brand Pillars — variant="brand-pillars"',
+      title: "Brand Pillars",
       subheading: "A scorecard synced to the pillar cards: pick a pillar and its scores and meters animate.",
       propNotes: [
         {
@@ -250,7 +260,6 @@ The `cta-section` item: five designs picked with `variant`.
         },
       ],
       props: {
-        variant: "brand-pillars",
         color: "#f95716",
         statement:
           "A strong brand isn't built from a single element. Branding, website, social, and data reinforce each other — together creating a brand that's recognizable, consistent, and effective.",
@@ -260,9 +269,18 @@ The `cta-section` item: five designs picked with `variant`.
       },
       ground: "stone",
       usage: usageBrandPillars,
+      code: extractCode("src/components/custom/blocks/CtaSectionBrandPillarsBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480} headingLevel={2}
+  name="cta-section-mobile-app"
+  columns={1}
+  installation={<Installation name="cta-section-mobile-app" usage="below" />}
+  examples={[
     {
-      title: 'Mobile App Showcase — variant="mobile-app"',
+      title: "Mobile App Showcase",
       subheading: "Scrolling glides an iPhone from the centre to the left while the headline and app store badges appear on the right.",
       propNotes: [
         {
@@ -277,7 +295,6 @@ The `cta-section` item: five designs picked with `variant`.
         },
       ],
       props: {
-        variant: "mobile-app",
         badge: "Mobile App Available",
         heading: "Aura Clearmind..\nYour partner in wellness.",
         subheading:
@@ -291,6 +308,7 @@ The `cta-section` item: five designs picked with `variant`.
         workoutCalories: "300 Kcal",
       },
       usage: usageMobileApp,
+      code: extractCode("src/components/custom/blocks/CtaSectionMobileAppBlock.tsx"),
     },
   ]}
 />
@@ -367,9 +385,9 @@ export default function Signup() {
 
 **Agent notes**
 
-- Two items: `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and `cta-section` (import `{ CTASection }` from `@/components/custom/blocks/CtaSectionBlock`). Ask which one the user wants, then install only that item.
+- `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and five `cta-section-*` designs, each its own item and block: `cta-section-subscribe-folder`, `-offer-showcase`, `-concentric-portal`, `-brand-pillars`, `-mobile-app` (import `{ CtaSection<Design> }` from `@/components/custom/blocks/CtaSection<Design>Block`). Ask which one the user wants, then install only that item.
 - `cta-signup` takes `audiences` (one is enough) with a `preview` each; pass `onSubmit` to post the email, or the form only simulates a request. Keep it in a column no wider than `max-w-6xl`.
-- `cta-section` picks its layout with `variant`; ask the user which one first. `subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
+- `cta-section-subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
 
 </AgentBrief>
 
@@ -410,16 +428,10 @@ export default function Signup() {
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>"brand-pillars" | "minimal" | "split" | "concentric-portal" | "orbital-lens"</code></td>
-        <td><code>"brand-pillars"</code></td>
-        <td>Visual mode. <code>"concentric-portal"</code> renders the scroll-driven expanding circular lens with gyroscopic monospace orbital text and segmented actions; <code>"brand-pillars"</code> renders the interactive scorecard ecosystem.</td>
-      </tr>
-      <tr>
         <td><code>phrase</code></td>
         <td><code>string</code></td>
         <td><code>"THE CONTENT ARCHITECTURE"</code></td>
-        <td>Monospace uppercase text string repeated around the concentric orbital rings in <code>concentric-portal</code> variant.</td>
+        <td>Monospace uppercase text string repeated around the concentric orbital rings in the Concentric Portal design.</td>
       </tr>
       <tr>
         <td><code>autoRotate</code></td>
@@ -515,7 +527,7 @@ export default function Signup() {
 
 ## Which CTA do I install?
 
-Install `cta-section` with `variant="subscribe-folder"` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section` for `offer-showcase` (a promotion), `mobile-app` (an app download), `concentric-portal` (a scroll-led close) or `brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
+Install `cta-section-subscribe-folder` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section-offer-showcase` (a promotion), `cta-section-mobile-app` (an app download), `cta-section-concentric-portal` (a scroll-led close) or `cta-section-brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
 
 ## How do I send the email to my backend?
 

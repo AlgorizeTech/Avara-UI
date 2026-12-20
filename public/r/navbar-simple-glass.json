@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-simple-glass",
+  "title": "Navbar Simple Glass",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-navbar-simple-kit.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/NavbarSimpleGlassBlock.tsx",
+      "content": "\"use client\";\n\nimport {\n  NavbarSimpleEngine,\n  type NavbarSimpleProps,\n} from \"@/components/custom/ui/navbar-simple-kit\";\n\nexport type { NavbarSimpleProps as NavbarSimpleGlassProps } from \"@/components/custom/ui/navbar-simple-kit\";\n\nconst SURFACE = \"bg-background/60 backdrop-blur-xl\";\n\n/** Navbar Simple Glass: a frosted bar that blurs the page scrolling under it. */\nexport function NavbarSimpleGlassBlock(props: NavbarSimpleProps) {\n  return <NavbarSimpleEngine surface={SURFACE} {...props} />;\n}\n\nexport default NavbarSimpleGlassBlock;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/NavbarSimpleGlassBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: NavbarSimpleGlassBlock (also default) and the type NavbarSimpleGlassProps. Props: items (NavItem), layout ('left' | 'center'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Pulls in ui-navbar-simple-kit.",
+  "categories": [
+    "navigation",
+    "marketing"
+  ],
+  "type": "registry:component"
+}

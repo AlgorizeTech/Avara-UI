@@ -85,7 +85,7 @@ export function FooterOffgrid({
         ref={ref}
         data-reveal-root
         className={cn(
-          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-background px-6 pt-10 text-foreground sm:px-10 sm:pt-14",
+          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-card px-6 pt-10 text-foreground sm:px-10 sm:pt-14",
           FOOTER_TRAY,
         )}
       >
@@ -101,7 +101,7 @@ export function FooterOffgrid({
           <form
             data-reveal
             onSubmit={submit}
-            className="flex w-full max-w-md items-center rounded-full bg-card p-1.5 pl-5 transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring/30 md:col-span-5 md:justify-self-end"
+            className="flex w-full max-w-md items-center rounded-full bg-[#F7F7F6] dark:bg-background/50 p-1.5 pl-5 transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring/30 md:col-span-5 md:justify-self-end"
           >
             <input
               type="email"

@@ -42,8 +42,14 @@ export type PreviewSpec = CatalogPreviewSpec | ImagePreviewSpec;
 /** Slugs whose docs page shows a demo registered under a different name. */
 export const PREVIEW_NAME_OVERRIDES: Record<string, string> = {
   "audio-player": "audio-player-arc",
-  "auth-forms": "login-form",
+  "auth-forms": "login-form-ribbon-drift",
   "file-upload": "upload",
+  "counter-section": "counter-scrub-cards",
+  footer: "footer-animora",
+  reviews: "reviews-chamfer",
+  sidebar: "sidebar-categorized",
+  "top-destinations": "destination-bento",
+  waitlist: "waitlist-eclipse",
   "fleet-tracker": "fleet",
   map: "store-locator",
   navigation: "navigation-menu",
@@ -97,22 +103,17 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
   "auth-forms": {
     width: LARGE_WIDTH,
     props: {
-      variant: "ribbon-drift",
       heading: "Welcome back",
       lead: "Sign in to review your candidates, screening answers and interview recordings in one place.",
       image:
         "https://res.cloudinary.com/dygyhxplr/image/upload/v1791725870/upload/update27-2-1791725870473.webp",
-      signupHref: "#",
-      forgotPasswordHref: "#",
     },
   },
   "image-viewer": { width: LARGE_WIDTH, props: { variant: "viewer", defaultImage: 2 } },
   newsletter: { width: LARGE_WIDTH, props: { variant: "portraits", rounded: true } },
-  pricing: { width: LARGE_WIDTH, props: { layout: "plans-pro", variant: "plans-pro", counting: true } },
-  "profile-page": { width: LARGE_WIDTH },
-  reviews: { width: LARGE_WIDTH, props: { variant: "interactive-testimonial-switcher" } },
-  waitlist: { width: LARGE_WIDTH, props: { variant: "launch" } },
-  footer: { width: LARGE_WIDTH, props: { variant: "architectural-liquid", blueprintWordmark: "Avara UI" } },
+  pricing: { props: { layout: "engagement" } },
+  "not-found": { props: { variant: "broken-link" } },
+  error: { props: { variant: "unplugged" } },
   "video-accordion": {
     // The docs demo streams four large clips; the scene shows the posters only, and hovers the second rail.
     component: lazyRetry(() => import("./catalog-scenes/VideoAccordionScene")),
@@ -224,17 +225,20 @@ export const PREVIEW_VARIANTS = {
 
   // The hero slug's demo is the generic one; the card shows the fashion hero, "Daring designs".
   "hero-daring-designs": { component: registered("fashion-hero"), width: LARGE_WIDTH, props: { rounded: true } },
-  "product-details-floating-glass": {
-    component: scene(() => import("./catalog-scenes/OverlayScene")),
-    width: LARGE_WIDTH,
-    props: {
-      demo: "product-details-floating-card",
-      demoProps: {},
-      steps: [],
-      minHeight: 0,
-      // The shipping, exchange and authenticity strip closing the card is left out of the catalog.
-      className: "[&_.border-t.pt-6]:hidden",
-    },
+  "product-details-pro-floating-card": {
+    image: "/assets/previews/product-details-pro-floating-card.webp",
+    imageDark: "/assets/previews/product-details-pro-floating-card-dark.webp",
+    alt: "The pro floating product card: gallery, details and purchase options in one rounded card, at desktop width.",
+  },
+  "profile-page-split": {
+    image: "/assets/previews/profile-page-split.webp",
+    imageDark: "/assets/previews/profile-page-split-dark.webp",
+    alt: "The split profile page: the identity column beside the overview column.",
+  },
+  "hover-peek-chatbot": {
+    image: "/assets/previews/hover-peek-chatbot.webp",
+    imageDark: "/assets/previews/hover-peek-chatbot-dark.webp",
+    alt: "The chatbot hover peek: the popup open under the link with a question sent and the assistant's answer.",
   },
   "navbar-mega-nav": {
     image: "/assets/previews/navbar-mega-nav.webp",
@@ -245,11 +249,6 @@ export const PREVIEW_VARIANTS = {
     image: "/assets/previews/dashboard-logistics.webp",
     imageDark: "/assets/previews/dashboard-logistics-dark.webp",
     alt: "The logistics overview dashboard: sidebar, order stats, package details, speed gauge, order timeline and route map.",
-  },
-  "sidebar-curved": {
-    image: "/assets/previews/sidebar-curved.webp",
-    imageDark: "/assets/previews/sidebar-curved-dark.webp",
-    alt: "The curved wave rail sidebar beside a dashboard, at desktop width.",
   },
   "support-ticket-workspace": {
     image: "/assets/previews/support-ticket-workspace.webp",
@@ -522,10 +521,11 @@ const SLUG_VARIANT: Record<string, PreviewVariantKey> = {
   "modern-scroll-stack": "scroll-stack-pile",
   hero: "hero-daring-designs",
   navbar: "navbar-mega-nav",
-  sidebar: "sidebar-curved",
   dashboard: "dashboard-logistics",
   "support-dashboard": "support-ticket-workspace",
-  "product-details": "product-details-floating-glass",
+  "product-details": "product-details-pro-floating-card",
+  "profile-page": "profile-page-split",
+  "hover-peek": "hover-peek-chatbot",
 };
 
 function buildPreviews(): Record<string, PreviewSpec> {

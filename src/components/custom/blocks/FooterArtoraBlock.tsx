@@ -81,7 +81,7 @@ export function FooterArtora({
         ref={ref}
         data-reveal-root
         className={cn(
-          "mx-auto w-full max-w-7xl rounded-[1.75rem] bg-background p-6 text-foreground sm:p-10",
+          "mx-auto w-full max-w-7xl rounded-[1.75rem] bg-card p-6 text-foreground sm:p-10",
           FOOTER_TRAY,
         )}
       >
@@ -124,7 +124,7 @@ export function FooterArtora({
 
         <div
           data-reveal
-          className="mt-6 grid gap-6 rounded-[1.25rem] bg-card p-5 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:items-center"
+          className="mt-6 grid gap-6 rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50 p-5 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:items-center"
         >
           <a
             href="#"

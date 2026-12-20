@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "component-wall-split",
+  "title": "Component Wall Split",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 5 component wall variants: https://avaraui.com/view/component-wall. This is the Copy beside one wall. Skip the question if the user already named one. Component wall hero, split design: the copy on the left and one wall of screenshots filling the right, a camera gliding card to card with the install line following it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/icons.json",
+    "https://avaraui.com/r/tech-stack.json",
+    "https://avaraui.com/r/ui-component-wall-kit.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/ComponentWallSplitBlock.tsx",
+      "content": "\"use client\";\n\nimport { forwardRef } from \"react\";\nimport {\n  ComponentWallBase,\n  type ComponentWallProps as ComponentWallBaseProps,\n} from \"@/components/custom/ui/component-wall-kit\";\n\nexport type { ComponentWallItem } from \"@/components/custom/ui/component-wall-kit\";\n\nexport type ComponentWallSplitProps = Omit<ComponentWallBaseProps, \"layout\">;\n\n/** Copy on the left, one wall filling the right; a band under the copy on small screens. */\nexport const ComponentWallSplit = forwardRef<HTMLElement, ComponentWallSplitProps>((props, ref) => (\n  <ComponentWallBase {...props} ref={ref} layout=\"split\" />\n));\nComponentWallSplit.displayName = \"ComponentWallSplit\";\n\nexport default ComponentWallSplit;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/ComponentWallSplitBlock.tsx"
+    }
+  ],
+  "docs": "Named export: ComponentWallSplit (plus the ComponentWallSplitProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add @avara-ui/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is the copy on the left and one wall filling the right, fading in under the copy; below lg the wall becomes a band under the copy and the tools follow it. Also takes `showMobileWall`. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  "categories": [
+    "marketing",
+    "layout"
+  ],
+  "type": "registry:component"
+}

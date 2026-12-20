@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "support-dashboard-glass",
+  "title": "Support Dashboard Glass",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 4 support dashboard variants: https://avaraui.com/view/support-dashboard. This is the Glass workspace. Skip the question if the user already named one. The help-desk ticket workspace as a frosted glass card floating over a photo, with the chat or table layout over the same tickets. Use it as the agent-facing side of a support product on an atmospheric background.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/support-dashboard.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/SupportDashboardGlassBlock.tsx",
+      "content": "\"use client\";\n\nimport SupportDashboard, {\n  type SupportDashboardProps,\n} from \"./Support-dashboard\";\n\nexport type {\n  SupportColor,\n  SupportData,\n  SupportLayout,\n  Ticket,\n  TicketContact,\n  TicketMessage,\n  TicketSLA,\n} from \"./Support-dashboard\";\n\nexport type SupportDashboardGlassProps = Omit<SupportDashboardProps, \"variant\">;\n\n/** The ticket workspace as a frosted card floating over a photo (`bgImage`). */\nexport function SupportDashboardGlass(props: SupportDashboardGlassProps) {\n  return <SupportDashboard {...props} variant=\"glass\" />;\n}\n\nexport default SupportDashboardGlass;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/SupportDashboardGlassBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: SupportDashboardGlass (also the default), plus the SupportData, Ticket, TicketContact, TicketSLA, TicketMessage, SupportColor and SupportLayout types. It takes the same props as support-dashboard except `variant`: `data`, `layout` (chat or table), `color`, `rounded`, and `bgImage` for the photo behind the card. Installs alongside support-dashboard, which holds the shared ticket engine.",
+  "categories": [
+    "communication",
+    "data-display"
+  ],
+  "type": "registry:component"
+}

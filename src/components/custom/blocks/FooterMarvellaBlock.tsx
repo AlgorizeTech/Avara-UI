@@ -86,7 +86,7 @@ export function FooterMarvella({
         ref={ref}
         data-reveal-root
         className={cn(
-          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-background pt-10 text-foreground sm:pt-14",
+          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-card pt-10 text-foreground sm:pt-14",
           FOOTER_TRAY,
         )}
       >
@@ -119,7 +119,7 @@ export function FooterMarvella({
 
         <div
           data-reveal
-          className="mx-6 mt-12 flex flex-col gap-5 rounded-[1.25rem] bg-card p-5 sm:mx-10 sm:flex-row sm:items-center sm:justify-between"
+          className="mx-6 mt-12 flex flex-col gap-5 rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50 p-5 sm:mx-10 sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">{blurb}</p>
           <a

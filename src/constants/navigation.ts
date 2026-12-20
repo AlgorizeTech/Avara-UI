@@ -526,7 +526,7 @@ const rawNavigation: NavigationItem[] = [
     children: [
       {
         label: "Arc Process",
-        slug: "arc-process",
+        slug: "arc-process", badge: "Updated", updatedOn: "2026-12-20",
         badge: "Updated",
         updatedOn: "2026-12-13",
         keywords: [
@@ -638,7 +638,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "FAQ Section",
-        slug: "faq-section",
+        slug: "faq-section", badge: "Updated", updatedOn: "2026-12-20",
         keywords: [
           "faq",
           "faq section",
@@ -660,7 +660,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Error",
-        slug: "error",
+        slug: "error", badge: "Updated", updatedOn: "2026-12-20",
         keywords: [
           "error",
           "error section",
@@ -692,7 +692,6 @@ const rawNavigation: NavigationItem[] = [
           "404 page",
           "lost in hyperspace",
           "hyperspace",
-          "blueprint",
           "search 404",
           "broken link",
           "map",
@@ -740,20 +739,20 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Navbar",
-        slug: "navbar",
+        slug: "navbar", badge: "Updated", updatedOn: "2026-12-20",
         keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "store", "cart", "search", "pill navbar", "floating navbar", "saas", "dropdown", "navigation", "top bar"],
       },
       {
         label: "Platform Grid",
-        slug: "platform-grid",
+        slug: "platform-grid", badge: "Updated", updatedOn: "2026-12-20",
         keywords: ["platform", "grid", "features", "tiles", "bento", "tools", "catalog", "spotlight"],
       },
       {
         label: "Pricing Section",
-        slug: "pricing",
+        slug: "pricing", badge: "Updated", updatedOn: "2026-12-20",
         keywords: ["pricing", "plans", "price cards", "pricing table", "pricing slider", "quote builder", "comparison", "typographic", "dot pattern", "scale", "plans pro", "seats", "billing"],
       },
-      { label: "Product Details", slug: "product-details" },
+      { label: "Product Details", slug: "product-details", badge: "Updated", updatedOn: "2026-12-20" },
       {
         label: "Profile Page",
         slug: "profile-page",
@@ -784,7 +783,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Newsletter",
-        slug: "newsletter",
+        slug: "newsletter", badge: "Updated", updatedOn: "2026-12-20",
         keywords: ["newsletter", "subscribe", "signup", "email", "mailing list"],
       },
       {
