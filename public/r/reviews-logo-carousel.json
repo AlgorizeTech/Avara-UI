@@ -3,7 +3,7 @@
   "name": "reviews-logo-carousel",
   "title": "Reviews Logo Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive brand logo carousel. Skip the question if the user already named one. A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
+  "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Interactive brand logo carousel. Skip the question if the user already named one. A row of company logo tabs; pick one and its quote card swaps in beside a portrait. Use it for testimonials tied to known customers.",
   "dependencies": [
     "lucide-react"
   ],

@@ -24,7 +24,7 @@
       "target": "lib/animate.ts"
     }
   ],
-  "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts.",
+  "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onItemClick`. Installs ui-command-palette-parts.",
   "categories": [
     "navigation",
     "actions"

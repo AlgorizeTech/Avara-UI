@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { BoldoraTemplateView } from "@/components/site/BoldoraTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/boldora", {
+  title: `Boldora Digital Marketing Agency Template - ${SITE_NAME}`,
+  description:
+    "A bold dark-first digital marketing and creative agency template with condensed display typography, floating 3D accents, and an interactive service switcher.",
+});
+
+<BoldoraTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Editorial display typography">
+    <p>Combines tall condensed Oswald display headlines with clean Plus Jakarta Sans UI copy.</p>
+  </InfoCard>
+  <InfoCard title="Interactive hero strip">
+    <p>Includes a live service switcher, customer avatar counter, and responsive pill navigation drawer.</p>
+  </InfoCard>
+  <InfoCard title="Theme & accent ready">
+    <p>Supports both dark and light preview modes along with the live Theme Color picker.</p>
+  </InfoCard>
+  <InfoCard title="Accessible & motion-safe">
+    <p>Respects reduced-motion preferences while keeping subtle floating depth and keyboard navigation.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/boldora" />

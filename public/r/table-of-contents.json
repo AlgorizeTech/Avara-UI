@@ -23,7 +23,7 @@
       "target": "lib/animate.ts"
     }
   ],
-  "docs": "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onSelectHeading`.",
+  "docs": "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onItemClickHeading`.",
   "categories": [
     "navigation",
     "scroll"

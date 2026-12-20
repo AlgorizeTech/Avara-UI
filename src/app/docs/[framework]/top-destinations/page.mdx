@@ -5,11 +5,11 @@ export const metadata = docsPageMetadata("top-destinations");
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
-import { extractMotionCode } from "@/lib/code";
+import { extractCode, extractMotionCode, extractSnippet } from "@/lib/code";
 
 # Shadcn Top Destinations
 
-Two rows of destination cards that scroll in opposite directions as the page scrolls.
+Two destination showcases on one page: `TopDestinations`, scroll-driven rows of photo cards, and `DestinationBento`, a bento grid with glass price panels. Each is its own install.
 
 export const toMotion = (code) => code.replace("/blocks/TopDestinationsBlock", "/blocks/motion/TopDestinationsBlock");
 
@@ -178,7 +178,7 @@ export default function DestinationsShowcase() {
 
   return (
     <div className="w-full pl-[15px] pt-[15px] pb-[15px] pr-0">
-      <div className="w-full rounded-l-2xl border-y border-l border-border bg-background/80 relative overflow-hidden shadow-sm">
+      <div className="w-full rounded-l-[1.75rem] bg-card relative overflow-hidden ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
         {/* Internal scroll viewport */}
         <div
           ref={viewportRef}
@@ -186,7 +186,7 @@ export default function DestinationsShowcase() {
         >
           <TopDestinations
             title="Top Destinations"
-            subtitle="Experience our Instagram moments, where we share team activities, product stories, and memorable events that showcase our brand's journey and community connections."
+            subtitle="Hand-picked places travellers book again and again. Scroll and the two rows drift in opposite directions."
             items={customDestinations}
             scrollOffset={450}
             scrollerRef={mounted ? viewportRef : undefined}
@@ -199,6 +199,8 @@ export default function DestinationsShowcase() {
 }
 `;
 
+export const bentoDemo = "src/preview/demos/destination-bento-demo.tsx";
+
 <ExampleShowcase headingLevel={2}
   name="top-destinations"
   columns={1}
@@ -206,7 +208,7 @@ export default function DestinationsShowcase() {
   installation={<Installation name="top-destinations" usage="below" />}
   examples={[
     {
-      title: "Dual-row parallax travel",
+      title: "Top Destinations: scroll-driven rows",
       subheading:
         "Scroll down to watch top and bottom rows travel in opposite directions across the screen.",
       propNotes: [
@@ -234,12 +236,42 @@ export default function DestinationsShowcase() {
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="destination-bento"
+  columns={1}
+  colorControl={false}
+  installation={<Installation name="destination-bento" usage="below" />}
+  examples={[
+    {
+      title: "Destination Bento: glass cards and stat banner",
+      subheading:
+        "Filter by category, tap the heart to save a trip, hover a card for its rating and length.",
+      propNotes: [
+        {
+          prop: "items",
+          effect: "takes id, title, location, image, category, price, rating and duration; the grid shows the first four of the chosen category.",
+        },
+        {
+          prop: "defaultSaved",
+          effect: "lists the ids that start with a filled heart.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: extractSnippet(bentoDemo, "travel-agency"),
+      code: extractCode("src/components/custom/blocks/DestinationBentoBlock.tsx"),
+    },
+  ]}
+/>
+
 
 ## About Shadcn Top Destinations
 
 **What it is.** A scroll-driven showcase of two rows of destination cards that travel in opposite directions while you scroll. Each card has full-bleed photography and a vertical title; on hover it frames itself and shows a place count, tags and an Explore action. Pass one `items` array to split across both rows, or `row1Items` and `row2Items` explicitly.
 
-**How it is built.** The default build uses GSAP ScrollTrigger, and a Motion twin (`top-destinations-motion`) installs to the same path. An item may not use both. Under `prefers-reduced-motion` the scroll scrubbing is skipped and the rows stay where they are.
+**Destination Bento.** A bento grid in the style of modern travel sites: full-bleed photos with frosted-glass panels for name, place and price per person, a sliding category filter, a save heart on each card and a primary-colour stat banner with an Explore button. It is CSS and the shared animation helpers only, with no animation library.
+
+**How it is built.** The default `TopDestinations` build uses GSAP ScrollTrigger, and a Motion twin (`top-destinations-motion`) installs to the same path. An item may not use both. Under `prefers-reduced-motion` the scroll scrubbing is skipped and the rows stay where they are.
 
 **When to use it.** Use it in a travel, tourism or portfolio page for a cinematic scroll moment. It needs enough page height to scrub, so place it in a normal scrolling page rather than a short frame.
 
@@ -262,10 +294,14 @@ export default function DestinationsShowcase() {
 - Import `{ TopDestinations }` from `@/components/custom/blocks/TopDestinationsBlock`. The default build needs `gsap`; for the Motion library install `top-destinations-motion` instead, never both.
 - `items` takes `DestinationItem[]`; the block falls back to `DEFAULT_DESTINATIONS`. Use `row1Items` and `row2Items` to control each row.
 - Needs enough page scroll to scrub the rows.
+- Two components live on this page. Ask the user which look they want, then install only that item: `top-destinations` (scroll rows, import `{ TopDestinations }` from `@/components/custom/blocks/TopDestinationsBlock`) or `destination-bento` (bento grid with prices, import `{ DestinationBento }` from `@/components/custom/blocks/DestinationBentoBlock`).
+- `DestinationBento` takes `items` as `{ id, title, location, image, category?, price?, priceNote?, rating?, duration?, href? }[]` and shows the first four of the selected category. Links and images arrive through `linkComponent` and `imageComponent`.
 
 </AgentBrief>
 
 ## Props Reference
+
+### TopDestinations
 
 <div className="overflow-x-auto mb-8">
   <table>
@@ -342,15 +378,40 @@ export default function DestinationsShowcase() {
   </table>
 </div>
 
+### DestinationBento
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>items</code></td><td><code>DestinationBentoItem[]</code></td><td><code>DEFAULT_DESTINATION_BENTO_ITEMS</code></td><td>Destinations. The grid shows the first four of the selected category.</td></tr>
+      <tr><td><code>eyebrow</code>, <code>title</code>, <code>subtitle</code></td><td><code>string</code></td><td>Travel copy</td><td>Header text.</td></tr>
+      <tr><td><code>showFilters</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Shows the category pills built from each item's <code>category</code>.</td></tr>
+      <tr><td><code>allLabel</code>, <code>defaultCategory</code></td><td><code>string</code></td><td><code>"All"</code></td><td>Label of the unfiltered pill and the category selected at first.</td></tr>
+      <tr><td><code>defaultSaved</code></td><td><code>string[]</code></td><td><code>[]</code></td><td>Ids that start saved.</td></tr>
+      <tr><td><code>statValue</code>, <code>statLabel</code></td><td><code>string</code></td><td><code>"120+"</code></td><td>Number and caption in the banner.</td></tr>
+      <tr><td><code>actionLabel</code>, <code>actionHref</code></td><td><code>string</code></td><td><code>"Explore Destination"</code></td><td>Banner button text. With <code>actionHref</code> it renders a link.</td></tr>
+      <tr><td><code>onAction</code>, <code>onItemClick</code>, <code>onSaveChange</code></td><td>callbacks</td><td><code>undefined</code></td><td>Banner click, card click, and the saved ids after each heart tap.</td></tr>
+      <tr><td><code>linkComponent</code>, <code>imageComponent</code></td><td><code>ElementType</code></td><td><code>"a"</code>, <code>"img"</code></td><td>Swap in your router link or image component.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Follow it with <DocLink to="cta-section">CTA Section</DocLink> to turn interest into a booking.
 - Pair with <DocLink to="hero">Hero</DocLink> above for a travel landing page.
 - Use <DocLink to="carousel">Carousel</DocLink> when visitors should swipe through the cards.
 
+## Which destinations component do I install?
+
+Install `top-destinations` for a cinematic scroll moment, or `destination-bento` when visitors should compare places by price and category. They share no code.
+
 ## Is there a Motion version instead of GSAP?
 
-Yes. Install `top-destinations-motion`, which writes to the same path and uses the Motion library. The examples show both in tabs.
+Yes, for the scroll rows. Install `top-destinations-motion`, which writes to the same path and uses the Motion library. The examples show both in tabs.
 
 ## How do I control which cards go in which row?
 
@@ -359,6 +420,10 @@ Pass `row1Items` and `row2Items`. With a single `items` array the block splits i
 ## What happens under reduced motion?
 
 The scroll-scrubbed motion is skipped and the rows stay in place.
+
+## How does Destination Bento keep the glass text readable?
+
+Each card has a dark gradient under its frosted panel, so white text holds on bright photos. Under `prefers-reduced-motion` the entrance and filter blur are skipped.
 
 ## Can I use it without Next.js?
 

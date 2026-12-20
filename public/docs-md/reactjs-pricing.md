@@ -1,57 +1,60 @@
 ---
 title: "Shadcn Pricing Section"
-description: "Shadcn Pricing Section. Pricing sections: tiered, dot-matrix, scale, elegant, minimal and bordered plan cards, a quote builder."
+description: "Pricing sections: tiered, dot-matrix, scale, elegant and bordered plan cards, a quote builder, a comparison table and a usage slider. Free shadcn/ui block."
 url: https://avaraui.com/docs/nextjs/pricing
 ---
 
 # Shadcn Pricing Section
 
-Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
+Responsive pricing sections in twelve layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/pricing-plans.json
+npx shadcn@latest add https://avaraui.com/r/pricing-slider.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/pricing-plans
+npx shadcn@latest add @avara-ui/pricing-slider
 ```
 
-### Interactive service checklist
+### Usage slider
 
-- Set `variant="plans"` for an interactive service toggle checklist and live quote card.
-- `PricingPlans` calculates estimated cost based on selected services (Design, Development, Fast Track).
+- Set `variant="slider"` for a volume-based range slider pricing tier.
+- `data` on `PricingSlider` defines the volume tiers — dragging updates the tier, price and included limits together.
 
 ```tsx
-import { PricingPlans } from "@/components/custom/blocks/PricingPlansBlock";
+import { PricingSlider } from "@/components/custom/blocks/PricingSliderBlock";
 
-export default function InteractiveChecklistPricing() {
+export default function UsagePricing() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
-        style={{ backgroundColor: "transparent" }}
-      >
-        <PricingPlans color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingSlider
+      title="Usage Based Pricing"
+      subtitle="Scale your pricing as your traffic grows."
+      basePrice={29}
+      pricePerStep={10}
+      minViews="10k Views"
+      maxViews="1M+ Views"
+      buttonText="Start 14-Day Free Trial"
+      color="primary"
+      counting={true}
+    />
   );
 }
 ```
 
 ## About Shadcn Pricing Section
 
-**What it is.** Nine independent layouts, each its own item: `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant`, `minimal` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
+**What it is.** Twelve independent layouts, each its own item: `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. It installs with the library's Button, Tilted Card and Toggle Group. Links render through `linkComponent`, which defaults to `<a>`, and the accent is set in `ui/pricing-theme.ts`, which installs alongside.
 
-**When to use it.** Use `PricingCards` for classic tiers, `PricingTable` when plans differ by many features, `PricingSlider` for usage-based pricing and `PricingBuilder` or `PricingPlans` when buyers assemble a quote from modules or services. Pick `PricingTypographic` for an editorial price menu.
+**When to use it.** Use `PricingSpotlight` for a modern SaaS plan grid, `PricingEngagement` or `PricingRetainer` for agency and studio retainers, `PricingCards` for classic tiers, `PricingTable` when plans differ by many features, `PricingSlider` for usage-based pricing and `PricingBuilder` or `PricingPlans` when buyers assemble a quote from modules or services. Pick `PricingTypographic` for an editorial price menu.
 
 ## For AI agents
 
@@ -69,15 +72,15 @@ export default function InteractiveChecklistPricing() {
 **Agent notes**
 
 - Nine registry items, one per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
-- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | minimal | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
+- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
 - The old `Pricing` file still re-exports every layout (and the old `variant` values) for one release. Do not use it in new code.
 - Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
 
-**Ask before you pick.** This page has 12 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 14 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 12 options as live previews: https://avaraui.com/view/pricing
+All 14 options as live previews: https://avaraui.com/view/pricing
 
-**When to use it.** A pricing section. Twelve designs of one component: four card styles, three distinctive card layouts, three interactive calculators and builders, and two comparison or editorial formats.
+**When to use it.** A pricing section. Fifteen designs: card grids, distinctive card layouts, interactive calculators and builders, and comparison or editorial formats.
 
 **When to use something else:**
 
@@ -85,10 +88,10 @@ All 12 options as live previews: https://avaraui.com/view/pricing
 
 **Gotchas:**
 
-- Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks; the old `pricing` item is a deprecated wrapper that ships all nine.
+- Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.
 - Each look takes its plans in its own shape (`plans`, `tabs`, a `{ monthly, annually }` pair, modules for the builder). Read the page's Markdown for the data shape of the chosen look.
 
-### The 12 variants
+### The 14 variants
 
 1. **Tiered cards** (`tiered-cards`): The classic three-column subscription layout: one card per plan with a billing-cycle tab strip above.
    - Live: https://avaraui.com/view/pricing/tiered-cards
@@ -105,15 +108,7 @@ All 12 options as live previews: https://avaraui.com/view/pricing
    - Install: `npx shadcn@latest add @avara-ui/pricing-cards`
    - Set these props: `{"variant":"elegant"}`
    - Docs: https://avaraui.com/docs/nextjs/pricing#elegant-cards
-3. **Minimal cards** (`minimal-cards`): Tiered cards with the borders dropped; the popular plan is marked by a single ring.
-   - Live: https://avaraui.com/view/pricing/minimal-cards
-   - Best for: clean pages where heavy card chrome would compete with the content
-   - Avoid if: you want each plan boxed and clearly separated
-   - Traits: no card borders, ring on the popular plan
-   - Install: `npx shadcn@latest add @avara-ui/pricing-cards`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/pricing#minimal-cards
-4. **Bordered cards** (`bordered-cards`): A neo-brutalist take: square corners, thick borders and offset shadows.
+3. **Bordered cards** (`bordered-cards`): A neo-brutalist take: square corners, thick borders and offset shadows.
    - Live: https://avaraui.com/view/pricing/bordered-cards
    - Best for: bold, playful or developer-leaning brands
    - Avoid if: your brand is soft, formal or luxury
@@ -121,6 +116,13 @@ All 12 options as live previews: https://avaraui.com/view/pricing
    - Install: `npx shadcn@latest add @avara-ui/pricing-cards`
    - Set these props: `{"variant":"bordered"}`
    - Docs: https://avaraui.com/docs/nextjs/pricing#bordered-cards
+4. **Spotlight plans** (`spotlight-plans`): Three plans with a sliding billing switch, a pointer-following glow and a highlighted recommended plan.
+   - Live: https://avaraui.com/view/pricing/spotlight-plans
+   - Best for: a SaaS pricing page that wants a recommended plan to stand out
+   - Avoid if: you want a static, quiet layout
+   - Traits: billing switch, pointer-following glow, recommended plan
+   - Install: `npx shadcn@latest add @avara-ui/pricing-spotlight`
+   - Docs: https://avaraui.com/docs/nextjs/pricing#spotlight-plans
 5. **Dot matrix cards** (`dot-matrix-cards`): Minimalist cards with a dot-matrix header pattern, corner angle brackets and a glow on the featured plan.
    - Live: https://avaraui.com/view/pricing/dot-matrix-cards
    - Best for: technical and developer products that want a crafted, minimalist look
@@ -142,48 +144,62 @@ All 12 options as live previews: https://avaraui.com/view/pricing
    - Traits: selectable plans, monthly and annual switch, seat stepper, mobile accordion view
    - Install: `npx shadcn@latest add @avara-ui/pricing-plans-pro`
    - Docs: https://avaraui.com/docs/nextjs/pricing#selectable-workspace-plans
-8. **Quote builder** (`quote-builder`): A modular quote calculator: pick modules and an animated total recalculates.
+8. **Engagement tiers** (`engagement-tiers`): Agency and studio tiers in square cards, with a social-proof row and a monthly or annual switch.
+   - Live: https://avaraui.com/view/pricing/engagement-tiers
+   - Best for: agencies and studios selling engagement tiers
+   - Avoid if: you sell a self-serve subscription
+   - Traits: square cards, social-proof row, monthly and annual switch, fixed-title custom plan
+   - Install: `npx shadcn@latest add @avara-ui/pricing-engagement`
+   - Docs: https://avaraui.com/docs/nextjs/pricing#engagement-tiers
+9. **Quote builder** (`quote-builder`): A modular quote calculator: pick modules and an animated total recalculates.
    - Live: https://avaraui.com/view/pricing/quote-builder
    - Best for: custom-priced services where the visitor assembles the scope
    - Avoid if: you have fixed plans with set prices
    - Traits: modules, animated total, interactive
    - Install: `npx shadcn@latest add @avara-ui/pricing-builder`
    - Docs: https://avaraui.com/docs/nextjs/pricing#quote-builder
-9. **Interactive service checklist** (`service-checklist`): A checklist of services the visitor toggles, with a live quote card that estimates the cost.
+10. **Interactive service checklist** (`service-checklist`): A checklist of services the visitor toggles, with a live quote card that estimates the cost.
    - Live: https://avaraui.com/view/pricing/service-checklist
    - Best for: agencies and studios that price by selected services
    - Avoid if: you have fixed subscription plans
    - Traits: service toggles, live quote card, estimated cost
    - Install: `npx shadcn@latest add @avara-ui/pricing-plans`
    - Docs: https://avaraui.com/docs/nextjs/pricing#interactive-service-checklist
-10. **Usage slider** (`usage-slider`): A volume range slider: dragging updates the tier, the price and the included limits together.
+11. **Usage slider** (`usage-slider`): A volume range slider: dragging updates the tier, the price and the included limits together.
    - Live: https://avaraui.com/view/pricing/usage-slider
    - Best for: usage-based products priced by volume tiers
    - Avoid if: you charge a flat price per plan
    - Traits: range slider, volume tiers, live price and limits
    - Install: `npx shadcn@latest add @avara-ui/pricing-slider`
    - Docs: https://avaraui.com/docs/nextjs/pricing#usage-slider
-11. **Comparison table** (`comparison-table`): A multi-column feature matrix: plans as columns, features as grouped rows with ticks, crosses or text.
+12. **Comparison table** (`comparison-table`): A multi-column feature matrix: plans as columns, features as grouped rows with ticks, crosses or text.
    - Live: https://avaraui.com/view/pricing/comparison-table
    - Best for: products with many features where buyers compare plans line by line
    - Avoid if: you have only a few features per plan
    - Traits: plans as columns, grouped feature rows, true, false or text values
    - Install: `npx shadcn@latest add @avara-ui/pricing-table`
    - Docs: https://avaraui.com/docs/nextjs/pricing#comparison-table
-12. **Typographic menu** (`typographic-menu`): An editorial horizontal list of plans, with a monthly or yearly toggle.
+13. **Typographic menu** (`typographic-menu`): An editorial horizontal list of plans, with a monthly or yearly toggle.
    - Live: https://avaraui.com/view/pricing/typographic-menu
    - Best for: design-led or editorial sites that want pricing set like a menu
    - Avoid if: you want boxed cards that stand out visually
    - Traits: editorial list, billing-cycle toggle, type-led
    - Install: `npx shadcn@latest add @avara-ui/pricing-typographic`
    - Docs: https://avaraui.com/docs/nextjs/pricing#typographic-menu
+14. **Retainer tiers** (`retainer-tiers`): Three monthly retainers that slide in one after another, with a proposal-only third tier.
+   - Live: https://avaraui.com/view/pricing/retainer-tiers
+   - Best for: service businesses selling monthly retainers with a quoted top tier
+   - Avoid if: every plan has a public price
+   - Traits: staggered slide-in, proposal-only tier, light and dark mode
+   - Install: `npx shadcn@latest add @avara-ui/pricing-retainer`
+   - Docs: https://avaraui.com/docs/nextjs/pricing#retainer-tiers
 
 ## Props Reference: PricingCards
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `PricingData` | Required | The core data object containing an array of `tabs` (e.g. Monthly vs Annually), which in turn contain an array of `plans`. |
-| `variant` | `"default" \| "elegant" \| "minimal" \| "bordered"` | `"default"` | The card skin. `bordered` uses neo-brutalist edges, `elegant` uses soft border-top accents and `minimal` drops the card surface. The old `dot-pattern`, `scale` and `plans-pro` values still work through the deprecated `Pricing` file; use `PricingDotPattern`, `PricingScale` or `PricingPlansPro` instead. |
+| `variant` | `"default" \| "elegant" \| "bordered"` | `"default"` | The card skin. `bordered` uses neo-brutalist edges, and `elegant` uses a soft accent border on the popular plan. The old `dot-pattern`, `scale` and `plans-pro` values still work through the deprecated `Pricing` file; use `PricingDotPattern`, `PricingScale` or `PricingPlansPro` instead. |
 | `title` | `string` | `undefined` | Optional section header title text displayed above the pricing cards. |
 | `subtitle` | `string` | `undefined` | Optional subheader text displayed underneath the main title. |
 | `badgeText` | `string` | `undefined` | Optional top badge tag text rendered above the section title. |
@@ -222,7 +238,7 @@ All 12 options as live previews: https://avaraui.com/view/pricing
 
 ## Which pricing layout do I install?
 
-Each layout is its own item (`pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
+Each layout is its own item (`pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
 
 ## How do I change the accent colour?
 

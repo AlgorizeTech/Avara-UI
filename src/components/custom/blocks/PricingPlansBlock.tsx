@@ -181,7 +181,7 @@ export function PricingPlans({
   }, [activePlans]);
 
   return (
-    <section className="w-full h-full bg-background text-foreground py-6 md:py-12 px-4 sm:px-6 font-sans transition-colors duration-300 rounded-l-lg" style={style}>
+    <section className="w-full h-full text-foreground py-6 md:py-12 px-4 sm:px-6 font-sans transition-colors duration-300 rounded-l-lg" style={style}>
       <div className="w-full h-full max-w-6xl mx-auto">
         <header className="mb-8 sm:mb-12 space-y-2.5 sm:space-y-3">
           {badgeText && (
@@ -225,7 +225,7 @@ export function PricingPlans({
                 return (
                   <div
                     key={service.id}
-                    className="flex items-center justify-between bg-card border border-border p-4 sm:p-6 rounded-lg transition-colors gap-3 sm:gap-5 shadow-sm"
+                    className="flex items-center justify-between bg-card p-4 sm:p-6 rounded-[1.25rem] transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] gap-3 sm:gap-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
                   >
                     <div className="flex items-center gap-3 sm:gap-5 min-w-0">
                       <div
@@ -256,7 +256,7 @@ export function PricingPlans({
                     >
                       <div
                         className={cn(
-                          "w-5 h-5 sm:w-6 sm:h-6 bg-background rounded-full shadow-md transform transition-transform duration-300",
+                          "w-5 h-5 sm:w-6 sm:h-6 bg-background rounded-full shadow-md transform transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                           isActive
                             ? "translate-x-5 sm:translate-x-6"
                             : "translate-x-0",
@@ -269,7 +269,7 @@ export function PricingPlans({
             </div>
           </div>
 
-          <div className="bg-card border border-border rounded-lg p-5 sm:p-8 md:p-10 shadow-sm relative flex flex-col justify-between min-h-[400px] sm:min-h-[500px] transition-colors">
+          <div className="bg-card rounded-[1.75rem] p-5 sm:p-8 md:p-10 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] relative flex flex-col justify-between min-h-[400px] sm:min-h-[500px] transition-colors">
             <div ref={cardContentRef}>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 sm:mb-8">
                 <h4 className={cn("text-xl sm:text-2xl font-semibold transition-colors duration-300", hasSelection ? "text-foreground" : "text-muted-foreground")}>

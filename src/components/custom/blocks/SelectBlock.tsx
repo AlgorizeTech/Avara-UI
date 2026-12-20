@@ -33,7 +33,7 @@ import React, {
 // TYPES
 // ==========================================
 export type SelectVariant = "default" | "well";
-export type SelectSize = "sm" | "md" | "lg";
+export type SelectSize = "xs" | "sm" | "md" | "lg";
 
 export interface SelectOption {
   label: string;
@@ -61,6 +61,12 @@ interface SelectBlockBaseProps {
   className?: string;
   /** Adds a filter box above the options. */
   searchable?: boolean;
+  /**
+   * The menu is as wide as its longest option (never narrower than the field).
+   * `start` lines its left edge up with the field and grows right; `end` lines
+   * up the right edge and grows left, for a field at the right of its card.
+   */
+  menuAlign?: "start" | "end";
   /** Form field name. Renders hidden inputs so a native form posts the value. */
   name?: string;
   id?: string;
@@ -126,6 +132,15 @@ const skins: Record<SelectVariant, Skin> = {
 
 
 const scales: Record<SelectSize, Scale> = {
+  xs: {
+    field: "min-h-5 gap-1 py-0 pl-2 pr-1 text-[10px]",
+    text: "text-[10px]",
+    tile: "size-3.5 rounded-full p-0",
+    chipTile: "size-3 rounded-full p-0",
+    option: "gap-2 px-2 py-1 text-[11px]",
+    chevronBox: "size-3",
+    chevron: "size-3",
+  },
   sm: {
     field: "min-h-9 gap-1.5 py-1 pl-3 pr-2 text-xs",
     text: "text-xs",
@@ -205,6 +220,7 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
       className,
       multiple = false,
       searchable = false,
+      menuAlign = "start",
       name,
       id,
     },
@@ -548,7 +564,7 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
               className={cn(
                 "group flex cursor-pointer items-center gap-2.5 self-stretch rounded-full text-left outline-none",
                 "focus-visible:outline-none",
-                multiple && selectedOptions.length > 0 ? "flex-none" : "min-w-[4.5rem] flex-1",
+                multiple && selectedOptions.length > 0 ? "flex-none" : scale === scales.xs ? "min-w-0 flex-1" : "min-w-[4.5rem] flex-1",
               )}
             >
               {single?.leading ? <Tile className={cn(scale.tile, skin.tile)}>{single.leading}</Tile> : null}
@@ -570,13 +586,14 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
               <span
                 aria-hidden
                 className={cn(
-                  "grid size-6 shrink-0 place-items-center rounded-full transition-transform duration-500",
+                  "grid shrink-0 place-items-center rounded-full transition-transform duration-500",
+                  scale.chevronBox ?? "size-6",
                   SOFT,
                   skin.mute,
                   open && "rotate-180",
                 )}
               >
-                <ChevronDownIcon className="size-4" />
+                <ChevronDownIcon className={scale.chevron ?? "size-4"} />
               </span>
             </button>
           </div>
@@ -596,7 +613,8 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
               ref={panelRef}
               onKeyDown={onPanelKeyDown}
               className={cn(
-                "absolute inset-x-0 z-50 overflow-hidden rounded-[1.5rem]",
+                "absolute z-50 w-max min-w-full max-w-[min(20rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem]",
+                menuAlign === "end" ? "right-0" : "left-0",
                 dropUp ? "bottom-full mb-2" : "top-full mt-2",
                 open ? "" : "pointer-events-none",
                 skin.panel,
@@ -686,7 +704,7 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
                         </span>
                       ) : null}
                       <span data-arrive className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{o.label}</span>
+                        <span className={cn("block truncate", isOn ? "font-medium" : "font-normal")}>{o.label}</span>
                         {o.description ? (
                           <span className={cn("block truncate text-[11px] font-normal sm:text-xs", skin.mute)}>
                             {o.description}

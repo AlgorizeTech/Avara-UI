@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Newsletter"
-description: "A newsletter sign-up section in three layouts, built from the library's own pieces. Free shadcn/ui Newsletter block with GSAP and Motion builds."
+description: "A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. Shadcn/ui with GSAP and Motion builds."
 url: https://avaraui.com/docs/nextjs/newsletter
 ---
 
 # Shadcn Newsletter
 
-A newsletter sign-up section in three layouts, built from the library's own pieces.
+A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces.
 
 ## Installation
 
@@ -161,9 +161,9 @@ export default function Signup() {
 - Uses GSAP. For the Motion library install `newsletter-motion` instead; never both.
 - `portraits`, `ticker` and `issues` take your own images and entries; the defaults are placeholders.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/newsletter
+All 4 options as live previews: https://avaraui.com/view/newsletter
 
 **When to use it.** An email sign-up section in three layouts: faces around the form, a pointer glow with a ticker of recent sign-ups, or the latest issues fanned beside the form.
 
@@ -175,7 +175,7 @@ All 3 options as live previews: https://avaraui.com/view/newsletter
 
 - All three are layouts of the one `newsletter` item: install it once and set `variant` from the index.
 
-### The 3 variants
+### The 4 variants
 
 1. **Portraits** (`portraits`): Four readers' faces around a centred form on a soft panel, drifting with the pointer; the button becomes a thank-you.
    - Live: https://avaraui.com/view/newsletter/portraits
@@ -201,6 +201,13 @@ All 3 options as live previews: https://avaraui.com/view/newsletter
    - Install: `npx shadcn@latest add @avara-ui/newsletter`
    - Set these props: `{"variant":"issues"}`
    - Docs: https://avaraui.com/docs/nextjs/newsletter#issues
+4. **Crowd** (`crowd`): A group photo rises out of a soft panel, with a pill form, a privacy line and a slow row of company logos.
+   - Live: https://avaraui.com/view/newsletter/crowd
+   - Best for: a clean, photo-led sign-up with company logos as proof
+   - Avoid if: you have no studio group photo on a white ground; you want to switch with a `variant` prop (this is its own item)
+   - Traits: group photo, pill form, logo row, its own item `newsletter-crowd`
+   - Install: `npx shadcn@latest add @avara-ui/newsletter-crowd`
+   - Docs: https://avaraui.com/docs/nextjs/newsletter#crowd
 
 ## Props Reference
 
@@ -241,7 +248,7 @@ All 3 options as live previews: https://avaraui.com/view/newsletter
 
 ## Which newsletter layout should I pick?
 
-Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
+Use Crowd (the `newsletter-crowd` item) for a clean, photo-led panel with one field and a row of logos. Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
 
 ## How do I handle the submit?
 

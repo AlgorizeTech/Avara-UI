@@ -8,233 +8,166 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Navbar
 
-A responsive navigation bar in seven designs, with a slide-out menu on mobile.
+Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
 
-export const usageDefault = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+export const usageStore = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+
+export default function StoreHeader() {
+  return <NavbarBlock color="primary" logoText="NUTRIFY" />;
+}`;
+
+export const usagePill = `import { NavbarPillBlock } from "@/components/custom/blocks/NavbarPillBlock";
 
 export default function SiteHeader() {
-  return (
-    <NavbarBlock
-      variant="default"
-      color="indigo"
-      logoText="Nexus"
-    />
-  );
+  return <NavbarPillBlock color="primary" logoText="Lumen" />;
 }`;
 
-export const usageFloating = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+export const usageMega = `import { NavbarMegaBlock } from "@/components/custom/blocks/NavbarMegaBlock";
 
-export default function LandingHeader() {
-  // A pill that floats over the hero — pair it with a colorful background.
-  return (
-    <NavbarBlock
-      variant="floating"
-      logoText="Nexus"
-    />
-  );
+export default function ProductHeader() {
+  return <NavbarMegaBlock color="primary" logoText="Lumen" />;
 }`;
 
-export const usageCentered = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+export const usageSimple = `import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
 
-export default function CenteredHeader() {
-  // Logo in the middle, links split either side.
-  return (
-    <NavbarBlock
-      variant="centered"
-      logoText="Nexus"
-    />
-  );
+export default function SiteHeader() {
+  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="left" variant="default" />;
 }`;
 
-export const usageMinimal = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+export const usageSimpleCenter = `import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
 
-export default function MinimalHeader() {
-  // Borderless and transparent — lets the page behind it show through.
-  return (
-    <NavbarBlock
-      variant="minimal"
-      logoText="Nexus"
-    />
-  );
-}`;
-
-export const usageGlass = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function GlassHeader() {
-  // Full-width bar with a backdrop blur, so content scrolls under it.
-  return (
-    <NavbarBlock
-      variant="glass"
-      logoText="Nexus"
-    />
-  );
-}`;
-
-export const usageSpotlight = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function SpotlightHeader() {
-  // Sticky pill navbar that shrinks and blurs on scroll, with sliding hover indicator and roll-up CTA.
-  return (
-    <NavbarBlock
-      variant="spotlight"
-      color="primary"
-      logoText="Nexus"
-    />
-  );
-}`;
-
-export const usageEcommerce = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function EcommerceHeader() {
-  // A conversion-focused E-Commerce Mega Nav with announcement bar,
-  // persistent mega menu panel, product previews, promo banners, cart, and mobile drawer.
-  return (
-    <NavbarBlock
-      variant="ecommerce-mega-nav"
-      color="primary"
-      logoText="NUTRIFY"
-    />
-  );
+export default function SiteHeader() {
+  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="center" variant="glass" />;
 }`;
 
 <ExampleShowcase headingLevel={2}
   name="navbar"
   colorControl
   columns={1}
-  minHeight={0}
+  minHeight={640}
   installation={<Installation name="navbar" usage="below" />}
   examples={[
     {
-      title: "Spotlight Pill Navbar",
-      subheading: "A sticky pill that narrows and gains a frosted backdrop on scroll, with a sliding hover pill behind the links and a roll-up CTA button.",
+      title: "Store navbar",
+      subheading: "Hover a category for its products and promo, press ⌘K to search, add to the cart from any card.",
       propNotes: [
         {
-          lead: "Use",
-          prop: "variant",
-          value: '"spotlight"',
-          effect: "turns on the scroll-reactive pill, the sliding hover indicator and the roll-up CTA.",
+          lead: "Set",
+          prop: "color",
+          effect: "to theme the announcement strip, chips, buttons and the active category.",
         },
         {
           lead: "Pass",
-          prop: "color",
-          effect: "themes the logo mark and the CTA button.",
+          prop: "categories",
+          effect: "to replace the sample catalogue with your own.",
         },
       ],
-      props: { variant: "spotlight", color: "primary", logoText: "Nexus" },
-      usage: usageSpotlight,
+      props: { color: "primary", logoText: "NUTRIFY" },
+      align: "top",
+      usage: usageStore,
       code: extractCode("src/components/custom/blocks/NavbarBlock.tsx"),
     },
   ]}
 />
 
 <ExampleShowcase
-  name="navbar"
+  name="navbar-pill"
   colorControl
   columns={1}
-  minHeight={0}
-  installation={<Installation name="navbar" usage="below" />}
+  minHeight={320}
+  installation={<Installation name="navbar-pill" usage="below" />}
   examples={[
     {
-      title: "Navbar",
-      subheading: "The default bar: wordmark, desktop links with dropdowns, and a mobile drawer.",
+      title: "Navbar Pill: floating bar with a sliding indicator",
+      subheading: "One pill glides to the active link, a fainter one follows the pointer, and the bar narrows once the page scrolls.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "links",
+          effect: "as { label, href }, about six at most. Use activeHref with onActiveChange to drive the selection.",
+        },
+      ],
+      props: { color: "primary", logoText: "Lumen" },
+      ground: "stone",
+      align: "top",
+      usage: usagePill,
+      code: extractCode("src/components/custom/blocks/NavbarPillBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  name="navbar-mega"
+  colorControl
+  columns={1}
+  minHeight={560}
+  installation={<Installation name="navbar-mega" usage="below" />}
+  examples={[
+    {
+      title: "Navbar Mega: one panel that morphs between sections",
+      subheading: "Hover Product, then Solutions: the panel resizes and slides under each trigger instead of swapping.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "items",
+          effect: "as NavItem: a href for a link, or items (icon, title, description) for a dropdown, plus an optional featured card.",
+        },
+      ],
+      props: { color: "primary", logoText: "Lumen" },
+      align: "top",
+      usage: usageMega,
+      code: extractCode("src/components/custom/blocks/NavbarMegaBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  name="navbar-simple"
+  colorControl
+  columns={1}
+  minHeight={500}
+  installation={<Installation name="navbar-simple" usage="below" />}
+  examples={[
+    {
+      title: "Navbar Simple: logo, links and dropdowns",
+      subheading: "The everyday header: dropdowns are Popovers, and a slot at the right takes extras such as a theme switch.",
       propNotes: [
         {
           lead: "Set",
-          prop: "color",
-          value: '"indigo" | "rose" | "emerald" | "zinc" | "primary" | "#hex"',
-          effect:
-            "themes the logo mark icon and the primary call-to-action button.",
+          prop: "layout",
+          value: '"left" | "center"',
+          effect: "to place the links after the logo or in the middle.",
         },
       ],
-      props: { variant: "default", color: "indigo" },
-      usage: usageDefault,
+      props: { color: "primary", logoText: "Lumen", layout: "left", variant: "default" },
+      align: "top",
+      usage: usageSimple,
+      code: extractCode("src/components/custom/blocks/NavbarSimpleBlock.tsx"),
     },
     {
-      title: "Centered",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"centered"',
-          effect:
-            "to balance the logo in the middle with links either side.",
-        },
-      ],
-      props: { variant: "centered" },
-      usage: usageCentered,
-    },
-    {
-      title: "Floating",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"floating"',
-          effect:
-            "for a pill-shaped glass bar that hovers over the hero.",
-        },
-      ],
-      props: { variant: "floating" },
-      usage: usageFloating,
-    },
-    {
-      title: "Minimal",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimal"',
-          effect:
-            "to drop the border and background entirely.",
-        },
-      ],
-      props: { variant: "minimal" },
-      usage: usageMinimal,
-    },
-    {
-      title: "Glass",
+      title: "Centered and glass",
       propNotes: [
         {
           lead: "Set",
           prop: "variant",
           value: '"glass"',
-          effect:
-            "to keep the full-width bar but blur whatever scrolls beneath it.",
+          effect: "for a frosted bar that blurs the page scrolling under it.",
         },
       ],
-      props: { variant: "glass" },
-      usage: usageGlass,
-    },
-    {
-      title: "E-Commerce Mega Nav",
-      subheading: "A conversion-focused store bar with an announcement strip, mega menus, live search and a cart badge, plus a drill-down mobile drawer.",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"ecommerce-mega-nav"',
-          effect: "adds the announcement bar, mega menus, cart indicator and drill-down drawer.",
-        },
-        {
-          lead: "Pass",
-          prop: "logoText",
-          value: '"NUTRIFY"',
-          effect: "is the brand name in both the desktop bar and the mobile drawer.",
-        },
-      ],
-      props: { variant: "ecommerce-mega-nav", color: "primary", logoText: "NUTRIFY" },
-      usage: usageEcommerce,
+      props: { color: "primary", logoText: "Lumen", layout: "center", variant: "glass" },
+      align: "top",
+      usage: usageSimpleCenter,
     },
   ]}
 />
 
 ## About Shadcn Navbar
 
-**What it is.** A navigation bar with seven designs chosen by `variant`: `default`, `floating`, `centered`, `minimal`, `glass`, `spotlight` and an `ecommerce-mega-nav` with a categories bar, search, cart and a full-width mega menu. Every design collapses to a hamburger drawer on small screens.
+**What it is.** Four navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns, a `layout` of `left` or `center` and a `glass` surface. All collapse into a slide-in menu on phones.
 
-**How it is built.** Plain React and CSS transitions with theme tokens, `lucide-react` icons and the library's Button, and no animation library. The mobile drawer fades in and slides from the right, and the shipped CSS removes that motion under `prefers-reduced-motion`. Links render through `linkComponent`, which defaults to `<a>`.
+**How it is built.** Composed from this library's own <DocLink to="popover">Popover</DocLink>, <DocLink to="dialog">Dialog</DocLink> and <DocLink to="drawer">Drawer</DocLink>, with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The three SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
 
-**When to use it.** Use it as the top bar of a marketing site or an online store. Reach for `ecommerce-mega-nav` when you have categories, search and a cart, and for `minimal`, `centered` or `glass` on a simple landing page.
+**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
 
 ## For AI agents
 
@@ -242,23 +175,25 @@ export default function EcommerceHeader() {
 
 **When to use**
 
-- The top navigation of a landing page, product site or portfolio
-- A store header with a mega menu, search and a cart (`ecommerce-mega-nav`)
+- The top navigation of a site: a store, a landing page, a product site or a docs site
+- A header with dropdown menus, a search and a cart (`navbar`), or a floating indicator pill (`navbar-pill`)
 
 **When not to use**
 
-- A navigation list for an app or dashboard: use <DocLink to="sidebar">Sidebar Section</DocLink>
+- Navigation down the side of an app: use <DocLink to="sidebar">Sidebar Section</DocLink>
 - A trail showing where the visitor is: use <DocLink to="breadcrumb">Breadcrumb</DocLink>
 
 **Agent notes**
 
-- Import `{ Navbar }` from `@/components/custom/blocks/NavbarBlock`. It is one registry item; pick the design with `variant` and ask the user which one they want first.
-- In Next.js pass `linkComponent={Link}` from `next/link` for client-side navigation; the block never imports it itself.
-- `color` and `logoText` set the accent and the brand text.
+- These are four separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega` or `navbar-simple`), then install only that one.
+- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }` or `{ NavbarSimpleBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
+- The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
 </AgentBrief>
 
 ## Props Reference
+
+### Navbar (store)
 
 <div className="overflow-x-auto">
   <table>
@@ -272,85 +207,154 @@ export default function EcommerceHeader() {
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"default" | "floating" | "centered" | "minimal" | "glass" | "spotlight" | "ecommerce-mega-nav"</code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>Determines the structural layout and positioning of the navbar. Use <code>"ecommerce-mega-nav"</code> for a full-featured e-commerce header with announcement bar, product-rich mega menus, cart, and mobile drawer.</td>
+        <td><code>color</code></td>
+        <td><code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | string</code></td>
+        <td><code>"primary"</code></td>
+        <td>The accent. Accepts a named theme or a hex such as <code>"#8b5cf6"</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | string</code>
-        </td>
-        <td>
-          <code>"primary"</code>
-        </td>
-        <td>
-          Applies global color themes to the logo icon and primary
-          Call-to-Action button. Accepts named themes or valid hex codes (e.g.{" "}
-          <code>"#8b5cf6"</code>).
-        </td>
+        <td><code>logoText</code> / <code>logo</code></td>
+        <td><code>string</code> / <code>ReactNode</code></td>
+        <td><code>"NUTRIFY"</code></td>
+        <td>The brand name, or your own logo element, which replaces it.</td>
       </tr>
       <tr>
-        <td>
-          <code>logoText</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"Nexus"</code>
-        </td>
-        <td>The text displayed next to the logo mark.</td>
+        <td><code>categories</code></td>
+        <td><code>NavbarCategory[]</code></td>
+        <td>Sample catalogue</td>
+        <td>Each opens a mega menu: <code>products</code> (up to four), <code>groups</code> of link chips (two) and a <code>promo</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>linkComponent</code>
-        </td>
-        <td>
-          <code>React.ElementType</code>
-        </td>
-        <td>
-          <code>"a"</code>
-        </td>
-        <td>
-          The React component used for internal links. In Next.js, pass{" "}
-          <code>next/link</code> to preserve client-side routing.
-        </td>
+        <td><code>links</code></td>
+        <td><code>NavbarLink[]</code></td>
+        <td>Hydration, Bundles</td>
+        <td>Plain links after the categories.</td>
       </tr>
+      <tr>
+        <td><code>searchItems</code> / <code>trending</code></td>
+        <td><code>NavbarSearchItem[]</code> / <code>string[]</code></td>
+        <td>Sample products</td>
+        <td>What the search dialog can find, and the suggestions shown before typing.</td>
+      </tr>
+      <tr>
+        <td><code>cartItems</code> / <code>onCartChange</code></td>
+        <td><code>NavbarCartItem[]</code> / <code>(items) =&gt; void</code></td>
+        <td>Two sample lines</td>
+        <td>The cart's starting contents, and a callback with the new cart after every add, step or removal.</td>
+      </tr>
+      <tr>
+        <td><code>freeShippingThreshold</code></td>
+        <td><code>number</code></td>
+        <td><code>80</code></td>
+        <td>Spend that unlocks free delivery. Drives the cart's progress bar and the default announcement.</td>
+      </tr>
+      <tr>
+        <td><code>announcement</code></td>
+        <td><code>string | null</code></td>
+        <td>Free delivery text</td>
+        <td>The strip above the bar. It folds away on scroll. <code>null</code> removes it.</td>
+      </tr>
+      <tr>
+        <td><code>currency</code></td>
+        <td><code>string</code></td>
+        <td><code>"USD"</code></td>
+        <td>ISO 4217 code used to format every price.</td>
+      </tr>
+      <tr>
+        <td><code>checkoutHref</code> / <code>homeHref</code></td>
+        <td><code>string</code></td>
+        <td><code>"#"</code></td>
+        <td>Where Checkout and the logo go.</td>
+      </tr>
+      <tr>
+        <td><code>sticky</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Keeps the bar fixed to the top while the page scrolls.</td>
+      </tr>
+      <tr>
+        <td><code>linkComponent</code> / <code>imageComponent</code></td>
+        <td><code>React.ElementType</code></td>
+        <td><code>"a"</code> / <code>"img"</code></td>
+        <td>In Next.js pass <code>next/link</code> and, if you like, <code>next/image</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Navbar Pill
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>links</code></td><td><code>{"{ label, href }[]"}</code></td><td>Five sample links</td><td>The links in the pill. About six at most.</td></tr>
+      <tr><td><code>activeHref</code> / <code>defaultActiveHref</code> / <code>onActiveChange</code></td><td><code>string</code> / <code>(href) =&gt; void</code></td><td>First link</td><td>The selected link, controlled or not. It gets <code>aria-current="page"</code>.</td></tr>
+      <tr><td><code>cta</code> / <code>signIn</code></td><td><code>{"{ label, href }"}</code></td><td>Get started / Sign in</td><td>The button at the right, and a link that appears in the phone menu.</td></tr>
+      <tr><td><code>color</code>, <code>logoText</code>, <code>logo</code>, <code>homeHref</code>, <code>sticky</code>, <code>linkComponent</code></td><td></td><td></td><td>As in the store navbar.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### Navbar Mega
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>items</code></td><td><code>NavItem[]</code></td><td>Sample menu</td><td>A <code>label</code> with an <code>href</code> for a link, or <code>items</code> (<code>title</code>, <code>description</code>, <code>href</code>, <code>icon</code>, <code>badge</code>) for a dropdown, plus an optional <code>featured</code> card.</td></tr>
+      <tr><td><code>signIn</code> / <code>cta</code></td><td><code>{"{ label, href }"}</code></td><td>Sign in / Start free</td><td>The actions at the right. Pass <code>null</code> to remove one.</td></tr>
+      <tr><td><code>color</code>, <code>logoText</code>, <code>logo</code>, <code>homeHref</code>, <code>sticky</code>, <code>linkComponent</code></td><td></td><td></td><td>As in the store navbar.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### Navbar Simple
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>items</code></td><td><code>NavItem[]</code></td><td>Sample menu</td><td>Links and Popover dropdowns, in the same shape as Navbar Mega.</td></tr>
+      <tr><td><code>layout</code></td><td><code>"left" | "center"</code></td><td><code>"left"</code></td><td>Links after the logo, or in the middle.</td></tr>
+      <tr><td><code>variant</code></td><td><code>"default" | "glass"</code></td><td><code>"default"</code></td><td>A solid bar, or a frosted one.</td></tr>
+      <tr><td><code>children</code></td><td><code>ReactNode</code></td><td></td><td>A slot at the right, before the buttons.</td></tr>
+      <tr><td><code>signIn</code>, <code>cta</code>, <code>color</code>, <code>logoText</code>, <code>logo</code>, <code>homeHref</code>, <code>sticky</code>, <code>linkComponent</code></td><td></td><td></td><td>As in Navbar Mega.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- Pair with <DocLink to="hero">Hero</DocLink> directly under it for the top of a landing page.
+- Pair with <DocLink to="product-details">Product Details</DocLink> for the page a product card opens.
 - Close the page with <DocLink to="footer">Footer</DocLink>.
 - For app navigation beside the content, use <DocLink to="sidebar">Sidebar Section</DocLink> instead.
 
-## How do I use Next.js client-side navigation?
+## Which navbar do I install?
 
-Pass `linkComponent={Link}` with `Link` from `next/link`. Without it the links are plain `<a>` elements, which also work in Vite and other React setups.
+A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`. Each installs on its own.
 
-## How do I see the mobile drawer?
+## How do I connect my own cart?
 
-Switch the preview to a mobile width with the device buttons, or narrow the window. Below the large breakpoint the links collapse into a hamburger that opens a drawer from the right.
+Pass your lines as `cartItems` and listen to `onCartChange`. The block keeps the live cart itself, so quick-add on a card, the quantity steppers and removal all update the badge and subtotal; the callback gives you the new array to save.
 
-## Does the mobile menu close with the keyboard?
+## How do I open the search?
 
-Yes. The drawer is a modal dialog with a close button, and `Escape` closes it.
+Click the search field, press `⌘K` or `Ctrl+K`, or tap the search icon on a phone. Typing filters `searchItems`, `ArrowDown` moves into the results and `Enter` opens the first one.
 
-## What does the e-commerce mega nav add?
+## Does the mega menu work with a keyboard?
 
-It adds a categories bar with a full-width mega menu, a search overlay, and account, wishlist and cart actions on top of the plain bar. Use `variant="ecommerce-mega-nav"`.
+Yes. Press `Enter` or `ArrowDown` on a category to open it, with `ArrowDown` moving focus into the panel, and `Escape` closes it.
+
+## How do I see the mobile menu?
+
+Switch the preview to a phone width. Below the `lg` breakpoint the categories collapse into a menu button that opens a drawer with product grids, link chips and a promo for each category.
 
 <DocsJsonLd slug="navbar" />
 <FaqJsonLd slug="navbar" />

@@ -33,6 +33,10 @@ export interface Scale {
   tile: string;
   chipTile: string;
   option: string;
+  /** Overrides the 24 px box around the chevron (the `xs` size). */
+  chevronBox?: string;
+  /** Overrides the 16 px chevron. */
+  chevron?: string;
 }
 
 /** A logo tile. The logo fills it, whatever its own size. */

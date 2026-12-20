@@ -9,13 +9,6 @@ import type { PageVariants } from "./types";
 export const glassPanel: PageVariants = {
   slug: "glass-panel",
   intro: "A frosted surface in four shapes plus the aurora backdrop it sits on, laid out on a 12-column bento grid. The backdrop's `variant` decides whether the panels are glass, plain solid cards or liquid glass.",
-  whenNot: [
-    {
-      use: "Profile Page",
-      slug: "profile-page",
-      reason: "for a finished profile built on this glass surface rather than the raw panels",
-    },
-  ],
   gotchas: [
     "These are looks of the one `glass-panel` item: install it once and set `variant` on `GlassBackdrop` from the index. Panels read it through context, and a single `GlassPanel` can override it.",
     "The panel shape (`radius`: 32px, 24px, a circle, a pill) is chosen per panel and is not a separate design.",

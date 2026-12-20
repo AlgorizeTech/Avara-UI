@@ -24,7 +24,7 @@
       "target": "lib/animate.ts"
     }
   ],
-  "docs": "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
+  "docs": "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onItemClick`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
   "categories": [
     "navigation",
     "actions"

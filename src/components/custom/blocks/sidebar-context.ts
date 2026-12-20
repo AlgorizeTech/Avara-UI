@@ -16,7 +16,7 @@ export function useSidebar() {
   const context = useContext(SidebarContext);
   if (!context)
     throw new Error(
-      "Sidebar components must be rendered within a SidebarProvider",
+      "Sidebar components must be rendered within a GroupedSidebarProvider",
     );
   return context;
 }

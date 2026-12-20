@@ -4,11 +4,11 @@ export const metadata = docsPageMetadata("support-dashboard");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
 
 # Shadcn Support Dashboard
 
-A helpdesk dashboard with a chat view and a table view over the same tickets.
+Helpdesk dashboards: a modern support desk with SLA timers and AI replies, and a classic ticket workspace with a table view, both in the same soft style.
 
 export const supportData = `const data: SupportData = {
   header: {
@@ -199,25 +199,6 @@ export default function GlassDashboard() {
   );
 }`;
 
-export const usageLiquidGlass = `import SupportDashboard, {
-  type SupportData,
-} from "@/components/custom/blocks/Support-dashboard";
-
-${supportData}
-
-export default function LiquidGlassDashboard() {
-  return (
-    <div className="w-full flex items-center justify-center">
-      <SupportDashboard
-        variant="liquid-glass"
-        color="primary"
-        layout="chat"
-        data={data}
-      />
-    </div>
-  );
-}`;
-
 <ExampleShowcase minHeight={500} headingLevel={2}
   name="support"
   colorControl
@@ -227,7 +208,7 @@ export default function LiquidGlassDashboard() {
   examples={[
     {
       title: "Ticket workspace",
-      subheading: "A 3-pane drill-down: inbox, conversation thread and a collapsible properties pane.",
+      subheading: "A 3-pane drill-down: inbox, conversation thread and a details pane.",
       propNotes: [
         {
           lead: "Pass",
@@ -264,7 +245,7 @@ export default function LiquidGlassDashboard() {
           prop: "layout",
           value: '"table"',
           effect:
-            "to re-present the same tickets as a sortable list under metric cards — those are computed from `data.tickets`, not passed in.",
+            "to re-present the same tickets as a list under three totals. The totals are computed from `data.tickets`, and a row opens its conversation.",
         },
       ],
       props: { layout: "table", variant: "default" },
@@ -278,42 +259,49 @@ export default function LiquidGlassDashboard() {
           prop: "variant",
           value: '"glass"',
           effect:
-            "for translucent panes with backdrop blur.",
+            "for a frosted card that floats over a photo. Pass `bgImage` to use your own.",
         },
         {
           prop: "color",
           effect:
-            "here is a **fixed set** — unlike the other blocks it takes no hex, and unrecognised values fall back to `indigo`.",
+            "here is a **fixed set** — unlike the other blocks it takes no hex, and unrecognised values fall back to `primary`.",
         },
       ],
       props: { layout: "chat", variant: "glass" },
       usage: usageGlass,
     },
+  ]}
+/>
+
+export const deskDemo = "src/preview/demos/support-desk-demo.tsx";
+
+<ExampleShowcase minHeight={700} headingLevel={2}
+  name="support-desk"
+  columns={1}
+  installation={<Installation name="support-desk" usage="below" />}
+  examples={[
     {
-      title: "Liquid glass",
-      id: "support-liquid-glass",
+      title: "Support desk",
+      description: "A queue sorted by urgency, the conversation and the customer side by side. Press J and K to move, E to solve, and Ctrl Enter to send. Solve a ticket and an Undo bar appears for eight seconds. New ticket opens a dialog that logs a request for a customer.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"liquid-glass"',
-          effect:
-            "for an interactive multi-layered liquid glass stack with dynamic SVG displacement waves, specular edge highlights, and high-contrast styling.",
-        },
+        { prop: "initialTickets", value: "TICKETS", effect: "the starting queue. Each ticket carries its own `status`, `priority`, `assignee`, SLA `dueIn` and thread." },
+        { prop: "aiSummary", effect: "and `aiReply` on a ticket show a summary above the thread and a Suggest a reply button that types the draft in." },
+        { prop: "macros", effect: "fill the composer's Macros menu. `{{name}}` becomes the customer's first name." },
       ],
-      props: { layout: "chat", variant: "liquid-glass" },
-      usage: usageLiquidGlass,
+      ground: "stone",
+      usage: extractSnippet(deskDemo, "saas-helpdesk"),
+      code: extractCode("src/components/custom/blocks/SupportDeskBlock.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Support Dashboard
 
-**What it is.** A complete helpdesk interface. The `chat` layout is a three-pane workspace with a sortable inbox, a chat thread and a collapsible details pane. The `table` layout is a ticket list with totals for all, open and high-priority tickets. Both read the same `data` object, so swapping `layout` re-presents the same tickets and you can route `/inbox` to the table and `/inbox/[id]` to the chat. Every preview is live: open a ticket, reply or create a new one.
+**What it is.** Two helpdesk interfaces that share one page. **Support Desk** (`support-desk`) is the modern one: a queue sorted by urgency with SLA timers, a conversation with reply and internal-note modes, an AI summary and suggested reply, macros, and a customer panel with plan, revenue and other tickets. **Support Dashboard** (`support-dashboard`) is the classic ticket workspace. It is a complete helpdesk interface. The `chat` layout is a three-pane workspace with a sortable inbox, a chat thread and a collapsible details pane. The `table` layout is a ticket list with totals for all, open and high-priority tickets, and a row opens the conversation over it. Status, assignee and priority change from menus, and replies, notes and new tickets work in place. Both read the same `data` object, so swapping `layout` re-presents the same tickets and you can route `/inbox` to the table and `/inbox/[id]` to the chat. Every preview is live: open a ticket, reply or create a new one.
 
-**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, plus the library's Select and Liquid Glass surface. `variant` chooses `default`, `minimal`, `glass` or `liquid-glass`, and `color` sets the accent. It has no animation library.
+**How it is built.** Support Desk is plain React and CSS on theme tokens, with animated Lucide icons and the Table block's shared parts (pill tabs, search, popover menus, Undo bar). Rows blur in and glide up when one leaves, the selected row follows a sliding pill, and the layout follows its own container width. It has no animation library and honours `prefers-reduced-motion`. Support Dashboard is built the same way: `variant` chooses `default`, `minimal` or `glass`, and `color` sets the accent through the theme's primary colour.
 
-**When to use it.** Use it as the support inbox of a SaaS product or as a demo of a helpdesk. Use `table` for an overview page and `chat` for resolving one ticket.
+**When to use it.** Use Support Desk as the agent inbox of a SaaS product, where agents work a queue against SLA targets. Use Support Dashboard when your tickets are plain records with a thread, or when you want a glass look over a photo. Use `table` for an overview page and `chat` for resolving one ticket.
 
 ## For AI agents
 
@@ -331,13 +319,37 @@ export default function LiquidGlassDashboard() {
 
 **Agent notes**
 
+- Two items live here: `support-desk` (a modern queue, thread and customer panel with SLA timers and AI replies) and `support-dashboard` (the classic workspace with a table view and a glass look). Ask the user which one they want, then install only that item.
+- Support Desk: import `SupportDesk` from `@/components/custom/blocks/SupportDeskBlock`. Pass `initialTickets` (`DeskTicket[]`, read once) and `user`; add `agents` and `macros` for the Assign and Macros menus, and `onChange`, `onSend` and `onCreate` to save changes. A ticket's `dueIn` is minutes to its SLA target, negative when overdue.
 - Import the default export `SupportDashboard` from `@/components/custom/blocks/Support-dashboard`. It is one registry item; ask the user which look they want first.
 - Pass `data` (`SupportData`) once and switch `layout` between `"chat"` and `"table"`; both read the same tickets.
-- `variant` takes `"default" | "minimal" | "glass" | "liquid-glass"` and `color` takes `"primary" | "indigo" | "rose" | "emerald" | "zinc"`. `bgImage` gives the glass looks a photo.
+- `variant` takes `"default" | "minimal" | "glass"` and `color` takes `"primary" | "indigo" | "rose" | "emerald" | "zinc"`. `bgImage` sets the photo behind the glass look.
 
 </AgentBrief>
 
 ## Props Reference
+
+### SupportDesk
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>initialTickets</code></td><td><code>DeskTicket[]</code></td><td><strong>Required</strong></td><td>The starting tickets, read once. A ticket has <code>id</code>, <code>subject</code>, <code>customer</code>, <code>channel</code>, <code>status</code>, <code>priority</code>, <code>updated</code> and <code>messages</code>, plus optional <code>assignee</code>, <code>tags</code>, <code>dueIn</code>, <code>slaTarget</code>, <code>unread</code>, <code>aiSummary</code> and <code>aiReply</code>.</td></tr>
+      <tr><td><code>user</code></td><td><code>{"{ name, avatar? }"}</code></td><td><strong>Required</strong></td><td>The signed-in agent. They send every reply, and Assigned to me filters on their name.</td></tr>
+      <tr><td><code>agents</code></td><td><code>DeskAgent[]</code></td><td><code>[user]</code></td><td>The people a ticket can be assigned to.</td></tr>
+      <tr><td><code>macros</code></td><td><code>{"{ label, text }[]"}</code></td><td><code>[]</code></td><td>Canned replies for the Macros menu. <code>{"{{name}}"}</code> becomes the customer's first name. The menu is hidden when empty.</td></tr>
+      <tr><td><code>onChange</code></td><td><code>(tickets: DeskTicket[]) =&gt; void</code></td><td>-</td><td>Called with the full list after every change, not on mount.</td></tr>
+      <tr><td><code>onSend</code></td><td><code>(ticketId, message) =&gt; void</code></td><td>-</td><td>Called with the message a reply or note produced.</td></tr>
+      <tr><td><code>onCreate</code></td><td><code>(ticket: DeskTicket) =&gt; void</code></td><td>-</td><td>Called with the ticket the New ticket dialog produced. It is already in the queue, so use this to save it.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td>-</td><td>Sizes the desk. It is 700px tall by default and fills its parent's width.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### SupportDashboard
 
 <div className="overflow-x-auto">
   <table>
@@ -386,14 +398,13 @@ export default function LiquidGlassDashboard() {
           <code>variant</code>
         </td>
         <td>
-          <code>"default" | "minimal" | "glass" | "liquid-glass"</code>
+          <code>"default" | "minimal" | "glass"</code>
         </td>
         <td>
           <code>"default"</code>
         </td>
         <td>
-          Applies distinct visual themes to the borders, backgrounds, and drop
-          shadows of the dashboard components. <code>liquid-glass</code> wraps in an animated liquid SVG frosted stack, while <code>glass</code> provides translucent styling.
+          Picks the surface. <code>default</code> is the soft tray, <code>minimal</code> drops the tray and sits flat on the page, and <code>glass</code> frosts the card over a photo.
         </td>
       </tr>
       <tr>
@@ -404,13 +415,12 @@ export default function LiquidGlassDashboard() {
           <code>"primary" | "indigo" | "rose" | "emerald" | "zinc"</code>
         </td>
         <td>
-          <code>"indigo"</code>
+          <code>"primary"</code>
         </td>
         <td>
-          Applies global accent colors to active states, send buttons, and
-          metric highlights. This is a fixed set — unlike the other blocks it
+          Sets the accent, which is the theme's primary colour. It colours the send button, your messages and the open-ticket total. This is a fixed set — unlike the other blocks it
           does not accept a hex string, and unrecognised values fall back to{" "}
-          <code>"indigo"</code>.
+          <code>"primary"</code>.
         </td>
       </tr>
       <tr>
@@ -424,7 +434,7 @@ export default function LiquidGlassDashboard() {
           <code>Cloudinary landscape URL</code>
         </td>
         <td>
-          Custom scenic backdrop image URL for <code>liquid-glass</code> and <code>glass</code> variants.
+          The photo behind the <code>glass</code> variant.
         </td>
       </tr>
     </tbody>
@@ -433,9 +443,30 @@ export default function LiquidGlassDashboard() {
 
 ## Works with other components
 
+- Use <DocLink to="mailbox">Mailbox</DocLink> when the conversations are plain email rather than tickets with SLA targets.
 - Pair with <DocLink to="dashboard">Dashboard</DocLink> so overview metrics and the inbox share one app shell.
 - Use <DocLink to="ai-chat">AI Chat</DocLink> for the customer-facing side of the conversation.
 - Wrap it in <DocLink to="sidebar">Sidebar Section</DocLink> for app navigation.
+
+## Which support component do I install?
+
+Install `support-desk` for a working agent inbox with SLA timers, internal notes and AI replies. Install `support-dashboard` for the classic three-pane workspace, the table view or the glass look. They take different data, so a project uses one or the other.
+
+## How do the SLA timers work?
+
+Each ticket's `dueIn` is the minutes left to its target and `slaTarget` is the whole window. Zero or less shows an Overdue chip and a full red bar. The component does not tick: update `dueIn` from your own clock or API and pass fresh tickets.
+
+## How do I connect my own AI?
+
+Support Desk shows `aiSummary` and `aiReply` from each ticket and does not call a model itself. Generate them on your server and put them on the ticket. The Suggest a reply button types `aiReply` into the composer so the agent can edit it before sending.
+
+## How do agents create a ticket?
+
+The New ticket button opens a dialog with the customer's name and email, a subject, a channel, a priority and the first message. The ticket joins the open queue in its place by urgency, opens in the conversation with a response timer set by its priority, and an Undo bar can take it back. An email that matches an existing customer reuses their plan and company. `onCreate` receives the ticket.
+
+## What happens when an agent replies?
+
+The reply joins the thread and `onSend` receives it. The first reply assigns an unassigned ticket to the agent, and a reply to a solved ticket reopens it. A note is internal and changes neither.
 
 ## When should I use the chat layout and when the table?
 
@@ -445,9 +476,9 @@ Use `chat` to resolve one ticket with the inbox, thread and details side by side
 
 Pass `data` as a `SupportData` object with tickets, their contacts, messages and SLA. The totals in the table layout are calculated from it.
 
-## What are the four variants?
+## What are the variants?
 
-`default`, `minimal`, `glass` and `liquid-glass`. The glass looks sit well over a photo passed as `bgImage`.
+`default`, `minimal` and `glass`. The glass look sits over a photo, which you can set with `bgImage`.
 
 ## Can I use it without Next.js?
 

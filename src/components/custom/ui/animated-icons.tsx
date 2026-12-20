@@ -1521,3 +1521,95 @@ export const HandshakeIcon = defineIcon("Handshake", "pulse", [
   ["path", {"d":"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"}],
   ["path", {"d":"M3 4h8"}],
 ]);
+
+export const CoinsIcon = defineIcon("Coins", "pop", [
+  ["path", {"d":"M13.744 17.736a6 6 0 1 1-7.48-7.48"}],
+  ["path", {"d":"M15 6h1v4"}],
+  ["path", {"d":"m6.134 14.768.866-.5 2 3.464"}],
+  ["circle", {"cx":"16","cy":"8","r":"6"}],
+]);
+
+export const CopyCheckIcon = defineIcon("CopyCheck", "pop", [
+  ["path", {"d":"m12 15 2 2 4-4"}],
+  ["rect", {"width":"14","height":"14","x":"8","y":"8","rx":"2","ry":"2"}],
+  ["path", {"d":"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}],
+]);
+
+export const RadarIcon = defineIcon("Radar", "spinSlow", [
+  ["path", {"d":"M19.07 4.93A10 10 0 0 0 6.99 3.34"}],
+  ["path", {"d":"M4 6h.01"}],
+  ["path", {"d":"M2.29 9.62A10 10 0 1 0 21.31 8.35"}],
+  ["path", {"d":"M16.24 7.76A6 6 0 1 0 8.23 16.67"}],
+  ["path", {"d":"M12 18h.01"}],
+  ["path", {"d":"M17.99 11.66A6 6 0 0 1 15.77 16.67"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+  ["path", {"d":"m13.41 10.59 5.66-5.66"}],
+]);
+
+export const TargetIcon = defineIcon("Target", "pulse", [
+  ["circle", {"cx":"12","cy":"12","r":"10"}],
+  ["circle", {"cx":"12","cy":"12","r":"6"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+]);
+
+export const FunnelIcon = defineIcon("Funnel", "pulse", [
+  ["path", {"d":"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"}],
+]);
+
+export const ListTodoIcon = defineIcon("ListTodo", "nudgeRight", [
+  ["path", {"d":"M13 5h8"}],
+  ["path", {"d":"M13 12h8"}],
+  ["path", {"d":"M13 19h8"}],
+  ["path", {"d":"m3 17 2 2 4-4"}],
+  ["rect", {"x":"3","y":"4","width":"6","height":"6","rx":"1"}],
+]);
+
+export const ShieldUserIcon = defineIcon("ShieldUser", "pulse", [
+  ["path", {"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],
+  ["path", {"d":"M6.376 18.91a6 6 0 0 1 11.249.003"}],
+  ["circle", {"cx":"12","cy":"11","r":"4"}],
+]);
+
+export const EllipsisVerticalIcon = defineIcon("EllipsisVertical", "bounce", [
+  ["circle", {"cx":"12","cy":"12","r":"1"}],
+  ["circle", {"cx":"12","cy":"5","r":"1"}],
+  ["circle", {"cx":"12","cy":"19","r":"1"}],
+]);
+
+export const GiftIcon = defineIcon("Gift", "wiggle", [
+  ["path", {"d":"M12 7v14"}],
+  ["path", {"d":"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"}],
+  ["path", {"d":"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"}],
+  ["rect", {"x":"3","y":"7","width":"18","height":"4","rx":"1"}],
+]);
+
+export const ChevronsRightIcon = defineIcon("ChevronsRight", "nudgeRight", [
+  ["path", {"d":"m6 17 5-5-5-5"}],
+  ["path", {"d":"m13 17 5-5-5-5"}],
+]);
+
+export const ChevronUpIcon = defineIcon("ChevronUp", "nudgeUp", [
+  ["path", {"d":"m18 15-6-6-6 6"}],
+]);
+
+export const RouteIcon = defineIcon("Route", "draw", [
+  ["path", {"d":"M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15"}],
+  ["circle", {"cx":"18","cy":"19","r":"3"}],
+  ["circle", {"cx":"6","cy":"5","r":"3"}],
+]);
+
+export const PercentIcon = defineIcon("Percent", "pulse", [
+  ["line", {"x1":"19","x2":"5","y1":"5","y2":"19"}],
+  ["circle", {"cx":"6.5","cy":"6.5","r":"2.5"}],
+  ["circle", {"cx":"17.5","cy":"17.5","r":"2.5"}],
+]);
+
+export const FlameIcon = defineIcon("Flame", "pulse", [
+  ["path", {"d":"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"}],
+]);
+
+export const BanknoteIcon = defineIcon("Banknote", "pulse", [
+  ["rect", {"width":"20","height":"12","x":"2","y":"6","rx":"2"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+  ["path", {"d":"M6 12h.01M18 12h.01"}],
+]);

@@ -11,7 +11,6 @@ import { fileUpload } from "./file-upload";
 import { footer } from "./footer";
 import { hero } from "./hero";
 import { loader } from "./loader";
-import { navbar } from "./navbar";
 import { newsletter } from "./newsletter";
 import { notFound } from "./not-found";
 import { pricing } from "./pricing";
@@ -85,6 +84,10 @@ import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
 import { videoAccordion } from "./video-accordion";
+import { hoverPeek } from "./hover-peek";
+import { navbar } from "./navbar";
+import { platformGrid } from "./platform-grid";
+import { topDestinations } from "./top-destinations";
 import type { PageVariants } from "./types";
 
 export type { PageVariants, Variant } from "./types";
@@ -96,7 +99,6 @@ export const pageVariants: PageVariants[] = [
   error,
   hero,
   footer,
-  navbar,
   pricing,
   scrollStack,
   fileUpload,
@@ -178,6 +180,10 @@ export const pageVariants: PageVariants[] = [
   memoriesCard,
   menubar,
   videoAccordion,
+  hoverPeek,
+  navbar,
+  platformGrid,
+  topDestinations,
 ];
 
 /**
@@ -210,11 +216,11 @@ export const NO_CHOICE_NEEDED: string[] = [
   // One look and one `<Installation>`; sorting, tabs, search, paging and
   // selection are props, not variants (audited 2026-12-05).
   "table",
+  // Scroll rows and a bento grid: different structure, data and motion, each its own item
+  // (audited 2026-12-17).
   // One example and one `<Installation>` each, no `variant` prop (audited 2026-11-09).
-  "top-destinations",
   "bento-showcase",
   "flavour-carousel",
-  "platform-grid",
   // One example and one `<Installation>`; the `variant: "masonry-portfolio"` it
   // sets is the only look (audited 2026-11-10).
   "portfolio-showcase",
@@ -233,7 +239,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Interactive rotating semicircle dome process with orbital milestone nodes (single design layout).
   "arc-process",
   // Editorial typography manifesto section with 8-card stacking nature images on hover.
-  "hover-peek",
   // Its two examples are the same surface-neutral card inside a plain card and a
   // liquid-glass panel: the surface comes from the container, nothing inside the card changes
   // (audited 2026-11-25).

@@ -14,6 +14,7 @@ import path from "node:path";
 import { SITE_NAME } from "@/config/site";
 import { formatComponentCount } from "@/lib/component-count";
 import { FORKED_SLUGS, type Framework } from "@/lib/framework";
+import { parseShowcases } from "@/lib/mdx-showcases";
 import { REGISTRY_ADD_ARGS, REGISTRY_NAMESPACE } from "@/lib/registry";
 
 type RegistryItem = {
@@ -104,6 +105,22 @@ export function pageSource(slug: string, framework: Framework): string | undefin
     ? path.join(DOCS_DIR, slug, "_content", `${framework}.mdx`)
     : path.join(DOCS_DIR, slug, "page.mdx");
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : undefined;
+}
+
+/**
+ * Slug -> number of previews its docs page shows (examples across its
+ * `<ExampleShowcase>`s), for pages with more than one. Cards badge the extras.
+ */
+export function previewCounts(slugs: string[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const slug of slugs) {
+    const source = pageSource(slug, "nextjs");
+    const count = source
+      ? parseShowcases(source).reduce((n, show) => n + show.examples.length, 0)
+      : 0;
+    if (count > 1) counts[slug] = count;
+  }
+  return counts;
 }
 
 export const pageExists = (slug: string) =>

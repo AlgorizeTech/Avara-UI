@@ -51,12 +51,12 @@ export function TopProductsSection({
       initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.48, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-xl border border-[#ececef] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
+      className="rounded-xl border border-[color:var(--do-border)] bg-[var(--do-card)] p-4 shadow-[0_1px_2px_rgba(16,24,40,0.03)]"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[#52525b] uppercase">
-          <Box className="size-3.5 text-[#71717a]" />
+        <span className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-[color:var(--do-text-muted)] uppercase">
+          <Box className="size-3.5 text-[color:var(--do-text-subtle)]" />
           <span>{title}</span>
         </span>
         <div className="flex items-center gap-1.5">
@@ -64,13 +64,13 @@ export function TopProductsSection({
             <button
               type="button"
               onClick={() => setOpen((prev) => !prev)}
-              className="inline-flex h-6 items-center gap-1 rounded-md border border-[#e4e4e7] bg-white px-2 text-[10.5px] text-[#3f3f46] hover:bg-[#fafafa] cursor-pointer"
+              className="inline-flex h-6 items-center gap-1 rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] px-2 text-[10.5px] text-[color:var(--do-text-secondary)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
             >
               <span>{currentOpt.label}</span>
-              <ChevronDown className="size-3 text-[#71717a]" />
+              <ChevronDown className="size-3 text-[color:var(--do-text-subtle)]" />
             </button>
             {open && (
-              <div className="absolute right-0 top-7 z-30 w-28 rounded-xl border border-[#e4e4e7] bg-white p-1 shadow-lg">
+              <div className="absolute right-0 top-7 z-30 w-28 rounded-xl border border-[color:var(--do-border-strong)] bg-[var(--do-card)] p-1 shadow-lg">
                 {periodOptions.map((opt) => {
                   const active = opt.label === currentOpt.label;
                   return (
@@ -84,12 +84,12 @@ export function TopProductsSection({
                       className={cn(
                         "flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[10.5px] cursor-pointer",
                         active
-                          ? "bg-[#f4f4f5] font-semibold text-[#111827]"
-                          : "text-[#52525b] hover:bg-[#fafafa]",
+                          ? "bg-[var(--do-muted)] font-semibold text-[color:var(--do-text)]"
+                          : "text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)]",
                       )}
                     >
                       <span>{opt.label}</span>
-                      {active && <Check className="size-3 text-[#111827]" />}
+                      {active && <Check className="size-3 text-[color:var(--do-text)]" />}
                     </button>
                   );
                 })}
@@ -99,7 +99,7 @@ export function TopProductsSection({
           <button
             type="button"
             aria-label="Product chart options"
-            className="relative flex size-6 items-center justify-center rounded-md border border-[#e4e4e7] bg-white text-[#52525b] hover:bg-[#fafafa] cursor-pointer"
+            className="relative flex size-6 items-center justify-center rounded-md border border-[color:var(--do-border-strong)] bg-[var(--do-card)] text-[color:var(--do-text-muted)] hover:bg-[var(--do-muted-hover)] cursor-pointer"
           >
             <BarChart3 className="size-3" />
             <span className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-[#ef4444]" />
@@ -109,8 +109,8 @@ export function TopProductsSection({
 
       {/* Summary Line */}
       <div className="mt-2.5 flex items-center justify-between text-[10.5px]">
-        <span className="text-[#71717a]">{currentOpt.summaryPrefix}</span>
-        <span className="flex items-center gap-1.5 font-semibold text-[#111827] tabular-nums">
+        <span className="text-[color:var(--do-text-subtle)]">{currentOpt.summaryPrefix}</span>
+        <span className="flex items-center gap-1.5 font-semibold text-[color:var(--do-text)] tabular-nums">
           <span>
             <CountUpNumber
               value={Math.round(
@@ -126,7 +126,7 @@ export function TopProductsSection({
       {/* Bar Chart */}
       <div className="mt-3 flex gap-2.5">
         {/* Y-Axis */}
-        <div className="flex h-[156px] flex-col justify-between pb-5 text-right text-[9.5px] text-[#9ca3af] tabular-nums">
+        <div className="flex h-[156px] flex-col justify-between pb-5 text-right text-[9.5px] text-[color:var(--do-text-faint)] tabular-nums">
           {ticks.map((t) => (
             <span key={t}>{t}</span>
           ))}
@@ -156,8 +156,8 @@ export function TopProductsSection({
                     className={cn(
                       "relative flex w-full items-end overflow-hidden rounded-lg p-2",
                       item.tone === "dark" && "bg-[#3f3f46] text-white",
-                      item.tone === "medium" && "bg-[#b4b4bc] text-[#18181b]",
-                      item.tone === "light" && "bg-[#dcdce0] text-[#18181b]",
+                      item.tone === "medium" && "bg-[#b4b4bc] text-[#111827]",
+                      item.tone === "light" && "bg-[#dcdce0] text-[#111827]",
                     )}
                     style={{
                       backgroundImage:
@@ -169,7 +169,7 @@ export function TopProductsSection({
                     </span>
                   </motion.div>
                 </div>
-                <span className="mt-1.5 text-[10.5px] text-[#71717a]">
+                <span className="mt-1.5 text-[10.5px] text-[color:var(--do-text-subtle)]">
                   {item.name}
                 </span>
               </div>

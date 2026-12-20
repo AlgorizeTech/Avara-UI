@@ -3,7 +3,7 @@
   "name": "reviews-stacked",
   "title": "Reviews Stacked",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the 3D stacked cards carousel. Skip the question if the user already named one. Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
+  "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the 3D stacked cards carousel. Skip the question if the user already named one. Portrait review cards stacked in 3D that roll forward on a spring, with arrows and autoplay. Use it for three to five featured quotes.",
   "dependencies": [
     "lucide-react"
   ],

@@ -273,10 +273,6 @@ All 2 options as live previews: https://avaraui.com/view/glass-panel
 
 **When to use it.** A frosted surface in four shapes plus the aurora backdrop it sits on, laid out on a 12-column bento grid. The backdrop's `variant` decides whether the panels are glass, plain solid cards or liquid glass.
 
-**When to use something else:**
-
-- [Profile Page](https://avaraui.com/docs/reactjs/profile-page): for a finished profile built on this glass surface rather than the raw panels.
-
 **Gotchas:**
 
 - These are looks of the one `glass-panel` item: install it once and set `variant` on `GlassBackdrop` from the index. Panels read it through context, and a single `GlassPanel` can override it.
@@ -330,7 +326,7 @@ Returns the enclosing backdrop's `variant` (`"glass"` by default) so your own co
 
 ## Works with other components
 
-- Powers [Booking Card](https://avaraui.com/docs/reactjs/booking-card), [Book Appointment](https://avaraui.com/docs/reactjs/book-appointment), and [Profile Page](https://avaraui.com/docs/reactjs/profile-page).
+- Powers [Booking Card](https://avaraui.com/docs/reactjs/booking-card), [Book Appointment](https://avaraui.com/docs/reactjs/book-appointment).
 - Use [Card](https://avaraui.com/docs/reactjs/card) instead when you want an ordinary bordered card with no aurora.
 
 ## What is the difference between the slab, tile, disc and capsule shapes?

@@ -8,7 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Pricing Section
 
-Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
+Responsive pricing sections in twelve layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
 
 export const pricingData = `const data: PricingData = {
   tabs: [
@@ -129,17 +129,7 @@ ${pricingData}
 
 export default function Pricing() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingCards data={data} variant="default" color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingCards data={data} variant="default" color="primary" counting={true} />
   );
 }`;
 
@@ -151,38 +141,7 @@ ${pricingData}
 export default function ElegantPricing() {
   // Soft top-border accent on the popular card, lighter type.
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingCards data={data} variant="elegant" color="primary" counting={false} />
-      </div>
-    </div>
-  );
-}`;
-
-export const usageMinimal = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
-
-${pricingData}
-
-export default function MinimalPricing() {
-  // No card chrome until hover — the popular plan is marked by a ring.
-  return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingCards data={data} variant="minimal" color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingCards data={data} variant="elegant" color="primary" counting={false} />
   );
 }`;
 
@@ -193,17 +152,7 @@ ${pricingData}
 export default function BorderedPricing() {
   // Hard neo-brutalist edges and offset shadows.
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingCards data={data} variant="bordered" color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingCards data={data} variant="bordered" color="primary" counting={true} />
   );
 }`;
 
@@ -219,26 +168,16 @@ const modules: PricingBuilderModule[] = [
 
 export default function QuoteBuilder() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingBuilder
-          title="Custom Quote Builder"
-          subtitle="Select only the modules you need for your project."
-          basePrice={29}
-          modules={modules}
-          defaultSelected={["auth", "db"]}
-          buttonText="Deploy Custom Stack"
-          color="primary"
-          counting={true}
-        />
-      </div>
-    </div>
+    <PricingBuilder
+      title="Custom Quote Builder"
+      subtitle="Select only the modules you need for your project."
+      basePrice={29}
+      modules={modules}
+      defaultSelected={["auth", "db"]}
+      buttonText="Deploy Custom Stack"
+      color="primary"
+      counting={true}
+    />
   );
 }`;
 
@@ -246,40 +185,36 @@ export const usageTable = `import { PricingTable, type PricingTableData } from "
 
 const data: PricingTableData = {
   plans: [
-    { id: "basic", title: "Basic", price: "$19", buttonText: "Get Started" },
+    { id: "starter", title: "Starter", price: "$12", buttonText: "Start free" },
     {
-      id: "pro",
-      title: "Pro",
-      price: "$49",
-      buttonText: "Upgrade to Pro",
+      id: "team",
+      title: "Team",
+      price: "$36",
+      buttonText: "Upgrade to Team",
       featured: true,
     },
     {
-      id: "ent",
-      title: "Enterprise",
-      price: "$99",
-      buttonText: "Contact Sales",
+      id: "business",
+      title: "Business",
+      price: "$89",
+      buttonText: "Talk to sales",
     },
   ],
   sections: [
     {
-      title: "Core Features",
       features: [
-        { name: "Projects", values: ["5", "25", "Unlimited"] },
-        { name: "Users", values: ["1", "5", "Unlimited"] },
+        { name: "Team seats", values: ["Up to 3", "Up to 25", "Unlimited"] },
+        { name: "Active projects", values: ["5", "50", "Unlimited"] },
         {
           name: "Storage",
           helpText: "Total storage across all projects",
-          values: ["10GB", "100GB", "1TB"],
+          values: ["10 GB", "250 GB", "2 TB"],
         },
-      ],
-    },
-    {
-      title: "Advanced",
-      features: [
-        { name: "Custom Domains", values: [false, true, true] },
-        { name: "Analytics API", values: [false, false, true] },
-        { name: "Priority Support", values: [false, "Email", "24/7 Phone"] },
+        { name: "Version history", values: ["7 days", "90 days", "1 year"] },
+        { name: "Custom domain", values: [false, true, true] },
+        { name: "Single sign-on (SSO)", values: [false, false, true] },
+        { name: "Audit logs", values: [false, false, true] },
+        { name: "Support", values: ["Community", "Email, 24h", "Priority, 1h"] },
       ],
     },
   ],
@@ -287,14 +222,7 @@ const data: PricingTableData = {
 
 export default function ComparePlans() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
-        style={{ backgroundColor: "transparent" }}
-      >
-        <PricingTable data={data} color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingTable data={data} color="primary" counting={true} />
   );
 }`;
 
@@ -302,27 +230,17 @@ export const usageSlider = `import { PricingSlider } from "@/components/custom/b
 
 export default function UsagePricing() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingSlider
-          title="Usage Based Pricing"
-          subtitle="Scale your pricing as your traffic grows."
-          basePrice={29}
-          pricePerStep={10}
-          minViews="10k Views"
-          maxViews="1M+ Views"
-          buttonText="Start 14-Day Free Trial"
-          color="primary"
-          counting={true}
-        />
-      </div>
-    </div>
+    <PricingSlider
+      title="Usage Based Pricing"
+      subtitle="Scale your pricing as your traffic grows."
+      basePrice={29}
+      pricePerStep={10}
+      minViews="10k Views"
+      maxViews="1M+ Views"
+      buttonText="Start 14-Day Free Trial"
+      color="primary"
+      counting={true}
+    />
   );
 }`;
 
@@ -408,18 +326,11 @@ const packages = [
 
 export default function PricingMenu() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
-        style={{ backgroundColor: "transparent" }}
-      >
-        <PricingTypographic
-          packages={packages}
-          color="primary"
-          counting={true}
-        />
-      </div>
-    </div>
+    <PricingTypographic
+      packages={packages}
+      color="primary"
+      counting={true}
+    />
   );
 }`;
 
@@ -427,14 +338,7 @@ export const usagePlans = `import { PricingPlans } from "@/components/custom/blo
 
 export default function InteractiveChecklistPricing() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
-        style={{ backgroundColor: "transparent" }}
-      >
-        <PricingPlans color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingPlans color="primary" counting={true} />
   );
 }`;
 
@@ -481,21 +385,11 @@ ${dotPatternData}
 export default function DotPatternPricing() {
   // A dot-matrix header and corner brackets on each card; featured adds the glow.
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingDotPattern
-          plans={dotPatternPlans}
-          color="primary"
-          counting={true}
-        />
-      </div>
-    </div>
+    <PricingDotPattern
+      plans={dotPatternPlans}
+      color="primary"
+      counting={true}
+    />
   );
 }`;
 
@@ -587,17 +481,7 @@ ${scaleData}
 export default function ScalablePricing() {
   // Two plans side by side, a monthly/annual switch, and a strategy-call footer.
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingScale plans={scalePlansData} color="primary" counting={true} />
-      </div>
-    </div>
+    <PricingScale plans={scalePlansData} color="primary" counting={true} />
   );
 }`;
 
@@ -652,27 +536,192 @@ ${plansProData}
 
 export default function WorkspacePlanSelector() {
   return (
-    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
-      <div
-        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
-        style={{
-          backgroundColor:
-            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
-        }}
-      >
-        <PricingPlansPro
-          title="Choose Your Workspace"
-          plans={plansProItems}
-          defaultSelectedPlanId="scale"
-          discountBadge="SAVE 20%"
-          counting={true}
-        />
-      </div>
-    </div>
+    <PricingPlansPro
+      title="Choose Your Workspace"
+      plans={plansProItems}
+      defaultSelectedPlanId="scale"
+      discountBadge="SAVE 20%"
+      counting={true}
+    />
   );
 }`;
 
-<ExampleShowcase minHeight={510} headingLevel={2}
+export const usageSpotlight = `import { PricingSpotlight } from "@/components/custom/blocks/PricingSpotlightBlock";
+
+export default function PricingPage() {
+  return (
+    <PricingSpotlight
+      title="Pricing that grows with your team"
+      subtitle="Start free for 14 days. Change or cancel whenever you like."
+      yearlySaveText="Save 20%"
+      defaultBilling="yearly"
+      footnote="14-day money-back guarantee. No credit card needed to start."
+      plans={[
+        {
+          id: "starter",
+          title: "Starter",
+          description: "For one person shipping a first project. Upgrade when a teammate joins.",
+          monthlyPrice: 19,
+          yearlyPrice: 15,
+          usage: "1,000 AI credits a month",
+          features: ["3 active projects", "Community support", "Basic analytics"],
+          buttonText: "Start free trial",
+          href: "/signup?plan=starter",
+        },
+        {
+          id: "growth",
+          title: "Growth",
+          description: "For small teams that ship weekly. Upgrade when you need approvals.",
+          monthlyPrice: 49,
+          yearlyPrice: 39,
+          usage: "10,000 AI credits a month",
+          featuresTitle: "Everything in Starter, plus",
+          features: ["Unlimited projects", "Up to 10 teammates", "Priority support"],
+          buttonText: "Start free trial",
+          href: "/signup?plan=growth",
+          featured: true,
+          badge: "Most popular",
+        },
+        {
+          id: "scale",
+          title: "Scale",
+          description: "For companies with security reviews. Talk to us for volume pricing.",
+          priceLabel: "Custom",
+          usage: "Pooled credits, volume discounts",
+          featuresTitle: "Everything in Growth, plus",
+          features: ["SSO and SAML", "Audit logs", "99.9% uptime SLA"],
+          buttonText: "Talk to sales",
+          href: "/contact",
+        },
+      ]}
+    />
+  );
+}`;
+
+export const usageEngagement = `import { PricingEngagement } from "@/components/custom/blocks/PricingEngagementBlock";
+
+export default function ServicesPricing() {
+  return (
+    <PricingEngagement
+      titleLines={["Craft, Tailored to Your Pace,", "Always Ready When You Need."]}
+      subtitle="Select a single-scope sprint or a monthly partnership."
+      avatars={[
+        { name: "Elena Rostova", src: "/team/elena.jpg" },
+        { name: "Marcus Vance", src: "/team/marcus.jpg" },
+      ]}
+      plans={[
+        {
+          id: "starter",
+          badge: "STARTER",
+          index: "// 01 - 03",
+          monthlyPrice: 990,
+          yearlyPrice: 792,
+          period: "/month",
+          description: "For studios needing steady visual support.",
+          features: ["1 core deliverable a month", "Direct inbox support", "2 feedback rounds"],
+          buttonText: "SELECT THIS TIER",
+          href: "/book?tier=starter",
+        },
+        {
+          id: "studio",
+          badge: "STUDIO",
+          popularBadge: "Top Choice",
+          index: "// 02 - 03",
+          monthlyPrice: 2400,
+          yearlyPrice: 1920,
+          period: "/month",
+          description: "For brands scaling high-impact launches.",
+          features: ["2 core deliverables a month", "Unlimited quick tweaks", "Weekly sync call"],
+          buttonText: "SELECT THIS TIER",
+          href: "/book?tier=studio",
+          featured: true,
+        },
+        {
+          id: "bespoke",
+          badge: "BESPOKE",
+          index: "// 03 - 03",
+          fixedTitle: "Scoped Sprint",
+          description: "For teams with custom goals.",
+          features: ["Tailored project roadmap", "Lead creative oversight"],
+          buttonText: "GET IN TOUCH",
+          href: "/contact",
+        },
+      ]}
+    />
+  );
+}`;
+
+export const usageRetainer = `import { PricingRetainer } from "@/components/custom/blocks/PricingRetainerBlock";
+
+export default function RetainerPricing() {
+  return (
+    <PricingRetainer
+      label="Engagement Tiers"
+      titleLines={["Modular Plans Built", "For Every Chapter", "of Scale."]}
+      tiers={[
+        {
+          id: "blueprint",
+          title: "Clarity Blueprint",
+          subtitle: "Ideal for founders validating direction before a full design sprint.",
+          features: ["Product and identity audit", "UX opportunity mapping", "90-day execution schedule"],
+          price: 2900,
+          period: "/Month",
+          buttonText: "Start Blueprint",
+          href: "/start?tier=blueprint",
+        },
+        {
+          id: "studio",
+          title: "Dedicated Studio",
+          subtitle: "Designed for scaling teams shipping continuous updates.",
+          features: ["Everything in Clarity Blueprint", "Weekly sprint cadence", "Direct founder channel"],
+          price: 5800,
+          period: "/Month",
+          buttonText: "Partner With Us",
+          href: "/start?tier=studio",
+          featured: true,
+        },
+        {
+          id: "alliance",
+          title: "Custom Alliance",
+          subtitle: "Tailored for multi-product organizations.",
+          features: ["Everything in Dedicated Studio", "Embedded engineering pod"],
+          buttonText: "Request Proposal",
+          href: "/contact",
+        },
+      ]}
+    />
+  );
+}`;
+
+<ExampleShowcase minHeight={780} headingLevel={2}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-engagement" usage="below" />}
+  examples={[
+    {
+      title: "Engagement tiers",
+      subheading: "Agency and studio tiers in square cards, with a social-proof row and a monthly/annual switch. Works in light and dark.",
+      propNotes: [
+        {
+          prop: "fixedTitle",
+          effect:
+            "replaces the price with a label for a scoped or custom plan.",
+        },
+        {
+          prop: "featuredImage",
+          effect:
+            "puts a photo behind the dark card; without it the card gets an accent glow.",
+        },
+      ],
+      props: { layout: "engagement", counting: true },
+      usage: usageEngagement,
+      code: extractCode("src/components/custom/blocks/PricingEngagementBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={510}
   name="pricing"
   colorControl
   columns={1}
@@ -705,6 +754,150 @@ export default function WorkspacePlanSelector() {
       props: { layout: "plans-pro", variant: "plans-pro", counting: true },
       usage: usagePlansPro,
       code: extractCode("src/components/custom/blocks/PricingPlansProBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-scale" usage="below" />}
+  examples={[
+    {
+      title: "Scale cards",
+      subheading: "Modern dual-card layout with launch & scale plans, monthly/annual toggle, and bottom strategy call CTA.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"scale"',
+          effect:
+            "for the dual-panel launch & scale cards with a bottom strategy-call banner.",
+        },
+        {
+          lead: "Render",
+          prop: "PricingScale",
+          effect:
+            "with `plans` as `{ monthly, annually }` — two plans each. A plan's `popularBadgeText` and `featuresTitle` label the highlighted card and its list; `footerTitle`, `footerSubtitle` and `footerCtaText` / `footerCtaHref` write the strategy-call strip.",
+        },
+      ],
+      props: { layout: "scale", variant: "scale", counting: true },
+      usage: usageScale,
+      code: extractCode("src/components/custom/blocks/PricingScaleBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-typographic" usage="below" />}
+  examples={[
+    {
+      title: "Typographic menu",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"typographic"',
+          effect:
+            "for an editorial horizontal list layout.",
+        },
+        {
+          prop: "data",
+          effect:
+            "on `PricingTypographic` takes every plan in one array; tag each with `billingCycle` to drive the monthly/yearly switch — a `ToggleGroup` in the block's `color`.",
+        },
+      ],
+      props: { layout: "typographic", variant: "typographic", counting: true },
+      usage: usageTypographic,
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-plans" usage="below" />}
+  examples={[
+    {
+      title: "Interactive service checklist",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"plans"',
+          effect:
+            "for an interactive service toggle checklist and live quote card.",
+        },
+        {
+          prop: "PricingPlans",
+          effect:
+            "calculates estimated cost based on selected services (Design, Development, Fast Track).",
+        },
+      ],
+      props: { layout: "plans", variant: "plans", counting: true },
+      usage: usagePlans,
+      code: extractCode("src/components/custom/blocks/PricingPlansBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={700}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-retainer" usage="below" />}
+  examples={[
+    {
+      title: "Retainer tiers",
+      subheading: "Three monthly retainers that slide in one after another, with a proposal-only third tier. Works in light and dark.",
+      propNotes: [
+        {
+          prop: "tiers",
+          effect:
+            "takes one entry per retainer; leave out `price` for a tier that is quoted on request.",
+        },
+        {
+          prop: "featuredImage",
+          effect:
+            "adds an image behind the dark tier.",
+        },
+      ],
+      props: { layout: "retainer", counting: true },
+      usage: usageRetainer,
+      code: extractCode("src/components/custom/blocks/PricingRetainerBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={760}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-spotlight" usage="below" />}
+  examples={[
+    {
+      title: "Spotlight plans",
+      subheading: "Three plans with a sliding billing switch, a pointer-following glow and a highlighted recommended plan.",
+      propNotes: [
+        {
+          prop: "plans",
+          effect:
+            "takes one entry per plan. Write `description` as who it is for and when to upgrade, and set `usage` to what the price buys.",
+        },
+        {
+          prop: "featured",
+          effect:
+            "on one plan inverts its card and adds the badge.",
+        },
+      ],
+      props: { layout: "spotlight", counting: true },
+      usage: usageSpotlight,
+      code: extractCode("src/components/custom/blocks/PricingSpotlightBlock.tsx"),
     },
   ]}
 />
@@ -764,20 +957,6 @@ export default function WorkspacePlanSelector() {
       usage: usageElegant,
     },
     {
-      title: "Minimal cards",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimal"',
-          effect:
-            "to drop the card borders — the popular plan is marked by a single ring instead.",
-        },
-      ],
-      props: { layout: "cards", variant: "minimal", counting: true },
-      usage: usageMinimal,
-    },
-    {
       title: "Bordered cards",
       propNotes: [
         {
@@ -821,37 +1000,6 @@ export default function WorkspacePlanSelector() {
       props: { layout: "dot-pattern", variant: "dot-pattern", counting: true },
       usage: usageDotPattern,
       code: extractCode("src/components/custom/blocks/PricingDotPatternBlock.tsx"),
-    },
-  ]}
-/>
-
-<ExampleShowcase minHeight={480}
-  name="pricing"
-  colorControl
-  columns={1}
-  installation={<Installation name="pricing-scale" usage="below" />}
-  examples={[
-    {
-      title: "Scale cards",
-      subheading: "Modern dual-card layout with launch & scale plans, monthly/annual toggle, and bottom strategy call CTA.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"scale"',
-          effect:
-            "for the dual-panel launch & scale cards with a bottom strategy-call banner.",
-        },
-        {
-          lead: "Render",
-          prop: "PricingScale",
-          effect:
-            "with `plans` as `{ monthly, annually }` — two plans each. A plan's `popularBadgeText` and `featuresTitle` label the highlighted card and its list; `footerTitle`, `footerSubtitle` and `footerCtaText` / `footerCtaHref` write the strategy-call strip.",
-        },
-      ],
-      props: { layout: "scale", variant: "scale", counting: true },
-      usage: usageScale,
-      code: extractCode("src/components/custom/blocks/PricingScaleBlock.tsx"),
     },
   ]}
 />
@@ -940,70 +1088,13 @@ export default function WorkspacePlanSelector() {
   ]}
 />
 
-<ExampleShowcase minHeight={480}
-  name="pricing"
-  colorControl
-  columns={1}
-  installation={<Installation name="pricing-typographic" usage="below" />}
-  examples={[
-    {
-      title: "Typographic menu",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"typographic"',
-          effect:
-            "for an editorial horizontal list layout.",
-        },
-        {
-          prop: "data",
-          effect:
-            "on `PricingTypographic` takes every plan in one array; tag each with `billingCycle` to drive the monthly/yearly switch — a `ToggleGroup` in the block's `color`.",
-        },
-      ],
-      props: { layout: "typographic", variant: "typographic", counting: true },
-      usage: usageTypographic,
-    },
-  ]}
-/>
-
-<ExampleShowcase minHeight={480}
-  name="pricing"
-  colorControl
-  columns={1}
-  installation={<Installation name="pricing-plans" usage="below" />}
-  examples={[
-    {
-      title: "Interactive service checklist",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"plans"',
-          effect:
-            "for an interactive service toggle checklist and live quote card.",
-        },
-        {
-          prop: "PricingPlans",
-          effect:
-            "calculates estimated cost based on selected services (Design, Development, Fast Track).",
-        },
-      ],
-      props: { layout: "plans", variant: "plans", counting: true },
-      usage: usagePlans,
-      code: extractCode("src/components/custom/blocks/PricingPlansBlock.tsx"),
-    },
-  ]}
-/>
-
 ## About Shadcn Pricing Section
 
-**What it is.** Nine independent layouts, each its own item: `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant`, `minimal` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
+**What it is.** Twelve independent layouts, each its own item: `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. It installs with the library's Button, Tilted Card and Toggle Group. Links render through `linkComponent`, which defaults to `<a>`, and the accent is set in `ui/pricing-theme.ts`, which installs alongside.
 
-**When to use it.** Use `PricingCards` for classic tiers, `PricingTable` when plans differ by many features, `PricingSlider` for usage-based pricing and `PricingBuilder` or `PricingPlans` when buyers assemble a quote from modules or services. Pick `PricingTypographic` for an editorial price menu.
+**When to use it.** Use `PricingSpotlight` for a modern SaaS plan grid, `PricingEngagement` or `PricingRetainer` for agency and studio retainers, `PricingCards` for classic tiers, `PricingTable` when plans differ by many features, `PricingSlider` for usage-based pricing and `PricingBuilder` or `PricingPlans` when buyers assemble a quote from modules or services. Pick `PricingTypographic` for an editorial price menu.
 
 ## For AI agents
 
@@ -1023,7 +1114,7 @@ export default function WorkspacePlanSelector() {
 **Agent notes**
 
 - Nine registry items, one per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
-- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | minimal | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
+- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
 - The old `Pricing` file still re-exports every layout (and the old `variant` values) for one release. Do not use it in new code.
 - Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
 
@@ -1064,14 +1155,14 @@ export default function WorkspacePlanSelector() {
         </td>
         <td>
           <code>
-            "default" | "elegant" | "minimal" | "bordered"
+            "default" | "elegant" | "bordered"
           </code>
         </td>
         <td>
           <code>"default"</code>
         </td>
         <td>
-          The card skin. <code>bordered</code> uses neo-brutalist edges, <code>elegant</code> uses soft border-top accents and <code>minimal</code> drops the card surface. The old <code>dot-pattern</code>, <code>scale</code> and <code>plans-pro</code> values still work through the deprecated <code>Pricing</code> file; use <code>PricingDotPattern</code>, <code>PricingScale</code> or <code>PricingPlansPro</code> instead.
+          The card skin. <code>bordered</code> uses neo-brutalist edges, and <code>elegant</code> uses a soft accent border on the popular plan. The old <code>dot-pattern</code>, <code>scale</code> and <code>plans-pro</code> values still work through the deprecated <code>Pricing</code> file; use <code>PricingDotPattern</code>, <code>PricingScale</code> or <code>PricingPlansPro</code> instead.
         </td>
       </tr>
       <tr>
@@ -1484,7 +1575,7 @@ export default function WorkspacePlanSelector() {
 
 ## Which pricing layout do I install?
 
-Each layout is its own item (`pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
+Each layout is its own item (`pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
 
 ## How do I change the accent colour?
 

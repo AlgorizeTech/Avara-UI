@@ -4,11 +4,11 @@ export const metadata = docsPageMetadata("newsletter");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractMotionCode } from "@/lib/code";
+import { extractCode, extractMotionCode } from "@/lib/code";
 
 # Shadcn Newsletter
 
-A newsletter sign-up section in three layouts, built from the library's own pieces.
+A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces.
 
 export const toMotion = (code) => code.replace("/blocks/NewsletterBlock", "/blocks/motion/NewsletterBlock");
 
@@ -160,6 +160,70 @@ export default function Signup() {
       usage: { gsap: usagePortraits, motion: toMotion(usagePortraits) },
       code: extractMotionCode("src/components/custom/blocks/NewsletterBlock.tsx"),
       minHeight: 350,
+    },
+  ]}
+/>
+
+export const usageCrowd = `"use client";
+
+import { Hexagon, Layers, Orbit, Waves } from "lucide-react";
+import { NewsletterCrowd } from "@/components/custom/blocks/NewsletterCrowdBlock";
+
+// Photo from Pexels, free to use. Any studio group shot on a white ground works.
+const CROWD = "https://images.pexels.com/photos/8770952/pexels-photo-8770952.jpeg?auto=compress&cs=tinysrgb&w=1200";
+
+const LOGOS = [
+  { name: "Fernway", mark: <Hexagon /> },
+  { name: "Quillo", mark: <Orbit /> },
+  { name: "Brightpath", mark: <Waves /> },
+  { name: "Layerly", mark: <Layers /> },
+];
+
+export default function Signup() {
+  return (
+    <NewsletterCrowd
+      image={CROWD}
+      imageAlt="Readers reaching toward the camera"
+      logos={LOGOS}
+      // Resolve to show the thank-you; throw an Error to show its message.
+      onSubscribe={async (email) => {
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error("We couldn't subscribe that address.");
+      }}
+    />
+  );
+}
+`;
+
+<ExampleShowcase headingLevel={2}
+  name="newsletter-crowd"
+  columns={1}
+  installation={<Installation name="newsletter-crowd" usage="below" />}
+  examples={[
+    {
+      title: "Crowd",
+      subheading: "A group photo rises out of the panel, the headline overlaps its fade, and the logos drift along the foot. Type an address and press Subscribe Now.",
+      propNotes: [
+        {
+          prop: "image",
+          effect:
+            "is a studio group photo on a white or light ground. It is multiplied into the panel so only the people remain, and inverted in dark mode.",
+        },
+        {
+          lead: "Return a promise from",
+          prop: "onSubscribe",
+          effect:
+            "to keep the button busy — resolve to show the thank-you, throw an Error to show its message under the form.",
+        },
+      ],
+      props: {},
+      usage: usageCrowd,
+      code: extractCode("src/components/custom/blocks/NewsletterCrowdBlock.tsx"),
+      minHeight: 560,
     },
   ]}
 />
@@ -381,7 +445,7 @@ export default function Signup() {
 
 ## Which newsletter layout should I pick?
 
-Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
+Use Crowd (the `newsletter-crowd` item) for a clean, photo-led panel with one field and a row of logos. Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
 
 ## How do I handle the submit?
 

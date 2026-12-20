@@ -109,7 +109,7 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
   "image-viewer": { width: LARGE_WIDTH, props: { variant: "viewer", defaultImage: 2 } },
   newsletter: { width: LARGE_WIDTH, props: { variant: "portraits", rounded: true } },
   pricing: { width: LARGE_WIDTH, props: { layout: "plans-pro", variant: "plans-pro", counting: true } },
-  "profile-page": { width: LARGE_WIDTH, props: { rounded: true, variant: "solid" } },
+  "profile-page": { width: LARGE_WIDTH },
   reviews: { width: LARGE_WIDTH, props: { variant: "interactive-testimonial-switcher" } },
   waitlist: { width: LARGE_WIDTH, props: { variant: "launch" } },
   footer: { width: LARGE_WIDTH, props: { variant: "architectural-liquid", blueprintWordmark: "Avara UI" } },
@@ -228,8 +228,8 @@ export const PREVIEW_VARIANTS = {
     component: scene(() => import("./catalog-scenes/OverlayScene")),
     width: LARGE_WIDTH,
     props: {
-      demo: "product-details",
-      demoProps: { variant: "floating-card-glass" },
+      demo: "product-details-floating-card",
+      demoProps: {},
       steps: [],
       minHeight: 0,
       // The shipping, exchange and authenticity strip closing the card is left out of the catalog.
@@ -240,6 +240,11 @@ export const PREVIEW_VARIANTS = {
     image: "/assets/previews/navbar-mega-nav.webp",
     imageDark: "/assets/previews/navbar-mega-nav-dark.webp",
     alt: "The e-commerce mega nav with the Protein menu open: product cards, goal chips and a promo card.",
+  },
+  "dashboard-logistics": {
+    image: "/assets/previews/dashboard-logistics.webp",
+    imageDark: "/assets/previews/dashboard-logistics-dark.webp",
+    alt: "The logistics overview dashboard: sidebar, order stats, package details, speed gauge, order timeline and route map.",
   },
   "sidebar-curved": {
     image: "/assets/previews/sidebar-curved.webp",
@@ -518,6 +523,7 @@ const SLUG_VARIANT: Record<string, PreviewVariantKey> = {
   hero: "hero-daring-designs",
   navbar: "navbar-mega-nav",
   sidebar: "sidebar-curved",
+  dashboard: "dashboard-logistics",
   "support-dashboard": "support-ticket-workspace",
   "product-details": "product-details-floating-glass",
 };

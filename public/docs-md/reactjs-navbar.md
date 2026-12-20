@@ -1,272 +1,200 @@
 ---
 title: "Shadcn Navbar"
-description: "Responsive navbars and headers: a spotlight pill, centered, floating, minimal and glass navbars, and an e-commerce mega menu. Free shadcn/ui Navbar block."
+description: "Shadcn Navbar. Four navbars: an e-commerce store header, a floating pill with a sliding indicator, a SaaS mega menu with a morphing panel."
 url: https://avaraui.com/docs/nextjs/navbar
 ---
 
 # Shadcn Navbar
 
-A responsive navigation bar in seven designs, with a slide-out menu on mobile.
+Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/navbar.json
+npx shadcn@latest add https://avaraui.com/r/navbar-simple.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/navbar
+npx shadcn@latest add @avara-ui/navbar-simple
 ```
 
-### Navbar
+### Navbar Simple: logo, links and dropdowns
 
-The default bar: wordmark, desktop links with dropdowns, and a mobile drawer.
+The everyday header: dropdowns are Popovers, and a slot at the right takes extras such as a theme switch.
 
-- Set `color="indigo" | "rose" | "emerald" | "zinc" | "primary" | "#hex"` themes the logo mark icon and the primary call-to-action button.
+- Set `layout="left" | "center"` to place the links after the logo or in the middle.
 
 ```tsx
-import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
 
 export default function SiteHeader() {
-  return (
-    <NavbarBlock
-      variant="default"
-      color="indigo"
-      logoText="Nexus"
-    />
-  );
+  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="left" variant="default" />;
 }
 ```
 
-### Centered
+### Centered and glass
 
-- Set `variant="centered"` to balance the logo in the middle with links either side.
-
-```tsx
-import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function CenteredHeader() {
-  // Logo in the middle, links split either side.
-  return (
-    <NavbarBlock
-      variant="centered"
-      logoText="Nexus"
-    />
-  );
-}
-```
-
-### Floating
-
-- Set `variant="floating"` for a pill-shaped glass bar that hovers over the hero.
+- Set `variant="glass"` for a frosted bar that blurs the page scrolling under it.
 
 ```tsx
-import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
+import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
 
-export default function LandingHeader() {
-  // A pill that floats over the hero — pair it with a colorful background.
-  return (
-    <NavbarBlock
-      variant="floating"
-      logoText="Nexus"
-    />
-  );
-}
-```
-
-### Minimal
-
-- Set `variant="minimal"` to drop the border and background entirely.
-
-```tsx
-import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function MinimalHeader() {
-  // Borderless and transparent — lets the page behind it show through.
-  return (
-    <NavbarBlock
-      variant="minimal"
-      logoText="Nexus"
-    />
-  );
-}
-```
-
-### Glass
-
-- Set `variant="glass"` to keep the full-width bar but blur whatever scrolls beneath it.
-
-```tsx
-import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function GlassHeader() {
-  // Full-width bar with a backdrop blur, so content scrolls under it.
-  return (
-    <NavbarBlock
-      variant="glass"
-      logoText="Nexus"
-    />
-  );
-}
-```
-
-### E-Commerce Mega Nav
-
-A conversion-focused store bar with an announcement strip, mega menus, live search and a cart badge, plus a drill-down mobile drawer.
-
-- Use `variant="ecommerce-mega-nav"` adds the announcement bar, mega menus, cart indicator and drill-down drawer.
-- Pass `logoText="NUTRIFY"` is the brand name in both the desktop bar and the mobile drawer.
-
-```tsx
-import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
-
-export default function EcommerceHeader() {
-  // A conversion-focused E-Commerce Mega Nav with announcement bar,
-  // persistent mega menu panel, product previews, promo banners, cart, and mobile drawer.
-  return (
-    <NavbarBlock
-      variant="ecommerce-mega-nav"
-      color="primary"
-      logoText="NUTRIFY"
-    />
-  );
+export default function SiteHeader() {
+  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="center" variant="glass" />;
 }
 ```
 
 ## About Shadcn Navbar
 
-**What it is.** A navigation bar with seven designs chosen by `variant`: `default`, `floating`, `centered`, `minimal`, `glass`, `spotlight` and an `ecommerce-mega-nav` with a categories bar, search, cart and a full-width mega menu. Every design collapses to a hamburger drawer on small screens.
+**What it is.** Four navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns, a `layout` of `left` or `center` and a `glass` surface. All collapse into a slide-in menu on phones.
 
-**How it is built.** Plain React and CSS transitions with theme tokens, `lucide-react` icons and the library's Button, and no animation library. The mobile drawer fades in and slides from the right, and the shipped CSS removes that motion under `prefers-reduced-motion`. Links render through `linkComponent`, which defaults to `<a>`.
+**How it is built.** Composed from this library's own [Popover](https://avaraui.com/docs/reactjs/popover), [Dialog](https://avaraui.com/docs/reactjs/dialog) and [Drawer](https://avaraui.com/docs/reactjs/drawer), with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The three SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
 
-**When to use it.** Use it as the top bar of a marketing site or an online store. Reach for `ecommerce-mega-nav` when you have categories, search and a cart, and for `minimal`, `centered` or `glass` on a simple landing page.
+**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
 
 ## For AI agents
 
 **When to use**
 
-- The top navigation of a landing page, product site or portfolio
-- A store header with a mega menu, search and a cart (`ecommerce-mega-nav`)
+- The top navigation of a site: a store, a landing page, a product site or a docs site
+- A header with dropdown menus, a search and a cart (`navbar`), or a floating indicator pill (`navbar-pill`)
 
 **When not to use**
 
-- A navigation list for an app or dashboard: use [Sidebar Section](https://avaraui.com/docs/reactjs/sidebar)
+- Navigation down the side of an app: use [Sidebar Section](https://avaraui.com/docs/reactjs/sidebar)
 - A trail showing where the visitor is: use [Breadcrumb](https://avaraui.com/docs/reactjs/breadcrumb)
 
 **Agent notes**
 
-- Import `{ Navbar }` from `@/components/custom/blocks/NavbarBlock`. It is one registry item; pick the design with `variant` and ask the user which one they want first.
-- In Next.js pass `linkComponent={Link}` from `next/link` for client-side navigation; the block never imports it itself.
-- `color` and `logoText` set the accent and the brand text.
+- These are four separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega` or `navbar-simple`), then install only that one.
+- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }` or `{ NavbarSimpleBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
+- The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
-**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 7 options as live previews: https://avaraui.com/view/navbar
+All 5 options as live previews: https://avaraui.com/view/navbar
 
-**When to use it.** The site header. Seven designs of one responsive navigation bar, from a plain bar with dropdowns to a full e-commerce mega menu; each handles desktop dropdowns and a mobile drawer.
-
-**When to use something else:**
-
-- [Sidebar](https://avaraui.com/docs/reactjs/sidebar): for navigation down the side of an app rather than across the top.
+**When to use it.** A site header in four designs: a store header, a floating pill, a mega-menu bar and a simple everyday header.
 
 **Gotchas:**
 
-- All seven are looks of the one `navbar` item: install it once and set `variant` from the index. Do not install it again per look.
+- Each design is its own item; install only the one the user picks. For `navbar-simple`, set `layout` and `variant` from the index.
 
-### The 7 variants
+### The 5 variants
 
-1. **Default navbar** (`default`): The default bar: wordmark, desktop links with dropdowns, and a mobile drawer.
-   - Live: https://avaraui.com/view/navbar/default
-   - Best for: most sites that need a standard header
-   - Avoid if: you want the header to float over a hero or to carry a mega menu
-   - Traits: wordmark, dropdown menus, mobile drawer, themed call to action
+1. **Store navbar** (`store`): An announcement strip, search, a live cart and product mega menus with promos.
+   - Live: https://avaraui.com/view/navbar/store
+   - Best for: an online shop
+   - Avoid if: you have no products or cart
+   - Traits: announcement strip, command search, live cart, product mega menus
    - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"default"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar
-2. **Centred navbar** (`centered`): Balances the logo in the middle with links either side.
-   - Live: https://avaraui.com/view/navbar/centered
-   - Best for: brand-led sites, portfolios and studios where the logo should anchor the header
-   - Avoid if: you have many links (they split across two sides)
-   - Traits: logo in the middle, links either side, mobile drawer
-   - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"centered"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#centered
-3. **Minimal navbar** (`minimal`): Drops the border and background entirely so the links sit directly on the page.
-   - Live: https://avaraui.com/view/navbar/minimal
-   - Best for: clean, content-first pages and hero sections that run to the top edge
-   - Avoid if: the page behind the bar is busy (links have no backing)
-   - Traits: no border, no background, mobile drawer
-   - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#minimal
-4. **Glass navbar** (`glass`): A full-width bar that blurs whatever scrolls beneath it.
-   - Live: https://avaraui.com/view/navbar/glass
-   - Best for: long pages with imagery, where the bar should stay readable as content passes under it
-   - Avoid if: you want a floating pill rather than a full-width bar
-   - Traits: full width, backdrop blur, mobile drawer
-   - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#glass
-5. **Floating navbar** (`floating`): A pill-shaped glass bar that hovers over the hero.
-   - Live: https://avaraui.com/view/navbar/floating
-   - Best for: landing pages with a full-bleed hero the header should sit on top of
-   - Avoid if: you want a header that fills the full width
-   - Traits: pill shape, glass, hovers over content
-   - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"floating"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#floating
-6. **Spotlight pill navbar** (`spotlight`): A pill that shrinks and blurs as you scroll, with a sliding hover indicator and a roll-up call-to-action button.
-   - Live: https://avaraui.com/view/navbar/spotlight
-   - Best for: product and agency sites that want a polished, animated header
-   - Avoid if: you want a static header with no scroll-reactive behaviour
-   - Traits: scroll-reactive shrink, blur, sliding hover pill, roll-up call to action
-   - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"spotlight"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#spotlight-pill-navbar
-7. **E-commerce mega nav** (`ecommerce-mega-nav`): An announcement bar, mega menus with product cards and promo banners, a cart indicator and a mobile drawer.
-   - Live: https://avaraui.com/view/navbar/ecommerce-mega-nav
-   - Best for: online stores with several product categories
-   - Avoid if: your site has a handful of pages and no catalogue
-   - Traits: announcement bar, mega menus, product cards, promo banners, cart indicator
-   - Install: `npx shadcn@latest add @avara-ui/navbar`
-   - Set these props: `{"variant":"ecommerce-mega-nav"}`
-   - Docs: https://avaraui.com/docs/nextjs/navbar#e-commerce-mega-nav
+   - Docs: https://avaraui.com/docs/nextjs/navbar#store-navbar
+2. **Floating pill** (`pill`): A floating pill with a sliding active indicator that narrows once the page scrolls.
+   - Live: https://avaraui.com/view/navbar/pill
+   - Best for: a landing page with up to six links
+   - Avoid if: you have many sections or dropdowns
+   - Traits: floating, sliding indicator, shrinks on scroll
+   - Install: `npx shadcn@latest add @avara-ui/navbar-pill`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-pill-floating-bar-with-a-sliding-indicator
+3. **Morphing mega menu** (`mega`): One panel that resizes and slides under each trigger instead of swapping.
+   - Live: https://avaraui.com/view/navbar/mega
+   - Best for: a product with sections worth browsing
+   - Avoid if: you have only a few plain links
+   - Traits: mega menu, morphing panel, hover triggers
+   - Install: `npx shadcn@latest add @avara-ui/navbar-mega`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-mega-one-panel-that-morphs-between-sections
+4. **Simple header** (`simple`): Logo, links after the logo and Popover dropdowns, with a slot at the right for extras.
+   - Live: https://avaraui.com/view/navbar/simple
+   - Best for: most sites that need a plain header
+   - Avoid if: you want a mega menu or a floating bar
+   - Traits: left links, dropdowns, right-hand slot
+   - Install: `npx shadcn@latest add @avara-ui/navbar-simple`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-simple-logo-links-and-dropdowns
+5. **Centered glass header** (`simple-glass`): The simple header with centered links on a frosted bar that blurs the page scrolling under it.
+   - Live: https://avaraui.com/view/navbar/simple-glass
+   - Best for: a header over imagery or a gradient
+   - Avoid if: your page background is a flat opaque colour
+   - Traits: centered links, frosted glass, backdrop blur
+   - Install: `npx shadcn@latest add @avara-ui/navbar-simple`
+   - Set these props: `{"layout":"center","variant":"glass"}`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#centered-and-glass
 
 ## Props Reference
 
+### Navbar (store)
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "floating" \| "centered" \| "minimal" \| "glass" \| "spotlight" \| "ecommerce-mega-nav"` | `"default"` | Determines the structural layout and positioning of the navbar. Use `"ecommerce-mega-nav"` for a full-featured e-commerce header with announcement bar, product-rich mega menus, cart, and mobile drawer. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies global color themes to the logo icon and primary Call-to-Action button. Accepts named themes or valid hex codes (e.g. `"#8b5cf6"`). |
-| `logoText` | `string` | `"Nexus"` | The text displayed next to the logo mark. |
-| `linkComponent` | `React.ElementType` | `"a"` | The React component used for internal links. In Next.js, pass `next/link` to preserve client-side routing. |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | The accent. Accepts a named theme or a hex such as `"#8b5cf6"`. |
+| `logoText` / `logo` | `string` / `ReactNode` | `"NUTRIFY"` | The brand name, or your own logo element, which replaces it. |
+| `categories` | `NavbarCategory[]` | Sample catalogue | Each opens a mega menu: `products` (up to four), `groups` of link chips (two) and a `promo`. |
+| `links` | `NavbarLink[]` | Hydration, Bundles | Plain links after the categories. |
+| `searchItems` / `trending` | `NavbarSearchItem[]` / `string[]` | Sample products | What the search dialog can find, and the suggestions shown before typing. |
+| `cartItems` / `onCartChange` | `NavbarCartItem[]` / `(items) => void` | Two sample lines | The cart's starting contents, and a callback with the new cart after every add, step or removal. |
+| `freeShippingThreshold` | `number` | `80` | Spend that unlocks free delivery. Drives the cart's progress bar and the default announcement. |
+| `announcement` | `string \| null` | Free delivery text | The strip above the bar. It folds away on scroll. `null` removes it. |
+| `currency` | `string` | `"USD"` | ISO 4217 code used to format every price. |
+| `checkoutHref` / `homeHref` | `string` | `"#"` | Where Checkout and the logo go. |
+| `sticky` | `boolean` | `true` | Keeps the bar fixed to the top while the page scrolls. |
+| `linkComponent` / `imageComponent` | `React.ElementType` | `"a"` / `"img"` | In Next.js pass `next/link` and, if you like, `next/image`. |
+
+### Navbar Pill
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `links` | `{ label, href }[]` | Five sample links | The links in the pill. About six at most. |
+| `activeHref` / `defaultActiveHref` / `onActiveChange` | `string` / `(href) => void` | First link | The selected link, controlled or not. It gets `aria-current="page"`. |
+| `cta` / `signIn` | `{ label, href }` | Get started / Sign in | The button at the right, and a link that appears in the phone menu. |
+| `color`, `logoText`, `logo`, `homeHref`, `sticky`, `linkComponent` |  |  | As in the store navbar. |
+
+### Navbar Mega
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `NavItem[]` | Sample menu | A `label` with an `href` for a link, or `items` (`title`, `description`, `href`, `icon`, `badge`) for a dropdown, plus an optional `featured` card. |
+| `signIn` / `cta` | `{ label, href }` | Sign in / Start free | The actions at the right. Pass `null` to remove one. |
+| `color`, `logoText`, `logo`, `homeHref`, `sticky`, `linkComponent` |  |  | As in the store navbar. |
+
+### Navbar Simple
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `NavItem[]` | Sample menu | Links and Popover dropdowns, in the same shape as Navbar Mega. |
+| `layout` | `"left" \| "center"` | `"left"` | Links after the logo, or in the middle. |
+| `variant` | `"default" \| "glass"` | `"default"` | A solid bar, or a frosted one. |
+| `children` | `ReactNode` |  | A slot at the right, before the buttons. |
+| `signIn`, `cta`, `color`, `logoText`, `logo`, `homeHref`, `sticky`, `linkComponent` |  |  | As in Navbar Mega. |
 
 ## Works with other components
 
-- Pair with [Hero](https://avaraui.com/docs/reactjs/hero) directly under it for the top of a landing page.
+- Pair with [Product Details](https://avaraui.com/docs/reactjs/product-details) for the page a product card opens.
 - Close the page with [Footer](https://avaraui.com/docs/reactjs/footer).
 - For app navigation beside the content, use [Sidebar Section](https://avaraui.com/docs/reactjs/sidebar) instead.
 
-## How do I use Next.js client-side navigation?
+## Which navbar do I install?
 
-Pass `linkComponent={Link}` with `Link` from `next/link`. Without it the links are plain `<a>` elements, which also work in Vite and other React setups.
+A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`. Each installs on its own.
 
-## How do I see the mobile drawer?
+## How do I connect my own cart?
 
-Switch the preview to a mobile width with the device buttons, or narrow the window. Below the large breakpoint the links collapse into a hamburger that opens a drawer from the right.
+Pass your lines as `cartItems` and listen to `onCartChange`. The block keeps the live cart itself, so quick-add on a card, the quantity steppers and removal all update the badge and subtotal; the callback gives you the new array to save.
 
-## Does the mobile menu close with the keyboard?
+## How do I open the search?
 
-Yes. The drawer is a modal dialog with a close button, and `Escape` closes it.
+Click the search field, press `⌘K` or `Ctrl+K`, or tap the search icon on a phone. Typing filters `searchItems`, `ArrowDown` moves into the results and `Enter` opens the first one.
 
-## What does the e-commerce mega nav add?
+## Does the mega menu work with a keyboard?
 
-It adds a categories bar with a full-width mega menu, a search overlay, and account, wishlist and cart actions on top of the plain bar. Use `variant="ecommerce-mega-nav"`.
+Yes. Press `Enter` or `ArrowDown` on a category to open it, with `ArrowDown` moving focus into the panel, and `Escape` closes it.
+
+## How do I see the mobile menu?
+
+Switch the preview to a phone width. Below the `lg` breakpoint the categories collapse into a menu button that opens a drawer with product grids, link chips and a promo for each category.
 
 ---
 

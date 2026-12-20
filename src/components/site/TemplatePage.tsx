@@ -102,6 +102,12 @@ export interface TemplatePageProps {
     steps: React.ReactNode[];
     terminalCommand: string;
   };
+  onDownload?: (opts: {
+    color: string;
+    isDefaultColor: boolean;
+    theme: "light" | "dark";
+  }) => void;
+  downloadLabel?: string;
 }
 
 const DEVICE_PILL =
@@ -284,6 +290,8 @@ export function TemplatePage({
   pagesOverview,
   pricingSection,
   afterYouBuy,
+  onDownload,
+  downloadLabel,
 }: TemplatePageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
@@ -747,12 +755,28 @@ export function TemplatePage({
           <div className="not-prose rounded-lg bg-foreground/[0.03] p-1.5 mb-12">
             <div className="rounded-md bg-background border border-foreground/[0.06] p-5 sm:p-6 space-y-5">
               <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#downloads"
-                  className="inline-flex h-8 items-center justify-center rounded-md border border-foreground/[0.1] bg-foreground/[0.03] px-3.5 text-[12px] font-medium text-foreground transition-colors hover:bg-foreground/[0.06]"
-                >
-                  Open my downloads
-                </a>
+                {onDownload ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onDownload({
+                        color: resolvedPrimaryColor,
+                        isDefaultColor,
+                        theme: previewTheme,
+                      })
+                    }
+                    className="inline-flex h-8 items-center justify-center rounded-md border border-foreground/[0.1] bg-foreground/[0.03] px-3.5 text-[12px] font-medium text-foreground transition-colors hover:bg-foreground/[0.06] cursor-pointer"
+                  >
+                    {downloadLabel ?? "Open my downloads"}
+                  </button>
+                ) : (
+                  <a
+                    href="#downloads"
+                    className="inline-flex h-8 items-center justify-center rounded-md border border-foreground/[0.1] bg-foreground/[0.03] px-3.5 text-[12px] font-medium text-foreground transition-colors hover:bg-foreground/[0.06]"
+                  >
+                    Open my downloads
+                  </a>
+                )}
                 <a
                   href="#license"
                   className="text-[12px] font-medium text-foreground/55 hover:text-foreground transition-colors"
