@@ -4,13 +4,15 @@ export const metadata = docsPageMetadata("newsletter");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractMotionCode } from "@/lib/code";
+import { extractCode, extractMotionCode } from "@/lib/code";
 
 # Shadcn Newsletter
 
-A newsletter sign-up section in three layouts, built from the library's own pieces.
+A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces.
 
 export const toMotion = (code) => code.replace("/blocks/NewsletterBlock", "/blocks/motion/NewsletterBlock");
+
+export const toMotionIssues = (code) => code.replace("/blocks/NewsletterIssuesBlock", "/blocks/motion/NewsletterIssuesBlock");
 
 export const newsletterFaces = `// Faces from Pexels, free to use.
 const FACES = [
@@ -97,7 +99,7 @@ export default function Signup() {
 
 export const usageIssues = `"use client";
 
-import { Newsletter } from "@/components/custom/blocks/NewsletterBlock";
+import { NewsletterIssues } from "@/components/custom/blocks/NewsletterIssuesBlock";
 
 const ISSUES = [
   {
@@ -117,15 +119,15 @@ ${newsletterSubscribe}
 
 export default function Signup() {
   return (
-    <Newsletter variant="issues" reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
-      <Newsletter.Heading>Notes on building with care</Newsletter.Heading>
-      <Newsletter.Intro>
+    <NewsletterIssues reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
+      <NewsletterIssues.Heading>Notes on building with care</NewsletterIssues.Heading>
+      <NewsletterIssues.Intro>
         Writing on product, craft and the little choices that add up over time. Try the newest one before you commit.
-      </Newsletter.Intro>
-      <Newsletter.Form action="Subscribe" onSubscribe={subscribe} />
-      <Newsletter.Proof avatars={FACES}>24,000 readers and counting</Newsletter.Proof>
-      <Newsletter.Issues items={ISSUES} />
-    </Newsletter>
+      </NewsletterIssues.Intro>
+      <NewsletterIssues.Form action="Subscribe" onSubscribe={subscribe} />
+      <NewsletterIssues.Proof avatars={FACES}>24,000 readers and counting</NewsletterIssues.Proof>
+      <NewsletterIssues.Issues items={ISSUES} />
+    </NewsletterIssues>
   );
 }
 `;
@@ -164,6 +166,70 @@ export default function Signup() {
   ]}
 />
 
+export const usageCrowd = `"use client";
+
+import { Hexagon, Layers, Orbit, Waves } from "lucide-react";
+import { NewsletterCrowd } from "@/components/custom/blocks/NewsletterCrowdBlock";
+
+// Photo from Pexels, free to use. Any studio group shot on a white ground works.
+const CROWD = "https://images.pexels.com/photos/8770952/pexels-photo-8770952.jpeg?auto=compress&cs=tinysrgb&w=1200";
+
+const LOGOS = [
+  { name: "Fernway", mark: <Hexagon /> },
+  { name: "Quillo", mark: <Orbit /> },
+  { name: "Brightpath", mark: <Waves /> },
+  { name: "Layerly", mark: <Layers /> },
+];
+
+export default function Signup() {
+  return (
+    <NewsletterCrowd
+      image={CROWD}
+      imageAlt="Readers reaching toward the camera"
+      logos={LOGOS}
+      // Resolve to show the thank-you; throw an Error to show its message.
+      onSubscribe={async (email) => {
+        const res = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error("We couldn't subscribe that address.");
+      }}
+    />
+  );
+}
+`;
+
+<ExampleShowcase headingLevel={2}
+  name="newsletter-crowd"
+  columns={1}
+  installation={<Installation name="newsletter-crowd" usage="below" />}
+  examples={[
+    {
+      title: "Crowd",
+      subheading: "A group photo rises out of the panel, the headline overlaps its fade, and the logos drift along the foot. Type an address and press Subscribe Now.",
+      propNotes: [
+        {
+          prop: "image",
+          effect:
+            "is a studio group photo on a white or light ground. It is multiplied into the panel so only the people remain, and inverted in dark mode.",
+        },
+        {
+          lead: "Return a promise from",
+          prop: "onSubscribe",
+          effect:
+            "to keep the button busy — resolve to show the thank-you, throw an Error to show its message under the form.",
+        },
+      ],
+      props: {},
+      usage: usageCrowd,
+      code: extractCode("src/components/custom/blocks/NewsletterCrowdBlock.tsx"),
+      minHeight: 560,
+    },
+  ]}
+/>
+
 <ExampleShowcase
   name="newsletter"
   columns={1}
@@ -190,25 +256,27 @@ export default function Signup() {
       usage: { gsap: usageSpotlight, motion: toMotion(usageSpotlight) },
       minHeight: 410,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="newsletter-issues"
+  columns={1}
+  installation={<Installation name="newsletter-issues" usage="below" />}
+  examples={[
     {
       title: "Issues",
       subheading: "Copy and form on the left, the latest three issues fanned on the right. Hover the stack — it spreads, and the top card tilts.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"issues"',
-          effect:
-            "for the two-column layout, left-aligned copy, on a white ground.",
-        },
         {
           prop: "Issues",
           effect:
             "takes `items` of `{ title, date, excerpt, cover?, tag? }`: the first is the card in front — on a `TiltedCard`, with its cover and tag — and the next two sit behind it, turned.",
         },
       ],
-      props: { variant: "issues", rounded: true },
-      usage: { gsap: usageIssues, motion: toMotion(usageIssues) },
+      props: { rounded: true },
+      usage: { gsap: usageIssues, motion: toMotionIssues(usageIssues) },
+      code: extractMotionCode("src/components/custom/blocks/NewsletterIssuesBlock.tsx"),
       minHeight: 330,
     },
   ]}
@@ -239,9 +307,9 @@ export default function Signup() {
 
 **Agent notes**
 
-- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. `newsletter` takes the layout with `variant` (`portraits` or `spotlight`); for the Issues layout install `newsletter-issues` instead and import `{ NewsletterIssues }` from `@/components/custom/blocks/NewsletterIssuesBlock`, which has no `variant`. Ask the user which one first.
 - `onSubscribe(email)` may return a promise. Resolve it for the thank-you, reject it to return to the form with your message.
-- Uses GSAP. For the Motion library install `newsletter-motion` instead; never both.
+- Uses GSAP. For the Motion library install `newsletter-motion` (or `newsletter-issues-motion`) instead; never both.
 - `portraits`, `ticker` and `issues` take your own images and entries; the defaults are placeholders.
 
 </AgentBrief>
@@ -381,7 +449,7 @@ export default function Signup() {
 
 ## Which newsletter layout should I pick?
 
-Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
+Use Crowd (the `newsletter-crowd` item) for a clean, photo-led panel with one field and a row of logos. Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
 
 ## How do I handle the submit?
 

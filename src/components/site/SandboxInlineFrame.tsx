@@ -285,6 +285,19 @@ function InlineStage({
           </SandboxErrorBoundary>
         </div>
       </div>
+      {/* Where a dialog or drawer opens: the same width and scale as the stage, so
+          a modal keeps the proportions of the page it covers. Without it the modal
+          lands in this unscaled card at full size. Clicks pass through it. */}
+      <div
+        data-overlay-host=""
+        className="pointer-events-none absolute left-0 top-0"
+        style={{
+          width: viewportWidth,
+          height: `${100 / safeScale}%`,
+          transform: safeScale !== 1 ? `scale(${safeScale})` : undefined,
+          transformOrigin: "top left",
+        }}
+      />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="flex flex-col items-center gap-3 animate-in fade-in duration-200">

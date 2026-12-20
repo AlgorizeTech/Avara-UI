@@ -185,7 +185,7 @@ export function PricingScale({
         {/* Header */}
         <div className="text-center space-y-3 sm:space-y-4 max-w-2xl mx-auto">
           {badgeText && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-border bg-card text-[11px] font-semibold tracking-wider text-muted-foreground uppercase shadow-2xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-card text-[11px] font-semibold tracking-wider text-muted-foreground uppercase shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
               <span className={cn("w-1.5 h-1.5 rounded-full bg-current", theme.text)} />
               {badgeText}
             </div>
@@ -207,14 +207,14 @@ export function PricingScale({
               onClick={() => setBillingCycle((prev) => (prev === "monthly" ? "annually" : "monthly"))}
               className={cn(
                 "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-                billingCycle === "annually" ? theme.bg : "bg-muted"
+                billingCycle === "annually" ? theme.bg : "bg-slate-200 dark:bg-muted"
               )}
               role="switch"
               aria-checked={billingCycle === "annually"}
             >
               <span
                 className={cn(
-                  "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-background shadow-sm ring-0 transition duration-200 ease-in-out",
+                  "pointer-events-none inline-block h-5 w-5 transform rounded-full bg-background shadow-sm ring-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   billingCycle === "annually" ? "translate-x-5" : "translate-x-0"
                 )}
               />
@@ -226,7 +226,7 @@ export function PricingScale({
         </div>
 
         {/* Card Container Grid */}
-        <div className="bg-muted/70 p-3 sm:p-4 rounded-lg border border-border grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 shadow-xs">
+        <div className="bg-slate-50 dark:bg-muted/40 p-3 sm:p-4 rounded-[1.75rem] grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {currentPlans.map((plan) => {
             const isPopular = plan.popular;
             return (
@@ -235,8 +235,8 @@ export function PricingScale({
                 className={cn(
                   "relative rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-all duration-300",
                   isPopular
-                    ? cn("bg-card ring-2 shadow-lg shadow-slate-200/50 dark:shadow-none", theme.ring)
-                    : "bg-muted/60 border-0 shadow-none"
+                    ? cn("bg-white dark:bg-card ring-2 shadow-lg shadow-slate-200/50 dark:shadow-none", theme.ring)
+                    : "bg-white/70 dark:bg-card/60 border-0 shadow-none"
                 )}
               >
                 {/* Top header area */}
@@ -245,8 +245,8 @@ export function PricingScale({
                     <div className={cn(
                       "w-10 h-10 rounded-lg flex items-center justify-center border shadow-2xs",
                       isPopular
-                        ? "bg-muted border-border"
-                        : "bg-card border-border"
+                        ? "bg-slate-100 dark:bg-muted border-border"
+                        : "bg-white dark:bg-card border-border"
                     )}>
                       {plan.icon === "Sprout" ? (
                         <SproutIcon />
@@ -256,7 +256,7 @@ export function PricingScale({
                     </div>
 
                     {isPopular && (
-                      <div className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-border bg-muted text-xs font-semibold text-foreground shadow-2xs">
+                      <div className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-border bg-slate-100 dark:bg-muted text-xs font-semibold text-foreground shadow-2xs">
                         <Star className={cn("w-3.5 h-3.5 fill-current", theme.text)} />
                         <span>{plan.popularBadgeText || "Most Popular"}</span>
                       </div>
@@ -319,7 +319,7 @@ export function PricingScale({
         </div>
 
         {/* Footer Banner */}
-        <div className="bg-muted/80 border border-border rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+        <div className="bg-slate-50 dark:bg-muted/40 rounded-[1.75rem] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-center sm:text-left">
             <h4 className="text-base sm:text-lg font-semibold text-foreground">
               {footerTitle}

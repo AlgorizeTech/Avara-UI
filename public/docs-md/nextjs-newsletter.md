@@ -1,96 +1,44 @@
 ---
 title: "Shadcn Newsletter"
-description: "A newsletter sign-up section in three layouts, built from the library's own pieces. Free shadcn/ui Newsletter block with GSAP and Motion builds."
+description: "A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. Shadcn/ui with GSAP and Motion builds."
 url: https://avaraui.com/docs/nextjs/newsletter
 ---
 
 # Shadcn Newsletter
 
-A newsletter sign-up section in three layouts, built from the library's own pieces.
+A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/newsletter.json
+npx shadcn@latest add https://avaraui.com/r/newsletter-issues.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/newsletter
+npx shadcn@latest add @avara-ui/newsletter-issues
 ```
 
 Or the Motion build (same props, same file — install one):
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/newsletter-motion.json
-```
-
-### Spotlight
-
-A glow in the accent colour follows the pointer, and a ticker of who just joined runs along the foot. Switch the docs to dark mode to see the same panel by night.
-
-- Set `variant="spotlight"` for the glow and the ticker. The panel, form and proof restyle themselves for light and dark mode; the glow uses `--primary`, so pass `accent` to colour it.
-- `Ticker` takes `items` of `{ name, avatar?, when }` and runs them left on a `MarqueeBlock` that pauses under the pointer.
-
-```tsx
-"use client";
-
-import { Newsletter } from "@/components/custom/blocks/NewsletterBlock";
-
-// Faces from Pexels, free to use.
-const FACES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg",
-];
-
-const JOINED = [
-  { name: "Iris", avatar: FACES[0], when: "just now" },
-  { name: "Ben", avatar: FACES[1], when: "2 min ago" },
-  { name: "Yuki", avatar: FACES[2], when: "5 min ago" },
-  { name: "Dev", avatar: FACES[3], when: "8 min ago" },
-  { name: "Sol", avatar: FACES[4], when: "12 min ago" },
-  { name: "Omar", when: "15 min ago" },
-];
-
-// Resolve to show the thank-you; throw to stay on the form.
-async function subscribe(email: string) {
-  const res = await fetch("/api/subscribe", { method: "POST", body: JSON.stringify({ email }) });
-  if (!res.ok) throw new Error("We couldn't subscribe that address.");
-}
-
-export default function Signup() {
-  return (
-    <Newsletter variant="spotlight" reveal="immediate" className="max-w-5xl rounded-[28px]">
-      <Newsletter.Heading>Your Thursday read, worth opening</Newsletter.Heading>
-      <Newsletter.Intro>
-        A weekly note on making products people stick with. No filler, no chain letters, and you can opt out anytime.
-      </Newsletter.Intro>
-      <Newsletter.Form action="Sign up free" onSubscribe={subscribe} />
-      <Newsletter.Proof avatars={FACES}>24,000 founders and designers subscribe</Newsletter.Proof>
-      <Newsletter.Ticker items={JOINED} />
-    </Newsletter>
-  );
-}
+npx shadcn@latest add https://avaraui.com/r/newsletter-issues-motion.json
 ```
 
 ### Issues
 
 Copy and form on the left, the latest three issues fanned on the right. Hover the stack — it spreads, and the top card tilts.
 
-- Set `variant="issues"` for the two-column layout, left-aligned copy, on a white ground.
 - `Issues` takes `items` of `{ title, date, excerpt, cover?, tag? }`: the first is the card in front — on a `TiltedCard`, with its cover and tag — and the next two sit behind it, turned.
 
 ```tsx
 "use client";
 
-import { Newsletter } from "@/components/custom/blocks/NewsletterBlock";
+import { NewsletterIssues } from "@/components/custom/blocks/NewsletterIssuesBlock";
 
 const ISSUES = [
   {
@@ -121,15 +69,15 @@ async function subscribe(email: string) {
 
 export default function Signup() {
   return (
-    <Newsletter variant="issues" reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
-      <Newsletter.Heading>Notes on building with care</Newsletter.Heading>
-      <Newsletter.Intro>
+    <NewsletterIssues reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
+      <NewsletterIssues.Heading>Notes on building with care</NewsletterIssues.Heading>
+      <NewsletterIssues.Intro>
         Writing on product, craft and the little choices that add up over time. Try the newest one before you commit.
-      </Newsletter.Intro>
-      <Newsletter.Form action="Subscribe" onSubscribe={subscribe} />
-      <Newsletter.Proof avatars={FACES}>24,000 readers and counting</Newsletter.Proof>
-      <Newsletter.Issues items={ISSUES} />
-    </Newsletter>
+      </NewsletterIssues.Intro>
+      <NewsletterIssues.Form action="Subscribe" onSubscribe={subscribe} />
+      <NewsletterIssues.Proof avatars={FACES}>24,000 readers and counting</NewsletterIssues.Proof>
+      <NewsletterIssues.Issues items={ISSUES} />
+    </NewsletterIssues>
   );
 }
 ```
@@ -156,14 +104,14 @@ export default function Signup() {
 
 **Agent notes**
 
-- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. `newsletter` takes the layout with `variant` (`portraits` or `spotlight`); for the Issues layout install `newsletter-issues` instead and import `{ NewsletterIssues }` from `@/components/custom/blocks/NewsletterIssuesBlock`, which has no `variant`. Ask the user which one first.
 - `onSubscribe(email)` may return a promise. Resolve it for the thank-you, reject it to return to the form with your message.
-- Uses GSAP. For the Motion library install `newsletter-motion` instead; never both.
+- Uses GSAP. For the Motion library install `newsletter-motion` (or `newsletter-issues-motion`) instead; never both.
 - `portraits`, `ticker` and `issues` take your own images and entries; the defaults are placeholders.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/newsletter
+All 4 options as live previews: https://avaraui.com/view/newsletter
 
 **When to use it.** An email sign-up section in three layouts: faces around the form, a pointer glow with a ticker of recent sign-ups, or the latest issues fanned beside the form.
 
@@ -173,9 +121,9 @@ All 3 options as live previews: https://avaraui.com/view/newsletter
 
 **Gotchas:**
 
-- All three are layouts of the one `newsletter` item: install it once and set `variant` from the index.
+- `portraits` and `spotlight` are layouts of the one `newsletter` item: install it once and set `variant` from the index. `issues` is its own item, `newsletter-issues`, with no `variant`; `newsletter-crowd` is separate too.
 
-### The 3 variants
+### The 4 variants
 
 1. **Portraits** (`portraits`): Four readers' faces around a centred form on a soft panel, drifting with the pointer; the button becomes a thank-you.
    - Live: https://avaraui.com/view/newsletter/portraits
@@ -198,9 +146,15 @@ All 3 options as live previews: https://avaraui.com/view/newsletter
    - Best for: a publication with past issues to show before asking for the sign-up
    - Avoid if: you have no issues yet to display
    - Traits: two columns, three fanned issue cards, tilting front card, white ground
-   - Install: `npx shadcn@latest add @avara-ui/newsletter`
-   - Set these props: `{"variant":"issues"}`
+   - Install: `npx shadcn@latest add @avara-ui/newsletter-issues`
    - Docs: https://avaraui.com/docs/nextjs/newsletter#issues
+4. **Crowd** (`crowd`): A group photo rises out of a soft panel, with a pill form, a privacy line and a slow row of company logos.
+   - Live: https://avaraui.com/view/newsletter/crowd
+   - Best for: a clean, photo-led sign-up with company logos as proof
+   - Avoid if: you have no studio group photo on a white ground; you want to switch with a `variant` prop (this is its own item)
+   - Traits: group photo, pill form, logo row, its own item `newsletter-crowd`
+   - Install: `npx shadcn@latest add @avara-ui/newsletter-crowd`
+   - Docs: https://avaraui.com/docs/nextjs/newsletter#crowd
 
 ## Props Reference
 
@@ -241,7 +195,7 @@ All 3 options as live previews: https://avaraui.com/view/newsletter
 
 ## Which newsletter layout should I pick?
 
-Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
+Use Crowd (the `newsletter-crowd` item) for a clean, photo-led panel with one field and a row of logos. Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
 
 ## How do I handle the submit?
 

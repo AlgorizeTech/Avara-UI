@@ -6,12 +6,12 @@ import { extractCode } from "@/lib/code";
 
 export const metadata = docsPageMetadata("waitlist", {
   title: "Waitlist",
-  description: "A pre-launch sign-up section in three layouts — a compact card, a brand mark with a live countdown, or a pill on a soft ground with a bar of spots claimed. The form becomes the reader's place in line when your promise resolves."
+  description: "A pre-launch waitlist for shadcn/ui and React: a referral pass with a reward ladder, share links and a live place in line, plus a compact card, a countdown launch panel and a spots-claimed queue."
 });
 
 # Shadcn Waitlist
 
-A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you.
+Five waitlists for a pre-launch page: a full-bleed coming-soon scene, a referral pass with a reward ladder, a countdown panel, a compact card and a spots-claimed queue. The pass and the scene are their own installs.
 
 export const waitlistFaces = `// Faces from Pexels, free to use.
 const FACES = [
@@ -94,7 +94,7 @@ export default function JoinCard() {
 
 export const usageQueue = `"use client";
 
-import { Waitlist } from "@/components/custom/blocks/WaitlistBlock";
+import { WaitlistQueue } from "@/components/custom/blocks/WaitlistQueueBlock";
 
 ${waitlistFaces}
 
@@ -102,18 +102,66 @@ ${waitlistJoin}
 
 export default function GetInLine() {
   return (
-    <Waitlist variant="queue" reveal="immediate" className="mx-auto max-w-5xl rounded-[28px]">
-      <Waitlist.Heading>Great products open to a few first. Be one of them.</Waitlist.Heading>
-      <Waitlist.Intro>
+    <WaitlistQueue reveal="immediate" className="mx-auto max-w-5xl rounded-[28px]">
+      <WaitlistQueue.Heading>Great products open to a few first. Be one of them.</WaitlistQueue.Heading>
+      <WaitlistQueue.Intro>
         Tidewell lets people in a batch at a time, so everyone gets a real onboarding. Sign up today and your place is reserved.
-      </Waitlist.Intro>
-      <Waitlist.Form action="Notify me" onJoin={join} shareUrl="https://tidewell.app/?ref=k7x2q" />
-      <Waitlist.Proof avatars={FACES}>10,000+ people waiting</Waitlist.Proof>
-      <Waitlist.Spots claimed={1240} total={2000} />
-    </Waitlist>
+      </WaitlistQueue.Intro>
+      <WaitlistQueue.Form action="Notify me" onJoin={join} shareUrl="https://tidewell.app/?ref=k7x2q" />
+      <WaitlistQueue.Proof avatars={FACES}>10,000+ people waiting</WaitlistQueue.Proof>
+      <WaitlistQueue.Spots claimed={1240} total={2000} />
+    </WaitlistQueue>
   );
 }
 `;
+
+<ExampleShowcase headingLevel={2}
+  name="waitlist-pass"
+  columns={1}
+  installation={<Installation name="waitlist-pass" usage="below" />}
+  examples={[
+    {
+      title: "Waitlist Pass: referral ladder",
+      subheading: "Join with any email to get your place in line, your invite link and share buttons. Press Check my spot to see a friend join and the ladder unlock.",
+      propNotes: [
+        {
+          prop: "tiers",
+          effect: "are the rewards. Each unlocks at its `referrals` count and the ladder fills as the number grows.",
+        },
+        {
+          lead: "Resolve",
+          prop: "onJoin",
+          effect: "with `{ position, referrals, shareUrl }`, or throw an `Error` to show its message under the field.",
+        },
+      ],
+      ground: "stone",
+      usage: extractCode("src/preview/demos/waitlist-pass-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/WaitlistPassBlock.tsx"),
+      minHeight: 560,
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="waitlist-eclipse"
+  columns={1}
+  installation={<Installation name="waitlist-eclipse" usage="below" />}
+  examples={[
+    {
+      title: "Waitlist Eclipse: coming-soon scene",
+      subheading: "A full-bleed dark scene with a frosted glass panel. Submit an address and the panel becomes a thank-you with your place in line.",
+      propNotes: [
+        {
+          prop: "socials",
+          effect: "takes `{ label, href, icon }` items, drawn as the round links under the panel.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/waitlist-eclipse-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/WaitlistEclipseBlock.tsx"),
+      minHeight: 760,
+    },
+  ]}
+/>
 
 <ExampleShowcase headingLevel={2}
   name="waitlist"
@@ -135,6 +183,7 @@ export default function GetInLine() {
         },
       ],
       props: { variant: "launch" },
+      ground: "stone",
       usage: usageLaunch,
       code: extractCode("src/components/custom/blocks/WaitlistBlock.tsx"),
       minHeight: 480,
@@ -159,17 +208,25 @@ export default function GetInLine() {
         },
       ],
       props: { variant: "card" },
+      ground: "stone",
       usage: usageCard,
       minHeight: 320,
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="waitlist-queue"
+  columns={1}
+  installation={<Installation name="waitlist-queue" usage="below" />}
+  examples={[
     {
       title: "Queue",
       subheading: "The form as a pill on a soft ground, the faces already in line under it, and a bar of early spots claimed.",
       propNotes: [
         {
-          lead: "Set",
-          prop: "variant",
-          value: '"queue"',
+          lead: "Use",
+          prop: "WaitlistQueue",
           effect: "for the pill and the soft ground. Both light and dark mode are covered.",
         },
         {
@@ -177,7 +234,8 @@ export default function GetInLine() {
           effect: "takes `claimed` and `total`, counts the figure up and fills a `Progress` bar to match.",
         },
       ],
-      props: { variant: "queue", rounded: true },
+      props: { rounded: true },
+      code: extractCode("src/components/custom/blocks/WaitlistQueueBlock.tsx"),
       usage: usageQueue,
       minHeight: 410,
     },
@@ -187,11 +245,11 @@ export default function GetInLine() {
 
 ## About Shadcn Waitlist
 
-**What it is.** A pre-launch sign-up with three layouts chosen by `variant`. `card` is a compact card, `launch` adds your mark and a live countdown to the opening `date`, and `queue` shows the faces of who is in and a bar of early spots claimed. When `onJoin` resolves with a number, the form becomes the reader's place in line, with an invite link to copy.
+**What it is.** Four items. `waitlist-eclipse` is a full-bleed coming-soon scene with a glass sign-up panel and social links. `waitlist-pass` is a referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, invite link and share buttons once they join. `waitlist` is a pre-launch sign-up with two layouts chosen by `variant`: `card` is a compact card, and `launch` adds your mark and a live countdown to the opening `date`. `waitlist-queue` shows the faces of who is in and a bar of early spots claimed. When `onJoin` resolves with a number, the form becomes the reader's place in line, with an invite link to copy.
 
 **How it is built.** It is composed from <DocLink to="counter">Countdown</DocLink>, <DocLink to="input">Input</DocLink>, <DocLink to="button">Button</DocLink>, <DocLink to="avatar-stack">Avatar Stack</DocLink>, <DocLink to="progress">Progress</DocLink> and <DocLink to="copy-button">Copy Button</DocLink>, which install with it. Motion is CSS only with theme tokens, and `prefers-reduced-motion` renders the finished state.
 
-**When to use it.** Use it on a coming-soon or early-access page where you want emails before launch. Every piece of copy is a named part (`Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots`).
+**When to use it.** Pick the pass when each friend invited should move people up, and `waitlist` when you only need emails. Use either on a coming-soon or early-access page where you want emails before launch. Every piece of copy is a named part (`Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots`).
 
 ## For AI agents
 
@@ -201,6 +259,7 @@ export default function GetInLine() {
 
 - A coming-soon or early-access page that collects emails
 - A launch page with a countdown to a date
+- A referral waitlist where invites unlock rewards
 
 **When not to use**
 
@@ -209,14 +268,89 @@ export default function GetInLine() {
 
 **Agent notes**
 
-- Import `{ Waitlist }` from `@/components/custom/blocks/WaitlistBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Four registry items; ask the user which one, then install only that. `waitlist-eclipse` imports `{ WaitlistEclipse }` from `@/components/custom/blocks/WaitlistEclipseBlock` (always dark, takes `onJoin`, `socials`). `waitlist-pass` imports `{ WaitlistPass }` from `@/components/custom/blocks/WaitlistPassBlock` and needs `tiers` and an `onJoin` that resolves `{ position, referrals, shareUrl }`. `waitlist` imports `{ Waitlist }` from `@/components/custom/blocks/WaitlistBlock`; pick its layout with `variant` (`card` or `launch`). `waitlist-queue` imports `{ WaitlistQueue }` from `@/components/custom/blocks/WaitlistQueueBlock` and has no `variant`.
 - `onJoin(email)` may return a promise of a number; that number becomes the place in line. A thrown error shows its message under the field.
-- `launch` needs a `date`; `queue` uses `avatars` and a spots bar; `shareUrl` enables the invite link.
+- `launch` needs a `date`; `waitlist-queue` uses `avatars` and a spots bar; `shareUrl` enables the invite link.
 - No animation library is needed.
 
 </AgentBrief>
 
 ## Props Reference
+
+### WaitlistEclipse
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>badge</code>, <code>title</code>, <code>heading</code>, <code>description</code></td><td><code>ReactNode</code></td><td>The pill, the headline, the panel heading and its line.</td></tr>
+      <tr><td><code>onJoin</code></td><td><code>(email) =&gt; void | number | Promise</code></td><td>A number resolved becomes the place in line; a thrown <code>Error</code> shows under the field.</td></tr>
+      <tr><td><code>socials</code></td><td><code>{"{ label, href, icon }[]"}</code></td><td>The round links under the panel.</td></tr>
+      <tr><td><code>placeholder</code>, <code>action</code>, <code>successTitle</code>, <code>successText</code>, <code>reveal</code></td><td><code>string</code></td><td>Field and button copy, the thank-you, and <code>"in-view" | "immediate"</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### WaitlistPass
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>title</code>, <code>description</code>, <code>eyebrow</code></td>
+        <td><code>ReactNode</code></td>
+        <td>—</td>
+        <td>The pitch. The eyebrow sits over the title with a live dot.</td>
+      </tr>
+      <tr>
+        <td><code>tiers</code></td>
+        <td><code>{"{ title, description?, referrals }[]"}</code></td>
+        <td>—</td>
+        <td>The rewards, in unlock order. <code>referrals</code> is the friends needed.</td>
+      </tr>
+      <tr>
+        <td><code>onJoin</code></td>
+        <td><code>(email: string) =&gt; Promise&lt;WaitlistMember&gt;</code></td>
+        <td>—</td>
+        <td>Resolve <code>{"{ position, referrals?, shareUrl }"}</code>. A thrown <code>Error</code> shows its message under the field.</td>
+      </tr>
+      <tr>
+        <td><code>onRefresh</code></td>
+        <td><code>(member) =&gt; Promise&lt;WaitlistMember&gt;</code></td>
+        <td>—</td>
+        <td>Given, the pass shows Check my spot and updates the number and ladder.</td>
+      </tr>
+      <tr>
+        <td><code>avatars</code>, <code>proof</code></td>
+        <td><code>string[]</code>, <code>ReactNode</code></td>
+        <td>—</td>
+        <td>Faces and the line beside them.</td>
+      </tr>
+      <tr>
+        <td><code>placesPerReferral</code>, <code>shareText</code></td>
+        <td><code>number</code>, <code>string</code></td>
+        <td>—</td>
+        <td>The line under the number, and the message in the share links.</td>
+      </tr>
+      <tr>
+        <td><code>placeholder</code>, <code>action</code>, <code>note</code>, <code>accent</code>, <code>reveal</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Field and button copy, a line under the field, the theme colour override, and <code>"in-view" | "immediate"</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ### Waitlist
 
@@ -233,7 +367,7 @@ export default function GetInLine() {
     <tbody>
       <tr>
         <td><code>variant</code></td>
-        <td><code>"card" | "launch" | "queue"</code></td>
+        <td><code>"card" | "launch"</code></td>
         <td><code>"card"</code></td>
         <td>The layout.</td>
       </tr>
@@ -369,13 +503,18 @@ export default function GetInLine() {
 
 ## Works with other components
 
+- The pass shows faces with <DocLink to="avatar-stack">Avatar Stack</DocLink> and copies the invite link with <DocLink to="copy-button">Copy Button</DocLink>.
 - Use <DocLink to="newsletter">Newsletter</DocLink> after launch for an ongoing list.
 - Pair with <DocLink to="hero">Hero</DocLink> above it on a coming-soon page.
 - The countdown is the <DocLink to="counter">Counter</DocLink>'s Countdown, and the spots bar is <DocLink to="progress">Progress</DocLink>.
 
-## Which waitlist layout should I pick?
+## Which waitlist do I install?
 
-Use `card` for a compact box, `launch` when there is a date to count down to, and `queue` when you can show who has joined and how many early spots are taken. All three are the one `waitlist` item.
+Install `waitlist-pass` for a referral ladder with share links. Install `waitlist` for a simpler sign-up: use `card` for a compact box, `launch` when there is a date to count down to, and `waitlist-queue` when you can show who has joined and how many early spots are taken. `card` and `launch` are layouts of the one `waitlist` item.
+
+## How does the pass unlock rewards?
+
+`onJoin` and `onRefresh` return the member's `referrals`. A tier unlocks when that number reaches its `referrals`, and the connecting line fills toward the next one. Counting referrals is your server's job.
 
 ## How do I show the reader's place in line?
 

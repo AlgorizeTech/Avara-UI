@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function TopDestinationsDemo({
   title = "Top Destinations",
-  subtitle = "Experience our Instagram moments, where we share team activities, product stories, and memorable events that showcase our brand's journey and community connections.",
+  subtitle = "Hand-picked places travellers book again and again. Scroll and the two rows drift in opposite directions.",
   scrollOffset = 450,
 }: {
   title?: string;
@@ -24,7 +24,7 @@ export default function TopDestinationsDemo({
 
   return (
     <div className="w-full pl-[15px] pt-[15px] pb-[15px] pr-0">
-      <div className="w-full rounded-l-2xl border-y border-l border-border bg-background/80 relative overflow-hidden shadow-sm">
+      <div className="w-full rounded-l-[1.75rem] bg-card relative overflow-hidden ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
         {/* Internal scroll viewport */}
         <div
           ref={viewportRef}

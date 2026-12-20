@@ -45,7 +45,7 @@ export function PricingSlider({
 
   return (
     <div
-      className={cn("w-full h-full max-w-4xl mx-auto p-5 sm:p-8 md:p-12 bg-background border border-border rounded-lg shadow-sm text-center", className)}
+      className={cn("w-full h-full max-w-4xl mx-auto p-5 sm:p-8 md:p-12 bg-card rounded-[1.75rem] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] text-center", className)}
       style={style}
     >
       {badgeText && (

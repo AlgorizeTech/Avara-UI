@@ -1,963 +1,866 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 import {
-  ArrowRight,
-  BadgePercent,
-  ChevronDown,
-  Command,
-  Heart,
-  Menu,
-  Plus,
-  Search,
-  ShoppingBag,
-  Star,
-  Truck,
-  User,
-  X,
-} from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
-import Button from "./Button";
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  HeartIcon,
+  MenuIcon,
+  MinusIcon,
+  PlusIcon,
+  SearchIcon,
+  ShoppingBagIcon,
+  StarIcon,
+  TagIcon,
+  TruckIcon,
+  UserIcon,
+} from "@/components/custom/ui/animated-icons";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./DialogBlock";
+import {
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "./Drawer";
+import { Popover, PopoverContent, PopoverTrigger } from "./PopoverBlock";
 import { getThemeStyles } from "./navbar-theme";
+import {
+  DEFAULT_CART,
+  DEFAULT_CATEGORIES,
+  DEFAULT_LINKS,
+  DEFAULT_SEARCH_ITEMS,
+  DEFAULT_TRENDING,
+  type NavbarCartItem,
+  type NavbarCategory,
+  type NavbarLink,
+  type NavbarProduct,
+  type NavbarSearchItem,
+} from "./navbar-data";
 
-export type NavbarColor =
-  | "primary"
-  | "indigo"
-  | "rose"
-  | "emerald"
-  | "zinc"
-  | (string & {});
+export type {
+  NavbarCartItem,
+  NavbarCategory,
+  NavbarLink,
+  NavbarLinkGroup,
+  NavbarProduct,
+  NavbarPromo,
+  NavbarSearchItem,
+} from "./navbar-data";
 
-export type NavbarVariant =
-  | "default"
-  | "floating"
-  | "centered"
-  | "minimal"
-  | "glass"
-  | "spotlight"
-  | "ecommerce-mega-nav";
+export type NavbarColor = "primary" | "indigo" | "rose" | "emerald" | "zinc" | (string & {});
 
 export interface NavbarProps {
-  variant?: NavbarVariant;
+  /** Accent for the announcement bar, chips and buttons: a named theme, `primary`, or any hex. */
   color?: NavbarColor;
+  /** Brand name, shown when `logo` is not set. */
   logoText?: string;
+  /** Your own logo element. Replaces `logoText`. */
+  logo?: React.ReactNode;
+  /** Where the logo links to. */
+  homeHref?: string;
+  /** Mega-menu categories. Each one opens a panel with products, link groups and a promo. */
+  categories?: NavbarCategory[];
+  /** Plain links after the categories. */
+  links?: NavbarLink[];
+  /** What the search dialog can find. */
+  searchItems?: NavbarSearchItem[];
+  /** Suggested searches shown before anything is typed. */
+  trending?: string[];
+  searchPlaceholder?: string;
+  /** The cart's starting contents. The block keeps the live cart and reports changes through `onCartChange`. */
+  cartItems?: NavbarCartItem[];
+  onCartChange?: (items: NavbarCartItem[]) => void;
+  /** Where the cart's "Checkout" button goes. */
+  checkoutHref?: string;
+  /** Spend that unlocks free delivery. Drives the cart's progress bar. */
+  freeShippingThreshold?: number;
+  /** The strip above the bar. Pass `null` to remove it. */
+  announcement?: string | null;
+  /** ISO 4217 code used to format prices. */
+  currency?: string;
+  /** Keep the bar fixed to the top while the page scrolls. */
+  sticky?: boolean;
   /**
-   * The element used for links. Defaults to a plain `a`, so this component works
-   * in any React app with no adaptation. In Next.js, pass `next/link` to keep
-   * client-side navigation and prefetching: `linkComponent={Link}`.
+   * The element used for links. Defaults to a plain `a`, so this works in any
+   * React app. In Next.js pass `next/link`: `linkComponent={Link}`.
    */
   linkComponent?: React.ElementType;
+  /** The element used for product images. Defaults to `img`; pass `next/image` if you prefer it. */
+  imageComponent?: React.ElementType;
 }
 
-const NAV_LINKS = [
-  { name: "Products", href: "#", hasDropdown: true },
-  { name: "Solutions", href: "#", hasDropdown: false },
-  { name: "Resources", href: "#", hasDropdown: true },
-  { name: "Pricing", href: "#", hasDropdown: false },
-];
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const ICON_BUTTON = cn(
+  "relative grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors duration-500",
+  EASE,
+  FOCUS,
+);
+const HOVER_PILL = "pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0";
+const SOFT_SHADOW = "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_28px_-20px_rgb(0_0_0/0.22)]";
 
-// Mobile menu motion. Opening fades the overlay in (0.3s power2.out) and
-// slides the menu in from the right (0.4s power3.out); closing reverses both in
-// 0.3s (power2.in / power3.in). A transition takes its timing from the state it
-// is heading to, so each state carries its own; @starting-style is where the
-// layer starts when it stops being display:none.
-const POWER3_OUT =
-  "linear(0, .1268, .2412, .3439, .4358, .5177, .5904, .6545, .7108, .7599, .8025, .8391, .8704, .8969, .9191, .9375, .9526, .9647, .9744, .9819, .9877, .9919, .9949, .997, .9984, .9992, .9997, .9999, 1, 1, 1)";
-const POWER3_IN =
-  "linear(0, 0, 0, .0001, .0003, .0008, .0016, .003, .0051, .0081, .0123, .0181, .0256, .0353, .0474, .0625, .0809, .1031, .1296, .1609, .1975, .2401, .2892, .3455, .4096, .4823, .5642, .6561, .7588, .8732, 1)";
-
-const MOBILE_MENU_CSS = `
-.navbar-mobile-overlay {
-  opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.3333, 0, 0.6667, 0);
+// Soft arrival: parts rise out of a blur, staggered by `--i`. Fill mode is
+// `backwards`, so nothing (no resting `filter`) is left on the element after.
+const NAVBAR_CSS = `
+@keyframes nb-rise {
+  from { opacity: 0; transform: translateY(10px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
 }
-.navbar-mobile-overlay[data-open="true"] {
-  opacity: 1;
-  transition: opacity 0.3s cubic-bezier(0.3333, 1, 0.6667, 1);
+.nb-rise { animation: nb-rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i, 0) * 32ms); }
+@keyframes nb-pop {
+  0% { transform: scale(0.5); filter: blur(3px); opacity: 0; }
+  60% { transform: scale(1.18); filter: blur(0); opacity: 1; }
+  100% { transform: none; }
 }
-.navbar-mobile-menu {
-  transform: translateX(100%);
-  transition: transform 0.3s ${POWER3_IN};
-}
-.navbar-mobile-menu[data-open="true"] {
-  transform: none;
-  transition: transform 0.4s ${POWER3_OUT};
-}
-@starting-style {
-  .navbar-mobile-overlay[data-open="true"] { opacity: 0; }
-  .navbar-mobile-menu[data-open="true"] { transform: translateX(100%); }
+.nb-pop { animation: nb-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .nb-rise, .nb-pop { animation: none; }
 }
 `;
 
-/**
- * These three are defined at module scope on purpose. Declaring them inside
- * NavbarBlock would make each a new component type on every render, remounting
- * the header and dropping any open dropdown or focus.
- */
-function Logo({
-  themeBg,
-  logoText,
-  linkComponent: Link,
-}: {
-  themeBg: string;
-  logoText: string;
-  linkComponent: React.ElementType;
-}) {
-  return (
-    <Link href="#" className="flex items-center gap-2 group">
-      <div
-        className={cn(
-          "w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105",
-          themeBg,
-        )}
-      >
-        {/* No hardcoded colour: theme.bg above already carries the correct
-            contrasting foreground for every theme, including a white pick. */}
-        <Command className="w-4 h-4" />
-      </div>
-      <span className="font-bold text-xl tracking-tight text-foreground">
-        {logoText}
-      </span>
-    </Link>
-  );
+const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
+function formatMoney(value: number, currency: string) {
+  return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value);
 }
 
-function DesktopLinks({
-  isGlass,
-  linkComponent: Link,
-}: {
-  isGlass: boolean;
-  linkComponent: React.ElementType;
-}) {
+function discountOf(p: NavbarProduct) {
+  return p.originalPrice && p.originalPrice > p.price
+    ? Math.round((1 - p.price / p.originalPrice) * 100)
+    : 0;
+}
+
+type Theme = ReturnType<typeof getThemeStyles>["theme"];
+
+// ──────────────────────────────────────────────────────────────────────────
+// Product card (mega menu)
+// ──────────────────────────────────────────────────────────────────────────
+function QuickAdd({ product, theme, onAdd }: { product: NavbarProduct; theme: Theme; onAdd: () => void }) {
+  const [added, setAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   return (
-    <ul className="hidden lg:flex items-center gap-1">
-      {NAV_LINKS.map((link) => (
-        <li key={link.name} className="relative group">
+    <button
+      type="button"
+      aria-label={`Add ${product.name} to cart`}
+      onClick={() => {
+        onAdd();
+        setAdded(true);
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = setTimeout(() => setAdded(false), 1400);
+      }}
+      className={cn(
+        "absolute bottom-2.5 right-2.5 grid size-9 translate-y-1 cursor-pointer place-items-center rounded-full opacity-0 shadow-lg transition-[opacity,transform,background-color] duration-500 focus-visible:translate-y-0 focus-visible:opacity-100 group-hover/card:translate-y-0 group-hover/card:opacity-100",
+        EASE,
+        FOCUS,
+        theme.bg,
+      )}
+    >
+      {added ? <CheckIcon animateOnMount className="size-4" /> : <PlusIcon className="size-4" />}
+    </button>
+  );
+}
+
+function ProductCard({
+  product,
+  index,
+  theme,
+  currency,
+  Link,
+  Img,
+  onAdd,
+}: {
+  product: NavbarProduct;
+  index: number;
+  theme: Theme;
+  currency: string;
+  Link: React.ElementType;
+  Img: React.ElementType;
+  onAdd: () => void;
+}) {
+  const pct = discountOf(product);
+  const chip = pct ? `-${pct}%` : product.tag;
+  return (
+    <div className="nb-rise group/card relative" style={rise(index + 2)}>
+      <Link href={product.href} className={cn("flex flex-col gap-3 rounded-2xl", FOCUS)}>
+        <span className={cn("relative block aspect-square w-full overflow-hidden rounded-2xl", WELL)}>
+          <Img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            className={cn("size-full object-cover transition-transform duration-700 group-hover/card:scale-105", EASE)}
+          />
+          {chip && (
+            <span
+              className={cn(
+                "absolute left-2.5 top-2.5 rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                pct ? "bg-destructive text-white" : "bg-background/90 text-foreground backdrop-blur-sm",
+              )}
+            >
+              {chip}
+            </span>
+          )}
+        </span>
+        <span className="flex flex-col gap-0.5">
+          <span className="truncate text-sm font-semibold text-foreground transition-colors duration-500 group-hover/card:text-[var(--navbar-accent)]">
+            {product.name}
+          </span>
+          <span className="truncate text-xs text-muted-foreground">{product.subtitle}</span>
+          <span className="mt-1 flex items-center justify-between gap-2">
+            <span className="flex items-baseline gap-1.5">
+              <span className="text-sm font-bold text-foreground">{formatMoney(product.price, currency)}</span>
+              {product.originalPrice ? (
+                <span className="text-xs text-muted-foreground line-through">
+                  {formatMoney(product.originalPrice, currency)}
+                </span>
+              ) : null}
+            </span>
+            {product.rating ? (
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
+                <StarIcon animated={false} className="size-3 fill-amber-400 text-amber-400" />
+                {product.rating.toFixed(1)}
+              </span>
+            ) : null}
+          </span>
+        </span>
+      </Link>
+      <QuickAdd product={product} theme={theme} onAdd={onAdd} />
+    </div>
+  );
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Mega panel content
+// ──────────────────────────────────────────────────────────────────────────
+function MegaContent({
+  category,
+  theme,
+  currency,
+  Link,
+  Img,
+  onAdd,
+}: {
+  category: NavbarCategory;
+  theme: Theme;
+  currency: string;
+  Link: React.ElementType;
+  Img: React.ElementType;
+  onAdd: (p: NavbarProduct) => void;
+}) {
+  const { promo } = category;
+  const base = category.products.length + 2;
+  return (
+    <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_16rem] gap-8 px-6 py-8 xl:px-10">
+      <div className="flex min-w-0 flex-col gap-6">
+        <div className="nb-rise flex items-end justify-between gap-4" style={rise(0)}>
+          <h3 className="text-lg font-bold tracking-tight text-foreground">{category.heading}</h3>
           <Link
-            href={link.href}
-            className={cn(
-              "flex items-center gap-1 px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground rounded-full transition-colors",
-              isGlass
-                ? "hover:bg-foreground/5"
-                : "hover:bg-[color-mix(in_oklab,var(--navbar-accent)_8%,transparent)]",
-            )}
+            href={category.href}
+            className={cn("group inline-flex items-center gap-1.5 rounded-full text-sm font-semibold", FOCUS, theme.text)}
           >
-            {link.name}
-            {link.hasDropdown && (
-              <ChevronDown className="w-3.5 h-3.5 opacity-50 group-hover:rotate-180 transition-transform" />
-            )}
+            View all
+            <ArrowRightIcon
+              animated={false}
+              className={cn("size-4 transition-transform duration-500 group-hover:translate-x-0.5", EASE)}
+            />
           </Link>
-          {link.hasDropdown && (
-            <div className="absolute top-full left-0 pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200">
-              {/* A plain popover is the same white as the page behind it; the
-                  panel wears a whisper of the accent, a tinted edge and a
-                  layered shadow so it lifts off (glass keeps its blur). */}
-              <div
-                className={cn(
-                  "w-48 rounded-xl p-2 flex flex-col gap-1 text-popover-foreground",
-                  isGlass
-                    ? "bg-popover/60 backdrop-blur-2xl border border-foreground/10 shadow-[0_2px_4px_rgb(0_0_0/0.05),0_24px_48px_-16px_rgb(0_0_0/0.28)]"
-                    : "border bg-[oklch(from_var(--navbar-accent)_0.978_calc(c*0.1)_h)] border-[oklch(from_var(--navbar-accent)_0.9_calc(c*0.22)_h)] dark:bg-[oklch(from_var(--navbar-accent)_0.21_calc(c*0.1)_h)] dark:border-foreground/10 shadow-[0_2px_4px_rgb(0_0_0/0.04),0_20px_40px_-14px_rgb(0_0_0/0.22)]",
-                )}
-              >
-                {["Overview", "Features", "Integrations"].map((sub) => (
+        </div>
+
+        <div className="grid grid-cols-4 gap-4">
+          {category.products.slice(0, 4).map((p, i) => (
+            <ProductCard
+              key={p.id}
+              product={p}
+              index={i}
+              theme={theme}
+              currency={currency}
+              Link={Link}
+              Img={Img}
+              onAdd={() => onAdd(p)}
+            />
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-6 pt-1">
+          {category.groups.slice(0, 2).map((group, gi) => (
+            <div key={group.title} className="nb-rise flex flex-col gap-2.5" style={rise(base + gi)}>
+              <span className={cn("text-[11px] font-bold uppercase tracking-[0.12em]", theme.text)}>
+                {group.title}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {group.links.map((link) => (
                   <Link
-                    key={sub}
-                    href="#"
+                    key={link.name}
+                    href={link.href}
                     className={cn(
-                      "px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground rounded-lg transition-colors",
-                      isGlass
-                        ? "hover:bg-foreground/5"
-                        : "hover:bg-[color-mix(in_oklab,var(--navbar-accent)_10%,transparent)]",
+                      "rounded-full px-3 py-1.5 text-xs font-medium text-foreground transition-colors duration-500 hover:bg-[var(--navbar-accent)] hover:text-[var(--theme-on-color,var(--primary-foreground))]",
+                      EASE,
+                      FOCUS,
+                      WELL,
                     )}
                   >
-                    {sub}
+                    {link.name}
                   </Link>
                 ))}
               </div>
             </div>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
+          ))}
+        </div>
+      </div>
 
-}
-
-function DesktopActions({
-  themeBg,
-  linkComponent: Link,
-}: {
-  themeBg: string;
-  linkComponent: React.ElementType;
-}) {
-  return (
-    <div className="hidden lg:flex items-center gap-3">
       <Link
-        href="#"
-        className="px-4 py-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
-      >
-        Sign In
-      </Link>
-      <Link
-        href="#"
+        href={promo.href}
         className={cn(
-          "px-5 py-2 text-sm font-semibold rounded-full transition-transform active:scale-95 shadow-sm",
-          themeBg,
+          "nb-rise group relative flex flex-col gap-4 overflow-hidden rounded-3xl p-3.5",
+          FOCUS,
+          "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--navbar-accent)_8%,var(--background)),color-mix(in_oklab,var(--navbar-accent)_16%,var(--background)))]",
         )}
+        style={rise(base + 1)}
       >
-        Get Started
+        <span className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-background/90 p-4">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--navbar-accent)_14%,transparent),transparent_70%)]"
+          />
+          <Img
+            src={promo.image}
+            alt={promo.title}
+            loading="lazy"
+            className={cn("relative size-full object-contain transition-transform duration-700 group-hover:scale-105", EASE)}
+          />
+          <span className={cn("absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[10px] font-semibold", theme.bg)}>
+            {promo.tag}
+          </span>
+        </span>
+        <span className="flex flex-col gap-1 px-0.5">
+          <span className="text-base font-bold leading-snug tracking-tight text-foreground">{promo.title}</span>
+          <span className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">{promo.subtitle}</span>
+        </span>
+        <span className={cn("inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold", theme.bg)}>
+          {promo.cta}
+          <ArrowRightIcon
+            animated={false}
+            className={cn("size-3.5 transition-transform duration-500 group-hover:translate-x-0.5", EASE)}
+          />
+        </span>
       </Link>
     </div>
   );
 }
 
-// ==========================================
-// E-COMMERCE MEGA NAV DATA & COMPONENT
-// ==========================================
-interface MegaMenuLink {
-  name: string;
-  href: string;
-}
+// ──────────────────────────────────────────────────────────────────────────
+// Cart popover
+// ──────────────────────────────────────────────────────────────────────────
+function CartMenu({
+  items,
+  count,
+  subtotal,
+  threshold,
+  currency,
+  checkoutHref,
+  theme,
+  Link,
+  Img,
+  onQty,
+}: {
+  items: NavbarCartItem[];
+  count: number;
+  subtotal: number;
+  threshold: number;
+  currency: string;
+  checkoutHref: string;
+  theme: Theme;
+  Link: React.ElementType;
+  Img: React.ElementType;
+  onQty: (id: string, qty: number) => void;
+}) {
+  const remaining = Math.max(0, threshold - subtotal);
+  const progress = threshold > 0 ? Math.min(100, (subtotal / threshold) * 100) : 100;
+  const stepper = cn(
+    "grid size-6 cursor-pointer place-items-center rounded-full text-foreground transition-colors duration-500 hover:bg-foreground/10",
+    EASE,
+    FOCUS,
+  );
 
-interface MegaMenuProduct {
-  id: string;
-  name: string;
-  subtitle: string;
-  price: string;
-  originalPrice?: string;
-  tag?: string;
-  rating: number;
-  image: string;
-  href: string;
-}
-
-interface MegaMenuPromo {
-  tag: string;
-  title: string;
-  subtitle: string;
-  cta: string;
-  image: string;
-  href: string;
-}
-
-interface MegaCategory {
-  id: string;
-  name: string;
-  productsTitle: string;
-  products: MegaMenuProduct[];
-  column1Title: string;
-  column1Links: MegaMenuLink[];
-  column2Title: string;
-  column2Links: MegaMenuLink[];
-  promo: MegaMenuPromo;
-}
-
-const CLD = "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto";
-
-const IMG_CHOCOLATE = `${CLD}/v1790509367/flavour-chocolate-1790509374070.webp`;
-const IMG_COOKIE = `${CLD}/v1790509368/flavour-cookie-1790509374071.webp`;
-const IMG_BERRY = `${CLD}/v1790509367/flavour-berry-1790509374070.webp`;
-const IMG_MANGO = `${CLD}/v1790509367/flavour-mango-1790509374071.webp`;
-
-const ECOM_CATEGORIES: MegaCategory[] = [
-  {
-    id: "protein",
-    name: "Protein",
-    productsTitle: "Our Protein",
-    products: [
-      { id: "p-1", name: "Isoclear Clear Whey", subtitle: "Chocolate · 900g", price: "$39.90", tag: "Bestseller", rating: 4.9, image: IMG_CHOCOLATE, href: "#" },
-      { id: "p-2", name: "Designer Whey Protein", subtitle: "Cookie · 1kg", price: "$34.90", rating: 4.8, image: IMG_COOKIE, href: "#" },
-      { id: "p-3", name: "Vegan Protein Blend", subtitle: "Mixed berry · 750g", price: "$29.90", originalPrice: "$36.90", tag: "-20%", rating: 4.7, image: IMG_BERRY, href: "#" },
-      { id: "p-4", name: "Clear Whey Isolate", subtitle: "Mango · 500g", price: "$24.90", tag: "New", rating: 4.8, image: IMG_MANGO, href: "#" },
-    ],
-    column1Title: "Overview",
-    column1Links: [
-      { name: "Whey Protein", href: "#" },
-      { name: "Vegan Protein", href: "#" },
-      { name: "Clear Whey Isolate", href: "#" },
-    ],
-    column2Title: "Shop by goal",
-    column2Links: [
-      { name: "Muscle Building", href: "#" },
-      { name: "Weight Management", href: "#" },
-    ],
-    promo: {
-      tag: "Top rated",
-      title: "Protein Bestsellers",
-      subtitle: "Save up to 25% on our highest-rated whey & plant blends.",
-      cta: "Discover now",
-      image: IMG_CHOCOLATE,
-      href: "#",
-    },
-  },
-  {
-    id: "bars",
-    name: "Bars & Snacks",
-    productsTitle: "Bars & Snacks",
-    products: [
-      { id: "b-1", name: "Crunchy Protein Bar", subtitle: "Chocolate · 12 pack", price: "$27.90", tag: "Bestseller", rating: 4.9, image: IMG_CHOCOLATE, href: "#" },
-      { id: "b-2", name: "Cookie Dough Bites", subtitle: "Cookie · 10 pack", price: "$19.90", rating: 4.7, image: IMG_COOKIE, href: "#" },
-      { id: "b-3", name: "Berry Protein Crisps", subtitle: "Mixed berry · 8 pack", price: "$16.90", tag: "New", rating: 4.6, image: IMG_BERRY, href: "#" },
-      { id: "b-4", name: "Mango Fruit Bar", subtitle: "Mango · 12 pack", price: "$18.90", originalPrice: "$22.90", tag: "-15%", rating: 4.6, image: IMG_MANGO, href: "#" },
-    ],
-    column1Title: "Overview",
-    column1Links: [
-      { name: "Protein Bars", href: "#" },
-      { name: "Protein Crisps", href: "#" },
-      { name: "Nut Butters", href: "#" },
-    ],
-    column2Title: "Shop by need",
-    column2Links: [
-      { name: "On-the-go", href: "#" },
-      { name: "Low Sugar", href: "#" },
-    ],
-    promo: {
-      tag: "Just landed",
-      title: "New Flavours",
-      subtitle: "Freshly baked protein bars & bites with zero added sugar.",
-      cta: "Taste them all",
-      image: IMG_BERRY,
-      href: "#",
-    },
-  },
-  {
-    id: "vitamins",
-    name: "Vitamins & Health",
-    productsTitle: "Vitamins & Health",
-    products: [
-      { id: "v-1", name: "Daily Multivitamin", subtitle: "Mixed berry · 60 caps", price: "$21.90", tag: "Bestseller", rating: 4.8, image: IMG_BERRY, href: "#" },
-      { id: "v-2", name: "Omega-3 Softgels", subtitle: "Mango · 90 caps", price: "$24.90", rating: 4.7, image: IMG_MANGO, href: "#" },
-      { id: "v-3", name: "Vitamin D3 + K2", subtitle: "Chocolate · 120 caps", price: "$17.90", tag: "New", rating: 4.8, image: IMG_CHOCOLATE, href: "#" },
-      { id: "v-4", name: "Greens Superfood", subtitle: "Cookie · 300g", price: "$32.90", originalPrice: "$39.90", tag: "-18%", rating: 4.6, image: IMG_COOKIE, href: "#" },
-    ],
-    column1Title: "Overview",
-    column1Links: [
-      { name: "Multivitamins", href: "#" },
-      { name: "Omega-3", href: "#" },
-      { name: "Minerals", href: "#" },
-    ],
-    column2Title: "Shop by goal",
-    column2Links: [
-      { name: "Immunity", href: "#" },
-      { name: "Sleep & Recovery", href: "#" },
-    ],
-    promo: {
-      tag: "Daily routine",
-      title: "Health Essentials",
-      subtitle: "Daily micronutrients formulated for immunity & recovery.",
-      cta: "Discover now",
-      image: IMG_MANGO,
-      href: "#",
-    },
-  },
-  {
-    id: "creatine",
-    name: "Creatine",
-    productsTitle: "Our Creatine",
-    products: [
-      { id: "c-1", name: "Creatine Monohydrate", subtitle: "Mango · 500g", price: "$22.90", tag: "Bestseller", rating: 4.9, image: IMG_MANGO, href: "#" },
-      { id: "c-2", name: "Creatine Gummies", subtitle: "Mixed berry · 90 pcs", price: "$26.90", tag: "New", rating: 4.7, image: IMG_BERRY, href: "#" },
-      { id: "c-3", name: "Pre-Workout Pump", subtitle: "Chocolate · 300g", price: "$29.90", rating: 4.6, image: IMG_CHOCOLATE, href: "#" },
-      { id: "c-4", name: "Creatine Chewables", subtitle: "Cookie · 150 tabs", price: "$19.90", originalPrice: "$24.90", tag: "-20%", rating: 4.7, image: IMG_COOKIE, href: "#" },
-    ],
-    column1Title: "Overview",
-    column1Links: [
-      { name: "Creatine Powder", href: "#" },
-      { name: "Creatine Gummies", href: "#" },
-      { name: "Pre-Workout", href: "#" },
-    ],
-    column2Title: "Shop by goal",
-    column2Links: [
-      { name: "Strength", href: "#" },
-      { name: "Power Output", href: "#" },
-    ],
-    promo: {
-      tag: "Athlete pick",
-      title: "Strength Stack",
-      subtitle: "Ultra-pure micronized creatine for peak strength output.",
-      cta: "Build your stack",
-      image: IMG_COOKIE,
-      href: "#",
-    },
-  },
-];
-
-const ECOM_STATIC_LINKS = ["Hydration", "Bundles"];
-
-const CART_PREVIEW_ITEMS = [
-  { name: "Crunchy Protein Bar", variant: "Chocolate · 12 pack", qty: 1, price: "$27.90", image: IMG_CHOCOLATE },
-  { name: "Mango Fruit Bar", variant: "Mango · 12 pack", qty: 2, price: "$37.80", image: IMG_MANGO },
-];
-
-const SEARCH_CATALOG = [
-  { title: "Vitamin D3 + K2", path: "/products/vitamin-d3-k2" },
-  { title: "Omega 3 Softgels", path: "/products/omega-3-softgels" },
-  { title: "Isoclear Clear Whey", path: "/products/isoclear-clear-whey" },
-  { title: "Designer Whey Protein", path: "/products/designer-whey-protein" },
-  { title: "Crunchy Protein Bar", path: "/products/crunchy-protein-bar" },
-  { title: "Cookie Dough Bites", path: "/products/cookie-dough-bites" },
-  { title: "Berry Protein Crisps", path: "/products/berry-protein-crisps" },
-  { title: "Mango Fruit Bar", path: "/products/mango-fruit-bar" },
-  { title: "Creatine Monohydrate", path: "/products/creatine-monohydrate" },
-];
-
-// The panel is mounted once and never unmounted while you move between
-// categories — only its content swaps (with a short cross-fade). Opening
-// eases the height in via grid-template-rows 0fr → 1fr.
-const MEGA_NAV_CSS = `
-@keyframes mega-nav-content-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-.mega-nav-content { animation: mega-nav-content-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes mega-nav-drawer-in {
-  from { transform: translateX(-100%); }
-  to { transform: none; }
-}
-.mega-nav-drawer { animation: mega-nav-drawer-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes mega-nav-fade-in { from { opacity: 0; } to { opacity: 1; } }
-.mega-nav-overlay { animation: mega-nav-fade-in 0.3s ease-out both; }
-@media (prefers-reduced-motion: reduce) {
-  .mega-nav-content, .mega-nav-drawer, .mega-nav-overlay { animation: none; }
-}
-`;
-
-function StarRating({ value }: { value: number }) {
   return (
-    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
-      <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-      {value.toFixed(1)}
-    </span>
+    <PopoverContent align="end" sideOffset={10} className="w-[min(24rem,calc(100vw-1.5rem))] p-4 sm:p-4">
+      <div data-arrive className="flex items-center justify-between pb-3">
+        <span className="text-sm font-semibold text-foreground">
+          Your cart <span className="font-normal text-muted-foreground">· {count} {count === 1 ? "item" : "items"}</span>
+        </span>
+      </div>
+
+      {items.length === 0 ? (
+        <div data-arrive className="flex flex-col items-center gap-2 py-8 text-center">
+          <span className={cn("grid size-11 place-items-center rounded-full", WELL)}>
+            <ShoppingBagIcon className="size-5 text-muted-foreground" />
+          </span>
+          <p className="text-sm font-medium text-foreground">Your cart is empty</p>
+          <p className="text-xs text-muted-foreground">Add something from the menu to see it here.</p>
+        </div>
+      ) : (
+        <>
+          <div data-arrive className="mb-3 rounded-2xl bg-[color-mix(in_oklab,var(--navbar-accent)_8%,transparent)] px-3 py-2.5">
+            <p className="flex items-center gap-1.5 text-xs font-medium text-foreground">
+              <TruckIcon className={cn("size-3.5", theme.text)} />
+              {remaining > 0
+                ? `You are ${formatMoney(remaining, currency)} away from free delivery`
+                : "You have unlocked free delivery"}
+            </p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-foreground/10">
+              <div
+                className={cn("h-full rounded-full bg-[var(--navbar-accent)] transition-[width] duration-700", EASE)}
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          <ul className="flex max-h-64 flex-col gap-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [overflow-y:auto]">
+            {items.map((item) => (
+              <li key={item.id} data-arrive className="flex items-center gap-3">
+                <span className={cn("size-14 shrink-0 overflow-hidden rounded-xl", WELL)}>
+                  <Img src={item.image} alt={item.name} className="size-full object-cover" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-foreground">{item.name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{item.variant}</span>
+                  <span className={cn("mt-1.5 inline-flex items-center gap-1 rounded-full p-0.5", WELL)}>
+                    <button type="button" aria-label={`Remove one ${item.name}`} onClick={() => onQty(item.id, item.qty - 1)} className={stepper}>
+                      <MinusIcon className="size-3" />
+                    </button>
+                    <span className="min-w-4 text-center text-xs font-semibold tabular-nums text-foreground">{item.qty}</span>
+                    <button type="button" aria-label={`Add one ${item.name}`} onClick={() => onQty(item.id, item.qty + 1)} className={stepper}>
+                      <PlusIcon className="size-3" />
+                    </button>
+                  </span>
+                </span>
+                <span className="text-sm font-semibold tabular-nums text-foreground">
+                  {formatMoney(item.price * item.qty, currency)}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div data-arrive className="mt-4 flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">Subtotal</span>
+            <span className="font-bold tabular-nums text-foreground">{formatMoney(subtotal, currency)}</span>
+          </div>
+          <Link
+            data-arrive
+            href={checkoutHref}
+            className={cn(
+              "mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold transition-opacity duration-500 active:scale-[0.98]",
+              FOCUS,
+              theme.bg,
+            )}
+          >
+            Checkout
+            <ArrowRightIcon className="size-4" />
+          </Link>
+        </>
+      )}
+    </PopoverContent>
   );
 }
 
-function EcommerceMegaNav({
-  color = "primary",
-  logoText = "NUTRIFY",
-  linkComponent: Link = "a",
+// ──────────────────────────────────────────────────────────────────────────
+// Search dialog
+// ──────────────────────────────────────────────────────────────────────────
+function SearchDialog({
+  open,
+  onOpenChange,
+  triggerRef,
+  items,
+  trending,
+  placeholder,
+  currency,
+  style,
+  Link,
+  Img,
 }: {
-  color?: NavbarColor;
-  logoText?: string;
-  linkComponent?: React.ElementType;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
+  items: NavbarSearchItem[];
+  trending: string[];
+  placeholder: string;
+  currency: string;
+  style: React.CSSProperties;
+  Link: React.ElementType;
+  Img: React.ElementType;
 }) {
-  const { theme, style } = getThemeStyles(color);
-  const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
-  // Remembers the last category so the panel keeps its content while it
-  // eases closed instead of going blank mid-animation.
-  const [lastMenuId, setLastMenuId] = useState<string>(ECOM_CATEGORIES[0].id);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [expandedMobileCategory, setExpandedMobileCategory] = useState<string | null>(ECOM_CATEGORIES[0].id);
-  const [cartOpen, setCartOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
 
-  const filteredSearchItems = (() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return SEARCH_CATALOG.slice(0, 4);
-    const matches = SEARCH_CATALOG.filter(
-      (item) => item.title.toLowerCase().includes(q) || item.path.toLowerCase().includes(q),
-    );
-    return matches.length > 0 ? matches : SEARCH_CATALOG.slice(0, 2);
-  })();
+  const q = query.trim().toLowerCase();
+  const results = useMemo(
+    () =>
+      (q ? items.filter((i) => `${i.title} ${i.hint ?? ""}`.toLowerCase().includes(q)) : items).slice(0, 5),
+    [items, q],
+  );
 
-  const isOpen = activeMenuId !== null;
-  const shownCategory =
-    ECOM_CATEGORIES.find((c) => c.id === (activeMenuId ?? lastMenuId)) ?? ECOM_CATEGORIES[0];
+  // A fresh dialog starts empty, with the field focused once the drop has landed.
+  useEffect(() => {
+    if (!open) return;
+    setQuery("");
+    const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 120);
+    return () => clearTimeout(t);
+  }, [open]);
 
-  const cancelClose = () => {
-    if (closeTimeoutRef.current) {
-      clearTimeout(closeTimeoutRef.current);
-      closeTimeoutRef.current = null;
+  useEffect(() => hide(), [q, hide]);
+
+  const rows = () => Array.from(listRef.current?.querySelectorAll<HTMLElement>("[data-pill]") ?? []);
+  const walk = (e: React.KeyboardEvent, from: number) => {
+    const list = rows();
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      list[from + 1]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (from <= 0) inputRef.current?.focus();
+      else list[from - 1]?.focus();
     }
   };
 
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange} triggerRef={triggerRef}>
+      <DialogContent size="md" style={style}>
+        <div className="sr-only">
+          <DialogTitle>Search products</DialogTitle>
+          <DialogDescription>Type to search the catalogue, then press Enter to open the first result.</DialogDescription>
+        </div>
+
+        <div data-row className="shrink-0 pb-2 pl-4 pr-16 pt-1 sm:pl-6 sm:pt-6">
+          <label
+            data-arrive
+            className={cn(
+              "flex h-11 items-center gap-3 rounded-full px-4 transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring/30",
+              EASE,
+              WELL,
+            )}
+          >
+            <SearchIcon className={cn("size-4 shrink-0", "text-[var(--navbar-accent)]")} />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") walk(e, -1);
+                if (e.key === "Enter") rows()[0]?.click();
+              }}
+              placeholder={placeholder}
+              aria-label="Search products"
+              autoComplete="off"
+              className="min-w-0 flex-1 bg-transparent text-[13px] text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
+            />
+          </label>
+        </div>
+
+        <div data-dialog-body className="min-h-0 flex-1 px-2 pb-4 pt-1 sm:px-4 [overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {!q && trending.length > 0 && (
+            <div data-arrive className="px-3 pb-3 pt-1">
+              <p className="mb-2 text-xs text-muted-foreground">Trending</p>
+              <div className="flex flex-wrap gap-2">
+                {trending.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => {
+                      setQuery(t);
+                      inputRef.current?.focus();
+                    }}
+                    className={cn(
+                      "cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium text-foreground transition-colors duration-500 hover:bg-[#EFEFED] dark:hover:bg-background/70",
+                      EASE,
+                      FOCUS,
+                      WELL,
+                    )}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <p data-arrive className="px-3 pb-1.5 pt-1 text-xs text-muted-foreground">
+            {q ? (results.length ? `${results.length} ${results.length === 1 ? "result" : "results"}` : "No results") : "Popular products"}
+          </p>
+
+          {results.length === 0 ? (
+            <p data-arrive className="px-3 py-6 text-center text-sm text-muted-foreground">
+              Nothing matches “{query.trim()}”. Try a flavour or a product type.
+            </p>
+          ) : (
+            <div ref={listRef} {...containerProps} className="relative flex flex-col">
+              <span ref={pillRef} aria-hidden className={cn(HOVER_PILL, "rounded-2xl")} />
+              {results.map((item, i) => (
+                <Link
+                  key={`${item.title}-${i}`}
+                  data-pill
+                  data-arrive
+                  href={item.href}
+                  onClick={() => onOpenChange(false)}
+                  onKeyDown={(e: React.KeyboardEvent) => walk(e, i)}
+                  className={cn(
+                    "group relative z-10 flex items-center gap-3 rounded-2xl px-3 py-2 outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring/60",
+                  )}
+                >
+                  {item.image ? (
+                    <span className={cn("size-11 shrink-0 overflow-hidden rounded-xl", WELL)}>
+                      <Img src={item.image} alt="" className="size-full object-cover" />
+                    </span>
+                  ) : (
+                    <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", WELL)}>
+                      <TagIcon className="size-4 text-muted-foreground" />
+                    </span>
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-foreground">{item.title}</span>
+                    {item.hint && <span className="block truncate text-xs text-muted-foreground">{item.hint}</span>}
+                  </span>
+                  {item.price != null && (
+                    <span className="text-sm font-semibold tabular-nums text-foreground">
+                      {formatMoney(item.price, currency)}
+                    </span>
+                  )}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// NavbarBlock
+// ──────────────────────────────────────────────────────────────────────────
+export function NavbarBlock({
+  color = "primary",
+  logoText = "NUTRIFY",
+  logo,
+  homeHref = "#",
+  categories = DEFAULT_CATEGORIES,
+  links = DEFAULT_LINKS,
+  searchItems = DEFAULT_SEARCH_ITEMS,
+  trending = DEFAULT_TRENDING,
+  searchPlaceholder = "Search for protein, creatine…",
+  cartItems = DEFAULT_CART,
+  onCartChange,
+  checkoutHref = "#",
+  freeShippingThreshold = 80,
+  announcement,
+  currency = "USD",
+  sticky = true,
+  linkComponent: Link = "a",
+  imageComponent: Img = "img",
+}: NavbarProps) {
+  const { theme, style } = getThemeStyles(color);
+  const notice =
+    announcement === undefined
+      ? `Free delivery from ${formatMoney(freeShippingThreshold, currency)}`
+      : announcement;
+
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [lastId, setLastId] = useState(categories[0]?.id ?? "");
+  const [expanded, setExpanded] = useState<string | null>(categories[0]?.id ?? null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [cart, setCart] = useState(cartItems);
+
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const searchTriggerRef = useRef<HTMLElement | null>(null);
+  const mobileSearchRef = useRef<HTMLButtonElement>(null);
+  const categoryPill = useHoverPill<HTMLElement>();
+  const actionPill = useHoverPill<HTMLDivElement>();
+
+  const isOpen = activeId !== null;
+  const shown = categories.find((c) => c.id === (activeId ?? lastId)) ?? categories[0];
+  const count = cart.reduce((n, i) => n + i.qty, 0);
+  const subtotal = cart.reduce((n, i) => n + i.price * i.qty, 0);
+
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
   const openMenu = (id: string) => {
     cancelClose();
-    setActiveMenuId(id);
-    setLastMenuId(id);
+    setActiveId(id);
+    setLastId(id);
   };
-
+  const closeMenu = () => {
+    cancelClose();
+    setActiveId(null);
+    categoryPill.hide();
+  };
   const scheduleClose = () => {
     cancelClose();
-    closeTimeoutRef.current = setTimeout(() => setActiveMenuId(null), 200);
+    closeTimer.current = setTimeout(closeMenu, 180);
   };
-
-  useEffect(() => () => cancelClose(), []);
+  useEffect(() => cancelClose, []);
 
   useEffect(() => {
-    if (!isOpen && !searchOpen) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveMenuId(null);
-        setSearchOpen(false);
+      if (e.key === "Escape") closeMenu();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearch(null);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, searchOpen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const openSearch = (origin: HTMLElement | null) => {
+    closeMenu();
+    setCartOpen(false);
+    searchTriggerRef.current = origin ?? searchTriggerRef.current ?? mobileSearchRef.current;
+    setSearchOpen(true);
+  };
+
+  const commitCart = (next: NavbarCartItem[]) => {
+    setCart(next);
+    onCartChange?.(next);
+  };
+  const setQty = (id: string, qty: number) =>
+    commitCart(qty <= 0 ? cart.filter((i) => i.id !== id) : cart.map((i) => (i.id === id ? { ...i, qty } : i)));
+  const addProduct = (p: NavbarProduct) => {
+    const found = cart.find((i) => i.id === p.id);
+    commitCart(
+      found
+        ? cart.map((i) => (i.id === p.id ? { ...i, qty: i.qty + 1 } : i))
+        : [...cart, { id: p.id, name: p.name, variant: p.subtitle, price: p.price, qty: 1, image: p.image }],
+    );
+  };
+
+  const closeDrawer = () => setMobileOpen(false);
 
   return (
-    <div className="relative w-full z-50 font-sans bg-background rounded-t-[inherit]" style={style}>
-      <style>{MEGA_NAV_CSS}</style>
+    <header
+      style={style}
+      className={cn("z-50 w-full bg-background/85 font-sans text-foreground backdrop-blur-xl transition-shadow duration-500", EASE, sticky && "sticky top-0", scrolled ? SOFT_SHADOW : "shadow-[0_1px_0_rgb(0_0_0/0.04)]")}
+    >
+      <style>{NAVBAR_CSS}</style>
 
-      {/* ── Announcement bar ── */}
-      <div className={cn("w-full rounded-t-[inherit] text-[11px] sm:text-xs py-2 px-4 flex items-center justify-center gap-2 font-medium transition-colors", theme.bg)}>
-        <Truck className="w-3.5 h-3.5 opacity-85" />
-        <span>Free delivery from $80</span>
-      </div>
-
-      {/* ── Row 1: logo · search · actions ── */}
-      <div className="w-full border-b border-border lg:border-b-0">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 xl:px-10 h-16 lg:h-[72px] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              aria-label="Open menu"
-              onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 -ml-2 rounded-full text-foreground hover:bg-muted transition-colors"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
-            <Link href="#" className="shrink-0">
-              <span className={cn("font-bold text-xl sm:text-[22px] tracking-tight select-none transition-colors", theme.text)}>
-                {logoText}
-              </span>
-            </Link>
-          </div>
-
-          <div className="hidden lg:block flex-1 max-w-md">
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMenuId(null);
-                setSearchOpen(true);
-              }}
-              className="relative w-full h-10 pl-11 pr-4 text-left text-sm rounded-full bg-[color-mix(in_oklab,var(--navbar-accent)_6%,var(--muted))] border border-[color-mix(in_oklab,var(--navbar-accent)_18%,transparent)] hover:border-[color-mix(in_oklab,var(--navbar-accent)_40%,transparent)] transition-colors flex items-center text-muted-foreground cursor-text"
-            >
-              <Search className={cn("w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none", theme.text)} />
-              <span className="truncate">{searchQuery || "Search for protein, creatine, ..."}</span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-0.5 sm:gap-1">
-            <button
-              type="button"
-              aria-label="Search"
-              onClick={() => {
-                setActiveMenuId(null);
-                setSearchOpen(true);
-              }}
-              className="lg:hidden p-2 rounded-full text-foreground hover:bg-muted transition-colors"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-            <button type="button" aria-label="Account" className="hidden sm:inline-flex p-2 rounded-full text-foreground hover:bg-muted transition-colors">
-              <User className="w-5 h-5" />
-            </button>
-            <button type="button" aria-label="Wishlist" className="hidden sm:inline-flex p-2 rounded-full text-foreground hover:bg-muted transition-colors">
-              <Heart className="w-5 h-5" />
-            </button>
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setCartOpen((v) => !v)}
-                aria-label="Cart (3 items)"
-                className="relative p-2 rounded-full text-foreground hover:bg-muted transition-colors"
-              >
-                <ShoppingBag className="w-5 h-5" />
-                <span className={cn("absolute top-0.5 right-0.5 min-w-4 h-4 px-1 rounded-full text-[9px] font-bold flex items-center justify-center leading-none", theme.bg)}>
-                  3
-                </span>
-              </button>
-
-              {cartOpen && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setCartOpen(false)} />
-                  <div className="absolute right-0 top-full mt-2 w-[min(22rem,calc(100vw-2rem))] rounded-2xl p-4 bg-background border border-border shadow-2xl z-50 flex flex-col gap-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-border">
-                      <span className="font-semibold text-sm text-foreground">Your cart (3)</span>
-                      <button type="button" onClick={() => setCartOpen(false)} aria-label="Close cart" className="p-1 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted">
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                    {CART_PREVIEW_ITEMS.map((item) => (
-                      <div key={item.name} className="flex items-center gap-3">
-                        <div className="w-14 h-14 rounded-xl bg-muted overflow-hidden shrink-0">
-                          <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-foreground truncate">{item.name}</p>
-                          <p className="text-xs text-muted-foreground">{item.variant} · Qty {item.qty}</p>
-                        </div>
-                        <span className="text-sm font-semibold text-foreground">{item.price}</span>
-                      </div>
-                    ))}
-                    <div className="pt-3 border-t border-border flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Subtotal</span>
-                      <span className="font-bold text-foreground">$85.70</span>
-                    </div>
-                    <Link
-                      href="#"
-                      onClick={() => setCartOpen(false)}
-                      className={cn("w-full py-3 text-center text-sm font-semibold rounded-full transition-opacity", theme.bg)}
-                    >
-                      Checkout
-                    </Link>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Row 2: category links + persistent mega panel (desktop) ── */}
-      <nav
-        aria-label="Shop categories"
-        className="relative hidden lg:block w-full border-b border-border"
-        onMouseLeave={scheduleClose}
-      >
-        <ul className="flex items-center justify-center gap-1 h-12 pb-1">
-          <li>
-            <Link
-              href="#"
-              onMouseEnter={scheduleClose}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-foreground rounded-full hover:bg-[color-mix(in_oklab,var(--navbar-accent)_10%,transparent)] transition-colors"
-            >
-              <BadgePercent className={cn("w-4 h-4", theme.text)} />
-              Deals
-            </Link>
-          </li>
-          {ECOM_CATEGORIES.map((cat) => {
-            const isActive = activeMenuId === cat.id;
-            return (
-              <li key={cat.id} onMouseEnter={() => openMenu(cat.id)}>
-                <button
-                  type="button"
-                  aria-expanded={isActive}
-                  aria-controls="mega-nav-panel"
-                  onClick={() => (isActive ? setActiveMenuId(null) : openMenu(cat.id))}
-                  onFocus={() => openMenu(cat.id)}
-                  className={cn(
-                    "flex items-center gap-1 px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200",
-                    isActive
-                      ? theme.bg
-                      : "text-foreground hover:bg-[color-mix(in_oklab,var(--navbar-accent)_10%,transparent)] hover:text-[var(--navbar-accent)]",
-                  )}
-                >
-                  {cat.name}
-                  <ChevronDown
-                    className={cn(
-                      "w-3.5 h-3.5 opacity-60 transition-transform duration-300",
-                      isActive && "rotate-180 opacity-100",
-                    )}
-                  />
-                </button>
-              </li>
-            );
-          })}
-          {ECOM_STATIC_LINKS.map((name) => (
-            <li key={name}>
-              <Link
-                href="#"
-                onMouseEnter={scheduleClose}
-                className="block px-3.5 py-1.5 text-sm font-medium text-foreground rounded-full hover:bg-[color-mix(in_oklab,var(--navbar-accent)_10%,transparent)] hover:text-[var(--navbar-accent)] transition-colors"
-              >
-                {name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {/* Mounted once. Height eases 0fr → 1fr; only the inner content swaps. */}
-        <div
-          id="mega-nav-panel"
-          aria-hidden={!isOpen}
-          onMouseEnter={cancelClose}
-          className={cn(
-            "absolute top-full left-0 right-0 z-50 grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none",
-          )}
-        >
+      {/* Announcement: folds away once the page scrolls. */}
+      {notice && (
+        <div className={cn("grid transition-[grid-template-rows] duration-500", EASE, scrolled ? "grid-rows-[0fr]" : "grid-rows-[1fr]")}>
           <div className="min-h-0 overflow-hidden">
-            <div className="bg-background border-b border-border shadow-[0_32px_64px_-32px_rgb(0_0_0/0.35)]">
-              <div key={shownCategory.id} className="mega-nav-content max-w-6xl mx-auto px-6 xl:px-10 py-8 grid grid-cols-[minmax(0,1fr)_17rem] gap-8">
-                {/* Left: header, products, link columns */}
-                <div className="flex flex-col gap-6 min-w-0">
-                  <div className="flex items-end justify-between">
-                    <div>
-                      <h3 className="text-lg font-bold tracking-tight text-foreground">{shownCategory.productsTitle}</h3>
-                      <p className="text-xs text-muted-foreground mt-0.5">Hand-picked favourites from our community</p>
-                    </div>
-                    <Link
-                      href="#"
-                      tabIndex={isOpen ? 0 : -1}
-                      className={cn("group inline-flex items-center gap-1.5 text-sm font-semibold hover:opacity-80 transition-opacity", theme.text)}
-                    >
-                      View all products
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-4">
-                    {shownCategory.products.map((prod) => (
-                      <Link key={prod.id} href={prod.href} tabIndex={isOpen ? 0 : -1} className="group flex flex-col gap-3">
-                        <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-muted ring-1 ring-transparent group-hover:ring-[color-mix(in_oklab,var(--navbar-accent)_45%,transparent)] transition-all">
-                          <img
-                            src={prod.image}
-                            alt={prod.name}
-                            loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                          />
-                          {prod.tag && (
-                            <span
-                              className={cn(
-                                "absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold shadow-xs",
-                                prod.tag.startsWith("-")
-                                  ? "bg-rose-500 text-white"
-                                  : theme.bg,
-                              )}
-                            >
-                              {prod.tag}
-                            </span>
-                          )}
-                          <span className={cn("absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 shadow-lg", theme.bg)}>
-                            <Plus className="w-4 h-4" />
-                          </span>
-                        </div>
-                        <div className="flex flex-col gap-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm font-semibold text-foreground group-hover:text-[var(--navbar-accent)] transition-colors truncate">{prod.name}</span>
-                          </div>
-                          <span className="text-xs text-muted-foreground truncate">{prod.subtitle}</span>
-                          <div className="flex items-center justify-between mt-0.5">
-                            <div className="flex items-baseline gap-1.5">
-                              <span className="text-sm font-bold text-foreground">{prod.price}</span>
-                              {prod.originalPrice && (
-                                <span className="text-xs text-muted-foreground line-through">{prod.originalPrice}</span>
-                              )}
-                            </div>
-                            <StarRating value={prod.rating} />
-                          </div>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-4 pt-5 border-t border-border">
-                    {[
-                      { title: shownCategory.column1Title, links: shownCategory.column1Links },
-                      { title: shownCategory.column2Title, links: shownCategory.column2Links },
-                    ].map((col) => (
-                      <div key={col.title} className="col-span-2 flex flex-col gap-2.5">
-                        <span className={cn("text-[11px] font-bold uppercase tracking-[0.12em]", theme.text)}>
-                          {col.title}
-                        </span>
-                        <div className="flex flex-wrap gap-2">
-                          {col.links.map((link) => (
-                            <Link
-                              key={link.name}
-                              href={link.href}
-                              tabIndex={isOpen ? 0 : -1}
-                              className="px-3 py-1.5 rounded-full border border-[color-mix(in_oklab,var(--navbar-accent)_25%,var(--border))] bg-[color-mix(in_oklab,var(--navbar-accent)_6%,transparent)] text-xs font-medium text-foreground hover:bg-[var(--navbar-accent)] hover:text-white hover:border-[var(--navbar-accent)] transition-colors"
-                            >
-                              {link.name}
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: themed promo card */}
-                <Link
-                  href={shownCategory.promo.href}
-                  tabIndex={isOpen ? 0 : -1}
-                  className="group relative rounded-3xl p-4 flex flex-col justify-between gap-4 overflow-hidden border border-[color-mix(in_oklab,var(--navbar-accent)_22%,var(--border))] bg-gradient-to-b from-[color-mix(in_oklab,var(--navbar-accent)_8%,var(--background))] to-[color-mix(in_oklab,var(--navbar-accent)_16%,var(--background))] shadow-xs"
-                >
-                  <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-background/90 border border-[color-mix(in_oklab,var(--navbar-accent)_15%,var(--border))] flex items-center justify-center p-4">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--navbar-accent)_14%,transparent),transparent_70%)] pointer-events-none" />
-                    <img
-                      src={shownCategory.promo.image}
-                      alt={shownCategory.promo.title}
-                      loading="lazy"
-                      className="relative z-10 w-full h-full object-contain drop-shadow-sm transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                    <span className={cn("absolute top-2.5 left-2.5 z-20 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide not-italic shadow-xs", theme.bg)}>
-                      {shownCategory.promo.tag}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col gap-1 px-0.5">
-                    <h4 className="text-base font-bold leading-snug tracking-tight text-foreground not-italic">
-                      {shownCategory.promo.title}
-                    </h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 not-italic">
-                      {shownCategory.promo.subtitle}
-                    </p>
-                  </div>
-
-                  <span className={cn("inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-semibold not-italic transition-all shadow-xs", theme.bg)}>
-                    {shownCategory.promo.cta}
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </Link>
-              </div>
+            <div className={cn("flex items-center justify-center gap-2 px-4 py-2 text-[11px] font-medium sm:text-xs", theme.bg)}>
+              <TruckIcon className="size-3.5" />
+              <span className="truncate">{notice}</span>
             </div>
           </div>
         </div>
-      </nav>
+      )}
 
-      {/* ── Mobile / tablet sidebar ── */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-[100] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="mega-nav-overlay absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <div className="mega-nav-drawer absolute left-0 top-0 bottom-0 w-[88%] max-w-sm bg-background shadow-2xl flex flex-col">
-            <div className="px-5 h-16 border-b border-border flex items-center justify-between shrink-0">
-              <span className={cn("font-bold not-italic text-xl tracking-tight select-none", theme.text)}>{logoText}</span>
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setMobileOpen(false)}
-                className="p-2 -mr-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="px-5 py-3 shrink-0">
+      {/* Bar: menu · logo · search · actions */}
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6 lg:h-[72px] xl:px-10">
+        <Drawer open={mobileOpen} onOpenChange={setMobileOpen} side="left">
+          <DrawerTrigger variant="plain" aria-label="Open menu" className={cn(ICON_BUTTON, "-ml-2 lg:hidden")}>
+            <MenuIcon className="size-5" />
+          </DrawerTrigger>
+          <DrawerContent style={style}>
+            <DrawerHeader>
+              <DrawerTitle className={cn("text-xl font-bold tracking-tight", theme.text)}>{logo ?? logoText}</DrawerTitle>
+              <DrawerDescription>Shop by category</DrawerDescription>
+            </DrawerHeader>
+            <DrawerBody className="px-3">
               <button
                 type="button"
                 onClick={() => {
-                  setMobileOpen(false);
-                  setSearchOpen(true);
+                  closeDrawer();
+                  setTimeout(() => openSearch(mobileSearchRef.current), 320);
                 }}
-                className="relative w-full h-10 pl-10 pr-4 text-left text-sm rounded-full bg-[color-mix(in_oklab,var(--navbar-accent)_6%,var(--muted))] border border-[color-mix(in_oklab,var(--navbar-accent)_18%,transparent)] flex items-center text-muted-foreground"
+                className={cn("mb-2 flex h-11 w-full cursor-pointer items-center gap-3 rounded-full px-4 text-left text-[13px] text-muted-foreground", FOCUS, WELL)}
               >
-                <Search className={cn("w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none", theme.text)} />
-                <span className="truncate">{searchQuery || "Search for protein, creatine, ..."}</span>
+                <SearchIcon className="size-4 text-[var(--navbar-accent)]" />
+                {searchPlaceholder}
               </button>
-            </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-3 pb-4">
-              <Link
-                href="#"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 px-3 py-3.5 text-[15px] font-semibold text-foreground rounded-xl hover:bg-muted transition-colors"
-              >
-                <BadgePercent className={cn("w-4 h-4", theme.text)} />
-                Deals
-              </Link>
-
-              {ECOM_CATEGORIES.map((cat) => {
-                const isExpanded = expandedMobileCategory === cat.id;
+              {categories.map((cat) => {
+                const on = expanded === cat.id;
                 return (
-                  <div key={cat.id} className="border-t border-border/60">
+                  <div key={cat.id}>
                     <button
                       type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() => setExpandedMobileCategory(isExpanded ? null : cat.id)}
-                      className="w-full flex items-center justify-between px-3 py-3.5 text-left text-[15px] font-medium text-foreground"
+                      aria-expanded={on}
+                      onClick={() => setExpanded(on ? null : cat.id)}
+                      className={cn("flex w-full cursor-pointer items-center justify-between rounded-2xl px-3 py-3.5 text-left text-[15px] font-medium", FOCUS)}
                     >
                       {cat.name}
-                      <ChevronDown
-                        className={cn("w-4 h-4 text-muted-foreground transition-transform duration-300", isExpanded && "rotate-180")}
-                      />
+                      <ChevronDownIcon animated={false} className={cn("size-4 text-muted-foreground transition-transform duration-500", EASE, on && "rotate-180")} />
                     </button>
-
-                    <div
-                      className={cn(
-                        "grid transition-[grid-template-rows] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                        isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                      )}
-                    >
-                      <div className="min-h-0 overflow-hidden">
-                        <div className="px-3 pb-5 flex flex-col gap-5">
+                    <div className={cn("grid transition-[grid-template-rows] duration-500", EASE, on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                      <div className="min-h-0 overflow-hidden" inert={!on}>
+                        <div className="flex flex-col gap-4 px-1 pb-4 pt-1">
                           <div className="grid grid-cols-2 gap-3">
-                            {cat.products.map((prod) => (
-                              <Link
-                                key={prod.id}
-                                href={prod.href}
-                                onClick={() => setMobileOpen(false)}
-                                tabIndex={isExpanded ? 0 : -1}
-                                className="group flex flex-col gap-1.5 min-w-0"
-                              >
-                                <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-muted ring-1 ring-border/50">
-                                  <img
-                                    src={prod.image}
-                                    alt={prod.name}
-                                    loading="lazy"
-                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                  />
-                                  {prod.tag && (
-                                    <span
-                                      className={cn(
-                                        "absolute top-2 left-2 px-1.5 py-0.5 rounded-full text-[9px] font-semibold leading-none shadow-xs",
-                                        prod.tag.startsWith("-") ? "bg-rose-500 text-white" : theme.bg,
-                                      )}
-                                    >
-                                      {prod.tag}
-                                    </span>
-                                  )}
-                                </div>
-                                <span className="text-xs font-semibold text-foreground truncate">{prod.name}</span>
-                                <div className="flex items-baseline gap-1.5 -mt-0.5">
-                                  <span className="text-xs font-bold text-foreground">{prod.price}</span>
-                                  {prod.originalPrice && (
-                                    <span className="text-[10px] text-muted-foreground line-through">{prod.originalPrice}</span>
-                                  )}
-                                </div>
-                              </Link>
-                            ))}
+                            {cat.products.slice(0, 4).map((p) => {
+                              const pct = discountOf(p);
+                              return (
+                                <Link key={p.id} href={p.href} onClick={closeDrawer} className={cn("flex min-w-0 flex-col gap-1.5 rounded-xl", FOCUS)}>
+                                  <span className={cn("relative block aspect-square overflow-hidden rounded-xl", WELL)}>
+                                    <Img src={p.image} alt={p.name} loading="lazy" className="size-full object-cover" />
+                                    {(pct || p.tag) && (
+                                      <span className={cn("absolute left-2 top-2 rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none", pct ? "bg-destructive text-white" : "bg-background/90 text-foreground")}>
+                                        {pct ? `-${pct}%` : p.tag}
+                                      </span>
+                                    )}
+                                  </span>
+                                  <span className="truncate text-xs font-semibold text-foreground">{p.name}</span>
+                                  <span className="flex items-baseline gap-1.5">
+                                    <span className="text-xs font-bold text-foreground">{formatMoney(p.price, currency)}</span>
+                                    {p.originalPrice ? <span className="text-[10px] text-muted-foreground line-through">{formatMoney(p.originalPrice, currency)}</span> : null}
+                                  </span>
+                                </Link>
+                              );
+                            })}
                           </div>
-
-                          {[
-                            { title: cat.column1Title, links: cat.column1Links },
-                            { title: cat.column2Title, links: cat.column2Links },
-                          ].map((col) => (
-                            <div key={col.title} className="flex flex-col gap-2">
-                              <span className={cn("text-[10px] font-bold uppercase tracking-[0.12em]", theme.text)}>
-                                {col.title}
-                              </span>
+                          {cat.groups.slice(0, 2).map((g) => (
+                            <div key={g.title} className="flex flex-col gap-2">
+                              <span className={cn("text-[10px] font-bold uppercase tracking-[0.12em]", theme.text)}>{g.title}</span>
                               <div className="flex flex-wrap gap-2">
-                                {col.links.map((link) => (
-                                  <Link
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={() => setMobileOpen(false)}
-                                    tabIndex={isExpanded ? 0 : -1}
-                                    className="px-3 py-1.5 rounded-full border border-[color-mix(in_oklab,var(--navbar-accent)_25%,var(--border))] bg-[color-mix(in_oklab,var(--navbar-accent)_6%,transparent)] text-xs font-medium text-foreground"
-                                  >
-                                    {link.name}
+                                {g.links.map((l) => (
+                                  <Link key={l.name} href={l.href} onClick={closeDrawer} className={cn("rounded-full px-3 py-1.5 text-xs font-medium text-foreground", FOCUS, WELL)}>
+                                    {l.name}
                                   </Link>
                                 ))}
                               </div>
                             </div>
                           ))}
-
-                          <Link
-                            href={cat.promo.href}
-                            onClick={() => setMobileOpen(false)}
-                            tabIndex={isExpanded ? 0 : -1}
-                            className="flex items-center gap-3.5 p-3 rounded-2xl border border-[color-mix(in_oklab,var(--navbar-accent)_22%,var(--border))] bg-[color-mix(in_oklab,var(--navbar-accent)_10%,var(--background))]"
-                          >
-                            <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-background/90 border border-border/60 p-1.5 flex items-center justify-center">
-                              <img src={cat.promo.image} alt={cat.promo.title} loading="lazy" className="w-full h-full object-contain" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <span className={cn("inline-block px-2 py-0.5 rounded-full text-[9px] font-semibold not-italic mb-1", theme.bg)}>
-                                {cat.promo.tag}
-                              </span>
-                              <span className="block text-sm font-bold text-foreground not-italic leading-tight truncate">{cat.promo.title}</span>
-                              <span className="block text-[11px] text-muted-foreground not-italic truncate mt-0.5">{cat.promo.cta}</span>
-                            </div>
-                            <span className={cn("w-8 h-8 rounded-full flex items-center justify-center shrink-0", theme.bg)}>
-                              <ArrowRight className="w-4 h-4" />
+                          <Link href={cat.promo.href} onClick={closeDrawer} className={cn("flex items-center gap-3 rounded-2xl bg-[color-mix(in_oklab,var(--navbar-accent)_10%,var(--background))] p-3", FOCUS)}>
+                            <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-background/90 p-1.5">
+                              <Img src={cat.promo.image} alt="" loading="lazy" className="size-full object-contain" />
                             </span>
+                            <span className="min-w-0 flex-1">
+                              <span className={cn("mb-1 inline-block rounded-full px-2 py-0.5 text-[9px] font-semibold", theme.bg)}>{cat.promo.tag}</span>
+                              <span className="block truncate text-sm font-bold leading-tight text-foreground">{cat.promo.title}</span>
+                              <span className="block truncate text-[11px] text-muted-foreground">{cat.promo.cta}</span>
+                            </span>
+                            <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground" />
                           </Link>
                         </div>
                       </div>
@@ -966,596 +869,215 @@ function EcommerceMegaNav({
                 );
               })}
 
-              {ECOM_STATIC_LINKS.map((name) => (
-                <Link
-                  key={name}
-                  href="#"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between px-3 py-3.5 text-[15px] font-medium text-foreground border-t border-border/60"
-                >
-                  {name}
-                  <ArrowRight className="w-4 h-4 text-muted-foreground" />
+              {links.map((l) => (
+                <Link key={l.name} href={l.href} onClick={closeDrawer} className={cn("flex items-center justify-between rounded-2xl px-3 py-3.5 text-[15px] font-medium text-foreground", FOCUS)}>
+                  {l.name}
+                  <ArrowRightIcon className="size-4 text-muted-foreground" />
                 </Link>
               ))}
-            </div>
-
-            <div className="p-4 border-t border-border flex flex-col gap-2.5 shrink-0 bg-background">
+            </DrawerBody>
+            <DrawerFooter className="gap-2.5 px-4 pb-5 sm:flex-col sm:justify-start">
               <Link
-                href="#"
-                onClick={() => setMobileOpen(false)}
-                className={cn("w-full h-12 text-sm font-semibold rounded-full flex items-center justify-center gap-2 active:scale-[0.98] transition-transform", theme.bg)}
+                href={checkoutHref}
+                onClick={closeDrawer}
+                data-arrive
+                className={cn("flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold transition-opacity duration-500 active:scale-[0.98]", FOCUS, theme.bg)}
               >
-                <ShoppingBag className="w-4 h-4" />
-                View cart · $85.70
+                <ShoppingBagIcon className="size-4" />
+                View cart · {formatMoney(subtotal, currency)}
               </Link>
               <div className="grid grid-cols-2 gap-2">
-                <Link
-                  href="#"
-                  onClick={() => setMobileOpen(false)}
-                  className="h-10 text-xs font-medium text-foreground border border-border rounded-full flex items-center justify-center gap-1.5 hover:bg-muted transition-colors"
-                >
-                  <User className="w-4 h-4" />
-                  Account
-                </Link>
-                <Link
-                  href="#"
-                  onClick={() => setMobileOpen(false)}
-                  className="h-10 text-xs font-medium text-foreground border border-border rounded-full flex items-center justify-center gap-1.5 hover:bg-muted transition-colors"
-                >
-                  <Heart className="w-4 h-4" />
-                  Wishlist
-                </Link>
+                {[
+                  { label: "Account", Icon: UserIcon },
+                  { label: "Wishlist", Icon: HeartIcon },
+                ].map(({ label, Icon }) => (
+                  <Link
+                    key={label}
+                    href="#"
+                    onClick={closeDrawer}
+                    data-arrive
+                    className={cn("flex h-10 items-center justify-center gap-1.5 rounded-full text-xs font-medium text-foreground transition-colors duration-500 hover:bg-[#EFEFED] dark:hover:bg-background/70", EASE, FOCUS, WELL)}
+                  >
+                    <Icon className="size-4" />
+                    {label}
+                  </Link>
+                ))}
               </div>
-            </div>
-          </div>
+            </DrawerFooter>
+          </DrawerContent>
+        </Drawer>
+
+        <Link href={homeHref} className={cn("shrink-0 rounded-md", FOCUS)}>
+          {logo ?? (
+            <span className={cn("select-none text-xl font-bold tracking-tight sm:text-[22px]", theme.text)}>{logoText}</span>
+          )}
+        </Link>
+
+        <div className="hidden flex-1 justify-center px-4 lg:flex">
+          <button
+            type="button"
+            onClick={(e) => openSearch(e.currentTarget)}
+            className={cn(
+              "flex h-10 w-full max-w-md cursor-text items-center gap-3 rounded-full px-4 text-left text-sm text-muted-foreground transition-colors duration-500 hover:bg-[#EFEFED] dark:hover:bg-background/70",
+              EASE,
+              FOCUS,
+              WELL,
+            )}
+          >
+            <SearchIcon className="size-4 shrink-0 text-[var(--navbar-accent)]" />
+            <span className="flex-1 truncate">{searchPlaceholder}</span>
+            <kbd className="hidden rounded-md bg-background/80 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground xl:inline">⌘K</kbd>
+          </button>
         </div>
-      )}
 
-      {/* ── Centered Search Modal (Framer Command Search) ── */}
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-[110] flex items-start justify-center pt-28 sm:pt-36 px-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search products"
-        >
-          <div
-            className="mega-nav-overlay absolute inset-0 bg-black/60 backdrop-blur-[1px]"
-            onClick={() => setSearchOpen(false)}
-          />
-          <div className="mega-nav-content relative z-10 w-full max-w-[440px] rounded-2xl bg-background border border-[color-mix(in_oklab,var(--navbar-accent)_28%,var(--border))] shadow-[0_24px_48px_-12px_color-mix(in_oklab,var(--navbar-accent)_22%,rgb(0_0_0/0.45))] overflow-hidden">
-            <div className="flex items-center gap-3 px-4 h-12 bg-[color-mix(in_oklab,var(--navbar-accent)_5%,transparent)]">
-              <Search className={cn("w-4 h-4 shrink-0", theme.text)} />
-              <input
-                autoFocus
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search for protein, creatine, ..."
-                className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
-              />
-              <button
-                type="button"
-                aria-label={searchQuery ? "Clear search" : "Close search"}
-                onClick={() => {
-                  if (searchQuery) setSearchQuery("");
-                  else setSearchOpen(false);
-                }}
-                className={cn(
-                  "w-5 h-5 rounded-full flex items-center justify-center transition-opacity shrink-0 opacity-85 hover:opacity-100",
-                  theme.bg,
+        <div {...actionPill.containerProps} className="relative z-20 ml-auto flex items-center lg:ml-0">
+          <span ref={actionPill.pillRef} aria-hidden className={HOVER_PILL} />
+          <button
+            ref={mobileSearchRef}
+            type="button"
+            data-pill
+            aria-label="Search"
+            onClick={(e) => openSearch(e.currentTarget)}
+            className={cn(ICON_BUTTON, "z-10 lg:hidden")}
+          >
+            <SearchIcon className="size-5" />
+          </button>
+          <Link href="#" data-pill aria-label="Account" className={cn(ICON_BUTTON, "z-10 hidden sm:grid")}>
+            <UserIcon className="size-5" />
+          </Link>
+          <Link href="#" data-pill aria-label="Wishlist" className={cn(ICON_BUTTON, "z-10 hidden sm:grid")}>
+            <HeartIcon className="size-5" />
+          </Link>
+          <Popover open={cartOpen} onOpenChange={setCartOpen}>
+            <PopoverTrigger data-pill aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} className="block rounded-full">
+              <span className={ICON_BUTTON}>
+                <ShoppingBagIcon className="size-5" />
+                {count > 0 && (
+                  <span
+                    key={count}
+                    className={cn("nb-pop absolute right-0.5 top-0.5 grid h-4 min-w-4 place-items-center rounded-full px-1 text-[9px] font-bold leading-none", theme.bg)}
+                  >
+                    {count}
+                  </span>
                 )}
-              >
-                <X className="w-3 h-3 stroke-[2.5]" />
-              </button>
-            </div>
+              </span>
+            </PopoverTrigger>
+            <CartMenu
+              items={cart}
+              count={count}
+              subtotal={subtotal}
+              threshold={freeShippingThreshold}
+              currency={currency}
+              checkoutHref={checkoutHref}
+              theme={theme}
+              Link={Link}
+              Img={Img}
+              onQty={setQty}
+            />
+          </Popover>
+        </div>
+      </div>
 
-            <div className="border-t border-[color-mix(in_oklab,var(--navbar-accent)_18%,var(--border))] max-h-64 overflow-y-auto">
-              {filteredSearchItems.map((item, idx) => (
-                <Link
-                  key={item.path}
-                  href="#"
-                  onClick={() => setSearchOpen(false)}
+      {/* Categories + mega panel (desktop) */}
+      <nav
+        aria-label="Shop categories"
+        {...categoryPill.containerProps}
+        className="relative hidden lg:block"
+        onMouseLeave={scheduleClose}
+      >
+        <ul className="relative mx-auto flex h-12 w-fit items-center justify-center gap-1 pb-1">
+          <span ref={categoryPill.pillRef} aria-hidden className={cn(HOVER_PILL, "bg-[color-mix(in_oklab,var(--navbar-accent)_10%,transparent)]")} />
+          <li>
+            <Link
+              href="#"
+              data-pill
+              onMouseEnter={scheduleClose}
+              className={cn("relative z-10 flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold text-foreground", FOCUS)}
+            >
+              <TagIcon className={cn("size-4", theme.text)} />
+              Deals
+            </Link>
+          </li>
+          {categories.map((cat) => {
+            const on = activeId === cat.id;
+            return (
+              <li key={cat.id} onMouseEnter={() => openMenu(cat.id)}>
+                <button
+                  type="button"
+                  data-pill
+                  aria-expanded={on}
+                  aria-controls="navbar-mega-panel"
+                  onClick={() => (on ? closeMenu() : openMenu(cat.id))}
+                  onKeyDown={(e) => {
+                    if (e.key !== "ArrowDown") return;
+                    e.preventDefault();
+                    openMenu(cat.id);
+                    requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>("a, button")?.focus());
+                  }}
                   className={cn(
-                    "group flex flex-col gap-0.5 px-4 py-3 transition-colors hover:bg-[color-mix(in_oklab,var(--navbar-accent)_10%,transparent)]",
-                    idx === 0 && "bg-[color-mix(in_oklab,var(--navbar-accent)_8%,transparent)]",
+                    "relative z-10 flex cursor-pointer items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-500",
+                    EASE,
+                    FOCUS,
+                    on ? "text-[var(--navbar-accent)]" : "text-foreground",
                   )}
                 >
-                  <span
-                    className={cn(
-                      "text-sm font-medium text-foreground leading-snug transition-colors group-hover:text-[var(--navbar-accent)]",
-                      idx === 0 && theme.text,
-                    )}
-                  >
-                    {item.title}
-                  </span>
-                  <span className="text-xs text-muted-foreground">{item.path}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+                  {cat.name}
+                  <ChevronDownIcon
+                    animated={false}
+                    className={cn("size-3.5 opacity-60 transition-[transform,opacity] duration-500", EASE, on && "rotate-180 opacity-100")}
+                  />
+                </button>
+              </li>
+            );
+          })}
+          {links.map((l) => (
+            <li key={l.name}>
+              <Link
+                href={l.href}
+                data-pill
+                onMouseEnter={scheduleClose}
+                className={cn("relative z-10 block rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground", FOCUS)}
+              >
+                {l.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-function StandardNavbar({
-  variant = "default",
-  color = "primary",
-  logoText = "Nexus",
-  linkComponent: Link = "a",
-}: NavbarProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  // Keeps the layer mounted for the 0.4s slide-out after closing.
-  const [closing, setClosing] = useState(false);
-  const { theme, style } = getThemeStyles(color);
-
-  const isGlass = variant === "glass";
-
-  // Visibility is derived, not synced: the layer shows whenever the menu is
-  // open, and `closing` only extends that through the exit animation. It used
-  // to be a separate `renderLayer` flag set during render when `mobileMenuOpen`
-  // flipped — under StrictMode that update was dropped a frame after commit,
-  // so the layer went back to display:none and a tap looked like it did nothing.
-  const showLayer = mobileMenuOpen || closing;
-
-  const closeMenu = () => {
-    setMobileMenuOpen(false);
-    setClosing(true);
-  };
-
-  useEffect(() => {
-    if (!closing) return;
-    const t = setTimeout(() => setClosing(false), 400);
-    return () => clearTimeout(t);
-  }, [closing]);
-
-  const getContainerStyles = () => {
-    switch (variant) {
-      case "floating":
-        return "max-w-5xl mx-auto top-6 rounded-full bg-background/80 backdrop-blur-lg border border-border shadow-lg px-6";
-      case "glass":
-        return "w-full bg-background/40 backdrop-blur-xl border-b border-foreground/10 shadow-sm px-6 lg:px-12";
-      case "minimal":
-        return "w-full bg-transparent px-6 lg:px-12 pt-6";
-      case "centered":
-      case "default":
-      default:
-        return "w-full bg-background border-b border-border px-6 lg:px-12";
-    }
-  };
-
-  return (
-    <div className="relative w-full z-50" style={style}>
-      <style>{MOBILE_MENU_CSS}</style>
-      <nav
-        className={cn(
-          "absolute left-0 right-0 h-16 flex items-center transition-all duration-300",
-          getContainerStyles(),
-        )}
-      >
-        {variant === "centered" ? (
-          // Not grid-cols-3: equal thirds give the links only a third of the
-          // width, which the four of them overflow long before the viewport
-          // runs out. Letting the logo size to its content and splitting the
-          // remainder keeps it centred while giving the links real room.
-          <div className="w-full grid grid-cols-[1fr_auto_1fr] items-center gap-4">
-            <div className="flex justify-start">
-              <DesktopLinks isGlass={isGlass} linkComponent={Link} />
-            </div>
-            <div className="flex justify-center">
-              <Logo themeBg={theme.bg} logoText={logoText} linkComponent={Link} />
-            </div>
-            <div className="flex justify-end gap-4">
-              <DesktopActions themeBg={theme.bg} linkComponent={Link} />
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label="Open menu"
-                iconLeft={<Menu className="w-6 h-6 text-foreground" />}
-                className="lg:hidden shadow-none"
-                onClick={() => setMobileMenuOpen(true)}
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="w-full flex items-center justify-between">
-            <div className="flex items-center gap-8">
-              <Logo themeBg={theme.bg} logoText={logoText} linkComponent={Link} />
-              <DesktopLinks isGlass={isGlass} linkComponent={Link} />
-            </div>
-            <div className="flex items-center gap-4">
-              <DesktopActions themeBg={theme.bg} linkComponent={Link} />
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label="Open menu"
-                iconLeft={<Menu className="w-6 h-6" />}
-                className="lg:hidden -mr-2 text-muted-foreground shadow-none"
-                onClick={() => setMobileMenuOpen(true)}
-              />
+        {/* Mounted once. Height eases 0fr to 1fr and the content blurs in again per category. */}
+        {shown && (
+          <div
+            id="navbar-mega-panel"
+            ref={panelRef}
+            inert={!isOpen}
+            onMouseEnter={cancelClose}
+            className={cn(
+              "absolute left-0 right-0 top-full z-50 grid transition-[grid-template-rows,opacity,filter] duration-500",
+              EASE,
+              isOpen ? "grid-rows-[1fr] opacity-100 [filter:none]" : "pointer-events-none grid-rows-[0fr] opacity-0 [filter:blur(6px)]",
+            )}
+          >
+            <div className="min-h-0 overflow-hidden">
+              <div className="bg-background shadow-[0_32px_64px_-32px_rgb(0_0_0/0.35)]">
+                <MegaContent key={shown.id} category={shown} theme={theme} currency={currency} Link={Link} Img={Img} onAdd={addProduct} />
+              </div>
             </div>
           </div>
         )}
       </nav>
-      <div
-        className={cn(
-          "fixed inset-0 z-[100] pointer-events-none lg:hidden",
-          !showLayer && "hidden",
-        )}
-      >
-        <div
-          onClick={closeMenu}
-          data-open={mobileMenuOpen}
-          className="navbar-mobile-overlay absolute inset-0 bg-black/40 backdrop-blur-sm pointer-events-auto"
-        />
-        <div
-          data-open={mobileMenuOpen}
-          className={cn(
-            "navbar-mobile-menu absolute right-0 top-0 bottom-0 w-full max-w-sm shadow-2xl pointer-events-auto flex flex-col",
-            isGlass
-              ? "bg-background/70 backdrop-blur-2xl border-l border-foreground/10"
-              : "bg-background border-l border-border",
-          )}
-        >
-          <div
-            className={cn(
-              "flex items-center justify-between p-6 border-b",
-              isGlass
-                ? "border-foreground/10"
-                : "border-border",
-            )}
-          >
-            <Logo themeBg={theme.bg} logoText={logoText} linkComponent={Link} />
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="Close menu"
-              iconLeft={<X className="w-5 h-5" />}
-              onClick={closeMenu}
-              className={cn(
-                "-mr-2 rounded-full text-muted-foreground shadow-none hover:text-foreground",
-                isGlass
-                  ? "hover:bg-foreground/5"
-                  : "bg-muted",
-              )}
-            />
-          </div>
-          <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-6">
-            {NAV_LINKS.map((link) => (
-              <div key={link.name} className="flex flex-col gap-3">
-                <Link
-                  href={link.href}
-                  onClick={closeMenu}
-                  className="text-xl font-semibold text-foreground flex items-center justify-between"
-                >
-                  {link.name}{" "}
-                  {link.hasDropdown && (
-                    <ArrowRight className="w-5 h-5 opacity-30" />
-                  )}
-                </Link>
-                {link.hasDropdown && (
-                  <div
-                    className={cn(
-                      "flex flex-col gap-3 pl-4 border-l-2",
-                      isGlass
-                        ? "border-foreground/10"
-                        : "border-border",
-                    )}
-                  >
-                    {["Overview", "Features", "Integrations"].map((sub) => (
-                      <Link
-                        key={sub}
-                        href="#"
-                        onClick={closeMenu}
-                        className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
-                      >
-                        {sub}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <div
-            className={cn(
-              "p-6 flex flex-col gap-3 border-t",
-              isGlass
-                ? "bg-foreground/5 border-foreground/10"
-                : "bg-muted border-border",
-            )}
-          >
-            <Link
-              href="#"
-              onClick={closeMenu}
-              className={cn(
-                "w-full py-3 px-4 text-center font-semibold text-foreground border rounded-xl transition-colors",
-                isGlass
-                  ? "border-foreground/10 hover:bg-foreground/5"
-                  : "border-border hover:bg-muted",
-              )}
-            >
-              Sign In
-            </Link>
-            <Link
-              href="#"
-              onClick={closeMenu}
-              className={cn(
-                "w-full py-3 px-4 text-center font-semibold rounded-xl transition-transform active:scale-95",
-                theme.bg,
-              )}
-            >
-              Get Started
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
-function SpotlightRollupButton({
-  themeBg,
-  label = "Get Started",
-  href = "#",
-  className,
-  onClick,
-  linkComponent: Link,
-}: {
-  themeBg: string;
-  label?: string;
-  href?: string;
-  className?: string;
-  onClick?: () => void;
-  linkComponent: React.ElementType;
-}) {
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className={cn(
-        "relative inline-flex items-center justify-center px-6 py-3 text-sm font-medium rounded-full overflow-hidden group border border-[var(--navbar-accent)] transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--navbar-accent)]",
-        themeBg,
-        className,
-      )}
-    >
-      <span className="absolute inset-0 bg-[#282828] translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0" />
-      <span className="relative block overflow-hidden h-[1em] leading-none">
-        <span className="flex justify-center items-center transition-transform duration-300 ease-out group-hover:-translate-y-full leading-none">
-          {label}
-        </span>
-        <span className="absolute left-0 right-0 top-full flex justify-center items-center text-gray-200 transition-transform duration-300 ease-out group-hover:-translate-y-full leading-none">
-          {label}
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-function SpotlightNavbar({
-  color = "primary",
-  logoText = "Nexus",
-  linkComponent: Link = "a",
-}: {
-  color?: NavbarColor;
-  logoText?: string;
-  linkComponent?: React.ElementType;
-}) {
-  const { theme, style } = getThemeStyles(color);
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const linksContainerRef = useRef<HTMLDivElement>(null);
-  const [pillRect, setPillRect] = useState<{
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    visible: boolean;
-  }>({ x: 0, y: 0, width: 0, height: 0, visible: false });
-
-  useEffect(() => {
-    const handleScroll = (e?: Event) => {
-      const target = e?.target;
-      if (
-        target instanceof HTMLElement &&
-        navRef.current &&
-        target.contains(navRef.current)
-      ) {
-        setScrolled(target.scrollTop > 40);
-        return;
-      }
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener("scroll", handleScroll, {
-      capture: true,
-      passive: true,
-    });
-    handleScroll();
-    return () =>
-      window.removeEventListener("scroll", handleScroll, { capture: true });
-  }, []);
-
-  const handleLinkEnter = (e: React.MouseEvent<HTMLElement>) => {
-    const container = linksContainerRef.current;
-    if (!container) return;
-    const itemRect = e.currentTarget.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
-    setPillRect({
-      x: itemRect.left - containerRect.left,
-      y: itemRect.top - containerRect.top,
-      width: itemRect.width,
-      height: itemRect.height,
-      visible: true,
-    });
-  };
-
-  const handleContainerLeave = () => {
-    setPillRect((prev) => ({ ...prev, visible: false }));
-  };
-
-  return (
-    <nav
-      ref={navRef}
-      style={style}
-      className={cn(
-        "sticky top-0 z-50 w-full px-6 py-3 transition-all duration-300",
-        !scrolled && "bg-transparent",
-      )}
-    >
-      <div
-        className={cn(
-          "relative mx-auto flex items-center justify-between rounded-full px-4 py-1.5 transition-all duration-300",
-          scrolled
-            ? "max-w-3xl bg-foreground/[0.08] dark:bg-black/35 backdrop-blur-[10px] border border-foreground/10 shadow-sm"
-            : "max-w-4xl bg-transparent border border-transparent",
-        )}
-      >
-        {/* Left: Our Logo (shrinks smoothly on scroll) */}
-        <div className="flex items-center gap-2">
-          <Link href="#" className="flex items-center gap-2 group py-1">
-            <div
-              className={cn(
-                "rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-105",
-                scrolled ? "w-7 h-7" : "w-9 h-9",
-                theme.bg,
-              )}
-            >
-              <Command
-                className={cn(
-                  "transition-all duration-300",
-                  scrolled ? "w-3.5 h-3.5" : "w-4 h-4",
-                )}
-              />
-            </div>
-            <span
-              className={cn(
-                "font-bold tracking-tight text-foreground transition-all duration-300",
-                scrolled ? "text-lg" : "text-xl",
-              )}
-            >
-              {logoText}
-            </span>
-          </Link>
-        </div>
-
-        {/* Center: Desktop Nav Links with Sliding Hover Pill */}
-        <div
-          ref={linksContainerRef}
-          onMouseLeave={handleContainerLeave}
-          className="relative hidden md:flex items-center gap-2 ml-7"
-        >
-          <div
-            aria-hidden
-            className="absolute left-0 top-0 rounded-full bg-foreground/10 dark:bg-[#262626] z-0 pointer-events-none"
-            style={{
-              width: pillRect.width,
-              height: pillRect.height,
-              transform: `translate3d(${pillRect.x}px, ${pillRect.y}px, 0) scale(${pillRect.visible ? 1 : 0.95})`,
-              opacity: pillRect.visible ? 1 : 0,
-              transition:
-                "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out",
-            }}
-          />
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onMouseEnter={handleLinkEnter}
-              className="nav-item relative z-10 px-4 py-2 text-sm rounded-full text-foreground"
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
-
-        {/* Right: Animated Roll-Up Pill CTA Button */}
-        <div className="hidden md:block">
-          <SpotlightRollupButton
-            themeBg={theme.bg}
-            label="Get Started"
-            linkComponent={Link}
-          />
-        </div>
-
-        {/* Mobile Hamburger Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-          className="md:hidden w-9 h-9 flex items-center justify-center rounded-full cursor-pointer bg-foreground/10 dark:bg-white/10"
-        >
-          {mobileMenuOpen ? (
-            <X className="w-5 h-5 text-foreground" />
-          ) : (
-            <span className="block w-5 h-[2px] bg-foreground relative">
-              <span className="absolute left-0 top-[-6px] w-5 h-[2px] bg-foreground" />
-              <span className="absolute left-0 top-[6px] w-5 h-[2px] bg-foreground" />
-            </span>
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Dropdown Menu Card */}
-      {mobileMenuOpen && (
-        <div className="md:hidden absolute left-6 right-6 top-full mt-1 mx-auto max-w-4xl rounded-2xl bg-background/40 dark:bg-black/35 backdrop-blur-[12px] border border-foreground/10 p-6 space-y-2 flex flex-col shadow-lg animate-in fade-in slide-in-from-top-2 duration-200 z-50">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-foreground text-sm font-medium px-4 py-3 rounded-lg hover:bg-foreground/10 dark:hover:bg-white/10 transition"
-            >
-              {link.name}
-            </Link>
-          ))}
-          <SpotlightRollupButton
-            themeBg={theme.bg}
-            label="Get Started"
-            className="w-full mt-4"
-            onClick={() => setMobileMenuOpen(false)}
-            linkComponent={Link}
-          />
-        </div>
-      )}
-    </nav>
-  );
-}
-
-export function NavbarBlock({
-  variant = "default",
-  color = "primary",
-  logoText,
-  linkComponent = "a",
-}: NavbarProps) {
-  if (variant === "ecommerce-mega-nav") {
-    return (
-      <EcommerceMegaNav
-        color={color}
-        logoText={logoText ?? "NUTRIFY"}
-        linkComponent={linkComponent}
+      <SearchDialog
+        open={searchOpen}
+        onOpenChange={setSearchOpen}
+        triggerRef={searchTriggerRef}
+        items={searchItems}
+        trending={trending}
+        placeholder={searchPlaceholder}
+        currency={currency}
+        style={style}
+        Link={Link}
+        Img={Img}
       />
-    );
-  }
-
-  if (variant === "spotlight") {
-    return (
-      <SpotlightNavbar
-        color={color}
-        logoText={logoText ?? "Nexus"}
-        linkComponent={linkComponent}
-      />
-    );
-  }
-
-  return (
-    <StandardNavbar
-      variant={variant}
-      color={color}
-      logoText={logoText ?? "Nexus"}
-      linkComponent={linkComponent}
-    />
+    </header>
   );
 }

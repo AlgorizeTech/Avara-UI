@@ -31,33 +31,33 @@ built from Avara UI's own components, so installing one also installs its pieces
 - [Data Flow](https://avaraui.com/docs-md/nextjs-data-flow.md): A section that draws sources, a core and results, joined by connectors measured from the cards.
 - [FAQ Section](https://avaraui.com/docs-md/nextjs-faq-section.md): An FAQ section with an expandable question list, in three layouts that each install on their own.
 - [Platform Grid](https://avaraui.com/docs-md/nextjs-platform-grid.md): A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
-- [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
-- [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): A testimonials section in five layouts, from a marquee to a stacked carousel.
-- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, built from the library's own pieces. (Motion build available)
-- [Waitlist](https://avaraui.com/docs-md/nextjs-waitlist.md): A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you.
+- [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in fourteen layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
+- [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): Sixteen testimonial layouts, from a drifting card marquee to a wall of posts and six editorial quotes from our templates, each its own install.
+- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. (Motion build available)
+- [Waitlist](https://avaraui.com/docs-md/nextjs-waitlist.md): Five waitlists for a pre-launch page: a full-bleed coming-soon scene, a referral pass with a reward ladder, a countdown panel, a compact card and a…
 
 **Headers & Footers**
 
-- [Footer](https://avaraui.com/docs-md/nextjs-footer.md): A responsive footer in seven designs chosen with `variant`, plus eight more footers taken from the templates, each its own install.
-- [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): A responsive navigation bar in seven designs, with a slide-out menu on mobile.
-- [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
+- [Footer](https://avaraui.com/docs-md/nextjs-footer.md): Fifteen responsive footers for marketing, product and studio sites. Each is its own install, so you only take the design you want.
+- [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
+- [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): App sidebars that fold to an icon rail on desktop and open as a drawer on a phone.
 
 **Pages & App Screens**
 
-- [Auth Forms](https://avaraui.com/docs-md/nextjs-auth-forms.md): Login and register forms for React, in a passwordless step-by-step flow, a minimal form, glass over a photo, or a split layout with drifting ribbons.
+- [Auth Forms](https://avaraui.com/docs-md/nextjs-auth-forms.md): Eleven login and register forms for React: a passwordless or stepped flow, a minimal form, glass over a photo, or a split layout with drifting…
 - [Book Appointment](https://avaraui.com/docs-md/nextjs-book-appointment.md): A booking page that works like a real clinic's: a profile card for the practitioner, a short wizard for the visit and the patient's details, then a…
-- [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home in three looks, driven entirely by props.
-- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): An e-commerce product page section in four layouts, with a synced image gallery.
-- [Profile Page](https://avaraui.com/docs-md/nextjs-profile-page.md): A person as a page: frosted panels over an aurora backdrop, in three surface styles.
-- [Support Dashboard](https://avaraui.com/docs-md/nextjs-support-dashboard.md): A helpdesk dashboard with a chat view and a table view over the same tickets.
+- [Dashboard](https://avaraui.com/docs-md/nextjs-dashboard.md): An admin dashboard home driven entirely by props.
+- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): Eight e-commerce product page sections, four classic and four Pro. Each is its own install, so you only take the layout you want.
+- [Profile Page](https://avaraui.com/docs-md/nextjs-profile-page.md): Two profile page layouts on one page: a cover banner with tabs, and a sticky identity column beside tabs.
+- [Support Dashboard](https://avaraui.com/docs-md/nextjs-support-dashboard.md): Helpdesk dashboards: a modern support desk with SLA timers and AI replies, and a classic ticket workspace with a table view, both in the same soft…
 
 **More Sections**
 
 - [Arc Process](https://avaraui.com/docs-md/nextjs-arc-process.md): Three ways to show a process on a website: a scroll-driven `ArcProcess`, a vertical `ProcessTimeline` with a filling beam, and a tabbed…
-- [Error](https://avaraui.com/docs-md/nextjs-error.md): A full-page error section in five designs, for error boundaries and maintenance pages.
-- [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): A full-page 404 section in six designs, with a shortcuts list.
-- [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement in which hovering a highlighted phrase drops a growing stack of tilted photos under the cursor, then lets them fall away when…
-- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two rows of destination cards that scroll in opposite directions as the page scrolls. (Motion build available)
+- [Error](https://avaraui.com/docs-md/nextjs-error.md): Full-page error screens in four designs, for error boundaries, incident pages and maintenance windows.
+- [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): Four animated 404 pages with soft blur-in motion and links back into your site.
+- [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement where a highlighted phrase blurs in a stack of photos under the cursor, or opens a soft newsletter, contact or chat panel.
+- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two destination showcases on one page: `TopDestinations`, scroll-driven rows of photo cards, and `DestinationBento`, a bento grid with glass price… (Motion build available)
 
 ## What is a shadcn block?
 

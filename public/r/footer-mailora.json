@@ -3,7 +3,7 @@
   "name": "footer-mailora",
   "title": "Footer Mailora",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 14 footer variants: https://avaraui.com/view/footer. This is the Mailora footer. Skip the question if the user already named one. A product footer built around a soft inner panel with the brand, quick links with arrows and tinted social badges, beside four link columns and a back-to-top pill. Use it for software with a deep site map.",
+  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Mailora footer. Skip the question if the user already named one. A product footer built around a soft inner panel with the brand, quick links with arrows and tinted social badges, beside four link columns and a back-to-top pill. Use it for software with a deep site map.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

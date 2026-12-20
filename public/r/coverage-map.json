@@ -18,7 +18,7 @@
       "target": "components/custom/blocks/CoverageMapBlock.tsx"
     }
   ],
-  "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`.",
+  "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`.",
   "categories": [
     "maps",
     "data-display"

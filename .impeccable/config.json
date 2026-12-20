@@ -35,6 +35,21 @@
         ],
         "createdAt": "2026-12-08T08:43:54.923Z",
         "reason": "Assistant triage: intentional corner-bracket decoration on the bordered Pricing card (each bracket has a matching rounded corner); not touched by the toggle redesign"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/custom/blocks/WaitlistEclipseBlock.tsx"
+        ],
+        "createdAt": "2026-12-17T04:40:08.940Z",
+        "reason": "headline gradient is specified by the user's reference image (message: make it pixel-perfect like the image)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-20T09:20:24.758Z",
+        "reason": "Assistant: line moved verbatim from the old FooterBlock.tsx snapshot footer; the split must not change a pixel (VARIANT-INSTALL-SPLIT-PLAN.md rule 1). Not user confirmed."
       }
     ]
   }

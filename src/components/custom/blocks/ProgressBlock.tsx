@@ -553,6 +553,8 @@ export interface CircularProgressProps
   barSize?: ProgressSize;
   /** Outer diameter of the ring in pixels. A glow halo fades out past it. */
   circleSize?: number;
+  /** Ring thickness in pixels. Overrides `barSize` for small rings. */
+  thickness?: number;
   /** Draws the percentage in the middle. Ignored when children are supplied. */
   showValue?: boolean;
   valueFormat?: (value: number, max: number) => React.ReactNode;
@@ -596,6 +598,7 @@ export const CircularProgress = forwardRef<
       color = "primary",
       barSize = "md",
       circleSize = 120,
+      thickness: thicknessProp,
       showValue = true,
       valueFormat,
       className,
@@ -629,7 +632,7 @@ export const CircularProgress = forwardRef<
     // lands exactly on the box, then walk the dash offset from a full
     // circumference down to 0. The canvas is grown past the box only when a
     // glow needs somewhere to fade out into.
-    const thickness = ringSizePx[barSize];
+    const thickness = thicknessProp ?? ringSizePx[barSize];
     const radius = Math.max((circleSize - thickness) / 2, 1);
     const circumference = 2 * Math.PI * radius;
     const bleed = variant === "glow" ? GLOW_BLEED : 0;

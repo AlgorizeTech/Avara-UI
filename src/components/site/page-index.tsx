@@ -1,4 +1,6 @@
 import { HubCards } from "@/components/site/all-components-catalog";
+import { navigation } from "@/constants/navigation";
+import { previewCounts } from "@/lib/docs-source";
 import { type HubKind, agentEntries } from "@/lib/agent-index";
 
 /**
@@ -12,5 +14,12 @@ export function PageIndex({ kind }: { kind: HubKind }) {
   const animationBySlug = Object.fromEntries(
     agentEntries().map((entry) => [entry.slug, entry.animation]),
   );
-  return <HubCards filter={kind} animationBySlug={animationBySlug} />;
+  const slugs = navigation.flatMap((group) => group.children.flatMap((child) => child.slug ?? []));
+  return (
+    <HubCards
+      filter={kind}
+      animationBySlug={animationBySlug}
+      previewCountBySlug={previewCounts(slugs)}
+    />
+  );
 }

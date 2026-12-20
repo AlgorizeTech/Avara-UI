@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-simple",
+  "title": "Navbar Simple",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-navbar-simple-kit.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/NavbarSimpleBlock.tsx",
+      "content": "\"use client\";\n\nimport {\n  NavbarSimpleEngine,\n  type NavbarSimpleProps,\n} from \"@/components/custom/ui/navbar-simple-kit\";\n\nexport type { NavbarSimpleProps } from \"@/components/custom/ui/navbar-simple-kit\";\n\nconst SURFACE = \"bg-background\";\n\n/** Navbar Simple: a solid bar. */\nexport function NavbarSimpleBlock(props: NavbarSimpleProps) {\n  return <NavbarSimpleEngine surface={SURFACE} {...props} />;\n}\n\nexport default NavbarSimpleBlock;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/NavbarSimpleBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: NavbarSimpleBlock (also default) and the type NavbarSimpleProps. A solid bar. Props: items (NavItem), layout ('left' | 'center'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside.",
+  "categories": [
+    "navigation",
+    "marketing"
+  ],
+  "type": "registry:component"
+}

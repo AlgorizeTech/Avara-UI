@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-details-pro-split-gallery",
+  "title": "Product Details Pro Split Gallery",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-product-details-pro-kit.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/ProductDetailsProSplitGalleryBlock.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  SURFACE,\n  TRAY,\n  useProductDetailsPro,\n  type ProductDetailsProBaseProps,\n  type ProductStoreProps,\n} from \"@/components/custom/ui/product-details-pro-kit\";\n\nexport type {\n  ProductAddToBag,\n  ProductBundleItem,\n  ProductProColor,\n  ProductQuestion,\n  ProductRelated,\n  ProductReview,\n  ProductSpec,\n} from \"@/components/custom/ui/product-details-pro-kit\";\n\nexport type ProductDetailsProSplitGalleryProps = ProductDetailsProBaseProps & ProductStoreProps;\n\nexport function ProductDetailsProSplitGallery(props: ProductDetailsProSplitGalleryProps) {\n  const {\n    ratingRow,\n    heading,\n    priceRow,\n    stage,\n    blurb,\n    stockBar,\n    colourPicker,\n    sizePicker,\n    buyRow,\n    trust,\n    thumbs,\n    storeSections,\n    frame,\n  } = useProductDetailsPro({ ...props, variant: \"modern-split-gallery\" });\n\n  return frame(\n    <div className=\"mx-auto max-w-7xl space-y-8 sm:space-y-12\">\n      <div className=\"grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-10\">\n        <div className=\"space-y-3 lg:col-span-7\" data-reveal>\n          {stage({ arrows: true, dots: true, className: cn(\"cursor-zoom-in rounded-[1.75rem] sm:rounded-[2rem]\", SURFACE) })}\n          {thumbs(\"grid grid-cols-4 gap-2.5 sm:gap-3\", \"aspect-[4/3] rounded-[1.25rem]\")}\n        </div>\n\n        <div className={cn(\"space-y-6 p-5 sm:p-7 lg:col-span-5\", TRAY)} data-reveal>\n          <div className=\"space-y-3\">\n            {ratingRow()}\n            {heading(\"text-2xl sm:text-3xl\")}\n            {blurb()}\n          </div>\n          {stockBar()}\n          {priceRow({ size: \"text-3xl\" })}\n          {colourPicker()}\n          {sizePicker()}\n          {buyRow(\"Add to bag\")}\n          {trust(true)}\n        </div>\n      </div>\n\n      {storeSections()}\n    </div>\n  );\n}\n\nexport default ProductDetailsProSplitGallery;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/ProductDetailsProSplitGalleryBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: ProductDetailsProSplitGallery and its ProductDetailsProSplitGalleryProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`. Also accepts `bundle`, `related` and `questions` for the store sections under the tray. The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  "categories": [
+    "commerce",
+    "marketing",
+    "layout"
+  ],
+  "type": "registry:component"
+}

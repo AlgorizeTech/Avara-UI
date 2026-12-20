@@ -3,7 +3,7 @@
   "name": "top-destinations",
   "title": "Top Destinations",
   "author": "AlgorizeTech",
-  "description": "A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
+  "description": "Ask the user to pick one of 2 top destinations variants: https://avaraui.com/view/top-destinations. This is the Scroll-driven rows. Skip the question if the user already named one. A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
   "dependencies": [
     "gsap",
     "lucide-react"

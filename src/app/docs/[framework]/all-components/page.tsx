@@ -7,7 +7,7 @@ import {
 	type AnimationLibrary,
 } from "@/components/site/all-components-catalog";
 import { docsPageMetadata } from "@/lib/docs-metadata";
-import { hasMotionTwin, usesCssAnimation, usesGsap } from "@/lib/docs-source";
+import { hasMotionTwin, usesCssAnimation, usesGsap, previewCounts } from "@/lib/docs-source";
 
 // No MDX to read a title from; its title and description live in
 // src/lib/page-seo.ts with the other hub pages'.
@@ -55,9 +55,12 @@ export default function AllComponentsDocsPage() {
 		}
 	}
 
+	const slugs = navigation.flatMap((group) => group.children.flatMap((child) => child.slug ?? []));
+
 	return (
 		<AllComponentsCatalog
 			animationBySlug={animationBySlug}
+			previewCountBySlug={previewCounts(slugs)}
 			showPreview={SHOW_COMPONENT_PREVIEW}
 		/>
 	);

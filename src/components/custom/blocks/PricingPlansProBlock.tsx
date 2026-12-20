@@ -1,10 +1,13 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Check, Minus, Plus, Users } from "lucide-react";
+import { Check, User, Users } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { type PricingColor, getThemeStyles } from "@/components/custom/ui/pricing-theme";
 import { AnimatedPrice } from "@/components/custom/ui/pricing-parts";
+import { Avatar } from "@/components/custom/ui/avatar-stack-kit";
+import { Tabs } from "./Tabs";
+import { QuantityStepper } from "./QuantityStepperBlock";
 import Button from "./Button";
 
 // ==========================================
@@ -64,30 +67,6 @@ const PLANS_PRO_RING_MASK: React.CSSProperties = {
 const PLANS_PRO_FOUR_BEAM_GRADIENT =
   "conic-gradient(from 0deg, transparent 0deg, currentColor 32deg, transparent 62deg, transparent 90deg, currentColor 122deg, transparent 152deg, transparent 180deg, currentColor 212deg, transparent 242deg, transparent 270deg, currentColor 302deg, transparent 332deg)";
 
-const PlansProUserIcon = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={cn("w-5 h-5", className)}
-  >
-    <circle
-      cx="10.5"
-      cy="8.5"
-      r="3.2"
-      stroke="currentColor"
-      strokeWidth="1.75"
-    />
-    <path
-      d="M4.75 19.25C4.75 16.3505 7.32436 14 10.5 14C13.6756 14 16.25 16.3505 16.25 19.25"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-    />
-    <circle cx="17.25" cy="7.25" r="1.45" fill="currentColor" />
-  </svg>
-);
-
 const defaultPlansProItems: PlansProItem[] = [
   {
     id: "starter",
@@ -139,7 +118,7 @@ export function PricingPlansPro({
   subtitle = "Configure your billing cycle, pick a workspace tier, and scale team seats effortlessly as you grow.",
   monthlyLabel = "Monthly",
   yearlyLabel = "Annual",
-  discountBadge = "SAVE 20%",
+  discountBadge = "Save 20%",
   plans = defaultPlansProItems,
   defaultBillingCycle = "monthly",
   defaultSelectedPlanId = "scale",
@@ -271,14 +250,21 @@ export function PricingPlansPro({
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex items-center gap-3 min-w-0">
-        <div
-          className={cn(
-            "w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0 transition-colors",
-            theme.bgSoft,
-            theme.text,
+        <div className="flex shrink-0 -space-x-2">
+          {Array.from({ length: Math.min(users, 3) }, (_, i) => (
+            <Avatar key={i} size="sm" ringClassName="ring-card" className="cursor-default">
+              <span className={cn("flex size-full items-center justify-center", theme.bgSoft)}>
+                <User className="size-3.5" aria-hidden="true" />
+              </span>
+            </Avatar>
+          ))}
+          {users > 3 && (
+            <Avatar size="sm" ringClassName="ring-card" className="cursor-default" aria-label={`${users - 3} more seats`}>
+              <span className="flex size-full items-center justify-center bg-muted text-[10px] font-semibold tabular-nums text-foreground">
+                +{users - 3}
+              </span>
+            </Avatar>
           )}
-        >
-          <PlansProUserIcon className="w-5 h-5" />
         </div>
         <div className="flex flex-col text-left min-w-0">
           <span className="font-sans text-[13.5px] font-medium text-foreground leading-tight truncate">
@@ -290,28 +276,16 @@ export function PricingPlansPro({
         </div>
       </div>
 
-      <div className="inline-flex items-center justify-between rounded-lg bg-muted/70 border border-border px-1.5 py-1 min-w-[96px] sm:min-w-[108px] h-[38px] shrink-0">
-        <button
-          type="button"
-          aria-label="Decrease users"
-          disabled={users <= minUsers}
-          onClick={() => setUsers((u) => Math.max(minUsers, u - 1))}
-          className="w-7 h-7 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/5 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-        >
-          <Minus className="w-3.5 h-3.5 stroke-[2]" />
-        </button>
-        <span className="font-sans text-[13.5px] font-semibold text-foreground px-2 tabular-nums select-none">
-          {users}
-        </span>
-        <button
-          type="button"
-          aria-label="Increase users"
-          disabled={users >= maxUsers}
-          onClick={() => setUsers((u) => Math.min(maxUsers, u + 1))}
-          className="w-7 h-7 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/5 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-        >
-          <Plus className="w-3.5 h-3.5 stroke-[2]" />
-        </button>
+      {/* zoom shrinks the stepper's 44px buttons and figure to 60% on phones */}
+      <div className="max-sm:[zoom:0.6]">
+        <QuantityStepper
+          variant="soft"
+          color={color}
+          initialValue={users}
+          min={minUsers}
+          max={maxUsers}
+          onChange={setUsers}
+        />
       </div>
     </div>
   );
@@ -364,7 +338,7 @@ export function PricingPlansPro({
           "w-full mx-auto text-card-foreground transition-all",
           compact
             ? "bg-transparent border-0 shadow-none p-0"
-            : "bg-card rounded-lg border border-border shadow-[0_6px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_6px_30px_rgba(0,0,0,0.3)] p-6 sm:p-8 md:p-9",
+            : "bg-card rounded-[1.75rem] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] p-6 sm:p-8 md:p-9",
           layoutMode === "vertical"
             ? "max-w-[380px]"
             : layoutMode === "horizontal"
@@ -378,10 +352,8 @@ export function PricingPlansPro({
           {badgeText && (
             <div
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold uppercase tracking-wider border",
+                "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium",
                 theme.bgSoft,
-                theme.border,
-                theme.text,
               )}
             >
               <Users className="w-3.5 h-3.5 shrink-0" />
@@ -401,61 +373,20 @@ export function PricingPlansPro({
         </div>
         )}
 
-        {/* Segmented Billing Cycle Switch */}
-        <div
-          role="tablist"
-          aria-label="Billing cycle"
-          className="relative w-full rounded-lg bg-muted/70 border border-border p-1.5 grid grid-cols-2 mb-6 sm:mb-7"
-        >
-          {/* Sliding Active Pill Background */}
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 w-[calc(50%-6px)] rounded-md bg-card shadow-xs border border-border/80 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform",
-              billingCycle === "yearly" ? "translate-x-full" : "translate-x-0",
-            )}
-          />
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={billingCycle === "monthly"}
-            onClick={() => setBillingCycle("monthly")}
-            className={cn(
-              "relative z-10 py-2.5 sm:py-3 px-3 rounded-md font-sans text-[13.5px] transition-colors duration-300 flex items-center justify-center cursor-pointer select-none",
-              billingCycle === "monthly"
-                ? "text-foreground font-semibold"
-                : "text-muted-foreground font-medium hover:text-foreground",
-            )}
-          >
-            {monthlyLabel}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={billingCycle === "yearly"}
-            onClick={() => setBillingCycle("yearly")}
-            className={cn(
-              "relative z-10 py-2.5 sm:py-3 px-2.5 sm:px-3 rounded-md font-sans text-[13.5px] transition-colors duration-300 flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer select-none",
-              billingCycle === "yearly"
-                ? "text-foreground font-semibold"
-                : "text-muted-foreground font-medium hover:text-foreground",
-            )}
-          >
-            <span className="leading-none">{yearlyLabel}</span>
-            {discountBadge && (
-              <span
-                className={cn(
-                  "inline-flex items-center justify-center px-2.5 pt-[4px] pb-[3px] rounded-md text-[10px] sm:text-[10.5px] font-semibold tracking-tight leading-none whitespace-nowrap transition-colors",
-                  theme.bg,
-                )}
-              >
-                {discountBadge}
-              </span>
-            )}
-          </button>
-        </div>
+        {/* Billing cycle: Avara pill tabs, sized and rounded like the old switch */}
+        <Tabs
+          variant="pill"
+          bare
+          color={color}
+          activeId={billingCycle}
+          onActiveChange={(id) => setBillingCycle(id as "monthly" | "yearly")}
+          tabs={[
+            { id: "monthly", label: monthlyLabel, content: null },
+            { id: "yearly", label: yearlyLabel, badge: discountBadge || undefined, content: null },
+          ]}
+          className="mb-6 gap-0 sm:mb-7 sm:gap-0 [&>[role=tabpanel]]:hidden"
+          railClassName="w-full rounded-xl p-1.5 [&>button]:flex-1 [&>button]:justify-center [&>button]:rounded-lg [&>button]:py-2.5 sm:[&>button]:py-3 [&>span]:rounded-lg"
+        />
 
         {/* DESKTOP / HORIZONTAL LAYOUT (3-Column Grid + Bottom Users/Order Bar) */}
         <div
@@ -502,7 +433,7 @@ export function PricingPlansPro({
                     }
                   }}
                   className={cn(
-                    "relative rounded-lg p-5 cursor-pointer transition-[transform,opacity,border-color,box-shadow] duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform flex flex-col justify-between bg-card outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "relative rounded-lg p-5 cursor-pointer transition-[transform,opacity,border-color,box-shadow] duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform flex flex-col justify-between bg-[#F7F7F6] dark:bg-white/[0.04] outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isCenterCard
                       ? "z-20"
                       : isSelected && cardsSpread
@@ -510,7 +441,7 @@ export function PricingPlansPro({
                         : "z-10",
                     !cardsSpread && !isCenterCard ? "opacity-75" : "opacity-100",
                     isSelected
-                      ? "border border-border shadow-xs"
+                      ? "border border-border"
                       : "border border-border hover:border-foreground/30",
                   )}
                   style={{
@@ -552,7 +483,7 @@ export function PricingPlansPro({
                         <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2]">
                           {plan.title}
                         </span>
-                        <span className="font-sans text-[12.5px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                        <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5 capitalize">
                           {plan.subtitle}
                         </span>
                       </div>
@@ -562,7 +493,7 @@ export function PricingPlansPro({
                       <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2] tabular-nums">
                         $<AnimatedPrice value={priceStr} counting={counting} />
                       </span>
-                      <span className="font-sans text-[12px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                      <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
                         {periodStr}
                       </span>
                     </div>
@@ -573,7 +504,7 @@ export function PricingPlansPro({
                     {plan.features.map((feature, idx) => (
                       <li
                         key={idx}
-                        className="flex items-center gap-2.5 font-sans text-[12.5px] text-foreground/85 leading-snug"
+                        className="flex items-center gap-2.5 font-sans text-[13px] text-foreground/85 leading-snug"
                       >
                         <Check
                           className={cn(
@@ -634,9 +565,9 @@ export function PricingPlansPro({
                     }
                   }}
                   className={cn(
-                    "relative rounded-lg px-4 sm:px-5 py-5 sm:py-5.5 cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] bg-card outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    "relative rounded-lg px-4 sm:px-5 py-5 sm:py-5.5 cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] bg-[#F7F7F6] dark:bg-white/[0.04] outline-none focus-visible:ring-2 focus-visible:ring-primary",
                     isSelected
-                      ? "border border-border shadow-xs"
+                      ? "border border-border"
                       : "border border-border hover:border-foreground/30",
                   )}
                   style={
@@ -675,7 +606,7 @@ export function PricingPlansPro({
                         <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2]">
                           {plan.title}
                         </span>
-                        <span className="font-sans text-[12.5px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                        <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5 capitalize">
                           {plan.subtitle}
                         </span>
                       </div>
@@ -685,7 +616,7 @@ export function PricingPlansPro({
                       <span className="font-sans text-[15px] font-bold text-foreground leading-[1.2] tabular-nums">
                         $<AnimatedPrice value={priceStr} counting={counting} />
                       </span>
-                      <span className="font-sans text-[12px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
+                      <span className="font-sans text-[13px] font-normal text-muted-foreground leading-[1.2] mt-0.5">
                         {periodStr}
                       </span>
                     </div>
@@ -712,7 +643,7 @@ export function PricingPlansPro({
                           {plan.features.map((feature, idx) => (
                             <li
                               key={idx}
-                              className="flex items-center gap-2.5 font-sans text-[12.5px] text-foreground/85 leading-snug"
+                              className="flex items-center gap-2.5 font-sans text-[13px] text-foreground/85 leading-snug"
                             >
                               <Check
                                 className={cn(

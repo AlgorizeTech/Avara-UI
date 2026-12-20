@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "newsletter-issues-motion",
+  "title": "Newsletter Issues (Motion)",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 4 newsletter variants: https://avaraui.com/view/newsletter. This is the Issues. Skip the question if the user already named one. A sign-up section with the form and copy on the left and the latest issues fanned on the right, on a white ground. The stack spreads on hover, and the form becomes a thank-you when your promise resolves.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/newsletter-motion.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/motion/NewsletterIssuesBlock.tsx",
+      "content": "\"use client\";\n\nimport { Newsletter, type NewsletterProps } from \"@/components/custom/blocks/motion/NewsletterBlock\";\n\nexport type {\n  NewsletterFormProps,\n  NewsletterIssue,\n  NewsletterProofProps,\n} from \"@/components/custom/blocks/motion/NewsletterBlock\";\n\nexport type NewsletterIssuesProps = Omit<NewsletterProps, \"variant\" | \"portraits\">;\n\n/** Sign-up with the form on the left and the latest issues fanned on the right. */\nexport function NewsletterIssues(props: NewsletterIssuesProps) {\n  return <Newsletter {...props} variant=\"issues\" />;\n}\n\nNewsletterIssues.Heading = Newsletter.Heading;\nNewsletterIssues.Intro = Newsletter.Intro;\nNewsletterIssues.Form = Newsletter.Form;\nNewsletterIssues.Proof = Newsletter.Proof;\nNewsletterIssues.Issues = Newsletter.Issues;\n\nexport default NewsletterIssues;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/NewsletterIssuesBlock.tsx"
+    }
+  ],
+  "docs": "Motion build of `newsletter-issues` — same props, markup and install path; install one or the other. Named exports: NewsletterIssues (also the default), with parts Heading, Intro, Form, Proof and Issues, plus the NewsletterIssuesProps, NewsletterIssue, NewsletterFormProps and NewsletterProofProps types. It is the newsletter item locked to its Issues layout, so it takes no `variant`; the newsletter item installs alongside it, with the input, button and tilted-card items. `Issues` takes `items` ({ title, date, excerpt, cover?, tag? }[]): the first is the card in front, the next two sit behind it. `Form` takes `onSubscribe(email)` (a promise holds the busy state), `action`, `successTitle`/`successText`; `accent` pins the colour; `reveal` is in-view or immediate. For the Motion library install newsletter-issues-motion.",
+  "categories": [
+    "marketing",
+    "forms"
+  ],
+  "type": "registry:component"
+}

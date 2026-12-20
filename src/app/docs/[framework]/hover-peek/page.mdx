@@ -8,7 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Hover Peek
 
-An editorial statement in which hovering a highlighted phrase drops a growing stack of tilted photos under the cursor, then lets them fall away when the cursor leaves.
+An editorial statement where a highlighted phrase blurs in a stack of photos under the cursor, or opens a soft newsletter, contact or chat panel.
 
 export const usageDefault = `"use client";
 
@@ -68,7 +68,7 @@ const STATEMENT =
 
 export default function HoverPeekExample() {
   return (
-    <div className="w-full h-[680px] sm:h-[700px] flex flex-col justify-center items-center rounded-2xl border border-border overflow-hidden bg-background">
+    <div className="w-full h-[680px] sm:h-[700px] flex flex-col justify-center items-center rounded-[1.75rem] overflow-hidden bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
       <HoverPeek
         badge="(Our Philosophy)"
         statement={STATEMENT}
@@ -108,20 +108,87 @@ export default function HoverPeekExample() {
           effect: "array of 8 nature image URLs per highlighted word.",
         },
       ],
-      props: {},
+      props: { example: "deck" },
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/HoverPeekBlock.tsx"),
     },
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="hover-peek"
+  colorControl
+  columns={1}
+  minHeight={560}
+  maxHeight={760}
+  installation={<Installation name="hover-peek-newsletter" usage="below" />}
+  examples={[
+  {
+    title: "Hover Peek Popup: newsletter",
+    ground: "stone",
+    description: "Hover, tap or tab to a phrase and a sign-up panel blurs open under it.",
+    propNotes: [
+      { prop: "popups", effect: "maps each `**phrase**` to the panel that opens under it." },
+      { prop: "logo", effect: "on the panel takes an image URL or any node." },
+    ],
+    props: { example: "newsletter" },
+    usage: extractCode("src/preview/demos/hover-peek-examples/newsletter.tsx"),
+    code: extractCode("src/components/custom/blocks/HoverPeekNewsletterBlock.tsx"),
+  },
+]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="hover-peek"
+  colorControl
+  columns={1}
+  minHeight={560}
+  maxHeight={760}
+  installation={<Installation name="hover-peek-contact" usage="below" />}
+  examples={[
+  {
+    title: "Hover Peek Popup: contact",
+    ground: "stone",
+    description: "A message form with logo chips for the channels people already use.",
+    propNotes: [
+      { prop: "channels", effect: "on `HoverPeekContact` lists logo chips that link out." },
+    ],
+    props: { example: "contact" },
+    usage: extractCode("src/preview/demos/hover-peek-examples/contact.tsx"),
+    code: extractCode("src/components/custom/blocks/HoverPeekContactBlock.tsx"),
+  },
+]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="hover-peek"
+  colorControl
+  columns={1}
+  minHeight={560}
+  maxHeight={760}
+  installation={<Installation name="hover-peek-chat" usage="below" />}
+  examples={[
+  {
+    title: "Hover Peek Popup: chatbot",
+    ground: "stone",
+    description: "A small assistant with starter questions, a typing state and an answer you supply.",
+    propNotes: [
+      { prop: "getReply", effect: "on `HoverPeekChat` returns the answer, sync or async." },
+    ],
+    props: { example: "chat" },
+    usage: extractCode("src/preview/demos/hover-peek-examples/chat.tsx"),
+    code: extractCode("src/components/custom/blocks/HoverPeekChatBlock.tsx"),
+  },
+]}
+/>
+
 ## About Shadcn Hover Peek
 
-**What it is.** **Shadcn Hover Peek** (`HoverPeek`) is an editorial statement block where hovering a `**bold**` phrase stacks photos onto the cursor, one card every `stackInterval` milliseconds.
+**What it is.** **Shadcn Hover Peek** is a family of four items. `HoverPeek` is an editorial statement where hovering a `**bold**` phrase blurs a stack of photos in under the cursor. `HoverPeekPopup` opens a soft panel under the phrase instead, as a newsletter sign-up, a contact form or a chatbot, each its own item.
 
-**How it is built.** `HoverPeek` parses `**highlighted**` phrases inside `statement`, matches each phrase to a `HoverPeekHighlight` by `word` or `id`, and cycles that highlight's `images` onto a deck that follows the cursor. Cards pop in with alternating tilts and fall away when the cursor leaves.
+**How it is built.** `HoverPeek` has no dependencies beyond the theme tokens. `HoverPeekPopup` is built on the <DocLink to="popover">Popover</DocLink> block, so the panel blurs and rises in, its rows arrive one by one, and it flips when it would leave the screen. Both read the theme tokens and honour `prefers-reduced-motion`.
 
-**When to use it.** Use it for brand philosophy sections, editorial about pages, interactive case study intros, and storytelling hero blocks.
+**When to use it.** Use the photo deck for brand philosophy and case study intros. Use the popup for a quiet call to action inside a sentence, where a full form section would shout.
 
 ## For AI agents
 
@@ -129,25 +196,28 @@ export default function HoverPeekExample() {
 
 **When to use**
 
-- Brand philosophy sections, editorial about pages
-- Interactive case study intros, storytelling hero blocks
+- Brand philosophy sections, editorial about pages (`hover-peek`)
+- A sign-up, contact or chat prompt inside a sentence (`hover-peek-newsletter`, `hover-peek-contact`, `hover-peek-chat`)
 
-**When not to use**
+**When not to**
 
 - A deck of stacked cards: use <DocLink to="card-stack">Card Stack</DocLink>
-- An animated headline or rotating words: use <DocLink to="animated-typography">Animated Typography</DocLink>
+- A standalone newsletter section: use <DocLink to="newsletter">Newsletter</DocLink>
+- A menu that opens from a button: use <DocLink to="popover">Popover</DocLink>
 
 **Agent notes**
 
-- `HoverPeek` accepts `badge`, `statement` (markdown `**bold**` phrases), and `highlights` (`HoverPeekHighlight[]` mapping each `word` to an `images` array).
-- Each `**phrase**` in `statement` is matched to a `HoverPeekHighlight` by `word` or `id`, ignoring case. A phrase with no match reuses the images of the first highlight.
-- Any number of `images` works: they repeat in a loop and the deck keeps the latest 10 cards. Eight per highlight is a suggestion, not a limit.
-- Hover only: the phrases are plain `span`s (a click toggles the deck for touch), so there is no keyboard path. The root is a `min-h-screen` section; override with `className`.
-- Imports `resolveAccent` from `@/lib/accent`, which installs with the item.
+- Four items, so ask which one the user wants, then install only that one: `hover-peek` (photo deck), `hover-peek-newsletter`, `hover-peek-contact` or `hover-peek-chat`.
+- `HoverPeek` accepts `badge`, `statement` (`**bold**` phrases) and `highlights` (`HoverPeekHighlight[]`). A phrase with no match reuses the first highlight's images. Any number of `images` works; the deck keeps the latest 10 cards.
+- `HoverPeekPopup` takes `statement` and `popups` (`{ id, word, content }[]`). Put `HoverPeekNewsletter`, `HoverPeekContact` or `HoverPeekChat` in `content`, or any node.
+- `HoverPeek` opens on hover, tap and keyboard focus and closes on leave or Escape. `HoverPeekPopup` opens the same way but closes only on Escape, an outside press or its close button. The photos are `aria-hidden`, so keep the statement readable without them.
+- Each popup item exports `HoverPeekPopup` with its own panel, and imports `PopoverBlock`, `animated-icons`, `logo-plate` and `@/lib/animate`, which install with the item.
 
 </AgentBrief>
 
 ## Props Reference
+
+### HoverPeek
 
 <div className="overflow-x-auto">
   <table>
@@ -252,11 +322,45 @@ export default function HoverPeekExample() {
   </table>
 </div>
 
+### HoverPeekPopup
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>statement</code></td><td><code>string</code></td><td>a short sentence</td><td>The text. Wrap each phrase that opens a panel in <code>**double asterisks**</code>.</td></tr>
+      <tr><td><code>popups</code></td><td><code>HoverPeekPopupItem[]</code></td><td>required</td><td><code>{"{ id, word, content, side? }"}</code>. A phrase matches by <code>word</code> or <code>id</code>, ignoring case.</td></tr>
+      <tr><td><code>badge</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Eyebrow above the statement.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Accent for the eyebrow and the open phrase. Buttons follow <code>--primary</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### HoverPeekNewsletter, HoverPeekContact and HoverPeekChat
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>On</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>logo</code></td><td>all three</td><td>An image URL fills the logo tile; any node is shown on a round plate. Unset shows initials.</td></tr>
+      <tr><td><code>title</code>, <code>description</code></td><td>all three</td><td>Panel heading and its note. Chat uses <code>status</code> for the note.</td></tr>
+      <tr><td><code>onSubscribe</code></td><td>Newsletter</td><td>Receives the email. Resolve to show the thank-you.</td></tr>
+      <tr><td><code>channels</code>, <code>onSubmit</code></td><td>Contact</td><td>Logo chips <code>{"{ id, label, logo, href }"}</code>, and a handler for <code>{"{ email, message }"}</code>.</td></tr>
+      <tr><td><code>suggestions</code>, <code>getReply</code></td><td>Chat</td><td>Starter questions, and a function returning the answer.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - <DocLink to="card-stack">Card Stack</DocLink> is for a draggable deck that the reader controls.
 - <DocLink to="animated-typography">Animated Typography</DocLink> is for kinetic headlines without a photo reveal.
 - <DocLink to="memories-card">Memories Card</DocLink> is for photo album reveals.
+- <DocLink to="popover">Popover</DocLink> is the panel `HoverPeekPopup` is built on, for menus opened from a button.
 
 ## How are bold words in statement linked to image decks in HoverPeek?
 
@@ -272,11 +376,27 @@ Set `cardWidth` (200 by default) and `cardHeight`, which defaults to the same va
 
 ## Does HoverPeek work on touch screens or with a keyboard?
 
-Partly. A tap on a highlighted phrase toggles the deck, so touch works. The phrases are plain `span`s that cannot take keyboard focus, the photos are hidden from assistive technology with `aria-hidden`, and there is no `prefers-reduced-motion` check. Keep the statement readable without the images.
+Yes. A tap toggles the deck, and each phrase takes keyboard focus (Tab to open, Escape to close). The photos are `aria-hidden`, so keep the statement readable without them. With `prefers-reduced-motion` the cards appear and leave without animating.
 
 ## How do I set the HoverPeek accent colour?
 
 Pass `themeColor` as `lavender`, `indigo`, `rose`, `emerald`, `zinc` or any CSS colour. It colours the `badge` text and the underline of the phrase being hovered. Leave it unset to keep the theme's default text colours.
+
+## Which Hover Peek do I install?
+
+Install `hover-peek` for the photo deck that follows the cursor, or `hover-peek-newsletter`, `hover-peek-contact` or `hover-peek-chat` for a panel that opens under the phrase. Each item installs on its own.
+
+## When does the HoverPeekPopup panel close?
+
+Only on Escape, a press outside the panel, or its close button. Moving the pointer away does not close it, so a visitor can finish typing and read the thank-you.
+
+## How do I send the newsletter or contact form somewhere?
+
+Pass `onSubscribe` to `HoverPeekNewsletter` or `onSubmit` to `HoverPeekContact`. The thank-you shows when the promise resolves; without a handler they wait 700 ms.
+
+## How do I connect HoverPeekChat to a real assistant?
+
+Pass `getReply`, a function that receives the visitor's text and returns the answer or a promise of it. The typing dots show while it runs.
 
 <DocsJsonLd slug="hover-peek" />
 <FaqJsonLd slug="hover-peek" />

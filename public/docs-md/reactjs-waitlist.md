@@ -1,81 +1,37 @@
 ---
 title: "Shadcn Waitlist"
-description: "A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you. Free shadcn/ui Waitlist block for React, Next.js and Tailwind CSS."
+description: "Shadcn Waitlist. Five waitlists for a pre-launch page: a full-bleed coming-soon scene, a referral pass with a reward ladder, a countdown panel."
 url: https://avaraui.com/docs/nextjs/waitlist
 ---
 
 # Shadcn Waitlist
 
-A pre-launch waitlist in three layouts, with a countdown and a place-in-line thank-you.
+Five waitlists for a pre-launch page: a full-bleed coming-soon scene, a referral pass with a reward ladder, a countdown panel, a compact card and a spots-claimed queue. The pass and the scene are their own installs.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/waitlist.json
+npx shadcn@latest add https://avaraui.com/r/waitlist-queue.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/waitlist
-```
-
-### Card
-
-A compact card with the field over the button — for a sidebar, a footer or a modal. Submit an empty field to see the input report it.
-
-- Use `variant="card"` for the card: the heading and intro size down and the button goes full width.
-
-```tsx
-import { Waitlist } from "@/components/custom/blocks/WaitlistBlock";
-
-// Faces from Pexels, free to use.
-const FACES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg",
-];
-
-// Resolve with a number and it becomes the reader's place in line.
-async function join(email: string): Promise<number> {
-  const res = await fetch("/api/waitlist", { method: "POST", body: JSON.stringify({ email }) });
-  if (!res.ok) throw new Error("We couldn't add that address. Please retry.");
-  const { position } = await res.json();
-  return position; // shown as "#2,341 in line"
-}
-
-export default function JoinCard() {
-  return (
-    <div className="flex w-full items-center justify-center px-4 py-12">
-      <Waitlist variant="card" reveal="immediate" className="w-full">
-        <Waitlist.Heading>Reserve your spot</Waitlist.Heading>
-        <Waitlist.Intro>Hear the moment we launch. A single email, nothing more.</Waitlist.Intro>
-        <Waitlist.Form
-          action="Save my spot"
-          onJoin={join}
-          note="Signing up means we may email you about the launch."
-        />
-        <Waitlist.Proof avatars={FACES}>2,300 people already queued</Waitlist.Proof>
-      </Waitlist>
-    </div>
-  );
-}
+npx shadcn@latest add @avara-ui/waitlist-queue
 ```
 
 ### Queue
 
 The form as a pill on a soft ground, the faces already in line under it, and a bar of early spots claimed.
 
-- Set `variant="queue"` for the pill and the soft ground. Both light and dark mode are covered.
+- Use `WaitlistQueue` for the pill and the soft ground. Both light and dark mode are covered.
 - `Spots` takes `claimed` and `total`, counts the figure up and fills a `Progress` bar to match.
 
 ```tsx
-import { Waitlist } from "@/components/custom/blocks/WaitlistBlock";
+import { WaitlistQueue } from "@/components/custom/blocks/WaitlistQueueBlock";
 
 // Faces from Pexels, free to use.
 const FACES = [
@@ -96,26 +52,26 @@ async function join(email: string): Promise<number> {
 
 export default function GetInLine() {
   return (
-    <Waitlist variant="queue" reveal="immediate" className="mx-auto max-w-5xl rounded-[28px]">
-      <Waitlist.Heading>Great products open to a few first. Be one of them.</Waitlist.Heading>
-      <Waitlist.Intro>
+    <WaitlistQueue reveal="immediate" className="mx-auto max-w-5xl rounded-[28px]">
+      <WaitlistQueue.Heading>Great products open to a few first. Be one of them.</WaitlistQueue.Heading>
+      <WaitlistQueue.Intro>
         Tidewell lets people in a batch at a time, so everyone gets a real onboarding. Sign up today and your place is reserved.
-      </Waitlist.Intro>
-      <Waitlist.Form action="Notify me" onJoin={join} shareUrl="https://tidewell.app/?ref=k7x2q" />
-      <Waitlist.Proof avatars={FACES}>10,000+ people waiting</Waitlist.Proof>
-      <Waitlist.Spots claimed={1240} total={2000} />
-    </Waitlist>
+      </WaitlistQueue.Intro>
+      <WaitlistQueue.Form action="Notify me" onJoin={join} shareUrl="https://tidewell.app/?ref=k7x2q" />
+      <WaitlistQueue.Proof avatars={FACES}>10,000+ people waiting</WaitlistQueue.Proof>
+      <WaitlistQueue.Spots claimed={1240} total={2000} />
+    </WaitlistQueue>
   );
 }
 ```
 
 ## About Shadcn Waitlist
 
-**What it is.** A pre-launch sign-up with three layouts chosen by `variant`. `card` is a compact card, `launch` adds your mark and a live countdown to the opening `date`, and `queue` shows the faces of who is in and a bar of early spots claimed. When `onJoin` resolves with a number, the form becomes the reader's place in line, with an invite link to copy.
+**What it is.** Four items. `waitlist-eclipse` is a full-bleed coming-soon scene with a glass sign-up panel and social links. `waitlist-pass` is a referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, invite link and share buttons once they join. `waitlist` is a pre-launch sign-up with two layouts chosen by `variant`: `card` is a compact card, and `launch` adds your mark and a live countdown to the opening `date`. `waitlist-queue` shows the faces of who is in and a bar of early spots claimed. When `onJoin` resolves with a number, the form becomes the reader's place in line, with an invite link to copy.
 
 **How it is built.** It is composed from [Countdown](https://avaraui.com/docs/reactjs/counter), [Input](https://avaraui.com/docs/reactjs/input), [Button](https://avaraui.com/docs/reactjs/button), [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), [Progress](https://avaraui.com/docs/reactjs/progress) and [Copy Button](https://avaraui.com/docs/reactjs/copy-button), which install with it. Motion is CSS only with theme tokens, and `prefers-reduced-motion` renders the finished state.
 
-**When to use it.** Use it on a coming-soon or early-access page where you want emails before launch. Every piece of copy is a named part (`Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots`).
+**When to use it.** Pick the pass when each friend invited should move people up, and `waitlist` when you only need emails. Use either on a coming-soon or early-access page where you want emails before launch. Every piece of copy is a named part (`Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots`).
 
 ## For AI agents
 
@@ -123,6 +79,7 @@ export default function GetInLine() {
 
 - A coming-soon or early-access page that collects emails
 - A launch page with a countdown to a date
+- A referral waitlist where invites unlock rewards
 
 **When not to use**
 
@@ -131,16 +88,16 @@ export default function GetInLine() {
 
 **Agent notes**
 
-- Import `{ Waitlist }` from `@/components/custom/blocks/WaitlistBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- Four registry items; ask the user which one, then install only that. `waitlist-eclipse` imports `{ WaitlistEclipse }` from `@/components/custom/blocks/WaitlistEclipseBlock` (always dark, takes `onJoin`, `socials`). `waitlist-pass` imports `{ WaitlistPass }` from `@/components/custom/blocks/WaitlistPassBlock` and needs `tiers` and an `onJoin` that resolves `{ position, referrals, shareUrl }`. `waitlist` imports `{ Waitlist }` from `@/components/custom/blocks/WaitlistBlock`; pick its layout with `variant` (`card` or `launch`). `waitlist-queue` imports `{ WaitlistQueue }` from `@/components/custom/blocks/WaitlistQueueBlock` and has no `variant`.
 - `onJoin(email)` may return a promise of a number; that number becomes the place in line. A thrown error shows its message under the field.
-- `launch` needs a `date`; `queue` uses `avatars` and a spots bar; `shareUrl` enables the invite link.
+- `launch` needs a `date`; `waitlist-queue` uses `avatars` and a spots bar; `shareUrl` enables the invite link.
 - No animation library is needed.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/waitlist
+All 5 options as live previews: https://avaraui.com/view/waitlist
 
-**When to use it.** A pre-launch sign-up section in three layouts: a brand mark with a live countdown, a compact card, or a pill with a bar of early spots claimed.
+**When to use it.** A pre-launch sign-up section: a countdown panel, a compact card, a pill with early spots claimed, a referral ladder or a full-bleed coming-soon scene.
 
 **When to use something else:**
 
@@ -148,9 +105,9 @@ All 3 options as live previews: https://avaraui.com/view/waitlist
 
 **Gotchas:**
 
-- All three are layouts of the one `waitlist` item: install it once and set `variant` from the index.
+- Launch and Card are layouts of the one `waitlist` item: install it once and set `variant` from the index. Queue, Referral pass and Eclipse are their own items.
 
-### The 3 variants
+### The 5 variants
 
 1. **Launch** (`launch`): Your mark, a live countdown to the opening date, and the form beside its button on a wide panel.
    - Live: https://avaraui.com/view/waitlist/launch
@@ -173,17 +130,51 @@ All 3 options as live previews: https://avaraui.com/view/waitlist
    - Best for: limited early access, where scarcity and a visible crowd help
    - Avoid if: there is no limit on spots
    - Traits: spots claimed bar, faces in line, light and dark mode
-   - Install: `npx shadcn@latest add @avara-ui/waitlist`
-   - Set these props: `{"variant":"queue"}`
+   - Install: `npx shadcn@latest add @avara-ui/waitlist-queue`
    - Docs: https://avaraui.com/docs/nextjs/waitlist#queue
+4. **Referral pass** (`referral-pass`): Join for your place in line and an invite link, with a referral ladder that unlocks rewards as friends join.
+   - Live: https://avaraui.com/view/waitlist/referral-pass
+   - Best for: a launch that grows by referral and rewards invites
+   - Avoid if: you have no rewards to offer for referrals
+   - Traits: place in line, invite link and share buttons, referral reward tiers
+   - Install: `npx shadcn@latest add @avara-ui/waitlist-pass`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#waitlist-pass-referral-ladder
+5. **Eclipse** (`eclipse`): A full-bleed dark coming-soon scene with a frosted glass panel that turns into a thank-you with your place in line.
+   - Live: https://avaraui.com/view/waitlist/eclipse
+   - Best for: a teaser page that is the whole site until launch
+   - Avoid if: the sign-up sits inside a larger page
+   - Traits: full-bleed dark scene, frosted glass panel, social links, thank-you state
+   - Install: `npx shadcn@latest add @avara-ui/waitlist-eclipse`
+   - Docs: https://avaraui.com/docs/nextjs/waitlist#waitlist-eclipse-coming-soon-scene
 
 ## Props Reference
+
+### WaitlistEclipse
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `badge`, `title`, `heading`, `description` | `ReactNode` | The pill, the headline, the panel heading and its line. |
+| `onJoin` | `(email) => void \| number \| Promise` | A number resolved becomes the place in line; a thrown `Error` shows under the field. |
+| `socials` | `{ label, href, icon }[]` | The round links under the panel. |
+| `placeholder`, `action`, `successTitle`, `successText`, `reveal` | `string` | Field and button copy, the thank-you, and `"in-view" \| "immediate"`. |
+
+### WaitlistPass
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title`, `description`, `eyebrow` | `ReactNode` | — | The pitch. The eyebrow sits over the title with a live dot. |
+| `tiers` | `{ title, description?, referrals }[]` | — | The rewards, in unlock order. `referrals` is the friends needed. |
+| `onJoin` | `(email: string) => Promise<WaitlistMember>` | — | Resolve `{ position, referrals?, shareUrl }`. A thrown `Error` shows its message under the field. |
+| `onRefresh` | `(member) => Promise<WaitlistMember>` | — | Given, the pass shows Check my spot and updates the number and ladder. |
+| `avatars`, `proof` | `string[]`, `ReactNode` | — | Faces and the line beside them. |
+| `placesPerReferral`, `shareText` | `number`, `string` | — | The line under the number, and the message in the share links. |
+| `placeholder`, `action`, `note`, `accent`, `reveal` | `string` | — | Field and button copy, a line under the field, the theme colour override, and `"in-view" \| "immediate"`. |
 
 ### Waitlist
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"card" \| "launch" \| "queue"` | `"card"` | The layout. |
+| `variant` | `"card" \| "launch"` | `"card"` | The layout. |
 | `accent` | `string` | theme primary | Colour of the mark, the button and the spots bar. |
 | `reveal` | `"in-view" \| "immediate"` | `"in-view"` | When the reveal plays. |
 | `children` | `ReactNode` | — | The parts, in reading order. |
@@ -214,13 +205,18 @@ All 3 options as live previews: https://avaraui.com/view/waitlist
 
 ## Works with other components
 
+- The pass shows faces with [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) and copies the invite link with [Copy Button](https://avaraui.com/docs/reactjs/copy-button).
 - Use [Newsletter](https://avaraui.com/docs/reactjs/newsletter) after launch for an ongoing list.
 - Pair with [Hero](https://avaraui.com/docs/reactjs/hero) above it on a coming-soon page.
 - The countdown is the [Counter](https://avaraui.com/docs/reactjs/counter)'s Countdown, and the spots bar is [Progress](https://avaraui.com/docs/reactjs/progress).
 
-## Which waitlist layout should I pick?
+## Which waitlist do I install?
 
-Use `card` for a compact box, `launch` when there is a date to count down to, and `queue` when you can show who has joined and how many early spots are taken. All three are the one `waitlist` item.
+Install `waitlist-pass` for a referral ladder with share links. Install `waitlist` for a simpler sign-up: use `card` for a compact box, `launch` when there is a date to count down to, and `waitlist-queue` when you can show who has joined and how many early spots are taken. `card` and `launch` are layouts of the one `waitlist` item.
+
+## How does the pass unlock rewards?
+
+`onJoin` and `onRefresh` return the member's `referrals`. A tier unlocks when that number reaches its `referrals`, and the connecting line fills toward the next one. Counting referrals is your server's job.
 
 ## How do I show the reader's place in line?
 

@@ -3,7 +3,7 @@
   "name": "reviews-switcher",
   "title": "Reviews Switcher",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Interactive Testimonial Switcher. Skip the question if the user already named one. A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
+  "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Interactive Testimonial Switcher. Skip the question if the user already named one. A spotlight testimonial card with a thumbnail row, a swipeable quote and an optional video play modal. Use it when some testimonials are videos.",
   "dependencies": [
     "lucide-react"
   ],

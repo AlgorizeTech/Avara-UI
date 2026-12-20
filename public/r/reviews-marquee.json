@@ -3,7 +3,7 @@
   "name": "reviews-marquee",
   "title": "Reviews Marquee",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 reviews variants: https://avaraui.com/view/reviews. This is the Up-down vertical marquee. Skip the question if the user already named one. Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
+  "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This is the Up-down vertical marquee. Skip the question if the user already named one. Four columns of review cards scrolling up and down, with a client testimonials badge and heading. Use it for a lively wall of short quotes.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-review-item.json",

@@ -8,7 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Product Details
 
-An e-commerce product page section in four layouts, with a synced image gallery.
+Eight e-commerce product page sections, four classic and four Pro. Each is its own install, so you only take the layout you want.
 
 export const productData = `const product = {
   title: "Nike Air Max Pulse 2026",
@@ -23,22 +23,21 @@ export const productData = `const product = {
     "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg",
   ],
   colors: [
-    { name: "Crimson Red", class: "bg-[#BC2433]", bgClass: "bg-primary/10 border-primary/20", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg" },
-    { name: "Vibrant Purple", class: "bg-[#4A2C81]", bgClass: "bg-primary/10 border-primary/20", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg" },
-    { name: "Cobalt Blue", class: "bg-[#0A53B8]", bgClass: "bg-primary/10 border-primary/20", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg" },
-    { name: "Baby Pink", class: "bg-[#E4ADB2]", bgClass: "bg-primary/10 border-primary/20", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg" },
+    { name: "Crimson Red", class: "bg-[#BC2433]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg" },
+    { name: "Vibrant Purple", class: "bg-[#4A2C81]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg" },
+    { name: "Cobalt Blue", class: "bg-[#0A53B8]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg" },
+    { name: "Baby Pink", class: "bg-[#E4ADB2]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg" },
   ],
   sizes: ["US 8", "US 9", "US 10", "US 11", "US 12"],
 };`;
 
-export const usage1 = `import { ProductDetails } from "@/components/custom/blocks/ProductDetailsBlock";
+export const usage = (comp, file, extra = "") => `import { ${comp} } from "@/components/custom/blocks/${file}";
 
 ${productData}
 
-export default function SplitGalleryDemo() {
+export default function ${comp}Demo() {
   return (
-    <ProductDetails
-      variant="modern-split-gallery"
+    <${comp}${extra}
       title={product.title}
       price={product.price}
       originalPrice={product.originalPrice}
@@ -51,14 +50,34 @@ export default function SplitGalleryDemo() {
   );
 }`;
 
-export const usage2 = `import { ProductDetails } from "@/components/custom/blocks/ProductDetailsBlock";
+export const proData = `const product = {
+  title: "Nike Air Max Pulse 2026",
+  price: "$189.99",
+  originalPrice: "$240.00",
+  description: "Engineered with reactive Air Cushioning and breathable Flyknit upper for high-performance city workouts and daily street style.",
+  badge: "Special Edition",
+  images: [
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg",
+  ],
+  colors: [
+    { name: "Crimson Red", class: "bg-[#BC2433]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg" },
+    { name: "Vibrant Purple", class: "bg-[#4A2C81]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg" },
+    { name: "Cobalt Blue", class: "bg-[#0A53B8]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg" },
+    { name: "Baby Pink", class: "bg-[#E4ADB2]", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg" },
+  ],
+  sizes: ["US 8", "US 9", "US 10", "US 11", "US 12"],
+};`;
 
-${productData}
+export const proUsage = (comp, extra = "") => `import { ${comp} } from "@/components/custom/blocks/${comp}Block";
 
-export default function FloatingGlassCardDemo() {
+${proData}
+
+export default function ${comp}Demo() {
   return (
-    <ProductDetails
-      variant="floating-card-glass"
+    <${comp}${extra}
       title={product.title}
       price={product.price}
       originalPrice={product.originalPrice}
@@ -67,83 +86,135 @@ export default function FloatingGlassCardDemo() {
       images={product.images}
       colors={product.colors}
       sizes={product.sizes}
-    />
-  );
-}`;
-
-export const usage3 = `import { ProductDetails } from "@/components/custom/blocks/ProductDetailsBlock";
-
-${productData}
-
-export default function BentoShowcaseDemo() {
-  return (
-    <ProductDetails
-      variant="bento-editorial-showcase"
-      title={product.title}
-      price={product.price}
-      originalPrice={product.originalPrice}
-      description={product.description}
-      badge={product.badge}
-      images={product.images}
-      colors={product.colors}
-      sizes={product.sizes}
-    />
-  );
-}`;
-
-export const usage4 = `import { ProductDetails } from "@/components/custom/blocks/ProductDetailsBlock";
-
-${productData}
-
-export default function ColorSyncDemo() {
-  return (
-    <ProductDetails
-      variant="color-sync-gallery"
-      zoomMode="inner" // Options: "inner" (default image frame zoom) | "side" (right side HD portal zoom)
-      title={product.title}
-      price={product.price}
-      originalPrice={product.originalPrice}
-      description={product.description}
-      badge={product.badge}
-      images={product.images}
-      colors={product.colors}
-      sizes={product.sizes}
+      soldOutSizes={["US 12"]}
+      stock={4}
+      onAddToBag={(item) => console.log("Added to bag", item)}
     />
   );
 }`;
 
 <ExampleShowcase headingLevel={2}
-  name="product-details"
+  name="product-details-color-sync"
   columns={1}
-  installation={<Installation name="product-details" usage="below" />}
+  installation={<Installation name="product-details-color-sync" usage="below" />}
   examples={[
     {
       title: "Color Swatch Synced Image Gallery Details",
+      subheading: "Selecting a colour swatch swaps the main photo, with no slider or thumbnails.",
       propNotes: [
-        { lead: "Use", prop: "variant", value: '"color-sync-gallery"', effect: "selecting a colorway swatch dynamically updates the main product image without sliders or thumbnails." },
-        { lead: "Use", prop: "zoomMode", value: '"inner" | "side"', effect: "switch between inside-frame image zoom ('inner') or right-side HD portal zoom ('side')." }
+        { lead: "Use", prop: "zoomMode", value: '"inner" | "side"', effect: "zoom inside the frame or in a window beside it." }
       ],
-      props: { variant: "color-sync-gallery", zoomMode: "inner" },
-      usage: usage4,
-      code: extractCode("src/components/custom/blocks/ProductDetailsBlock.tsx"),
+      props: { zoomMode: "inner" },
+      usage: usage("ProductDetailsColorSync", "ProductDetailsColorSyncBlock", `
+      zoomMode="inner"`),
+      code: extractCode("src/components/custom/blocks/ProductDetailsColorSyncBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-split-gallery"
+  columns={1}
+  installation={<Installation name="product-details-split-gallery" usage="below" />}
+  examples={[
     {
       title: "Modern Split Gallery Slider Details",
-      propNotes: [{ lead: "Use", prop: "variant", value: '"modern-split-gallery"', effect: "features floating left/right slider arrows over main image, colorways, stock urgency bar, and specs tabs." }],
-      props: { variant: "modern-split-gallery" },
-      usage: usage1,
+      subheading: "A thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column.",
+      usage: usage("ProductDetailsSplitGallery", "ProductDetailsSplitGalleryBlock"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsSplitGalleryBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-floating-card"
+  columns={1}
+  installation={<Installation name="product-details-floating-card" usage="below" />}
+  examples={[
     {
       title: "Floating Glassmorphism Card Details",
-      propNotes: [{ lead: "Use", prop: "variant", value: '"floating-card-glass"', effect: "clean floating card layout with US shoe size pills and express shipping." }],
-      props: { variant: "floating-card-glass" },
-      usage: usage2,
+      subheading: "One compact card with the photo and the buy options side by side.",
+      usage: usage("ProductDetailsFloatingCard", "ProductDetailsFloatingCardBlock"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsFloatingCardBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-bento-showcase"
+  columns={1}
+  installation={<Installation name="product-details-bento-showcase" usage="below" />}
+  examples={[
     {
       title: "Bento Editorial Showcase Details",
-      propNotes: [{ lead: "Use", prop: "variant", value: '"bento-editorial-showcase"', effect: "features a full-bleed dark hero image backdrop with compact buy panel." }],
-      props: { variant: "bento-editorial-showcase" },
-      usage: usage3,
+      subheading: "A full-bleed hero photo with the story over it, and a column of buy tiles beside it.",
+      usage: usage("ProductDetailsBentoShowcase", "ProductDetailsBentoShowcaseBlock"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsBentoShowcaseBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-pro-color-sync"
+  columns={1}
+  installation={<Installation name="product-details-pro-color-sync" usage="below" />}
+  examples={[
+    {
+      title: "Color Swatch Synced Gallery (Pro)",
+      subheading: "A colour swatch swaps the photo, with a stock bar, sliding size pill and live delivery dates.",
+      propNotes: [
+        { lead: "Use", prop: "zoomMode", value: '"inner" | "side"', effect: "zoom inside the frame or in a window beside it." }
+      ],
+      props: { zoomMode: "inner" },
+      ground: "stone",
+      usage: proUsage("ProductDetailsProColorSync", `
+      zoomMode="inner"`),
+      code: extractCode("src/components/custom/blocks/ProductDetailsProColorSyncBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-pro-split-gallery"
+  columns={1}
+  installation={<Installation name="product-details-pro-split-gallery" usage="below" />}
+  examples={[
+    {
+      title: "Modern Split Gallery Slider (Pro)",
+      subheading: "A swipeable slider beside one buy tray, with bought together, specs, reviews, Q&A and related products below.",
+      ground: "stone",
+      usage: proUsage("ProductDetailsProSplitGallery"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsProSplitGalleryBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-pro-floating-card"
+  columns={1}
+  installation={<Installation name="product-details-pro-floating-card" usage="below" />}
+  examples={[
+    {
+      title: "Floating Card (Pro)",
+      subheading: "Gallery, thumbnails and buy options in one floating tray.",
+      ground: "stone",
+      usage: proUsage("ProductDetailsProFloatingCard"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsProFloatingCardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="product-details-pro-bento-showcase"
+  columns={1}
+  installation={<Installation name="product-details-pro-bento-showcase" usage="below" />}
+  examples={[
+    {
+      title: "Bento Editorial Showcase (Pro)",
+      subheading: "A full-bleed hero photo with the story over it, and a compact buy tray beside it.",
+      ground: "stone",
+      usage: proUsage("ProductDetailsProBentoShowcase"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsProBentoShowcaseBlock.tsx"),
     },
   ]}
 />
@@ -151,11 +222,15 @@ export default function ColorSyncDemo() {
 
 ## About Shadcn Product Details
 
-**What it is.** A product details section with four layouts chosen by `variant`: `color-sync-gallery`, `modern-split-gallery`, `floating-card-glass` and `bento-editorial-showcase`. Each shows a title, price, rating, description, colour and size pickers and a gallery that follows the chosen colourway. `zoomMode` switches the image zoom between `inner` and `side`.
+**What it is.** Eight product details sections, each its own registry item: `product-details-color-sync`, `product-details-split-gallery`, `product-details-floating-card` and `product-details-bento-showcase`, and the Pro versions `product-details-pro-color-sync`, `product-details-pro-split-gallery`, `product-details-pro-floating-card` and `product-details-pro-bento-showcase`. Each shows a title, price, rating, description, colour and size pickers and a gallery that follows the chosen colourway.
+
+**One layout per install.** Installing a section adds that layout's file and a shared kit, not the other seven layouts, so the file you edit holds only the markup you use. The classic ones share `ui-product-details-kit` and the Pro ones share `ui-product-details-pro-kit`.
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. Content comes from props such as `images`, `colors`, `sizes`, `price` and `originalPrice`, and it ships placeholder shoes so the first render is complete.
 
-**When to use it.** Use it as the main block of a product page in a store. Pick `modern-split-gallery` for a classic image-and-details page, `floating-card-glass` over a photo, and `bento-editorial-showcase` for a fashion or sneaker launch.
+**The Pro sections.** Soft shadows instead of borders, photos that blur between each other, a swipe gallery, a sliding size pill, savings and delivery dates worked out for you, a stock bar and a sticky buy bar on phones. The split gallery adds the store sections under the product: bought together, specs, reviews with a rating breakdown, Q&A and related products. They add `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown` and `onAddToBag`, and the split gallery also takes `bundle`, `related` and `questions`.
+
+**When to use it.** Use one as the main block of a product page in a store. Pick the split gallery for a classic image-and-details page, the floating card over a photo, and the bento showcase for a fashion or sneaker launch.
 
 ## For AI agents
 
@@ -173,9 +248,10 @@ export default function ColorSyncDemo() {
 
 **Agent notes**
 
-- Import `{ ProductDetails }` from `@/components/custom/blocks/ProductDetailsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- There are eight items, one per layout. Ask the user which layout and which tier (classic or Pro), then install only that item, for example `product-details-split-gallery` or `product-details-pro-bento-showcase`. Import its component from `@/components/custom/blocks/<Name>Block`, such as `{ ProductDetailsSplitGallery }`.
 - Pass `images` as URLs and `colors` as `ProductColor[]` so the gallery can follow the colourway; `sizes` is a string array.
-- The block renders plain `<img>` elements. It has no checkout logic, so wire the button yourself.
+- The Pro items take the same props plus `stock`, `soldOutSizes`, `specs`, `reviews` and `onAddToBag`, and the Pro split gallery also takes `bundle`, `related` and `questions`.
+- The block renders plain `<img>` elements. The Add to cart button feeds a built-in cart (the bag at the top right); listen with `onAddToCart` and send the order to your own checkout.
 
 </AgentBrief>
 
@@ -193,22 +269,16 @@ export default function ColorSyncDemo() {
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>"color-sync-gallery" | "modern-split-gallery" | "floating-card-glass" | "bento-editorial-showcase"</code></td>
-        <td><code>"color-sync-gallery"</code></td>
-        <td>Selects layout architecture from the 4 available variants: <code>"color-sync-gallery"</code>, <code>"modern-split-gallery"</code>, <code>"floating-card-glass"</code>, or <code>"bento-editorial-showcase"</code>.</td>
-      </tr>
-      <tr>
         <td><code>zoomMode</code></td>
         <td><code>"inner" | "side"</code></td>
         <td><code>"inner"</code></td>
-        <td>Controls HD image zoom mode for 1st variant (<code>color-sync-gallery</code>). <code>"inner"</code> magnifies directly within the hero frame; <code>"side"</code> projects a 2.8x HD lens window to the right of the image on hover.</td>
+        <td>Only on <code>ProductDetailsColorSync</code> and <code>ProductDetailsProColorSync</code>. <code>"inner"</code> magnifies directly within the hero frame; <code>"side"</code> projects a 2.8x HD lens window to the right of the image on hover.</td>
       </tr>
       <tr>
         <td><code>title</code></td>
         <td><code>string</code></td>
         <td><code>"Nike Air Max Pulse 2026"</code></td>
-        <td>Main product title heading displayed across all variants.</td>
+        <td>Main product title heading.</td>
       </tr>
       <tr>
         <td><code>price</code></td>
@@ -256,13 +326,49 @@ export default function ColorSyncDemo() {
         <td><code>colors</code></td>
         <td><code>ProductColor[]</code></td>
         <td><code>DEFAULT_COLORS</code></td>
-        <td>Array of colorway objects (containing <code>name</code>, <code>class</code>, <code>bgClass</code>, <code>image</code>). Selecting a color swatch dynamically updates active state and swaps main preview image in <code>"color-sync-gallery"</code>.</td>
+        <td>Array of colorway objects (containing <code>name</code>, <code>class</code>, <code>image</code>). Selecting a color swatch dynamically updates active state and swaps the main preview image in the colour sync layouts.</td>
       </tr>
       <tr>
         <td><code>sizes</code></td>
         <td><code>string[]</code></td>
         <td><code>DEFAULT_SIZES</code></td>
         <td>Array of shoe or apparel size strings (e.g. <code>["US 8", "US 9", "US 10", "US 11", "US 12"]</code>) for size picker grids.</td>
+      </tr>
+      <tr>
+        <td><code>stock</code></td>
+        <td><code>number</code></td>
+        <td><code>4</code></td>
+        <td>Units left, shown in the stock bar.</td>
+      </tr>
+      <tr>
+        <td><code>highlights</code></td>
+        <td><code>string[]</code></td>
+        <td>Four shoe points</td>
+        <td>Bullets in the Description tab.</td>
+      </tr>
+      <tr>
+        <td><code>specs</code></td>
+        <td><code>ProductSpec[]</code></td>
+        <td>Eight shoe specs</td>
+        <td>Rows of the Specification tab: <code>label</code> and <code>value</code>.</td>
+      </tr>
+      <tr>
+        <td><code>reviews</code></td>
+        <td><code>ProductReview[]</code></td>
+        <td>Six sample reviews</td>
+        <td>Cards of the Reviews tab: <code>author</code>, <code>title</code>, <code>body</code>, <code>rating</code>, <code>date</code>, optional <code>verified</code>. They filter by star, sort and verified buyers.</td>
+      </tr>
+      <tr>
+        <td><code>breakdown</code></td>
+        <td><code>number[]</code></td>
+        <td><code>[88, 9, 2, 1, 0]</code></td>
+        <td>Percent of 5, 4, 3, 2 and 1 star reviews. Each bar filters the list when clicked.</td>
+      </tr>
+      <tr>
+        <td><code>onAddToCart</code></td>
+        <td><code>(item) =&gt; void</code></td>
+        <td>none</td>
+        <td>Called with <code>color</code>, <code>size</code>, <code>quantity</code> and <code>total</code> each time the cart quantity goes up.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
@@ -274,15 +380,36 @@ export default function ColorSyncDemo() {
   </table>
 </div>
 
+### Pro sections
+
+The four `ProductDetailsPro*` components take every prop above except `onAddToCart`, `highlights` and `zoomMode` (colour sync only), and add these.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>soldOutSizes</code></td><td><code>string[]</code></td><td><code>["US 12"]</code></td><td>Sizes shown crossed out and not selectable.</td></tr>
+      <tr><td><code>stock</code></td><td><code>number</code></td><td><code>4</code></td><td>Units left. Ten or fewer shows the high-demand bar.</td></tr>
+      <tr><td><code>specs</code></td><td><code>ProductSpec[]</code></td><td>Four shoe specs</td><td>Cards in the Specs tab: <code>label</code>, <code>value</code>, optional <code>hint</code>.</td></tr>
+      <tr><td><code>reviews</code></td><td><code>ProductReview[]</code></td><td>Two sample reviews</td><td>Cards in the Reviews tab: <code>author</code>, <code>title</code>, <code>body</code>, <code>date</code>, optional <code>rating</code>.</td></tr>
+      <tr><td><code>breakdown</code></td><td><code>number[]</code></td><td><code>[88, 9, 2, 1, 0]</code></td><td>Percent of 5, 4, 3, 2 and 1 star reviews, for the rating bars.</td></tr>
+      <tr><td><code>bundle</code>, <code>related</code>, <code>questions</code></td><td><code>ProductBundleItem[]</code>, <code>ProductRelated[]</code>, <code>ProductQuestion[]</code></td><td>Sample data</td><td>Split gallery only: the bought together offer, the related row and the Q&amp;A.</td></tr>
+      <tr><td><code>onAddToBag</code></td><td><code>(item) =&gt; void</code></td><td>none</td><td>Called with <code>color</code>, <code>size</code>, <code>quantity</code>, <code>paymentMethod</code> and <code>total</code> from either buy button.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
-- Pair with <DocLink to="cart">Cart</DocLink> so the add-to-cart button leads somewhere.
+- Each section already includes the <DocLink to="cart">Cart</DocLink> and the <DocLink to="action-buttons">Add to cart button</DocLink>; add the <DocLink to="star-rating">Star Rating</DocLink> elsewhere for the same stars.
 - Add the <DocLink to="reviews">Review Section</DocLink> underneath for social proof.
-- Use <DocLink to="navbar">Navbar</DocLink> with its `ecommerce-mega-nav` design above it for a full store.
+- Use <DocLink to="navbar">Navbar</DocLink> above it for a full store.
 
 ## Which product layout should I pick?
 
-Use `modern-split-gallery` for a plain image slider beside the details, `color-sync-gallery` when each colour has its own photo, `floating-card-glass` for a glass card over imagery and `bento-editorial-showcase` for a bento launch page. All four are the one `product-details` item.
+Use the split gallery for a plain image slider beside the details, the colour sync gallery when each colour has its own photo, the floating card for a glass card over imagery and the bento showcase for a launch page. Each is its own install, in a classic and a Pro version.
 
 ## How do colours and images stay in sync?
 
@@ -290,7 +417,11 @@ Pass `colors` and `images` together. Choosing a colour in the picker selects the
 
 ## What does zoomMode do?
 
-`zoomMode="inner"` zooms inside the image; `"side"` shows the zoomed view beside it.
+On the colour sync sections, `zoomMode="inner"` zooms inside the image; `"side"` shows the zoomed view beside it.
+
+## What do the Pro sections work out for me?
+
+From `price` and `originalPrice` it shows the saving and the percentage off, and it multiplies `price` by the quantity for the total on the button. The delivery dates are three to five days from today.
 
 ## Can I use it without Next.js?
 

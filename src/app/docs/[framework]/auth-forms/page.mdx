@@ -8,14 +8,14 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Login & Signup Form
 
-Login and register forms for React, in a passwordless step-by-step flow, a minimal form, glass over a photo, or a split layout with drifting ribbons.
+Eleven login and register forms for React: a passwordless or stepped flow, a minimal form, glass over a photo, or a split layout with drifting ribbons. Each is its own install.
 
 export const usageLoginRibbonDrift = `"use client";
 
-import LoginForm, { type LoginFormValues } from "@/components/custom/blocks/LoginForm";
+import { LoginFormRibbonDrift, type LoginFormValues } from "@/components/custom/blocks/LoginFormRibbonDriftBlock";
 
 export default function RibbonDriftLoginPage() {
-  // "ribbon-drift" features dual floating infinite marquee ribbons, an animated drift backdrop, and interactive promo card.
+  // Dual drifting marquee ribbons, an ambient gradient glow and a promo card beside the form. The image panel is hidden below the lg breakpoint.
   const handleSubmit = async (values: LoginFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -28,13 +28,12 @@ export default function RibbonDriftLoginPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <LoginForm
-          variant="ribbon-drift"
+        <LoginFormRibbonDrift
           heading="Welcome back"
           lead="Sign in to review your candidates, screening answers and interview recordings in one place."
           image="https://res.cloudinary.com/dygyhxplr/image/upload/v1791725870/upload/update27-2-1791725870473.webp"
-          signupHref="#"
-          forgotPasswordHref="#"
+          forgotHref="#"
+          registerHref="#"
           onSubmit={handleSubmit}
           onGoogle={handleGoogleSignIn}
         />
@@ -45,10 +44,10 @@ export default function RibbonDriftLoginPage() {
 
 export const usageLoginMinimal = `"use client";
 
-import LoginForm, { type LoginFormValues } from "@/components/custom/blocks/LoginForm";
+import { LoginFormMinimal, type LoginFormValues } from "@/components/custom/blocks/LoginFormMinimalBlock";
 
 export default function MinimalLoginPage() {
-  // "minimal" strips the card, leaving just the fields on your own background.
+  // No card: just the fields on your own background.
   const handleSubmit = async (values: LoginFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -61,8 +60,7 @@ export default function MinimalLoginPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl bg-muted/40 py-12">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <LoginForm
-          variant="minimal"
+        <LoginFormMinimal
           title="Welcome back"
           subtitle="Enter your details to access your account."
           signupHref="#"
@@ -77,48 +75,26 @@ export default function MinimalLoginPage() {
 
 export const usageLoginPasswordless = `"use client";
 
-import { useRouter } from "next/navigation";
-import LoginForm from "@/components/custom/blocks/LoginForm";
-// Your Better Auth client with the emailOTP and passkey plugins enabled.
-// Any provider works: each prop below is one call, and throwing shows the message.
-import { authClient } from "@/lib/auth-client";
-
-// Better Auth returns { error } instead of throwing, so turn it into a throw.
-async function ok<T extends { error: { message?: string } | null }>(call: Promise<T>) {
-  const res = await call;
-  if (res.error) throw new Error(res.error.message);
-}
+import { LoginFormPasswordless } from "@/components/custom/blocks/LoginFormPasswordlessBlock";
 
 export default function LoginPage() {
-  const router = useRouter();
-
-  return (
-    <LoginForm
-      variant="passwordless"
-      color="indigo"
-      brandName="Northwind"
-      signupHref="/register"
-      forgotPasswordHref="/forgot-password"
-      onPasskey={() => ok(authClient.signIn.passkey())}
-      onRequestCode={(email) =>
-        ok(authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" }))
-      }
-      onVerifyCode={(email, otp) => ok(authClient.signIn.emailOtp({ email, otp }))}
-      onSubmit={({ email, password }) => ok(authClient.signIn.email({ email, password }))}
-      onSocialSignIn={(provider) =>
-        authClient.signIn.social({ provider, callbackURL: "/dashboard" })
-      }
-      onSuccess={() => router.push("/dashboard")}
-    />
-  );
+  // Without handlers the card simulates each step; type any email, then the code 123456.
+  // For real sign-in, wire these props to your auth provider (each can be async, and
+  // throwing an Error shows its message under the field):
+  //   onRequestCode={(email) => ...}      send the one-time code
+  //   onVerifyCode={(email, code) => ...} check it
+  //   onPasskey={() => ...}               passkey button
+  //   onSubmit={({ email, password }) => ...}  password fallback
+  //   onSuccess={() => router.push("/dashboard")}
+  return <LoginFormPasswordless color="indigo" brandName="Northwind" />;
 }`;
 
 export const usageLoginGlass = `"use client";
 
-import LoginForm, { type LoginFormValues } from "@/components/custom/blocks/LoginForm";
+import { LoginFormGlass, type LoginFormValues } from "@/components/custom/blocks/LoginFormGlassBlock";
 
 export default function GlassLoginPage() {
-  // "glass" provides a self-contained full-bleed background with a floating frosted card.
+  // A full-bleed photo with a floating frosted card.
   const handleSubmit = async (values: LoginFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -131,8 +107,7 @@ export default function GlassLoginPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <LoginForm
-          variant="glass"
+        <LoginFormGlass
           title="Welcome back"
           subtitle="Enter your details to access your account."
           bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
@@ -148,10 +123,10 @@ export default function GlassLoginPage() {
 
 export const usageLoginLiquidGlass = `"use client";
 
-import LoginForm, { type LoginFormValues } from "@/components/custom/blocks/LoginForm";
+import { LoginFormLiquidGlass, type LoginFormValues } from "@/components/custom/blocks/LoginFormLiquidGlassBlock";
 
 export default function LiquidGlassLoginPage() {
-  // "liquid-glass" uses SVG displacement turbulence, specular edge highlights, and high-contrast frosted styling.
+  // SVG displacement turbulence, specular edge highlights and high-contrast frosted styling.
   const handleSubmit = async (values: LoginFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -164,8 +139,7 @@ export default function LiquidGlassLoginPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <LoginForm
-          variant="liquid-glass"
+        <LoginFormLiquidGlass
           title="Welcome back"
           subtitle="Enter your details to access your account."
           bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
@@ -181,10 +155,10 @@ export default function LiquidGlassLoginPage() {
 
 export const usageRegisterRibbonDrift = `"use client";
 
-import RegisterForm, { type RegisterFormValues } from "@/components/custom/blocks/RegisterForm";
+import { RegisterFormRibbonDrift, type RegisterFormValues } from "@/components/custom/blocks/RegisterFormRibbonDriftBlock";
 
 export default function RibbonDriftRegisterPage() {
-  // "ribbon-drift" features dual floating infinite marquee ribbons, an animated drift backdrop, and candidate showcase promo card.
+  // Dual drifting marquee ribbons, an ambient backdrop and a promo card beside the form.
   const handleSubmit = async (values: RegisterFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -197,8 +171,7 @@ export default function RibbonDriftRegisterPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <RegisterForm
-          variant="ribbon-drift"
+        <RegisterFormRibbonDrift
           heading="Create your account"
           lead="Set up a role, add your screening questions, and let AI interview every qualified applicant."
           image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png"
@@ -215,10 +188,10 @@ export default function RibbonDriftRegisterPage() {
 
 export const usageRegisterMinimal = `"use client";
 
-import RegisterForm, { type RegisterFormValues } from "@/components/custom/blocks/RegisterForm";
+import { RegisterFormMinimal, type RegisterFormValues } from "@/components/custom/blocks/RegisterFormMinimalBlock";
 
 export default function MinimalRegisterPage() {
-  // "minimal" strips the card, leaving just the fields on your own background.
+  // No card: just the fields on your own background.
   const handleSubmit = async (values: RegisterFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -231,8 +204,7 @@ export default function MinimalRegisterPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl bg-muted/40 py-12">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <RegisterForm
-          variant="minimal"
+        <RegisterFormMinimal
           title="Create an account"
           subtitle="Start your 14-day free trial. No credit card required."
           loginHref="#"
@@ -248,54 +220,25 @@ export default function MinimalRegisterPage() {
 
 export const usageRegisterStepped = `"use client";
 
-import { useRouter } from "next/navigation";
-import RegisterForm from "@/components/custom/blocks/RegisterForm";
-// Your Better Auth client with the emailOTP plugin enabled. Any provider works.
-import { authClient } from "@/lib/auth-client";
+import { RegisterFormStepped } from "@/components/custom/blocks/RegisterFormSteppedBlock";
 
 export default function RegisterPage() {
-  const router = useRouter();
-
-  return (
-    <RegisterForm
-      variant="stepped"
-      color="indigo"
-      brandName="Northwind"
-      loginHref="/login"
-      termsHref="/terms"
-      privacyHref="/privacy"
-      // Step 2 submits: create the account, then email the code.
-      onSubmit={async ({ firstName, lastName, email, password }) => {
-        const { error } = await authClient.signUp.email({
-          email,
-          password,
-          name: \`\${firstName} \${lastName}\`.trim(),
-        });
-        if (error) throw new Error(error.message);
-        await authClient.emailOtp.sendVerificationOtp({ email, type: "email-verification" });
-      }}
-      onVerifyCode={async (email, otp) => {
-        const { error } = await authClient.emailOtp.verifyEmail({ email, otp });
-        if (error) throw new Error(error.message);
-      }}
-      onResendCode={(email) =>
-        authClient.emailOtp.sendVerificationOtp({ email, type: "email-verification" })
-      }
-      onSocialSignUp={(provider) =>
-        authClient.signIn.social({ provider, callbackURL: "/onboarding" })
-      }
-      onSuccess={() => router.push("/onboarding")}
-    />
-  );
+  // Without handlers the card simulates each step; try the code 123456.
+  // For real sign-up, wire these props to your auth provider (each can be async, and
+  // throwing an Error shows its message under the field):
+  //   onSubmit={({ firstName, lastName, email, password }) => ...}  step 2: create the account, send the code
+  //   onVerifyCode={(email, code) => ...}                            check the emailed code
+  //   onResendCode={(email) => ...}                                  send the code again
+  //   onSuccess={() => router.push("/onboarding")}
+  return <RegisterFormStepped color="indigo" brandName="Northwind" loginHref="#" />;
 }`;
 
 export const usageRegisterScenic = `"use client";
 
-import RegisterForm, { type RegisterFormValues } from "@/components/custom/blocks/RegisterForm";
+import { RegisterFormScenic, type RegisterFormValues } from "@/components/custom/blocks/RegisterFormScenicBlock";
 
 export default function ScenicRegisterPage() {
-  // "scenic" renders a floating onboarding card over a nature landscape backdrop.
-  // Seamlessly adapts between light mode (frosted card) and dark mode (dark charcoal card).
+  // A floating onboarding card over a scenic backdrop: a frosted card in light mode, dark charcoal in dark mode.
   const handleSubmit = async (values: RegisterFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -308,8 +251,7 @@ export default function ScenicRegisterPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <RegisterForm
-          variant="scenic"
+        <RegisterFormScenic
           brandName="Docs UI"
           title="Take control of your financial wellbeing"
           subtitle="Understand your money, build healthier habits, and make confident financial decisions"
@@ -329,10 +271,10 @@ export default function ScenicRegisterPage() {
 
 export const usageRegisterGlass = `"use client";
 
-import RegisterForm, { type RegisterFormValues } from "@/components/custom/blocks/RegisterForm";
+import { RegisterFormGlass, type RegisterFormValues } from "@/components/custom/blocks/RegisterFormGlassBlock";
 
 export default function GlassRegisterPage() {
-  // "glass" provides a self-contained full-bleed background with a floating frosted card.
+  // A full-bleed photo with a floating frosted card.
   const handleSubmit = async (values: RegisterFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -345,8 +287,7 @@ export default function GlassRegisterPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <RegisterForm
-          variant="glass"
+        <RegisterFormGlass
           title="Create an account"
           subtitle="Start your 14-day free trial. No credit card required."
           bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
@@ -363,10 +304,10 @@ export default function GlassRegisterPage() {
 
 export const usageRegisterLiquidGlass = `"use client";
 
-import RegisterForm, { type RegisterFormValues } from "@/components/custom/blocks/RegisterForm";
+import { RegisterFormLiquidGlass, type RegisterFormValues } from "@/components/custom/blocks/RegisterFormLiquidGlassBlock";
 
 export default function LiquidGlassRegisterPage() {
-  // "liquid-glass" uses SVG displacement turbulence, specular edge highlights, and high-contrast frosted styling.
+  // SVG displacement turbulence, specular edge highlights and high-contrast frosted styling.
   const handleSubmit = async (values: RegisterFormValues) => {
     await new Promise((resolve) => setTimeout(resolve, 600));
     console.log(values);
@@ -379,8 +320,7 @@ export default function LiquidGlassRegisterPage() {
   return (
     <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
       <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
-        <RegisterForm
-          variant="liquid-glass"
+        <RegisterFormLiquidGlass
           title="Create an account"
           subtitle="Start your 14-day free trial. No credit card required."
           bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
@@ -395,297 +335,263 @@ export default function LiquidGlassRegisterPage() {
   );
 }`;
 
-<ExampleShowcase
-  name="login-form"
+<ExampleShowcase headingLevel={2}
+  name="login-form-ribbon-drift"
   colorControl
   columns={1}
-  installation={<Installation name="login-form" usage="below" />}
+  installation={<Installation name="login-form-ribbon-drift" usage="below" />}
   examples={[
     {
       title: "Login — ribbon-drift",
       id: "login-ribbon-drift",
       subheading: "A split sign-in with drifting marquee ribbons and a promo card beside the form.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"ribbon-drift"',
-          effect: "and pass an image for the panel. It is hidden below the lg breakpoint.",
-        },
+        { prop: "image", effect: "fills the side panel, which is hidden below the lg breakpoint." },
+        { prop: "onGoogle", effect: "shows the Google button when you pass a handler." },
       ],
       props: {
-        variant: "ribbon-drift",
         heading: "Welcome back",
         lead: "Sign in to review your candidates, screening answers and interview recordings in one place.",
-        image:
-          "https://res.cloudinary.com/dygyhxplr/image/upload/v1791725870/upload/update27-2-1791725870473.webp",
-        signupHref: "#",
-        forgotPasswordHref: "#",
+        image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1791725870/upload/update27-2-1791725870473.webp",
       },
       usage: usageLoginRibbonDrift,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="login-form-minimal"
+  colorControl
+  columns={1}
+  installation={<Installation name="login-form-minimal" usage="below" />}
+  examples={[
     {
       title: "Login — minimal",
       id: "login-minimal",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimal"',
-          effect:
-            "to strip the card away and leave the fields on your own background.",
-        },
-      ],
+      subheading: "No card: the fields sit on your own background.",
       props: {
-        variant: "minimal",
         title: "Welcome back",
         subtitle: "Enter your details to access your account.",
       },
       usage: usageLoginMinimal,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="login-form-passwordless"
+  colorControl
+  columns={1}
+  installation={<Installation name="login-form-passwordless" usage="below" />}
+  examples={[
     {
       title: "Login — passwordless",
       id: "login-passwordless",
-      subheading:
-        "Passkey, Google, GitHub or an emailed code in one card. Type any email, then the code 123456.",
+      subheading: "Passkey, Google, GitHub or an emailed code in one card. Type any email, then the code 123456.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"passwordless"',
-          effect:
-            "for the email, code and password steps. Wire onRequestCode and onVerifyCode to your provider; without them the card simulates the round trip.",
-        },
-        {
-          prop: "passkey",
-          effect: "false hides the passkey button until your provider supports it.",
-        },
+        { prop: "onRequestCode", effect: "Wire onRequestCode and onVerifyCode to your provider; without them the card simulates the round trip." },
+        { prop: "passkey", effect: "false hides the passkey button until your provider supports it." },
       ],
       props: {
-        variant: "passwordless",
         color: "indigo",
         brandName: "Northwind",
       },
       usage: usageLoginPasswordless,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="login-form-glass"
+  colorControl
+  columns={1}
+  installation={<Installation name="login-form-glass" usage="below" />}
+  examples={[
     {
       title: "Login — glass",
       id: "login-glass",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"glass"',
-          effect:
-            "to go translucent — intended to sit over a photo or gradient.",
-        },
-        {
-          prop: "bgImage",
-          effect: "Cloudinary or CDN image URL for the full-bleed frosted backdrop.",
-        },
+        { prop: "bgImage", effect: "Cloudinary or CDN image URL for the full-bleed frosted backdrop." },
       ],
       props: {
-        variant: "glass",
         title: "Welcome back",
         subtitle: "Enter your details to access your account.",
-        bgImage:
-          "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+        bgImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
       },
       usage: usageLoginGlass,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="login-form-liquid-glass"
+  colorControl
+  columns={1}
+  installation={<Installation name="login-form-liquid-glass" usage="below" />}
+  examples={[
     {
       title: "Login — liquid-glass",
       id: "login-liquid-glass",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"liquid-glass"',
-          effect:
-            "to wrap the form in a multi-layered liquid glass effect with dynamic SVG displacement waves, specular edge highlights, and high-contrast styling.",
-        },
-        {
-          prop: "bgImage",
-          effect: "Cloudinary or CDN image URL for the animated displacement backdrop.",
-        },
+        { prop: "bgImage", effect: "Cloudinary or CDN image URL for the animated displacement backdrop." },
       ],
       props: {
-        variant: "liquid-glass",
         title: "Welcome back",
         subtitle: "Enter your details to access your account.",
-        bgImage:
-          "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+        bgImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
       },
       usage: usageLoginLiquidGlass,
     },
   ]}
 />
 
-<ExampleShowcase
-  name="register-form"
+<ExampleShowcase headingLevel={2}
+  name="register-form-ribbon-drift"
   colorControl
   columns={1}
-  installation={<Installation name="register-form" usage="below" />}
+  installation={<Installation name="register-form-ribbon-drift" usage="below" />}
   examples={[
     {
       title: "Register — ribbon-drift",
       id: "register-ribbon-drift",
       subheading: "A split sign-up with drifting marquee ribbons and a promo card beside the form.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"ribbon-drift"',
-          effect: "and pass an image for the panel. It is hidden below the lg breakpoint.",
-        },
+        { prop: "image", effect: "fills the side panel, which is hidden below the lg breakpoint." },
+        { prop: "onGoogle", effect: "shows the Google button when you pass a handler." },
       ],
       props: {
-        variant: "ribbon-drift",
         heading: "Create your account",
         lead: "Set up a role, add your screening questions, and let AI interview every qualified applicant.",
-        image:
-          "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png",
+        image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png",
         loginHref: "#",
         termsHref: "#",
         privacyHref: "#",
       },
       usage: usageRegisterRibbonDrift,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="register-form-minimal"
+  colorControl
+  columns={1}
+  installation={<Installation name="register-form-minimal" usage="below" />}
+  examples={[
     {
       title: "Register — minimal",
       id: "register-minimal",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimal"',
-          effect:
-            "to strip the card away and leave the fields on your own background.",
-        },
-      ],
+      subheading: "No card: the fields sit on your own background.",
       props: {
-        variant: "minimal",
         title: "Create an account",
         subtitle: "Start your 14-day free trial. No credit card required.",
       },
       usage: usageRegisterMinimal,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="register-form-stepped"
+  colorControl
+  columns={1}
+  installation={<Installation name="register-form-stepped" usage="below" />}
+  examples={[
     {
       title: "Register — stepped",
       id: "register-stepped",
-      subheading:
-        "Account, a use-case question, then email verification. Try the code 123456.",
+      subheading: "Account, a use-case question, then email verification. Try the code 123456.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"stepped"',
-          effect:
-            "for the three-step flow. onSubmit runs when step 2 is confirmed, onVerifyCode when the code is complete.",
-        },
-        {
-          prop: "useCases",
-          effect: "replaces the answers on step 2; the chosen id arrives as values.useCase.",
-        },
+        { prop: "onSubmit", effect: "runs when step 2 is confirmed, and onVerifyCode when the code is complete." },
+        { prop: "useCases", effect: "replaces the answers on step 2; the chosen id arrives as values.useCase." },
       ],
       props: {
-        variant: "stepped",
         color: "indigo",
         brandName: "Northwind",
         loginHref: "#",
       },
       usage: usageRegisterStepped,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="register-form-scenic"
+  colorControl
+  columns={1}
+  installation={<Installation name="register-form-scenic" usage="below" />}
+  examples={[
     {
       title: "Register — scenic",
       id: "register-scenic",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"scenic"',
-          effect:
-            "to place a floating onboarding card with an interactive welcome and registration flow over a full-bleed scenic nature backdrop. Adapts smoothly between light mode (frosted card) and dark mode (dark charcoal card).",
-        },
-        {
-          prop: "bgImage",
-          effect:
-            "optional Cloudinary or CDN image URL for the scenic landscape backdrop.",
-        },
+        { prop: "bgImage", effect: "optional Cloudinary or CDN image URL for the scenic backdrop." },
       ],
       props: {
-        variant: "scenic",
         brandName: "Docs UI",
         title: "Take control of your financial wellbeing",
-        subtitle:
-          "Understand your money, build healthier habits, and make confident financial decisions",
-        bgImage:
-          "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+        subtitle: "Understand your money, build healthier habits, and make confident financial decisions",
+        bgImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
         getStartedLabel: "Get Started",
         alreadyAccountLabel: "I already have an account",
       },
       usage: usageRegisterScenic,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="register-form-glass"
+  colorControl
+  columns={1}
+  installation={<Installation name="register-form-glass" usage="below" />}
+  examples={[
     {
       title: "Register — glass",
       id: "register-glass",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"glass"',
-          effect:
-            "to go translucent — intended to sit over a photo or gradient.",
-        },
-        {
-          prop: "bgImage",
-          effect: "Cloudinary or CDN image URL for the full-bleed frosted backdrop.",
-        },
+        { prop: "bgImage", effect: "Cloudinary or CDN image URL for the full-bleed frosted backdrop." },
       ],
       props: {
-        variant: "glass",
         title: "Create an account",
         subtitle: "Start your 14-day free trial. No credit card required.",
-        bgImage:
-          "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+        bgImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
       },
       usage: usageRegisterGlass,
     },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="register-form-liquid-glass"
+  colorControl
+  columns={1}
+  installation={<Installation name="register-form-liquid-glass" usage="below" />}
+  examples={[
     {
       title: "Register — liquid-glass",
       id: "register-liquid-glass",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"liquid-glass"',
-          effect:
-            "to wrap the registration form in a multi-layered liquid glass effect with dynamic SVG displacement waves, specular edge highlights, and high-contrast styling.",
-        },
-        {
-          prop: "bgImage",
-          effect: "Cloudinary or CDN image URL for the animated displacement backdrop.",
-        },
+        { prop: "bgImage", effect: "Cloudinary or CDN image URL for the animated displacement backdrop." },
       ],
       props: {
-        variant: "liquid-glass",
         title: "Create an account",
         subtitle: "Start your 14-day free trial. No credit card required.",
-        bgImage:
-          "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+        bgImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
       },
       usage: usageRegisterLiquidGlass,
     },
   ]}
 />
 
+
 ## About Shadcn Login & Signup Form
 
-**What it is.** Two authentication blocks for React: `LoginForm` for returning users and `RegisterForm` for new ones. Each is one component with a `variant` prop. `passwordless` and `stepped` are short multi-step flows (passkey, emailed code, password fallback; account, question, verification), while `minimal`, `glass`, `liquid-glass`, `scenic` and `ribbon-drift` are single-screen designs.
+**What it is.** Eleven authentication blocks for React: five sign-in forms for returning users and six sign-up forms for new ones. Each is its own install, so you only take the design you want. `LoginFormPasswordless` and `RegisterFormStepped` are short multi-step flows (passkey, emailed code, password fallback; account, question, verification), while the minimal, glass, liquid-glass, scenic and ribbon-drift designs are single-screen.
 
-**How it is built.** Fields and buttons are the library's <DocLink to="input">Input</DocLink> and <DocLink to="button">Button</DocLink>, so the two forms match. The flows animate with CSS keyframes shipped inside the component (blur-in steps, a shaking code field, an animated card height), with no GSAP or Motion dependency, and skip all of it under `prefers-reduced-motion`. Colours come from your shadcn tokens, or from the `color` prop. Validation is client-side presentation only: your server must enforce it again.
+**How it is built.** Fields and buttons are the library's <DocLink to="input">Input</DocLink> and <DocLink to="button">Button</DocLink>, so the forms match. The flows animate with CSS keyframes shipped inside the component (blur-in steps, a shaking code field, an animated card height), with no GSAP or Motion dependency, and skip all of it under `prefers-reduced-motion`. Colours come from your shadcn tokens, or from the `color` prop. Validation is client-side presentation only: your server must enforce it again.
 
-**When to use it.** Use `passwordless` for a modern SaaS sign-in where you already send email codes or support passkeys, and `stepped` for a sign-up that must stay short on a phone. Choose `ribbon-drift` when the page doubles as a product showcase, and `glass`, `liquid-glass` or `scenic` when you have a strong photo. Login and register are separate items on purpose: install only the one a route needs.
+**When to use it.** Use the passwordless login for a modern SaaS sign-in where you already send email codes or support passkeys, and the stepped register for a sign-up that must stay short on a phone. Choose ribbon-drift when the page doubles as a product showcase, and glass, liquid-glass or scenic when you have a strong photo. Login and register are separate on purpose: install only the one a route needs.
 
 ## For AI agents
 
@@ -694,8 +600,8 @@ export default function LiquidGlassRegisterPage() {
 **When to use**
 
 - A sign-in page, a sign-up page, or both, in a React or Next.js app
-- Passkey, emailed one-time code or social sign-in: `variant="passwordless"`
-- A short multi-step account creation with email verification: `variant="stepped"`
+- Passkey, emailed one-time code or social sign-in: `login-form-passwordless`
+- A short multi-step account creation with email verification: `register-form-stepped`
 
 **When not to**
 
@@ -704,555 +610,64 @@ export default function LiquidGlassRegisterPage() {
 
 **Agent notes**
 
-- Install `login-form` or `register-form` (not both unless asked); import the default export from `@/components/custom/blocks/LoginForm` or `RegisterForm`. Ask the user which look they want, then set `variant`.
-- `passwordless`: wire `onRequestCode(email)`, `onVerifyCode(email, code)`, `onPasskey()` and `onSubmit({ email, password, remember })` to the auth provider, and redirect in `onSuccess`. Throw an `Error` to show its message under the field. Without handlers the card simulates the round trip with the demo code `123456`.
-- `stepped`: `onSubmit` runs when step 2 is confirmed (create the account and send the code), `onVerifyCode` when the code is complete. `useCases` replaces the answers on step 2 and arrives as `values.useCase`.
-- `glass`, `liquid-glass` and `scenic` need a backdrop `bgImage`; `ribbon-drift` takes an `image` and hides its side panel below the lg breakpoint.
+- Install one item per design: `login-form-ribbon-drift`, `login-form-minimal`, `login-form-passwordless`, `login-form-glass`, `login-form-liquid-glass`, or `register-form-ribbon-drift`, `register-form-minimal`, `register-form-stepped`, `register-form-scenic`, `register-form-glass`, `register-form-liquid-glass`. Ask the user which look they want; there is no `variant` prop. Install login or register, not both, unless asked.
+- Passwordless login: wire `onRequestCode(email)`, `onVerifyCode(email, code)`, `onPasskey()` and `onSubmit({ email, password, remember })` to the auth provider, and redirect in `onSuccess`. Throw an `Error` to show its message under the field. Without handlers the card simulates the round trip with the demo code `123456`.
+- Stepped register: `onSubmit` runs when step 2 is confirmed (create the account and send the code), `onVerifyCode` when the code is complete. `useCases` replaces the answers on step 2 and arrives as `values.useCase`.
+- Glass, liquid-glass and scenic need a backdrop `bgImage`; ribbon-drift takes an `image` and hides its side panel below the lg breakpoint, and shows its Google button only when `onGoogle` is set.
 
 </AgentBrief>
 
 ## Props Reference
 
-### LoginForm
+### Login forms
 
-<div className="overflow-x-auto mb-8">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"default" | "split" | "liquid-glass" | "glass" | "minimal" | "ribbon-drift" | "passwordless"</code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>
-          Applies overarching structural layouts. <code>"split"</code> wraps the
-          form in a full-width marketing panel, <code>"liquid-glass"</code> adds an interactive liquid SVG glass stack, <code>"glass"</code> adds
-          translucent styling, <code>"ribbon-drift"</code> features dual infinite marquee ribbons with animated ambient gradient drift backdrop, and <code>"passwordless"</code> is the passkey, email-code and password flow.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>"primary" | "lavender" | "indigo" | "rose" | "emerald" | "zinc" | string</code>
-        </td>
-        <td>
-          <code>"primary"</code>
-        </td>
-        <td>
-          Applies global color themes to the primary button, focus rings and the
-          remember-me checkbox. Accepts valid hex codes (e.g.{" "}
-          <code>"#8b5cf6"</code>).
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>brandName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"Acme Inc."</code>
-        </td>
-        <td>
-          Brand name text displayed in the header of the <code>split</code> variant marketing panel.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>title</code> / <code>subtitle</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          See defaults
-        </td>
-        <td>
-          Customizable headline and description displayed across all variants and the <code>split</code> marketing panel.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>bgImage</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          Cloudinary image
-        </td>
-        <td>
-          Custom background image URL for <code>glass</code> and <code>liquid-glass</code> variants.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>image</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          Cloudinary illustration
-        </td>
-        <td>
-          Hero illustration or 3D asset centered in the <code>ribbon-drift</code> panel.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>ribbonsTop</code> / <code>ribbonsBottom</code>
-        </td>
-        <td>
-          <code>string[]</code>
-        </td>
-        <td>
-          See defaults
-        </td>
-        <td>
-          Items rendered inside the top (-7deg) and bottom (+5deg) infinite floating marquee ribbons in <code>ribbon-drift</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>promo</code>
-        </td>
-        <td>
-          <code>object</code>
-        </td>
-        <td>
-          See defaults
-        </td>
-        <td>
-          Interactive frosted promo card at the bottom of <code>ribbon-drift</code> featuring <code>title</code>, <code>body</code>, <code>href</code>, and <code>avatars</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>signupHref</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"#"</code>
-        </td>
-        <td>
-          Where the "Sign up" link at the foot of the form sends someone without
-          an account — normally your <code>RegisterForm</code> page.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>forgotPasswordHref</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"#"</code>
-        </td>
-        <td>Target of the "Forgot password?" link.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>onSubmit</code>
-        </td>
-        <td>
-          <code>
-            (values: LoginFormValues) =&gt; void | Promise&lt;void&gt;
-          </code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Called with <code>{"{ email, password, remember }"}</code> once
-          validation passes. Omit it and the form simulates a 1.5s round trip so
-          the block is demonstrable before any auth provider exists.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onSocialSignIn</code>
-        </td>
-        <td>
-          <code>(provider: "github" | "google") =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Fires when a social button is clicked. The buttons are inert without
-          it.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onRequestCode</code>
-        </td>
-        <td>
-          <code>(email) =&gt; void | Promise&lt;void&gt;</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>passwordless</code>: send the one-time code. Throw to show the message under the email field. Without it the card simulates sending.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onVerifyCode</code>
-        </td>
-        <td>
-          <code>(email, code) =&gt; void | Promise&lt;void&gt;</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>passwordless</code>: check the code. Throw when it is wrong; the cells shake and clear. Without it the demo code is <code>123456</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onPasskey / passkey</code>
-        </td>
-        <td>
-          <code>() =&gt; void | Promise&lt;void&gt; / boolean</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>passwordless</code>: the passkey button handler, and <code>passkey={false}</code> to hide the button.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onSuccess</code>
-        </td>
-        <td>
-          <code>() =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>passwordless</code>: runs once after a passkey, code or password signs the user in. Redirect here.
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+Rows name the designs they apply to; a row with no design applies to all five.
 
-### RegisterForm
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `color` | `"primary" \| "lavender" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Colour theme for the primary button, focus rings and checkbox. Accepts a hex code such as `"#8b5cf6"`. |
+| `title` / `subtitle` | `string` | "Welcome back" / "Enter your details to access your account." | Headline and description. Minimal, glass and liquid-glass. |
+| `signupHref` / `forgotPasswordHref` | `string` | `"#"` | Where "Sign up" and "Forgot password?" point. |
+| `onSubmit` | `(values: { email, password, remember }) => void \| Promise<void>` | `undefined` | Called with the validated credentials. Without it the form simulates a round trip. |
+| `onSocialSignIn` | `(provider: "github" \| "google") => void` | `undefined` | Called when a social button is pressed. |
+| `bgImage` | `string` | A sample photo | Backdrop photo. Glass and liquid-glass. |
+| `rounded` | `string \| number` | Theme radius | Card corner radius. Liquid-glass and ribbon-drift. |
+| `heading` / `lead` | `string` | Sample copy | Headline and description. Ribbon-drift. |
+| `image` | `string` | A sample image | Hero image in the side panel, hidden below the lg breakpoint. Ribbon-drift. |
+| `ribbonsTop` / `ribbonsBottom` | `string[]` | Sample ribbons | Items in the top and bottom marquee ribbons. Ribbon-drift. |
+| `promo` | `{ title, body, href, avatars }` | Sample card | The promo card at the bottom of the panel. Ribbon-drift. |
+| `forgotHref` / `registerHref` | `string` | `"#"` | Where the forgot-password and register links point. Ribbon-drift. |
+| `onGoogle` | `() => void` | `undefined` | Shows the Google button and handles its click. Ribbon-drift. |
+| `brandName` / `title` / `subtitle` | `string` | "Acme" | Brand name and copy. Passwordless. |
+| `onRequestCode` | `(email) => void \| Promise<void>` | `undefined` | Passwordless: send the one-time code. Throw to show the message under the email field. Without it the card simulates sending. |
+| `onVerifyCode` | `(email, code) => void \| Promise<void>` | `undefined` | Passwordless: check the code. Throw when it is wrong; the cells shake and clear. Without it the demo code is `123456`. |
+| `onPasskey` / `passkey` | `() => void \| Promise<void>` / `boolean` | `undefined` / `true` | Passwordless: the passkey button handler, and `passkey={false}` to hide the button. |
+| `onSuccess` | `() => void` | `undefined` | Passwordless: runs once after a passkey, code or password signs the user in. Redirect here. |
 
-<div className="overflow-x-auto mb-8">
-  <table>
-    <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"scenic" | "default" | "split" | "liquid-glass" | "glass" | "minimal" | "ribbon-drift" | "stepped"</code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>
-          Distinct presentation presets. <code>"scenic"</code> renders a floating onboarding card over a landscape backdrop, <code>"liquid-glass"</code> wraps in an animated liquid SVG frosted glass stack, <code>"glass"</code> renders translucent panels, and <code>"ribbon-drift"</code> features dual infinite marquee ribbons with animated drift backdrop.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>"primary" | "lavender" | "indigo" | "rose" | "emerald" | "zinc" | string</code>
-        </td>
-        <td>
-          <code>"primary"</code>
-        </td>
-        <td>
-          Applies global color themes to the primary button, focus rings, the
-          terms checkbox and the policy links. Accepts valid hex codes (e.g.{" "}
-          <code>"#8b5cf6"</code>).
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>brandName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"Docs UI"</code>
-        </td>
-        <td>
-          Brand name text displayed in the header of the <code>scenic</code> variant card.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>title</code> / <code>subtitle</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          See defaults
-        </td>
-        <td>
-          Customizable headline and description displayed on the <code>scenic</code> onboarding card.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>getStartedLabel</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"Get Started"</code>
-        </td>
-        <td>
-          Label on the primary CTA button in the <code>scenic</code> welcome card.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>alreadyAccountLabel</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"I already have an account"</code>
-        </td>
-        <td>
-          Label on the secondary action button linking to <code>loginHref</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>bgImage</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          Cloudinary landscape
-        </td>
-        <td>
-          Custom background image URL for the <code>scenic</code> variant.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>image</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          Cloudinary illustration
-        </td>
-        <td>
-          Hero illustration or 3D asset centered in the <code>ribbon-drift</code> panel.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>ribbonsTop</code> / <code>ribbonsBottom</code>
-        </td>
-        <td>
-          <code>string[]</code>
-        </td>
-        <td>
-          See defaults
-        </td>
-        <td>
-          Items rendered inside the top (-7deg) and bottom (+5deg) infinite floating marquee ribbons in <code>ribbon-drift</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>promo</code>
-        </td>
-        <td>
-          <code>object</code>
-        </td>
-        <td>
-          See defaults
-        </td>
-        <td>
-          Interactive frosted promo card at the bottom of <code>ribbon-drift</code> featuring <code>title</code>, <code>body</code>, <code>href</code>, and <code>avatars</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>initialStep</code>
-        </td>
-        <td>
-          <code>"welcome" | "options" | "email" | "otp" | "onboarding-intro" | "goals" | "finances" | "confidence" | "emergency-fund" | "first-goal" | "summary"</code>
-        </td>
-        <td>
-          <code>"welcome"</code>
-        </td>
-        <td>
-          Starting view for the <code>scenic</code> variant: <code>"welcome"</code> (intro CTA), <code>"options"</code> (auth methods), <code>"email"</code> (registration form), <code>"otp"</code> (6-digit verification), <code>"onboarding-intro"</code> (picture overview), <code>"goals"</code> (area focus), <code>"finances"</code> (income &amp; expenses), <code>"confidence"</code> (rating scales), <code>"emergency-fund"</code> (preparation status), <code>"first-goal"</code> (target planner), or <code>"summary"</code> (financial overview).
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>loginHref</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"#"</code>
-        </td>
-        <td>
-          Where the "Sign in" link at the foot of the form sends someone who
-          already has an account.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>termsHref</code> / <code>privacyHref</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"#"</code>
-        </td>
-        <td>
-          Targets of the two links inside the terms checkbox label. They are
-          real anchors, and clicking one does not toggle the checkbox.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>minPasswordLength</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>8</code>
-        </td>
-        <td>
-          Client-side minimum only. It stops an obviously-too-short password
-          before a round trip; your server still enforces the real policy.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onSubmit</code>
-        </td>
-        <td>
-          <code>
-            (values: RegisterFormValues) =&gt; void | Promise&lt;void&gt;
-          </code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Called with all six fields once validation passes. Omit it and the
-          form simulates a 1.5s round trip.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onSocialSignUp</code>
-        </td>
-        <td>
-          <code>(provider: "github" | "google") =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Fires when a social button is clicked. The buttons are inert without
-          it.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onVerifyCode / onResendCode</code>
-        </td>
-        <td>
-          <code>(email, code) =&gt; void | Promise&lt;void&gt; / (email) =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>stepped</code>: check the emailed code and send it again. Throw to show a message.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>onSuccess</code>
-        </td>
-        <td>
-          <code>(values) =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>stepped</code>: runs once the email is verified. Redirect here.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>useCases / aboutQuestion</code>
-        </td>
-        <td>
-          <code>{"{ id, label, description }[] / string"}</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          <code>stepped</code>: the answers and question on step 2. The chosen <code>id</code> arrives as <code>values.useCase</code>.
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+### Register forms
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `color` | `"primary" \| "lavender" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Colour theme for the primary button, focus rings and checkbox. Accepts a hex code such as `"#8b5cf6"`. |
+| `title` / `subtitle` | `string` | "Create an account" / "Start your 14-day free trial. No credit card required." | Headline and description. Minimal, glass and liquid-glass; scenic uses them on its welcome step. |
+| `loginHref` / `termsHref` / `privacyHref` | `string` | `"#"` | Where "Sign in" and the policy links point. |
+| `minPasswordLength` | `number` | `8` | Client-side minimum only. Your server still enforces the real policy. |
+| `onSubmit` | `(values: { firstName, lastName, email, password, confirmPassword, agreeToTerms }) => void \| Promise<void>` | `undefined` | Called with the validated fields. Without it the form simulates a round trip. |
+| `onSocialSignUp` | `(provider: "github" \| "google" \| "apple") => void` | `undefined` | Called when a social button is pressed. |
+| `bgImage` | `string` | A sample photo | Backdrop photo. Glass, liquid-glass and scenic. |
+| `rounded` | `string \| number` | Theme radius | Card corner radius. Liquid-glass and ribbon-drift. |
+| `heading` / `lead` | `string` | Sample copy | Headline and description. Ribbon-drift. |
+| `image` | `string` | A sample image | Hero image in the side panel, hidden below the lg breakpoint. Ribbon-drift. |
+| `ribbonsTop` / `ribbonsBottom` | `string[]` | Sample ribbons | Items in the top and bottom marquee ribbons. Ribbon-drift. |
+| `promo` | `{ title, body, href, avatars }` | Sample card | The promo card at the bottom of the panel. Ribbon-drift. |
+| `onGoogle` | `() => void` | `undefined` | Shows the Google button and handles its click. Ribbon-drift. |
+| `brandName` / `brandIcon` | `string` / `ReactNode` | "Docs UI" | Brand shown in the scenic card header. Stepped takes `brandName` too (default "Acme"). |
+| `getStartedLabel` / `alreadyAccountLabel` | `string` | "Get Started" / "I already have an account" | Scenic: labels of the welcome-step buttons. |
+| `initialStep` | `"welcome" \| "options" \| "email" \| "otp" \| "onboarding-intro" \| "goals" \| "finances" \| "confidence" \| "emergency-fund" \| "first-goal" \| "summary"` | `"welcome"` | Scenic: the step the card starts on. |
+| `onVerifyCode` | `(email, code) => void \| Promise<void>` | `undefined` | Stepped: check the emailed code. Throw when it is wrong. Without it the demo code is `123456`. |
+| `onResendCode` | `(email) => void \| Promise<void>` | `undefined` | Stepped: send the code again. |
+| `onSuccess` | `(values) => void` | `undefined` | Stepped: runs once the email is verified, so you can redirect. |
+| `aboutQuestion` / `useCases` | `string` / `{ id, label, hint, icon }[]` | Built-in question | Stepped: the question and answers on step 2. The chosen `id` arrives as `values.useCase`. |
 
 ## Works with other components
 
@@ -1260,13 +675,13 @@ export default function LiquidGlassRegisterPage() {
 - Pair with <DocLink to="otp-input">OTP Input</DocLink> when verification happens on its own screen instead of inside the flow.
 - Use <DocLink to="form">Form</DocLink> for any form that is not authentication.
 
-## Which login and register variants should I install?
+## Which login and register design should I install?
 
-Pick by the job: `passwordless` (login) and `stepped` (register) for a modern product, `minimal` to sit inside your own page or dialog, `ribbon-drift` for a showcase layout, and `glass`, `liquid-glass` or `scenic` over a photo. Each look is a `variant` prop on the same `login-form` or `register-form` item.
+Pick by the job: `login-form-passwordless` and `register-form-stepped` for a modern product, the minimal ones to sit inside your own page or dialog, ribbon-drift for a showcase layout, and glass, liquid-glass or scenic over a photo. Each design is its own item, so you only install the one you use.
 
 ## How do I connect the passwordless login to my auth provider?
 
-Pass `onRequestCode`, `onVerifyCode`, `onPasskey` and `onSubmit`. Each can be async, and throwing an `Error` shows its message under the field. The first example's code connects them to Better Auth, and any provider with email codes works the same way.
+Pass `onRequestCode`, `onVerifyCode`, `onPasskey` and `onSubmit`. Each can be async, and throwing an `Error` shows its message under the field. Any provider with email codes works the same way.
 
 ## Does the code field support SMS and email autofill?
 
@@ -1274,11 +689,11 @@ Yes. It is one real input with `autoComplete="one-time-code"` and numeric input 
 
 ## Why does the register form ask a question on step 2?
 
-`stepped` splits the sign-up so each screen stays short on a phone. Step 2 asks how the person will use the product (`aboutQuestion`, `useCases`), and the chosen id is passed to `onSubmit` as `values.useCase`. Replace the answers with your own onboarding choices.
+The stepped register splits the sign-up so each screen stays short on a phone. Step 2 asks how the person will use the product (`aboutQuestion`, `useCases`), and the chosen id is passed to `onSubmit` as `values.useCase`. Replace the answers with your own onboarding choices.
 
 ## Can I use it without Next.js?
 
-Yes. Neither form imports from `next/*`; pass your own router calls in `onSuccess`, and your own links through `signupHref`, `loginHref` and the policy links.
+Yes. None of the forms import from `next/*`; pass your own router calls in `onSuccess`, and your own links through `signupHref`, `loginHref` and the policy links.
 
 <DocsJsonLd slug="auth-forms" />
 <FaqJsonLd slug="auth-forms" />

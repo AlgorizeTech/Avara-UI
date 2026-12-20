@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-nav-data",
+  "title": "Navbar Nav Data",
+  "author": "AlgorizeTech",
+  "description": "The sample menu behind the Pill, Mega and Simple navbars: a Product, Solutions and Resources menu with icons, plus five pill links. Installs with them; replace it with your own.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-animated-icons.json",
+    "https://avaraui.com/r/ui-navbar-kit.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/navbar-nav-data.tsx",
+      "content": "import {\n  BookOpenIcon,\n  ChartLineIcon,\n  HistoryIcon,\n  LayersIcon,\n  LibraryIcon,\n  LifeBuoyIcon,\n  RocketIcon,\n  ShieldCheckIcon,\n  SparklesIcon,\n  StoreIcon,\n  UsersIcon,\n  WorkflowIcon,\n  ZapIcon,\n} from \"@/components/custom/ui/animated-icons\";\nimport type { NavItem } from \"@/components/custom/ui/navbar-kit\";\n\n// Sample menu for the Pill, Mega and Simple navbars. Replace it with your own:\n// the bars read only the NavItem shape.\nexport const DEFAULT_NAV_ITEMS: NavItem[] = [\n  {\n    label: \"Product\",\n    items: [\n      { title: \"Analytics\", description: \"Dashboards your whole team trusts\", href: \"#analytics\", icon: <ChartLineIcon /> },\n      { title: \"Automations\", description: \"Replace repeat work with rules\", href: \"#automations\", icon: <ZapIcon /> },\n      { title: \"Integrations\", description: \"Connect the tools you already use\", href: \"#integrations\", icon: <WorkflowIcon /> },\n      { title: \"Security\", description: \"SSO, audit logs and data residency\", href: \"#security\", icon: <ShieldCheckIcon /> },\n      { title: \"Collaboration\", description: \"Comments, mentions and shared views\", href: \"#collaboration\", icon: <UsersIcon /> },\n      { title: \"Lumen AI\", description: \"Ask questions, get answers\", href: \"#ai\", icon: <SparklesIcon />, badge: \"New\" },\n    ],\n    featured: {\n      title: \"What is new in Lumen 4\",\n      description: \"Faster dashboards, scheduled reports and a rebuilt query editor.\",\n      cta: \"Read the release notes\",\n      href: \"#release\",\n    },\n  },\n  {\n    label: \"Solutions\",\n    items: [\n      { title: \"For startups\", description: \"Ship insights from day one\", href: \"#startups\", icon: <RocketIcon /> },\n      { title: \"For enterprise\", description: \"Governance at any scale\", href: \"#enterprise\", icon: <ShieldCheckIcon /> },\n      { title: \"For agencies\", description: \"Client reporting in minutes\", href: \"#agencies\", icon: <LayersIcon /> },\n      { title: \"For e-commerce\", description: \"Track revenue by channel\", href: \"#ecommerce\", icon: <StoreIcon /> },\n    ],\n  },\n  {\n    label: \"Resources\",\n    items: [\n      { title: \"Documentation\", description: \"Guides and API reference\", href: \"#docs\", icon: <BookOpenIcon /> },\n      { title: \"Learning hub\", description: \"Courses and templates\", href: \"#learn\", icon: <LibraryIcon /> },\n      { title: \"Changelog\", description: \"Every release, in order\", href: \"#changelog\", icon: <HistoryIcon /> },\n      { title: \"Help center\", description: \"Talk to a human\", href: \"#help\", icon: <LifeBuoyIcon /> },\n    ],\n  },\n  { label: \"Pricing\", href: \"#pricing\" },\n  { label: \"Customers\", href: \"#customers\" },\n];\n\nexport const DEFAULT_PILL_LINKS = [\n  { label: \"Features\", href: \"#features\" },\n  { label: \"Solutions\", href: \"#solutions\" },\n  { label: \"Pricing\", href: \"#pricing\" },\n  { label: \"Customers\", href: \"#customers\" },\n  { label: \"Docs\", href: \"#docs\" },\n];\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/navbar-nav-data.tsx"
+    }
+  ],
+  "docs": "Not used on its own. Named exports: DEFAULT_NAV_ITEMS (NavItem[], with dropdown rows, icons, badges and a featured card) and DEFAULT_PILL_LINKS ({ label, href }[]). Edit the data, or pass your own `items` or `links` to the navbars.",
+  "categories": [
+    "navigation",
+    "marketing"
+  ],
+  "type": "registry:component"
+}

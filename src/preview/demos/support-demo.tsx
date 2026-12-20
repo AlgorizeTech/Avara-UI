@@ -7,7 +7,7 @@ import SupportDashboard, {
   SupportVariant,
 } from "@/components/custom/blocks/Support-dashboard";
 
-const sampleData: SupportData = {
+export const sampleData: SupportData = {
   header: {
     title: "Sales Tickets",
     subtitle: "All Open",

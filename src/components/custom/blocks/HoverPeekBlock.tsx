@@ -65,6 +65,10 @@ const CARD_OFFSETS = [
   { x: 2, y: -1 },
 ];
 
+// A lit card: no border, the Raised shadow does the separating.
+const CARD_SURFACE =
+  "rounded-[1.25rem] overflow-hidden bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_24px_48px_-20px_rgb(0_0_0/0.35)]";
+
 export const DEFAULT_HOVER_PEEK_HIGHLIGHTS: HoverPeekHighlight[] = [
   {
     id: "organic-sanctuaries",
@@ -209,7 +213,10 @@ export function HoverPeek({
   };
 
   // Start infinite sequential card stacking
-  const handleMouseEnter = (id: string, e: React.MouseEvent) => {
+  const handleMouseEnter = (
+    id: string,
+    e: { clientX: number; clientY: number },
+  ) => {
     clearAllTimers();
     setFallingCards([]);
     setIsFalling(false);
@@ -374,22 +381,24 @@ export function HoverPeek({
     >
       {/* 
         Keyframe animation:
-        hoverPeekCardZoom: Starts small (scale 0.20), overshoots big (scale 1.18), settles back to normal (scale 1.0)
+        hoverPeekCardZoom: a card focuses in. It starts blurred, small and a little low, then settles
+        on its tilt with the house Soft settle curve. The filter is cleared when it ends.
       */}
       <style>{`
         @keyframes hoverPeekCardZoom {
           0% {
             opacity: 0;
-            transform: translate(var(--card-x, 0px), var(--card-y, 0px)) rotate(calc(var(--card-rot, 0deg) * 0.4)) scale(0.2);
-          }
-          60% {
-            opacity: 1;
-            transform: translate(var(--card-x, 0px), var(--card-y, 0px)) rotate(calc(var(--card-rot, 0deg) * 1.15)) scale(1.18);
+            filter: blur(14px);
+            transform: translate(var(--card-x, 0px), calc(var(--card-y, 0px) + 14px)) rotate(calc(var(--card-rot, 0deg) * 0.4)) scale(0.82);
           }
           100% {
             opacity: 1;
+            filter: blur(0px);
             transform: translate(var(--card-x, 0px), var(--card-y, 0px)) rotate(var(--card-rot, 0deg)) scale(1);
           }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-hover-peek-card] { animation: none !important; transition: none !important; }
         }
       `}</style>
 
@@ -421,10 +430,25 @@ export function HoverPeek({
             return (
               <span
                 key={idx}
-                className="relative inline-block mx-1 cursor-pointer"
+                className="group relative inline-block mx-1 cursor-pointer rounded-lg outline-none"
                 onMouseEnter={(e) => handleMouseEnter(hl.id, e)}
                 onMouseMove={(e) => updateCursorPosition(e.clientX, e.clientY)}
                 onMouseLeave={handleMouseLeave}
+                tabIndex={0}
+                role="button"
+                aria-expanded={isActive}
+                onFocus={(e) => {
+                  // Keyboard focus opens the deck under the phrase.
+                  const r = e.currentTarget.getBoundingClientRect();
+                  handleMouseEnter(hl.id, {
+                    clientX: r.left + r.width / 2,
+                    clientY: r.bottom,
+                  });
+                }}
+                onBlur={handleMouseLeave}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") e.currentTarget.blur();
+                }}
                 onClick={(e) => {
                   if (isActive) {
                     handleMouseLeave();
@@ -436,9 +460,9 @@ export function HoverPeek({
                 {/* Interactive Highlighted Word: Sleek slanted italic with crisp editorial underline */}
                 <span
                   className={cn(
-                    "font-serif italic font-normal cursor-pointer underline decoration-1 underline-offset-[6px] sm:underline-offset-[8px] transition-all duration-200",
+                    "rounded-lg px-1.5 -mx-1.5 font-serif italic font-normal cursor-pointer underline decoration-1 underline-offset-[6px] sm:underline-offset-[8px] transition-[color,background-color,text-decoration-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-visible:bg-foreground/[0.06]",
                     isActive
-                      ? "text-foreground decoration-foreground decoration-2"
+                      ? "bg-foreground/[0.06] text-foreground decoration-foreground decoration-2"
                       : "text-foreground/90 decoration-foreground/40 hover:decoration-foreground hover:text-foreground"
                   )}
                   style={{
@@ -464,9 +488,11 @@ export function HoverPeek({
           height: actualCardHeight,
           transform: "translate(-50%, -50%)",
           opacity: activeId ? 1 : 0,
+          filter: activeId ? "blur(0px)" : "blur(6px)",
           pointerEvents: "none",
           zIndex: 50,
-          transition: "opacity 160ms ease-out",
+          transition:
+            "opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 260ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
         aria-hidden="true"
       >
@@ -485,11 +511,10 @@ export function HoverPeek({
                   ["--card-y" as string]: `${card.y}px`,
                   ["--card-rot" as string]: `${card.rotate}deg`,
                   animation:
-                    "hoverPeekCardZoom 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards",
+                    "hoverPeekCardZoom 560ms cubic-bezier(0.22, 1, 0.36, 1) both",
                 }}
-                className={cn(
-                  "rounded-2xl overflow-hidden bg-card border border-white/80 dark:border-white/20 shadow-md shadow-black/5 dark:shadow-black/20"
-                )}
+                data-hover-peek-card=""
+                className={CARD_SURFACE}
               >
                 <img
                   src={card.imgUrl}
@@ -497,12 +522,9 @@ export function HoverPeek({
                   className="w-full h-full object-cover select-none pointer-events-none"
                   loading="eager"
                 />
-                {/* Subtle glossy border reflection */}
-                <div className="absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10 pointer-events-none rounded-2xl" />
-
                 {/* Minimal card sequence indicator pill on top card */}
                 {idx === deck.length - 1 && (
-                  <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-mono tracking-wider text-white/90 border border-white/20">
+                  <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-mono tracking-wider text-white/90">
                     {String(card.imageIndex + 1).padStart(2, "0")} /{" "}
                     {String(totalImages).padStart(2, "0")}
                   </div>
@@ -553,7 +575,7 @@ export function HoverPeek({
               ? dir * (idx * cardStep)
               : dir * (dispersedCount * cardStep) + card.x;
 
-            const currentY = isFalling ? 680 + idx * 24 : card.y;
+            const currentY = isFalling ? 260 + idx * 14 : card.y;
 
             // Immediately on cursor leave: aka-baka tilt!
             // When falling: dynamic fluttering head tilt!
@@ -561,6 +583,7 @@ export function HoverPeek({
 
             const currentScale = isFalling ? 0.88 : 1;
             const currentOpacity = isFalling ? 0 : 1;
+            const currentBlur = isFalling ? 12 : 0;
 
             return (
               <div
@@ -573,20 +596,19 @@ export function HoverPeek({
                   inset: 0,
                   transform: `translate(${currentX}px, ${currentY}px) rotate(${currentRot}deg) scale(${currentScale})`,
                   opacity: currentOpacity,
+                  filter: `blur(${currentBlur}px)`,
                   transition: isFalling
-                    ? "transform 750ms cubic-bezier(0.25, 1, 0.5, 1), opacity 650ms ease-in"
-                    : "transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out",
+                    ? "transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), filter 800ms cubic-bezier(0.22, 1, 0.36, 1)"
+                    : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease-out",
                 }}
-                className={cn(
-                  "rounded-2xl overflow-hidden bg-card border border-white/80 dark:border-white/20 shadow-md shadow-black/5 dark:shadow-black/20"
-                )}
+                data-hover-peek-card=""
+                className={CARD_SURFACE}
               >
                 <img
                   src={card.imgUrl}
                   alt={`Nature visual ${card.imageIndex + 1}`}
                   className="w-full h-full object-cover select-none pointer-events-none"
                 />
-                <div className="absolute inset-0 ring-1 ring-inset ring-black/10 dark:ring-white/10 pointer-events-none rounded-2xl" />
               </div>
             );
           })}

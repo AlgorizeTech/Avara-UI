@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-branch",
+  "title": "Sidebar Branch",
+  "author": "AlgorizeTech",
+  "description": "The expandable level shared by the sidebars: a collapsible that opens by itself when the active link is inside it, stays closed in an icon rail, and nests to any depth. Installed with the sidebars; you rarely use it directly.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/collapsible.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/SidebarBranch.tsx",
+      "content": "\"use client\";\n\nimport { useState, type ReactNode } from \"react\";\nimport { Collapsible, CollapsibleContent } from \"./CollapsibleBlock\";\n\n/** Any navigation node that can hold nested links, to any depth. */\nexport interface SidebarTreeNode {\n  id: string;\n  children?: SidebarTreeNode[];\n}\n\n/** True when `activeId` is somewhere below `node`, at any depth. */\nexport function hasActiveDescendant(node: SidebarTreeNode, activeId: string | undefined): boolean {\n  if (!activeId || !node.children) return false;\n  return node.children.some((child) => child.id === activeId || hasActiveDescendant(child, activeId));\n}\n\n/**\n * One expandable level of a sidebar tree. It starts open when the active link\n * is inside it, and stays closed while `folded` (an icon rail has no room for\n * nested links; the parent's trigger should widen the rail instead). The\n * trigger must be a `CollapsibleTrigger`; its click opens the branch.\n */\nexport function SidebarBranch({\n  node,\n  activeId,\n  folded = false,\n  trigger,\n  children,\n}: {\n  node: SidebarTreeNode;\n  activeId: string | undefined;\n  folded?: boolean;\n  trigger: ReactNode;\n  /** The nested list. Rendered inside the animated panel. */\n  children: ReactNode;\n}) {\n  const [open, setOpen] = useState(() => hasActiveDescendant(node, activeId));\n  return (\n    <Collapsible open={open && !folded} onOpenChange={setOpen}>\n      {trigger}\n      {folded ? null : <CollapsibleContent>{children}</CollapsibleContent>}\n    </Collapsible>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/SidebarBranch.tsx"
+    }
+  ],
+  "docs": "Named exports: SidebarBranch, hasActiveDescendant and the type SidebarTreeNode. Pass `node` (an item with optional `children`), `activeId`, `folded`, a `CollapsibleTrigger` as `trigger` and the nested list as children.",
+  "categories": [
+    "navigation",
+    "layout"
+  ],
+  "type": "registry:component"
+}

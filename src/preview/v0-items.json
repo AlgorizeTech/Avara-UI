@@ -145,18 +145,38 @@
     "plyr-html5": "Video Player (Plyr) — Plyr — HTML5",
     "plyr-youtube": "Video Player (Plyr) — Plyr — YouTube"
   },
-  "login-form": {
-    "login-ribbon-drift": "Login Form — Login — ribbon-drift",
-    "login-minimal": "Login Form — Login — minimal",
-    "login-glass": "Login Form — Login — glass",
-    "login-liquid-glass": "Login Form — Login — liquid-glass"
+  "login-form-ribbon-drift": {
+    "login-ribbon-drift": "Login Form Ribbon Drift — Login — ribbon-drift"
   },
-  "register-form": {
-    "register-ribbon-drift": "Register Form — Register — ribbon-drift",
-    "register-minimal": "Register Form — Register — minimal",
-    "register-scenic": "Register Form — Register — scenic",
-    "register-glass": "Register Form — Register — glass",
-    "register-liquid-glass": "Register Form — Register — liquid-glass"
+  "login-form-minimal": {
+    "login-minimal": "Login Form Minimal — Login — minimal"
+  },
+  "login-form-passwordless": {
+    "login-passwordless": "Login Form Passwordless — Login — passwordless"
+  },
+  "login-form-glass": {
+    "login-glass": "Login Form Glass — Login — glass"
+  },
+  "login-form-liquid-glass": {
+    "login-liquid-glass": "Login Form Liquid Glass — Login — liquid-glass"
+  },
+  "register-form-ribbon-drift": {
+    "register-ribbon-drift": "Register Form Ribbon Drift — Register — ribbon-drift"
+  },
+  "register-form-minimal": {
+    "register-minimal": "Register Form Minimal — Register — minimal"
+  },
+  "register-form-stepped": {
+    "register-stepped": "Register Form Stepped — Register — stepped"
+  },
+  "register-form-scenic": {
+    "register-scenic": "Register Form Scenic — Register — scenic"
+  },
+  "register-form-glass": {
+    "register-glass": "Register Form Glass — Register — glass"
+  },
+  "register-form-liquid-glass": {
+    "register-liquid-glass": "Register Form Liquid Glass — Register — liquid-glass"
   },
   "avatar-stack": {
     "avatar-group-shift-on-hover": "Avatar Stack — Avatar Group (Shift on hover)",
@@ -358,11 +378,19 @@
     "ask-ai": "Command Palette — Ask AI"
   },
   "component-wall": {
-    "build-interactive-interfaces": "Component Wall — Build interactive interfaces",
-    "centred-with-persistent-background": "Component Wall — Centred with persistent background",
-    "clean-mobile-view-no-background-animation": "Component Wall — Clean mobile view (no background animation)",
-    "clean-mobile-view-with-single-full-width-background-wall": "Component Wall — Clean mobile view with single full-width background wall",
-    "copy-beside-the-wall": "Component Wall — Copy beside the wall"
+    "build-interactive-interfaces": "Component Wall — Build interactive interfaces"
+  },
+  "component-wall-persistent-background": {
+    "centred-with-persistent-background": "Component Wall Persistent Background — Centred with persistent background"
+  },
+  "component-wall-clean-mobile": {
+    "clean-mobile-view-no-background-animation": "Component Wall Clean Mobile — Clean mobile view (no background animation)"
+  },
+  "component-wall-single-background": {
+    "clean-mobile-view-with-single-full-width-background-wall": "Component Wall Single Background — Clean mobile view with single full-width background wall"
+  },
+  "component-wall-split": {
+    "copy-beside-the-wall": "Component Wall Split — Copy beside the wall"
   },
   "context-menu": {
     "labels-shortcuts-disabled": "Context Menu — Labels, shortcuts & disabled"
@@ -417,12 +445,20 @@
   "counter-scrub-cards": {
     "counter-scrub-cards-orders": "Counter Scrub Cards — Counter Scrub Cards: orders"
   },
-  "cta-section": {
-    "subscribe-folder-variant-subscribe-folder": "Cta Section — Subscribe Folder — variant=\"subscribe-folder\"",
-    "offer-showcase-variant-offer-showcase": "Cta Section — Offer Showcase — variant=\"offer-showcase\"",
-    "concentric-portal-variant-concentric-portal": "Cta Section — Concentric Portal — variant=\"concentric-portal\"",
-    "brand-pillars-variant-brand-pillars": "Cta Section — Brand Pillars — variant=\"brand-pillars\"",
-    "mobile-app-showcase-variant-mobile-app": "Cta Section — Mobile App Showcase — variant=\"mobile-app\""
+  "cta-section-subscribe-folder": {
+    "subscribe-folder": "Cta Section Subscribe Folder — Subscribe Folder"
+  },
+  "cta-section-offer-showcase": {
+    "offer-showcase": "Cta Section Offer Showcase — Offer Showcase"
+  },
+  "cta-section-concentric-portal": {
+    "concentric-portal": "Cta Section Concentric Portal — Concentric Portal"
+  },
+  "cta-section-brand-pillars": {
+    "brand-pillars": "Cta Section Brand Pillars — Brand Pillars"
+  },
+  "cta-section-mobile-app": {
+    "mobile-app-showcase": "Cta Section Mobile App — Mobile App Showcase"
   },
   "cta-signup": {
     "developer-tool-beta-waitlist": "Cta Signup — Developer tool beta waitlist"
@@ -436,10 +472,29 @@
     "magnetic": "Cursor Animation — Magnetic",
     "glow-trail": "Cursor Animation — Glow Trail"
   },
+  "dashboard-logistics": {
+    "dashboard-logistics-overview": "Dashboard Logistics — Dashboard: Logistics overview"
+  },
+  "dashboard-finance": {
+    "finance-overview": "Dashboard Finance — Finance overview"
+  },
+  "dashboard-banking": {
+    "dashboard-banking-overview": "Dashboard Banking — Dashboard: Banking overview"
+  },
+  "dashboard-wallet": {
+    "dashboard-wallet": "Dashboard Wallet — Dashboard: Wallet"
+  },
+  "dashboard-sales": {
+    "dashboard-sales-analytics": "Dashboard Sales — Dashboard: Sales analytics"
+  },
+  "dashboard-invoice": {
+    "dashboard-invoices": "Dashboard Invoice — Dashboard: Invoices"
+  },
+  "dashboard-commerce": {
+    "dashboard-commerce": "Dashboard Commerce — Dashboard: Commerce"
+  },
   "dashboard": {
-    "admin-overview": "Dashboard — Admin overview",
-    "glass": "Dashboard — Glass",
-    "liquid-glass": "Dashboard — Liquid Glass"
+    "admin-overview": "Dashboard — Admin overview"
   },
   "data-flow": {
     "sources-core-outputs": "Data Flow — Sources, core, outputs"
@@ -511,11 +566,10 @@
     "left-drawer-product-filters": "Drawer — Left Drawer: Product filters"
   },
   "error": {
-    "cyberpunk-terminal-section": "Error — Cyberpunk Terminal Section",
-    "modern-animated-orbital-pulse": "Error — Modern Animated Orbital Pulse",
-    "service-pipeline-topology": "Error — Service Pipeline Topology",
-    "quantum-glitch-bento-hud": "Error — Quantum Glitch Bento HUD",
-    "prismatic-aurora-glass": "Error — Prismatic Aurora Glass"
+    "error-unplugged-friendly-500-page": "Shadcn Error Page — Error Unplugged: friendly 500 page",
+    "error-terminal-diagnostic-console": "Shadcn Error Page — Error Terminal: diagnostic console",
+    "error-status-board-incident-page": "Shadcn Error Page — Error Status Board: incident page",
+    "error-maintenance-planned-downtime": "Shadcn Error Page — Error Maintenance: planned downtime"
   },
   "falling-tags": {
     "soft": "Falling Tags — Soft",
@@ -574,32 +628,44 @@
     "plain-archive-with-a-menu": "Glass Folder Cards — Plain archive with a menu",
     "smoked-glass": "Glass Folder Cards — Smoked glass"
   },
-  "footer": {
-    "architectural-blueprint-liquid-ink-footer": "Footer — Architectural Blueprint & Liquid Ink Footer",
-    "editorial-tilted-card-footer": "Footer — Editorial Tilted Card Footer",
-    "snapshot-footer": "Footer — Snapshot Footer",
-    "modern-stack-footer": "Footer — Modern Stack Footer",
-    "wordmark-glow-footer": "Footer — Wordmark Glow Footer",
-    "simple-centered-footer": "Footer — Simple Centered Footer",
-    "quantum-particle-beam-lines-footer": "Footer — Quantum Particle Beam Lines Footer"
+  "footer-animora": {
+    "footer-animora-studio-footer": "Footer Animora — Footer Animora: studio footer"
+  },
+  "footer-architectural-liquid": {
+    "architectural-blueprint-liquid-ink-footer": "Footer Architectural Liquid — Architectural Blueprint & Liquid Ink Footer"
+  },
+  "footer-artora": {
+    "footer-artora-editorial-footer": "Footer Artora — Footer Artora: editorial footer"
+  },
+  "footer-snapshot": {
+    "snapshot-footer": "Footer Snapshot — Snapshot Footer"
+  },
+  "footer-wordmark-glow": {
+    "wordmark-glow-footer": "Footer Wordmark Glow — Wordmark Glow Footer"
+  },
+  "footer-marvella": {
+    "footer-marvella-fashion-footer": "Footer Marvella — Footer Marvella: fashion footer"
+  },
+  "footer-avara": {
+    "footer-avara-brand-led-wordmark-footer": "Footer Avara — Footer Avara: brand-led wordmark footer"
+  },
+  "footer-editorial-card": {
+    "editorial-tilted-card-footer": "Footer Editorial Card — Editorial Tilted Card Footer"
+  },
+  "footer-modern-stack": {
+    "modern-stack-footer": "Footer Modern Stack — Modern Stack Footer"
+  },
+  "footer-simple-centered": {
+    "simple-centered-footer": "Footer Simple Centered — Simple Centered Footer"
+  },
+  "footer-quantum-particle-beam": {
+    "quantum-particle-beam-lines-footer": "Footer Quantum Particle Beam — Quantum Particle Beam Lines Footer"
   },
   "footer-veloce": {
     "footer-veloce-light-product-footer": "Footer Veloce — Footer Veloce: light product footer"
   },
   "footer-mailora": {
     "footer-mailora-product-footer-with-an-inner-panel": "Footer Mailora — Footer Mailora: product footer with an inner panel"
-  },
-  "footer-animora": {
-    "footer-animora-studio-footer": "Footer Animora — Footer Animora: studio footer"
-  },
-  "footer-artora": {
-    "footer-artora-editorial-footer": "Footer Artora — Footer Artora: editorial footer"
-  },
-  "footer-avara": {
-    "footer-avara-brand-led-wordmark-footer": "Footer Avara — Footer Avara: brand-led wordmark footer"
-  },
-  "footer-marvella": {
-    "footer-marvella-fashion-footer": "Footer Marvella — Footer Marvella: fashion footer"
   },
   "footer-offgrid": {
     "footer-offgrid-community-footer-with-a-pill-email-field": "Footer Offgrid — Footer Offgrid: community footer with a pill email field"
@@ -695,7 +761,10 @@
     "marvella-hero-editorial-fashion": "Marvella Hero — Marvella Hero: editorial fashion"
   },
   "hover-peek": {
-    "hover-peek-section": "Hover Peek — Hover Peek Section"
+    "hover-peek-section": "Hover Peek — Hover Peek Section",
+    "hover-peek-popup-newsletter": "Hover Peek — Hover Peek Popup: newsletter",
+    "hover-peek-popup-contact": "Hover Peek — Hover Peek Popup: contact",
+    "hover-peek-popup-chatbot": "Hover Peek — Hover Peek Popup: chatbot"
   },
   "image-compare": {
     "elastic": "Image Compare — Elastic",
@@ -841,13 +910,19 @@
     "pile": "Modern Scroll Stack — Pile"
   },
   "navbar": {
-    "spotlight-pill-navbar": "Navbar — Spotlight Pill Navbar",
-    "navbar": "Navbar",
-    "centered": "Navbar — Centered",
-    "floating": "Navbar — Floating",
-    "minimal": "Navbar — Minimal",
-    "glass": "Navbar — Glass",
-    "e-commerce-mega-nav": "Navbar — E-Commerce Mega Nav"
+    "store-navbar": "Navbar — Store navbar"
+  },
+  "navbar-pill": {
+    "navbar-pill-floating-bar-with-a-sliding-indicator": "Navbar Pill — Navbar Pill: floating bar with a sliding indicator"
+  },
+  "navbar-mega": {
+    "navbar-mega-one-panel-that-morphs-between-sections": "Navbar Mega — Navbar Mega: one panel that morphs between sections"
+  },
+  "navbar-simple": {
+    "navbar-simple-logo-links-and-dropdowns": "Navbar Simple — Navbar Simple: logo, links and dropdowns"
+  },
+  "navbar-simple-glass": {
+    "centered-and-glass": "Navbar Simple Glass — Centered and glass"
   },
   "navigation-menu": {
     "with-dropdown-panels": "Navigation Menu — With dropdown panels",
@@ -859,21 +934,26 @@
   },
   "newsletter": {
     "portraits": "Newsletter — Portraits",
-    "spotlight": "Newsletter — Spotlight",
-    "issues": "Newsletter — Issues"
+    "spotlight": "Newsletter — Spotlight"
   },
   "newsletter-motion": {
     "portraits": "Newsletter — Portraits",
-    "spotlight": "Newsletter — Spotlight",
-    "issues": "Newsletter — Issues"
+    "spotlight": "Newsletter — Spotlight"
+  },
+  "newsletter-crowd": {
+    "crowd": "Newsletter Crowd — Crowd"
+  },
+  "newsletter-issues": {
+    "issues": "Newsletter Issues — Issues"
+  },
+  "newsletter-issues-motion": {
+    "issues": "Newsletter Issues — Issues"
   },
   "not-found": {
-    "component-wall-mosaic-404": "Not Found — Component Wall Mosaic 404",
-    "architectural-cad-blueprint-404-zero-shadow": "Not Found — Architectural CAD Blueprint 404 (Zero Shadow)",
-    "hyperspace-404-section": "Not Found — Hyperspace 404 Section",
-    "quantum-hologram-404-advanced-animated": "Not Found — Quantum Hologram 404 (Advanced Animated)",
-    "infinite-horizon-animated-color-404": "Not Found — Infinite Horizon Animated Color 404",
-    "aurora-celestial-singularity-404-ultra-animated": "Not Found — Aurora Celestial Singularity 404 (Ultra Animated)"
+    "broken-link-a-plug-that-never-quite-connects": "Shadcn 404 Page — Broken link: a plug that never quite connects",
+    "hyperspace-streaks-out-of-a-soft-glow": "Shadcn 404 Page — Hyperspace: streaks out of a soft glow",
+    "search-find-the-page-you-meant": "Shadcn 404 Page — Search: find the page you meant",
+    "map-off-the-map-back-on-a-route": "Shadcn 404 Page — Map: off the map, back on a route"
   },
   "otp-input": {
     "email": "OTP Input — Email",
@@ -900,6 +980,18 @@
   "platform-grid": {
     "fifty-six-cells-four-features": "Platform Grid — Fifty-six cells, four features"
   },
+  "platform-grid-segments": {
+    "platform-grid-segments-a-rollout-board-live-figure-dot-map-workspace-and-a-form": "Platform Grid Segments — Platform Grid Segments: A rollout board: live figure, dot map, workspace and a form."
+  },
+  "platform-grid-compose": {
+    "platform-grid-compose-an-ai-writing-assistant-beside-a-live-preview-with-comments": "Platform Grid Compose — Platform Grid Compose: An AI writing assistant beside a live preview with comments."
+  },
+  "platform-grid-growth": {
+    "platform-grid-growth-a-three-column-bento-of-proof-points": "Platform Grid Growth — Platform Grid Growth: A three-column bento of proof points."
+  },
+  "platform-grid-plans": {
+    "platform-grid-plans-four-cards-workspaces-reach-analytics-and-delivery": "Platform Grid Plans — Platform Grid Plans: Four cards: workspaces, reach, analytics and delivery."
+  },
   "popover": {
     "account-menu": "Popover — Account menu",
     "integrations": "Popover — Integrations",
@@ -910,33 +1002,54 @@
     "masonry-portfolio-variant-masonry-portfolio": "Portfolio Showcase — Masonry Portfolio — variant=\"masonry-portfolio\""
   },
   "pricing": {
+    "engagement-tiers": "Pricing — Engagement tiers",
     "selectable-workspace-plans": "Pricing — Selectable workspace plans",
+    "scale-cards": "Pricing — Scale cards",
+    "typographic-menu": "Pricing — Typographic menu",
+    "interactive-service-checklist": "Pricing — Interactive service checklist",
+    "retainer-tiers": "Pricing — Retainer tiers",
+    "spotlight-plans": "Pricing — Spotlight plans",
     "tiered-cards": "Pricing — Tiered cards",
     "elegant-cards": "Pricing — Elegant cards",
-    "minimal-cards": "Pricing — Minimal cards",
     "bordered-cards": "Pricing — Bordered cards",
     "dot-matrix-cards": "Pricing — Dot matrix cards",
-    "scale-cards": "Pricing — Scale cards",
     "quote-builder": "Pricing — Quote builder",
     "comparison-table": "Pricing — Comparison table",
-    "usage-slider": "Pricing — Usage slider",
-    "typographic-menu": "Pricing — Typographic menu",
-    "interactive-service-checklist": "Pricing — Interactive service checklist"
+    "usage-slider": "Pricing — Usage slider"
   },
-  "product-details": {
-    "color-swatch-synced-image-gallery-details": "Product Details — Color Swatch Synced Image Gallery Details",
-    "modern-split-gallery-slider-details": "Product Details — Modern Split Gallery Slider Details",
-    "floating-glassmorphism-card-details": "Product Details — Floating Glassmorphism Card Details",
-    "bento-editorial-showcase-details": "Product Details — Bento Editorial Showcase Details"
+  "product-details-color-sync": {
+    "color-swatch-synced-image-gallery-details": "Product Details Color Sync — Color Swatch Synced Image Gallery Details"
+  },
+  "product-details-split-gallery": {
+    "modern-split-gallery-slider-details": "Product Details Split Gallery — Modern Split Gallery Slider Details"
+  },
+  "product-details-floating-card": {
+    "floating-glassmorphism-card-details": "Product Details Floating Card — Floating Glassmorphism Card Details"
+  },
+  "product-details-bento-showcase": {
+    "bento-editorial-showcase-details": "Product Details Bento Showcase — Bento Editorial Showcase Details"
+  },
+  "product-details-pro-color-sync": {
+    "color-swatch-synced-gallery-pro": "Product Details Pro Color Sync — Color Swatch Synced Gallery (Pro)"
+  },
+  "product-details-pro-split-gallery": {
+    "modern-split-gallery-slider-pro": "Product Details Pro Split Gallery — Modern Split Gallery Slider (Pro)"
+  },
+  "product-details-pro-floating-card": {
+    "floating-card-pro": "Product Details Pro Floating Card — Floating Card (Pro)"
+  },
+  "product-details-pro-bento-showcase": {
+    "bento-editorial-showcase-pro": "Product Details Pro Bento Showcase — Bento Editorial Showcase (Pro)"
   },
   "profile-card": {
     "aurora": "Profile Card — Aurora",
     "account-menu": "Profile Card — Account Menu"
   },
   "profile-page": {
-    "profile-page": "Profile Page",
-    "solid": "Profile Page — Solid",
-    "liquid-glass": "Profile Page — Liquid glass"
+    "profile-page-cover-and-tabs": "Profile Page — Profile page: cover and tabs"
+  },
+  "profile-page-split": {
+    "profile-page-split-identity-column": "Profile Page Split — Profile page split: identity column"
   },
   "progress": {
     "upload-queue": "Progress — Upload queue",
@@ -980,12 +1093,45 @@
     "revenue-dashboard": "Resizable — Revenue dashboard",
     "notes": "Resizable — Notes"
   },
+  "reviews-chamfer": {
+    "reviews-chamfer-a-cut-corner-portrait-with-headline-numbers": "Reviews Chamfer — Reviews Chamfer: a cut-corner portrait with headline numbers"
+  },
+  "reviews-editorial": {
+    "reviews-editorial-a-sliding-portrait-and-a-quote-that-arrives-line-by-line": "Reviews Editorial — Reviews Editorial: a sliding portrait and a quote that arrives line by line"
+  },
   "reviews": {
     "interactive-testimonial-switcher": "Reviews — Interactive Testimonial Switcher",
     "testimonial-loom-pro-envelope-carousel": "Reviews — Testimonial Loom Pro (Envelope Carousel)",
     "updown-vertical-marquee": "Reviews — UpDown Vertical Marquee",
     "3d-stacked-cards-carousel-with-rolling-motion-arrows": "Reviews — 3D Stacked Cards Carousel with Rolling Motion & Arrows",
     "interactive-brand-logo-carousel": "Reviews — Interactive Brand Logo Carousel"
+  },
+  "reviews-arc": {
+    "reviews-arc-three-cards-on-a-tilted-arc": "Reviews Arc — Reviews Arc: three cards on a tilted arc"
+  },
+  "reviews-counter": {
+    "reviews-counter-a-three-line-quote-with-a-01-05-counter": "Reviews Counter — Reviews Counter: a three-line quote with a 01/05 counter"
+  },
+  "reviews-wall": {
+    "reviews-wall-posts-from-x-linkedin-and-the-web": "Reviews Wall — Reviews Wall: posts from X, LinkedIn and the web"
+  },
+  "reviews-inset": {
+    "reviews-inset-review-cards-in-a-drifting-marquee": "Reviews Inset — Reviews Inset: review cards in a drifting marquee"
+  },
+  "reviews-spotlight": {
+    "reviews-spotlight-one-big-quote-with-its-result": "Reviews Spotlight — Reviews Spotlight: one big quote with its result"
+  },
+  "reviews-bento": {
+    "reviews-bento-mixed-tiles-for-a-landing-page": "Reviews Bento — Reviews Bento: mixed tiles for a landing page"
+  },
+  "reviews-summary": {
+    "reviews-summary-ratings-you-can-filter-and-sort": "Reviews Summary — Reviews Summary: ratings you can filter and sort"
+  },
+  "reviews-atelier": {
+    "reviews-atelier-a-small-portrait-and-a-large-quote": "Reviews Atelier — Reviews Atelier: a small portrait and a large quote"
+  },
+  "reviews-stagger": {
+    "reviews-stagger-soft-cards-in-a-staggered-loop": "Reviews Stagger — Reviews Stagger: soft cards in a staggered loop"
   },
   "ribbon-drift": {
     "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card",
@@ -1048,11 +1194,26 @@
     "select-layers": "Selection Frame — Select layers",
     "block-radius": "Selection Frame — Block & radius"
   },
-  "sidebar": {
-    "categorized-dashboard-sidebar": "Sidebar — Categorized Dashboard Sidebar",
-    "curved": "Sidebar — Curved",
-    "sidebar": "Sidebar",
-    "collapsed-rail": "Sidebar — Collapsed rail"
+  "sidebar-categorized": {
+    "categorized": "Sidebar Categorized — Categorized"
+  },
+  "sidebar-curved-wave": {
+    "curved": "Sidebar Curved Wave — Curved"
+  },
+  "sidebar-grouped": {
+    "grouped": "Sidebar Grouped — Grouped"
+  },
+  "sidebar-compact": {
+    "compact": "Sidebar Compact — Compact"
+  },
+  "sidebar-floating-rail": {
+    "floating-rail": "Sidebar Floating Rail — Floating rail"
+  },
+  "sidebar-pill-rail": {
+    "pill-rail": "Sidebar Pill Rail — Pill rail"
+  },
+  "sidebar-indicator": {
+    "indicator": "Sidebar Indicator — Indicator"
   },
   "skeleton": {
     "feed-post": "Skeleton — Feed post",
@@ -1115,9 +1276,10 @@
   },
   "support": {
     "ticket-workspace": "Shadcn Support Dashboard — Ticket workspace",
-    "table-view": "Shadcn Support Dashboard — Table view",
-    "glass": "Shadcn Support Dashboard — Glass",
-    "support-liquid-glass": "Shadcn Support Dashboard — Liquid glass"
+    "table-view": "Shadcn Support Dashboard — Table view"
+  },
+  "support-dashboard-glass": {
+    "glass": "Support Dashboard Glass — Glass"
   },
   "table": {
     "team-members": "Table — Team members"
@@ -1233,10 +1395,13 @@
     "field-help": "Tooltip — Field help"
   },
   "top-destinations": {
-    "dual-row-parallax-travel": "Top Destinations — Dual-row parallax travel"
+    "top-destinations-scroll-driven-rows": "Top Destinations — Top Destinations: scroll-driven rows"
   },
   "top-destinations-motion": {
-    "dual-row-parallax-travel": "Top Destinations — Dual-row parallax travel"
+    "top-destinations-scroll-driven-rows": "Top Destinations — Top Destinations: scroll-driven rows"
+  },
+  "destination-bento": {
+    "destination-bento-glass-cards-and-stat-banner": "Destination Bento — Destination Bento: glass cards and stat banner"
   },
   "user-graph": {
     "user-graph": "User Graph"
@@ -1281,10 +1446,18 @@
   "voice-note": {
     "voice-note": "Voice Note"
   },
+  "waitlist-pass": {
+    "waitlist-pass-referral-ladder": "Waitlist Pass — Waitlist Pass: referral ladder"
+  },
+  "waitlist-eclipse": {
+    "waitlist-eclipse-coming-soon-scene": "Waitlist Eclipse — Waitlist Eclipse: coming-soon scene"
+  },
   "waitlist": {
     "launch": "Waitlist — Launch",
-    "card": "Waitlist — Card",
-    "queue": "Waitlist — Queue"
+    "card": "Waitlist — Card"
+  },
+  "waitlist-queue": {
+    "queue": "Waitlist Queue — Queue"
   },
   "wallet": {
     "interactive-cardholder-wallet": "Wallet — Interactive Cardholder Wallet"

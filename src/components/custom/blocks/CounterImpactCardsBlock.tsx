@@ -15,7 +15,7 @@ export type { CounterEffect };
 export interface CounterImpactStat extends Pick<CounterStat, "value" | "prefix" | "suffix" | "decimals" | "label"> {
   /** A single line along the bottom of the card, in the theme colour. */
   note?: string;
-  /** The picture beside the figure: an `<img>` or `<svg>`. It sits on the right (left on every other card), fades into the card at its edges and rises just past the top. */
+  /** The picture beside the figure: an `<img>` or `<svg>` with a transparent background (a cut-out). It sits on the right (left on every other card), fades into the wave along its bottom edge and rises just past the top. */
   media?: React.ReactNode;
 }
 
@@ -85,9 +85,9 @@ export function CounterImpactCards({
               {stat.media && (
                 <div
                   className={cn(
-                    "pointer-events-none absolute bottom-[13%] z-0 h-[96%] w-[42%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none",
-                    "[mask-image:radial-gradient(ellipse_52%_52%_at_50%_48%,black_50%,transparent_100%)]",
-                    "[&_img]:size-full [&_img]:object-cover [&_img]:object-top [&_img]:mix-blend-multiply dark:[&_img]:mix-blend-normal [&_svg]:size-full",
+                    "pointer-events-none absolute bottom-[13%] z-0 h-[96%] w-[50%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:transform-none",
+                    "[mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]",
+                    "[&_img]:size-full [&_img]:object-contain [&_img]:object-bottom [&_svg]:size-full",
                     mirror ? "left-3" : "right-3",
                   )}
                 >
