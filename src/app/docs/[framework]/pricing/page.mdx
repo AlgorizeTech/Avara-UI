@@ -8,7 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Pricing Section
 
-Responsive pricing sections in twelve layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
+Responsive pricing sections in fourteen layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
 
 export const pricingData = `const data: PricingData = {
   tabs: [
@@ -129,30 +129,30 @@ ${pricingData}
 
 export default function Pricing() {
   return (
-    <PricingCards data={data} variant="default" color="primary" counting={true} />
+    <PricingCards data={data} color="primary" counting={true} />
   );
 }`;
 
 
-export const usageElegant = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
+export const usageElegant = `import { PricingElegantCards, type PricingData } from "@/components/custom/blocks/PricingElegantCardsBlock";
 
 ${pricingData}
 
 export default function ElegantPricing() {
   // Soft top-border accent on the popular card, lighter type.
   return (
-    <PricingCards data={data} variant="elegant" color="primary" counting={false} />
+    <PricingElegantCards data={data} color="primary" counting={false} />
   );
 }`;
 
-export const usageBordered = `import { PricingCards, type PricingData } from "@/components/custom/blocks/PricingCardsBlock";
+export const usageBordered = `import { PricingBorderedCards, type PricingData } from "@/components/custom/blocks/PricingBorderedCardsBlock";
 
 ${pricingData}
 
 export default function BorderedPricing() {
   // Hard neo-brutalist edges and offset shadows.
   return (
-    <PricingCards data={data} variant="bordered" color="primary" counting={true} />
+    <PricingBorderedCards data={data} color="primary" counting={true} />
   );
 }`;
 
@@ -913,13 +913,6 @@ export default function RetainerPricing() {
       subheading: "One card per plan, with a billing-cycle tab strip above them.",
       propNotes: [
         {
-          lead: "Set",
-          prop: "variant",
-          value: '"default"',
-          effect:
-            "for the classic three-column tiered subscription layout.",
-        },
-        {
           lead: "Pass",
           prop: "data",
           effect:
@@ -936,16 +929,18 @@ export default function RetainerPricing() {
       usage: usageCards,
       code: extractCode("src/components/custom/blocks/PricingCardsBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-elegant-cards" usage="below" />}
+  examples={[
     {
       title: "Elegant cards",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"elegant"',
-          effect:
-            "for a lighter type scale and a top-border accent that lifts on hover.",
-        },
         {
           prop: "counting",
           value: "{false}",
@@ -955,20 +950,30 @@ export default function RetainerPricing() {
       ],
       props: { layout: "cards", variant: "elegant", counting: false },
       usage: usageElegant,
+      code: extractCode("src/components/custom/blocks/PricingElegantCardsBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={480}
+  name="pricing"
+  colorControl
+  columns={1}
+  installation={<Installation name="pricing-bordered-cards" usage="below" />}
+  examples={[
     {
       title: "Bordered cards",
       propNotes: [
         {
-          lead: "Set",
-          prop: "variant",
-          value: '"bordered"',
+          prop: "color",
+          value: '"primary"',
           effect:
-            "for the neo-brutalist take: square corners, thick borders, offset shadows.",
+            "tints the popular card's border with the theme accent.",
         },
       ],
       props: { layout: "cards", variant: "bordered", counting: true },
       usage: usageBordered,
+      code: extractCode("src/components/custom/blocks/PricingBorderedCardsBlock.tsx"),
     },
   ]}
 />
@@ -1090,7 +1095,7 @@ export default function RetainerPricing() {
 
 ## About Shadcn Pricing Section
 
-**What it is.** Twelve independent layouts, each its own item: `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
+**What it is.** Fourteen independent layouts, each its own item: `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-elegant-cards`, `pricing-bordered-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. It installs with the library's Button, Tilted Card and Toggle Group. Links render through `linkComponent`, which defaults to `<a>`, and the accent is set in `ui/pricing-theme.ts`, which installs alongside.
 
@@ -1113,8 +1118,8 @@ export default function RetainerPricing() {
 
 **Agent notes**
 
-- Nine registry items, one per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
-- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
+- One registry item per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
+- `PricingCards`, `PricingElegantCards` and `PricingBorderedCards` take `data` (`PricingData`, tabs that each hold `plans`); the other layouts take their own `data` shape, listed in the props tables below.
 - The old `Pricing` file still re-exports every layout (and the old `variant` values) for one release. Do not use it in new code.
 - Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
 
@@ -1147,22 +1152,6 @@ export default function RetainerPricing() {
           The core data object containing an array of <code>tabs</code> (e.g.
           Monthly vs Annually), which in turn contain an array of{" "}
           <code>plans</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>
-            "default" | "elegant" | "bordered"
-          </code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>
-          The card skin. <code>bordered</code> uses neo-brutalist edges, and <code>elegant</code> uses a soft accent border on the popular plan. The old <code>dot-pattern</code>, <code>scale</code> and <code>plans-pro</code> values still work through the deprecated <code>Pricing</code> file; use <code>PricingDotPattern</code>, <code>PricingScale</code> or <code>PricingPlansPro</code> instead.
         </td>
       </tr>
       <tr>
@@ -1575,7 +1564,7 @@ export default function RetainerPricing() {
 
 ## Which pricing layout do I install?
 
-Each layout is its own item (`pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
+Each layout is its own item (`pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-elegant-cards`, `pricing-bordered-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
 
 ## How do I change the accent colour?
 

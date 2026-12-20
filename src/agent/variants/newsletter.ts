@@ -1,8 +1,8 @@
 import type { PageVariants } from "./types";
 
 /**
- * Newsletter: 3 layouts of one registry item (`newsletter`), chosen with the
- * `variant` prop. Claims come from
+ * Newsletter: portraits and spotlight are layouts of the `newsletter` item (the
+ * `variant` prop); Issues is its own item `newsletter-issues`. Claims come from
  * src/app/docs/[framework]/newsletter/page.mdx.
  */
 export const newsletter: PageVariants = {
@@ -16,7 +16,7 @@ export const newsletter: PageVariants = {
     },
   ],
   gotchas: [
-    "All three are layouts of the one `newsletter` item: install it once and set `variant` from the index.",
+    "`portraits` and `spotlight` are layouts of the one `newsletter` item: install it once and set `variant` from the index. `issues` is its own item, `newsletter-issues`, with no `variant`; `newsletter-crowd` is separate too.",
   ],
   variants: [
     {
@@ -55,11 +55,10 @@ export const newsletter: PageVariants = {
       bestFor: ["a publication with past issues to show before asking for the sign-up"],
       avoidIf: ["you have no issues yet to display"],
       traits: ["two columns", "three fanned issue cards", "tilting front card", "white ground"],
-      item: "newsletter",
-      demo: "newsletter",
+      item: "newsletter-issues",
+      demo: "newsletter-issues",
       example: "Issues",
-      props: { variant: "issues", rounded: true },
-      setProps: { variant: "issues" },
+      props: { rounded: true },
     },
     {
       id: "crowd",

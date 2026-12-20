@@ -96,6 +96,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "NavbarPillBlock.tsx": "navbar-pill",
   "NavbarMegaBlock.tsx": "navbar-mega",
   "NavbarSimpleBlock.tsx": "navbar-simple",
+  "NavbarSimpleGlassBlock.tsx": "navbar-simple-glass",
   "WalletBlock.tsx": "wallet",
   "WalletStackBlock.tsx": "wallet-stack",
   "WalletBalanceBlock.tsx": "wallet-balance",
@@ -112,7 +113,9 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
-  "HoverPeekPopupBlock.tsx": "hover-peek-popup",
+  "HoverPeekNewsletterBlock.tsx": "hover-peek-newsletter",
+  "HoverPeekContactBlock.tsx": "hover-peek-contact",
+  "HoverPeekChatBlock.tsx": "hover-peek-chat",
   "StoreLocatorBlock.tsx": "store-locator",
   "PropertyMapBlock.tsx": "property-map",
   "RouteMapBlock.tsx": "route-map",
@@ -123,12 +126,26 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
-  "hover-peek-popup": {
-    title: "Hover Peek Popup",
+  "hover-peek-newsletter": {
+    title: "Hover Peek Newsletter",
     description:
-      "An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
+      "An editorial statement where hovering a highlighted phrase blurs open a newsletter sign-up panel. Opens on hover, tap or keyboard focus.",
     categories: ["marketing", "forms", "typography"],
-    docs: "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the ready-made panels HoverPeekNewsletter, HoverPeekContact and HoverPeekChat, and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. A panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button; forms show their thank-you in place. `logo` takes an image URL or any node. Reduced motion shows the end state.",
+    docs: "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the HoverPeekNewsletter panel (`onSubscribe` receives the email) and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. The panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button. `logo` takes an image URL or any node. Reduced motion shows the end state. Pulls in ui-hover-peek-popup-kit.",
+  },
+  "hover-peek-contact": {
+    title: "Hover Peek Contact",
+    description:
+      "An editorial statement where hovering a highlighted phrase blurs open a contact form with logo chips for the channels people already use. Opens on hover, tap or keyboard focus.",
+    categories: ["marketing", "forms", "typography"],
+    docs: "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the HoverPeekContact panel (`channels` is `{ id, label, logo, href }[]`, `onSubmit` receives `{ email, message }`) and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. The panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button. `logo` takes an image URL or any node. Reduced motion shows the end state. Pulls in ui-hover-peek-popup-kit.",
+  },
+  "hover-peek-chat": {
+    title: "Hover Peek Chat",
+    description:
+      "An editorial statement where hovering a highlighted phrase blurs open a small chatbot with starter questions and a typing state. Opens on hover, tap or keyboard focus.",
+    categories: ["marketing", "forms", "typography"],
+    docs: "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the HoverPeekChat panel (`suggestions`, and `getReply` returns the answer, sync or async) and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. The panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button. `logo` takes an image URL or any node. Reduced motion shows the end state. Pulls in ui-hover-peek-popup-kit.",
   },
   "hover-peek": {
     title: "Hover Peek",
@@ -178,13 +195,6 @@ export const META: Record<string, ItemMeta> = {
       "A full-page 404 with light streaks that fly out of a soft glow behind a focus-pulled 404, plus buttons and a shortcuts pill track with a sliding hover pill.",
     categories: ["marketing", "layout", "feedback"],
     docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
-  },
-  "not-found-animated-beam": {
-    title: "Not Found Blueprint",
-    description:
-      "A full-page 404 drawn as a CAD floor plan that sketches itself in, with a dimension line, a marked gap where the route is missing, a scan beam and a sheet index of links.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: AnimatedBeamNotFoundSection (the blueprint design; the item name is kept so existing installs keep working) and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `sheet` (the title-block label), `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
   "not-found-search": {
     title: "Not Found Search",
@@ -459,9 +469,45 @@ export const META: Record<string, ItemMeta> = {
   },
   "cta-section": {
     description:
-      "An interconnected Brand Pillars call-to-action component featuring interactive service cards, a synchronized scorecard with animated progress meters, and a highlight popover bar.",
+      "The original call-to-action router: one component that picks any of the cta-section designs with `variant`, plus the minimal and split looks. Install a single cta-section-* design instead unless you need to switch designs at runtime.",
     categories: ["marketing", "layout"],
-    docs: "Named exports: CTASection, CtaSection, and the PillarItem type. Accepts variant ('subscribe-folder' | 'brand-pillars' | 'minimal' | 'split' | 'concentric-portal' | 'offer-showcase' | 'mobile-app'). 'subscribe-folder' takes badge, heading (use \n for a line break), subheading, ctaText, placeholder, footnote, sponsors ({ name, logo?, href? }), highlights ({ title, description, icon? }), image, color, successText and onSubscribe(email), which may be async: resolve to pour the confirmation, throw to stay on the form. Also accepts a pillars array, custom heading, statement, summary metrics, and active accent color.",
+    docs: "Named exports: CTASection, CtaSection, the design components (CtaSectionBrandPillars and friends, and their older names ConcentricPortalCta, OrbitalLensCta, OfferShowcaseCta, MobileAppCta) and the PillarItem type. Pulls in every cta-section-* design. Accepts variant ('subscribe-folder' | 'brand-pillars' | 'minimal' | 'split' | 'concentric-portal' | 'offer-showcase' | 'mobile-app'). 'subscribe-folder' takes badge, heading (use \n for a line break), subheading, ctaText, placeholder, footnote, sponsors ({ name, logo?, href? }), highlights ({ title, description, icon? }), image, color, successText and onSubscribe(email), which may be async: resolve to pour the confirmation, throw to stay on the form. Also accepts a pillars array, custom heading, statement, summary metrics, and active accent color.",
+  },
+  "cta-section-subscribe-folder": {
+    description:
+      "Call-to-action section, subscribe folder: a newsletter card with an email field, a liquid-fill Subscribe button, cycling highlight cards and a hanging sponsor tab.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CtaSectionSubscribeFolder and its CtaSectionSubscribeFolderProps type. Accepts badge, heading (use \n for a line break), subheading, ctaText, placeholder, footnote, sponsors ({ name, logo?, href? }), highlights ({ title, description, icon? }), image, color, successText and onSubscribe(email), which may be async: resolve to pour the confirmation, throw to stay on the form. Pulls in ui-cta-section-kit.",
+  },
+  "cta-section-offer-showcase": {
+    description:
+      "Call-to-action section, offer showcase: a promotional offer card with a price that counts up, flanked by moving reels of photos.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CtaSectionOfferShowcase and its CtaSectionOfferShowcaseProps type. Accepts badge, heading, subheading, price, compareAtPrice, currency, period, savingsText, ctaText, ctaHref, footnote, images or mediaItems, enableHoverSlowdown and color. Pulls in ui-cta-section-kit.",
+  },
+  "cta-section-concentric-portal": {
+    description:
+      "Call-to-action section, concentric portal: a circular lens that expands as you scroll, ringed by orbiting monospace text on a canvas.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CtaSectionConcentricPortal and its CtaSectionConcentricPortalProps type. Accepts heading, subheading, phrase, ctaText, ctaHref, autoRotate, scrollProgress and color. Pulls in ui-cta-section-kit.",
+  },
+  "cta-section-brand-pillars": {
+    description:
+      "Call-to-action section, brand pillars: an interconnected call to action with service cards and a synchronised scorecard with animated progress meters.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CtaSectionBrandPillars and its CtaSectionBrandPillarsProps type. Accepts a pillars array, statement, summaryText, summaryScore, ctaText, ctaHref, activePillarId, onPillarChange and color. Pulls in ui-cta-section-kit.",
+  },
+  "cta-section-mobile-app": {
+    description:
+      "Call-to-action section, mobile app showcase: an iPhone mockup that glides from the centre to the left on scroll while the headline and store badges appear on the right.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CtaSectionMobileApp and its CtaSectionMobileAppProps type. Accepts badge, heading (use \n for a line break), headingAccent, subheading, appleStoreHref, googlePlayHref, showAppStoreBadges, userName, userAvatar, featuredWorkoutTitle, featuredWorkoutImage, workoutDuration, workoutCalories, phonePosition and cardBackground. Pulls in ui-cta-section-kit.",
+  },
+  "ui-cta-section-kit": {
+    description:
+      "The shared parts of the call-to-action designs: the CtaSectionProps, PillarItem, CtaHighlight and CtaSponsor types, the theme colour resolver, the animated number and the default pillars. Installs with a cta-section design; you rarely add it yourself.",
+    categories: ["marketing", "layout"],
+    docs: "Not used on its own: the cta-section* items import it. Exports resolveThemeColor, AnimatedNumber, DEFAULT_PILLARS and useIsomorphicLayoutEffect, plus the CtaSectionProps, CtaSectionVariant, PillarItem, CtaHighlight and CtaSponsor types.",
   },
   "cta-signup": {
     description:
@@ -793,23 +839,35 @@ export const META: Record<string, ItemMeta> = {
     categories: ["feedback", "utilities"],
     docs: "Named exports: ToastViewport, plus the ToastData, ToastType, ToastVariant, ToastPosition and ToastButton types. Not used on its own: it renders a newest-first `toasts` list with `onDismiss`, and `toast` (provider) and `sonner` (module store) both feed it. Props: position, variant (default | solid), expand, contained. Uses ui-animated-icons and the useHoverPill helper.",
   },
+  "ui-login-form-kit": {
+    description:
+      "The shared sign-in form behind the minimal, glass and liquid-glass login items: fields, social buttons, remember-me, validation and the submit round trip.",
+    categories: ["authentication", "utilities"],
+    docs: "Named exports: LoginFormCard, LoginFormCardProps, LoginFormLook and the LoginColor, LoginProvider and LoginFormValues types. Not used on its own: `login-form-minimal`, `login-form-glass` and `login-form-liquid-glass` import it.",
+  },
+  "ui-register-form-kit": {
+    description:
+      "The shared sign-up form behind the minimal, glass and liquid-glass register items, and the checkbox the scenic one reuses: paired name fields, password confirmation, terms checkbox, validation and the submit round trip.",
+    categories: ["authentication", "utilities"],
+    docs: "Named exports: RegisterFormCard, RegisterFormCardProps, RegisterFormLook, Checkbox and the RegisterColor, RegisterProvider and RegisterFormValues types. Not used on its own: the `register-form-*` items import it.",
+  },
   "ui-auth-flow-parts": {
     description:
       "The shared pieces behind the passwordless login and stepped register flows: the morphing-height card on an ambient stage, a one-time-code field with autofill and paste, the resend countdown and an animated success check.",
     categories: ["authentication", "utilities"],
-    docs: "Named exports: AuthStage, AuthCard, StepBadge, CodeField, useCountdown, SuccessMark, Divider, ResendRow and the stagger, WELL and linkClass helpers. Not used on its own: `login-flow` and `register-flow` import it. Keyframes ship inline and honour prefers-reduced-motion.",
+    docs: "Named exports: AuthStage, AuthCard, StepBadge, CodeField, useCountdown, SuccessMark, Divider, ResendRow and the stagger, WELL and linkClass helpers. Not used on its own: `login-form-passwordless` and `register-form-stepped` import it. Keyframes ship inline and honour prefers-reduced-motion.",
   },
-  "login-flow": {
+  "login-form-passwordless": {
     description:
-      "A sign-in card that steps through passkey, social, emailed one-time code and password fallback, with a success state. It is the passwordless variant of login-form.",
+      "A sign-in card that steps through passkey, social, emailed one-time code and password fallback, with a success state. Use it for a modern SaaS sign-in.",
     categories: ["authentication", "forms"],
-    docs: "Named export: LoginFlowBlock. Not used on its own: `login-form` renders it for variant=\"passwordless\". Wire onRequestCode, onVerifyCode, onPasskey and onSubmit to your auth provider and throw to show a message; without them the card simulates the round trip (demo code 123456).",
+    docs: "Named exports: LoginFormPasswordless (default) and LoginFormPasswordlessProps. Wire onRequestCode, onVerifyCode, onPasskey and onSubmit to your auth provider and throw to show a message; without them the card simulates the round trip (demo code 123456). `color` is a preset name or any CSS colour, `brandName`, `title` and `subtitle` set the copy, `passkey={false}` hides the passkey button, and `onSuccess` runs once any method signs the user in. Pulls in ui-auth-flow-parts.",
   },
-  "register-flow": {
+  "register-form-stepped": {
     description:
-      "A three-step sign-up card: account with a live password-strength meter, a use-case question, then email-code verification and a success state. It is the stepped variant of register-form.",
+      "A three-step sign-up card: account with a live password-strength meter, a use-case question, then email-code verification and a success state. Use it for a short sign-up on a phone.",
     categories: ["authentication", "forms"],
-    docs: "Named export: RegisterFlowBlock. Not used on its own: `register-form` renders it for variant=\"stepped\". onSubmit runs when step 2 is confirmed, onVerifyCode when the code is complete; throw to show a message. Without them the card simulates the round trip (demo code 123456).",
+    docs: "Named exports: RegisterFormStepped (default), RegisterFormSteppedProps, RegisterFormSteppedValues and RegisterFormUseCase. onSubmit runs when step 2 is confirmed, onVerifyCode when the code is complete; throw to show a message. Without them the card simulates the round trip (demo code 123456). `useCases` replaces the answers on step 2 and arrives as values.useCase. Pulls in ui-auth-flow-parts.",
   },
   "ui-table-parts": {
     description:
@@ -878,17 +936,59 @@ export const META: Record<string, ItemMeta> = {
     categories: ["forms", "navigation"],
     docs: "Named exports (Wizard takes `variant`: card | focus): Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, WizardInput, WizardTextarea, WizardOptionGroup, WizardOption, WizardNavigation, WizardSuccess, useWizard. Wizard owns the step state; each WizardStep (a form) takes `index`, `label` and an optional async `onNext`; gate Continue with `disabled` on WizardNavigation. `onComplete` fires when Continue is pressed on the last step. Unlike `stepper`, this manages navigation for you.",
   },
-  "login-form": {
+  "login-form-ribbon-drift": {
     description:
-      "A sign-in form with social buttons, password reveal, remember-me and multiple layout variants including ribbon-drift and liquid-glass. Use it as the entry point of an authenticated app.",
+      "A split sign-in with drifting marquee ribbons, an ambient gradient glow and a promo card beside the form. Use it when the sign-in page doubles as a product showcase.",
     categories: ["authentication", "forms"],
-    docs: "Default export: LoginForm. Also exports LoginBlock, getThemeStyles (from login-form-theme.ts, which installs alongside) and the LoginFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | liquid-glass | ribbon-drift | passwordless. `onSubmit` receives the validated credentials; without it the form simulates a round trip. `signupHref` points at the matching `register-form` page. Validation is client-side presentation only — enforce it again on your server.",
+    docs: "Named exports: LoginFormRibbonDrift (default), LoginFormRibbonDriftProps and the LoginFormValues type. Takes `heading`, `lead`, `image`, `promo`, `ribbonsTop`, `ribbonsBottom`, `forgotHref`, `registerHref`, `color`, `rounded`, `onSubmit` and `onGoogle`; the Google button shows only when `onGoogle` is set. The image panel is hidden below the lg breakpoint. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
   },
-  "register-form": {
+  "login-form-minimal": {
     description:
-      "A sign-up form with paired name fields, password confirmation, a terms checkbox and multiple layout variants including ribbon-drift and liquid-glass. Use it wherever new accounts are created.",
+      "A sign-in form with social buttons, password reveal and remember-me, with no card around it so the fields sit on your own background.",
     categories: ["authentication", "forms"],
-    docs: "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift | stepped. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server.",
+    docs: "Named exports: LoginFormMinimal (default), LoginFormMinimalProps and the LoginFormValues type. Takes `title`, `subtitle`, `signupHref`, `forgotPasswordHref`, `color`, `onSubmit` (receives the validated credentials; without it the form simulates a round trip) and `onSocialSignIn`. Pulls in ui-login-form-kit. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "login-form-glass": {
+    description:
+      "A translucent sign-in card with social buttons, password reveal and remember-me, floating over a full-bleed photo.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: LoginFormGlass (default), LoginFormGlassProps and the LoginFormValues type. Takes `bgImage` for the backdrop photo plus `title`, `subtitle`, `signupHref`, `forgotPasswordHref`, `color`, `onSubmit` and `onSocialSignIn`. Pulls in ui-login-form-kit. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "login-form-liquid-glass": {
+    description:
+      "A sign-in card wrapped in layered liquid glass with animated displacement waves and specular edge highlights, floating over a full-bleed photo.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: LoginFormLiquidGlass (default), LoginFormLiquidGlassProps and the LoginFormValues type. Takes `bgImage` for the refracted photo, `rounded` for the card corners plus `title`, `subtitle`, `signupHref`, `forgotPasswordHref`, `color`, `onSubmit` and `onSocialSignIn`. Pulls in ui-login-form-kit and ui-liquid-glass. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "register-form-ribbon-drift": {
+    description:
+      "A split sign-up with drifting marquee ribbons, an ambient gradient glow and a promo card beside the form. Use it when the sign-up page doubles as a product showcase.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: RegisterFormRibbonDrift (default), RegisterFormRibbonDriftProps and the RegisterFormValues type. Takes `heading`, `lead`, `image`, `promo`, `ribbonsTop`, `ribbonsBottom`, `loginHref`, `termsHref`, `privacyHref`, `color`, `rounded`, `onSubmit` and `onGoogle`; the Google button shows only when `onGoogle` is set. The image panel is hidden below the lg breakpoint. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "register-form-minimal": {
+    description:
+      "A sign-up form with paired name fields, password confirmation and a terms checkbox, with no card around it so the fields sit on your own background.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: RegisterFormMinimal (default), RegisterFormMinimalProps and the RegisterFormValues type. Takes `title`, `subtitle`, `loginHref`, `termsHref`, `privacyHref`, `minPasswordLength` (client-side minimum), `color`, `onSubmit` (receives the validated fields; without it the form simulates a round trip) and `onSocialSignUp`. Pulls in ui-register-form-kit. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "register-form-scenic": {
+    description:
+      "A floating onboarding card over a full-bleed scenic photo: an interactive welcome, registration, email-code verification and a multi-step financial profile. Use it for consumer apps that want a gentle welcome before the form.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: RegisterFormScenic (default), RegisterFormScenicProps, ScenicStep and the RegisterFormValues type. Takes `bgImage`, `brandName`, `brandIcon`, `title`, `subtitle`, `getStartedLabel`, `alreadyAccountLabel`, `initialStep`, `loginHref`, `termsHref`, `privacyHref`, `minPasswordLength`, `color`, `onSubmit` and `onSocialSignUp`. Frosted card in light mode, charcoal in dark. Pulls in ui-register-form-kit. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "register-form-glass": {
+    description:
+      "A translucent sign-up card with paired name fields, password confirmation and a terms checkbox, floating over a full-bleed photo.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: RegisterFormGlass (default), RegisterFormGlassProps and the RegisterFormValues type. Takes `bgImage` for the backdrop photo plus `title`, `subtitle`, `loginHref`, `termsHref`, `privacyHref`, `minPasswordLength`, `color`, `onSubmit` and `onSocialSignUp`. Pulls in ui-register-form-kit. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
+  },
+  "register-form-liquid-glass": {
+    description:
+      "A sign-up card wrapped in layered liquid glass with animated displacement waves and specular edge highlights, floating over a full-bleed photo.",
+    categories: ["authentication", "forms"],
+    docs: "Named exports: RegisterFormLiquidGlass (default), RegisterFormLiquidGlassProps and the RegisterFormValues type. Takes `bgImage` for the refracted photo, `rounded` for the card corners plus `title`, `subtitle`, `loginHref`, `termsHref`, `privacyHref`, `minPasswordLength`, `color`, `onSubmit` and `onSocialSignUp`. Pulls in ui-register-form-kit and ui-liquid-glass. Fields and buttons are the library's input and button items, which install alongside it. Validation is client-side presentation only: enforce it again on your server.",
   },
   "verify-badge": {
     usageDependencies: ["tooltip", "tabs"],
@@ -1059,13 +1159,25 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
     categories: ["navigation", "marketing"],
-    docs: "Named exports: NavbarSimpleBlock (also default) and the types NavbarSimpleProps, NavbarSimpleVariant. Props: items (NavItem), layout ('left' | 'center'), variant ('default' | 'glass'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside.",
+    docs: "Named exports: NavbarSimpleBlock (also default) and the type NavbarSimpleProps. A solid bar. Props: items (NavItem), layout ('left' | 'center'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside.",
+  },
+  "navbar-simple-glass": {
+    description:
+      "A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: NavbarSimpleGlassBlock (also default) and the type NavbarSimpleGlassProps. Props: items (NavItem), layout ('left' | 'center'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Pulls in ui-navbar-simple-kit.",
   },
   "navbar-nav-data": {
     description:
       "The sample menu behind the Pill, Mega and Simple navbars: a Product, Solutions and Resources menu with icons, plus five pill links. Installs with them; replace it with your own.",
     categories: ["navigation", "marketing"],
     docs: "Not used on its own. Named exports: DEFAULT_NAV_ITEMS (NavItem[], with dropdown rows, icons, badges and a featured card) and DEFAULT_PILL_LINKS ({ label, href }[]). Edit the data, or pass your own `items` or `links` to the navbars.",
+  },
+  "ui-navbar-simple-kit": {
+    description:
+      "The shared bar of the Simple navbars: logo, links with Popover dropdowns, actions and the phone menu, on a surface each design chooses. Installs with a Simple navbar; you rarely add it yourself.",
+    categories: ["navigation", "marketing"],
+    docs: "Not used on its own: navbar-simple and navbar-simple-glass import it. Named exports: NavbarSimpleEngine (takes a `surface` class string) and the NavbarSimpleProps type.",
   },
   "ui-navbar-kit": {
     description:
@@ -1354,11 +1466,47 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display"],
     docs: "Named export: AgentGraph. Accepts `data` (an `AgentGraphNode` tree with `id`, `name`, `model?`, `status`, `message`, `tokensUsed`, `tokensMax`, `color`, `tools?`, `handoff?`, `children?`) and `animateIn`. The live animation is data: pass `script` (an AgentScript: `initial`, `steps` of { delay, beam, update }, `approved`) from agent-graph-script.ts, which exports ENGINEERING_SCRIPT and EDITORIAL_SCRIPT; without a script the graph is static and `liveAnimation` does nothing. `variant` is deprecated and only selects one of the two scripts. Fans out horizontally on desktop and collapses into an indented vertical tree on mobile.",
   },
-  footer: {
+  "footer-architectural-liquid": {
     description:
-      "A collection of 7 modern, animated, fully responsive Footer components for web applications, SaaS platforms, and marketing landing pages.",
+      "A blueprint drafting-grid footer: a 3D isometric brand cube, technical metrics, an email sign-up with address and directions, and a wordmark that fills like liquid ink on hover. Use it to close a developer tool or AI product site.",
     categories: ["marketing", "navigation", "layout"],
-    docs: "Named export: Footer. Accepts `variant` (7 responsive variants: architectural-liquid, editorial-card, snapshot, modern-stack, wordmark-glow, simple-centered, quantum-particle-beam), `color`, `brandName`, `tagline`, `logo`, `socialLinks`, `snapshot`, `wordmarkFooter`, `wordmark`, `className`. All variants adapt across mobile, tablet, and desktop screens.",
+    docs: "Named exports: FooterArchitecturalLiquid and its FooterArchitecturalLiquidProps type, plus ArchitecturalLiquidFooterProps. Accepts `color`, `brandName`, `logo`, `copyrightText`, `heroTitle`, `blueprintWordmark` (default \"Avara UI\"), `wordmark`, `architecturalLiquid` (headline, subscribeText, addressLines, directionHref, businessEmail, inquiryEmail, navColumns, socials, legalLinks, copyrightText) and `className`. Adapts across mobile, tablet and desktop.",
+  },
+  "footer-editorial-card": {
+    description:
+      "A grid studio footer with Newsletter, Colophon and Privacy Policy tabs, a live clock, a wireframe globe badge and a tilted call-to-action card. Use it to close a studio, agency or portfolio site.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterEditorialCard and its FooterEditorialCardProps type, plus EditorialFooterProps. Accepts `color`, `brandName`, `logo`, `tagline`, `copyrightText`, `socialLinks`, `editorialCta` (headline, buttonText, buttonHref, onButtonClick, city, menuLinks, socialLinks, copyright, rightsText) and `className`. Adapts across mobile, tablet and desktop.",
+  },
+  "footer-simple-centered": {
+    description:
+      "A clean, spacious footer: a centred brand logo, a headline, navigation pills, a social row and a legal bar. Use it as the low-key closing section of most sites.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterSimpleCentered and its FooterSimpleCenteredProps type. Accepts `color`, `brandName`, `logo`, `tagline`, `copyrightText`, `sections` (FooterLinkSection[], flattened into the pills), `socialLinks` and `className`. Adapts across mobile, tablet and desktop.",
+  },
+  "footer-quantum-particle-beam": {
+    description:
+      "A footer card with a beam of light sweeping along its top edge, the brand and tagline, a social row, four link columns and a legal bar. The beam stops under reduced motion. Use it to close a product or developer site.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterQuantumParticleBeam and its FooterQuantumParticleBeamProps type. Accepts `color`, `brandName`, `logo`, `tagline`, `copyrightText`, `sections` (FooterLinkSection[]), `socialLinks` and `className`. Adapts across mobile, tablet and desktop.",
+  },
+  "footer-snapshot": {
+    description:
+      "A modern studio footer with sunken interactive cards, an address and opening hours, and a say-hi sticker that lifts out on hover. Use it to close a small studio or agency site.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterSnapshot and its FooterSnapshotProps type, plus SnapshotFooterContent, SnapshotCardData and SnapshotPhoto. Accepts `color`, `brandName`, `logo`, `copyrightText`, `sections` (FooterLinkSection[]), `socialLinks`, `snapshot` (headingLines, description, taglineLines, cards, address, hours, stickerText, legalLinks) and `className`. Adapts across mobile, tablet and desktop.",
+  },
+  "footer-modern-stack": {
+    description:
+      "A studio footer of multi-coloured cards inspired by a scroll stack, with spring hover physics. Each card takes its own bgColor and textColor. Use it to close a playful brand or creative studio site.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterModernStack and its FooterModernStackProps type, plus SnapshotFooterContent and SnapshotCardData. Accepts `color`, `brandName`, `logo`, `copyrightText`, `sections` (FooterLinkSection[]), `socialLinks`, `snapshot` (headingLines, description, taglineLines, cards, address, hours, stickerText, legalLinks) and `className`. Adapts across mobile, tablet and desktop.",
+  },
+  "footer-wordmark-glow": {
+    description:
+      "A brand footer with solution columns, direct contact info, a legal row and a giant wordmark that animates in with a staggered spring bounce on scroll. Use it to close a SaaS or product site with a short brand name.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterWordmarkGlow and its FooterWordmarkGlowProps type, plus WordmarkFooterProps and its column, contact and label types. Accepts `color`, `brandName`, `logo`, `tagline`, `copyrightText`, `wordmark` (default \"Avara UI\"), `wordmarkFooter` (columns, contact, social, legal, labels, copyright, bottomLine, tagline, wordmark) and `className`. Adapts across mobile, tablet and desktop.",
   },
   "footer-veloce": {
     description:
@@ -1413,6 +1561,18 @@ export const META: Record<string, ItemMeta> = {
       "The FooterColumn, FooterLink and FooterSocial types, the link list with a sliding hover highlight, the social row, the drifting marquee and the rising wordmark shared by the footer-* items. Installs with them; you rarely add it yourself.",
     categories: ["marketing", "navigation"],
     docs: "Not used on its own. Named exports: FooterLink, FooterColumn, FooterSocial, FooterLinkList, FooterSocials, FooterMarquee, FooterWordmark, useFooterReveal, DEFAULT_FOOTER_SOCIALS and the FOOTER_TRAY, FOOTER_WELL, FOOTER_EASE class tokens.",
+  },
+  "ui-footer-brand-kit": {
+    description:
+      "The default brand mark, the brand logo, the legal bar, the default social links and link type, and the pop-in animation shared by the footer-* designs. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "navigation"],
+    docs: "Not used on its own. Named exports: DefaultBrandIcon, BrandLogo, FooterLegalBar, FooterLinkSection, DEFAULT_SOCIAL_LINKS, DEFAULT_FOOTER_TAGLINE, CURRENT_YEAR and popIn.",
+  },
+  "ui-footer-snapshot-kit": {
+    description:
+      "The cards, hover physics and layout behind the footer-snapshot and footer-modern-stack designs. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "navigation"],
+    docs: "Not used on its own. Named exports: SnapshotFooter, SnapshotFooterRoot, FooterSnapshotProps, SnapshotFooterContent, SnapshotCardData, SnapshotPhoto, DEFAULT_SNAPSHOT_CARDS and DEFAULT_MODERN_STACK_CARDS.",
   },
   "booking-card": {
     usageDependencies: ["glass-panel"],
@@ -1515,10 +1675,44 @@ export const META: Record<string, ItemMeta> = {
   },
   "component-wall": {
     description:
-      "A landing hero for a component library: a headline that blurs in word by word and keeps one word turning, a lead, an install command that names whichever card a camera has just landed on, two actions, a line of trust and the tools it is built with in batches — centred between two walls of screenshots that never end, one camera resting high and the other low, or on the left of a single wall.",
+      "A landing hero for a component library: a headline that blurs in word by word and keeps one word turning, a lead, an install command that names whichever card a camera has just landed on, two actions, a line of trust and the tools it is built with in batches, centred between two walls of screenshots that never end, one camera resting high and the other low.",
     categories: ["marketing", "layout"],
     usageDependencies: ["tech-stack", "icons"],
-    docs: "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+    docs: "Named export: ComponentWall (plus the ComponentWallProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is centred between two walls of screenshots, one camera resting high and the other low, taking turns; the second wall deals the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools. Also takes `showMobileWall`, `persistentBackground` and `singleBackground`. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  },
+  "component-wall-persistent-background": {
+    description:
+      "Component wall hero, persistent background design: the centred copy with both walls of screenshots kept behind it on every screen size, still and draggable, with the install line that names the card in focus.",
+    categories: ["marketing", "layout"],
+    usageDependencies: ["tech-stack", "icons"],
+    docs: "Named export: ComponentWallPersistentBackground (plus the ComponentWallPersistentBackgroundProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is centred, with both walls kept in the background layer behind the copy on every screen size instead of dropping below the buttons; `persistentBackground` is already set, so do not pass it. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  },
+  "component-wall-clean-mobile": {
+    description:
+      "Component wall hero, clean mobile design: the centred copy between two walls of screenshots on desktop, with the walls hidden below lg so phones stay clean.",
+    categories: ["marketing", "layout"],
+    usageDependencies: ["tech-stack", "icons"],
+    docs: "Named export: ComponentWallCleanMobile (plus the ComponentWallCleanMobileProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is centred between two walls, with the walls hidden below lg so phones show only the copy and tools; `showMobileWall` is already false, so do not pass it. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  },
+  "component-wall-single-background": {
+    description:
+      "Component wall hero, single background design: the centred copy over one continuous full-width wall of screenshots, hidden below lg so phones stay clean.",
+    categories: ["marketing", "layout"],
+    usageDependencies: ["tech-stack", "icons"],
+    docs: "Named export: ComponentWallSingleBackground (plus the ComponentWallSingleBackgroundProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is centred over one continuous full-width background wall, hidden below lg; `singleBackground` and `showMobileWall={false}` are already set, so do not pass them. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  },
+  "component-wall-split": {
+    description:
+      "Component wall hero, split design: the copy on the left and one wall of screenshots filling the right, a camera gliding card to card with the install line following it.",
+    categories: ["marketing", "layout"],
+    usageDependencies: ["tech-stack", "icons"],
+    docs: "Named export: ComponentWallSplit (plus the ComponentWallSplitProps and ComponentWallItem types). Composed from the ui-component-wall-kit engine and the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; the design is the copy on the left and one wall filling the right, fading in under the copy; below lg the wall becomes a band under the copy and the tools follow it. Also takes `showMobileWall`. `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+  },
+  "ui-component-wall-kit": {
+    description:
+      "The shared engine of the component wall heroes: the headline that blurs in word by word, the install line that follows the focused card, the actions, the trust line and the screenshot walls. Installs with a component wall design; you rarely add it yourself.",
+    categories: ["marketing", "layout"],
+    docs: "Not used on its own: the component-wall* items import it. Exports ComponentWallBase and the ComponentWallProps and ComponentWallItem types.",
   },
   "portfolio-showcase": {
     description:
@@ -1660,6 +1854,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "forms"],
     docs: "Named export: Newsletter, with parts Heading, Intro, Form, Proof, Ticker and Issues. Composed from the input, button, marquee and tilted-card items, which install alongside it. `variant` is portraits | spotlight | issues, each styled for light and dark mode; `portraits` takes up to four faces; `Form` takes `onSubscribe(email)` (a promise holds the busy state), `action`, `successTitle`/`successText`; `accent` pins the glow and button colour; `reveal` is in-view or immediate.",
   },
+  "newsletter-issues": {
+    description:
+      "A sign-up section with the form and copy on the left and the latest issues fanned on the right, on a white ground. The stack spreads on hover, and the form becomes a thank-you when your promise resolves.",
+    categories: ["marketing", "forms"],
+    docs: "Named exports: NewsletterIssues (also the default), with parts Heading, Intro, Form, Proof and Issues, plus the NewsletterIssuesProps, NewsletterIssue, NewsletterFormProps and NewsletterProofProps types. It is the newsletter item locked to its Issues layout, so it takes no `variant`; the newsletter item installs alongside it, with the input, button and tilted-card items. `Issues` takes `items` ({ title, date, excerpt, cover?, tag? }[]): the first is the card in front, the next two sit behind it. `Form` takes `onSubscribe(email)` (a promise holds the busy state), `action`, `successTitle`/`successText`; `accent` pins the colour; `reveal` is in-view or immediate. For the Motion library install newsletter-issues-motion.",
+  },
   "newsletter-crowd": {
     description:
       "A sign-up on a soft panel: a group photograph rising out of the top edge, a headline over its fade, a pill form with the button inside, a privacy line and a slow row of company logos. The form becomes a thank-you when your promise resolves.",
@@ -1671,6 +1871,12 @@ export const META: Record<string, ItemMeta> = {
       "A pre-launch sign-up in three layouts: a compact card, a brand mark with a live countdown over the form, or a pill on a soft ground with the faces already in and a bar of the spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
     categories: ["marketing", "forms"],
     docs: "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the countdown, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the countdown item's slide variant; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate.",
+  },
+  "waitlist-queue": {
+    description:
+      "A pre-launch sign-up as a pill on a soft ground, with the faces already in line under it and a bar of early spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
+    categories: ["marketing", "forms"],
+    docs: "Named exports: WaitlistQueue (also the default), with parts Heading, Intro, Form, Proof and Spots, plus the WaitlistQueueProps, WaitlistFormProps, WaitlistProofProps and WaitlistSpotsProps types. It is the waitlist item locked to its queue layout, so it takes no `variant`; the waitlist item installs alongside it, with the countdown, input, button, avatar-stack, progress and copy-button items. `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate.",
   },
   "waitlist-pass": {
     description:
@@ -1893,6 +2099,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["commerce"],
     docs: "Not used on its own: the product-details-* items import it. Named exports include ProductDetailsFrame, useProductBuy, StoreBar, Swatches, SizePicker, PriceTag, BuyButton, Lightbox and ProductTabs, plus the ProductColor, ProductSpec and ProductReview types.",
   },
+  "ui-hover-peek-popup-kit": {
+    description:
+      "The shared parts of the Hover Peek popup items: the statement with its bold phrases, the panel shell, header and form helpers. Installs with a Hover Peek popup item; you rarely add it yourself.",
+    categories: ["marketing", "overlays"],
+    docs: "Not used on its own: hover-peek-newsletter, hover-peek-contact and hover-peek-chat import it. Named exports: HoverPeekPopup, HoverPeekPopupItem, HoverPeekPopupProps, PanelHeader, Swap, ui, SETTLE and wait.",
+  },
   "ui-pill-tabs": {
     description:
       "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
@@ -2104,9 +2316,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "pricing-cards": {
     description:
-      "Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
+      "Tiered pricing cards with a monthly and annual toggle and a popular-plan highlight. Use it for the classic two-to-four plan pricing section.",
     categories: ["commerce", "marketing"],
-    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
+    docs: "Named exports: PricingCards (also default) and the Plan, PricingData and PricingCardsProps types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card tilts through the tilted-card item, which installs alongside with button and toggle-group. Pulls in ui-pricing-cards-kit.",
+  },
+  "pricing-elegant-cards": {
+    description:
+      "Tiered pricing cards with a monthly and annual toggle, a lighter type scale and an accent border on the popular plan. Use it for a quieter, refined pricing section.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingElegantCards (also default) and the Plan, PricingData and PricingCardsProps types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. Pulls in ui-pricing-cards-kit.",
+  },
+  "pricing-bordered-cards": {
+    description:
+      "Tiered pricing cards with a monthly and annual toggle, square corners, thick borders and offset shadows. Use it for a bold, neo-brutalist pricing section.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingBorderedCards (also default) and the Plan, PricingData and PricingCardsProps types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. Pulls in ui-pricing-cards-kit.",
   },
   "pricing-builder": {
     description:
@@ -2174,6 +2398,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["commerce", "marketing"],
     docs: "Named exports: PricingRetainer and the RetainerTier and PricingRetainerProps types. Pass `tiers` (title, subtitle, features, price, period, buttonText, href, featured); leave out `price` for a quoted tier. `label`, `titleLines`, `currency` and `featuredImage` set the copy and art. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens.",
   },
+  "ui-pricing-cards-kit": {
+    description:
+      "The shared engine of the tiered pricing card designs: the billing-cycle tabs, plan cards, feature lists and the skin shape each design fills in. Installs with a pricing cards item; you rarely add it yourself.",
+    categories: ["commerce", "marketing"],
+    docs: "Not used on its own: pricing-cards, pricing-elegant-cards and pricing-bordered-cards import it. Named exports: PricingCardsEngine, PricingCardsSkin, PricingCardsProps, PricingData, Plan and PricingTheme.",
+  },
   "ui-pricing-theme": {
     description:
       "The shared accent colour engine behind every pricing item: it turns a `color` prop into the Tailwind classes and CSS variables for badges, gradients, glows and buttons.",
@@ -2215,6 +2445,12 @@ export const META: Record<string, ItemMeta> = {
       "A help-desk dashboard with a three-pane ticket workspace or a table view over the same tickets, in default, minimal and glass styles. Use it as the agent-facing side of a support product.",
     categories: ["communication", "data-display"],
     docs: "Named exports: SupportDashboard, plus Ticket, TicketContact, TicketSLA, TicketMessage and SupportData types. `layout` switches between chat and table views over the same ticket data, `variant` is default, minimal or glass, and `color` sets the accent. Replies and notes, status, assignee and priority edits, and new tickets all work in the component; replace the demo data wholesale. Uses theme tokens and no animation library. Shared parts install alongside as ui-table-parts.",
+  },
+  "support-dashboard-glass": {
+    description:
+      "The help-desk ticket workspace as a frosted glass card floating over a photo, with the chat or table layout over the same tickets. Use it as the agent-facing side of a support product on an atmospheric background.",
+    categories: ["communication", "data-display"],
+    docs: "Named exports: SupportDashboardGlass (also the default), plus the SupportData, Ticket, TicketContact, TicketSLA, TicketMessage, SupportColor and SupportLayout types. It takes the same props as support-dashboard except `variant`: `data`, `layout` (chat or table), `color`, `rounded`, and `bgImage` for the photo behind the card. Installs alongside support-dashboard, which holds the shared ticket engine.",
   },
   "support-desk": {
     description:

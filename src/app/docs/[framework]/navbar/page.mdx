@@ -31,13 +31,13 @@ export default function ProductHeader() {
 export const usageSimple = `import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
 
 export default function SiteHeader() {
-  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="left" variant="default" />;
+  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="left" />;
 }`;
 
-export const usageSimpleCenter = `import { NavbarSimpleBlock } from "@/components/custom/blocks/NavbarSimpleBlock";
+export const usageSimpleCenter = `import { NavbarSimpleGlassBlock } from "@/components/custom/blocks/NavbarSimpleGlassBlock";
 
 export default function SiteHeader() {
-  return <NavbarSimpleBlock color="primary" logoText="Lumen" layout="center" variant="glass" />;
+  return <NavbarSimpleGlassBlock color="primary" logoText="Lumen" layout="center" />;
 }`;
 
 <ExampleShowcase headingLevel={2}
@@ -139,35 +139,46 @@ export default function SiteHeader() {
           effect: "to place the links after the logo or in the middle.",
         },
       ],
-      props: { color: "primary", logoText: "Lumen", layout: "left", variant: "default" },
+      props: { color: "primary", logoText: "Lumen", layout: "left" },
       align: "top",
       usage: usageSimple,
       code: extractCode("src/components/custom/blocks/NavbarSimpleBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase
+  name="navbar-simple-glass"
+  colorControl
+  columns={1}
+  minHeight={500}
+  installation={<Installation name="navbar-simple-glass" usage="below" />}
+  examples={[
     {
       title: "Centered and glass",
       propNotes: [
         {
           lead: "Set",
-          prop: "variant",
-          value: '"glass"',
-          effect: "for a frosted bar that blurs the page scrolling under it.",
+          prop: "layout",
+          value: '"center"',
+          effect: "to put the links in the middle, with the logo and actions at the ends.",
         },
       ],
-      props: { color: "primary", logoText: "Lumen", layout: "center", variant: "glass" },
+      props: { color: "primary", logoText: "Lumen", layout: "center" },
       align: "top",
       usage: usageSimpleCenter,
+      code: extractCode("src/components/custom/blocks/NavbarSimpleGlassBlock.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Navbar
 
-**What it is.** Four navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns, a `layout` of `left` or `center` and a `glass` surface. All collapse into a slide-in menu on phones.
+**What it is.** Five navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns and a `layout` of `left` or `center`, and `navbar-simple-glass` is the same bar on a frosted surface. All collapse into a slide-in menu on phones.
 
 **How it is built.** Composed from this library's own <DocLink to="popover">Popover</DocLink>, <DocLink to="dialog">Dialog</DocLink> and <DocLink to="drawer">Drawer</DocLink>, with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The three SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
 
-**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
+**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else, or `navbar-simple-glass` over imagery. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
 
 ## For AI agents
 
@@ -185,8 +196,8 @@ export default function SiteHeader() {
 
 **Agent notes**
 
-- These are four separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega` or `navbar-simple`), then install only that one.
-- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }` or `{ NavbarSimpleBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
+- These are five separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple` or `navbar-simple-glass`), then install only that one.
+- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }` or `{ NavbarSimpleGlassBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
 - The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
 </AgentBrief>
@@ -313,7 +324,7 @@ export default function SiteHeader() {
   </table>
 </div>
 
-### Navbar Simple
+### Navbar Simple and Navbar Simple Glass
 
 <div className="overflow-x-auto">
   <table>
@@ -323,7 +334,6 @@ export default function SiteHeader() {
     <tbody>
       <tr><td><code>items</code></td><td><code>NavItem[]</code></td><td>Sample menu</td><td>Links and Popover dropdowns, in the same shape as Navbar Mega.</td></tr>
       <tr><td><code>layout</code></td><td><code>"left" | "center"</code></td><td><code>"left"</code></td><td>Links after the logo, or in the middle.</td></tr>
-      <tr><td><code>variant</code></td><td><code>"default" | "glass"</code></td><td><code>"default"</code></td><td>A solid bar, or a frosted one.</td></tr>
       <tr><td><code>children</code></td><td><code>ReactNode</code></td><td></td><td>A slot at the right, before the buttons.</td></tr>
       <tr><td><code>signIn</code>, <code>cta</code>, <code>color</code>, <code>logoText</code>, <code>logo</code>, <code>homeHref</code>, <code>sticky</code>, <code>linkComponent</code></td><td></td><td></td><td>As in Navbar Mega.</td></tr>
     </tbody>
@@ -338,7 +348,7 @@ export default function SiteHeader() {
 
 ## Which navbar do I install?
 
-A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`. Each installs on its own.
+A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`, or `navbar-simple-glass` for a frosted bar. Each installs on its own.
 
 ## How do I connect my own cart?
 

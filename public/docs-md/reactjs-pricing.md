@@ -6,7 +6,7 @@ url: https://avaraui.com/docs/nextjs/pricing
 
 # Shadcn Pricing Section
 
-Responsive pricing sections in twelve layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
+Responsive pricing sections in fourteen layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
 
 ## Installation
 
@@ -50,7 +50,7 @@ export default function UsagePricing() {
 
 ## About Shadcn Pricing Section
 
-**What it is.** Twelve independent layouts, each its own item: `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. `PricingCards` also has `elegant` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
+**What it is.** Fourteen independent layouts, each its own item: `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-elegant-cards`, `pricing-bordered-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic` and `pricing-plans`. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
 
 **How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. It installs with the library's Button, Tilted Card and Toggle Group. Links render through `linkComponent`, which defaults to `<a>`, and the accent is set in `ui/pricing-theme.ts`, which installs alongside.
 
@@ -71,8 +71,8 @@ export default function UsagePricing() {
 
 **Agent notes**
 
-- Nine registry items, one per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
-- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant` of `default | elegant | bordered`; the other layouts take their own `data` shape, listed in the props tables below.
+- One registry item per layout: ask the user which look they want, then install only that item. Import it from its own file, for example `{ PricingCards }` from `@/components/custom/blocks/PricingCardsBlock` (the others are `PricingScaleBlock`, `PricingDotPatternBlock`, `PricingPlansProBlock`, `PricingBuilderBlock`, `PricingTableBlock`, `PricingSliderBlock`, `PricingTypographicBlock`, `PricingPlansBlock`).
+- `PricingCards`, `PricingElegantCards` and `PricingBorderedCards` take `data` (`PricingData`, tabs that each hold `plans`); the other layouts take their own `data` shape, listed in the props tables below.
 - The old `Pricing` file still re-exports every layout (and the old `variant` values) for one release. Do not use it in new code.
 - Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
 
@@ -88,7 +88,7 @@ All 14 options as live previews: https://avaraui.com/view/pricing
 
 **Gotchas:**
 
-- Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.
+- Each look installs as its own item (`pricing-cards`, `pricing-elegant-cards`, `pricing-bordered-cards`, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.
 - Each look takes its plans in its own shape (`plans`, `tabs`, a `{ monthly, annually }` pair, modules for the builder). Read the page's Markdown for the data shape of the chosen look.
 
 ### The 14 variants
@@ -105,16 +105,14 @@ All 14 options as live previews: https://avaraui.com/view/pricing
    - Best for: refined brands that want a quieter pricing section
    - Avoid if: you want a bold, high-contrast pricing section
    - Traits: light type, top-border accent, static numbers (no price counting)
-   - Install: `npx shadcn@latest add @avara-ui/pricing-cards`
-   - Set these props: `{"variant":"elegant"}`
+   - Install: `npx shadcn@latest add @avara-ui/pricing-elegant-cards`
    - Docs: https://avaraui.com/docs/nextjs/pricing#elegant-cards
 3. **Bordered cards** (`bordered-cards`): A neo-brutalist take: square corners, thick borders and offset shadows.
    - Live: https://avaraui.com/view/pricing/bordered-cards
    - Best for: bold, playful or developer-leaning brands
    - Avoid if: your brand is soft, formal or luxury
    - Traits: square corners, thick borders, offset shadows
-   - Install: `npx shadcn@latest add @avara-ui/pricing-cards`
-   - Set these props: `{"variant":"bordered"}`
+   - Install: `npx shadcn@latest add @avara-ui/pricing-bordered-cards`
    - Docs: https://avaraui.com/docs/nextjs/pricing#bordered-cards
 4. **Spotlight plans** (`spotlight-plans`): Three plans with a sliding billing switch, a pointer-following glow and a highlighted recommended plan.
    - Live: https://avaraui.com/view/pricing/spotlight-plans
@@ -199,7 +197,6 @@ All 14 options as live previews: https://avaraui.com/view/pricing
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `data` | `PricingData` | Required | The core data object containing an array of `tabs` (e.g. Monthly vs Annually), which in turn contain an array of `plans`. |
-| `variant` | `"default" \| "elegant" \| "bordered"` | `"default"` | The card skin. `bordered` uses neo-brutalist edges, and `elegant` uses a soft accent border on the popular plan. The old `dot-pattern`, `scale` and `plans-pro` values still work through the deprecated `Pricing` file; use `PricingDotPattern`, `PricingScale` or `PricingPlansPro` instead. |
 | `title` | `string` | `undefined` | Optional section header title text displayed above the pricing cards. |
 | `subtitle` | `string` | `undefined` | Optional subheader text displayed underneath the main title. |
 | `badgeText` | `string` | `undefined` | Optional top badge tag text rendered above the section title. |
@@ -238,7 +235,7 @@ All 14 options as live previews: https://avaraui.com/view/pricing
 
 ## Which pricing layout do I install?
 
-Each layout is its own item (`pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
+Each layout is its own item (`pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-cards`, `pricing-elegant-cards`, `pricing-bordered-cards`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-table`, `pricing-slider`, `pricing-typographic`, `pricing-plans`), so you install only the one you use. The old `pricing` item still installs all nine for now. Use the examples above to compare them.
 
 ## How do I change the accent colour?
 

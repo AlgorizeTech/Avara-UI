@@ -3,7 +3,7 @@
   "name": "not-found-map",
   "title": "Not Found Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 not found variants: https://avaraui.com/view/not-found. This is the Map. Skip the question if the user already named one. A full-page 404 over drifting topographic contours, with a dashed route that draws itself to a bobbing pin marked with a question mark. Good for shops, travel and delivery sites.",
+  "description": "Ask the user to pick one of 4 not found variants: https://avaraui.com/view/not-found. This is the Map. Skip the question if the user already named one. A full-page 404 over drifting topographic contours, with a dashed route that draws itself to a bobbing pin marked with a question mark. Good for shops, travel and delivery sites.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

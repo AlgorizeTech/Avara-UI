@@ -145,18 +145,38 @@
     "plyr-html5": "Video Player (Plyr) — Plyr — HTML5",
     "plyr-youtube": "Video Player (Plyr) — Plyr — YouTube"
   },
-  "login-form": {
-    "login-ribbon-drift": "Login Form — Login — ribbon-drift",
-    "login-minimal": "Login Form — Login — minimal",
-    "login-glass": "Login Form — Login — glass",
-    "login-liquid-glass": "Login Form — Login — liquid-glass"
+  "login-form-ribbon-drift": {
+    "login-ribbon-drift": "Login Form Ribbon Drift — Login — ribbon-drift"
   },
-  "register-form": {
-    "register-ribbon-drift": "Register Form — Register — ribbon-drift",
-    "register-minimal": "Register Form — Register — minimal",
-    "register-scenic": "Register Form — Register — scenic",
-    "register-glass": "Register Form — Register — glass",
-    "register-liquid-glass": "Register Form — Register — liquid-glass"
+  "login-form-minimal": {
+    "login-minimal": "Login Form Minimal — Login — minimal"
+  },
+  "login-form-passwordless": {
+    "login-passwordless": "Login Form Passwordless — Login — passwordless"
+  },
+  "login-form-glass": {
+    "login-glass": "Login Form Glass — Login — glass"
+  },
+  "login-form-liquid-glass": {
+    "login-liquid-glass": "Login Form Liquid Glass — Login — liquid-glass"
+  },
+  "register-form-ribbon-drift": {
+    "register-ribbon-drift": "Register Form Ribbon Drift — Register — ribbon-drift"
+  },
+  "register-form-minimal": {
+    "register-minimal": "Register Form Minimal — Register — minimal"
+  },
+  "register-form-stepped": {
+    "register-stepped": "Register Form Stepped — Register — stepped"
+  },
+  "register-form-scenic": {
+    "register-scenic": "Register Form Scenic — Register — scenic"
+  },
+  "register-form-glass": {
+    "register-glass": "Register Form Glass — Register — glass"
+  },
+  "register-form-liquid-glass": {
+    "register-liquid-glass": "Register Form Liquid Glass — Register — liquid-glass"
   },
   "avatar-stack": {
     "avatar-group-shift-on-hover": "Avatar Stack — Avatar Group (Shift on hover)",
@@ -325,11 +345,19 @@
     "ask-ai": "Command Palette — Ask AI"
   },
   "component-wall": {
-    "build-interactive-interfaces": "Component Wall — Build interactive interfaces",
-    "centred-with-persistent-background": "Component Wall — Centred with persistent background",
-    "clean-mobile-view-no-background-animation": "Component Wall — Clean mobile view (no background animation)",
-    "clean-mobile-view-with-single-full-width-background-wall": "Component Wall — Clean mobile view with single full-width background wall",
-    "copy-beside-the-wall": "Component Wall — Copy beside the wall"
+    "build-interactive-interfaces": "Component Wall — Build interactive interfaces"
+  },
+  "component-wall-persistent-background": {
+    "centred-with-persistent-background": "Component Wall Persistent Background — Centred with persistent background"
+  },
+  "component-wall-clean-mobile": {
+    "clean-mobile-view-no-background-animation": "Component Wall Clean Mobile — Clean mobile view (no background animation)"
+  },
+  "component-wall-single-background": {
+    "clean-mobile-view-with-single-full-width-background-wall": "Component Wall Single Background — Clean mobile view with single full-width background wall"
+  },
+  "component-wall-split": {
+    "copy-beside-the-wall": "Component Wall Split — Copy beside the wall"
   },
   "context-menu": {
     "labels-shortcuts-disabled": "Context Menu — Labels, shortcuts & disabled"
@@ -384,12 +412,20 @@
   "counter-scrub-cards": {
     "counter-scrub-cards-orders": "Counter Scrub Cards — Counter Scrub Cards: orders"
   },
-  "cta-section": {
-    "subscribe-folder-variant-subscribe-folder": "Cta Section — Subscribe Folder — variant=\"subscribe-folder\"",
-    "offer-showcase-variant-offer-showcase": "Cta Section — Offer Showcase — variant=\"offer-showcase\"",
-    "concentric-portal-variant-concentric-portal": "Cta Section — Concentric Portal — variant=\"concentric-portal\"",
-    "brand-pillars-variant-brand-pillars": "Cta Section — Brand Pillars — variant=\"brand-pillars\"",
-    "mobile-app-showcase-variant-mobile-app": "Cta Section — Mobile App Showcase — variant=\"mobile-app\""
+  "cta-section-subscribe-folder": {
+    "subscribe-folder": "Cta Section Subscribe Folder — Subscribe Folder"
+  },
+  "cta-section-offer-showcase": {
+    "offer-showcase": "Cta Section Offer Showcase — Offer Showcase"
+  },
+  "cta-section-concentric-portal": {
+    "concentric-portal": "Cta Section Concentric Portal — Concentric Portal"
+  },
+  "cta-section-brand-pillars": {
+    "brand-pillars": "Cta Section Brand Pillars — Brand Pillars"
+  },
+  "cta-section-mobile-app": {
+    "mobile-app-showcase": "Cta Section Mobile App — Mobile App Showcase"
   },
   "cta-signup": {
     "developer-tool-beta-waitlist": "Cta Signup — Developer tool beta waitlist"
@@ -497,8 +533,8 @@
     "left-drawer-product-filters": "Drawer — Left Drawer: Product filters"
   },
   "error": {
-    "error-terminal-diagnostic-console": "Shadcn Error Page — Error Terminal: diagnostic console",
     "error-unplugged-friendly-500-page": "Shadcn Error Page — Error Unplugged: friendly 500 page",
+    "error-terminal-diagnostic-console": "Shadcn Error Page — Error Terminal: diagnostic console",
     "error-status-board-incident-page": "Shadcn Error Page — Error Status Board: incident page",
     "error-maintenance-planned-downtime": "Shadcn Error Page — Error Maintenance: planned downtime"
   },
@@ -559,32 +595,44 @@
     "plain-archive-with-a-menu": "Glass Folder Cards — Plain archive with a menu",
     "smoked-glass": "Glass Folder Cards — Smoked glass"
   },
-  "footer": {
-    "architectural-blueprint-liquid-ink-footer": "Footer — Architectural Blueprint & Liquid Ink Footer",
-    "editorial-tilted-card-footer": "Footer — Editorial Tilted Card Footer",
-    "snapshot-footer": "Footer — Snapshot Footer",
-    "modern-stack-footer": "Footer — Modern Stack Footer",
-    "wordmark-glow-footer": "Footer — Wordmark Glow Footer",
-    "simple-centered-footer": "Footer — Simple Centered Footer",
-    "quantum-particle-beam-lines-footer": "Footer — Quantum Particle Beam Lines Footer"
+  "footer-animora": {
+    "footer-animora-studio-footer": "Footer Animora — Footer Animora: studio footer"
+  },
+  "footer-architectural-liquid": {
+    "architectural-blueprint-liquid-ink-footer": "Footer Architectural Liquid — Architectural Blueprint & Liquid Ink Footer"
+  },
+  "footer-artora": {
+    "footer-artora-editorial-footer": "Footer Artora — Footer Artora: editorial footer"
+  },
+  "footer-snapshot": {
+    "snapshot-footer": "Footer Snapshot — Snapshot Footer"
+  },
+  "footer-wordmark-glow": {
+    "wordmark-glow-footer": "Footer Wordmark Glow — Wordmark Glow Footer"
+  },
+  "footer-marvella": {
+    "footer-marvella-fashion-footer": "Footer Marvella — Footer Marvella: fashion footer"
+  },
+  "footer-avara": {
+    "footer-avara-brand-led-wordmark-footer": "Footer Avara — Footer Avara: brand-led wordmark footer"
+  },
+  "footer-editorial-card": {
+    "editorial-tilted-card-footer": "Footer Editorial Card — Editorial Tilted Card Footer"
+  },
+  "footer-modern-stack": {
+    "modern-stack-footer": "Footer Modern Stack — Modern Stack Footer"
+  },
+  "footer-simple-centered": {
+    "simple-centered-footer": "Footer Simple Centered — Simple Centered Footer"
+  },
+  "footer-quantum-particle-beam": {
+    "quantum-particle-beam-lines-footer": "Footer Quantum Particle Beam — Quantum Particle Beam Lines Footer"
   },
   "footer-veloce": {
     "footer-veloce-light-product-footer": "Footer Veloce — Footer Veloce: light product footer"
   },
   "footer-mailora": {
     "footer-mailora-product-footer-with-an-inner-panel": "Footer Mailora — Footer Mailora: product footer with an inner panel"
-  },
-  "footer-animora": {
-    "footer-animora-studio-footer": "Footer Animora — Footer Animora: studio footer"
-  },
-  "footer-artora": {
-    "footer-artora-editorial-footer": "Footer Artora — Footer Artora: editorial footer"
-  },
-  "footer-avara": {
-    "footer-avara-brand-led-wordmark-footer": "Footer Avara — Footer Avara: brand-led wordmark footer"
-  },
-  "footer-marvella": {
-    "footer-marvella-fashion-footer": "Footer Marvella — Footer Marvella: fashion footer"
   },
   "footer-offgrid": {
     "footer-offgrid-community-footer-with-a-pill-email-field": "Footer Offgrid — Footer Offgrid: community footer with a pill email field"
@@ -838,8 +886,10 @@
     "navbar-mega-one-panel-that-morphs-between-sections": "Navbar Mega — Navbar Mega: one panel that morphs between sections"
   },
   "navbar-simple": {
-    "navbar-simple-logo-links-and-dropdowns": "Navbar Simple — Navbar Simple: logo, links and dropdowns",
-    "centered-and-glass": "Navbar Simple — Centered and glass"
+    "navbar-simple-logo-links-and-dropdowns": "Navbar Simple — Navbar Simple: logo, links and dropdowns"
+  },
+  "navbar-simple-glass": {
+    "centered-and-glass": "Navbar Simple Glass — Centered and glass"
   },
   "navigation-menu": {
     "with-dropdown-panels": "Navigation Menu — With dropdown panels",
@@ -851,22 +901,25 @@
   },
   "newsletter": {
     "portraits": "Newsletter — Portraits",
-    "spotlight": "Newsletter — Spotlight",
-    "issues": "Newsletter — Issues"
+    "spotlight": "Newsletter — Spotlight"
   },
   "newsletter-motion": {
     "portraits": "Newsletter — Portraits",
-    "spotlight": "Newsletter — Spotlight",
-    "issues": "Newsletter — Issues"
+    "spotlight": "Newsletter — Spotlight"
   },
   "newsletter-crowd": {
     "crowd": "Newsletter Crowd — Crowd"
   },
+  "newsletter-issues": {
+    "issues": "Newsletter Issues — Issues"
+  },
+  "newsletter-issues-motion": {
+    "issues": "Newsletter Issues — Issues"
+  },
   "not-found": {
-    "hyperspace-streaks-out-of-a-soft-glow": "Shadcn 404 Page — Hyperspace: streaks out of a soft glow",
-    "blueprint-a-floor-plan-that-sketches-itself": "Shadcn 404 Page — Blueprint: a floor plan that sketches itself",
-    "search-find-the-page-you-meant": "Shadcn 404 Page — Search: find the page you meant",
     "broken-link-a-plug-that-never-quite-connects": "Shadcn 404 Page — Broken link: a plug that never quite connects",
+    "hyperspace-streaks-out-of-a-soft-glow": "Shadcn 404 Page — Hyperspace: streaks out of a soft glow",
+    "search-find-the-page-you-meant": "Shadcn 404 Page — Search: find the page you meant",
     "map-off-the-map-back-on-a-route": "Shadcn 404 Page — Map: off the map, back on a route"
   },
   "otp-input": {
@@ -1190,8 +1243,10 @@
   },
   "support": {
     "ticket-workspace": "Shadcn Support Dashboard — Ticket workspace",
-    "table-view": "Shadcn Support Dashboard — Table view",
-    "glass": "Shadcn Support Dashboard — Glass"
+    "table-view": "Shadcn Support Dashboard — Table view"
+  },
+  "support-dashboard-glass": {
+    "glass": "Support Dashboard Glass — Glass"
   },
   "table": {
     "team-members": "Table — Team members"
@@ -1366,8 +1421,10 @@
   },
   "waitlist": {
     "launch": "Waitlist — Launch",
-    "card": "Waitlist — Card",
-    "queue": "Waitlist — Queue"
+    "card": "Waitlist — Card"
+  },
+  "waitlist-queue": {
+    "queue": "Waitlist Queue — Queue"
   },
   "wallet": {
     "interactive-cardholder-wallet": "Wallet — Interactive Cardholder Wallet"

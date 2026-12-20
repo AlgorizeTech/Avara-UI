@@ -129,7 +129,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "image-viewer": "Photo viewer in five layouts for product and gallery pages: hover-zoom gallery, magnifying lens, swipe carousel, mosaic and an inline zoom-and-pan viewer, with a full-screen lightbox.",
   "infrastructure-topology": "A service map showing traffic flowing between services and a central gateway, with animated beams, status and a metric switch.",
   "modern-scroll-stack": "A scroll-driven card stack in four layouts (deck, ledger, fan, pile): cards pin one after another and the buried ones shrink and dim.",
-  "not-found": "Five animated full-page 404 designs: hyperspace, blueprint, search, broken link and map, with soft blur-in motion and links back into your site.",
+  "not-found": "Four animated full-page 404 designs: broken link, hyperspace, search and map, with soft blur-in motion and links back into your site.",
   "particle-canvas": "A 2D canvas component that turns text into thousands of interactive particles that scatter from the pointer and follow your theme colour.",
   piano: "A playable piano with synthesised Web Audio sound, computer-keyboard key bindings, a volume slider and optional key labels.",
   "platform-grid": "A hairline feature grid of icon tiles and larger 2×2 feature cards, with a wave entrance on scroll, a pointer spotlight and per-tile hover tilt.",

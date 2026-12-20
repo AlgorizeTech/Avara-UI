@@ -76,7 +76,7 @@ export function FooterOrbique({
         ref={ref}
         data-reveal-root
         className={cn(
-          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-background px-6 pb-8 pt-16 text-foreground sm:rounded-t-[10rem] sm:px-10 sm:pt-28",
+          "mx-auto w-full max-w-7xl overflow-hidden rounded-[1.75rem] bg-card px-6 pb-8 pt-16 text-foreground sm:rounded-t-[10rem] sm:px-10 sm:pt-28",
           FOOTER_TRAY,
         )}
       >
@@ -100,7 +100,7 @@ export function FooterOrbique({
           </div>
         </div>
 
-        <div data-reveal className="mt-14 grid gap-5 rounded-[1.25rem] bg-card p-5 text-xs leading-relaxed text-muted-foreground sm:grid-cols-3">
+        <div data-reveal className="mt-14 grid gap-5 rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50 p-5 text-xs leading-relaxed text-muted-foreground sm:grid-cols-3">
           <p>
             {hours.map((line) => (
               <span key={line} className="block">

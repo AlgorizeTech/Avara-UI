@@ -3,7 +3,7 @@
   "name": "hover-peek",
   "title": "Hover Peek",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 2 hover peek variants: https://avaraui.com/view/hover-peek. This is the Photo deck. Skip the question if the user already named one. An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
+  "description": "Ask the user to pick one of 4 hover peek variants: https://avaraui.com/view/hover-peek. This is the Photo deck. Skip the question if the user already named one. An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
   "dependencies": [],
   "registryDependencies": [
     "utils"

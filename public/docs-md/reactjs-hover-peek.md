@@ -13,91 +13,14 @@ An editorial statement where a highlighted phrase blurs in a stack of photos und
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/hover-peek-popup.json
+npx shadcn@latest add https://avaraui.com/r/hover-peek-chat.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/hover-peek-popup
-```
-
-## Hover Peek Popup: newsletter
-
-Hover, tap or tab to a phrase and a sign-up panel blurs open under it.
-
-- `popups` maps each `**phrase**` to the panel that opens under it.
-- `logo` on the panel takes an image URL or any node.
-
-```tsx
-import {
-  HoverPeekNewsletter,
-  HoverPeekPopup,
-} from "@/components/custom/blocks/HoverPeekPopupBlock";
-
-const LOGO = `data:image/svg+xml,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#a78bfa'/><stop offset='1' stop-color='#6366f1'/></linearGradient></defs><rect width='40' height='40' rx='12' fill='url(#g)'/><path d='M12 28 20 11l8 17m-12-5h8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-)}`;
-
-export default function HoverPeekNewsletterExample() {
-  return (
-    <HoverPeekPopup
-      badge="(Stay in the loop)"
-      statement="Good design travels slowly. **Join the newsletter** and we will send one calm letter a month, with new work, small experiments and nothing you need to skim."
-      popups={[
-        {
-          id: "newsletter",
-          word: "Join the newsletter",
-          content: <HoverPeekNewsletter logo={LOGO} />,
-        },
-      ]}
-      className="min-h-[560px]"
-    />
-  );
-}
-```
-
-## Hover Peek Popup: contact
-
-A message form with logo chips for the channels people already use.
-
-- `channels` on `HoverPeekContact` lists logo chips that link out.
-
-```tsx
-import {
-  HoverPeekContact,
-  HoverPeekPopup,
-} from "@/components/custom/blocks/HoverPeekPopupBlock";
-
-const LOGO = `data:image/svg+xml,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#2dd4bf'/><stop offset='1' stop-color='#3b82f6'/></linearGradient></defs><rect width='40' height='40' rx='12' fill='url(#g)'/><path d='M11 13h18v11H21l-5 5v-5h-5z' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>",
-)}`;
-
-const SVGL = (name: string) => `https://svgl.app/library/${name}.svg`;
-
-const CHANNELS = [
-  { id: "mail", label: "Email", logo: SVGL("gmail"), href: "mailto:hello@example.com" },
-  { id: "slack", label: "Slack", logo: SVGL("slack"), href: "#" },
-  { id: "telegram", label: "Telegram", logo: SVGL("telegram"), href: "#" },
-];
-
-export default function HoverPeekContactExample() {
-  return (
-    <HoverPeekPopup
-      badge="(Work with us)"
-      statement="Have a project in mind? **Send us a note** and a real person will answer, usually within a day."
-      popups={[
-        {
-          id: "contact",
-          word: "Send us a note",
-          content: <HoverPeekContact logo={LOGO} channels={CHANNELS} />,
-        },
-      ]}
-      className="min-h-[620px]"
-    />
-  );
-}
+npx shadcn@latest add @avara-ui/hover-peek-chat
 ```
 
 ## Hover Peek Popup: chatbot
@@ -110,7 +33,7 @@ A small assistant with starter questions, a typing state and an answer you suppl
 import {
   HoverPeekChat,
   HoverPeekPopup,
-} from "@/components/custom/blocks/HoverPeekPopupBlock";
+} from "@/components/custom/blocks/HoverPeekChatBlock";
 
 const LOGO = `data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#f472b6'/><stop offset='1' stop-color='#8b5cf6'/></linearGradient></defs><rect width='40' height='40' rx='12' fill='url(#g)'/><path d='M20 9l2.6 8.4L31 20l-8.4 2.6L20 31l-2.6-8.4L9 20l8.4-2.6z' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>",
@@ -152,7 +75,7 @@ export default function HoverPeekChatExample() {
 
 ## About Shadcn Hover Peek
 
-**What it is.** **Shadcn Hover Peek** is a family of two items. `HoverPeek` is an editorial statement where hovering a `**bold**` phrase blurs a stack of photos in under the cursor. `HoverPeekPopup` opens a soft panel under the phrase instead: a newsletter sign-up, a contact form or a chatbot.
+**What it is.** **Shadcn Hover Peek** is a family of four items. `HoverPeek` is an editorial statement where hovering a `**bold**` phrase blurs a stack of photos in under the cursor. `HoverPeekPopup` opens a soft panel under the phrase instead, as a newsletter sign-up, a contact form or a chatbot, each its own item.
 
 **How it is built.** `HoverPeek` has no dependencies beyond the theme tokens. `HoverPeekPopup` is built on the [Popover](https://avaraui.com/docs/reactjs/popover) block, so the panel blurs and rises in, its rows arrive one by one, and it flips when it would leave the screen. Both read the theme tokens and honour `prefers-reduced-motion`.
 
@@ -163,7 +86,7 @@ export default function HoverPeekChatExample() {
 **When to use**
 
 - Brand philosophy sections, editorial about pages (`hover-peek`)
-- A sign-up, contact or chat prompt inside a sentence (`hover-peek-popup`)
+- A sign-up, contact or chat prompt inside a sentence (`hover-peek-newsletter`, `hover-peek-contact`, `hover-peek-chat`)
 
 **When not to**
 
@@ -173,24 +96,24 @@ export default function HoverPeekChatExample() {
 
 **Agent notes**
 
-- Two items, so ask which one the user wants, then install only that one: `hover-peek` (photo deck) or `hover-peek-popup` (newsletter, contact, chat).
+- Four items, so ask which one the user wants, then install only that one: `hover-peek` (photo deck), `hover-peek-newsletter`, `hover-peek-contact` or `hover-peek-chat`.
 - `HoverPeek` accepts `badge`, `statement` (`**bold**` phrases) and `highlights` (`HoverPeekHighlight[]`). A phrase with no match reuses the first highlight's images. Any number of `images` works; the deck keeps the latest 10 cards.
 - `HoverPeekPopup` takes `statement` and `popups` (`{ id, word, content }[]`). Put `HoverPeekNewsletter`, `HoverPeekContact` or `HoverPeekChat` in `content`, or any node.
 - `HoverPeek` opens on hover, tap and keyboard focus and closes on leave or Escape. `HoverPeekPopup` opens the same way but closes only on Escape, an outside press or its close button. The photos are `aria-hidden`, so keep the statement readable without them.
-- `HoverPeekPopup` imports `PopoverBlock`, `animated-icons`, `logo-plate` and `@/lib/animate`, which install with the item.
+- Each popup item exports `HoverPeekPopup` with its own panel, and imports `PopoverBlock`, `animated-icons`, `logo-plate` and `@/lib/animate`, which install with the item.
 
-**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 2 options as live previews: https://avaraui.com/view/hover-peek
+All 4 options as live previews: https://avaraui.com/view/hover-peek
 
 **When to use it.** An editorial statement where hovering a bold phrase reveals something: a deck of photos or a small panel.
 
 **Gotchas:**
 
-- `hover-peek` and `hover-peek-popup` are separate items; install only the one the user picks.
-- The popup's panel content (newsletter form, contact form, chatbot) is a child you pick, not a variant of the item.
+- Each design is its own item (`hover-peek`, `hover-peek-newsletter`, `hover-peek-contact`, `hover-peek-chat`); install only the one the user picks.
+- Each popup item ships its own panel, and a panel can still be swapped for any node in `popups[].content`.
 
-### The 2 variants
+### The 4 variants
 
 1. **Photo deck** (`photo-deck`): Hovering a bold phrase piles a tilted deck of photos in under the cursor.
    - Live: https://avaraui.com/view/hover-peek/photo-deck
@@ -199,13 +122,27 @@ All 2 options as live previews: https://avaraui.com/view/hover-peek
    - Traits: statement typography, tilted photo deck, needs images
    - Install: `npx shadcn@latest add @avara-ui/hover-peek`
    - Docs: https://avaraui.com/docs/nextjs/hover-peek#hover-peek-section
-2. **Popup panel** (`popup`): Hovering, tapping or tabbing to a phrase blurs open a panel: a sign-up, a contact form or a small chatbot.
-   - Live: https://avaraui.com/view/hover-peek/popup
-   - Best for: a quiet call to action inside a sentence
+2. **Newsletter popup** (`newsletter`): Hovering, tapping or tabbing to a phrase blurs open a newsletter sign-up panel.
+   - Live: https://avaraui.com/view/hover-peek/newsletter
+   - Best for: a quiet sign-up inside a sentence
    - Avoid if: you want photography to carry the section
-   - Traits: newsletter, contact or chat panel, keyboard and touch friendly, built on the Popover
-   - Install: `npx shadcn@latest add @avara-ui/hover-peek-popup`
+   - Traits: keyboard and touch friendly, built on the Popover, email field
+   - Install: `npx shadcn@latest add @avara-ui/hover-peek-newsletter`
    - Docs: https://avaraui.com/docs/nextjs/hover-peek#hover-peek-popup-newsletter
+3. **Contact popup** (`contact`): Hovering, tapping or tabbing to a phrase blurs open a message form with channel logos.
+   - Live: https://avaraui.com/view/hover-peek/contact
+   - Best for: a low-key way to start a conversation
+   - Avoid if: you want photography to carry the section
+   - Traits: keyboard and touch friendly, built on the Popover, message form
+   - Install: `npx shadcn@latest add @avara-ui/hover-peek-contact`
+   - Docs: https://avaraui.com/docs/nextjs/hover-peek#hover-peek-popup-contact
+4. **Chat popup** (`chat`): Hovering, tapping or tabbing to a phrase blurs open a small chatbot with starter questions.
+   - Live: https://avaraui.com/view/hover-peek/chat
+   - Best for: an assistant prompt inside a sentence
+   - Avoid if: you want photography to carry the section
+   - Traits: keyboard and touch friendly, built on the Popover, typing state
+   - Install: `npx shadcn@latest add @avara-ui/hover-peek-chat`
+   - Docs: https://avaraui.com/docs/nextjs/hover-peek#hover-peek-popup-chatbot
 
 ## Props Reference
 
@@ -269,7 +206,7 @@ Pass `themeColor` as `lavender`, `indigo`, `rose`, `emerald`, `zinc` or any CSS 
 
 ## Which Hover Peek do I install?
 
-Install `hover-peek` for the photo deck that follows the cursor, or `hover-peek-popup` for a panel that opens under the phrase. Each item installs on its own.
+Install `hover-peek` for the photo deck that follows the cursor, or `hover-peek-newsletter`, `hover-peek-contact` or `hover-peek-chat` for a panel that opens under the phrase. Each item installs on its own.
 
 ## When does the HoverPeekPopup panel close?
 

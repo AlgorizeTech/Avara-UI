@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-peek-newsletter",
+  "title": "Hover Peek Newsletter",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 4 hover peek variants: https://avaraui.com/view/hover-peek. This is the Newsletter popup. Skip the question if the user already named one. An editorial statement where hovering a highlighted phrase blurs open a newsletter sign-up panel. Opens on hover, tap or keyboard focus.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-animated-icons.json",
+    "https://avaraui.com/r/ui-hover-peek-popup-kit.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/HoverPeekNewsletterBlock.tsx",
+      "content": "\"use client\";\n\nimport {\n  useState,\n  type FormEvent,\n  type ReactNode,\n} from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport {\n  CheckIcon,\n  LoaderCircleIcon,\n} from \"../ui/animated-icons\";\nimport {\n  ui,\n  PanelHeader,\n  Swap,\n  wait,\n} from \"@/components/custom/ui/hover-peek-popup-kit\";\n\nexport { HoverPeekPopup } from \"@/components/custom/ui/hover-peek-popup-kit\";\nexport type {\n  HoverPeekPopupItem,\n  HoverPeekPopupProps,\n} from \"@/components/custom/ui/hover-peek-popup-kit\";\n\nexport interface HoverPeekNewsletterProps {\n  logo?: string | ReactNode;\n  title?: string;\n  description?: string;\n  placeholder?: string;\n  buttonLabel?: string;\n  successMessage?: string;\n  /** Resolve to show the thank-you. The default waits 700 ms. */\n  onSubscribe?: (email: string) => void | Promise<void>;\n}\n\nexport function HoverPeekNewsletter({\n  logo,\n  title = \"The Avara Letter\",\n  description = \"One calm email a month: new components, no spam.\",\n  placeholder = \"you@company.com\",\n  buttonLabel = \"Subscribe\",\n  successMessage = \"You're on the list. Watch your inbox.\",\n  onSubscribe,\n}: HoverPeekNewsletterProps) {\n  const [email, setEmail] = useState(\"\");\n  const [status, setStatus] = useState<\"idle\" | \"busy\" | \"done\">(\"idle\");\n\n  const submit = async (e: FormEvent) => {\n    e.preventDefault();\n    if (status === \"busy\") return;\n    setStatus(\"busy\");\n    await (onSubscribe ? onSubscribe(email) : wait(700));\n    setStatus(\"done\");\n  };\n\n  return (\n    <div className=\"flex flex-col gap-3.5\">\n      <PanelHeader logo={logo} title={title} note={description} />\n      <Swap k={status === \"done\" ? \"done\" : \"form\"}>\n        {status === \"done\" ? (\n          <p\n            role=\"status\"\n            className={cn(\n              \"flex items-center gap-2.5 rounded-[1.25rem] px-3.5 py-3 text-[13px] text-foreground sm:text-sm\",\n              ui.well,\n            )}\n          >\n            <span className=\"grid size-5 shrink-0 place-items-center rounded-full bg-emerald-500 text-white\">\n              <CheckIcon className=\"size-3\" animateOnMount />\n            </span>\n            {successMessage}\n          </p>\n        ) : (\n          <form onSubmit={submit} className=\"flex flex-col gap-2 sm:flex-row\">\n            <input\n              data-arrive\n              type=\"email\"\n              required\n              value={email}\n              onChange={(e) => setEmail(e.target.value)}\n              placeholder={placeholder}\n              aria-label=\"Email address\"\n              className={cn(ui.field, \"min-w-0 sm:flex-1\")}\n            />\n            <button data-arrive type=\"submit\" disabled={status === \"busy\"} className={ui.primary}>\n              {status === \"busy\" ? (\n                <LoaderCircleIcon className=\"size-4 animate-spin motion-reduce:animate-none\" animated={false} />\n              ) : null}\n              {buttonLabel}\n            </button>\n          </form>\n        )}\n      </Swap>\n    </div>\n  );\n}\n\nexport default HoverPeekNewsletter;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/HoverPeekNewsletterBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the HoverPeekNewsletter panel (`onSubscribe` receives the email) and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. The panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button. `logo` takes an image URL or any node. Reduced motion shows the end state. Pulls in ui-hover-peek-popup-kit.",
+  "categories": [
+    "marketing",
+    "forms",
+    "typography"
+  ],
+  "type": "registry:component"
+}

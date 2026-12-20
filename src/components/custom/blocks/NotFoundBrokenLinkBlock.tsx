@@ -45,12 +45,6 @@ function Unplugged() {
         </g>
       ))}
 
-      {/* The gap: a soft spark that cannot decide whether to catch */}
-      <g className="nf-loop [animation:nf-spark_2.8s_ease-in-out_infinite] [transform-box:fill-box] [transform-origin:center]">
-        <circle cx="180" cy="60" r="26" className="fill-primary/25 blur-xl" />
-        <path d="M180 46l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" className="fill-primary" />
-      </g>
-
       <g className="nf-loop [animation:nf-plug-l_5s_ease-in-out_infinite] drop-shadow-[0_8px_8px_rgba(0,0,0,0.12)]">
         <rect x="156" y="49" width="22" height="6" rx="3" className="fill-foreground/70" />
         <rect x="156" y="65" width="22" height="6" rx="3" className="fill-foreground/70" />

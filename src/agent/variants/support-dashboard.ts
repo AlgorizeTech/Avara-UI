@@ -11,8 +11,8 @@ export const supportDashboard: PageVariants = {
   intro:
     "Helpdesk and support dashboards. A modern support desk (urgency-sorted queue, SLA timers, AI reply, customer panel), plus the classic three-pane ticket workspace, a table view and a glass style, all in the same soft look.",
   gotchas: [
-    "`support-desk` is its own item with its own data (`DeskTicket[]`); the other three are looks of the one `support-dashboard` item (`SupportData`). Install only the one the user picks.",
-    "For the three `support-dashboard` looks, set `layout` and `variant` from the index (the default ticket workspace needs neither).",
+    "`support-desk` is its own item with its own data (`DeskTicket[]`); `support-dashboard-glass` is its own item too; both take `SupportData`. Install only the one the user picks.",
+    "For `support-dashboard`, set `layout` from the index (the default ticket workspace needs none).",
     "`color` is a fixed set of presets (`primary`, `indigo`, `rose`, `emerald`, `zinc`), not a hex value. `bgImage` sets the photo behind the glass look.",
   ],
   variants: [
@@ -53,7 +53,7 @@ export const supportDashboard: PageVariants = {
       item: "support-dashboard",
       demo: "support",
       example: "Table view",
-      props: { layout: "table", variant: "default" },
+      props: { layout: "table" },
       setProps: { layout: "table" },
     },
     {
@@ -63,12 +63,11 @@ export const supportDashboard: PageVariants = {
       summary: "The ticket workspace as a frosted card floating over a photo.",
       bestFor: ["an atmospheric dashboard over a gradient or image background"],
       avoidIf: ["you want flat, opaque panes"],
-      traits: ["frosted card", "backdrop blur", "photo backdrop", "uses the `support-dashboard` item"],
-      item: "support-dashboard",
-      demo: "support",
+      traits: ["frosted card", "backdrop blur", "photo backdrop", "uses the `support-dashboard-glass` item"],
+      item: "support-dashboard-glass",
+      demo: "support-dashboard-glass",
       example: "Glass",
-      props: { layout: "chat", variant: "glass" },
-      setProps: { variant: "glass" },
+      props: { layout: "chat" },
     },
   ],
 };

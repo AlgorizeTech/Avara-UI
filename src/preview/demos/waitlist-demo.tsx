@@ -3,7 +3,7 @@
 import { Waitlist, type WaitlistVariant } from "@/components/custom/blocks/WaitlistBlock";
 import { cn } from "@/lib/utils";
 
-const FACES = [
+export const FACES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
@@ -12,7 +12,7 @@ const FACES = [
 ];
 
 // Fake the sign-up: a short wait, then the reader's place in line.
-const join = () => new Promise<number>((resolve) => setTimeout(() => resolve(2341), 900));
+export const join = () => new Promise<number>((resolve) => setTimeout(() => resolve(2341), 900));
 
 // Six weeks out, so the countdown always has days on it.
 const OPENS = new Date(Date.now() + 42 * 24 * 60 * 60 * 1000);

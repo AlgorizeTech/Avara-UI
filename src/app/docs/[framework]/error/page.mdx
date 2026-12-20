@@ -14,6 +14,34 @@ Full-page error screens in four designs, for error boundaries, incident pages an
   name="error"
   columns={1}
   colorControl={false}
+  minHeight={560}
+  installation={<Installation name="error-unplugged" usage="below" />}
+  examples={[
+    {
+      title: "Error Unplugged: friendly 500 page",
+      propNotes: [
+        {
+          prop: "errorCode",
+          value: '"500"',
+          effect: "is the large soft number behind the illustration and the chip.",
+        },
+        {
+          prop: "errorId",
+          value: 'error?.digest',
+          effect: "becomes a copyable reference under the actions.",
+        },
+      ],
+      props: { variant: "unplugged" },
+      usage: extractCode("src/preview/demos/error-examples/unplugged.tsx"),
+      code: extractCode("src/components/custom/blocks/ErrorUnpluggedBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="error"
+  columns={1}
+  colorControl={false}
   minHeight={520}
   installation={<Installation name="error-terminal" usage="below" />}
   examples={[
@@ -35,34 +63,6 @@ Full-page error screens in four designs, for error boundaries, incident pages an
       props: { variant: "terminal" },
       usage: extractCode("src/preview/demos/error-examples/terminal.tsx"),
       code: extractCode("src/components/custom/blocks/ErrorTerminalBlock.tsx"),
-    },
-  ]}
-/>
-
-<ExampleShowcase headingLevel={2}
-  name="error"
-  columns={1}
-  colorControl={false}
-  minHeight={560}
-  installation={<Installation name="error-unplugged" usage="below" />}
-  examples={[
-    {
-      title: "Error Unplugged: friendly 500 page",
-      propNotes: [
-        {
-          prop: "errorCode",
-          value: '"500"',
-          effect: "is the large soft number behind the illustration and the chip.",
-        },
-        {
-          prop: "errorId",
-          value: 'error?.digest',
-          effect: "becomes a copyable reference under the actions.",
-        },
-      ],
-      props: { variant: "unplugged" },
-      usage: extractCode("src/preview/demos/error-examples/unplugged.tsx"),
-      code: extractCode("src/components/custom/blocks/ErrorUnpluggedBlock.tsx"),
     },
   ]}
 />

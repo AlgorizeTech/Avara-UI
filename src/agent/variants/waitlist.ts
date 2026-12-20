@@ -1,8 +1,8 @@
 import type { PageVariants } from "./types";
 
 /**
- * Waitlist: 3 layouts of one registry item (`waitlist`), chosen with the
- * `variant` prop, plus two full-scene items (`waitlist-pass`, `waitlist-eclipse`). Claims come from
+ * Waitlist: two layouts of one registry item (`waitlist`), chosen with the
+ * `variant` prop, plus three own items (`waitlist-queue`, `waitlist-pass`, `waitlist-eclipse`). Claims come from
  * src/app/docs/[framework]/waitlist/page.mdx.
  */
 export const waitlist: PageVariants = {
@@ -16,7 +16,7 @@ export const waitlist: PageVariants = {
     },
   ],
   gotchas: [
-    "Launch, Card and Queue are layouts of the one `waitlist` item: install it once and set `variant` from the index. Referral pass and Eclipse are their own items.",
+    "Launch and Card are layouts of the one `waitlist` item: install it once and set `variant` from the index. Queue, Referral pass and Eclipse are their own items.",
   ],
   variants: [
     {
@@ -55,11 +55,10 @@ export const waitlist: PageVariants = {
       bestFor: ["limited early access, where scarcity and a visible crowd help"],
       avoidIf: ["there is no limit on spots"],
       traits: ["spots claimed bar", "faces in line", "light and dark mode"],
-      item: "waitlist",
-      demo: "waitlist",
+      item: "waitlist-queue",
+      demo: "waitlist-queue",
       example: "Queue",
-      props: { variant: "queue", rounded: true },
-      setProps: { variant: "queue" },
+      props: { rounded: true },
     },
     {
       id: "referral-pass",

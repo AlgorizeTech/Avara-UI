@@ -185,7 +185,7 @@ All 8 options as live previews: https://avaraui.com/view/product-details
 | `rating` | `number` | `4.9` | Product review score out of 5 stars (renders filled yellow star icons). |
 | `reviewsCount` | `number` | `284` | Total count of verified customer reviews. |
 | `images` | `string[]` | `DEFAULT_IMAGES` | Array of high-resolution product image URLs for image slider arrows, thumbnail galleries, and colorway syncing. |
-| `colors` | `ProductColor[]` | `DEFAULT_COLORS` | Array of colorway objects (containing `name`, `class`, `bgClass`, `image`). Selecting a color swatch dynamically updates active state and swaps the main preview image in the colour sync layouts. |
+| `colors` | `ProductColor[]` | `DEFAULT_COLORS` | Array of colorway objects (containing `name`, `class`, `image`). Selecting a color swatch dynamically updates active state and swaps the main preview image in the colour sync layouts. |
 | `sizes` | `string[]` | `DEFAULT_SIZES` | Array of shoe or apparel size strings (e.g. `["US 8", "US 9", "US 10", "US 11", "US 12"]`) for size picker grids. |
 | `stock` | `number` | `4` | Units left, shown in the stock bar. |
 | `highlights` | `string[]` | Four shoe points | Bullets in the Description tab. |
@@ -197,7 +197,7 @@ All 8 options as live previews: https://avaraui.com/view/product-details
 
 ### Pro sections
 
-The four `ProductDetailsPro*` components take every prop above except `colors[].bgClass`, `onAddToCart`, `highlights` and `zoomMode` (colour sync only), and add these.
+The four `ProductDetailsPro*` components take every prop above except `onAddToCart`, `highlights` and `zoomMode` (colour sync only), and add these.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
