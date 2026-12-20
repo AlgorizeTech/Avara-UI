@@ -78,6 +78,7 @@ export const sandboxNames = [
   "cta-signup",
   "cursor-animation",
   "curved-carousel",
+  "daily-agenda-card",
   "dashboard",
   "data-flow",
   "data-grid",

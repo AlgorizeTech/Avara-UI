@@ -83,6 +83,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "cta-signup": lazyRetry(() => import("./demos/cta-signup-demo")),
   "cursor-animation": lazyRetry(() => import("./demos/cursor-animation-demo")),
   "curved-carousel": lazyRetry(() => import("./demos/curved-carousel-demo")),
+  "daily-agenda-card": lazyRetry(() => import("./demos/daily-agenda-card-demo")),
   "dashboard": lazyRetry(() => import("./demos/dashboard-demo")),
   "data-flow": lazyRetry(() => import("./demos/data-flow-demo")),
   "data-grid": lazyRetry(() => import("./demos/data-grid-demo")),

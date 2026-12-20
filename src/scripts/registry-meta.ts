@@ -107,6 +107,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "CreatorCardsBlock.tsx": "creator-cards",
   "ProfileRevealCardBlock.tsx": "profile-reveal-card",
   "CalorieGoalCardBlock.tsx": "calorie-goal-card",
+  "DailyAgendaCardBlock.tsx": "daily-agenda-card",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -120,6 +121,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "daily-agenda-card": {
+    title: "Daily Agenda Card",
+    description:
+      "A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, pill navigation dock, and quick-add event drawer.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types.",
+  },
   "calorie-goal-card": {
     title: "Calorie Goal Card",
     description:

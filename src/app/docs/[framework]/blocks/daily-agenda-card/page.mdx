@@ -1,0 +1,96 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/daily-agenda-card");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Daily Agenda Card
+
+A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, a pill navigation dock, and a `+` quick-add event drawer with smooth height transitions.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { DailyAgendaCard } from "@/components/custom/blocks/DailyAgendaCardBlock";
+
+export default function DailyAgendaCardExample() {
+  return <DailyAgendaCard />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="daily-agenda-card"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={560}
+  installation={<Installation name="daily-agenda-card" usage="below" />}
+  examples={[
+    {
+      title: "Daily Agenda Card: weekly strip & interactive schedule",
+      description:
+        "A rounded schedule card with interactive day selection, appointment cards with complete/remove actions, multi-tab pill dock, and smooth height transitions.",
+      propNotes: [
+        {
+          prop: "greeting",
+          effect: "sets the header greeting above the weekly calendar strip.",
+        },
+        {
+          prop: "themeColor",
+          effect: "tints the active day pill, event dots, and quick-add CTA.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/DailyAgendaCardBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Daily Agenda Card
+
+**What it is.** **Shadcn Daily Agenda Card** (`DailyAgendaCard`) is a compact personal planner widget combining a weekly date strip, event cards with contextual `⋮` menus, a 4-tab pill dock, and a `+` action button.
+
+**How it is built.** The body container measures height changes with `ResizeObserver` and animates smoothly (`duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`) whenever switching days, opening event menus, changing tabs, or adding new events.
+
+**When to use it.** Use it for healthcare/clinic portals, personal productivity widgets, booking companions, or mobile-first dashboard previews.
+
+## For AI agents
+
+<AgentBrief name="daily-agenda-card">
+
+**When to use**
+
+- Interactive daily schedule widget with weekly strip, event cards, and quick-add form
+- Compact mobile-web agenda card with smooth height transitions
+
+**When not to use**
+
+- Full-screen multi-month Gantt charts or enterprise resource calendars
+
+**Agent notes**
+
+- Import `DailyAgendaCard`, `AgendaEventItem`, and `DailyAgendaCardProps` from `@/components/custom/blocks/DailyAgendaCardBlock`.
+- Works zero-config with `<DailyAgendaCard />` using verified Cloudinary avatars.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>greeting</code></td><td><code>string</code></td><td><code>"Good morning"</code></td><td>Primary greeting heading.</td></tr>
+      <tr><td><code>avatar</code></td><td><code>string</code></td><td>Cloudinary URL</td><td>Circular user avatar image URL.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional accent color for active day badge and dots.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/daily-agenda-card" />
+<FaqJsonLd slug="blocks/daily-agenda-card" />

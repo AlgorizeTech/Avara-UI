@@ -251,6 +251,7 @@ export const NO_CHOICE_NEEDED: string[] = [
   "masonry-grid",
   "blocks/profile-reveal-card",
   "blocks/calorie-goal-card",
+  "blocks/daily-agenda-card",
 ];
 
 /**

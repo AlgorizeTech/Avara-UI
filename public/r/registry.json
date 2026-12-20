@@ -2891,6 +2891,32 @@
       "docs": "Named exports: CurvedCarousel, CurvedCarouselCard. `layout` is arc-sweep (default) | infinite-marquee (`variant` is the deprecated old name). `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content."
     },
     {
+      "name": "daily-agenda-card",
+      "type": "registry:component",
+      "title": "Daily Agenda Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, pill navigation dock, and quick-add event drawer.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DailyAgendaCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DailyAgendaCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types."
+    },
+    {
       "name": "dashboard",
       "type": "registry:component",
       "title": "Dashboard",
