@@ -1,0 +1,104 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/calorie-goal-card");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Calorie Goal Card
+
+A tactile wellness and calorie-goal widget featuring a greeting header, animated kcal goal counter, stepped trend-band chart with ruler ticks, and a 5-item bottom action dock.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { CalorieGoalCard } from "@/components/custom/blocks/CalorieGoalCardBlock";
+
+export default function CalorieGoalCardExample() {
+  return <CalorieGoalCard />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="calorie-goal-card"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={520}
+  installation={<Installation name="calorie-goal-card" usage="below" />}
+  examples={[
+    {
+      title: "Calorie Goal Card: daily burn & navigation dock",
+      description:
+        "A soft squircle fitness goal card with animated kcal readouts, orange trend-band line chart, interactive +50 kcal burn logger, and 5-tab bottom dock.",
+      propNotes: [
+        {
+          prop: "goalKcal",
+          effect: "sets the daily calorie target (defaults to 413).",
+        },
+        {
+          prop: "burnedKcal",
+          effect: "sets the initial burned calorie readout (defaults to 163).",
+        },
+        {
+          prop: "themeColor",
+          effect: "tints the trend chart, calorie readout, and active dock tab.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/CalorieGoalCardBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Calorie Goal Card
+
+**What it is.** **Shadcn Calorie Goal Card** (`CalorieGoalCard`) is a compact health and fitness summary card with a greeting header, inner goal container, stepped trend-band SVG chart, and a 5-slot navigation dock with a central `+` quick-log button.
+
+**How it is built.** The inner goal panel renders an animated numeric counter, a banded SVG trend line ending at an active dot above a tick ruler, and interactive controls (`+` and `>`) that log burned calories and update remaining kcal in real time.
+
+**When to use it.** Use it for fitness trackers, nutrition dashboards, wearable companion apps, or wellness mobile-web showcases.
+
+## For AI agents
+
+<AgentBrief name="calorie-goal-card">
+
+**When to use**
+
+- Daily calorie/fitness goal tracker card with trend-band chart and bottom dock
+- Interactive health widget with quick-log `+` action button
+
+**When not to use**
+
+- Multi-series analytics tables or full-screen workout calendars
+- Clinical medical records
+
+**Agent notes**
+
+- Import `CalorieGoalCard` and `CalorieGoalCardProps` from `@/components/custom/blocks/CalorieGoalCardBlock`.
+- Works zero-config with `<CalorieGoalCard />` using a verified Cloudinary avatar.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>dateLabel</code></td><td><code>string</code></td><td><code>"October 20, 2025"</code></td><td>Date label above the greeting.</td></tr>
+      <tr><td><code>greeting</code></td><td><code>string</code></td><td><code>"Welcome Back, Chloe"</code></td><td>Primary greeting heading.</td></tr>
+      <tr><td><code>avatar</code></td><td><code>string</code></td><td>Cloudinary URL</td><td>Circular user avatar image URL.</td></tr>
+      <tr><td><code>goalKcal</code></td><td><code>number</code></td><td><code>413</code></td><td>Daily calorie burn target.</td></tr>
+      <tr><td><code>burnedKcal</code></td><td><code>number</code></td><td><code>163</code></td><td>Initial calories burned.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional accent color for chart, burned readout, and active dock tab.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/calorie-goal-card" />
+<FaqJsonLd slug="blocks/calorie-goal-card" />

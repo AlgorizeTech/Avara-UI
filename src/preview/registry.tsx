@@ -43,6 +43,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "button": lazyRetry(() => import("./demos/button-demo")),
   "calendar": lazyRetry(() => import("./demos/calendar-demo")),
   "calendar-picker": lazyRetry(() => import("./demos/calendar-picker-demo")),
+  "calorie-goal-card": lazyRetry(() => import("./demos/calorie-goal-card-demo")),
   "card": lazyRetry(() => import("./demos/card-demo")),
   "card-fan-motion": lazyRetry(() => import("./demos/card-fan-motion-demo")),
   "card-stack": lazyRetry(() => import("./demos/card-stack-demo")),

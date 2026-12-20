@@ -169,6 +169,9 @@
   "bento-showcase": {
     "managed-call-centre": "Bento Showcase — Managed call centre"
   },
+  "calorie-goal-card": {
+    "calorie-goal-card-daily-burn-navigation-dock": "Calorie Goal Card — Calorie Goal Card: daily burn & navigation dock"
+  },
   "creator-cards": {
     "creator-card-adaptive-light-dark-profile": "Creator Cards — Creator Card: adaptive light & dark profile"
   },
@@ -183,6 +186,9 @@
   },
   "prism-metrics": {
     "prism-metrics-webgl-lens-wrap-carousel": "Prism Metrics — Prism Metrics: WebGL lens-wrap carousel"
+  },
+  "profile-reveal-card": {
+    "profile-reveal-card-full-bleed-to-framed-hover-transition": "Profile Reveal Card — Profile Reveal Card: full-bleed to framed hover transition"
   },
   "tactile-wallet": {
     "tactile-wallet-soft-balance-card": "Tactile Wallet — Tactile Wallet: soft balance card"

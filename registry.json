@@ -1479,6 +1479,31 @@
       "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."
     },
     {
+      "name": "calorie-goal-card",
+      "type": "registry:component",
+      "title": "Calorie Goal Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile wellness and calorie-goal widget featuring a greeting header, animated kcal counter, stepped trend-band chart with ruler ticks, and a 5-item bottom action dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CalorieGoalCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CalorieGoalCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CalorieGoalCard and the CalorieGoalCardProps type."
+    },
+    {
       "name": "card",
       "type": "registry:component",
       "title": "Card",

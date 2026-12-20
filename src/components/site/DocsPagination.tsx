@@ -23,6 +23,7 @@ const BLOCK_SEQUENCE = [
   { label: "Tactile Wallet", slug: "blocks/tactile-wallet" },
   { label: "Creator Cards", slug: "blocks/creator-cards" },
   { label: "Profile Reveal Card", slug: "blocks/profile-reveal-card" },
+  { label: "Calorie Goal Card", slug: "blocks/calorie-goal-card" },
 ];
 
 export function DocsPagination() {

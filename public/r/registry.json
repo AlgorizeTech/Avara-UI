@@ -1479,6 +1479,31 @@
       "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."
     },
     {
+      "name": "calorie-goal-card",
+      "type": "registry:component",
+      "title": "Calorie Goal Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile wellness and calorie-goal widget featuring a greeting header, animated kcal counter, stepped trend-band chart with ruler ticks, and a 5-item bottom action dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CalorieGoalCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CalorieGoalCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CalorieGoalCard and the CalorieGoalCardProps type."
+    },
+    {
       "name": "card",
       "type": "registry:component",
       "title": "Card",
@@ -7756,6 +7781,32 @@
         }
       ],
       "docs": "Named exports: ProfilePage, WorkdayDial (GlassPanel is re-exported from the glass-panel item, which installs alongside; useSurface comes from its glass-panel-context.ts). useLocalTime is exported from profile-page-hooks.ts, which installs alongside. `ProfilePage` is the glass backdrop and 12-column grid; place `GlassPanel`s inside with `shape` and column spans. `WorkdayDial` takes `timeZone`, `start`, `end`, `place`, `name`."
+    },
+    {
+      "name": "profile-reveal-card",
+      "type": "registry:component",
+      "title": "Profile Reveal Card",
+      "author": "AlgorizeTech",
+      "description": "A full-bleed portrait profile card with a frosted bottom mist at rest that smoothly retracts into a framed upper portrait on hover.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/follow-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProfileRevealCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProfileRevealCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProfileRevealCard, DEFAULT_PROFILE_REVEAL and the ProfileRevealCardProps type."
     },
     {
       "name": "progress",

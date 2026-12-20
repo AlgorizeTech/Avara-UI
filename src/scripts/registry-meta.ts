@@ -106,6 +106,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "TactileWalletBlock.tsx": "tactile-wallet",
   "CreatorCardsBlock.tsx": "creator-cards",
   "ProfileRevealCardBlock.tsx": "profile-reveal-card",
+  "CalorieGoalCardBlock.tsx": "calorie-goal-card",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -119,6 +120,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "calorie-goal-card": {
+    title: "Calorie Goal Card",
+    description:
+      "A tactile wellness and calorie-goal widget featuring a greeting header, animated kcal counter, stepped trend-band chart with ruler ticks, and a 5-item bottom action dock.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CalorieGoalCard and the CalorieGoalCardProps type.",
+  },
   "profile-reveal-card": {
     title: "Profile Reveal Card",
     description:

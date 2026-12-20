@@ -38,6 +38,7 @@ export const sandboxNames = [
   "button",
   "calendar",
   "calendar-picker",
+  "calorie-goal-card",
   "card",
   "card-fan-motion",
   "card-stack",

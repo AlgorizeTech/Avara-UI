@@ -250,6 +250,7 @@ export const NO_CHOICE_NEEDED: string[] = [
   // layout for your own tiles, not another design (audited 2026-12-06).
   "masonry-grid",
   "blocks/profile-reveal-card",
+  "blocks/calorie-goal-card",
 ];
 
 /**
