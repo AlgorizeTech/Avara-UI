@@ -7758,6 +7758,32 @@
       "docs": "Named exports: ProfilePage, WorkdayDial (GlassPanel is re-exported from the glass-panel item, which installs alongside; useSurface comes from its glass-panel-context.ts). useLocalTime is exported from profile-page-hooks.ts, which installs alongside. `ProfilePage` is the glass backdrop and 12-column grid; place `GlassPanel`s inside with `shape` and column spans. `WorkdayDial` takes `timeZone`, `start`, `end`, `place`, `name`."
     },
     {
+      "name": "profile-reveal-card",
+      "type": "registry:component",
+      "title": "Profile Reveal Card",
+      "author": "AlgorizeTech",
+      "description": "A full-bleed portrait profile card with a frosted bottom mist at rest that smoothly retracts into a framed upper portrait on hover.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/follow-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProfileRevealCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProfileRevealCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProfileRevealCard, DEFAULT_PROFILE_REVEAL and the ProfileRevealCardProps type."
+    },
+    {
       "name": "progress",
       "type": "registry:component",
       "title": "Progress",

@@ -200,6 +200,7 @@ export const sandboxNames = [
   "product-details",
   "profile-card",
   "profile-page",
+  "profile-reveal-card",
   "progress",
   "property-map",
   "qr-code",

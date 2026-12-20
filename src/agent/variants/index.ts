@@ -249,6 +249,7 @@ export const NO_CHOICE_NEEDED: string[] = [
   // One wall: the filter row and the gap are props, and `MasonryGrid` alone is the same
   // layout for your own tiles, not another design (audited 2026-12-06).
   "masonry-grid",
+  "blocks/profile-reveal-card",
 ];
 
 /**

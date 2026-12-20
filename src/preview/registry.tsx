@@ -205,6 +205,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "product-details": lazyRetry(() => import("./demos/product-details-demo")),
   "profile-card": lazyRetry(() => import("./demos/profile-card-demo")),
   "profile-page": lazyRetry(() => import("./demos/profile-page-demo")),
+  "profile-reveal-card": lazyRetry(() => import("./demos/profile-reveal-card-demo")),
   "progress": lazyRetry(() => import("./demos/progress-demo")),
   "property-map": lazyRetry(() => import("./demos/property-map-demo")),
   "qr-code": lazyRetry(() => import("./demos/qr-code-demo")),
