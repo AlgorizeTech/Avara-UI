@@ -558,3 +558,28 @@ function buildPreviews(): Record<string, PreviewSpec> {
 }
 
 export const CATALOG_PREVIEWS: Record<string, PreviewSpec> = buildPreviews();
+
+/**
+ * Every live preview is served from its own page (`/preview-card/<id>`) and
+ * shown in an iframe the width of `spec.width`. The component then sees a real
+ * desktop window, so viewport media queries and `window.innerWidth` hooks pick
+ * the large layout even when the card is on a phone; the card only scales the
+ * frame down. Ids are `v-<variant key>` and `s-<slug>`; a slug that shows a
+ * variant reuses the variant's frame.
+ */
+export const PREVIEW_FRAMES: Record<string, CatalogPreviewSpec> = {};
+const frameIds = new Map<PreviewSpec, string>();
+function addFrames(prefix: string, entries: Record<string, PreviewSpec>) {
+  for (const [key, spec] of Object.entries(entries)) {
+    if (!("component" in spec) || frameIds.has(spec)) continue;
+    frameIds.set(spec, `${prefix}-${key}`);
+    PREVIEW_FRAMES[`${prefix}-${key}`] = spec;
+  }
+}
+addFrames("v", PREVIEW_VARIANTS);
+addFrames("s", CATALOG_PREVIEWS);
+
+/** The frame id of a live preview. */
+export function previewFrameId(spec: CatalogPreviewSpec): string | undefined {
+  return frameIds.get(spec);
+}
