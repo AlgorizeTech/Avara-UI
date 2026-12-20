@@ -228,8 +228,8 @@ export const PREVIEW_VARIANTS = {
     component: scene(() => import("./catalog-scenes/OverlayScene")),
     width: LARGE_WIDTH,
     props: {
-      demo: "product-details",
-      demoProps: { variant: "floating-card-glass" },
+      demo: "product-details-floating-card",
+      demoProps: {},
       steps: [],
       minHeight: 0,
       // The shipping, exchange and authenticity strip closing the card is left out of the catalog.

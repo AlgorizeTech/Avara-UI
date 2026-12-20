@@ -1,16 +1,15 @@
 import type { PageVariants } from "./types";
 
 /**
- * Product details: 4 layouts of one registry item (`product-details`), chosen
- * with the `variant` prop. Claims come from
+ * Product details: 8 layouts, each its own registry item. Claims come from
  * src/app/docs/[framework]/product-details/page.mdx.
  */
 export const productDetails: PageVariants = {
   slug: "product-details",
   intro:
-    "An e-commerce product page section. Four layouts in two items (classic and Pro), each with its own structure: two gallery-led layouts, a floating glass card and a full-bleed editorial showcase.",
+    "An e-commerce product page section. Eight sections, each its own registry item (four classic, four Pro), each with its own structure: two gallery-led layouts, a floating glass card and a full-bleed editorial showcase.",
   gotchas: [
-    "The first four are layouts of the one `product-details` item; the four `pro-` ones are layouts of `product-details-pro`, a separate item with the same `variant` values. Install only the item the user picks, and set `variant` from the index.",
+    "Each layout is its own registry item (`product-details-<layout>` or `product-details-pro-<layout>`). Install only the item the user picks; there is no `variant` prop.",
   ],
   variants: [
     {
@@ -21,11 +20,11 @@ export const productDetails: PageVariants = {
       bestFor: ["products sold in several colourways, where each colour has its own photo"],
       avoidIf: ["your product comes in one colour"],
       traits: ["colour swatches", "image follows the swatch", "inner or side-portal zoom"],
-      item: "product-details",
-      demo: "product-details",
+      item: "product-details-color-sync",
+      demo: "product-details-color-sync",
       example: "Color Swatch Synced Image Gallery Details",
-      props: { variant: "color-sync-gallery", zoomMode: "inner" },
-      setProps: { variant: "color-sync-gallery" },
+      props: { zoomMode: "inner" },
+      setProps: { zoomMode: "inner" },
     },
     {
       id: "modern-split-gallery",
@@ -35,11 +34,9 @@ export const productDetails: PageVariants = {
       bestFor: ["a conventional product page with several photos, stock urgency and a specs section"],
       avoidIf: ["you have a single product photo"],
       traits: ["thumbnail rail", "slider arrows and counter", "sticky buy column", "delivery notes"],
-      item: "product-details",
-      demo: "product-details",
+      item: "product-details-split-gallery",
+      demo: "product-details-split-gallery",
       example: "Modern Split Gallery Slider Details",
-      props: { variant: "modern-split-gallery" },
-      setProps: { variant: "modern-split-gallery" },
     },
     {
       id: "floating-card-glass",
@@ -49,11 +46,9 @@ export const productDetails: PageVariants = {
       bestFor: ["footwear and apparel, where picking a size is the main action"],
       avoidIf: ["your product has no sizes", "you need a gallery of many photos"],
       traits: ["single card", "floating thumbnails", "size pills"],
-      item: "product-details",
-      demo: "product-details",
+      item: "product-details-floating-card",
+      demo: "product-details-floating-card",
       example: "Floating Glassmorphism Card Details",
-      props: { variant: "floating-card-glass" },
-      setProps: { variant: "floating-card-glass" },
     },
     {
       id: "bento-editorial-showcase",
@@ -63,11 +58,9 @@ export const productDetails: PageVariants = {
       bestFor: ["a hero product with one standout photograph"],
       avoidIf: ["you only have small or low-resolution product images"],
       traits: ["full-bleed hero", "buy tiles", "thumbnail strip"],
-      item: "product-details",
-      demo: "product-details",
+      item: "product-details-bento-showcase",
+      demo: "product-details-bento-showcase",
       example: "Bento Editorial Showcase Details",
-      props: { variant: "bento-editorial-showcase" },
-      setProps: { variant: "bento-editorial-showcase" },
     },
     {
       id: "pro-color-sync-gallery",
@@ -77,11 +70,11 @@ export const productDetails: PageVariants = {
       bestFor: ["a store that wants the most complete, conversion-first product page"],
       avoidIf: ["your product comes in one colour"],
       traits: ["image follows the swatch","sliding size pill","stock bar","sticky buy bar on phones"],
-      item: "product-details-pro",
-      demo: "product-details-pro",
+      item: "product-details-pro-color-sync",
+      demo: "product-details-pro-color-sync",
       example: "Color Swatch Synced Gallery (Pro)",
-      props: { variant: "color-sync-gallery", zoomMode: "inner" },
-      setProps: { variant: "color-sync-gallery", zoomMode: "inner" },
+      props: { zoomMode: "inner" },
+      setProps: { zoomMode: "inner" },
     },
     {
       id: "pro-modern-split-gallery",
@@ -91,11 +84,9 @@ export const productDetails: PageVariants = {
       bestFor: ["a conventional product page with several photos"],
       avoidIf: ["you have a single product photo"],
       traits: ["swipe and arrow slider","dots and counter","spec, shipping and review tabs"],
-      item: "product-details-pro",
-      demo: "product-details-pro",
+      item: "product-details-pro-split-gallery",
+      demo: "product-details-pro-split-gallery",
       example: "Modern Split Gallery Slider (Pro)",
-      props: { variant: "modern-split-gallery" },
-      setProps: { variant: "modern-split-gallery" },
     },
     {
       id: "pro-floating-card-glass",
@@ -105,11 +96,9 @@ export const productDetails: PageVariants = {
       bestFor: ["footwear and apparel, where picking a size is the main action"],
       avoidIf: ["you need a long page with tabs"],
       traits: ["single tray","thumbnail rail","delivery estimate"],
-      item: "product-details-pro",
-      demo: "product-details-pro",
+      item: "product-details-pro-floating-card",
+      demo: "product-details-pro-floating-card",
       example: "Floating Card (Pro)",
-      props: { variant: "floating-card-glass" },
-      setProps: { variant: "floating-card-glass" },
     },
     {
       id: "pro-bento-editorial-showcase",
@@ -119,11 +108,9 @@ export const productDetails: PageVariants = {
       bestFor: ["a launch page with one standout photograph"],
       avoidIf: ["your photos are small or low resolution"],
       traits: ["full-bleed hero","compact buy tray","thumbnail strip"],
-      item: "product-details-pro",
-      demo: "product-details-pro",
+      item: "product-details-pro-bento-showcase",
+      demo: "product-details-pro-bento-showcase",
       example: "Bento Editorial Showcase (Pro)",
-      props: { variant: "bento-editorial-showcase" },
-      setProps: { variant: "bento-editorial-showcase" },
     },
   ],
 };

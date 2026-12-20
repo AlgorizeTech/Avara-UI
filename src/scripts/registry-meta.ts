@@ -1732,17 +1732,53 @@ export const META: Record<string, ItemMeta> = {
     categories: ["layout", "marketing"],
     docs: "Named exports: ProfilePageSplit and its props type. Takes the same `profile` (ProfileData), defaultTab, onFollowChange, onMessage, onShare and className as profile-page, and shows a finished sample with no `profile`. The identity column sticks on screens from 1024 px up and stacks above the tabs below that. profile-page-parts.tsx installs alongside. Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers.",
   },
-  "product-details": {
+  "product-details-color-sync": {
     description:
-      "A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components featuring split galleries, floating cards, bento hero showcases, and color-synced image previews.",
+      "Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
     categories: ["commerce", "marketing", "layout"],
-    docs: "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `zoomMode`, `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart`, `className`. Each layout has its own top section; all share the Description, Specification and Reviews tabs and a built-in cart. Installs with the Add to cart button, Cart, Star Rating and Tabs.",
+    docs: "Named exports: ProductDetailsColorSync and its ProductDetailsColorSyncProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`. Accepts `zoomMode` (inner or side) as well. Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
   },
-  "product-details-pro": {
+  "product-details-split-gallery": {
     description:
-      "The product details page in the same four layouts, rebuilt as a calm, shadow-lit, conversion-first page: a swipeable gallery that blurs between photos, a sliding size pill, live savings and delivery dates, a stock bar, a sticky buy bar on phones and a reviews tab with a rating breakdown.",
+      "Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
     categories: ["commerce", "marketing", "layout"],
-    docs: "Named exports: ProductDetailsPro and the ProductDetailsProProps, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated, ProductQuestion and ProductAddToBag types. Accepts `variant` (modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `zoomMode` (inner or side, color-sync-gallery only), `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `bundle`, `related`, `questions` (the last three on modern-split-gallery only) and `onAddToBag`. The saving and percentage off are worked out from `price` and `originalPrice`. Installs with ui-animated-icons.",
+    docs: "Named exports: ProductDetailsSplitGallery and its ProductDetailsSplitGalleryProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-floating-card": {
+    description:
+      "Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsFloatingCard and its ProductDetailsFloatingCardProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-bento-showcase": {
+    description:
+      "Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsBentoShowcase and its ProductDetailsBentoShowcaseProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-pro-color-sync": {
+    description:
+      "Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProColorSync and its ProductDetailsProColorSyncProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`. Accepts `zoomMode` (inner or side) as well. The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "product-details-pro-split-gallery": {
+    description:
+      "Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProSplitGallery and its ProductDetailsProSplitGalleryProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`. Also accepts `bundle`, `related` and `questions` for the store sections under the tray. The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "product-details-pro-floating-card": {
+    description:
+      "Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProFloatingCard and its ProductDetailsProFloatingCardProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "product-details-pro-bento-showcase": {
+    description:
+      "Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProBentoShowcase and its ProductDetailsProBentoShowcaseProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
   },
   "image-viewer": {
     description:
@@ -1845,11 +1881,17 @@ export const META: Record<string, ItemMeta> = {
     categories: ["overlays"],
     docs: "Not used on its own: drawer imports it. Exports pillClass(variant) and the PillButtonProps type (variant is primary, soft or plain).",
   },
+  "ui-product-details-pro-kit": {
+    description:
+      "The shared engine of the Pro product details layouts: gallery state, swipe, zoom, lightbox, size pill, stock bar, buy row, store sections and the sticky buy bar. Installs with a Pro product details layout; you rarely add it yourself.",
+    categories: ["commerce"],
+    docs: "Not used on its own: the product-details-pro-* items import it. Exports the useProductDetailsPro hook, which returns the parts a layout arranges (stage, thumbs, priceRow, buyRow, frame and so on), plus SURFACE, TRAY and the ProductDetailsProBaseProps, ProductStoreProps, ProductProColor, ProductSpec and ProductReview types.",
+  },
   "ui-product-details-kit": {
     description:
       "The shared parts of the product details layouts: cart state, swatches, size picker, price tag, stock bar, lightbox, and the Description, Specification and Reviews tabs. Installs with product details; you rarely add it yourself.",
     categories: ["commerce"],
-    docs: "Not used on its own: product-details imports it. Named exports include useProductBuy, StoreBar, Swatches, SizePicker, PriceTag, BuyButton, Lightbox and ProductTabs, plus the ProductColor, ProductSpec and ProductReview types.",
+    docs: "Not used on its own: the product-details-* items import it. Named exports include ProductDetailsFrame, useProductBuy, StoreBar, Swatches, SizePicker, PriceTag, BuyButton, Lightbox and ProductTabs, plus the ProductColor, ProductSpec and ProductReview types.",
   },
   "ui-pill-tabs": {
     description:

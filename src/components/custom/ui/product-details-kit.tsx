@@ -110,7 +110,9 @@ export const DEFAULT_BREAKDOWN = [88, 9, 2, 1, 0];
 /* Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+export const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+export const TINT = "bg-primary/10";
+export const BADGE = "rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary";
 const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
 export const SURFACE =
   "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
@@ -888,5 +890,124 @@ export function ProductTabs({ description, highlights, specs, reviews, breakdown
         },
       ]}
     />
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Frame: the section, tabs and lightbox every layout block shares             */
+/* -------------------------------------------------------------------------- */
+
+export interface ProductDetailsBaseProps {
+  title?: string;
+  price?: string;
+  originalPrice?: string;
+  description?: string;
+  badge?: string;
+  rating?: number;
+  reviewsCount?: number;
+  images?: string[];
+  colors?: ProductColor[];
+  sizes?: string[];
+  /** Units left. Shown in the stock bar. */
+  stock?: number;
+  /** Bullet points in the Description tab. */
+  highlights?: string[];
+  /** Rows of the Specification tab. */
+  specs?: ProductSpec[];
+  /** Cards of the Reviews tab. They filter by star, sort and verified buyers. */
+  reviews?: ProductReview[];
+  /** Percent of 5, 4, 3, 2 and 1 star reviews, for the clickable rating bars. */
+  breakdown?: number[];
+  /** Called each time the cart quantity of the chosen colour and size goes up. */
+  onAddToCart?: (item: AddedItem) => void;
+  className?: string;
+}
+
+/** Everything a layout needs, resolved once so no layout reads a raw prop. */
+export interface ProductLayoutProps {
+  title: string;
+  price: string;
+  originalPrice: string;
+  description: string;
+  badge: string;
+  rating: number;
+  reviewsCount: number;
+  images: string[];
+  colors: ProductColor[];
+  sizes: string[];
+  stock: number;
+  zoomMode: "inner" | "side";
+  buy: ProductBuy;
+  /** The photo on show in the gallery layouts, and the way to change it. */
+  photo: number;
+  setPhoto: (index: number) => void;
+  expand: () => void;
+  /** Scale of the product photo for the chosen size. */
+  scale: number;
+}
+
+export function ProductDetailsFrame({
+  layout: Layout,
+  zoomMode = "inner",
+  title = "Nike Air Max Pulse 2026",
+  price = "$189.99",
+  originalPrice = "$240.00",
+  description = "Engineered with reactive Air Cushioning and breathable Flyknit upper for high-performance city workouts and daily street style.",
+  badge = "Special Edition",
+  rating = 4.9,
+  reviewsCount = 284,
+  images = DEFAULT_IMAGES,
+  colors = DEFAULT_COLORS,
+  sizes = DEFAULT_SIZES,
+  stock = 4,
+  highlights = DEFAULT_HIGHLIGHTS,
+  specs = DEFAULT_SPECS,
+  reviews = DEFAULT_REVIEWS,
+  breakdown = DEFAULT_BREAKDOWN,
+  onAddToCart,
+  className,
+}: ProductDetailsBaseProps & {
+  zoomMode?: "inner" | "side";
+  layout: React.ComponentType<ProductLayoutProps>;
+}) {
+  const buy = useProductBuy({ title, price, images, colors, sizes, onAddToCart });
+  const [photo, setPhoto] = useState(0);
+  const [open, setOpen] = useState(false);
+  const scale = sizeScale(sizes, buy.size);
+
+  return (
+    <section className={cn("w-full overflow-hidden px-4 py-8 text-foreground sm:px-6 sm:py-12", className)}>
+      <div className="mx-auto max-w-7xl space-y-10 sm:space-y-12">
+        <Layout
+          title={title}
+          price={price}
+          originalPrice={originalPrice}
+          description={description}
+          badge={badge}
+          rating={rating}
+          reviewsCount={reviewsCount}
+          images={images}
+          colors={colors}
+          sizes={sizes}
+          stock={stock}
+          zoomMode={zoomMode}
+          buy={buy}
+          photo={photo}
+          setPhoto={setPhoto}
+          expand={() => setOpen(true)}
+          scale={scale}
+        />
+        <ProductTabs
+          description={description}
+          highlights={highlights}
+          specs={specs}
+          reviews={reviews}
+          breakdown={breakdown}
+          rating={rating}
+          reviewsCount={reviewsCount}
+        />
+      </div>
+      {open && <Lightbox images={images} index={photo} onIndex={setPhoto} scale={scale} onClose={() => setOpen(false)} />}
+    </section>
   );
 }

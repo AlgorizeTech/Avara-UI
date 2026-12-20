@@ -65,7 +65,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Pages & App Screens**
 
-- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): An e-commerce product page section in four layouts, with a synced image gallery.
+- [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): Eight e-commerce product page sections, four classic and four Pro. Each is its own install, so you only take the layout you want.
 
 **More Sections**
 

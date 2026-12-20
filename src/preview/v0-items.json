@@ -931,17 +931,29 @@
     "comparison-table": "Pricing — Comparison table",
     "usage-slider": "Pricing — Usage slider"
   },
-  "product-details": {
-    "color-swatch-synced-image-gallery-details": "Product Details — Color Swatch Synced Image Gallery Details",
-    "modern-split-gallery-slider-details": "Product Details — Modern Split Gallery Slider Details",
-    "floating-glassmorphism-card-details": "Product Details — Floating Glassmorphism Card Details",
-    "bento-editorial-showcase-details": "Product Details — Bento Editorial Showcase Details"
+  "product-details-color-sync": {
+    "color-swatch-synced-image-gallery-details": "Product Details Color Sync — Color Swatch Synced Image Gallery Details"
   },
-  "product-details-pro": {
-    "color-swatch-synced-gallery-pro": "Product Details Pro — Color Swatch Synced Gallery (Pro)",
-    "modern-split-gallery-slider-pro": "Product Details Pro — Modern Split Gallery Slider (Pro)",
-    "floating-card-pro": "Product Details Pro — Floating Card (Pro)",
-    "bento-editorial-showcase-pro": "Product Details Pro — Bento Editorial Showcase (Pro)"
+  "product-details-split-gallery": {
+    "modern-split-gallery-slider-details": "Product Details Split Gallery — Modern Split Gallery Slider Details"
+  },
+  "product-details-floating-card": {
+    "floating-glassmorphism-card-details": "Product Details Floating Card — Floating Glassmorphism Card Details"
+  },
+  "product-details-bento-showcase": {
+    "bento-editorial-showcase-details": "Product Details Bento Showcase — Bento Editorial Showcase Details"
+  },
+  "product-details-pro-color-sync": {
+    "color-swatch-synced-gallery-pro": "Product Details Pro Color Sync — Color Swatch Synced Gallery (Pro)"
+  },
+  "product-details-pro-split-gallery": {
+    "modern-split-gallery-slider-pro": "Product Details Pro Split Gallery — Modern Split Gallery Slider (Pro)"
+  },
+  "product-details-pro-floating-card": {
+    "floating-card-pro": "Product Details Pro Floating Card — Floating Card (Pro)"
+  },
+  "product-details-pro-bento-showcase": {
+    "bento-editorial-showcase-pro": "Product Details Pro Bento Showcase — Bento Editorial Showcase (Pro)"
   },
   "profile-card": {
     "aurora": "Profile Card — Aurora",

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-details-pro-color-sync",
+  "title": "Product Details Pro Color Sync",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-product-details-pro-kit.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/ProductDetailsProColorSyncBlock.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  SURFACE,\n  TRAY,\n  useProductDetailsPro,\n  type ProductDetailsProBaseProps,\n} from \"@/components/custom/ui/product-details-pro-kit\";\n\nexport type {\n  ProductAddToBag,\n  ProductBundleItem,\n  ProductProColor,\n  ProductQuestion,\n  ProductRelated,\n  ProductReview,\n  ProductSpec,\n} from \"@/components/custom/ui/product-details-pro-kit\";\n\nexport type ProductDetailsProColorSyncProps = ProductDetailsProBaseProps & {\n  /** Zoom inside the frame, or in a window beside it. */\n  zoomMode?: \"inner\" | \"side\";\n};\n\nexport function ProductDetailsProColorSync(props: ProductDetailsProColorSyncProps) {\n  const {\n    ratingRow,\n    heading,\n    priceRow,\n    stage,\n    blurb,\n    stockBar,\n    colourPicker,\n    sizePicker,\n    paymentPicker,\n    buyRow,\n    trust,\n    zoom,\n    zoomMode,\n    photo,\n    active,\n    frame,\n  } = useProductDetailsPro({ ...props, variant: \"color-sync-gallery\" });\n\n  return frame(\n    <div className=\"mx-auto max-w-7xl space-y-6 sm:space-y-10\">\n      <div className=\"flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between\">\n        <div className=\"space-y-3\" data-reveal>\n          {ratingRow()}\n          {heading(\"text-2xl sm:text-4xl lg:text-5xl\")}\n        </div>\n        <div className=\"shrink-0\" data-reveal>\n          {priceRow({ size: \"text-3xl sm:text-4xl\" })}\n        </div>\n      </div>\n\n      <div className=\"grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8\">\n        <div className=\"relative lg:col-span-7\" data-reveal>\n          {stage({ lens: true, className: cn(\"rounded-[1.75rem] sm:rounded-[2rem]\", SURFACE, zoomMode === \"inner\" ? \"cursor-crosshair\" : \"cursor-zoom-in\") })}\n          {zoomMode === \"side\" && zoom.visible && (\n            <div\n              aria-hidden\n              className={cn(\"pointer-events-none absolute left-[calc(100%+24px)] top-0 z-50 hidden aspect-square w-[420px] overflow-hidden rounded-[1.75rem] bg-card lg:block\", TRAY)}\n              style={{\n                backgroundImage: `url(${photo(active)})`,\n                backgroundPosition: `${zoom.x}% ${zoom.y}%`,\n                backgroundSize: \"280%\",\n                backgroundRepeat: \"no-repeat\",\n              }}\n            >\n              <span className=\"absolute bottom-4 left-4 rounded-full bg-card px-3 py-1.5 text-xs font-medium text-foreground shadow-sm\">2.8x HD zoom</span>\n            </div>\n          )}\n        </div>\n\n        <div className={cn(\"space-y-6 p-5 sm:p-7 lg:col-span-5\", TRAY)} data-reveal>\n          {blurb()}\n          {stockBar()}\n          {colourPicker()}\n          {sizePicker()}\n          {paymentPicker()}\n          {buyRow()}\n          {trust()}\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport default ProductDetailsProColorSync;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/ProductDetailsProColorSyncBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: ProductDetailsProColorSync and its ProductDetailsProColorSyncProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`. Accepts `zoomMode` (inner or side) as well. The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  "categories": [
+    "commerce",
+    "marketing",
+    "layout"
+  ],
+  "type": "registry:component"
+}
