@@ -18,7 +18,7 @@
       "target": "components/custom/blocks/PropertyMapBlock.tsx"
     }
   ],
-  "docs": "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`. Saving a listing is local state; wire it up through `onSelect` if you need to persist.",
+  "docs": "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. Saving a listing is local state; wire it up through `onItemClick` if you need to persist.",
   "categories": [
     "maps",
     "data-display"

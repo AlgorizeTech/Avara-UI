@@ -16,7 +16,8 @@ export interface TableFeature {
   helpText?: string;
 }
 export interface TableSection {
-  title: string;
+  /** Optional group label. Leave it out for one continuous table. */
+  title?: string;
   features: TableFeature[];
 }
 export interface PricingTableData {
@@ -81,9 +82,9 @@ export function PricingTable({
     <div className="@container/pricing w-full h-full" style={style}>
       <div className="flex flex-col gap-6 @min-[52rem]/pricing:hidden w-full h-full">
         {(badgeText || title || subtitle) && (
-          <div className="p-6 rounded-lg border border-border bg-background shadow-sm space-y-2.5 text-left">
+          <div className="space-y-2.5 text-left">
             {badgeText && (
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted border border-border text-[11px] font-semibold uppercase tracking-wider text-foreground">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">
                 <CheckCircle2 className={cn("w-3.5 h-3.5", theme.text)} />
                 <span>{badgeText}</span>
               </div>
@@ -104,18 +105,14 @@ export function PricingTable({
           <div
             key={plan.id}
             className={cn(
-              "overflow-hidden rounded-lg border bg-background shadow-sm",
-              plan.featured
-                ? theme.border
-                : "border-border",
+              "overflow-hidden rounded-xl border bg-card",
+              plan.featured ? theme.border : "border-border",
             )}
           >
             <div
               className={cn(
                 "p-6 border-b border-border",
-                plan.featured
-                  ? theme.bgSoft
-                  : "bg-muted",
+                plan.featured ? theme.bgTint : "bg-muted/40",
               )}
             >
               <h4
@@ -139,13 +136,15 @@ export function PricingTable({
             </div>
             {data.sections.map((section, sIdx) => (
               <div key={sIdx}>
-                <div className="px-6 py-2.5 bg-muted/80 border-b border-border font-semibold text-xs text-foreground uppercase tracking-wider">
-                  {section.title}
-                </div>
+                {section.title && (
+                  <div className="px-6 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {section.title}
+                  </div>
+                )}
                 {section.features.map((feature, fIdx) => (
                   <div
                     key={fIdx}
-                    className="px-6 py-3 flex items-center justify-between gap-4 border-b border-border last:border-b-0"
+                    className="px-6 py-3 flex items-center justify-between gap-4 border-b border-border/60 last:border-b-0"
                   >
                     <span className="flex items-center gap-2 text-sm text-muted-foreground min-w-0">
                       <FeatureLabel feature={feature} />
@@ -161,12 +160,12 @@ export function PricingTable({
         ))}
       </div>
 
-      <div className="hidden @min-[52rem]/pricing:block w-full h-full overflow-hidden border border-border rounded-lg bg-background shadow-sm">
+      <div className="hidden @min-[52rem]/pricing:block w-full h-full">
         {(badgeText || title || subtitle) && (
-          <div className="px-6 py-6 bg-card border-b border-border flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="px-2 pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               {badgeText && (
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-muted border border-border text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">
                   <CheckCircle2 className={cn("w-3.5 h-3.5", theme.text)} />
                   <span>{badgeText}</span>
                 </div>
@@ -186,7 +185,7 @@ export function PricingTable({
         )}
         <div className="w-full h-full overflow-x-auto">
           <div className="w-full h-full min-w-[800px]">
-            <div className="grid grid-cols-4 bg-muted border-b border-border">
+            <div className="grid grid-cols-4 border-b border-border">
               <div className="p-6 flex items-end">
                 <h3 className="font-semibold text-xl text-foreground">
                   Compare Plans
@@ -196,8 +195,8 @@ export function PricingTable({
                 <div
                   key={plan.id}
                   className={cn(
-                    "p-6 text-center border-l border-border relative",
-                    plan.featured ? theme.bgSoft : "",
+                    "p-6 text-center relative",
+                    plan.featured ? cn("rounded-t-xl", theme.bgTint) : "",
                   )}
                 >
                   {plan.featured && (
@@ -230,18 +229,15 @@ export function PricingTable({
             </div>
             {data.sections.map((section, sIdx) => (
               <div key={sIdx}>
-                <div className="grid grid-cols-4 bg-muted/80 border-b border-border">
-                  <div className="p-4 font-semibold text-sm text-foreground uppercase tracking-wider">
+                {section.title && (
+                  <div className="px-4 pb-2 pt-6 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                     {section.title}
                   </div>
-                  <div className="border-l border-border"></div>
-                  <div className="border-l border-border"></div>
-                  <div className="border-l border-border"></div>
-                </div>
+                )}
                 {section.features.map((feature, fIdx) => (
                   <div
                     key={fIdx}
-                    className="grid grid-cols-4 border-b border-border transition-colors"
+                    className="grid grid-cols-4 border-b border-border/60 last:border-b-0"
                   >
                     <div className="p-4 flex items-center gap-2 text-sm text-muted-foreground">
                       <FeatureLabel feature={feature} />
@@ -250,8 +246,8 @@ export function PricingTable({
                       <div
                         key={vIdx}
                         className={cn(
-                          "p-4 flex items-center justify-center border-l border-border",
-                          data.plans[vIdx].featured ? theme.bgSoft : "",
+                          "p-4 flex items-center justify-center",
+                          data.plans[vIdx].featured ? theme.bgTint : "",
                         )}
                       >
                         {renderFeatureValue(val)}

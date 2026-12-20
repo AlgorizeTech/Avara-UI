@@ -74,6 +74,15 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "AiChatWorkspace.tsx": "ai-chat-workspace",
   "Fleet-map.tsx": "fleet-map",
   "Support-dashboard.tsx": "support-dashboard",
+  "FinanceDashboardBlock.tsx": "dashboard-finance",
+  "LogisticsDashboardBlock.tsx": "dashboard-logistics",
+  "BankingDashboardBlock.tsx": "dashboard-banking",
+  "SalesDashboardBlock.tsx": "dashboard-sales",
+  "InvoiceDashboardBlock.tsx": "dashboard-invoice",
+  "CommerceDashboardBlock.tsx": "dashboard-commerce",
+  "SidebarFloatingRailBlock.tsx": "sidebar-floating-rail",
+  "WalletDashboardBlock.tsx": "dashboard-wallet",
+  "SidebarPillRailBlock.tsx": "sidebar-pill-rail",
   "DesignComponentsFolder.tsx": "design-components-folder",
   "DesignFolderCards.tsx": "design-folder-cards",
   "DesignFolderScene.tsx": "design-folder-scene",
@@ -84,6 +93,9 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "CounterTrendCardsBlock.tsx": "counter-trend-cards",
   "CounterScrubCardsBlock.tsx": "counter-scrub-cards",
   "CtaSectionBlock.tsx": "cta-section",
+  "NavbarPillBlock.tsx": "navbar-pill",
+  "NavbarMegaBlock.tsx": "navbar-mega",
+  "NavbarSimpleBlock.tsx": "navbar-simple",
   "WalletBlock.tsx": "wallet",
   "WalletStackBlock.tsx": "wallet-stack",
   "WalletBalanceBlock.tsx": "wallet-balance",
@@ -94,14 +106,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
   "ScrollSplitCardsBlock.tsx": "scroll-split-cards",
-  "ErrorBlock.tsx": "error",
-  "NotFoundBlock.tsx": "not-found",
   "DesignsToolkitBlock.tsx": "designs-toolkit",
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
+  "HoverPeekPopupBlock.tsx": "hover-peek-popup",
   "StoreLocatorBlock.tsx": "store-locator",
   "PropertyMapBlock.tsx": "property-map",
   "RouteMapBlock.tsx": "route-map",
@@ -112,12 +123,19 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "hover-peek-popup": {
+    title: "Hover Peek Popup",
+    description:
+      "An editorial statement where hovering a highlighted phrase blurs open a soft panel: a newsletter sign-up, a contact form with channel logos, or a chatbot. Opens on hover, tap or keyboard focus.",
+    categories: ["marketing", "forms", "typography"],
+    docs: "Named exports: HoverPeekPopup (the statement, `popups` is `{ id, word, content, side? }[]`), the ready-made panels HoverPeekNewsletter, HoverPeekContact and HoverPeekChat, and the types. Built on the Popover block: blur-and-rise entrance with rows arriving one by one, collision flipping, Escape and outside press close. A panel opens on hover, tap or focus and closes only on Escape, an outside press or its close button; forms show their thank-you in place. `logo` takes an image URL or any node. Reduced motion shows the end state.",
+  },
   "hover-peek": {
     title: "Hover Peek",
     description:
-      "An editorial manifesto typography section with interactive word hovers that smoothly reveal a slow-zooming physical deck of 8 stacking nature images.",
+      "An editorial manifesto typography section with interactive word hovers that blur a tilted deck of photos in under the cursor, then let them drift away.",
     categories: ["marketing", "layout", "typography"],
-    docs: "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Features 8-image progressive card stacking on hover, alternating physical card tilts, smooth modal zoom-in, responsive layout, and theme color accent.",
+    docs: "Named exports: HoverPeek, DEFAULT_HOVER_PEEK_HIGHLIGHTS, DEFAULT_STATEMENT, HoverPeekHighlight, HoverPeekProps. Progressive card stacking on hover with alternating tilts, a soft blur-in and blur-out, keyboard focus and tap support, reduced motion, responsive card size and a theme colour accent.",
   },
   "arc-process": {
     title: "Arc Process",
@@ -154,108 +172,86 @@ export const META: Record<string, ItemMeta> = {
     categories: ["scroll", "marketing", "data-display"],
     docs: "Named export: ModernScrollStack (also default export), DEFAULT_MODERN_SCROLL_STACK_ITEMS, ModernScrollStackItem, and ModernScrollStackProps.",
   },
-  "not-found": {
-    title: "Not Found",
-    description:
-      "Deprecated all-in-one wrapper for the six not-found designs. Install not-found-hyperspace, not-found-animated-beam, not-found-quantum-hologram, not-found-kinetic-wireframe, not-found-aurora-glass or not-found-component-wall instead.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Default and named export: NotFoundSection, which renders the matching design from `variant` (hyperspace | animated-beam-border | quantum-hologram | kinetic-wireframe | spatial-portal | infinite-horizon | dimensional-portal | portal | aurora-glass | component-wall | mosaic-wall | card-wall). It also re-exports the six design components (HyperspaceNotFoundSection, AnimatedBeamNotFoundSection, QuantumHologramNotFoundSection, KineticWireframeNotFoundSection, AuroraGlassNotFoundSection, ComponentWallNotFoundSection), SpatialPortalNotFoundSection, NotFoundAction and ShortcutItem, and therefore installs all six. Import the per-design files in new code.",
-  },
   "not-found-hyperspace": {
     title: "Not Found Hyperspace",
     description:
-      "A full-page 404 with an ambient radial glow, a masked cyber grid, a rotating compass badge and a shortcuts card. Use it as the missing-route page of a docs or developer site.",
+      "A full-page 404 with light streaks that fly out of a soft glow behind a focus-pulled 404, plus buttons and a shortcuts pill track with a sliding hover pill.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `badge`, `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: HyperspaceNotFoundSection and the HyperspaceNotFoundSectionProps type. Pass `code` (default \"404\"), `title`, `description`, `primaryAction` and `secondaryAction` ({ label, href?, onClick?, icon? }), `shortcutsTitle`, `shortcuts` ({ label, href?, onClick?, icon? }[]), `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
   "not-found-animated-beam": {
-    title: "Not Found Animated Beam",
+    title: "Not Found Blueprint",
     description:
-      "A full-page 404 drawn as a zero-shadow CAD blueprint with a drafting ruler, animated beam borders and a tactical shortcuts directory.",
+      "A full-page 404 drawn as a CAD floor plan that sketches itself in, with a dimension line, a marked gap where the route is missing, a scan beam and a sheet index of links.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: AnimatedBeamNotFoundSection and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: AnimatedBeamNotFoundSection (the blueprint design; the item name is kept so existing installs keep working) and the AnimatedBeamNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `sheet` (the title-block label), `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-quantum-hologram": {
-    title: "Not Found Quantum Hologram",
+  "not-found-search": {
+    title: "Not Found Search",
     description:
-      "A full-page 404 with a gyroscopic hologram, orbiting rings and a recovery trajectories card. Use it for sci-fi and developer-tool sites.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: QuantumHologramNotFoundSection and the QuantumHologramNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color` and `className`. Installs ui-not-found-types.",
+      "A full-page 404 with a search field and a suggestions card. Category tabs use a sliding pill, the rows filter as you type and share a sliding hover pill.",
+    categories: ["marketing", "layout", "feedback", "forms"],
+    docs: "Named and default export: SearchNotFoundSection and the SearchNotFoundSectionProps type. Pass `suggestions` (NotFoundSuggestion[]: { label, description?, href, category?, icon? }; each category becomes a tab), `placeholder`, `onSearch(query)` for the submit, `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-kinetic-wireframe": {
-    title: "Not Found Kinetic Wireframe",
+  "not-found-broken-link": {
+    title: "Not Found Broken Link",
     description:
-      "A full-page 404 with a colour-animated 404 over a kinetic radar wireframe and an infinite horizon. It has no shortcuts card.",
+      "A full-page 404 with a plug and a socket that drift toward each other, the failed address in a small chip, and a shortcuts pill track.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: KineticWireframeNotFoundSection (also SpatialPortalNotFoundSection in the not-found item) and the KineticWireframeNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: BrokenLinkNotFoundSection and the BrokenLinkNotFoundSectionProps type. Pass `path` (the failed address, shown struck through), `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-aurora-glass": {
-    title: "Not Found Aurora Glass",
+  "not-found-map": {
+    title: "Not Found Map",
     description:
-      "A full-page 404 on a floating glass card over aurora light and an orbital portal. It has no shortcuts card.",
+      "A full-page 404 over drifting topographic contours, with a dashed route that draws itself to a bobbing pin marked with a question mark. Good for shops, travel and delivery sites.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: AuroraGlassNotFoundSection and the AuroraGlassNotFoundSectionProps type. Pass `code`, `badge`, `title`, `description`, `primaryAction`, `secondaryAction`, `color` and `className`. Installs ui-not-found-types.",
+    docs: "Named and default export: MapNotFoundSection and the MapNotFoundSectionProps type. Pass `code`, `title`, `description`, `primaryAction`, `secondaryAction`, `shortcutsTitle`, `shortcuts`, `showShortcuts`, `color`, `linkComponent` and `className`. Installs ui-not-found-parts, ui-not-found-types and ui-animated-icons.",
   },
-  "not-found-component-wall": {
-    title: "Not Found Component Wall",
+  "ui-not-found-parts": {
     description:
-      "A decorative 404 mosaic of rounded component screenshots that form the digits 4, 0, 4, with no text. The card images load from Cloudinary.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ComponentWallNotFoundSection and the ComponentWallNotFoundSectionProps type. It reads only `color` and `className`; it renders no copy, buttons or shortcuts. The cards and their images are constants at the top of the file. Installs ui-not-found-types.",
+      "The shared pieces of the not-found designs: the section shell that pauses off screen, the blur-in entrance keyframes, the two action buttons and the shortcuts list with a sliding hover pill.",
+    categories: ["marketing", "feedback"],
+    docs: "Exports NotFoundShell, NotFoundActions, NotFoundShortcuts, rise, seeded and the NOT_FOUND_TRAY, NOT_FOUND_WELL and NOT_FOUND_EASE class strings. Not used on its own.",
   },
   "ui-not-found-types": {
     description:
-      "The ShortcutItem and NotFoundAction types and the shared props used by the six not-found items.",
+      "The ShortcutItem, NotFoundAction and NotFoundSuggestion types and the shared props used by the not-found items.",
     categories: ["marketing", "feedback"],
-    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundBaseProps, NotFoundShortcutProps and NotFoundWallProps. Not used on its own.",
-  },
-  error: {
-    title: "Error",
-    description:
-      "Deprecated all-in-one wrapper for the five error designs. Install error-terminal, error-modern-radar, error-service-pipeline, error-quantum-glitch or error-prismatic-glass instead.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Default and named export: ErrorSection, which renders the matching design from `variant` (terminal | modern-animated | cosmic-pulse | service-pipeline | pipeline | quantum-glitch | quantum-hud | prismatic-glass | prismatic | aurora-prism). It also re-exports ErrorTerminal, ErrorModernRadar, ErrorServicePipeline, ErrorQuantumGlitch, ErrorPrismaticGlass and their prop types, and therefore installs all five. Import the per-design files in new code.",
+    docs: "Type exports only: ShortcutItem, NotFoundAction, NotFoundSuggestion, NotFoundBaseProps and NotFoundShortcutProps. Not used on its own.",
   },
   "error-terminal": {
     title: "Error Terminal",
     description:
-      "A full-page error screen styled as a cyberpunk diagnostic terminal, with a stack trace you can copy, and retry and home actions. Use it for developer tools and root error boundaries.",
+      "A full-page error screen as a soft diagnostic console, with Trace, Request and Runtime tabs on a sliding pill, one-click copy, and retry and home actions. Use it for developer tools and root error boundaries.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library.",
+    docs: "Named and default export: ErrorTerminal and the ErrorTerminalProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorDetails` (shown on the Trace tab), `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. The copy button needs a secure context (HTTPS or localhost). No animation library; motion stops under prefers-reduced-motion.",
   },
-  "error-modern-radar": {
-    title: "Error Modern Radar",
+  "error-unplugged": {
+    title: "Error Unplugged",
     description:
-      "A full-page error screen with counter-rotating orbital rings, a sweeping radar and live service health pills. Use it for a calm SaaS error boundary.",
+      "A full-page error screen with an illustration of a cable pulled from its socket, a flickering spark and a large soft status number. Use it for a friendly 500 page in a consumer or SaaS app.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorModernRadar and the ErrorModernRadarProps type. Pass `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]: name, status, latency), `onRetry`, `onHome`, `onSupport` and `className`. The trace drawer opens on click. CSS motion stops under prefers-reduced-motion.",
+    docs: "Named and default export: ErrorUnplugged and the ErrorUnpluggedProps type. Pass `errorCode` (default \"500\"), `title`, `description`, `errorId` (shown as a copyable reference), `onRetry`, `onHome`, `onSupport` and `className`. It draws no surface of its own, so it sits on your page background. No animation library; motion stops under prefers-reduced-motion.",
   },
-  "error-service-pipeline": {
-    title: "Error Service Pipeline",
+  "error-status-board": {
+    title: "Error Status Board",
     description:
-      "A full-page error screen that draws the request path as an animated service topology with the failing node, a heartbeat flatline and a remediation playbook.",
+      "A full-page incident screen with a Services tab (health, 30-day bars, latency) and a Timeline tab on a sliding pill. Use it for a 503 page on a platform that publishes its own status.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorServicePipeline and the ErrorServicePipelineProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. A trace / remediation tab switches the lower panel. CSS motion stops under prefers-reduced-motion.",
+    docs: "Named and default export: ErrorStatusBoard and the ErrorStatusBoardProps and IncidentUpdate types. Pass `services` (ServiceStatusItem[]: name, status, latency), `updates` (IncidentUpdate[]: time, label, state), `title`, `description`, `errorId` (the incident id), `onRetry`, `onHome`, `onSupport` (the subscribe action) and `className`. Both tabs stay mounted, so the card never changes height. No animation library; motion stops under prefers-reduced-motion.",
   },
-  "error-quantum-glitch": {
-    title: "Error Quantum Glitch",
+  "error-maintenance": {
+    title: "Error Maintenance",
     description:
-      "A full-page error screen as a two-column bento HUD with chromatic glitch type, crash vitals and a memory hex dump. Use it for AI and cloud tools.",
+      "A full-page maintenance screen with a live countdown, an animated server rack and a notify-me email field. Use it for planned downtime and 503 pages.",
     categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorQuantumGlitch and the ErrorQuantumGlitchProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
-  },
-  "error-prismatic-glass": {
-    title: "Error Prismatic Glass",
-    description:
-      "A full-page error screen with a floating glass crystal, a spinning rainbow halo and liquid aurora glow. Use it for a soft, consumer-facing error page.",
-    categories: ["marketing", "layout", "feedback"],
-    docs: "Named and default export: ErrorPrismaticGlass and the ErrorPrismaticGlassProps type. Pass `errorCode`, `title`, `description`, `errorDetails`, `errorId`, `services` (ServiceStatusItem[]), `onRetry`, `onHome`, `onSupport` and `className`. CSS motion stops under prefers-reduced-motion.",
+    docs: "Named and default export: ErrorMaintenance and the ErrorMaintenanceProps type. Pass `resumeAt` (Date, timestamp or ISO string; the countdown starts after mount), `errorCode` (default \"503\"), `title`, `description`, `onNotify(email)` (may be async), and `className`. No animation library; motion stops under prefers-reduced-motion.",
   },
   "ui-error-kit": {
     description:
-      "The ServiceStatusItem type, shared base props and the copy and retry hook used by the five error items.",
+      "The ServiceStatusItem type, shared base props, the copy and retry hook, the arrival and soft-loop hooks, and the status chip, copy chip and action row used by the four error items.",
     categories: ["marketing", "feedback"],
-    docs: "Named exports: useErrorActions, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
+    docs: "Named exports: useErrorActions, useErrorArrival, useSoftLoop, ErrorActions, StatusChip, CopyChip, PulseDot, ERROR_TRAY, ErrorSectionBaseProps and the ServiceStatusItem type. Not used on its own.",
   },
   "secure-envelope": {
     description:
@@ -341,6 +337,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "layout"],
     docs: "Named exports: FAQVeloceSection (also default) and the VeloceFAQItem type; sample data VELOCE_FAQ_ITEMS lives in faq-veloce-data.ts, which installs alongside. Items are { id, question, answer } and the answer can be any node. `title` breaks lines on `\\n`. `defaultOpenIds` sets which questions open first; any number can be open. The card takes `ctaEyebrow` (pass an empty string to drop the card), `ctaTitle`, `ctaLabel` and either `ctaHref` or `onCtaClick`; `ctaAction` replaces the button with your own node. No animation library: all motion is CSS.",
   },
+  "ui-platform-grid-kit": {
+    description:
+      "The shared parts of the Platform Grid showcase items: a dependency-free entrance layer, the dark-mode flag, the flipping and counting numbers, and the looping icons.",
+    categories: ["marketing", "utilities"],
+    docs: "Not used on its own: the platform-grid-segments, -compose, -growth and -plans items import it. Named exports include m (div, span, p, h3, button, img, svg, path, circle with initial, animate, whileInView and transition props), useReducedMotion, useIsDark, AnimatedCounter, FlipCounter, LoopingAnimatedIcon, RadarIconBadge, AnimatedEyeIcon and AnimatedTransactionalIcon.",
+  },
   "ui-faq-kit": {
     description:
       "The shared question list behind the FAQ items: one card per question, in the Accordion inset style, with the answer in a soft well. Installs with them; you rarely add it yourself.",
@@ -409,9 +411,9 @@ export const META: Record<string, ItemMeta> = {
   },
   dashboard: {
     description:
-      "An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors. Three looks: classic, glass, and liquid-glass (using LiquidGlassWrapper, LiquidGlassBackground, and LiquidGlassSvgFilter).",
+      "An admin dashboard home: greeting with all-time totals, a period switch, an overview chart with a tab per metric, activity feed, traffic sources, visitors by country and top authors.",
     categories: ["data-display", "layout"],
-    docs: "Named exports: Dashboard (also the default) plus LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter, and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardPayment, DashboardLinks, DashboardPeriod and DashboardVariant types. variant: 'classic' (default) | 'glass' | 'liquid-glass'; all read the same props, and glass/liquid-glass also read `payments`, `totals[].metric` / `href` and `activity[].person` / `avatar`. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree.",
+    docs: "Named exports: Dashboard (also the default) and the DashboardMetric, DashboardPoint, DashboardTotal, DashboardActivity, DashboardShare, DashboardAuthor, DashboardLinks and DashboardPeriod types. Every number comes from props: `metrics` carry a series per period (day | week | month, oldest first) and an optional `change` per period; `sources`, `countries` and `authors` are keyed by period; `activity` items have a type of user | post | payment | message. Pass `linkComponent` (e.g. next/link) for the panel links and `onExport` to replace the built-in CSV. Composes toggle-group (segmented), chart and popover. Clock-dependent text renders after mount, so server and client markup agree.",
   },
   "counter-section": {
     description:
@@ -683,7 +685,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A dense rail of thin marks, one per message, that expands into a labelled list on hover — a minimap for long chats. Use it beside a conversation to jump between messages.",
     categories: ["navigation", "communication"],
-    docs: "Named export: ConversationTimeline (plus the TimelineCheckpoint type). `checkpoints` is `{ id, label, sublabel?, role? }[]`, `activeId` marks the selected row with `accent` and `onSelect` receives a clicked id. `side` puts labels left or right; `rowHeight` / `collapsedRowHeight` set the expanded and resting row sizes, `visibleCount` caps rows before scrolling and `labelWidth` fixes the label column. Hover or focus expands it; touch devices stay expanded; respects prefers-reduced-motion.",
+    docs: "Named export: ConversationTimeline (plus the TimelineCheckpoint type). `checkpoints` is `{ id, label, sublabel?, role? }[]`, `activeId` marks the selected row with `accent` and `onItemClick` receives a clicked id. `side` puts labels left or right; `rowHeight` / `collapsedRowHeight` set the expanded and resting row sizes, `visibleCount` caps rows before scrolling and `labelWidth` fixes the label column. Hover or focus expands it; touch devices stay expanded; respects prefers-reduced-motion.",
   },
   "copy-button": {
     description:
@@ -771,7 +773,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "The shadcn date grid: a react-day-picker calendar styled with theme tokens, with a month and year dropdown option. Use it inside a form, popover or card to pick a day or a range.",
     categories: ["forms", "dates"],
-    docs: "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onSelect`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`.",
+    docs: "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onItemClick`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`.",
   },
   "cash-calendar": {
     description:
@@ -813,7 +815,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "The shared pieces behind the table and data-table items: the tray look, a sliding pill track, checkbox, round action button, search field, popover menu, floating selection bar, sortable header button, person and badge cells, and CSV export.",
     categories: ["data-display", "utilities"],
-    docs: "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onSelect, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula.",
+    docs: "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onItemClick, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula.",
   },
   "ui-multi-select": {
     description:
@@ -943,25 +945,133 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
     categories: ["navigation"],
-    docs: "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onSelect` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens.",
+    docs: "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onItemClick` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens.",
   },
-  sidebar: {
+  "sidebar-categorized": {
     description:
-      "A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
+      "A categorized dashboard sidebar with a workspace switcher, labelled groups with count badges, a sliding active pill, a profile bar with a Light / Dark switch, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a SaaS or admin dashboard.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release).",
+    docs: "Named exports: CategorizedSidebar, CategorizedSidebarProvider, CategorizedSidebarTrigger and the types CategorizedSidebarProps, CategorizedSidebarWorkspace, CategorizedSidebarGroup, CategorizedSidebarItem, CategorizedSidebarLabels, CategorizedSidebarUser. It is the `tint` skin of GroupedSidebar with a workspace switcher and CompactSidebarFooter (both install alongside). Wrap the page in CategorizedSidebarProvider. Pass `workspaces` ({ id, name, badge?, description? }[]; two or more show the switcher), `groups` (as GroupedSidebar: items with badge or children), `labels`, `user` ({ name, caption?, image?, online? }), `workspaceId` / `onWorkspaceChange`, `activeId` / `onNavigate`, `theme` / `onThemeChange`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by CategorizedSidebarTrigger.",
+  },
+  "sidebar-grouped": {
+    description:
+      "A grouped application sidebar with small-caps group labels, count badges, a sliding active pill, an upgrade card and a round toggle that folds it into an icon rail. Becomes a drawer on narrow shells. Use it beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: GroupedSidebar, GroupedSidebarProvider, GroupedSidebarTrigger and the types GroupedSidebarGroup, GroupedSidebarItem, GroupedSidebarProps. Wrap the page in GroupedSidebarProvider (it is the container the rail and drawer step by, and shares state through sidebar-context.ts). Pass `groups` ({ label?, items: { id, label, icon, href?, badge?, children? }[] }[]), `labels`, `brand`, `promo`, `footer`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. From 768 px of shell width it is a rail that folds to icons; below that it is a drawer opened by GroupedSidebarTrigger.",
+  },
+  "sidebar-branch": {
+    description:
+      "The expandable level shared by the sidebars: a collapsible that opens by itself when the active link is inside it, stays closed in an icon rail, and nests to any depth. Installed with the sidebars; you rarely use it directly.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: SidebarBranch, hasActiveDescendant and the type SidebarTreeNode. Pass `node` (an item with optional `children`), `activeId`, `folded`, a `CollapsibleTrigger` as `trigger` and the nested list as children.",
+  },
+  "dashboard-finance": {
+    description:
+      "A finance overview page: top bar, greeting, account balance with currency switch and wallet tiles, two KPI cards, an earnings bar chart, savings goals and a transaction table, with dialogs to send and request money and add a wallet. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: FinanceDashboard and the types FinanceDashboardData, FinanceLabels, FinanceDashboardProps, FinanceAccount, FinanceWallet, FinanceStat, FinanceGoal, FinanceTransaction, FinanceSendPayload. Pass `data` (user, greeting, ISO date, accounts, wallets, stats, overview points, goals, rows) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` / `period` / `statusFilter` are controlled or uncontrolled. Callbacks: onSend, onRequest, onAddWallet, onExport, onFilterChange, onRowAction, onCardAction, onSearch. `loading` shows skeletons; `overviewError` shows an alert in the chart card. It does not include the sidebar: put it next to `sidebar-grouped` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "sidebar-compact": {
+    description:
+      "A compact application sidebar with a filled active row, a user card and a Light / Dark switch at the bottom, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: CompactSidebar, CompactSidebarFooter, CompactSidebarProvider, CompactSidebarTrigger and the types CompactSidebarGroup, CompactSidebarItem, CompactSidebarProps, CompactSidebarUser, CompactSidebarTheme. It is the `solid` skin of GroupedSidebar (installed alongside), so props and states are the same: `groups`, `labels`, `brand`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange`, `mobileOpen` / `onMobileOpenChange`. Pass CompactSidebarFooter as `footer` (a function receives `{ collapsed }`): it takes `user`, `labels` and `theme` / `defaultTheme` / `onThemeChange`; in the icon rail the switch becomes one round button. Wrap the page in CompactSidebarProvider; below 768 px of shell width the sidebar is a drawer opened by CompactSidebarTrigger.",
+  },
+  "dashboard-logistics": {
+    description:
+      "A logistics overview page: greeting with quick actions and a create-order dialog, three KPI cards with sparklines, package details with the receiver, an order card with route, steps and deliveries, a speed gauge, a route map and a vehicle card. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: LogisticsDashboard and the types LogisticsDashboardData, LogisticsLabels, LogisticsDashboardProps, LogisticsStat, LogisticsSeries, LogisticsOrderPayload, LogisticsRegion. Pass `data` (greeting, topActions, stats, package, order, speed, map, vehicle) and `labels` (all fixed text). Times are ISO date-times; `locale` formats numbers and times. `loading` shows skeletons; `errors` is a per-region alert map. Callbacks: onCreateOrder, onTopAction, onViewMore, onCall, onVehicleChange, onMapExpand, onDeliveriesOpenChange. The map is MapLibre, loaded in the browser, with tiles from OpenFreeMap. It does not include the sidebar: put it next to `sidebar-compact` inside its provider and pass the drawer trigger as `leading`. The vehicle picture is the `imageSrc` you supply.",
+  },
+  "sidebar-floating-rail": {
+    description:
+      "A floating icon rail of separate rounded pills: a theme switch, the main navigation with the active item in a foreground circle, and a footer pill. A toggle widens it into a labelled panel; a drawer takes over on narrow shells. Use it beside a dashboard on a gray page.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: FloatingRailSidebar, FloatingRailProvider, FloatingRailTrigger and the types FloatingRailItem, FloatingRailLabels, FloatingRailProps, FloatingRailTheme. Wrap the page in FloatingRailProvider (it is the `@container/shell` the rail and drawer step by, installed with sidebar-grouped) and give it the page background. Pass `items` (the main pill, in order), `footerItems`, `labels`, `activeId` / `onNavigate`, `theme` / `onThemeChange`, `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen`. Put FloatingRailTrigger in the content for the drawer on phones.",
+  },
+  "sidebar-pill-rail": {
+    description:
+      "A rail of vertical rounded pills: any number of navigation pills with the active item in a primary circle, and a footer pill pinned to the bottom. A toggle widens it into a labelled panel; a drawer takes over on narrow shells.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: PillRailSidebar, PillRailProvider, PillRailTrigger and the types PillRailItem, PillRailLabels, PillRailProps. Wrap the page in PillRailProvider (it is the `@container/shell` the rail and drawer step by, installed with sidebar-grouped) and give it the page background. Pass `groups` (one array of items per pill), `footerItems`, `labels`, `activeId` / `onNavigate`, `collapsed` / `defaultCollapsed` / `onCollapsedChange`, `mobileOpen` and `offsetTop` (px above the first pill). Put PillRailTrigger in the content for the drawer on phones.",
+  },
+  "dashboard-wallet": {
+    description:
+      "A wallet overview page: floating top bar, greeting with a date range and an add-wallet dialog, a card face, weekly revenue, an engagement chart with pill bars and a period switch, a balance line with send and receive, credit with a payment group and a payment history table. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: WalletDashboard and the types WalletDashboardData, WalletLabels, WalletDashboardProps, WalletCardData, WalletEngagementDatum, WalletTransaction, WalletRegion, WalletNewWallet. Pass `data` (brand, nav, topActions, user, greeting, ranges, currencies, goal, revenue, engagement, balance, credit, history) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` sets the currency. `activeNav`, `range`, `period` and `direction` are controlled or uncontrolled. Callbacks: onNavChange, onRangeChange, onPeriodChange, onDirectionChange, onTopAction, onUserMenu, onOpen, onAddWallet. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-pill-rail` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "dashboard-banking": {
+    description:
+      "A banking overview page: floating top bar with navigation and user menu, greeting, balance with currency switch and wallet tiles, four KPI tiles, a stacked hatched income chart, a spending limit, card faces and a selectable activities table with search and filter. Every figure arrives as props.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: BankingDashboard and the types BankingDashboardData, BankingLabels, BankingDashboardProps, BankingAccount, BankingWallet, BankingKpi, BankingCardData, BankingActivity, BankingRegion. Pass `data` (brand, nav, topActions, user, greeting, balance, kpis, income, limit, cards, activities) and `labels` (all fixed text). `locale` formats numbers and dates; `currency` sets the currency of the tiles, chart and rows. `activeNav`, `balanceCurrency`, `statusFilter` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavChange, onTopAction, onUserMenu, onTransfer, onRequest, onWalletAction, onAddCard, onSearch, onFilterChange, onSelectionChange, onRowAction. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-floating-rail` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "sidebar-indicator": {
+    description:
+      "A sidebar with a primary bar on the left edge of the active row, sentence-case group labels split by a divider, count badges and a gradient promo card, a round toggle that folds it into an icon rail, and a drawer on narrow shells. Use it beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: IndicatorSidebar, IndicatorSidebarProvider, IndicatorSidebarTrigger and the types IndicatorSidebarGroup, IndicatorSidebarItem, IndicatorSidebarProps, IndicatorSidebarPromo. It is the `indicator` skin of GroupedSidebar (installed with it), so props are the same minus `variant`. Wrap the page in IndicatorSidebarProvider; pass `promo` with `icon` (the round chip) and `actionIcon` (after the label).",
+  },
+  "dashboard-sales": {
+    description:
+      "A sales analytics page: header with export, notifications and a filter menu, three KPI cards with muted decimals, a hatched bar chart with an average line and a period select, a semi gauge, an activity heatmap and a selectable transactions table. Every figure arrives as data.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: SalesDashboard and the types SalesDashboardData, SalesLabels, SalesDashboardProps, SalesKpi, SalesActivity, SalesPerformance, SalesActiveUsers, SalesOrder, SalesRegion. Pass `data` (title, subtitle, topActions, kpis, activity, performance, users, transactions) and `labels` (all fixed text). `locale` formats numbers; `currency` sets the money. `period`, `statusFilter` and `selectedIds` are controlled or uncontrolled. Callbacks: onExport, onTopAction, onKpiOpen, onPeriodChange, onFilterChange, onSelectionChange, onBarSelect. `loading` shows skeletons; `errors` is a per-region alert map. It does not include the sidebar: put it next to `sidebar-indicator` inside its provider and pass the drawer trigger as `leading`.",
+  },
+  "dashboard-invoice": {
+    description:
+      "An invoicing home with no sidebar: a top bar whose navigation folds into a menu, a greeting with three stats, a date range and a new-invoice dialog, a currency balance chart with hatched bars, expandable email reminders, an invoice generator with a word counter, template cards and a sortable, filterable invoice table. Every figure arrives as data.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: InvoiceDashboard and the types InvoiceDashboardData, InvoiceLabels, InvoiceDashboardProps, InvoiceStat, InvoiceCurrency, InvoiceReminder, InvoiceTemplate, InvoiceRow, InvoiceRegion, InvoiceNewDraft. Pass `data` (brand, nav, user, greeting, stats, collaborators, balances, reminders, generator, templates, invoices), `labels` (all fixed text) and `icons` (settings, notifications, views, share, refresh, edit, remove, generate). `locale` formats numbers and dates. `activeNav`, `currency`, `filters` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavigate, onRangeChange, onCurrencyChange, onReminderOpen, onGenerate, onTemplateUse, onCreate, onRowAction, onFilterChange, onSelectionChange. `loading` shows skeletons; `errors` is a per-region alert map. Below 768 px of its own width the navigation moves into a menu button.",
+  },
+  "dashboard-commerce": {
+    description:
+      "A commerce home with no sidebar: a top bar whose navigation folds into a menu, a greeting with an export button, four KPI tiles, a hatched profit chart with a two-row tooltip, a segmented success gauge, a searchable, filterable orders table and a sales overview with barcode bars. Every figure arrives as data.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: CommerceDashboard and the types CommerceDashboardData, CommerceLabels, CommerceDashboardProps, CommerceMetric, CommerceProfit, CommerceSuccess, CommerceOrder, CommerceSales, CommerceRegion, CommerceFilters. Pass `data` (brand, nav, user, greeting, subtitle, stats, profit, success, orders, sales) and `labels` (all fixed text and the card and row menu items). `locale` formats numbers and dates; `currency` sets the money. `activeNav`, `filters` and `selectedIds` are controlled or uncontrolled. Callbacks: onNavigate, onExport, onTopAction, onCardAction, onBarSelect, onFilterChange, onSelectionChange, onRowAction. `loading` shows skeletons; `errors` is a per-region alert map. Below 768 px of its own width the navigation moves into a menu button.",
   },
   "sidebar-curved-wave": {
     description:
-      "A slim icon rail with an S-curve wave at both ends, an elevated active tile, badges and tooltip labels. Use it as compact app navigation beside a dashboard.",
+      "A wave rail with an S-curve at both ends, an elevated active tile and badges. A round toggle folds it between icon tiles and tiles with labels, and it becomes a drawer on narrow shells. Use it as app navigation beside a dashboard.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside.",
+    docs: "Named exports: CurvedWaveSidebar, CurvedWaveSidebarProvider, CurvedWaveSidebarTrigger and the types WaveSidebarItem, CurvedWaveSidebarProps, CurvedWaveSidebarLabels. Wrap the page in CurvedWaveSidebarProvider (it is the `@container/shell` the rail steps by, installed with sidebar-grouped). Pass `items` ({ id, label, icon, badge?, badgeClassName?, href?, onClick? }), `labels`, `activeRoute` / `onRouteChange`, `waveColor` (any CSS colour, default the primary token), `collapsed` / `defaultCollapsed` / `onCollapsedChange` and `mobileOpen` / `onMobileOpenChange`. Folded, labels show in the tooltip item, which installs alongside. Put CurvedWaveSidebarTrigger in the content for the drawer on phones.",
   },
   navbar: {
     description:
-      "A responsive marketing navbar with logo, links, mobile menu and GSAP entrance animation. Use it as the top bar of a landing page.",
+      "A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
+    categories: ["navigation", "commerce"],
+    docs: "Named exports: NavbarBlock and the types NavbarProps, NavbarCategory, NavbarProduct, NavbarLinkGroup, NavbarPromo, NavbarLink, NavbarSearchItem, NavbarCartItem. Sample data (DEFAULT_CATEGORIES, DEFAULT_CART and more) lives in navbar-data.ts, which installs alongside: replace it or pass `categories`, `links`, `searchItems`, `cartItems`. Prices are numbers formatted with `currency`. The live cart is kept inside; `onCartChange` reports it. `color` themes the accent, `logo` replaces `logoText`, `announcement={null}` removes the strip. Links render through `linkComponent` (a plain `a` by default; pass next/link in Next.js) and images through `imageComponent`. Search is the dialog item, the cart is the popover item and the mobile menu is the drawer item; all install alongside. For app chrome use `navigation-menu`.",
+  },
+  "navbar-pill": {
+    description:
+      "A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
     categories: ["navigation", "marketing"],
-    docs: "Named exports: NavbarBlock, getThemeStyles (from navbar-theme.ts, which installs alongside). Variants: default | floating | centered | minimal | glass | spotlight | ecommerce-mega-nav. Links render through `linkComponent` (a plain `a` by default; pass next/link in Next.js). The mobile menu toggles are the `button` item, which installs alongside. For app chrome with dropdown panels, use `navigation-menu`.",
+    docs: "Named exports: NavbarPillBlock (also default) and the types NavbarPillProps, NavbarPillLink. Props: links ({ label, href }, about six at most), activeHref or defaultActiveHref with onActiveChange, cta, signIn, color, logoText or logo, sticky, linkComponent. The active link gets aria-current=page. Below md the links move into the mobile menu (the drawer item, installed with ui-navbar-kit). Sample links live in navbar-nav-data.tsx, which installs alongside.",
+  },
+  "navbar-mega": {
+    description:
+      "A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: NavbarMegaBlock (also default) and the type NavbarMegaProps. Props: items (NavItem: label, href for a link or items for a dropdown, optional featured card; each NavLeaf has title, description, href, icon, badge), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns open on hover, click, Enter or ArrowDown and close on Escape. Below md everything moves into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside.",
+  },
+  "navbar-simple": {
+    description:
+      "A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: NavbarSimpleBlock (also default) and the types NavbarSimpleProps, NavbarSimpleVariant. Props: items (NavItem), layout ('left' | 'center'), variant ('default' | 'glass'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside.",
+  },
+  "navbar-nav-data": {
+    description:
+      "The sample menu behind the Pill, Mega and Simple navbars: a Product, Solutions and Resources menu with icons, plus five pill links. Installs with them; replace it with your own.",
+    categories: ["navigation", "marketing"],
+    docs: "Not used on its own. Named exports: DEFAULT_NAV_ITEMS (NavItem[], with dropdown rows, icons, badges and a featured card) and DEFAULT_PILL_LINKS ({ label, href }[]). Edit the data, or pass your own `items` or `links` to the navbars.",
+  },
+  "ui-navbar-kit": {
+    description:
+      "The shared parts of the Pill, Mega and Simple navbars: the NavItem types, class tokens, a scroll hook, the logo slot and the phone menu. Installs with them; you rarely add it yourself.",
+    categories: ["navigation", "utilities"],
+    docs: "Not used on its own. Named exports: NavMobileMenu, NavLogo, useScrolled, the NavItem, NavLeaf and NavAction types, and the NAV_* class tokens. NavMobileMenu renders a menu button that opens the drawer item, with dropdown items as an accordion.",
   },
   "command-palette": {
     description:
@@ -974,21 +1084,21 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An always-open command palette with instant search, grouped commands and shortcut keycaps. It sits in your layout like a card, with no trigger or overlay.",
     categories: ["navigation", "actions"],
-    docs: "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onSelect?, disabled? }[] }[]), `placeholder` and `onSelect`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts.",
+    docs: "Named and default export: CommandPaletteLinear, DEFAULT_COMMAND_PALETTE_GROUPS and the CommandPaletteLinearProps, CommandPaletteGroupType types. Pass `groups` ({ heading, items: { id, label, icon?, tag?, shortcuts?, keywords?, onItemClick?, disabled? }[] }[]), `placeholder` and `onItemClick`. The palette registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses. Installs ui-command-palette-parts.",
   },
   "command-palette-nested": {
     title: "Command Palette Nested",
     description:
       "An always-open command palette for one record, with drill-down Status, Assignee, Priority and Project sub-menus. Backspace or the back button returns.",
     categories: ["navigation", "actions"],
-    docs: "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onSelect`. Installs ui-command-palette-parts.",
+    docs: "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onItemClick`. Installs ui-command-palette-parts.",
   },
   "command-palette-ai": {
     title: "Command Palette AI",
     description:
       "An always-open Ask AI palette: suggested questions, a skeleton, then a streamed answer with citations and sources. Answers come from a built-in knowledge base, not a model.",
     categories: ["navigation", "actions"],
-    docs: "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onSelect`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
+    docs: "Named and default export: CommandPaletteAi and the CommandPaletteAiProps type. Pass `placeholder` and `onItemClick`. The answers (AI_KNOWLEDGE_BASE, AI_GOTO, the support row) are constants at the top of the file: replace them or connect your own backend. Installs ui-command-palette-parts.",
   },
   "ui-command-palette-parts": {
     description:
@@ -1104,13 +1214,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A calm, animated data table: sliding-pill filter tabs with live counts, search, sortable columns, a Columns menu, CSV export of all, filtered or selected rows, a gliding row highlight, row selection with a floating action popup and paging. Pass columns and rows; no variants to pick.",
     categories: ["data-display"],
-    docs: "Named exports: Table, TablePerson, TableBadge, TableAction, TableMenu, downloadCsv and the types TableProps, TableColumn, TableTab, TableMenuItem. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className?, label?, exportValue?, hideable? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } - counts follow the search), `searchable`, `pageSize` (0 turns paging off), `exportable` and `exportFileName` (an Export menu: all rows, the rows left after search and tabs, or the selection), `columnToggle` (a Columns menu), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange` (the actions float up in a popup at the bottom), `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Shared parts install alongside as ui-table-parts. For TanStack-powered filters, server-side paging and expandable rows, use `data-table`.",
+    docs: "Named exports: Table, TablePerson, TableBadge, TableAction, TableMenu, downloadCsv and the types TableProps, TableColumn, TableTab, TableMenuItem. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className?, label?, exportValue?, hideable? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } - counts follow the search), `searchable`, `pageSize` (0 turns paging off), `exportable` and `exportFileName` (an Export menu: all rows, the rows left after search and tabs, or the selection), `columnToggle` (a Columns menu), `selectable` with `selectionActions(selected, clear)` and `onItemClickionChange` (the actions float up in a popup at the bottom), `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Shared parts install alongside as ui-table-parts. For TanStack-powered filters, server-side paging and expandable rows, use `data-table`.",
   },
   "data-table": {
     description:
       "A TanStack Table v9 data table in the same soft tray: search, multi-select filter menus with counts, sortable columns, a Columns menu, CSV export of all, filtered or selected rows, row selection with a floating popup, expandable rows, and a server mode that hands your API the page, sort, search and filters.",
     categories: ["data-display"],
-    docs: "Named exports: DataTable, createDataTableColumns, dataTableFeatures, plus TableAction, TableBadge, TableMenu, TablePerson, downloadCsv and the types DataTableProps, DataTableColumn, DataTableFilter, DataTableQuery, DataTableColumnMeta. Needs `@tanstack/react-table` v9 (installed with the item). Build columns with `createDataTableColumns<Row>()` (the v9 column helper bound to this table's features): `.accessor`, `.display`, `.columns([...])`. A column's `meta` takes { align, label, className }; use `filterFn: \"oneOf\"` on a column that a `filters` entry targets, and `enableHiding: false` or `enableSorting: false` on utility columns. Props: `data`, `columns`, `getRowId` (defaults to `id`), `title`, `description`, `actions`, `searchable`, `filters` ([{ column, title?, options? }], counts come from the rows), `columnToggle`, `exportable` and `exportFileName`, `selectable` with `selectionActions(rows, clear, ids)` and `onSelectionChange(ids)`, `renderExpanded(row)` (adds an expand chevron), `pageSize`, `pageSizeOptions`, `empty`. Server mode: pass `query` ({ pageIndex, pageSize, sorting, search, filters }), `onQueryChange`, `rowCount` and one page of `data`; add `loading` for placeholders and `onExportAll` to fetch every row for the CSV. Keep `columns` and `data` stable references. Shared parts install alongside as ui-table-parts. For simple lists with tabs and no TanStack, use `table`.",
+    docs: "Named exports: DataTable, createDataTableColumns, dataTableFeatures, plus TableAction, TableBadge, TableMenu, TablePerson, downloadCsv and the types DataTableProps, DataTableColumn, DataTableFilter, DataTableQuery, DataTableColumnMeta. Needs `@tanstack/react-table` v9 (installed with the item). Build columns with `createDataTableColumns<Row>()` (the v9 column helper bound to this table's features): `.accessor`, `.display`, `.columns([...])`. A column's `meta` takes { align, label, className }; use `filterFn: \"oneOf\"` on a column that a `filters` entry targets, and `enableHiding: false` or `enableSorting: false` on utility columns. Props: `data`, `columns`, `getRowId` (defaults to `id`), `title`, `description`, `actions`, `searchable`, `filters` ([{ column, title?, options? }], counts come from the rows), `columnToggle`, `exportable` and `exportFileName`, `selectable` with `selectionActions(rows, clear, ids)` and `onItemClickionChange(ids)`, `renderExpanded(row)` (adds an expand chevron), `pageSize`, `pageSizeOptions`, `empty`. Server mode: pass `query` ({ pageIndex, pageSize, sorting, search, filters }), `onQueryChange`, `rowCount` and one page of `data`; add `loading` for placeholders and `onExportAll` to fetch every row for the CSV. Keep `columns` and `data` stable references. Shared parts install alongside as ui-table-parts. For simple lists with tabs and no TanStack, use `table`.",
   },
   "data-grid": {
     description:
@@ -1230,7 +1340,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A reporting tree of people cards joined by soft curves, where selecting someone lights the line up to the top and a chip folds each team away. Use it for org charts, team pages and 'who reports to whom' views.",
     categories: ["data-display", "marketing"],
-    docs: "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons.",
+    docs: "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onItemClick. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons.",
   },
   "network-graph": {
     description:
@@ -1342,6 +1452,30 @@ export const META: Record<string, ItemMeta> = {
       "Everything a product offers as one hairline grid: small icon-and-name tiles and a few 2×2 features that show a piece of the product on a tilting card. Reveals as a wave from the centre, then a spotlight follows the pointer. Use it as the 'full platform' section of a product site.",
     categories: ["marketing", "navigation"],
     docs: "Named export: PlatformGrid, with parts Tile, Feature, Mock and Pill. Composed from the tilted-card item, which installs alongside it. Cells pack densely (grid-auto-flow: dense) so features stay square at 8, 6, 4, 3 or 2 columns; `reveal` is in-view or immediate; `fadeEdges` masks the outer columns; `accent` pins the hover/spotlight colour, otherwise it follows --primary. Tiles with `href` are links (`linkComponent` for a router Link).",
+  },
+  "platform-grid-segments": {
+    description:
+      "A bento of four cards on one soft tray: a live account figure with a device split and a dot map of active countries, a shared-workspace card with stacked faces, and a rollout form with removable segment tags and a reach meter you can click. Use it to show how a product targets and rolls out to audiences.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: PlatformGridSegments. A sibling of platform-grid: same idea (what the platform does), a different layout. The figure counts up on first view, the dot map is the library's data-maps item and loads after mount, tags can be added and removed, and the reach meter loops until you click a step. Text is written inline in the component; edit it there. Light and dark follow the nearest `.dark`; cards enter with a short stagger and reduced motion shows the end state.",
+  },
+  "platform-grid-compose": {
+    description:
+      "Two rounded cards side by side: an AI writing assistant with a suggested headline, an approval row and an insert action, and a live-preview card with a view counter, a stack of members and a comment thread floating over it. Use it to show an assistant plus review workflow.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: PlatformGridCompose. A sibling of platform-grid. The suggest button cycles three headlines, the view counter ticks up with flipping digits, and the icons draw themselves on a loop. Text is written inline in the component. Light and dark follow the nearest `.dark`; reduced motion shows the end state.",
+  },
+  "platform-grid-growth": {
+    description:
+      "A three-column bento: an illustrated intro card with a call to action, a tall centre card with a portrait, a floating bar chart and rating chips, and a stack of a happy-teams counter with a like button and a shared-workspace row. Use it to open a product page with proof points.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: PlatformGridGrowth. A sibling of platform-grid. The counter flips its digits when you press the heart and every few seconds, the chart bars highlight on hover and the intro illustration floats. Composed from the avatar-stack item, which installs alongside it. Text is written inline in the component. Light and dark follow the nearest `.dark`; reduced motion shows the end state.",
+  },
+  "platform-grid-plans": {
+    description:
+      "An asymmetric four-card bento in two columns: flexible workspaces as a list of rows, targeted reach as five icon tiles, live analytics with a collage of mini cards, and team delivery with a cycling option picker and a form popover. Use it as the 'what you get' section of a product site.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: PlatformGridPlans. A sibling of platform-grid. The option picker steps through its choices on a timer, chart bars highlight on hover and the icons replay on a loop. Text is written inline in the component. Light and dark follow the nearest `.dark`; cards fade in as they scroll into view and reduced motion shows the end state.",
   },
   "support-hero": {
     description:
@@ -1526,11 +1660,29 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "forms"],
     docs: "Named export: Newsletter, with parts Heading, Intro, Form, Proof, Ticker and Issues. Composed from the input, button, marquee and tilted-card items, which install alongside it. `variant` is portraits | spotlight | issues, each styled for light and dark mode; `portraits` takes up to four faces; `Form` takes `onSubscribe(email)` (a promise holds the busy state), `action`, `successTitle`/`successText`; `accent` pins the glow and button colour; `reveal` is in-view or immediate.",
   },
+  "newsletter-crowd": {
+    description:
+      "A sign-up on a soft panel: a group photograph rising out of the top edge, a headline over its fade, a pill form with the button inside, a privacy line and a slow row of company logos. The form becomes a thank-you when your promise resolves.",
+    categories: ["marketing", "forms"],
+    docs: "Named exports: NewsletterCrowd (also default) and NewsletterCrowdProps. Composed from the marquee and ui-hero-reveal items, which install alongside it. Pass `image` (a studio group photo on a white or light ground: it is multiplied into the panel, and inverted in dark mode), `imageAlt`, `title`, `description`, `placeholder`, `action`, `note`, `logos` ({ name, mark? }[]) and `onSubscribe(email)` (a promise holds the busy state; resolve for the thank-you, throw an Error to show its message). `successTitle`/`successText` set the thank-you. Plain CSS, no animation library; reduced motion shows the finished state.",
+  },
   waitlist: {
     description:
       "A pre-launch sign-up in three layouts: a compact card, a brand mark with a live countdown over the form, or a pill on a soft ground with the faces already in and a bar of the spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
     categories: ["marketing", "forms"],
     docs: "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the countdown, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the countdown item's slide variant; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate.",
+  },
+  "waitlist-pass": {
+    description:
+      "A referral waitlist in one card: the pitch and field beside a ladder of rewards, then the reader's place in line, their invite link and share buttons once they join. Use it when each friend invited should move people up.",
+    categories: ["marketing", "forms"],
+    docs: "Named export: WaitlistPass, with the WaitlistTier and WaitlistMember types. Composed from the input, button, avatar-stack and copy-button items, which install alongside it. `tiers` are the rewards (`title`, `description`, `referrals`); `onJoin(email)` resolves `{ position, referrals, shareUrl }` or throws an Error whose message shows under the field; `onRefresh(member)` powers Check my spot and returns the same shape. `avatars` and `proof` add the faces line, `placesPerReferral` the line under the number, `shareText` the message in the Post, WhatsApp and Email links; `accent` pins the colour; `reveal` is in-view or immediate.",
+  },
+  "waitlist-eclipse": {
+    description:
+      "A full-bleed coming-soon scene: a dark stage with silk ridges and drifting stars, a pill badge, a gradient headline, a frosted glass sign-up panel and round social links. Use it as the whole page of a launch teaser.",
+    categories: ["marketing", "forms"],
+    docs: "Named export: WaitlistEclipse, with the WaitlistSocial type and the InstagramIcon, DiscordIcon, TikTokIcon and FigmaIcon marks. Composed from the input item. The scene is always dark and drawn with fixed colours. `badge`, `title`, `heading` and `description` are the copy; `onJoin(email)` may resolve a number shown as the place in line, or throw an Error whose message shows under the field; `socials` is `{ label, href, icon }[]`; `successTitle`/`successText` set the thank-you; `reveal` is in-view or immediate.",
   },
   "glass-panel": {
     description:
@@ -1563,19 +1715,70 @@ export const META: Record<string, ItemMeta> = {
     docs: "Named exports: BrandMark and the BrandMarkName type. Render <BrandMark name=\"visa\" className=\"size-5\" />. The plan marks (starter, pro, team) are original artwork.",
   },
   "profile-page": {
-    // The documented page puts a Verify Badge beside the name and Social Links
-    // under the contact details; installing profile-page must bring both.
-    usageDependencies: ["verify-badge", "social-links"],
     description:
-      "A person's profile as a glass bento page: an aurora backdrop, frosted panels, and a 24-hour dial that shows their working window live. Use it for team directories, member pages and public profiles.",
+      "A profile page with a soft cover banner, an overlapping avatar, a follow button and Overview, Work and Activity tabs on one sliding pill. Use it for member, creator and portfolio pages.",
     categories: ["layout", "marketing"],
-    docs: "Named exports: ProfilePage, WorkdayDial (GlassPanel is re-exported from the glass-panel item, which installs alongside; useSurface comes from its glass-panel-context.ts). useLocalTime is exported from profile-page-hooks.ts, which installs alongside. `ProfilePage` is the glass backdrop and 12-column grid; place `GlassPanel`s inside with `shape` and column spans. `WorkdayDial` takes `timeZone`, `start`, `end`, `place`, `name`.",
+    docs: "Named exports: ProfilePage, DEFAULT_PROFILE and the ProfileData type. `profile` takes name, handle, role, company, bio, about, avatar (photo URL, initials fallback), cover (image URL, a theme gradient without it), verified, status, location, website, joined, stats ({ value, label }[]), skills (string[]), links, projects (title, summary, status, hue, icon, href) and activity (text, when, icon). With no `profile` it shows a finished sample. Also takes defaultTab (overview | work | activity), onFollowChange, onMessage, onShare and className. profile-page-parts.tsx installs alongside and exports the building blocks (ProfileAvatar, ProfileCover, ProfileActions, ProfileStats, ProfileMeta, ProfileStatus, ProfileTabs). Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers; CSS and Web Animations only.",
   },
-  "product-details": {
+  "profile-page-parts": {
     description:
-      "A collection of 4 production-ready, high-converting, fully responsive E-commerce Product Details components featuring split galleries, floating cards, bento hero showcases, and color-synced image previews.",
+      "The building blocks the profile pages share: avatar, cover, follow actions, stats, meta row, status chip and the Overview, Work and Activity tabs. Install it to rebuild a profile page your own way.",
+    categories: ["layout", "utilities"],
+    docs: "Named exports: ProfileData (and ProfileStat, ProfileLink, ProfileProject, ProfileActivityItem), DEFAULT_PROFILE, ProfileAvatar, ProfileCover, ProfileStatus, ProfileMeta, ProfileStats, ProfileActions, ProfileTabs, and the WELL and TRAY class strings. It installs automatically with profile-page and profile-page-split.",
+  },
+  "profile-page-split": {
+    description:
+      "A profile page with a sticky identity column beside Overview, Work and Activity tabs on one sliding pill. Use it for developer, maintainer and team-member pages.",
+    categories: ["layout", "marketing"],
+    docs: "Named exports: ProfilePageSplit and its props type. Takes the same `profile` (ProfileData), defaultTab, onFollowChange, onMessage, onShare and className as profile-page, and shows a finished sample with no `profile`. The identity column sticks on screens from 1024 px up and stacks above the tabs below that. profile-page-parts.tsx installs alongside. Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers.",
+  },
+  "product-details-color-sync": {
+    description:
+      "Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
     categories: ["commerce", "marketing", "layout"],
-    docs: "Named export: ProductDetails. Accepts `variant` (4 variants: modern-split-gallery, floating-card-glass, bento-editorial-showcase, color-sync-gallery), `title`, `price`, `originalPrice`, `description`, `className`. Adaptable across mobile, tablet, and desktop viewports.",
+    docs: "Named exports: ProductDetailsColorSync and its ProductDetailsColorSyncProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`. Accepts `zoomMode` (inner or side) as well. Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-split-gallery": {
+    description:
+      "Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsSplitGallery and its ProductDetailsSplitGalleryProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-floating-card": {
+    description:
+      "Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsFloatingCard and its ProductDetailsFloatingCardProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-bento-showcase": {
+    description:
+      "Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsBentoShowcase and its ProductDetailsBentoShowcaseProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit.",
+  },
+  "product-details-pro-color-sync": {
+    description:
+      "Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProColorSync and its ProductDetailsProColorSyncProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`. Accepts `zoomMode` (inner or side) as well. The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "product-details-pro-split-gallery": {
+    description:
+      "Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProSplitGallery and its ProductDetailsProSplitGalleryProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`. Also accepts `bundle`, `related` and `questions` for the store sections under the tray. The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "product-details-pro-floating-card": {
+    description:
+      "Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProFloatingCard and its ProductDetailsProFloatingCardProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "product-details-pro-bento-showcase": {
+    description:
+      "Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsProBentoShowcase and its ProductDetailsProBentoShowcaseProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
   },
   "image-viewer": {
     description:
@@ -1642,7 +1845,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An \"On this page\" outline for long articles and docs: a pill that glides to the section being read, a reading progress bar, blurred row arrivals, and a bar that folds away on phones. Three looks: a shadowed tray, a quiet line and a well for a gray rail.",
     categories: ["navigation", "scroll"],
-    docs: "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onSelectHeading`.",
+    docs: "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onItemClickHeading`.",
   },
 
   // ---- Phase 4D: overlays, feedback & messaging ----
@@ -1678,11 +1881,29 @@ export const META: Record<string, ItemMeta> = {
     categories: ["overlays"],
     docs: "Not used on its own: drawer imports it. Exports pillClass(variant) and the PillButtonProps type (variant is primary, soft or plain).",
   },
+  "ui-product-details-pro-kit": {
+    description:
+      "The shared engine of the Pro product details layouts: gallery state, swipe, zoom, lightbox, size pill, stock bar, buy row, store sections and the sticky buy bar. Installs with a Pro product details layout; you rarely add it yourself.",
+    categories: ["commerce"],
+    docs: "Not used on its own: the product-details-pro-* items import it. Exports the useProductDetailsPro hook, which returns the parts a layout arranges (stage, thumbs, priceRow, buyRow, frame and so on), plus SURFACE, TRAY and the ProductDetailsProBaseProps, ProductStoreProps, ProductProColor, ProductSpec and ProductReview types.",
+  },
+  "ui-product-details-kit": {
+    description:
+      "The shared parts of the product details layouts: cart state, swatches, size picker, price tag, stock bar, lightbox, and the Description, Specification and Reviews tabs. Installs with product details; you rarely add it yourself.",
+    categories: ["commerce"],
+    docs: "Not used on its own: the product-details-* items import it. Named exports include ProductDetailsFrame, useProductBuy, StoreBar, Swatches, SizePicker, PriceTag, BuyButton, Lightbox and ProductTabs, plus the ProductColor, ProductSpec and ProductReview types.",
+  },
   "ui-pill-tabs": {
     description:
       "A tab strip where one pill slides to the active tab and a fainter pill follows the pointer. Installs with the drawer; you rarely add it yourself.",
     categories: ["navigation", "overlays"],
     docs: "Not used on its own: drawer imports it. Named export: PillTabs with tabs ({ value, label, icon?, count? }), value, defaultValue, onValueChange and className. Arrow keys, Home and End move between tabs.",
+  },
+  "ui-pill-track": {
+    description:
+      "A row of options with one pill that glides to the selected one and a fainter pill that follows the pointer. Installs with the dashboards; you rarely add it yourself.",
+    categories: ["navigation"],
+    docs: "Not used on its own: the dashboards import it. Named export: PillTrack. Each option is a direct child that is `relative z-10`, has `data-pill`, and sets `data-active=\"true\"` when selected. Props: `activeClassName` and `hoverClassName` style the two pills, `as` swaps the wrapper element (for example `nav`), `className`.",
   },
   popover: {
     description:
@@ -1885,7 +2106,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
     categories: ["commerce", "marketing"],
-    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | minimal | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
+    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
   },
   "pricing-builder": {
     description:
@@ -1935,6 +2156,24 @@ export const META: Record<string, ItemMeta> = {
     categories: ["commerce", "marketing"],
     docs: "Named exports: PricingPlansPro and the PlansProItem and PricingPlansProProps types. Pass `plans`, `defaultBillingCycle`, `defaultSelectedPlanId`, `defaultUsers`, `minUsers`, `maxUsers` and `scalePriceWithUsers`; `layoutMode` is responsive | horizontal | vertical and `compact` tightens it. `onOrder` receives { plan, billingCycle, users, totalPrice }; `orderHref` sets the button link.",
   },
+  "pricing-spotlight": {
+    description:
+      "Modern three-plan pricing grid with a sliding billing switch, a pointer-following glow and an inverted recommended plan. Use it for a SaaS pricing page.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingSpotlight and the SpotlightPlan and PricingSpotlightProps types. Pass `plans` (id, title, description, monthlyPrice, yearlyPrice, priceLabel, usage, featuresTitle, features, buttonText, href, featured, badge). Write `description` as who the plan is for and when to upgrade. `defaultBilling`, `yearlySaveText`, `currency`, `period` and `footnote` set the copy. `color` themes the accent, `counting` animates prices, `linkComponent` defaults to <a>. Light and dark follow the theme tokens.",
+  },
+  "pricing-engagement": {
+    description:
+      "Square agency pricing tiers with a social-proof row, a monthly/annual switch and a dark featured card. Use it for studio and agency retainers.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingEngagement and the EngagementPlan, EngagementAvatar and PricingEngagementProps types. Pass `plans` (badge, popularBadge, index, monthlyPrice, yearlyPrice, period, fixedTitle, description, features, buttonText, href, featured), `avatars`, `rating`, `proofText`, `titleLines` and `label`. `featuredImage` is an optional photo behind the dark card. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens.",
+  },
+  "pricing-retainer": {
+    description:
+      "Three monthly retainer tiers that slide in one by one, with a proposal-only tier and a dark featured card. Use it for consultancies and design studios.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingRetainer and the RetainerTier and PricingRetainerProps types. Pass `tiers` (title, subtitle, features, price, period, buttonText, href, featured); leave out `price` for a quoted tier. `label`, `titleLines`, `currency` and `featuredImage` set the copy and art. `color`, `counting` and `linkComponent` are optional. Light and dark follow the theme tokens.",
+  },
   "ui-pricing-theme": {
     description:
       "The shared accent colour engine behind every pricing item: it turns a `color` prop into the Tailwind classes and CSS variables for badges, gradients, glows and buttons.",
@@ -1951,7 +2190,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A floating contact launcher that opens a chat panel with quick replies or a menu of contact channels. Use it for support and sales entry points on marketing sites.",
     categories: ["communication", "marketing"],
-    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary.",
+    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onItemClick }). `title`, `subtitle`, `avatarUrl`, `team` (face photos, none by default) and `launcherLabel` brand it; no photos or contact details ship in the defaults. Messages are local: connect your own backend. Colours follow the theme's primary.",
   },
   "theme-switcher": {
     description:
@@ -1973,9 +2212,15 @@ export const META: Record<string, ItemMeta> = {
   },
   "support-dashboard": {
     description:
-      "A full help-desk dashboard with tickets, SLA tracking, contact details and chat or table layouts. Use it as the agent-facing side of a support product.",
+      "A help-desk dashboard with a three-pane ticket workspace or a table view over the same tickets, in default, minimal and glass styles. Use it as the agent-facing side of a support product.",
     categories: ["communication", "data-display"],
-    docs: "Named exports: SupportDashboard, plus Ticket, TicketContact, TicketSLA, TicketMessage and SupportData types. `layout` switches between chat and table views over the same ticket data. Depends on `select`. The most feature-complete block in the registry — expect to replace its demo data wholesale.",
+    docs: "Named exports: SupportDashboard, plus Ticket, TicketContact, TicketSLA, TicketMessage and SupportData types. `layout` switches between chat and table views over the same ticket data, `variant` is default, minimal or glass, and `color` sets the accent. Replies and notes, status, assignee and priority edits, and new tickets all work in the component; replace the demo data wholesale. Uses theme tokens and no animation library. Shared parts install alongside as ui-table-parts.",
+  },
+  "support-desk": {
+    description:
+      "A modern support inbox: a prioritised ticket queue with SLA timers, a conversation with reply and internal-note modes, AI summary and suggested reply, macros, and a customer panel. Use it as the agent-facing side of a SaaS helpdesk.",
+    categories: ["communication", "data-display"],
+    docs: "Named exports: SupportDesk (also the default), plus DeskTicket, DeskMessage, DeskCustomer, DeskAgent, DeskMacro, DeskStatus, DeskPriority, DeskChannel and SupportDeskProps types. Pass `initialTickets` (read once) and `user`; `agents` fills the Assign menu and `macros` the composer's Macros menu (`{{name}}` becomes the customer's first name). A ticket's `dueIn` is minutes to its SLA target (negative is overdue), `aiSummary` and `aiReply` come from your own AI. The New ticket button opens a dialog (customer, email, subject, channel, priority, message), adds the ticket to the open queue, ordered by its priority, with a response timer and shows an Undo bar; `onCreate` gets the ticket. `onChange` gets the full list after every change and `onSend` the message a reply or note produced. The first reply claims an unassigned ticket and a reply to a solved one reopens it. J and K move, E solves, Ctrl Enter sends. Layout follows its own container width (one pane, then queue plus thread from 48rem, then the customer panel from 64rem). Uses theme tokens and no animation library. Shared parts install alongside as ui-table-parts.",
   },
   // ---- Phase 4F: motion, scroll & domain-specific ----
   "animated-list": {
@@ -2320,13 +2565,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
     categories: ["maps", "data-display"],
-    docs: "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onSelect`. The locate button asks the browser for position and falls back to `center`.",
+    docs: "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. The locate button asks the browser for position and falls back to `center`.",
   },
   "property-map": {
     description:
       "A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
     categories: ["maps", "data-display"],
-    docs: "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`. Saving a listing is local state; wire it up through `onSelect` if you need to persist.",
+    docs: "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. Saving a listing is local state; wire it up through `onItemClick` if you need to persist.",
   },
   "route-map": {
     description:
@@ -2344,7 +2589,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
     categories: ["maps", "data-display"],
-    docs: "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`.",
+    docs: "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`.",
   },
   "heat-map": {
     description:
@@ -2443,6 +2688,18 @@ export const META: Record<string, ItemMeta> = {
     categories: ["utilities"],
     docs: "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable.",
   },
+  "ui-dashboard-kit": {
+    description:
+      "Shared parts of the dashboard items: a card with header and loading, empty and error states, a stat tile, icon chip and round icon button, hatch textures, hatched bars, semi and tick gauges, a heatmap, mini and area charts, barcode bars, striped progress, a card face, a route card with its step timeline, a flag badge and locale-aware money, percent and date helpers.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the dashboard items import it. Named exports: DashCard, StatTile, IconChip, RoundIconButton, HatchPattern, hatchBackground, HatchedBarChart, SemiGauge, TickGauge, Heatmap, MiniChart, AreaLineChart, BarcodeBars, StripedProgress, CreditCard, RouteCard, StepTimeline, TickRings, FlagBadge, Money, Percent, formatCurrency, formatNumber, formatPercent, formatDate and useControllableState. Every label, number and series arrives as a prop; sizes follow the container with container queries.",
+  },
+  "ui-dashboard-menus": {
+    description:
+      "The top-bar menus the dashboard items share: an account popover with a face, plan chip and entries, a notifications popover with tabs, and a search dialog that opens the nested command palette from the trigger you draw.",
+    categories: ["data-display"],
+    docs: "Not used on its own: the dashboard items import it. Named exports: DashboardAccountMenu (user, items, onSelect), DashboardNotifications (tabs, onOpenItem), DashboardSearch (render prop with open and ref), TopActionMenu (gives a top-bar button the menu its id calls for) and DEFAULT_ACCOUNT_ITEMS.",
+  },
   "ui-wallet-parts": {
     description:
       "Shared parts of the wallet family: a face with initials on a stable hue, a sliding option switch, a labelled text field, amount helpers, a liquid submit button, the success view of a dialog, and the Tray, well and focus class strings. Installed with Wallet Stack, Wallet Balance and Wallet Pots.",
@@ -2533,6 +2790,78 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "data-display"],
     docs: "Named exports: ReviewsSwitcher and the ReviewsSwitcherProps and ReviewItem types. Pass `reviews` (each can add `duration` and `videoUrl`; sample reviews when omitted), `title`, `subtitle` and `className`. Drag or click to switch; a review with `videoUrl` opens a modal player. No animation library.",
   },
+  "reviews-editorial": {
+    description:
+      "A square portrait that slides in beside a large quote whose lines arrive out of order, with a preview of the next story. Use it for a few long, editorial quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsEditorial and the ReviewsEditorialProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `label` (the small text under the portrait) and `className`. Prev and next buttons, dots and a next-story preview step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library.",
+  },
+  "reviews-counter": {
+    description:
+      "A three-line quote with a 01/05 counter, a stack of grayscale faces that name themselves on hover and a tall portrait. Use it for a refined agency or studio page.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsCounter and the ReviewsCounterProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `title` and `caption` and `className`. Prev and next buttons step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library.",
+  },
+  "reviews-chamfer": {
+    description:
+      "A portrait cut with a chamfered corner, a large quote, pagination dots and two headline numbers worked out from the reviews. Use it for a fashion or product brand.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsChamfer and the ReviewsChamferProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), no other props and `className`. A next button and dots step through the list; the average rating and review count are computed from `reviews`. Taken from a template on this site, rebuilt on theme tokens. No animation library.",
+  },
+  "reviews-atelier": {
+    description:
+      "A small square portrait with a pill arrow, a large quote that arrives line by line and a quiet proof row with a face stack. Use it for a minimal studio page.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsAtelier and the ReviewsAtelierProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `proof` (the line next to the face stack) and `className`. Pill arrows step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library.",
+  },
+  "reviews-arc": {
+    description:
+      "Three cards on a tilted arc: the middle one leads and arrows or a tap on a neighbour slide the next in. Use it for consumer and service brands.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsArc and the ReviewsArcProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `title` and `subtitle` and `className`. Arrows, a tap on a side card, or Enter on it move the arc; on small screens long quotes fold behind See more. Taken from a template on this site, rebuilt on theme tokens. No animation library.",
+  },
+  "reviews-stagger": {
+    description:
+      "Soft cards in a slow right-to-left loop with every other card dropped lower. Pauses on hover. Use it as a quiet row of proof under a headline.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsStagger and the ReviewsStaggerProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `title` and `duration` (seconds per loop, default 40) and `className`. A CSS loop; it pauses on hover or focus and scrolls by hand under reduced motion. Taken from a template on this site, rebuilt on theme tokens. No animation library.",
+  },
+  "reviews-inset": {
+    description:
+      "Full review cards, one per customer, drifting upward like a marquee (hover to pause), each with the review in a soft well and a result chip. Use it for many reviews beside a heading and an average rating.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsInset and the ReviewsInsetProps and ReviewItem types. Pass `reviews` ({ id, name, role, avatar?, rating, content, title?, metric?, verified? }[]; sample reviews when omitted), `title`, `subtitle`, `speed` (pixels per second, default 28) and `className`. Every card is fully shown; the list drifts upward in a CSS loop and pauses on hover or focus. Under reduced motion it stops and scrolls by hand. Built on the Accordion inset look, with the animated icons, no animation library.",
+  },
+  "reviews-spotlight": {
+    description:
+      "One large quote at a time with the result the customer got beside it, and a rail of faces whose active pill fills as the timer runs. Use it for a few strong results-led quotes.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsSpotlight and the ReviewsSpotlightProps and ReviewItem types. Pass `reviews` (each can add `metric` { value, label }), `title`, `subtitle`, `autoSlide` (default true), `autoSlideInterval` (ms, default 7000) and `className`. Autoplay pauses on hover and focus and is off under reduced motion; the rail is a tablist with arrow-key support. Quotes stack in one grid cell so the height never jumps. No animation library.",
+  },
+  "reviews-bento": {
+    description:
+      "A bento wall of mixed tiles: a large featured quote, the average rating with faces, a result stat and short quotes. Use it for a landing page proof section.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsBento and the ReviewsBentoProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `totalReviews` (the count shown on the rating tile when it is larger than reviews.length) and `className`. The first review fills the featured tile, the first other review with a `metric` fills the stat tile, and the next four fill the quote tiles. No animation library.",
+  },
+  "reviews-summary": {
+    description:
+      "A product-page review block: the average, a bar per star level that filters the list, a sliding sort control and review rows with a helpful vote. Use it where buyers decide.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsSummary and the ReviewsSummaryProps and ReviewItem types. Pass `reviews` (each can add `title`, `date` as YYYY-MM-DD, `verified` and `helpful`), `title`, `listHeight` (default 28rem, the review list scrolls inside it) and `className`. The bars count whole-star ratings from `reviews` and filter on press; sort is Newest, Most helpful or Highest; a helpful vote is local state, wire it to your API if you store votes. Composed from the pill-tabs item. No animation library.",
+  },
+  "reviews-wall": {
+    description:
+      "A masonry wall of posts and reviews from X, LinkedIn and the web, with linked cards and a show more button. Use it for a wall of love.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsWall, DEFAULT_POSTS and the ReviewsWallProps, ReviewPost and ReviewPostSource types. Posts take { id, name, message, source? (x | linkedin | web), handle?, avatar?, rating?, url?, profile? }; only id, name and message are required and a card drops the row it has no data for. `highlight` bolds a word wherever a message mentions it, `initialCount` (default 6) sets how many show before Show more. With `url` the whole card opens the post; URLs in a message become links, and @mentions on X posts link to x.com. Composed from the shared review-parts item. No animation library.",
+  },
+  "ui-review-parts": {
+    description:
+      "The surfaces, Face, Stars, blur-in Reveal and heading shared by the newer reviews items.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: REVIEW_TRAY, REVIEW_SURFACE, Face, Stars, Reveal, ReviewsIntro and initialsOf. Not used on its own: the reviews-* items import it.",
+  },
   "ui-review-item": {
     description:
       "The review shape, its sample data, the review card and the section heading shared by the reviews items.",
@@ -2570,6 +2899,13 @@ export const META: Record<string, ItemMeta> = {
       "A dual-row scroll-driven destination showcase with opposite-direction scroll-scrubbed parallax travel, full-bleed photography, and interactive hover details.",
     categories: ["marketing", "data-display", "scroll"],
     docs: "Named exports: TopDestinations, TopDestinationsCard, DEFAULT_DESTINATIONS (plus DestinationItem type). Accepts items array or row1Items/row2Items, scrollOffset, and scrollerRef.",
+  },
+  "destination-bento": {
+    title: "Destination Bento",
+    description:
+      "A bento grid of destination photos with frosted-glass info panels (name, location, price per person), a sliding category filter, a save heart on every card and a primary-colour stat banner with an Explore button.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: DestinationBento (also default), DEFAULT_DESTINATION_BENTO_ITEMS and the DestinationBentoItem and DestinationBentoProps types. Props: items (id, title, location, image, category, price, priceNote, rating, duration, href), eyebrow, title, subtitle, showFilters, allLabel, defaultCategory, defaultSaved (ids), statValue, statLabel, actionLabel, actionHref, onAction, onItemClick, onSaveChange, linkComponent, imageComponent. The grid shows the first four items of the chosen category. CSS only for motion; no animation library.",
   },
   "falling-tags": {
     title: "Falling Tags",

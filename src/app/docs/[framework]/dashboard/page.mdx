@@ -7,24 +7,211 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
 import { extractCode } from "@/lib/code";
 
-export const usageGlass = extractCode("src/preview/demos/dashboard-demo.tsx").replace(
-  'variant = "classic"',
-  'variant = "glass"',
-);
-
-export const usageLiquidGlass = extractCode("src/preview/demos/dashboard-demo.tsx").replace(
-  'variant = "classic"',
-  'variant = "liquid-glass"',
-);
-
 # Shadcn Dashboard
 
-An admin dashboard home in three looks, driven entirely by props.
+An admin dashboard home driven entirely by props.
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-logistics"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={512}
+  installation={<Installation name="dashboard-logistics" usage="below" />}
+  examples={[
+    {
+      title: "Dashboard: Logistics overview",
+      subheading: "Orders, package details, a route with its steps, a speed gauge, a map and a vehicle card. Create an order, open the deliveries or fold the sidebar.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the greeting, KPI series, package, order steps, speed, map route and vehicle. Times are ISO date-times.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string, including the create-order dialog.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-logistics-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/LogisticsDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-finance"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={580}
+  installation={<Installation name="dashboard-finance" usage="below" />}
+  examples={[
+    {
+      title: "Finance overview",
+      subheading: "A money dashboard with wallets, a savings plan and a filterable transactions table. Open a wallet menu, send money, or fold the sidebar.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the user, accounts, wallets, stats, overview series, goals and transactions. The block holds no numbers of its own.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string, so translating the dashboard never touches the component.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-finance-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/FinanceDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-banking"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={620}
+  installation={<Installation name="dashboard-banking" usage="below" />}
+  examples={[
+    {
+      title: "Dashboard: Banking overview",
+      subheading: "A floating top bar, balance with wallets, KPI tiles, stacked income bars, card faces and a selectable activities table.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the brand, nav, user, balance accounts and wallets, KPIs, income series, limit, cards and activity rows.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string. Rows can be selected, searched and filtered by status.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-banking-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/BankingDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-wallet"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={700}
+  installation={<Installation name="dashboard-wallet" usage="below" />}
+  examples={[
+    {
+      title: "Dashboard: Wallet",
+      subheading: "A floating top bar, card face, pill-bar engagement chart, balance line and payment history, beside a pill rail.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the brand, nav, user, ranges, goal card, revenue, engagement series per period, balance, credit and history rows.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string, including the add-wallet dialog.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-wallet-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/WalletDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-sales"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={580}
+  installation={<Installation name="dashboard-sales" usage="below" />}
+  examples={[
+    {
+      title: "Dashboard: Sales analytics",
+      subheading: "KPI cards with muted decimals, hatched bars with an average line, a semi gauge, a heatmap and a selectable transactions table.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the title, KPIs, activity series, gauge, heatmap values and transaction rows.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string. The filter button narrows the table by status.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-sales-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/SalesDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-invoice"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={580}
+  installation={<Installation name="dashboard-invoice" usage="below" />}
+  examples={[
+    {
+      title: "Dashboard: Invoices",
+      subheading: "A top bar that folds into a menu, balances by currency, reminders, an invoice generator, templates and a sortable table.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the stats, balances per currency, reminders, templates and invoice rows.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string; narrow widths turn the navigation into a menu.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-invoice-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/InvoiceDashboardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="dashboard-commerce"
+  desktopWidth={1180}
+  columns={1}
+  minHeight={600}
+  installation={<Installation name="dashboard-commerce" usage="below" />}
+  examples={[
+    {
+      title: "Dashboard: Commerce",
+      subheading: "A top bar that folds into a menu, KPI tiles, a profit chart, a success gauge, orders and a sales breakdown.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "data",
+          effect: "with the KPIs, profit series, success rate, order rows and sales shares.",
+        },
+        {
+          prop: "labels",
+          effect: "carries every string; narrow widths turn the navigation into a menu.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/dashboard-commerce-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/CommerceDashboardBlock.tsx"),
+    },
+  ]}
+/>
 
 <ExampleShowcase headingLevel={2}
   name="dashboard"
+  desktopWidth={1180}
   columns={1}
-  minHeight={900}
+  minHeight={700}
   installation={<Installation name="dashboard" usage="below" />}
   examples={[
     {
@@ -44,50 +231,14 @@ An admin dashboard home in three looks, driven entirely by props.
       usage: extractCode("src/preview/demos/dashboard-demo.tsx"),
       code: extractCode("src/components/custom/blocks/DashboardBlock.tsx"),
     },
-    {
-      title: "Glass",
-      subheading: "Milky glass panes on a soft canvas. Pick a metric tile to chart it, and switch to dark mode to see the glass go smoky.",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"glass"',
-          effect: "re-presents the same data as glass: the top authors sit in the pane's notch and the activity becomes one card per step.",
-        },
-        {
-          lead: "Pass",
-          prop: "payments",
-          effect: "for the recent payments table. Leave it out and the countries pane takes the full row.",
-        },
-      ],
-      props: { variant: "glass" },
-      usage: usageGlass,
-      code: extractCode("src/components/custom/blocks/DashboardBlock.tsx"),
-    },
-    {
-      title: "Liquid Glass",
-      subheading: "Fluid refractive glass built on SVG displacement filters, with specular highlights and ambient light.",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"liquid-glass"',
-          effect: "wraps the dashboard in the liquid glass backdrop and refractive panes.",
-        },
-      ],
-      props: { variant: "liquid-glass" },
-      usage: usageLiquidGlass,
-      code: extractCode("src/components/custom/blocks/DashboardBlock.tsx"),
-    },
   ]}
 />
 
-
 ## About Shadcn Dashboard
 
-**What it is.** An admin home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, an activity feed, traffic sources, visitors by country and top authors. Every number arrives through props, so you point it at your API. Three looks read the same props: `classic`, `glass` and `liquid-glass`.
+**What it is.** An admin home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, an activity feed, traffic sources, visitors by country and top authors. Every number arrives through props, so you point it at your API.
 
-**How it is built.** Plain React and CSS with theme tokens, built from the library's Toggle Group, Chart, Popover and Liquid Glass pieces, which install with it. The accent is mixed from `--primary`, so a theme preset repaints the section. The glass look uses a sheen and colour blobs rather than `backdrop-filter`, and its panes go solid under reduced transparency. The greeting and relative times read the visitor's clock after mount; pass `now` to pin them.
+**How it is built.** Plain React and CSS with theme tokens, built from the library's Toggle Group, Chart and Popover pieces, which install with it. The accent is mixed from `--primary`, so a theme preset repaints the section. The greeting and relative times read the visitor's clock after mount; pass `now` to pin them.
 
 **When to use it.** Use it as the landing view of an admin app or SaaS back office. Give it the content column of your app shell. Its grid stacks on phones, pairs up on tablets and settles into the full layout from 1280px.
 
@@ -107,7 +258,14 @@ An admin dashboard home in three looks, driven entirely by props.
 
 **Agent notes**
 
-- Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item; pick the look with `variant` (`"classic" | "glass" | "liquid-glass"`) and ask the user which one first.
+- Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item.
+- `LogisticsDashboard` is its own item, `dashboard-logistics` (`@/components/custom/blocks/LogisticsDashboardBlock`). It takes `data` and `labels`, both required. The route map loads MapLibre in the browser and needs network access to its tiles. The vehicle picture is the `imageSrc` you pass.
+- `BankingDashboard` is its own item, `dashboard-banking` (`@/components/custom/blocks/BankingDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-floating-rail` and pass the drawer trigger as `leading`.
+- `SalesDashboard` is its own item, `dashboard-sales` (`@/components/custom/blocks/SalesDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
+- `InvoiceDashboard` is its own item, `dashboard-invoice` (`@/components/custom/blocks/InvoiceDashboardBlock`). It takes `data`, `labels` and `icons`, all required. Pair it with `sidebar-grouped` (`variant="solid"`) and pass the drawer trigger as `leading`.
+- `WalletDashboard` is its own item, `dashboard-wallet` (`@/components/custom/blocks/WalletDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-pill-rail` and pass the drawer trigger as `leading`.
+- `CommerceDashboard` is its own item, `dashboard-commerce` (`@/components/custom/blocks/CommerceDashboardBlock`). It takes `data` and `labels`, both required. Pair it with `sidebar-indicator` and pass the drawer trigger as `leading`.
+- `FinanceDashboard` is its own item, `dashboard-finance` (`@/components/custom/blocks/FinanceDashboardBlock`). Ask which dashboard the user wants and install only that item. It takes `data` and `labels`, both required, and holds no sample data.
 - Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
 - `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
 
@@ -127,12 +285,6 @@ An admin dashboard home in three looks, driven entirely by props.
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>"classic" | "glass" | "liquid-glass"</code></td>
-        <td><code>"classic"</code></td>
-        <td>The look. All variants read the same props. <code>liquid-glass</code> wraps the dashboard in fluid SVG displacement filters, specular highlights, and refractive glass backdrops using <code>LiquidGlassWrapper</code>, <code>LiquidGlassBackground</code>, and <code>LiquidGlassSvgFilter</code>.</td>
-      </tr>
-      <tr>
         <td><code>userName</code></td>
         <td><code>string</code></td>
         <td>—</td>
@@ -148,7 +300,7 @@ An admin dashboard home in three looks, driven entirely by props.
         <td><code>totals</code></td>
         <td><code>DashboardTotal[]</code></td>
         <td><code>[]</code></td>
-        <td>All-time counts beside the greeting — <code>{`{ label, value, icon?, metric?, href? }`}</code>. The period switch never changes them. In glass, <code>metric</code> (a metric id) adds what the current period brought and <code>href</code> adds an open button.</td>
+        <td>All-time counts beside the greeting — <code>{`{ label, value, icon? }`}</code>. The period switch never changes them.</td>
       </tr>
       <tr>
         <td><code>metrics</code></td>
@@ -160,7 +312,7 @@ An admin dashboard home in three looks, driven entirely by props.
         <td><code>activity</code></td>
         <td><code>DashboardActivity[]</code></td>
         <td><code>[]</code></td>
-        <td>The feed, newest shown first, six per filter — <code>{`{ id, type: "user" | "post" | "payment" | "message", title, subtitle?, status?, date, href?, person?, avatar? }`}</code>. Glass groups it by type into four steps, three rows each, with an avatar when <code>person</code> is set.</td>
+        <td>The feed, newest shown first, six per filter — <code>{`{ id, type: "user" | "post" | "payment" | "message", title, subtitle?, status?, date, href? }`}</code>.<code>person</code> is set.</td>
       </tr>
       <tr>
         <td><code>sources</code></td>
@@ -184,13 +336,7 @@ An admin dashboard home in three looks, driven entirely by props.
         <td><code>authors</code></td>
         <td><code>{`Partial<Record<DashboardPeriod, DashboardAuthor[]>>`}</code></td>
         <td>—</td>
-        <td>Posts per author — <code>{`{ name, posts, avatar? }`}</code>. The top five are ranked against the leader; glass shows the top eight in the activity pane's notch.</td>
-      </tr>
-      <tr>
-        <td><code>payments</code></td>
-        <td><code>DashboardPayment[]</code></td>
-        <td>—</td>
-        <td>Glass only: the recent payments table, newest six — <code>{`{ id, amount, currency, method, status?, person?, avatar?, date }`}</code>. Leave it out to hide the pane.</td>
+        <td>Posts per author — <code>{`{ name, posts }`}</code>. The top five are ranked against the leader.</td>
       </tr>
       <tr>
         <td><code>defaultPeriod</code></td>
@@ -206,7 +352,7 @@ An admin dashboard home in three looks, driven entirely by props.
       </tr>
       <tr>
         <td><code>links</code></td>
-        <td><code>{`{ activity?, traffic?, countries?, authors?, payments? }`}</code></td>
+        <td><code>{`{ activity?, traffic?, countries?, authors? }`}</code></td>
         <td><code>{`{}`}</code></td>
         <td>Where each panel's round open button goes. A panel without a link shows none.</td>
       </tr>
@@ -272,15 +418,129 @@ An admin dashboard home in three looks, driven entirely by props.
   </table>
 </div>
 
+### FinanceDashboard
+
+The Finance overview item. Import `{ FinanceDashboard }` from `@/components/custom/blocks/FinanceDashboardBlock`.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data</code></td>
+        <td><code>FinanceDashboardData</code></td>
+        <td>User, accounts, wallets, stats, overview series per period, goals and transactions. Required.</td>
+      </tr>
+      <tr>
+        <td><code>labels</code></td>
+        <td><code>FinanceLabels</code></td>
+        <td>Every visible string. Required.</td>
+      </tr>
+      <tr>
+        <td><code>locale</code></td>
+        <td><code>string</code></td>
+        <td>BCP 47 tag for numbers and dates. Defaults to the browser's.</td>
+      </tr>
+      <tr>
+        <td><code>currency</code> / <code>period</code> / <code>statusFilter</code></td>
+        <td><code>string</code> / <code>string</code> / <code>FinanceTransactionStatus[]</code></td>
+        <td>Controlled values. Each has a <code>default…</code> twin and an <code>on…Change</code> callback.</td>
+      </tr>
+      <tr>
+        <td><code>loading</code> / <code>overviewError</code></td>
+        <td><code>boolean</code> / <code>string</code></td>
+        <td>Skeleton bodies, or an alert in place of the chart.</td>
+      </tr>
+      <tr>
+        <td><code>leading</code></td>
+        <td><code>ReactNode</code></td>
+        <td>Placed before the search field, usually the sidebar's drawer trigger.</td>
+      </tr>
+      <tr>
+        <td><code>onSend</code> / <code>onRequest</code> / <code>onAddWallet</code></td>
+        <td><code>(payload) =&gt; void</code></td>
+        <td>Fired from the money dialogs. Also <code>onDateRangeChange</code>, <code>onExport</code>, <code>onTopAction</code>, <code>onUserMenu</code>, <code>onCardAction</code>, <code>onRowAction</code> and <code>onGoalToggle</code>.</td>
+      </tr>
+      <tr>
+        <td><code>linkComponent</code> / <code>imageComponent</code></td>
+        <td><code>ElementType</code></td>
+        <td>Defaults to <code>a</code> and <code>img</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### LogisticsDashboard
+
+The Logistics overview item. Import `{ LogisticsDashboard }` from `@/components/custom/blocks/LogisticsDashboardBlock`.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>data</code></td>
+        <td><code>LogisticsDashboardData</code></td>
+        <td>Greeting, top actions, three KPI series, package, order with steps and deliveries, speed, map route and vehicle. Required.</td>
+      </tr>
+      <tr>
+        <td><code>labels</code></td>
+        <td><code>LogisticsLabels</code></td>
+        <td>Every visible string, including the dialog. Required.</td>
+      </tr>
+      <tr>
+        <td><code>locale</code></td>
+        <td><code>string</code></td>
+        <td>BCP 47 tag for numbers and times. Defaults to the browser's.</td>
+      </tr>
+      <tr>
+        <td><code>loading</code> / <code>errors</code></td>
+        <td><code>boolean</code> / <code>Partial&lt;Record&lt;LogisticsRegion, string&gt;&gt;</code></td>
+        <td>Skeleton bodies, or an alert in place of one region (<code>stats</code>, <code>package</code>, <code>order</code>, <code>speed</code>, <code>map</code>, <code>vehicle</code>).</td>
+      </tr>
+      <tr>
+        <td><code>deliveriesOpen</code></td>
+        <td><code>boolean</code></td>
+        <td>Controlled deliveries row, with <code>defaultDeliveriesOpen</code> and <code>onDeliveriesOpenChange</code>.</td>
+      </tr>
+      <tr>
+        <td><code>leading</code></td>
+        <td><code>ReactNode</code></td>
+        <td>Placed before the greeting, usually the sidebar's drawer trigger.</td>
+      </tr>
+      <tr>
+        <td><code>onCreateOrder</code> / <code>onTopAction</code> / <code>onCall</code></td>
+        <td><code>(payload) =&gt; void</code></td>
+        <td>Fired from the dialog, the round buttons and the call button. Also <code>onViewMore</code>, <code>onVehicleChange</code> and <code>onMapExpand</code>.</td>
+      </tr>
+      <tr>
+        <td><code>linkComponent</code> / <code>imageComponent</code></td>
+        <td><code>ElementType</code></td>
+        <td>Defaults to <code>a</code> and <code>img</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
-- Wrap it in <DocLink to="sidebar">Sidebar Section</DocLink> for app navigation around the content column.
+- Wrap it in <DocLink to="sidebar">Sidebar Section</DocLink> for app navigation around the content column. `FinanceDashboard` pairs with the Grouped sidebar.
+- `Dashboard` pairs with the Compact sidebar through its `leading` prop; `InvoiceDashboard` with the Grouped one and `CommerceDashboard` with the Indicator one.
+- `LogisticsDashboard` pairs with the Compact sidebar on the <DocLink to="sidebar">Sidebar Section</DocLink> page.
 - Use <DocLink to="support-dashboard">Support Dashboard</DocLink> for the helpdesk side of the same app.
 - The trend line is the <DocLink to="chart">Chart</DocLink> and the period switches are <DocLink to="toggle-group">Toggle Group</DocLink>.
-
-## Which dashboard look should I use?
-
-Use `classic` for solid panels on a light canvas, `glass` for milky panes over soft colour blobs, and `liquid-glass` for refractive glass. All three take the same props.
 
 ## How do I feed it my own numbers?
 
@@ -293,6 +553,22 @@ It writes one row per point with a column per metric, so give every metric the s
 ## Why do the greeting and times appear after load?
 
 They read the visitor's clock after mount so the server render and the browser agree. Pass `now` to pin a time for tests or screenshots.
+
+## How do I draw my own route on the Logistics map?
+
+Set `data.map.center` and `zoom`, then pass the driven part as `done` and the rest as `remaining`, both as `[lng, lat]` lists. The arrow sits where `done` ends. Markers come from `data.map.markers`.
+
+## Why is the text in the Logistics dashboard so small?
+
+From a 672 px column up it follows the reference density, with 5 to 10 px detail type. Below that every size steps up, and phone widths use 12 to 16 px. Keep the dashboard in a column of about 700 to 900 px.
+
+## How do I use the Finance overview with my API?
+
+Map your response to `data`, show `loading` while it fetches, and pass `overviewError` when the chart series fails. Handle `onSend`, `onRequest` and `onRowAction` to call your endpoints.
+
+## How do I translate or re-currency it?
+
+Pass your strings through `labels` and a `locale`. Money is formatted with `Intl`, using each wallet's own currency code.
 
 <DocsJsonLd slug="dashboard" />
 <FaqJsonLd slug="dashboard" />

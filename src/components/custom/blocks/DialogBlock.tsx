@@ -194,14 +194,14 @@ const PANEL_RADIUS = 28;
 type Box = { left: string; top: string; width: string; height: string; borderRadius: string };
 
 /** A box in the layer's own coordinates, with a corner radius that fits it. */
-function boxOf(el: HTMLElement, layer: DOMRect, radius: number): Box {
+function boxOf(el: HTMLElement, layer: DOMRect, radius: number, k: number): Box {
   const r = el.getBoundingClientRect();
   return {
-    left: `${r.left - layer.left}px`,
-    top: `${r.top - layer.top}px`,
-    width: `${r.width}px`,
-    height: `${r.height}px`,
-    borderRadius: `${Math.min(radius, r.width / 2, r.height / 2)}px`,
+    left: `${(r.left - layer.left) / k}px`,
+    top: `${(r.top - layer.top) / k}px`,
+    width: `${r.width / k}px`,
+    height: `${r.height / k}px`,
+    borderRadius: `${Math.min(radius, r.width / k / 2, r.height / k / 2)}px`,
   };
 }
 
@@ -218,7 +218,9 @@ function dropPath(layer: HTMLElement, panel: HTMLElement, trigger: HTMLElement |
   const t = trigger.getBoundingClientRect();
   if (t.width === 0 || t.height === 0) return null;
   const l = layer.getBoundingClientRect();
-  return { from: boxOf(trigger, l, radiusOf(trigger)), to: boxOf(panel, l, PANEL_RADIUS) };
+  // A scaled preview shrinks every rect; the drop lives in the layer's own units.
+  const k = layer.offsetWidth > 0 ? l.width / layer.offsetWidth : 1;
+  return { from: boxOf(trigger, l, radiusOf(trigger) / k, k), to: boxOf(panel, l, PANEL_RADIUS, k) };
 }
 
 export type DialogContentProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -451,10 +453,12 @@ export const DialogContent = ({
   if (!present || typeof document === "undefined") return null;
 
   // A docs preview marks its card as a boundary: the dialog then opens inside it.
-  const boundary = triggerRef.current?.closest<HTMLElement>("[data-overlay-boundary]") ?? null;
+  // It may carry a scaled host, so the dialog keeps the proportions of what it covers.
+  const card = triggerRef.current?.closest<HTMLElement>("[data-overlay-boundary]") ?? null;
+  const boundary = card?.querySelector<HTMLElement>(":scope > [data-overlay-host]") ?? card;
 
   return createPortal(
-    <div ref={layerRef} className={cn(boundary ? "absolute" : "fixed", "inset-0 z-50")}>
+    <div ref={layerRef} className={cn(boundary ? "pointer-events-auto absolute" : "fixed", "inset-0 z-50")}>
       <div
         ref={veilRef}
         aria-hidden

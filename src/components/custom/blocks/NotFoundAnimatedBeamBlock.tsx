@@ -1,370 +1,153 @@
 "use client";
 
-import { useState } from "react";
-import type React from "react";
-import { cn } from "@/lib/utils";
-import { accentStyle } from "@/lib/accent";
 import {
-  BookOpen,
-  Home,
-  LayoutGrid,
-  Sparkles,
-  ArrowRight,
-  Activity,
-  Search,
-} from "lucide-react";
+  BookOpenIcon,
+  HistoryIcon,
+  HomeIcon,
+  LayoutGridIcon,
+  SparklesIcon,
+} from "@/components/custom/ui/animated-icons";
 import {
-  type NotFoundAction,
-  type NotFoundBaseProps,
-  type NotFoundShortcutProps,
+  NOT_FOUND_TRAY,
+  NOT_FOUND_WELL,
+  NotFoundActions,
+  NotFoundShell,
+  NotFoundShortcuts,
+  rise,
+} from "@/components/custom/ui/not-found-parts";
+import type {
+  NotFoundBaseProps,
+  NotFoundShortcutProps,
 } from "@/components/custom/ui/not-found-types";
 
-export interface AnimatedBeamNotFoundSectionProps extends NotFoundBaseProps, NotFoundShortcutProps {}
+export interface AnimatedBeamNotFoundSectionProps extends NotFoundBaseProps, NotFoundShortcutProps {
+  /** The sheet label in the drawing's title block. */
+  sheet?: string;
+}
 
-const ANIMATED_BORDER_KEYFRAMES = `
-@keyframes not-found-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+const WALL = "fill-none stroke-foreground/70 [stroke-linecap:square] [stroke-linejoin:miter]";
+const THIN = "fill-none stroke-foreground/25 [stroke-linecap:round]";
+
+/** A floor plan with one missing wall: the route that should be there is drawn dashed and marked. */
+function Plan({ code }: { code: string }) {
+  return (
+    <svg viewBox="0 0 480 330" className="h-auto w-full" role="img" aria-label="Floor plan with a missing wall section">
+      {/* Walls draw themselves in, outside first */}
+      <path pathLength={1} className={`nf-draw ${WALL}`} strokeWidth={5} style={rise(1, 200)} d="M270 280H420V60H60V280H210" />
+      <path pathLength={1} className={`nf-draw ${WALL}`} strokeWidth={3} style={rise(3, 200)} d="M250 60V170M60 170H160M220 170H420" />
+
+      {/* Furniture and the door swing */}
+      <g className="nf-rise" style={rise(6, 200)}>
+        <rect x="96" y="200" width="78" height="44" rx="6" className={THIN} strokeWidth={1.5} />
+        <rect x="300" y="96" width="84" height="42" rx="10" className={THIN} strokeWidth={1.5} />
+        <circle cx="342" cy="226" r="26" className={THIN} strokeWidth={1.5} />
+        <path d="M160 170A60 60 0 0 1 220 110" className="fill-none stroke-primary/40" strokeWidth={1.5} strokeDasharray="3 5" />
+      </g>
+
+      {/* Dimension line across the top */}
+      <g className="nf-rise" style={rise(5, 200)}>
+        <path d="M60 30H420M60 22V38M420 22V38" className="fill-none stroke-primary" strokeWidth={1.5} />
+        <rect x="204" y="19" width="72" height="22" rx="11" className="fill-card" />
+        <text x="240" y="34" textAnchor="middle" className="fill-primary text-[12px] font-medium tabular-nums">
+          {code} cm
+        </text>
+      </g>
+
+      {/* The gap where the route should be */}
+      <g className="nf-rise" style={rise(8, 200)}>
+        <path d="M210 280H270" className="fill-none stroke-primary" strokeWidth={3} strokeDasharray="5 6" />
+        <circle cx="240" cy="280" r="26" className="nf-loop fill-primary/10 [animation:nf-breathe_3.6s_ease-in-out_infinite] [transform-box:fill-box] [transform-origin:center]" />
+        <circle cx="240" cy="280" r="14" className="fill-card stroke-primary" strokeWidth={1.5} />
+        <text x="240" y="285" textAnchor="middle" className="fill-primary text-[15px] font-semibold">
+          ?
+        </text>
+      </g>
+    </svg>
+  );
 }
-@keyframes not-found-ruler-scan {
-  0% { transform: translateX(-100%); }
-  50% { transform: translateX(500%); }
-  100% { transform: translateX(-100%); }
-}
-`;
 
 export function AnimatedBeamNotFoundSection({
   code = "404",
-  badge = "CAD SPEC // 0x404 ROUTE EXCEPTION",
-  title = "Lost in the Digital Architecture?",
-  description = "The requested navigation vector has collapsed or relocated to an unindexed partition. Re-anchor to safety using the architectural directory below.",
-  primaryAction = {
-    label: "Explore Documentation",
-    href: "#",
-    icon: <BookOpen className="h-4 w-4" />,
-  },
-  secondaryAction = {
-    label: "Return to Homepage",
-    href: "/",
-    icon: <Home className="h-4 w-4" />,
-  },
-  shortcutsTitle = "Tactical Navigation Directory",
+  title = "This page isn't on the plan",
+  description = "The route you followed leads to a wall that was never built. Pick a room we did draw.",
+  primaryAction = { label: "Browse the docs", href: "/docs", icon: <BookOpenIcon className="size-4" /> },
+  secondaryAction = { label: "Back to home", href: "/", icon: <HomeIcon className="size-4" /> },
+  shortcutsTitle = "Sheet index",
   shortcuts = [
-    {
-      label: "All Components",
-      href: "#",
-      icon: <LayoutGrid className="h-4 w-4" />,
-    },
-    {
-      label: "Installation Guide",
-      href: "#",
-      icon: <BookOpen className="h-4 w-4" />,
-    },
-    {
-      label: "Templates Library",
-      href: "#",
-      icon: <Sparkles className="h-4 w-4" />,
-    },
-    {
-      label: "Live Changelog",
-      href: "#",
-      icon: <Activity className="h-4 w-4" />,
-    },
+    { label: "All components", href: "/docs/components", icon: <LayoutGridIcon /> },
+    { label: "Installation guide", href: "/docs/installation", icon: <BookOpenIcon /> },
+    { label: "Templates", href: "/templates", icon: <SparklesIcon /> },
+    { label: "Changelog", href: "/changelog", icon: <HistoryIcon /> },
   ],
   showShortcuts = true,
+  sheet = "Sheet 404 · Route not found",
   color,
+  linkComponent,
   className,
   ...props
 }: AnimatedBeamNotFoundSectionProps) {
-  const dynamicAccent = accentStyle(color);
-  const [searchVal, setSearchVal] = useState("");
-  const [searchStatus, setSearchStatus] = useState<string | null>(null);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchVal.trim()) return;
-    setSearchStatus(`Scanning vector "${searchVal.trim()}"... 4 verified healthy routes identified.`);
-    setTimeout(() => setSearchStatus(null), 3500);
-  };
-
-  const renderAction = (action?: NotFoundAction, isPrimary = false) => {
-    if (!action) return null;
-
-    const baseClass = isPrimary
-      ? "group relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[var(--radius-xl,0.875rem)] bg-primary text-primary-foreground font-semibold px-5 sm:px-6 py-2.5 text-xs sm:text-sm hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer select-none"
-      : "relative inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-[var(--radius-xl,0.875rem)] border border-border bg-background hover:bg-muted hover:border-primary/40 hover:scale-[1.02] text-foreground font-medium px-5 sm:px-6 py-2.5 text-xs sm:text-sm active:scale-[0.98] transition-all duration-200 cursor-pointer select-none";
-
-    const defaultIcon = isPrimary ? (
-      <BookOpen className="h-4 w-4" />
-    ) : (
-      <Home className="h-4 w-4" />
-    );
-    const actionIcon = action.icon !== undefined ? action.icon : defaultIcon;
-
-    if (action.href) {
-      return (
-        <a
-          href={action.href}
-          onClick={(e) => {
-            if (action.onClick) {
-              e.preventDefault();
-              action.onClick();
-            }
-          }}
-          className={baseClass}
-        >
-          {actionIcon}
-          <span>{action.label}</span>
-          {isPrimary && (
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
-          )}
-        </a>
-      );
-    }
-
-    return (
-      <button type="button" onClick={action.onClick} className={baseClass}>
-        {actionIcon}
-        <span>{action.label}</span>
-        {isPrimary && (
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1.5" />
-        )}
-      </button>
-    );
-  };
-
   return (
-    <section
-      style={dynamicAccent}
-      className={cn(
-        "relative flex w-full h-full min-h-full flex-1 min-h-[640px] sm:min-h-[720px] lg:min-h-screen flex-col items-center justify-center overflow-hidden px-3 sm:px-6 lg:px-8 py-8 sm:py-14 text-left transition-colors duration-300 font-sans select-none bg-background",
-        className
-      )}
-      {...props}
-    >
-      <style>{ANIMATED_BORDER_KEYFRAMES}</style>
-
-      {/* Crisp Architectural Background Grid (Zero Blur Blobs) */}
+    <NotFoundShell color={color} className={className} {...props}>
+      {/* Drafting grid: fine lines every 20px, heavier every 100px, faded at the edges */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_5%,transparent)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_50%,#000_70%,transparent_100%)]"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 [background-image:linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_7%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_7%,transparent)_1px,transparent_1px),linear-gradient(to_right,color-mix(in_oklab,var(--foreground)_4%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--foreground)_4%,transparent)_1px,transparent_1px)] [background-size:100px_100px,100px_100px,20px_20px,20px_20px] [mask-image:radial-gradient(ellipse_75%_70%_at_50%_50%,#000_30%,transparent_100%)]"
       />
 
-      {/* Architectural CAD Blueprint Master Container (Zero Shadow) */}
-      <div className="relative w-full max-w-5xl rounded-[var(--radius-3xl,1.5rem)] bg-card border border-border overflow-hidden transition-all flex flex-col">
-        {/* ================================================================== */}
-        {/* TOP SPEC RAIL: Technical Status Header                             */}
-        {/* ================================================================== */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border bg-muted/40 px-4 sm:px-6 py-3 font-mono text-xs">
-          <div className="flex items-center gap-2.5">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-            </span>
-            <span className="font-bold text-foreground tracking-wider uppercase transition-colors hover:text-primary cursor-default">
-              {badge}
-            </span>
-          </div>
-          <div className="hidden sm:flex items-center gap-2 text-muted-foreground text-[11px] uppercase tracking-wider">
-            <span>{"CAD SPEC // ROUTE_EXCEPTION"}</span>
-            <span className="text-border">/</span>
-            <span className="text-primary font-semibold">0x404</span>
-          </div>
-          <div className="flex items-center gap-3 text-muted-foreground text-[11px]">
-            <span className="hidden md:inline font-mono">STATUS: 404_NOT_FOUND</span>
-            <span className="px-2 py-0.5 rounded-[var(--radius-sm,0.25rem)] border border-primary/30 bg-primary/10 text-primary font-semibold transition-all hover:bg-primary/20 cursor-default">
-              UNRESOLVED
-            </span>
-          </div>
-        </div>
-
-        {/* ================================================================== */}
-        {/* HERO ROW: Monumental Typographic 404 + Metadata Spec Tiles          */}
-        {/* ================================================================== */}
-        <div className="relative w-full py-6 sm:py-8 px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 bg-muted/10 border-b border-border">
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest mb-1 flex items-center gap-1.5">
-              <span className="text-primary font-bold">[+]</span>
-              <span>{"ERROR_IDENTIFIER // VECTOR_NULL"}</span>
-            </span>
-            <h1 className="font-mono font-black text-[clamp(60px,13vw,100px)] leading-none tracking-tight text-foreground select-none animate-[not-found-float_5s_ease-in-out_infinite] transition-transform duration-300 hover:scale-[1.02] cursor-default">
-              {code}
-            </h1>
-          </div>
-
-          {/* Technical Metadata Spec Box with Hover Scale & Border Glow Transitions */}
-          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-row gap-2 sm:gap-3 font-mono text-[11px]">
-            <div className="p-3 rounded-[var(--radius-lg,0.5rem)] border border-border bg-background flex flex-col transition-all duration-200 hover:border-primary/50 hover:bg-muted/40 hover:scale-[1.02] cursor-default group">
-              <span className="text-muted-foreground text-[9px] uppercase group-hover:text-primary transition-colors">PROTOCOL</span>
-              <span className="font-bold text-foreground">HTTP/3 QUIC</span>
-            </div>
-            <div className="p-3 rounded-[var(--radius-lg,0.5rem)] border border-border bg-background flex flex-col transition-all duration-200 hover:border-primary/50 hover:bg-muted/40 hover:scale-[1.02] cursor-default group">
-              <span className="text-muted-foreground text-[9px] uppercase group-hover:text-primary transition-colors">STATE</span>
-              <span className="font-bold text-primary">NULL_POINTER</span>
-            </div>
-            <div className="p-3 rounded-[var(--radius-lg,0.5rem)] border border-border bg-background flex flex-col col-span-2 sm:col-span-1 transition-all duration-200 hover:border-primary/50 hover:bg-muted/40 hover:scale-[1.02] cursor-default group">
-              <span className="text-muted-foreground text-[9px] uppercase group-hover:text-primary transition-colors">SAFE_NODES</span>
-              <span className="font-bold text-foreground flex items-center gap-1.5">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-                </span>
-                04 VERIFIED
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* ================================================================== */}
-        {/* DRAFTING RULER TICK BAR (Architectural Spec Lines with Scan Beam)   */}
-        {/* ================================================================== */}
-        <div className="relative w-full flex items-center justify-between border-b border-border py-2 px-4 sm:px-6 font-mono text-[10px] text-muted-foreground/70 select-none overflow-hidden bg-background">
-          {/* Animated laser scan beam along the ruler bar */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 w-28 bg-gradient-to-r from-transparent via-primary/20 to-transparent animate-[not-found-ruler-scan_6s_ease-in-out_infinite]"
+      <div className="grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <h1
+            className="nf-focus select-none text-[clamp(4.5rem,18vw,6rem)] font-semibold leading-none tracking-[-0.04em] text-foreground"
+            style={rise(0)}
+          >
+            {code}
+          </h1>
+          <h2
+            className="nf-rise mt-5 max-w-md text-balance text-[clamp(1.5rem,4vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.02em]"
+            style={rise(2)}
+          >
+            {title}
+          </h2>
+          <p className="nf-rise mt-3 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground sm:text-[15px]" style={rise(3)}>
+            {description}
+          </p>
+          <NotFoundActions
+            className="mt-7 lg:justify-start"
+            primary={primaryAction}
+            secondary={secondaryAction}
+            linkComponent={linkComponent}
+            index={4}
           />
-          <span className="font-bold transition-transform duration-200 hover:scale-125 hover:text-primary cursor-default">+</span>
-          <div className="flex-1 mx-3 flex justify-between items-center opacity-40">
-            {Array.from({ length: 32 }).map((_, i) => (
-              <span
-                key={i}
-                className={cn(
-                  "inline-block w-px bg-foreground transition-all duration-200 hover:scale-y-150 hover:bg-primary cursor-pointer",
-                  i % 4 === 0 ? "h-3" : "h-1.5"
-                )}
-              />
-            ))}
-          </div>
-          <span className="font-bold transition-transform duration-200 hover:scale-125 hover:text-primary cursor-default">+</span>
+          {showShortcuts && (
+            <NotFoundShortcuts
+              className="mt-8"
+              title={shortcutsTitle}
+              items={shortcuts}
+              linkComponent={linkComponent}
+              layout="list"
+              index={7}
+            />
+          )}
         </div>
 
-        {/* ================================================================== */}
-        {/* MODULAR CONTENT BODY: 2-Column Architectural Layout                 */}
-        {/* ================================================================== */}
-        <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-          {/* Left Column: Diagnostics, Description & Action Controls */}
-          <div className="md:col-span-6 lg:col-span-7 p-5 sm:p-7 md:p-8 flex flex-col justify-between">
-            <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[10.5px] text-primary font-bold uppercase tracking-widest">
-                  {"// DIAGNOSTIC SUMMARY"}
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-foreground transition-colors">
-                {title}
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-lg">
-                {description}
-              </p>
-            </div>
-
-            {/* Flat Route Resolver Search Form (Zero Shadow, Smooth Focus) */}
-            <form onSubmit={handleSearch} className="mt-5 sm:mt-6 w-full">
-              <div className="relative flex items-center">
-                <Search className="absolute left-3.5 h-4 w-4 text-muted-foreground pointer-events-none" />
-                <input
-                  type="text"
-                  value={searchVal}
-                  onChange={(e) => setSearchVal(e.target.value)}
-                  placeholder="Search route or component directory..."
-                  className="w-full rounded-[var(--radius-xl,0.875rem)] bg-background border border-border pl-10 pr-22 py-2.5 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-200 font-mono"
-                />
-                <button
-                  type="submit"
-                  className="absolute right-1.5 rounded-[var(--radius-lg,0.5rem)] bg-primary text-primary-foreground font-mono text-xs font-semibold px-3 py-1.5 hover:opacity-90 hover:scale-[1.03] active:scale-[0.97] transition-all duration-200 cursor-pointer"
-                >
-                  RESOLVE
-                </button>
-              </div>
-              {searchStatus && (
-                <p className="mt-2 text-xs font-mono text-primary animate-pulse transition-all">
-                  {searchStatus}
-                </p>
-              )}
-            </form>
-
-            {/* Primary & Secondary Action Buttons (Zero Shadow with Smooth Micro-Interaction) */}
-            {(primaryAction || secondaryAction) && (
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 w-full">
-                {renderAction(primaryAction, true)}
-                {renderAction(secondaryAction, false)}
-              </div>
-            )}
+        {/* The drawing sheet */}
+        <div className={`nf-rise relative overflow-hidden p-3 sm:p-5 ${NOT_FOUND_TRAY}`} style={rise(3)}>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 [background-image:radial-gradient(color-mix(in_oklab,var(--foreground)_9%,transparent)_1px,transparent_1px)] [background-size:16px_16px]"
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-1/3">
+            <div className="nf-loop h-full w-full bg-gradient-to-r from-transparent via-primary/15 to-transparent blur-xl [animation:nf-scan_6s_ease-in-out_infinite_alternate]" />
           </div>
-
-          {/* Right Column: Navigation Directory Tiles */}
-          <div className="md:col-span-6 lg:col-span-5 p-5 sm:p-7 md:p-8 border-t md:border-t-0 md:border-l border-border bg-muted/20 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between pb-3 border-b border-border">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-foreground">
-                  {shortcutsTitle}
-                </span>
-                <span className="font-mono text-[10px] text-primary font-bold">
-                  [SELECT VECTOR]
-                </span>
-              </div>
-
-              {/* 4 Quick-link tiles in responsive grid with Smooth Hover Transitions */}
-              {showShortcuts && shortcuts && shortcuts.length > 0 && (
-                <div className="my-4 grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-                  {shortcuts.map((shortcut, idx) => {
-                    const ItemTag = shortcut.href ? "a" : "button";
-                    return (
-                      <ItemTag
-                        key={idx}
-                        href={shortcut.href}
-                        onClick={(e) => {
-                          if (shortcut.onClick) {
-                            e.preventDefault();
-                            shortcut.onClick();
-                          }
-                        }}
-                        className="group relative flex items-center justify-between gap-3 p-3 rounded-[var(--radius-lg,0.5rem)] border border-border bg-background hover:bg-muted/70 hover:border-primary/50 hover:translate-x-0.5 transition-all duration-200 cursor-pointer text-left"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          {/* Icon container: flat border, fills with solid primary on hover, icon turns pure white */}
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-md,0.375rem)] border border-primary/25 bg-primary/10 text-primary group-hover:scale-110 group-hover:bg-primary group-hover:border-primary transition-all duration-200 [&_svg]:transition-colors [&_svg]:group-hover:!text-white dark:[&_svg]:group-hover:!text-white">
-                            {shortcut.icon}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-xs sm:text-[13px] font-semibold text-foreground group-hover:text-primary transition-colors duration-200 block truncate">
-                              {shortcut.label}
-                            </span>
-                            <span className="text-[9.5px] font-mono text-muted-foreground block truncate">
-                              VEC_0{idx + 1}
-                            </span>
-                          </div>
-                        </div>
-                        <ArrowRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1.5 transition-all duration-200 shrink-0" />
-                      </ItemTag>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Bottom Status Spec within Right Column */}
-            <div className="pt-3 border-t border-border flex items-center justify-between text-[10.5px] font-mono text-muted-foreground">
-              <span>DESTINATION_STATUS</span>
-              <span className="text-primary font-bold flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                READY TO ANCHOR
-              </span>
-            </div>
+          <div className="relative">
+            <Plan code={code} />
+            <p className={`mt-1 ml-auto w-fit rounded-full px-3 py-1.5 text-[11px] text-muted-foreground ${NOT_FOUND_WELL}`}>
+              {sheet}
+            </p>
           </div>
-        </div>
-
-        {/* ================================================================== */}
-        {/* BOTTOM ARCHITECTURAL SPEC BAR                                      */}
-        {/* ================================================================== */}
-        <div className="border-t border-border px-4 sm:px-6 py-2.5 bg-muted/30 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-muted-foreground">
-          <span>{"CAD DRAFT // 01_ROOT -- RECOVERY DIRECTORY"}</span>
-          <span className="hidden sm:inline">ALGORIZE UI • SYSTEM SPEC</span>
-          <span>COORD: [404, 0, NULL]</span>
         </div>
       </div>
-    </section>
+    </NotFoundShell>
   );
 }
 

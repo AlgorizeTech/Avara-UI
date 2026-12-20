@@ -65,7 +65,7 @@ export function PricingBuilder({
 
   return (
     <div
-      className={cn("w-full h-full max-w-4xl mx-auto p-6 sm:p-10 bg-background border border-border rounded-lg shadow-sm", className)}
+      className={cn("w-full h-full max-w-4xl mx-auto p-6 sm:p-10 bg-card rounded-[1.75rem] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]", className)}
       style={style}
     >
       <div className="text-center space-y-2.5 mb-8 sm:mb-12 max-w-xl mx-auto">
@@ -128,7 +128,7 @@ export function PricingBuilder({
           })}
         </div>
 
-        <div className="bg-muted/40 p-6 sm:p-8 rounded-lg border border-border flex flex-col justify-between h-full min-h-[300px]">
+        <div className="bg-muted/40 p-6 sm:p-8 rounded-[1.25rem] flex flex-col justify-between h-full min-h-[300px]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
               Estimated Total

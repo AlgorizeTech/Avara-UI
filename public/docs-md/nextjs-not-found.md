@@ -1,112 +1,74 @@
 ---
 title: "Shadcn 404 Page"
-description: "A full-page 404 section with a radial glow, a masked grid backdrop, an animated compass and customisable shortcut links. Free shadcn/ui 404 Page."
+description: "Shadcn 404 Page. Five animated full-page 404 designs: hyperspace, blueprint, search, broken link and map."
 url: https://avaraui.com/docs/nextjs/not-found
 ---
 
 # Shadcn 404 Page
 
-A full-page 404 section in six designs, with a shortcuts list.
+Five animated 404 pages with soft blur-in motion and links back into your site.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/not-found-aurora-glass.json
+npx shadcn@latest add https://avaraui.com/r/not-found-map.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/not-found-aurora-glass
+npx shadcn@latest add @avara-ui/not-found-map
 ```
 
-### Aurora Celestial Singularity 404 (Ultra Animated)
-
-- `code="404"` monumental typography with chromatic wave animation and a mesmerizing multi-layer dimensional singularity portal in the central 0.
-- `primaryAction={ label: "Return to Safety", href: "/" }` primary navigation CTA button routing the user back to the application homepage.
+### Map: off the map, back on a route
 
 ```tsx
-import { useState } from "react";
-import { AuroraGlassNotFoundSection } from "@/components/custom/blocks/NotFoundAuroraGlassBlock";
+import { MapNotFoundSection } from "@/components/custom/blocks/NotFoundMapBlock";
 
 export default function NotFound() {
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const showNotice = (msg: string) => {
-    setNotice(msg);
-    setTimeout(() => setNotice(null), 2500);
-  };
-
-  const primaryAction = {
-    label: "Return to Safety",
-    href: "/",
-    onClick: () => showNotice(`Action triggered: Return to Safety`),
-  };
-
-  const secondaryAction = {
-    label: "Explore Documentation",
-    href: "#",
-    onClick: () => showNotice(`Action triggered: Explore Documentation`),
-  };
-
   return (
-    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
-      {notice && (
-        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
-          {notice}
-        </div>
-      )}
-
-      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
-        <AuroraGlassNotFoundSection
-          code="404"
-          title="Lost Beyond the Horizon"
-          description="The coordinate you were navigating to has drifted into uncharted space or never existed. Let's guide you back to safety."
-          primaryAction={primaryAction}
-          secondaryAction={secondaryAction}
-          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
-        />
-      </div>
-    </div>
+    <MapNotFoundSection
+      title="Looks like you're off the map"
+      description="We couldn't find a page at this address. Let's get you back on a route we know."
+    />
   );
 }
 ```
 
 ## About Shadcn 404 Page
 
-**What it is.** A full-page "page not found" screen in six designs, each its own item: `HyperspaceNotFoundSection`, `QuantumHologramNotFoundSection`, `KineticWireframeNotFoundSection` (the infinite horizon), `AuroraGlassNotFoundSection`, `ComponentWallNotFoundSection` and the `AnimatedBeamNotFoundSection` CAD blueprint. Most show a big code, a badge, a title, a description, a primary and secondary action; the hyperspace, blueprint and hologram designs also show a list of shortcuts. The wall is decoration only.
+**What it is.** A full-page "page not found" screen in five designs, each its own item: `HyperspaceNotFoundSection`, `AnimatedBeamNotFoundSection` (the blueprint), `SearchNotFoundSection`, `BrokenLinkNotFoundSection` and `MapNotFoundSection`.
 
-**How it is built.** Plain React and CSS with theme tokens, and `lucide-react` icons, and no animation library. The accent follows `color` or your theme's primary. Set `primaryAction`, `secondaryAction` and `shortcuts` to point at your own routes.
+**How it is built.** Plain React and CSS keyframes with theme tokens, and animated icons from `ui-animated-icons`. Everything blurs in top to bottom, loops pause while the page is off screen, and `prefers-reduced-motion` shows the end state. The accent follows `color` or your theme's primary.
 
-**When to use it.** Use it as the missing-route page of a site, where you want the dead end to still feel designed. Show `shortcuts` to send visitors back to the pages they most likely wanted.
+**When to use it.** As the missing-route page of a site. Pick Search for large sites, Map for shops and travel, Blueprint for builders and design tools, Hyperspace or Broken link for developer products.
 
 ## For AI agents
 
 **When to use**
 
 - A site's not-found page (`not-found.tsx` in Next.js or a catch-all route)
-- A dead-end screen that should offer shortcuts back into the site
+- A dead-end screen that should offer links back into the site
 
-**When not to use**
+**When not to**
 
 - A server or application failure: use [Error](https://avaraui.com/docs/nextjs/error)
 - A small empty state inside a page: use [Alert](https://avaraui.com/docs/nextjs/alert)
 
 **Agent notes**
 
-- Six items: ask the user which design they want, then install only that one. `not-found-hyperspace` renders `HyperspaceNotFoundSection`, `not-found-animated-beam` renders `AnimatedBeamNotFoundSection`, `not-found-quantum-hologram` renders `QuantumHologramNotFoundSection`, `not-found-kinetic-wireframe` renders `KineticWireframeNotFoundSection`, `not-found-aurora-glass` renders `AuroraGlassNotFoundSection` and `not-found-component-wall` renders `ComponentWallNotFoundSection`. Each is a named export of `@/components/custom/blocks/NotFound<Design>Block`.
-- The old `not-found` item and `NotFoundSection` with `variant` still work, but they install all six designs. Do not use them in new code.
-- `primaryAction` and `secondaryAction` take `NotFoundAction`. `shortcuts` takes `ShortcutItem[]` and `showShortcuts` hides the list, on the hyperspace, blueprint and hologram designs only. The wall takes no copy props.
-- Use `color` for the accent and `code` to change the "404".
+- Five items: ask the user which design they want, then install only that one. `not-found-hyperspace`, `not-found-animated-beam` (blueprint), `not-found-search`, `not-found-broken-link` and `not-found-map` export `HyperspaceNotFoundSection`, `AnimatedBeamNotFoundSection`, `SearchNotFoundSection`, `BrokenLinkNotFoundSection` and `MapNotFoundSection`.
+- `primaryAction` and `secondaryAction` take `NotFoundAction`, and `shortcuts` takes `ShortcutItem[]`. Search takes `suggestions` (`NotFoundSuggestion[]`) instead, and Broken link takes `path`.
+- Pass `linkComponent` (for example `Link` from `next/link`) so links use the router, and `className="min-h-screen"` to fill the page.
 
-**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 6 options as live previews: https://avaraui.com/view/not-found
+All 5 options as live previews: https://avaraui.com/view/not-found
 
-**When to use it.** A full-page 404 section in six looks: a component wall mosaic, an architectural blueprint, a hyperspace grid, a quantum hologram, a 3D perspective infinite horizon, and an aurora celestial singularity.
+**When to use it.** A full-page 404 in five animated designs: a hyperspace warp, an architectural blueprint, a search with suggestions, a broken link and a lost map.
 
 **When to use something else:**
 
@@ -114,88 +76,99 @@ All 6 options as live previews: https://avaraui.com/view/not-found
 
 **Gotchas:**
 
-- Each design is its own item (`not-found-hyperspace`, `not-found-animated-beam`, `not-found-quantum-hologram`, `not-found-kinetic-wireframe`, `not-found-aurora-glass`, `not-found-component-wall`): install only the one the user picks. The old `not-found` item with `variant` still works but installs all six.
+- Each design is its own item (`not-found-hyperspace`, `not-found-animated-beam`, `not-found-search`, `not-found-broken-link`, `not-found-map`): install only the one the user picks. Pass `linkComponent` to use a router link and `className="min-h-screen"` to fill the page.
 
-### The 6 variants
+### The 5 variants
 
-1. **Component Wall Mosaic 404** (`component-wall`): A clean, aesthetic 404 mosaic of rounded component screenshots forming the digits 4, 0, 4 without text clutter.
-   - Live: https://avaraui.com/view/not-found/component-wall
-   - Best for: component libraries, design systems, creative portfolios, and visual showcase websites
-   - Avoid if: you want a minimalist monochrome CAD blueprint or terminal display
-   - Traits: screenshot mosaic cards, 404 letterform arrangement, Cloudinary component screenshots, clean zero-text look
-   - Install: `npx shadcn@latest add @avara-ui/not-found-component-wall`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#component-wall-mosaic-404
-2. **Aurora celestial singularity** (`aurora-glass`): Clean cinematic 404 with hyperspace warp light streaks, horizon laser pulse, and an animated portal inside the 0.
-   - Live: https://avaraui.com/view/not-found/aurora-glass
-   - Best for: modern SaaS, design-led web apps, AI platforms, and animated showcase 404 pages
-   - Avoid if: you need a flat zero-shadow blueprint or minimal text-only layout
-   - Traits: warp light streaks, animated 0 portal, horizon laser beam, clean minimal CTAs
-   - Install: `npx shadcn@latest add @avara-ui/not-found-aurora-glass`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#aurora-celestial-singularity-404-ultra-animated
-3. **Architectural CAD blueprint** (`blueprint`): A zero-shadow modular CAD blueprint with a drafting ruler bar, protocol telemetry and a navigation directory.
-   - Live: https://avaraui.com/view/not-found/blueprint
-   - Best for: architecture, engineering and design-led sites
-   - Avoid if: you want a playful or cosmic 404
-   - Traits: blueprint grid, no shadows, typographic drafting display, navigation directory
-   - Install: `npx shadcn@latest add @avara-ui/not-found-animated-beam`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#architectural-cad-blueprint-404-zero-shadow
-4. **Infinite Horizon Color 404** (`spatial-portal`): 3D perspective moving grid runway with an animated chromatic 404, mirror reflection, and clean CTAs.
-   - Live: https://avaraui.com/view/not-found/spatial-portal
-   - Best for: modern SaaS, design-led web apps, developer platforms, and clean uncluttered 404 pages
-   - Avoid if: you prefer a flat CAD blueprint or terminal interface
-   - Traits: 3D perspective grid, color-animated 404, mirror reflection, clean CTAs
-   - Install: `npx shadcn@latest add @avara-ui/not-found-kinetic-wireframe`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#infinite-horizon-animated-color-404
-5. **Hyperspace** (`hyperspace`): A celestial cosmic grid backdrop with ambient radial glow, a rotating compass badge and a serif status code.
+1. **Search** (`search`): A search field and a suggestions card with category tabs, so visitors find the page they meant.
+   - Live: https://avaraui.com/view/not-found/search
+   - Best for: docs, SaaS and content sites with many pages
+   - Avoid if: you have only a few pages to point to
+   - Traits: search field, sliding pill tabs, filtering suggestions, hover pill rows
+   - Install: `npx shadcn@latest add @avara-ui/not-found-search`
+   - Docs: https://avaraui.com/docs/nextjs/not-found#search-find-the-page-you-meant
+2. **Map** (`map`): Drifting topographic contours with a route that draws itself to a bobbing question-mark pin.
+   - Live: https://avaraui.com/view/not-found/map
+   - Best for: shops, travel, delivery and store-locator sites
+   - Avoid if: your product has nothing to do with places or routes
+   - Traits: topographic contours, self-drawing route, bobbing pin, shortcuts
+   - Install: `npx shadcn@latest add @avara-ui/not-found-map`
+   - Docs: https://avaraui.com/docs/nextjs/not-found#map-off-the-map-back-on-a-route
+3. **Broken link** (`broken-link`): A plug and socket that drift toward each other, with the failed address struck through.
+   - Live: https://avaraui.com/view/not-found/broken-link
+   - Best for: developer tools, APIs and connected products
+   - Avoid if: you want a calm, text-led page
+   - Traits: plug and socket, spark in the gap, address chip, shortcuts
+   - Install: `npx shadcn@latest add @avara-ui/not-found-broken-link`
+   - Docs: https://avaraui.com/docs/nextjs/not-found#broken-link-a-plug-that-never-quite-connects
+4. **Hyperspace** (`hyperspace`): Light streaks fly out of a soft glow behind a focus-pulled 404.
    - Live: https://avaraui.com/view/not-found/hyperspace
-   - Best for: a classic, atmospheric 404 that fits most tech and product sites
-   - Avoid if: your brand is flat and light
-   - Traits: masked cyber grid, radial glow, rotating compass, customisable shortcuts
+   - Best for: a classic, atmospheric 404 for tech and product sites
+   - Avoid if: your brand is flat and quiet
+   - Traits: warp streaks, soft glow, blur-in 404, shortcut pills
    - Install: `npx shadcn@latest add @avara-ui/not-found-hyperspace`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#hyperspace-404-section
-6. **Quantum hologram** (`quantum-hologram`): A 3D gyroscopic orbital singularity with a chromatic glitch headline, audio frequency bars and HUD brackets.
-   - Live: https://avaraui.com/view/not-found/quantum-hologram
-   - Best for: sci-fi, gaming and showpiece sites where the 404 can be a moment
-   - Avoid if: you want a calm, quick-to-read error page
-   - Traits: 3D orbital animation, chromatic glitch headline, radar telemetry, most animated of the three
-   - Install: `npx shadcn@latest add @avara-ui/not-found-quantum-hologram`
-   - Docs: https://avaraui.com/docs/nextjs/not-found#quantum-hologram-404-advanced-animated
+   - Docs: https://avaraui.com/docs/nextjs/not-found#hyperspace-streaks-out-of-a-soft-glow
+5. **Blueprint** (`blueprint`): A CAD floor plan that draws itself, with a marked gap where the route is missing.
+   - Live: https://avaraui.com/view/not-found/blueprint
+   - Best for: architecture, engineering and design-tool sites
+   - Avoid if: you want a playful or cosmic 404
+   - Traits: self-drawing plan, dimension line, scan beam, sheet index
+   - Install: `npx shadcn@latest add @avara-ui/not-found-animated-beam`
+   - Docs: https://avaraui.com/docs/nextjs/not-found#blueprint-a-floor-plan-that-sketches-itself
 
 ## Props Reference
 
-The designs share the props below. `shortcutsTitle`, `shortcuts` and `showShortcuts` exist only on the hyperspace, blueprint and hologram designs, and the component wall takes just `color` and `className`. The old `NotFoundSection` takes all of them plus the deprecated `variant`.
+All five share the first group. The second group is read by Hyperspace, Blueprint, Broken link and Map only.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `color` | `string` | `undefined` | Custom theme accent color applied live across borders, badges, buttons, and glow effects. |
-| `code` | `string` | `"404"` | Primary numerical status code heading rendered in elegant serif typography or shifting gradient. |
-| `badge` | `string` | `"Error 404 • Page Not Found"` | Floating status pill text with animated rotating compass icon. |
-| `title` | `string` | `"Lost in Hyperspace?"` | Main title heading describing the missing resource. |
-| `description` | `string` | `"The page you are looking for..."` | Explanatory text providing context and guidance to the user. |
-| `primaryAction` | `NotFoundAction` | `&#123; label: "Explore Documentation", href: "#" &#125;` | Primary high-emphasis action button (accepts `label`, `href`, `onClick`, `icon`). |
-| `secondaryAction` | `NotFoundAction` | `&#123; label: "Back to Home", href: "/" &#125;` | Secondary subtle action button (accepts `label`, `href`, `onClick`, `icon`). |
-| `shortcutsTitle` | `string` | `"Popular Shortcuts"` | Header label displayed above the shortcut navigation grid. |
-| `shortcuts` | `ShortcutItem[]` | `[All Components, Installation]` | Array of shortcut quick-links rendered in a 2-column side-by-side grid. |
-| `showShortcuts` | `boolean` | `true` | Toggles visibility of the shortcut quick-links card. |
-| `className` | `string` | `""` | Custom Tailwind CSS class overrides for the container section. |
+| `code` | `string` | `"404"` | The status code, shown large. |
+| `title` | `string` | per design | Main heading. |
+| `description` | `string` | per design | One or two sentences on what happened and what to do. |
+| `primaryAction` | `NotFoundAction` | per design | Accent button: `label`, `href`, `onClick`, `icon`. |
+| `secondaryAction` | `NotFoundAction` | Back to home | Soft button, same shape. |
+| `color` | `string` | theme primary | Accent colour. |
+| `linkComponent` | `ElementType` | `"a"` | Router link used for every link. |
+| `className` | `string` | `""` | Classes for the section, such as `min-h-screen`. |
+| `shortcutsTitle` | `string` | per design | Label above the shortcuts. |
+| `shortcuts` | `ShortcutItem[]` | per design | Quick links. |
+| `showShortcuts` | `boolean` | `true` | Hides the shortcuts. |
+
+### SearchNotFoundSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `suggestions` | `NotFoundSuggestion[]` | six pages | Pages to offer. Each `category` becomes a tab. |
+| `placeholder` | `string` | per design | Search field placeholder. |
+| `onSearch` | `(query: string) => void` | `undefined` | Runs when the search is submitted. |
+
+### BrokenLinkNotFoundSection and AnimatedBeamNotFoundSection
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `path` | `string` | `"/docs/old-page"` | Broken link: the failed address, shown struck through. |
+| `sheet` | `string` | `"Sheet 404 · Route not found"` | Blueprint: label in the drawing's title block. |
 
 ## Works with other components
 
 - Use [Error](https://avaraui.com/docs/nextjs/error) for server failures so the two pages match.
 - Keep a [Navbar](https://avaraui.com/docs/nextjs/navbar) and [Footer](https://avaraui.com/docs/nextjs/footer) around it so visitors can leave the dead end.
-- Link `shortcuts` to your most visited pages, such as docs or pricing.
 
 ## Which 404 design should I pick?
 
-Use hyperspace for a space-flight feel, aurora glass for a soft glass look, the component wall for a mosaic of your UI, quantum hologram for a hologram, kinetic wireframe for an infinite horizon and animated beam for a CAD blueprint. Each is its own item, so you install only the one you use. The old `not-found` item still installs all six.
+Search for big sites where visitors know what they wanted, Map for shops, travel and delivery, Blueprint for builders and design tools, Hyperspace and Broken link for developer products.
 
 ## How do I use it as not-found.tsx?
 
-Render the design you installed from `not-found.tsx` and set the actions' `href` to your home and docs routes. The block imports nothing from `next/*`.
+Render the design from `not-found.tsx`, pass `linkComponent={Link}` from your router and `className="min-h-screen"`. The blocks import nothing from `next/*`.
 
 ## How do I change the 404 text and buttons?
 
-Pass `code`, `badge`, `title` and `description` for the words, and `primaryAction` and `secondaryAction` for the buttons.
+Pass `code`, `title` and `description` for the words, and `primaryAction` and `secondaryAction` for the buttons.
+
+## How does the search design filter pages?
+
+It matches the typed text against each suggestion's label and description, and the tabs are the distinct `category` values. Pass `onSearch` to run your own search on submit.
 
 ## Can I turn off the shortcuts list?
 

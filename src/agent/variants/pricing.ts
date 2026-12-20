@@ -1,14 +1,14 @@
 import type { PageVariants } from "./types";
 
 /**
- * Pricing: 12 looks across nine registry items (`pricing-cards` has four
+ * Pricing: 15 looks across fourteen registry items (`pricing-cards` has three
  * card skins chosen with `variant`; every other look is its own item). Every look has a titled example with a live
  * preview. Claims come from src/app/docs/[framework]/pricing/page.mdx.
  */
 export const pricing: PageVariants = {
   slug: "pricing",
   intro:
-    "A pricing section. Twelve designs of one component: four card styles, three distinctive card layouts, three interactive calculators and builders, and two comparison or editorial formats.",
+    "A pricing section. Fifteen designs: card grids, distinctive card layouts, interactive calculators and builders, and comparison or editorial formats.",
   whenNot: [
     {
       use: "CTA Section",
@@ -17,7 +17,7 @@ export const pricing: PageVariants = {
     },
   ],
   gotchas: [
-    "Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks; the old `pricing` item is a deprecated wrapper that ships all nine.",
+    "Each look installs as its own item (`pricing-cards` for the four card skins, then `pricing-spotlight`, `pricing-engagement`, `pricing-retainer`, `pricing-scale`, `pricing-dot-pattern`, `pricing-plans-pro`, `pricing-builder`, `pricing-plans`, `pricing-slider`, `pricing-table`, `pricing-typographic`). Install only the one the user picks.",
     "Each look takes its plans in its own shape (`plans`, `tabs`, a `{ monthly, annually }` pair, modules for the builder). Read the page's Markdown for the data shape of the chosen look.",
   ],
   variants: [
@@ -50,20 +50,6 @@ export const pricing: PageVariants = {
       setProps: { variant: "elegant" },
     },
     {
-      id: "minimal-cards",
-      group: "Card grids",
-      label: "Minimal cards",
-      summary: "Tiered cards with the borders dropped; the popular plan is marked by a single ring.",
-      bestFor: ["clean pages where heavy card chrome would compete with the content"],
-      avoidIf: ["you want each plan boxed and clearly separated"],
-      traits: ["no card borders", "ring on the popular plan"],
-      item: "pricing-cards",
-      demo: "pricing",
-      example: "Minimal cards",
-      props: { layout: "cards", variant: "minimal", counting: true },
-      setProps: { variant: "minimal" },
-    },
-    {
       id: "bordered-cards",
       group: "Card grids",
       label: "Bordered cards",
@@ -76,6 +62,20 @@ export const pricing: PageVariants = {
       example: "Bordered cards",
       props: { layout: "cards", variant: "bordered", counting: true },
       setProps: { variant: "bordered" },
+    },
+
+    {
+      id: "spotlight-plans",
+      group: "Card grids",
+      label: "Spotlight plans",
+      summary: "Three plans with a sliding billing switch, a pointer-following glow and a highlighted recommended plan.",
+      bestFor: ["a SaaS pricing page that wants a recommended plan to stand out"],
+      avoidIf: ["you want a static, quiet layout"],
+      traits: ["billing switch", "pointer-following glow", "recommended plan"],
+      item: "pricing-spotlight",
+      demo: "pricing",
+      example: "Spotlight plans",
+      props: { layout: "spotlight", variant: "spotlight", counting: true },
     },
 
     // --- Distinctive cards ----------------------------------------------------
@@ -117,6 +117,20 @@ export const pricing: PageVariants = {
       demo: "pricing",
       example: "Selectable workspace plans",
       props: { layout: "plans-pro", variant: "plans-pro", counting: true },
+    },
+
+    {
+      id: "engagement-tiers",
+      group: "Distinctive cards",
+      label: "Engagement tiers",
+      summary: "Agency and studio tiers in square cards, with a social-proof row and a monthly or annual switch.",
+      bestFor: ["agencies and studios selling engagement tiers"],
+      avoidIf: ["you sell a self-serve subscription"],
+      traits: ["square cards", "social-proof row", "monthly and annual switch", "fixed-title custom plan"],
+      item: "pricing-engagement",
+      demo: "pricing",
+      example: "Engagement tiers",
+      props: { layout: "engagement", variant: "engagement", counting: true },
     },
 
     // --- Interactive pricing --------------------------------------------------
@@ -186,6 +200,19 @@ export const pricing: PageVariants = {
       demo: "pricing",
       example: "Typographic menu",
       props: { layout: "typographic", variant: "typographic", counting: true },
+    },
+    {
+      id: "retainer-tiers",
+      group: "Comparison and editorial",
+      label: "Retainer tiers",
+      summary: "Three monthly retainers that slide in one after another, with a proposal-only third tier.",
+      bestFor: ["service businesses selling monthly retainers with a quoted top tier"],
+      avoidIf: ["every plan has a public price"],
+      traits: ["staggered slide-in", "proposal-only tier", "light and dark mode"],
+      item: "pricing-retainer",
+      demo: "pricing",
+      example: "Retainer tiers",
+      props: { layout: "retainer", variant: "retainer", counting: true },
     },
   ],
 };

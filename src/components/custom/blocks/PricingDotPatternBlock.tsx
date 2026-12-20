@@ -128,7 +128,7 @@ export function PricingDotPattern({
                   "relative rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 bg-card/60 backdrop-blur-xs shadow-none overflow-hidden",
                   isFeatured
                     ? cn("border", theme.border)
-                    : "border border-border"
+                    : "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
                 )}
                 style={isFeatured ? { borderColor: "color-mix(in srgb, var(--pricing-accent, currentColor) 10%, transparent)" } : undefined}
               >

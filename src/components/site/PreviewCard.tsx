@@ -19,6 +19,7 @@ export function PreviewCard({
   subtitle,
   href,
   badge,
+  extraPreviews = 0,
   preview,
   fallback,
   titleAddon,
@@ -28,6 +29,8 @@ export function PreviewCard({
   subtitle: string;
   href: string;
   badge?: string;
+  /** Further previews on the component's page beyond this one; shown as "+n" when above 0. */
+  extraPreviews?: number;
   /** What the panel shows; without one the panel shows `fallback` alone. */
   preview?: PreviewSpec;
   /** Drawn in the panel when there is no preview, or the live one cannot load. */
@@ -86,10 +89,19 @@ export function PreviewCard({
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_50%_0%,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_75%)] opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:opacity-100 motion-reduce:transition-none"
         />
-        {badge && (
-          <span className="absolute top-3 right-3 z-10 rounded-full bg-[#FFFEFE] px-2 py-1 dark:bg-card text-[9px] font-bold uppercase leading-none tracking-wider text-primary shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]">
-            {badge}
-          </span>
+        {(badge || extraPreviews > 0) && (
+          <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5">
+            {[badge, extraPreviews > 0 ? `+${extraPreviews}` : undefined].map(
+              (label) =>
+                label && (
+                  <span
+                    key={label}
+                    className="rounded-full bg-[#FFFEFE] px-2 py-1 dark:bg-card text-[9px] font-bold uppercase leading-none tracking-wider text-primary shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]">
+                    {label}
+                  </span>
+                ),
+            )}
+          </div>
         )}
       </div>
       <div className="group flex items-center justify-between gap-3 px-5 pb-5 pt-4">

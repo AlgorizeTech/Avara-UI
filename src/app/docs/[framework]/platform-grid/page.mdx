@@ -195,6 +195,15 @@ export default function Platform() {
 }
 `;
 
+export const codeSegments = extractCode("src/components/custom/blocks/PlatformGridSegmentsBlock.tsx");
+export const usageSegments = extractCode("src/preview/demos/platform-grid-segments-demo.tsx");
+export const codeCompose = extractCode("src/components/custom/blocks/PlatformGridComposeBlock.tsx");
+export const usageCompose = extractCode("src/preview/demos/platform-grid-compose-demo.tsx");
+export const codeGrowth = extractCode("src/components/custom/blocks/PlatformGridGrowthBlock.tsx");
+export const usageGrowth = extractCode("src/preview/demos/platform-grid-growth-demo.tsx");
+export const codePlans = extractCode("src/components/custom/blocks/PlatformGridPlansBlock.tsx");
+export const usagePlans = extractCode("src/preview/demos/platform-grid-plans-demo.tsx");
+
 <ExampleShowcase headingLevel={2}
   name="platform-grid"
   columns={1}
@@ -225,12 +234,74 @@ export default function Platform() {
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="platform-grid-segments"
+  columns={1}
+  installation={<Installation name="platform-grid-segments" usage="below" />}
+  examples={[
+    {
+      title: "Platform Grid Segments: A rollout board: live figure, dot map, workspace and a form.",
+      subheading: "The figure counts up and the dot map pulses. Remove or add a tag, then click a step on the reach meter.",
+      usage: usageSegments,
+      code: codeSegments,
+      minHeight: 640,
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="platform-grid-compose"
+  columns={1}
+  installation={<Installation name="platform-grid-compose" usage="below" />}
+  examples={[
+    {
+      title: "Platform Grid Compose: An AI writing assistant beside a live preview with comments.",
+      subheading: "Suggest a headline; the view counter flips as numbers change.",
+      usage: usageCompose,
+      code: codeCompose,
+      minHeight: 640,
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="platform-grid-growth"
+  columns={1}
+  installation={<Installation name="platform-grid-growth" usage="below" />}
+  examples={[
+    {
+      title: "Platform Grid Growth: A three-column bento of proof points.",
+      subheading: "Press the heart to flip the counter; hover the chart bars.",
+      usage: usageGrowth,
+      code: codeGrowth,
+      minHeight: 640,
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="platform-grid-plans"
+  columns={1}
+  installation={<Installation name="platform-grid-plans" usage="below" />}
+  examples={[
+    {
+      title: "Platform Grid Plans: Four cards: workspaces, reach, analytics and delivery.",
+      subheading: "The option picker steps on a timer; click one to take over.",
+      usage: usagePlans,
+      code: codePlans,
+      minHeight: 640,
+    },
+  ]}
+/>
+
 
 ## About Shadcn Platform Grid
 
 **What it is.** Everything a product offers as one hairline grid: small tiles with an icon and a name, and a few 2×2 features that show a piece of the product on a tilting card. The tiles rise in as a wave from the centre when the section scrolls into view, then a soft spotlight follows the pointer.
 
 **How it is built.** It is built on <DocLink to="tilted-card">Tilted Card</DocLink> for the feature cards, and platform marks come from the library's `icons` item. Everything else is Tailwind with theme tokens and no animation library. The spotlight is two CSS variables written to the grid element, so moving the mouse never re-renders the tiles. Reduced motion skips the wave and the spotlight.
+
+**Showcase siblings.** Four more items share this page, each a bento of live-looking cards with its own layout: `platform-grid-segments`, `platform-grid-compose`, `platform-grid-growth` and `platform-grid-plans`. They are plain CSS and Web Animations with no animation library, follow light and dark through the nearest `.dark`, and take only `className` and the usual div props; their copy lives in the component, so edit it there.
 
 **When to use it.** Use it for an integrations or "works with" section, a feature catalogue or a tools directory. Cells are named parts (`Tile`, `Feature`, plus `Mock` and `Pill` for a feature's card). Tiles with an `href` are real links.
 
@@ -253,6 +324,7 @@ export default function Platform() {
 - Import `{ PlatformGrid }` and its `Tile` and `Feature` parts from `@/components/custom/blocks/PlatformGridBlock`. `heading` is required.
 - Order the children for the widest layout. The grid uses `grid-auto-flow: dense` and sorts narrower layouts itself.
 - `accent` colours the spotlight and hovered icons; `reveal` and `fadeEdges` tune the entrance and edges.
+- Four showcase siblings live on this page: ask which look the user wants, then install only that item. `platform-grid-segments` (rollout board with a map), `platform-grid-compose` (AI assistant and live preview), `platform-grid-growth` (three-column proof points), `platform-grid-plans` (four-card feature bento). Each exports `PlatformGrid<Name>` from `@/components/custom/blocks/PlatformGrid<Name>Block` and takes only `className`.
 
 </AgentBrief>
 
@@ -368,6 +440,10 @@ export default function Platform() {
 
 <code>Mock</code> is a small white card with a little padding and a vertical gap between its children. <code>Pill</code> takes a <code>tone</code> — <code>"ink"</code> (default, solid black), <code>"accent"</code> (the primary colour) or <code>"soft"</code> (a grey chip) — and both accept <code>className</code>.
 
+### PlatformGridSegments, PlatformGridCompose, PlatformGridGrowth and PlatformGridPlans
+
+Each takes <code>className</code> and any other <code>div</code> attribute. The copy, figures and faces are written in the component file, so change them there.
+
 ## Works with other components
 
 - Pair with <DocLink to="data-flow">Data Flow</DocLink> to show how the platforms connect.
@@ -383,6 +459,14 @@ Every tile is `aspect-square`, so a feature spanning two columns is exactly two 
 ## Why is every tile square?
 
 Every tile is `aspect-square`, so a feature spanning two columns is exactly two tiles tall and the rows stay even.
+
+## Which Platform Grid do I install?
+
+Install `platform-grid` for a hairline wall of tiles. Install `platform-grid-segments`, `-compose`, `-growth` or `-plans` for a bento of cards, matching the layout you want.
+
+## How do the showcase items handle dark mode?
+
+They read the nearest `.dark` ancestor, so the shadcn dark-mode switch restyles them.
 
 ## Can tiles be links?
 

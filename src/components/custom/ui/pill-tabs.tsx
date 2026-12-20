@@ -101,7 +101,7 @@ export const PillTabs = ({ tabs, value, defaultValue, onValueChange, className }
             tabIndex={selected ? 0 : -1}
             onClick={() => setActive(tab.value)}
             className={cn(
-              "relative z-10 flex h-9 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors duration-500",
+              "relative z-10 flex h-9 min-w-fit flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors duration-500",
               SETTLE_CLASS,
               FOCUS,
               selected ? "text-foreground" : "text-muted-foreground hover:text-foreground",

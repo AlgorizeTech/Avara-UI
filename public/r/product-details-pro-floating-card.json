@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-details-pro-floating-card",
+  "title": "Product Details Pro Floating Card",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-product-details-pro-kit.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/ProductDetailsProFloatingCardBlock.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  TRAY,\n  useProductDetailsPro,\n  type ProductDetailsProBaseProps,\n} from \"@/components/custom/ui/product-details-pro-kit\";\n\nexport type {\n  ProductAddToBag,\n  ProductBundleItem,\n  ProductProColor,\n  ProductQuestion,\n  ProductRelated,\n  ProductReview,\n  ProductSpec,\n} from \"@/components/custom/ui/product-details-pro-kit\";\n\nexport type ProductDetailsProFloatingCardProps = ProductDetailsProBaseProps;\n\nexport function ProductDetailsProFloatingCard(props: ProductDetailsProFloatingCardProps) {\n  const {\n    ratingRow,\n    heading,\n    priceRow,\n    stage,\n    blurb,\n    stockBar,\n    colourPicker,\n    sizePicker,\n    buyRow,\n    trust,\n    thumbs,\n    frame,\n  } = useProductDetailsPro({ ...props, variant: \"floating-card-glass\" });\n\n  return frame(\n    <div className=\"mx-auto max-w-6xl\">\n      <div className={cn(\"space-y-6 p-4 sm:p-8\", TRAY)}>\n        <div className=\"grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10\">\n          <div className=\"space-y-3 lg:col-span-6\" data-reveal>\n            {stage({ className: cn(\"cursor-zoom-in rounded-[1.25rem] sm:rounded-[1.5rem]\") })}\n            {thumbs(\"grid grid-cols-4 gap-2.5\", \"aspect-square rounded-[1rem]\")}\n          </div>\n          <div className=\"space-y-5 lg:col-span-6\" data-reveal>\n            <div className=\"space-y-3\">\n              {ratingRow()}\n              {heading(\"text-2xl sm:text-3xl\")}\n              {blurb()}\n            </div>\n            {stockBar()}\n            {priceRow({ size: \"text-3xl\" })}\n            {colourPicker()}\n            {sizePicker()}\n            {buyRow(\"Add to bag\")}\n          </div>\n        </div>\n        <div data-reveal>{trust()}</div>\n      </div>\n    </div>\n  );\n}\n\nexport default ProductDetailsProFloatingCard;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/ProductDetailsProFloatingCardBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: ProductDetailsProFloatingCard and its ProductDetailsProFloatingCardProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  "categories": [
+    "commerce",
+    "marketing",
+    "layout"
+  ],
+  "type": "registry:component"
+}

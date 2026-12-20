@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { Building, Check, Code2, PenTool, Rocket, Star, Users, Zap } from "lucide-react";
 import React, { useState } from "react";
 import { type PricingColor, getThemeStyles } from "@/components/custom/ui/pricing-theme";
-import { AnimatedPrice } from "@/components/custom/ui/pricing-parts";
+import { AnimatedPrice, Reveal } from "@/components/custom/ui/pricing-parts";
 import { ToggleGroup, ToggleGroupItem } from "./ToggleGroupBlock";
 import Button from "./Button";
 import { TiltedCard } from "./TiltedCardBlock";
@@ -21,7 +21,7 @@ const iconMap: Record<string, React.ElementType> = {
 // ==========================================
 // 1. PRICING CARDS (TIERED)
 // ==========================================
-export type PricingCardsVariant = "default" | "elegant" | "minimal" | "bordered";
+export type PricingCardsVariant = "default" | "elegant" | "bordered";
 
 export interface Plan {
   id: string;
@@ -67,12 +67,6 @@ const HEADERS: Record<
     subtitle:
       "Thoughtfully structured tiers with priority support and zero hidden platform fees.",
   },
-  minimal: {
-    badge: "01 / PRICING",
-    title: "Pay only for what matters",
-    subtitle:
-      "No bloat, no complex contracts — straightforward monthly or annual subscriptions.",
-  },
   bordered: {
     badge: "NO-NONSENSE PRICING",
     title: "Bold plans with zero surprises",
@@ -84,26 +78,22 @@ const HEADERS: Record<
 const TITLE_WEIGHT: Record<PricingCardsVariant, string> = {
   default: "font-semibold",
   elegant: "font-medium",
-  minimal: "font-semibold",
   bordered: "font-extrabold uppercase tracking-tighter",
 };
 
 const SECONDARY_BUTTON: Record<PricingCardsVariant, "pricing-outline" | "pricing-muted"> = {
   default: "pricing-muted",
   elegant: "pricing-muted",
-  minimal: "pricing-outline",
   bordered: "pricing-muted",
 };
 
 /** Card classes per skin, after the shared base. `border` is the accent border class. */
 const CARD_SURFACE: Record<PricingCardsVariant, (isPopular: boolean, border: string) => string> = {
-  default: () => "border border-border shadow-none hover:shadow-lg",
+  default: () => "rounded-[1.75rem] border-0 bg-white dark:bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] hover:-translate-y-1",
   elegant: (isPopular, border) =>
     isPopular
-      ? cn("border border-border border-t-4", border, "shadow-lg")
-      : "border border-border hover:shadow-lg",
-  minimal: (isPopular, border) =>
-    isPopular ? cn("border-2", border, "shadow-sm z-10") : "border-0 shadow-none bg-transparent",
+      ? cn("rounded-[1.75rem] border-2 bg-white dark:bg-card", border, "shadow-[0_1px_2px_rgb(0_0_0/0.06),0_28px_56px_-24px_rgb(0_0_0/0.3)]")
+      : "rounded-[1.75rem] border-0 bg-white dark:bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] hover:-translate-y-1",
   bordered: (isPopular, border) =>
     isPopular
       ? cn(
@@ -139,12 +129,6 @@ const BADGE: Record<PricingCardsVariant, (theme: PricingTheme, label: string) =>
       <Star className="w-3 h-3 fill-current shrink-0" />
       <span>{label}</span>
       <span className="w-6 h-px bg-current opacity-40" />
-    </div>
-  ),
-  minimal: (theme, label) => (
-    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-border bg-muted/40 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-      <span className={cn("w-1.5 h-1.5 rounded-xs", theme.bg)} />
-      <span>{label}</span>
     </div>
   ),
   bordered: (theme, label) => (
@@ -245,7 +229,7 @@ export function PricingCards({
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-        {currentTab.plans.map((plan) => {
+        {currentTab.plans.map((plan, planIndex) => {
           const IconComponent = iconMap[plan.icon] || Zap;
           const isPopular = plan.popular;
 
@@ -267,7 +251,7 @@ export function PricingCards({
                   <div
                     className={cn(
                       "p-3 rounded-lg shrink-0",
-                      isPopular ? theme.bgSoft : "bg-muted",
+                      isPopular ? theme.bgSoft : "bg-slate-100 dark:bg-muted",
                     )}
                   >
                     <IconComponent
@@ -323,7 +307,7 @@ export function PricingCards({
 
           if (variant === "default" && isPopular) {
             return (
-              <div key={plan.id} className="relative z-10 w-full h-full">
+              <Reveal key={plan.id} delay={planIndex * 70} className="relative z-10 w-full h-full">
                 <TiltedCard
                   tiltIntensity={6}
                   scaleOnHover={1.06}
@@ -336,27 +320,28 @@ export function PricingCards({
                 >
                   <div
                     className={cn(
-                      "relative rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 bg-background w-full h-full border-2 shadow-none hover:shadow-lg",
+                      "relative rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] bg-white dark:bg-card w-full h-full border-2 shadow-none hover:shadow-lg",
                       theme.border,
                     )}
                   >
                     {cardBody}
                   </div>
                 </TiltedCard>
-              </div>
+              </Reveal>
             );
           }
 
           return (
+            <Reveal key={plan.id} delay={planIndex * 70} className="h-full">
             <div
-              key={plan.id}
               className={cn(
-                "relative rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 bg-background",
+                "relative rounded-lg p-6 sm:p-8 flex flex-col justify-between transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] bg-white dark:bg-card",
                 CARD_SURFACE[variant](isPopular, theme.border),
               )}
             >
               {cardBody}
             </div>
+            </Reveal>
           );
         })}
       </div>
