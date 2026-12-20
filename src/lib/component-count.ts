@@ -35,7 +35,7 @@ export function countComponents(items: readonly RegistryItem[]): number {
  * without a .env, so this is what the committed registry, skill and docs carry.
  * Keep it equal to the value in .env, and raise it by hand now and then.
  */
-export const DEFAULT_COMPONENT_COUNT_LABEL = "370+";
+export const DEFAULT_COMPONENT_COUNT_LABEL = "430+";
 
 /**
  * The count as copy should print it: NEXT_PUBLIC_COMPONENT_COUNT_LABEL when set
