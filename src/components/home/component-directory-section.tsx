@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
    every link is crawlable whichever tab is selected.
    ═══════════════════════════════════════════════ */
 
-type Cell = { label: string; slug: string; badge?: string; icon: ComponentTypeDef["icon"] };
+type Cell = { label: string; slug: string; badge?: string; previews?: number; icon: ComponentTypeDef["icon"] };
 
 /** The sidebar groups listed here, and the type an unsorted page falls into. */
 const TABS = [
@@ -38,7 +38,7 @@ const TABS = [
 	const cells = (group?.children ?? []).flatMap((child): Cell[] => {
 		if (!child.slug) return [];
 		const type = COMPONENT_TYPES[TYPE_OF_SLUG.get(child.slug) ?? tab.fallback] as ComponentTypeDef;
-		return [{ label: child.label, slug: child.slug, badge: child.badge, icon: type.icon }];
+		return [{ label: child.label, slug: child.slug, badge: child.badge, previews: child.previews, icon: type.icon }];
 	});
 	return { ...tab, cells };
 }).filter((tab) => tab.cells.length > 0);
@@ -190,7 +190,7 @@ export function ComponentDirectorySection() {
 					hidden={active !== tab.id}
 					className="overflow-hidden border-y border-border/60">
 					<ul className="-mb-px -mr-px grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-7">
-						{tab.cells.map(({ label, slug, badge, icon: Icon }) => (
+						{tab.cells.map(({ label, slug, badge, previews, icon: Icon }) => (
 							<li key={slug} className="border-b border-r border-border/60">
 								<Link
 									href={docsHref("nextjs", slug)}
@@ -199,8 +199,18 @@ export function ComponentDirectorySection() {
 										className="size-4 shrink-0 text-foreground/40 transition-colors group-hover:text-primary"
 										aria-hidden
 									/>
-									<span className="min-w-0 flex-1">{label}</span>
-									{badge && <span className={CHIP}>{badge}</span>}
+									<span className="min-w-0 flex-1">
+										{label}
+										{badge && <span className={cn(CHIP, "ml-2 align-middle")}>{badge}</span>}
+									</span>
+									{previews && (
+										<span
+											className="shrink-0 text-[11px] tabular-nums text-foreground/40"
+											title={`${previews} previews`}
+											aria-label={`${previews} previews`}>
+											{previews}
+										</span>
+									)}
 								</Link>
 							</li>
 						))}
