@@ -6159,6 +6159,32 @@
       "docs": "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className."
     },
     {
+      "name": "member-analytics-card",
+      "type": "registry:component",
+      "title": "Member Analytics Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile team and course-member analytics widget with gliding segmented filter pills, an interactive multi-stop gradient area chart, and a 5-slot bottom dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MemberAnalyticsCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MemberAnalyticsCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MemberAnalyticsCard and the MemberAnalyticsCardProps type."
+    },
+    {
       "name": "memories-card",
       "type": "registry:component",
       "title": "Memories Card",

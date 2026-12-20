@@ -176,6 +176,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "masonry-grid": lazyRetry(() => import("./demos/masonry-grid-demo")),
   "masonry-grid-motion": lazyRetry(() => import("./demos/masonry-grid-motion-demo")),
   "meet-the-makers": lazyRetry(() => import("./demos/meet-the-makers-demo")),
+  "member-analytics-card": lazyRetry(() => import("./demos/member-analytics-card-demo")),
   "memories-card": lazyRetry(() => import("./demos/memories-card-demo")),
   "memories-card-motion": lazyRetry(() => import("./demos/memories-card-motion-demo")),
   "menubar": lazyRetry(() => import("./demos/menubar-demo")),

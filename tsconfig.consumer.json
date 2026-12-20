@@ -204,6 +204,7 @@
     "src/components/custom/blocks/MarvellaHeroBlock.tsx",
     "src/components/custom/blocks/MasonryGridBlock.tsx",
     "src/components/custom/blocks/MeetTheMakersBlock.tsx",
+    "src/components/custom/blocks/MemberAnalyticsCardBlock.tsx",
     "src/components/custom/blocks/MemoriesCardBlock.tsx",
     "src/components/custom/blocks/MenubarBlock.tsx",
     "src/components/custom/blocks/MetricsOverviewChartBlock.tsx",

@@ -171,6 +171,7 @@ export const sandboxNames = [
   "masonry-grid",
   "masonry-grid-motion",
   "meet-the-makers",
+  "member-analytics-card",
   "memories-card",
   "memories-card-motion",
   "menubar",
