@@ -526,9 +526,9 @@ const rawNavigation: NavigationItem[] = [
     children: [
       {
         label: "Arc Process",
-        slug: "arc-process", badge: "Updated", updatedOn: "2026-12-20",
+        slug: "arc-process",
         badge: "Updated",
-        updatedOn: "2026-12-13",
+        updatedOn: "2026-12-20",
         keywords: [
           "process timeline",
           "process stepper",
