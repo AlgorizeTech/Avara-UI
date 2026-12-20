@@ -199,6 +199,9 @@
   "tactile-wallet": {
     "tactile-wallet-soft-balance-card": "Tactile Wallet — Tactile Wallet: soft balance card"
   },
+  "verification-stack": {
+    "verification-stack-perspective-kyc-onboarding-steps": "Verification Stack — Verification Stack: perspective KYC & onboarding steps"
+  },
   "book-appointment": {
     "clinic-booking-page": "Book Appointment — Clinic booking page"
   },

@@ -12058,6 +12058,32 @@
       "docs": "Named export: VeloceHero. Pass `headingStart`, `headingEnd`, `headingLine`, `description`, `primaryAction`, `secondaryAction`, `guide` ({ title, text, action, image }), `portrait` ({ src, alt }, a cut-out), `floating` ({ pill, reachLabel, reachValue, campaigns, visits }), `proof` ({ title, text }[]) and `avatars`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
     },
     {
+      "name": "verification-stack",
+      "type": "registry:component",
+      "title": "Verification Stack",
+      "author": "AlgorizeTech",
+      "description": "A tactile 3D perspective checklist stack with cylindrical scale and opacity falloff, color-coded icon badges, and smooth spring focus transitions.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VerificationStackBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VerificationStackBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types."
+    },
+    {
       "name": "verify-badge",
       "type": "registry:component",
       "title": "Verify Badge",

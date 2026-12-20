@@ -278,6 +278,7 @@ export const sandboxNames = [
   "user-graph",
   "user-org-graph",
   "veloce-hero",
+  "verification-stack",
   "verify-badge",
   "video-accordion",
   "video-player",

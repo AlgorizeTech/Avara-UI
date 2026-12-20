@@ -1,0 +1,100 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/verification-stack");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Verification Stack
+
+A tactile 3D perspective checklist stack with cylindrical scale & opacity falloff, color-coded icon badges, and smooth spring focus transitions on click, wheel, or keyboard navigation.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { VerificationStack } from "@/components/custom/blocks/VerificationStackBlock";
+
+export default function VerificationStackExample() {
+  return <VerificationStack />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="verification-stack"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={500}
+  installation={<Installation name="verification-stack" usage="below" />}
+  examples={[
+    {
+      title: "Verification Stack: perspective KYC & onboarding steps",
+      description:
+        "Seven layered compliance and onboarding cards that smoothly scale, fade, and re-center with spring physics when clicked, scrolled, or navigated with arrow keys.",
+      propNotes: [
+        {
+          prop: "steps",
+          effect: "accepts an array of VerificationStepItem objects.",
+        },
+        {
+          prop: "defaultIndex",
+          effect: "sets the initially centered step (defaults to 3 — Identity verification).",
+        },
+        {
+          prop: "themeColor",
+          effect: "tints the centered step's icon badge.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/VerificationStackBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Verification Stack
+
+**What it is.** **Shadcn Verification Stack** (`VerificationStack`) presents a 7-step KYC/onboarding checklist (`Bank account`, `Ownership`, `Source of Funds`, `Identity verification`, `Representatives`, `UBO`, `AML Screening`) arranged in a tactile cylindrical stack.
+
+**How it is built.** Each row computes its distance from the active center index to derive scale, vertical offset, opacity, and z-index, animated via `motion` spring physics on click, wheel scroll, or `ArrowUp`/`ArrowDown` keys.
+
+**When to use it.** Use it for fintech onboarding flows, KYC/AML compliance showcases, or multi-step verification summaries.
+
+## For AI agents
+
+<AgentBrief name="verification-stack">
+
+**When to use**
+
+- Tactile perspective stack of onboarding or KYC verification steps
+- Interactive focus-centered vertical card stack with spring physics
+
+**When not to use**
+
+- Dense multi-column tables or long scrollable forms
+
+**Agent notes**
+
+- Import `VerificationStack`, `DEFAULT_VERIFICATION_STEPS`, `VerificationStepItem`, and `VerificationStackProps` from `@/components/custom/blocks/VerificationStackBlock`.
+- Works zero-config with `<VerificationStack />`.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>steps</code></td><td><code>VerificationStepItem[]</code></td><td><code>DEFAULT_VERIFICATION_STEPS</code></td><td>Array of verification step items.</td></tr>
+      <tr><td><code>defaultIndex</code></td><td><code>number</code></td><td><code>3</code></td><td>Initially centered step index.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional accent color for the active center icon badge.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/verification-stack" />
+<FaqJsonLd slug="blocks/verification-stack" />

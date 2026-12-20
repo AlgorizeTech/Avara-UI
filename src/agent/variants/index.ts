@@ -253,6 +253,7 @@ export const NO_CHOICE_NEEDED: string[] = [
   "blocks/calorie-goal-card",
   "blocks/daily-agenda-card",
   "blocks/member-analytics-card",
+  "blocks/verification-stack",
 ];
 
 /**

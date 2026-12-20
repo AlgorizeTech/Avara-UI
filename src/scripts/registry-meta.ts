@@ -109,6 +109,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "CalorieGoalCardBlock.tsx": "calorie-goal-card",
   "DailyAgendaCardBlock.tsx": "daily-agenda-card",
   "MemberAnalyticsCardBlock.tsx": "member-analytics-card",
+  "VerificationStackBlock.tsx": "verification-stack",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -122,6 +123,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "verification-stack": {
+    title: "Verification Stack",
+    description:
+      "A tactile 3D perspective checklist stack with cylindrical scale and opacity falloff, color-coded icon badges, and smooth spring focus transitions.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types.",
+  },
   "member-analytics-card": {
     title: "Member Analytics Card",
     description:

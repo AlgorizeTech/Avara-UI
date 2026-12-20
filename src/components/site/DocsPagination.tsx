@@ -26,6 +26,7 @@ const BLOCK_SEQUENCE = [
   { label: "Calorie Goal Card", slug: "blocks/calorie-goal-card" },
   { label: "Daily Agenda Card", slug: "blocks/daily-agenda-card" },
   { label: "Member Analytics Card", slug: "blocks/member-analytics-card" },
+  { label: "Verification Stack", slug: "blocks/verification-stack" },
 ];
 
 export function DocsPagination() {
