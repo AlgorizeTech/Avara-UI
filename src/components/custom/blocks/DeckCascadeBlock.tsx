@@ -588,8 +588,6 @@ export function DeckCascade({
     }
   }, []);
 
-  const slideH = slideWidth * 0.625;
-
   return (
     <section
       tabIndex={0}
