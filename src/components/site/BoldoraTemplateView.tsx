@@ -1,16 +1,24 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import {
   ArrowRight,
+  ArrowUpRight,
   Globe,
   Phone,
   Plus,
   X as CloseIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AtomIcon } from "@/components/custom/ui/animated-icons";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -56,28 +64,28 @@ const SERVICES = [
 
 const CASE_STUDIES = [
   {
-    tag: "iOS Product",
-    title: "Veltro - Pay",
+    tag: "iOS App",
+    title: "Veltro - Mobile Banking",
     image:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/997f4335935585ec4647ab410e16054a-1797488336002.jpg",
   },
   {
-    tag: "Launch Site",
-    title: "Kinetix - AI Workflow",
+    tag: "Mobile App",
+    title: "Kinetix - Smart Tasks",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/848e356c08c32bc8ec0d39899e0b9b36-1797488336009.jpg",
   },
   {
-    tag: "Web Platform",
-    title: "Veritas - Cloud Compliance Automation",
+    tag: "Fintech App",
+    title: "Payloom - Instant Wallet",
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/fccf7835b6cabc702c82a9100c64d277-1797488336013.jpg",
   },
   {
-    tag: "Fintech Web",
-    title: "Payloom - Instant Billing",
+    tag: "Health App",
+    title: "Pulsea - Daily Fitness",
     image:
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=80",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797488336/2967b8255b2f4f111786b74e5d154c6b-1797488336018.jpg",
   },
 ] as const;
 const CUSTOMER_AVATARS = [
@@ -339,89 +347,125 @@ function PlatformBadgeIcon({
 function LeftRibbonFlowerBadge() {
   return (
     <svg
-      viewBox="0 0 110 110"
-      className="size-12 @sm:size-15 @lg:size-18"
+      viewBox="0 0 116 116"
+      className="size-8 @sm:size-9 @md:size-12 @5xl:size-18"
       aria-hidden
     >
       <defs>
+        <linearGradient id="boldora-cream" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fef9c3" />
+          <stop offset="55%" stopColor="#f5e6b3" />
+          <stop offset="100%" stopColor="#d4b483" />
+        </linearGradient>
         <linearGradient id="boldora-gold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fde047" />
-          <stop offset="55%" stopColor="#facc15" />
-          <stop offset="100%" stopColor="#ca8a04" />
+          <stop offset="50%" stopColor="#facc15" />
+          <stop offset="100%" stopColor="#b45309" />
         </linearGradient>
-        <linearGradient id="boldora-cream" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fffbeb" />
-          <stop offset="100%" stopColor="#fde68a" />
+        <linearGradient id="boldora-ribbon" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#c4b5fd" />
+          <stop offset="55%" stopColor="#a78bfa" />
+          <stop offset="100%" stopColor="#fbcfe8" />
         </linearGradient>
-        <linearGradient id="boldora-petal" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#e9d5ff" />
-          <stop offset="100%" stopColor="#a855f7" />
+        <linearGradient id="boldora-petal-light" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fef3c7" />
+          <stop offset="55%" stopColor="#ddd6fe" />
+          <stop offset="100%" stopColor="#a78bfa" />
         </linearGradient>
       </defs>
-      {/* Back cream ring */}
+
+      {/* Back Cream Textured Torus */}
       <circle
         cx="46"
         cy="42"
-        r="20"
+        r="21"
         fill="none"
         stroke="url(#boldora-cream)"
-        strokeWidth="12"
+        strokeWidth="13"
       />
-      {/* Bottom golden ring */}
       <circle
-        cx="64"
-        cy="66"
-        r="19"
+        cx="46"
+        cy="42"
+        r="21"
+        fill="none"
+        stroke="#92754c"
+        strokeWidth="12.5"
+        strokeDasharray="1.8 3.2"
+        opacity="0.28"
+      />
+      <circle
+        cx="46"
+        cy="42"
+        r="15"
+        fill="none"
+        stroke="#000000"
+        strokeWidth="2.5"
+        opacity="0.18"
+      />
+
+      {/* Bottom Golden Torus */}
+      <circle
+        cx="65"
+        cy="70"
+        r="20"
         fill="none"
         stroke="url(#boldora-gold)"
-        strokeWidth="11"
+        strokeWidth="12"
       />
-      {/* Left pastel ribbon fold */}
+      <circle
+        cx="65"
+        cy="70"
+        r="20"
+        fill="none"
+        stroke="#fef08a"
+        strokeWidth="3"
+        strokeDasharray="24 90"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <circle
+        cx="65"
+        cy="70"
+        r="14.5"
+        fill="none"
+        stroke="#78350f"
+        strokeWidth="2.5"
+        opacity="0.25"
+      />
+
+      {/* Wavy Pastel Purple-to-Blush Ribbon */}
       <path
-        d="M22 68 C26 52, 42 54, 48 64 C42 78, 28 84, 18 76 Z"
-        fill="#f5d0fe"
+        d="M21 82 C25 68, 37 68, 43 60 C49 52, 57 52, 62 59 L55 70 C50 64, 43 66, 38 74 C33 82, 26 88, 19 85 Z"
+        fill="url(#boldora-ribbon)"
       />
       <path
-        d="M32 62 C38 56, 46 60, 48 68 L36 78 C30 74, 28 66, 32 62 Z"
-        fill="#fb7185"
-        opacity="0.85"
+        d="M21 82 C25 75, 32 75, 38 71 C34 80, 26 86, 19 85 Z"
+        fill="#fda4af"
+        opacity="0.75"
       />
-      {/* Top-right 3D flower */}
-      <g transform="translate(62 34)">
-        <ellipse cx="0" cy="-12" rx="6.5" ry="9" fill="url(#boldora-petal)" />
-        <ellipse
-          cx="11"
-          cy="-4"
-          rx="6.5"
-          ry="9"
-          transform="rotate(72 11 -4)"
-          fill="url(#boldora-petal)"
-        />
-        <ellipse
-          cx="7"
-          cy="10"
-          rx="6.5"
-          ry="9"
-          transform="rotate(144 7 10)"
-          fill="url(#boldora-petal)"
-        />
-        <ellipse
-          cx="-7"
-          cy="10"
-          rx="6.5"
-          ry="9"
-          transform="rotate(216 -7 10)"
-          fill="url(#boldora-petal)"
-        />
-        <ellipse
-          cx="-11"
-          cy="-4"
-          rx="6.5"
-          ry="9"
-          transform="rotate(288 -11 -4)"
-          fill="url(#boldora-petal)"
-        />
-        <circle cx="0" cy="0" r="5.5" fill="#fbbf24" />
+
+      {/* Top-Right Sculpted 5-Petal 3D Flower */}
+      <g transform="translate(65 36)">
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <g key={deg} transform={`rotate(${deg})`}>
+            <path
+              d="M0 -3 C-7 -9, -7 -21, 0 -22 C7 -21, 7 -9, 0 -3 Z"
+              fill="url(#boldora-petal-light)"
+              stroke="#7c3aed"
+              strokeWidth="0.6"
+              strokeOpacity="0.25"
+            />
+            <path
+              d="M0 -5 L0 -15"
+              stroke="#5b21b6"
+              strokeWidth="0.9"
+              strokeLinecap="round"
+              opacity="0.35"
+            />
+          </g>
+        ))}
+        <circle cx="0" cy="0" r="5" fill="#fbbf24" />
+        <circle cx="-1.5" cy="-1.5" r="1.8" fill="#fef3c7" opacity="0.8" />
       </g>
     </svg>
   );
@@ -431,7 +475,7 @@ function RightMemojiBadge() {
   return (
     <svg
       viewBox="0 0 96 104"
-      className="size-11 @sm:size-14 @lg:size-16"
+      className="size-8 @sm:size-9 @md:size-12 @5xl:size-18"
       aria-hidden
     >
       <defs>
@@ -511,14 +555,85 @@ function RightMemojiBadge() {
   );
 }
 
+function AnimatedCounterStat({
+  target,
+  suffix,
+  label,
+  delay = 0,
+  isLight,
+  prefersReducedMotion,
+}: {
+  target: number;
+  suffix: string;
+  label: string;
+  delay?: number;
+  isLight: boolean;
+  prefersReducedMotion: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: false, amount: 0.2 });
+  const [count, setCount] = useState(prefersReducedMotion ? target : 0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setCount(target);
+      return;
+    }
+    if (!isInView) {
+      setCount(0);
+      return;
+    }
+    const controls = animate(0, target, {
+      duration: 1.4,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => setCount(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [isInView, target, delay, prefersReducedMotion]);
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.35 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{
+        duration: 0.75,
+        delay: prefersReducedMotion ? 0 : delay,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="origin-center"
+    >
+      <p
+        className={cn(
+          "text-[22px] font-medium leading-none tracking-[-0.02em] tabular-nums @md:text-[26px]",
+          oswald.className,
+        )}
+      >
+        {count}
+        {suffix}
+      </p>
+      <p
+        className={cn(
+          "mt-1 text-[10px]",
+          isLight ? "text-black/55" : "text-white/55",
+        )}
+      >
+        {label}
+      </p>
+    </motion.div>
+  );
+}
+
 function BoldoraHeroPreview({
-  theme,
+  theme: _theme,
 }: {
   theme: "light" | "dark";
   onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const isLight = theme === "light";
+  const isLight = false;
 
   const [activeNav, setActiveNav] = useState<(typeof NAV_ITEMS)[number]>("START");
   const [activeService, setActiveService] = useState<string>("branding");
@@ -547,31 +662,39 @@ function BoldoraHeroPreview({
       )}
     >
       {/* Hero Section */}
-      <section className="relative min-h-[520px] w-full overflow-hidden">
+      <section className="relative min-h-[380px] w-full overflow-hidden @sm:min-h-[430px] @md:min-h-[420px] @5xl:min-h-[640px]">
       {/* Layered Diagonal Geometric Architectural Facets */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
           className={cn(
-            "absolute -right-24 -top-20 h-[135%] w-[62%] -rotate-[26deg]",
+            "absolute right-[26%] -top-24 h-[140%] w-[30%] -rotate-[26deg]",
             isLight
-              ? "bg-gradient-to-br from-black/[0.03] via-black/[0.06] to-transparent border-l border-black/[0.06]"
-              : "bg-gradient-to-br from-white/[0.05] via-white/[0.015] to-transparent border-l border-white/[0.05]",
+              ? "bg-gradient-to-br from-black/[0.025] via-black/[0.04] to-transparent border-l border-black/[0.05]"
+              : "bg-gradient-to-br from-white/[0.04] via-[#0b0b0e]/85 to-transparent border-l border-white/[0.06] shadow-[-24px_0_48px_rgba(0,0,0,0.7)]",
           )}
         />
         <div
           className={cn(
-            "absolute right-[10%] top-[12%] h-[115%] w-[36%] -rotate-[26deg]",
+            "absolute right-[12%] -top-12 h-[135%] w-[34%] -rotate-[26deg]",
+            isLight
+              ? "bg-gradient-to-br from-black/[0.03] via-black/[0.05] to-transparent border-l border-black/[0.06]"
+              : "bg-gradient-to-br from-white/[0.055] via-[#0d0d10]/85 to-transparent border-l border-white/[0.07] shadow-[-24px_0_48px_rgba(0,0,0,0.75)]",
+          )}
+        />
+        <div
+          className={cn(
+            "absolute -right-12 top-[8%] h-[125%] w-[36%] -rotate-[26deg]",
             isLight
               ? "bg-gradient-to-b from-black/[0.04] to-transparent border-l border-black/[0.05]"
-              : "bg-gradient-to-b from-white/[0.04] via-black/40 to-transparent border-l border-white/[0.05]",
+              : "bg-gradient-to-b from-white/[0.05] via-black/60 to-transparent border-l border-white/[0.06] shadow-[-24px_0_48px_rgba(0,0,0,0.75)]",
           )}
         />
         <div
           className={cn(
-            "absolute -bottom-24 right-[-6%] h-[72%] w-[44%] -rotate-[26deg]",
+            "absolute -bottom-24 right-[-8%] h-[78%] w-[42%] -rotate-[26deg]",
             isLight
               ? "bg-gradient-to-tl from-black/[0.05] to-transparent border-l border-black/[0.05]"
-              : "bg-gradient-to-tl from-white/[0.04] to-transparent border-l border-white/[0.04]",
+              : "bg-gradient-to-tl from-white/[0.045] via-[#0b0b0d]/80 to-transparent border-l border-white/[0.06] shadow-[-20px_0_40px_rgba(0,0,0,0.7)]",
           )}
         />
         <div
@@ -579,13 +702,25 @@ function BoldoraHeroPreview({
           style={{
             background: isLight
               ? "radial-gradient(circle, rgba(255,77,36,0.16), transparent 70%)"
-              : "radial-gradient(circle, rgba(254,240,138,0.12), transparent 70%)",
+              : "radial-gradient(circle, rgba(254,240,138,0.14), transparent 70%)",
           }}
         />
       </div>
 
       {/* Top Navigation Bar */}
-      <header className="relative z-20 mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-5 py-4 @md:px-10 @md:py-5">
+      <header
+        className={cn(
+          "relative z-20 w-full border-b",
+          isLight ? "border-black/[0.06]" : "border-white/[0.07]",
+        )}
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto flex max-w-[1220px] items-center justify-between gap-4 px-4 py-3.5 @md:px-10 @md:py-4.5"
+        >
         {/* Left: Brand Mark */}
         <a
           href="#boldora-home"
@@ -595,22 +730,12 @@ function BoldoraHeroPreview({
           }}
           className="flex items-center gap-2"
         >
-          <svg
-            viewBox="0 0 28 24"
+          <AtomIcon
             className="size-5 shrink-0"
             style={{ color: "var(--primary)" }}
+            animateOnMount
             aria-hidden
-          >
-            <path
-              d="M14 2L26 22H18.5L14 14L9.5 22H2L14 2Z"
-              fill="currentColor"
-            />
-            <path
-              d="M14 10L18 18H10L14 10Z"
-              fill="currentColor"
-              opacity="0.55"
-            />
-          </svg>
+          />
           <span className="text-[15px] font-bold tracking-[-0.02em]">
             Boldora
           </span>
@@ -619,7 +744,7 @@ function BoldoraHeroPreview({
         {/* Center: Uppercase Nav Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 @3xl:flex"
+          className="hidden items-center gap-3 @md:flex @5xl:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item;
@@ -630,7 +755,7 @@ function BoldoraHeroPreview({
                 onClick={() => setActiveNav(item)}
                 style={isActive ? { color: "var(--primary)" } : undefined}
                 className={cn(
-                  "text-[10.5px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer",
+                  "text-[8.5px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer @5xl:text-[10.5px]",
                   !isActive &&
                     (isLight
                       ? "text-black/70 hover:text-black"
@@ -675,6 +800,7 @@ function BoldoraHeroPreview({
             <span className="h-[1.5px] w-4 rounded-full bg-current" />
           </button>
         </div>
+        </motion.div>
       </header>
 
       {/* Mobile / Quick Drawer Overlay */}
@@ -736,15 +862,17 @@ function BoldoraHeroPreview({
       </AnimatePresence>
 
       {/* Main Hero Canvas */}
-      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-5 pb-8 pt-6 @md:px-10 @md:pb-10 @md:pt-10">
+      <main className="relative z-10 mx-auto flex max-w-[1220px] flex-col justify-between px-4 pb-8 pt-6 @md:px-8 @md:pb-8 @md:pt-6 @5xl:px-16 @5xl:pb-14 @5xl:pt-14">
+        {/* Width-matched Hero Title + Top Row Wrapper */}
+        <div className="mx-auto flex w-full max-w-full flex-col @md:w-fit">
         {/* Top Row: Sub-headline Left + Get Started Pill Right */}
-        <div className="flex flex-wrap items-end justify-between gap-4 @md:px-16 @lg:px-20">
+        <div className="mb-3 flex w-full flex-wrap items-end justify-between gap-4 @5xl:mb-[15px]">
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "text-[18px] font-normal leading-[1.12] tracking-[-0.01em] @sm:text-[21px] @lg:text-[24px]",
+              "text-[14px] font-normal leading-[1.12] tracking-[-0.01em] @sm:text-[16px] @md:text-[14px] @5xl:text-[24px]",
               oswald.className,
               isLight ? "text-black/85" : "text-white/90",
             )}
@@ -798,7 +926,7 @@ function BoldoraHeroPreview({
         </div>
 
         {/* Centerpiece: Massive Condensed Display Headline + Side Badges */}
-        <div className="relative mb-3 mt-1 flex items-center justify-center @md:mb-4 @md:mt-1.5 @md:px-14 @lg:px-20">
+        <div className="relative mb-3 mt-1 flex items-center justify-center @md:mb-4 @md:mt-1.5">
           {/* Soft Reddish Radial Glow Behind Title */}
           <div
             aria-hidden
@@ -811,22 +939,33 @@ function BoldoraHeroPreview({
           />
 
           {/* Left 3D Ribbon/Flower */}
-          <div className="pointer-events-none absolute -left-2 top-0 z-20 @md:left-0 @md:top-1 @lg:left-1">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{
+              duration: 0.75,
+              delay: prefersReducedMotion ? 0 : 0.25,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="pointer-events-none absolute -left-12 -top-[7px] z-20 hidden @md:block @5xl:-left-18"
+          >
             <LeftRibbonFlowerBadge />
-          </div>
+          </motion.div>
 
           {/* Giant Display Title */}
           <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 170 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
             transition={{
-              duration: 0.55,
-              delay: 0.1,
-              ease: [0.22, 1, 0.36, 1],
+              duration: 0.85,
+              delay: prefersReducedMotion ? 0 : 0.1,
+              ease: [0.16, 1, 0.3, 1],
             }}
             className={cn(
-              "relative z-10 select-none whitespace-nowrap text-center font-medium leading-[0.82] tracking-[-0.03em] [text-box-trim:trim-both] [text-box-edge:cap_text]",
-              "text-[clamp(2.8rem,13.4cqw,10rem)]",
+              "relative z-10 select-none whitespace-nowrap text-center font-medium leading-[0.86] tracking-[-0.03em] [text-box-trim:trim-both] [text-box-edge:cap_text]",
+              "text-[clamp(2rem,11cqw,8.4rem)] @md:text-[clamp(2.4rem,10.5cqw,7.6rem)] @5xl:text-[clamp(3.2rem,11.5cqw,9.2rem)]",
               oswald.className,
               isLight
                 ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#09090b] bg-clip-text text-transparent"
@@ -837,44 +976,81 @@ function BoldoraHeroPreview({
           </motion.h1>
 
           {/* Right 3D Character Sticker */}
-          <div className="pointer-events-none absolute -right-2 top-0 z-20 @md:right-0 @md:top-1 @lg:right-1">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{
+              duration: 0.75,
+              delay: prefersReducedMotion ? 0 : 0.25,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="pointer-events-none absolute -right-12 -top-[7px] z-20 hidden @md:block @5xl:-right-18"
+          >
             <RightMemojiBadge />
-          </div>
+          </motion.div>
+
         </div>
 
         {/* Bottom 3-Column Strip */}
-        <div className="mt-5 grid grid-cols-1 items-end gap-6 @md:mt-7 @2xl:grid-cols-12 @md:px-16 @lg:px-20">
+        <div className="mt-6 grid w-full grid-cols-1 items-end gap-5 @md:mt-6 @md:grid-cols-12 @md:gap-4 @5xl:mt-12 @5xl:gap-6">
           {/* Bottom Left: Overlapping Avatars + + Button + 18k+ */}
-          <div className="flex items-center gap-3 @2xl:col-span-4">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.35 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            className="flex origin-left items-center gap-2.5 @md:col-span-4 @5xl:gap-3"
+          >
             <div className="flex items-center -space-x-2">
               {CUSTOMER_AVATARS.map((src, i) => (
-                <img
+                <motion.img
                   key={src}
                   src={src}
                   alt={`Client ${i + 1}`}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                  }
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: prefersReducedMotion ? 0 : i * 0.1,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className={cn(
-                    "size-9 rounded-full object-cover ring-2",
+                    "size-7 rounded-full object-cover ring-2 @md:size-6 @5xl:size-9",
                     isLight ? "ring-[#f8f7f4]" : "ring-[#070708]",
                   )}
                 />
               ))}
-              <button
+              <motion.button
                 type="button"
                 onClick={() => setCustomerCount((c) => c + 1)}
                 aria-label="Add customer highlight"
                 style={{ backgroundColor: "var(--primary)" }}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                }
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.6,
+                  delay: prefersReducedMotion ? 0 : 0.2,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full text-white ring-2 transition-transform hover:scale-105 cursor-pointer",
+                  "flex size-7 items-center justify-center rounded-full text-white ring-2 transition-transform hover:scale-105 cursor-pointer @md:size-6 @5xl:size-9",
                   isLight ? "ring-[#f8f7f4]" : "ring-[#070708]",
                 )}
               >
-                <Plus className="size-4" />
-              </button>
+                <Plus className="size-3.5 @md:size-3 @5xl:size-4" />
+              </motion.button>
             </div>
             <div>
               <p
                 className={cn(
-                  "text-[19px] font-semibold leading-none tabular-nums",
+                  "text-[16px] font-semibold leading-none tabular-nums @md:text-[14px] @5xl:text-[19px]",
                   oswald.className,
                 )}
               >
@@ -882,39 +1058,77 @@ function BoldoraHeroPreview({
               </p>
               <p
                 className={cn(
-                  "mt-1 text-[10px]",
+                  "mt-1 text-[9px] @md:text-[8.5px] @5xl:text-[10px]",
                   isLight ? "text-black/60" : "text-white/60",
                 )}
               >
                 partners globally
               </p>
             </div>
-          </div>
+          </motion.div>
 
           {/* Bottom Center: Agency Copy */}
-          <div className="@2xl:col-span-4">
+          <div className="@md:col-span-5 @md:flex @md:justify-end @md:pr-3 @5xl:pr-6">
             <p
+              key={selectedService.id}
               className={cn(
-                "max-w-[235px] text-[11px] leading-[1.55]",
+                "max-w-full text-[11px] leading-[1.55] @md:max-w-[180px] @md:text-[9px] @md:leading-[1.45] @5xl:max-w-[235px] @5xl:text-[11px] @5xl:leading-[1.55]",
                 isLight ? "text-black/70" : "text-white/70",
               )}
             >
-              {selectedService.tagline}
+              {(() => {
+                const words = selectedService.tagline.split(" ");
+                const chunkSize = Math.ceil(words.length / 3);
+                return [
+                  words.slice(0, chunkSize).join(" "),
+                  words.slice(chunkSize, chunkSize * 2).join(" "),
+                  words.slice(chunkSize * 2).join(" "),
+                ]
+                  .filter(Boolean)
+                  .map((line, idx) => (
+                    <motion.span
+                      key={idx}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 48 }
+                      }
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: false, amount: 0.2 }}
+                      transition={{
+                        duration: 0.6,
+                        delay: prefersReducedMotion ? 0 : idx * 0.13,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ));
+              })()}
             </p>
           </div>
 
           {/* Bottom Right: Interactive Vertical Service List */}
-          <div className="flex flex-col @2xl:col-span-4 @2xl:items-end">
-            <ul className="space-y-1">
-              {SERVICES.map((srv) => {
+          <div className="flex flex-col @md:col-span-3 @md:items-end">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 @md:block @md:space-y-1">
+              {SERVICES.map((srv, idx) => {
                 const isActive = srv.id === activeService;
                 return (
-                  <li key={srv.id}>
+                  <motion.li
+                    key={srv.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 180 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: prefersReducedMotion ? 0 : idx * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
                     <button
                       type="button"
                       onClick={() => setActiveService(srv.id)}
                       className={cn(
-                        "flex items-center gap-2 text-[10.5px] tracking-[0.07em] uppercase transition-colors cursor-pointer",
+                        "flex items-center gap-2 text-[9.5px] tracking-[0.07em] uppercase transition-colors cursor-pointer @md:text-[8.5px] @5xl:text-[10.5px]",
                         isActive
                           ? isLight
                             ? "font-semibold text-black"
@@ -933,18 +1147,20 @@ function BoldoraHeroPreview({
                       />
                       <span>{srv.label}</span>
                     </button>
-                  </li>
+                  </motion.li>
                 );
               })}
             </ul>
           </div>
+
+        </div>
         </div>
       </main>
 
       {/* Far-Right Vertical Social Rail */}
       <aside
         aria-label="Social links"
-        className="absolute right-2.5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-3 @md:flex"
+        className="absolute right-2.5 top-[42%] z-20 hidden -translate-y-1/2 flex-col items-center gap-3 @md:right-4 @md:flex"
       >
         <button
           type="button"
@@ -995,18 +1211,22 @@ function BoldoraHeroPreview({
       <section
         id="about-us"
         className={cn(
-          "relative w-full border-t px-5 py-12 @md:px-10 @md:py-16",
+          "relative w-full overflow-hidden px-4 py-10 @md:px-10 @md:py-16",
           isLight
-            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            ? "bg-[#efeee9] text-[#09090b]"
+            : "bg-[#141414] text-white",
         )}
       >
         <div className="mx-auto max-w-[1220px] @md:px-8">
           {/* Top Row: • About Us | Description + CTA | Large Display Statement */}
-          <div className="grid grid-cols-1 items-start gap-8 @2xl:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-6 @md:grid-cols-12 @5xl:gap-8">
             {/* Left Label */}
-            <div className="@2xl:col-span-2">
-              <span
+            <div className="@md:col-span-2">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -220 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
               >
@@ -1015,23 +1235,53 @@ function BoldoraHeroPreview({
                   style={{ backgroundColor: "var(--primary)" }}
                 />
                 <span>Our Story</span>
-              </span>
+              </motion.span>
             </div>
 
             {/* Center Description + Get Started Pill */}
-            <div className="@2xl:col-span-4">
+            <div className="@md:col-span-4">
               <p
                 className={cn(
                   "max-w-[260px] text-[11.5px] leading-[1.65]",
                   isLight ? "text-black/65" : "text-white/60",
                 )}
               >
-                We blend research, craftsmanship, and engineering to help ventures
-                scale across evolving online markets. Each engagement we lead is
-                driven by precision
+                {[
+                  "We blend research, craftsmanship, and",
+                  "engineering to help ventures scale across",
+                  "evolving online markets. Each engagement we",
+                  "lead is driven by precision",
+                ].map((line, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 56 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: prefersReducedMotion ? 0 : idx * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                ))}
               </p>
 
-              <div className="mt-5 flex items-center gap-2.5">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 64 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.65,
+                  delay: prefersReducedMotion ? 0 : 0.52,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="mt-5 flex items-center gap-2.5"
+              >
                 <span
                   className={cn(
                     "text-[11px] font-medium",
@@ -1053,49 +1303,70 @@ function BoldoraHeroPreview({
                 >
                   <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Condensed Headline */}
-            <div className="@2xl:col-span-6">
+            <div className="@md:col-span-6">
               <h2
                 className={cn(
-                  "text-[26px] font-medium leading-[1.08] tracking-[-0.02em] @sm:text-[32px] @lg:text-[38px]",
+                  "text-[20px] font-medium leading-[1.08] tracking-[-0.02em] @sm:text-[23px] @md:text-[25px] @5xl:text-[38px]",
                   oswald.className,
                 )}
               >
-                We are a results-oriented product &amp;{" "}
-                <span
-                  className={isLight ? "text-black/40" : "text-white/45"}
-                >
-                  engineering
-                </span>{" "}
-                studio dedicated to crafting tailored{" "}
-                <span
-                  className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}
-                >
-                  modern platforms
-                </span>
+                {[
+                  <span key="l1">
+                    We are a results-oriented product &amp;
+                  </span>,
+                  <span key="l2">
+                    <span
+                      className={isLight ? "text-black/40" : "text-white/45"}
+                    >
+                      engineering
+                    </span>{" "}
+                    studio dedicated to
+                  </span>,
+                  <span key="l3">
+                    crafting tailored{" "}
+                    <span
+                      className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}
+                    >
+                      modern platforms
+                    </span>
+                  </span>,
+                ].map((line, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 260 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: prefersReducedMotion ? 0 : idx * 0.14,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                ))}
               </h2>
             </div>
           </div>
 
           {/* Bottom Row: Brand Mark + 3 Stats | 2 Studio Photos */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-8 @md:mt-16 @2xl:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 items-center gap-6 @md:mt-12 @md:grid-cols-12 @5xl:mt-16 @5xl:gap-8">
             {/* Left: Geometric Brand Mark + Vertical Divider + Stats */}
-            <div className="flex items-center gap-6 @sm:gap-10 @2xl:col-span-4">
-              {/* Bold Geometric A-Mark */}
+            <div className="flex items-center gap-5 @sm:gap-7 @md:col-span-4 @5xl:gap-10">
+              {/* Animated Brand Mark */}
               <div className="flex shrink-0 items-center justify-center">
-                <svg
-                  viewBox="0 0 80 72"
-                  className="size-16 @md:size-20"
+                <AtomIcon
+                  className="size-12 @5xl:size-20"
                   style={{ color: "var(--primary)" }}
+                  strokeWidth={1.6}
+                  animateOnMount
                   aria-hidden
-                >
-                  <path d="M36 4L6 66H24L45 20L36 4Z" fill="currentColor" />
-                  <circle cx="42" cy="48" r="8.5" fill="currentColor" />
-                  <path d="M58 42L44 66H72L58 42Z" fill="currentColor" />
-                </svg>
+                />
               </div>
 
               {/* Vertical Divider + 3 Stacked Metrics */}
@@ -1106,50 +1377,57 @@ function BoldoraHeroPreview({
                 )}
               >
                 {[
-                  { value: "340+", label: "Launches delivered" },
-                  { value: "12+", label: "Years in industry" },
-                  { value: "98%", label: "Partner retention" },
-                ].map((stat) => (
-                  <div key={stat.label}>
-                    <p
-                      className={cn(
-                        "text-[22px] font-medium leading-none tracking-[-0.02em] tabular-nums @md:text-[26px]",
-                        oswald.className,
-                      )}
-                    >
-                      {stat.value}
-                    </p>
-                    <p
-                      className={cn(
-                        "mt-1 text-[10px]",
-                        isLight ? "text-black/55" : "text-white/55",
-                      )}
-                    >
-                      {stat.label}
-                    </p>
-                  </div>
+                  { target: 340, suffix: "+", label: "Launches delivered" },
+                  { target: 12, suffix: "+", label: "Years in industry" },
+                  { target: 98, suffix: "%", label: "Partner retention" },
+                ].map((stat, idx) => (
+                  <AnimatedCounterStat
+                    key={stat.label}
+                    target={stat.target}
+                    suffix={stat.suffix}
+                    label={stat.label}
+                    delay={idx * 0.14}
+                    isLight={isLight}
+                    prefersReducedMotion={prefersReducedMotion}
+                  />
                 ))}
               </div>
             </div>
 
             {/* Right: 2 Side-by-Side Studio Photos */}
-            <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @2xl:col-span-8">
-              <div className="group overflow-hidden rounded-sm bg-black/20">
-                <img
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80"
-                  alt="Creative studio workspace"
-                  className="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[235px]"
-                />
-              </div>
-              <div className="group overflow-hidden rounded-sm bg-black/20">
-                <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80"
-                  alt="Agency team collaboration"
-                  className="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[235px]"
-                />
-              </div>
+            <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @md:col-span-8">
+              {[
+                {
+                  src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80",
+                  alt: "Creative studio workspace",
+                },
+                {
+                  src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80",
+                  alt: "Agency team collaboration",
+                },
+              ].map((photo, idx) => (
+                <motion.div
+                  key={photo.alt}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 190 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.9,
+                    delay: prefersReducedMotion ? 0 : idx * 0.16,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="group overflow-hidden rounded-sm bg-black/20"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="h-[160px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] @md:h-[140px] @5xl:h-[235px]"
+                  />
+                </motion.div>
+              ))}
             </div>
           </div>
+
         </div>
       </section>
 
@@ -1158,8 +1436,8 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full overflow-hidden border-t py-6 @md:py-8",
           isLight
-            ? "border-black/[0.06] bg-[#f6f5f0]"
-            : "border-white/[0.06] bg-[#0b0b0d]",
+            ? "border-black/[0.06] bg-[#efeee9]"
+            : "border-white/[0.06] bg-[#141414]",
         )}
       >
         {/* Back Strip: Left to Right */}
@@ -1195,18 +1473,22 @@ function BoldoraHeroPreview({
       <section
         id="our-services"
         className={cn(
-          "relative w-full border-t px-5 py-14 @md:px-10 @md:py-20",
+          "relative w-full overflow-hidden border-t px-4 py-10 @md:px-8 @md:py-12 @5xl:px-10 @5xl:py-20",
           isLight
-            ? "border-black/[0.06] bg-[#f6f5f0] text-[#09090b]"
-            : "border-white/[0.06] bg-[#0b0b0d] text-white",
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
         <div className="mx-auto max-w-[1060px] @md:px-6">
           {/* Centered Section Header */}
           <div className="text-center">
-            <h2
+            <motion.h2
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -44 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
-                "text-[clamp(2.4rem,6.6cqw,4.6rem)] font-medium uppercase leading-[0.94] tracking-[-0.02em]",
+                "text-[clamp(1.85rem,6cqw,4.6rem)] font-medium uppercase leading-[0.94] tracking-[-0.02em]",
                 oswald.className,
                 isLight
                   ? "bg-gradient-to-r from-[#18181b] via-[#3f3f46] to-[#71717a] bg-clip-text text-transparent"
@@ -1214,8 +1496,16 @@ function BoldoraHeroPreview({
               )}
             >
               CORE SERVICES
-            </h2>
-            <p
+            </motion.h2>
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: -28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{
+                duration: 0.7,
+                delay: prefersReducedMotion ? 0 : 0.18,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className={cn(
                 "mt-2 text-[12px] font-medium tracking-[0.02em] @md:text-[13px]",
                 oswald.className,
@@ -1223,16 +1513,24 @@ function BoldoraHeroPreview({
               )}
             >
               Services That Defines Brands
-            </p>
+            </motion.p>
           </div>
 
           {/* Interactive Service Rows */}
           <div className="mt-12 @md:mt-16">
-            {OUR_SERVICES_LIST.map((srv) => {
+            {OUR_SERVICES_LIST.map((srv, idx) => {
               const isActive = activeServiceRow === srv.num;
               return (
-                <div
+                <motion.div
                   key={srv.num}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -80 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: prefersReducedMotion ? 0 : idx * 0.12,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   onMouseEnter={() => setActiveServiceRow(srv.num)}
                   onClick={() => setActiveServiceRow(srv.num)}
                   className={cn(
@@ -1327,7 +1625,7 @@ function BoldoraHeroPreview({
                         }
                         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                         className={cn(
-                          "pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-[165px] w-[225px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border shadow-[0_24px_50px_rgba(0,0,0,0.65)] @xl:block @2xl:h-[195px] @2xl:w-[270px]",
+                          "pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-[110px] w-[150px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl border shadow-[0_24px_50px_rgba(0,0,0,0.65)] @xl:block @2xl:h-[125px] @2xl:w-[170px] @5xl:h-[195px] @5xl:w-[270px]",
                           isLight ? "border-black/15" : "border-white/20",
                         )}
                       >
@@ -1357,10 +1655,11 @@ function BoldoraHeroPreview({
                       </div>
                     </div>
                   )}
-                </div>
+                </motion.div>
               );
             })}
           </div>
+
         </div>
       </section>
 
@@ -1370,12 +1669,12 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full overflow-hidden border-t",
           isLight
-            ? "border-black/[0.06] bg-[#f2f1ec] text-[#09090b]"
-            : "border-white/[0.06] bg-[#0a0a0c] text-white",
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
         {/* Silky Satin Header Backdrop */}
-        <div className="relative overflow-hidden px-5 pb-10 pt-14 @md:px-10 @md:pb-14 @md:pt-20">
+        <div className="relative overflow-hidden px-4 pb-8 pt-10 @md:px-8 @md:pb-10 @md:pt-12 @5xl:px-10 @5xl:pb-14 @5xl:pt-20">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
@@ -1386,10 +1685,14 @@ function BoldoraHeroPreview({
             }}
           />
 
-          <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-6 @2xl:grid-cols-12 @md:px-4">
+          <div className="relative z-10 mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-6 @md:grid-cols-12 @md:px-4">
             {/* Left Label */}
-            <div className="@2xl:col-span-3">
-              <span
+            <div className="@md:col-span-3">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -120 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.02em]"
               >
@@ -1398,53 +1701,97 @@ function BoldoraHeroPreview({
                   style={{ backgroundColor: "var(--primary)" }}
                 />
                 <span>Selected Work</span>
-              </span>
+              </motion.span>
             </div>
 
             {/* Right: Giant WORK INDEX + Built Bold + Copy */}
-            <div className="@2xl:col-span-9">
-              <h2
+            <div className="@md:col-span-9">
+              <motion.h2
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.8,
+                  delay: prefersReducedMotion ? 0 : 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
-                  "text-[clamp(2.6rem,7.2cqw,5.2rem)] font-medium uppercase leading-[0.9] tracking-[-0.025em]",
+                  "text-[clamp(1.9rem,6.5cqw,5.2rem)] font-medium uppercase leading-[0.9] tracking-[-0.025em]",
                   oswald.className,
                 )}
               >
                 WORK INDEX
-              </h2>
+              </motion.h2>
 
               <div className="mt-4 flex flex-col gap-4 @md:flex-row @md:items-start @md:gap-10">
-                <p
+                <motion.p
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -48 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: prefersReducedMotion ? 0 : 0.25,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className={cn(
                     "shrink-0 text-[18px] font-medium leading-none @md:text-[22px]",
                     oswald.className,
                   )}
                 >
                   Built Bold
-                </p>
+                </motion.p>
                 <p
                   className={cn(
                     "max-w-[330px] text-[10.5px] leading-[1.6]",
                     isLight ? "text-black/60" : "text-white/55",
                   )}
                 >
-                  We unite insight, visual craft, and modern code to ship
-                  standout web apps, high-velocity launch pages, and cohesive
-                  identities that help growing teams win.
+                  {[
+                    "We unite insight, visual craft, and modern code to ship standout",
+                    "web apps, high-velocity launch pages, and cohesive identities that",
+                    "help growing teams win.",
+                  ].map((line, idx) => (
+                    <motion.span
+                      key={idx}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 18 }
+                      }
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: false, amount: 0.2 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: prefersReducedMotion ? 0 : 0.35 + idx * 0.14,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ))}
                 </p>
               </div>
             </div>
           </div>
+
         </div>
 
         {/* 2x2 Case Study Grid */}
-        <div className="relative z-10 mx-auto max-w-[1140px] px-5 pb-14 @md:px-14 @md:pb-20">
-          <div className="grid grid-cols-1 gap-4 @md:grid-cols-2 @md:gap-5">
-            {CASE_STUDIES.map((cs) => (
-              <article
+        <div className="relative z-10 mx-auto max-w-[1140px] px-4 pb-10 @md:px-10 @5xl:px-14 @5xl:pb-20">
+          <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2 @md:gap-5 @5xl:gap-8">
+            {CASE_STUDIES.map((cs, idx) => (
+              <motion.article
                 key={cs.title}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{
+                  duration: 0.75,
+                  delay: prefersReducedMotion ? 0 : idx * 0.14,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 onClick={() => setSelectedCaseStudy(cs.title)}
                 className={cn(
-                  "group relative flex h-[380px] flex-col justify-between overflow-hidden rounded-xl border transition-colors duration-200 cursor-pointer @sm:h-[440px] @lg:h-[500px]",
+                  "group relative flex h-[280px] flex-col justify-between overflow-hidden rounded-xl border transition-colors duration-200 cursor-pointer @sm:h-[320px] @md:h-[380px] @5xl:h-[500px]",
                   isLight
                     ? "border-black/10 text-white hover:border-black/30"
                     : "border-white/[0.08] text-white hover:border-white/25",
@@ -1477,9 +1824,49 @@ function BoldoraHeroPreview({
                   </h3>
                   <ArrowRight className="size-4 text-white/85 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" />
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
+
+          {/* Centered View More Pill + Circle Arrow Button */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 90 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{
+              duration: 0.8,
+              delay: prefersReducedMotion ? 0 : 0.25,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-10 flex justify-center @md:mt-12"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedCaseStudy(CASE_STUDIES[0].title)}
+              className="group inline-flex items-center cursor-pointer"
+            >
+              <span
+                className={cn(
+                  "inline-flex h-10 items-center justify-center rounded-full px-6 text-[11.5px] font-medium transition-colors duration-200",
+                  isLight
+                    ? "bg-[#09090b] text-white group-hover:bg-black/85"
+                    : "bg-white text-[#09090b] group-hover:bg-white/90",
+                )}
+              >
+                View More
+              </span>
+              <span
+                className={cn(
+                  "-ml-0.5 inline-flex size-10 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5",
+                  isLight
+                    ? "bg-[#09090b] text-white group-hover:bg-black/85"
+                    : "bg-white text-[#09090b] group-hover:bg-white/90",
+                )}
+              >
+                <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </button>
+          </motion.div>
         </div>
 
         {/* Interactive Case Study Quick View Modal */}
@@ -1543,78 +1930,110 @@ function BoldoraHeroPreview({
       <section
         id="awards"
         className={cn(
-          "relative w-full overflow-hidden border-t",
+          "relative w-full overflow-hidden",
           isLight
-            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
-            : "border-white/[0.06] bg-[#141416] text-white",
+            ? "bg-[#efeee9] text-[#09090b]"
+            : "bg-[#141414] text-white",
         )}
       >
-        {/* Top Satin Partner Strip */}
-        <div
-          className={cn(
-            "flex items-center justify-center gap-8 border-b px-5 py-5 @md:gap-12",
-            isLight
-              ? "border-black/[0.06] bg-[#f8f7f4]"
-              : "border-white/[0.06] bg-[#070708]",
-          )}
-        >
-          {["KOVA", "NEXA", "Veltrix"].map((partner) => (
-            <span
-              key={partner}
+        {/* Giant Outlined Marquee (Right to Left) with Fixed Center Active Zone */}
+        <div className="overflow-hidden pb-8 pt-4 @md:pb-12 @md:pt-6 @5xl:pb-24 @5xl:pt-10">
+          <div className="relative flex items-center overflow-hidden">
+          {[
+            { isHighlightLayer: false },
+            { isHighlightLayer: true },
+          ].map(({ isHighlightLayer }) => (
+            <div
+              key={isHighlightLayer ? "highlight" : "outline"}
+              aria-hidden={isHighlightLayer}
               className={cn(
-                "text-[11px] font-bold tracking-[0.14em] uppercase opacity-75",
-                oswald.className,
+                isHighlightLayer
+                  ? "pointer-events-none absolute inset-0 z-10 flex items-center overflow-hidden"
+                  : "relative z-0 flex items-center overflow-hidden",
               )}
+              style={
+                isHighlightLayer
+                  ? {
+                      maskImage:
+                        "linear-gradient(to right, transparent 31%, black 33%, black 67%, transparent 69%)",
+                      WebkitMaskImage:
+                        "linear-gradient(to right, transparent 31%, black 33%, black 67%, transparent 69%)",
+                    }
+                  : undefined
+              }
             >
-              {partner}
-            </span>
+              <motion.div
+                className="flex w-max items-center"
+                animate={
+                  prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        x: {
+                          repeat: Infinity,
+                          repeatType: "loop",
+                          duration: 44,
+                          ease: "linear",
+                        },
+                      }
+                }
+              >
+                {[0, 1].map((copyIdx) => (
+                  <div
+                    key={copyIdx}
+                    className={cn(
+                      "flex shrink-0 items-center gap-5 pr-5 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @5xl:gap-10 @5xl:pr-10",
+                      "text-[clamp(1.75rem,7.8cqw,6.6rem)]",
+                      oswald.className,
+                    )}
+                  >
+                    {[
+                      "creative",
+                      "studio.",
+                      "architecture",
+                      "creative",
+                      "studio.",
+                      "architecture",
+                    ].map((word, idx) => (
+                      <span
+                        key={`${copyIdx}-${idx}`}
+                        className={cn(
+                          "select-none",
+                          !isHighlightLayer && "text-transparent",
+                        )}
+                        style={
+                          isHighlightLayer
+                            ? { color: "var(--primary)" }
+                            : {
+                                WebkitTextStroke: isLight
+                                  ? "1px rgba(9,9,11,0.18)"
+                                  : "1px rgba(255,255,255,0.18)",
+                              }
+                        }
+                      >
+                        {word}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </motion.div>
+            </div>
           ))}
-        </div>
-
-        {/* Giant Outlined + Solid Accent Typography Band */}
-        <div className="overflow-hidden py-7 @md:py-10">
-          <div
-            className={cn(
-              "flex items-center justify-center gap-4 whitespace-nowrap font-semibold leading-none tracking-[-0.025em] @md:gap-7",
-              "text-[clamp(2.8rem,9.2cqw,6.6rem)]",
-              oswald.className,
-            )}
-          >
-            <span
-              className="select-none text-transparent"
-              style={{
-                WebkitTextStroke: isLight
-                  ? "1px rgba(9,9,11,0.18)"
-                  : "1px rgba(255,255,255,0.18)",
-              }}
-            >
-              creative
-            </span>
-            <span
-              style={{ color: "var(--primary)" }}
-              className="select-none"
-            >
-              studio.
-            </span>
-            <span
-              className="select-none text-transparent"
-              style={{
-                WebkitTextStroke: isLight
-                  ? "1px rgba(9,9,11,0.18)"
-                  : "1px rgba(255,255,255,0.18)",
-              }}
-            >
-              architecture
-            </span>
           </div>
         </div>
 
         {/* Bottom 2-Column Awards & Recognition */}
-        <div className="mx-auto max-w-[1140px] px-5 pb-14 pt-4 @md:px-14 @md:pb-20 @md:pt-6">
-          <div className="grid grid-cols-1 items-start gap-8 @2xl:grid-cols-12">
+        <div className="mx-auto max-w-[1140px] px-4 pb-10 pt-4 @md:px-10 @5xl:px-14 @5xl:pb-20 @5xl:pt-6">
+          <div className="grid grid-cols-1 items-start gap-6 @md:grid-cols-12 @5xl:gap-8">
             {/* Left: Label + Condensed Headline */}
-            <div className="@2xl:col-span-6">
-              <span
+            <div className="@md:col-span-6">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -120 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                 style={{ color: "var(--primary)" }}
                 className="inline-flex items-center gap-2 text-[10.5px] font-medium tracking-[0.02em]"
               >
@@ -1623,35 +2042,93 @@ function BoldoraHeroPreview({
                   style={{ backgroundColor: "var(--primary)" }}
                 />
                 <span>honors &amp; accolades</span>
-              </span>
+              </motion.span>
 
               <h2
                 className={cn(
-                  "mt-3 max-w-[440px] text-[24px] font-medium leading-[1.14] tracking-[-0.02em] @sm:text-[28px] @lg:text-[32px]",
+                  "mt-3 max-w-[440px] text-[24px] font-medium leading-[1.14] tracking-[-0.02em] @sm:text-[28px] @5xl:text-[32px]",
                   oswald.className,
                 )}
               >
-                Celebrated for Craftsmanship{" "}
-                <span className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}>
-                  Our projects are backed and honored by pioneers.
-                </span>
+                {[
+                  <span key="l1">
+                    Celebrated for Craftsmanship{" "}
+                    <span className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}>
+                      Our
+                    </span>
+                  </span>,
+                  <span
+                    key="l2"
+                    className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}
+                  >
+                    projects are backed and honored by
+                  </span>,
+                  <span
+                    key="l3"
+                    className={isLight ? "text-[#b45309]" : "text-[#fef08a]"}
+                  >
+                    pioneers.
+                  </span>,
+                ].map((line, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: prefersReducedMotion ? 0 : 0.22 + idx * 0.14,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                ))}
               </h2>
             </div>
 
             {/* Right: Copy + Get Started Pill */}
-            <div className="@2xl:col-span-6 @2xl:pl-8 @2xl:pt-6">
+            <div className="@md:col-span-6 @md:pl-4 @md:pt-4 @5xl:pl-8 @5xl:pt-6">
               <p
                 className={cn(
                   "max-w-[340px] text-[11px] leading-[1.65]",
                   isLight ? "text-black/65" : "text-white/60",
                 )}
               >
-                We unite research, artistry, and engineering to help ambitious
-                teams clarify their edge through crisp design, focused rollouts,
-                and lasting traction.
+                {[
+                  "We unite research, artistry, and engineering to help ambitious",
+                  "teams clarify their edge through crisp design, focused rollouts,",
+                  "and lasting traction.",
+                ].map((line, idx) => (
+                  <motion.span
+                    key={idx}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: prefersReducedMotion ? 0 : idx * 0.14,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                ))}
               </p>
 
-              <div className="mt-5 flex items-center gap-2.5">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 60 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.7,
+                  delay: prefersReducedMotion ? 0 : 0.95,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="mt-5 flex items-center gap-2.5"
+              >
                 <span
                   className={cn(
                     "text-[10.5px] font-medium",
@@ -1673,21 +2150,27 @@ function BoldoraHeroPreview({
                 >
                   <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </button>
-              </div>
+              </motion.div>
             </div>
           </div>
 
           {/* Interactive Awards Showcase: Tilted Card + Numbered List */}
-          <div className="mt-12 grid grid-cols-1 items-center gap-10 @2xl:mt-16 @2xl:grid-cols-12 @2xl:gap-8">
+          <div className="mt-10 grid grid-cols-1 items-center gap-8 @md:mt-12 @md:grid-cols-12 @md:gap-6 @5xl:mt-16 @5xl:gap-8">
             {/* Left: Tilted Award Card */}
-            <div className="flex items-center justify-center @2xl:col-span-5">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -90 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="flex items-center justify-center @md:col-span-5"
+            >
               <motion.div
                 key={selectedAward.num}
                 initial={prefersReducedMotion ? false : { opacity: 0.7, scale: 0.97, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: -8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  "relative flex h-[270px] w-[210px] flex-col items-center justify-center overflow-hidden rounded-2xl border p-6 text-center shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] @sm:h-[295px] @sm:w-[230px]",
+                  "relative flex h-[180px] w-[145px] flex-col items-center justify-center overflow-hidden rounded-2xl border p-4 text-center shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] @sm:h-[200px] @sm:w-[160px] @md:h-[165px] @md:w-[130px] @md:p-3 @5xl:h-[295px] @5xl:w-[230px] @5xl:p-6",
                   isLight
                     ? "border-black/15 bg-[#121215] text-white"
                     : "border-white/[0.1] bg-[#0b0b0d] text-white",
@@ -1727,23 +2210,31 @@ function BoldoraHeroPreview({
                   </span>
                 </div>
               </motion.div>
-            </div>
+            </motion.div>
 
             {/* Right: Numbered Awards List */}
-            <div className="flex flex-col gap-1 @2xl:col-span-7">
-              {AWARDS_LIST.map((award) => {
+            <div className="flex flex-col gap-1 @md:col-span-7">
+              {AWARDS_LIST.map((award, idx) => {
                 const isActive = activeAwardNum === award.num;
                 return (
-                  <button
+                  <motion.button
                     key={award.num}
                     type="button"
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 70 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: prefersReducedMotion ? 0 : idx * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     onMouseEnter={() => setActiveAwardNum(award.num)}
                     onClick={() => setActiveAwardNum(award.num)}
                     style={
                       isActive ? { backgroundColor: "var(--primary)" } : undefined
                     }
                     className={cn(
-                      "group flex w-full items-center justify-between rounded-[10px] px-4 py-3 text-left transition-all duration-200 cursor-pointer @sm:px-5 @sm:py-3.5",
+                      "group flex w-full items-center justify-between gap-2 rounded-[10px] px-3 py-2.5 text-left transition-all duration-200 cursor-pointer @5xl:px-5 @5xl:py-3.5",
                       isActive
                         ? "text-white shadow-[0_12px_30px_-8px_rgba(255,77,36,0.45)]"
                         : isLight
@@ -1766,7 +2257,7 @@ function BoldoraHeroPreview({
                       </span>
                       <span
                         className={cn(
-                          "text-[15px] font-medium tracking-[-0.01em] @sm:text-[17px]",
+                          "text-[12.5px] font-medium tracking-[-0.01em] @sm:text-[13.5px] @md:text-[12px] @5xl:text-[17px]",
                           oswald.className,
                         )}
                       >
@@ -1786,17 +2277,27 @@ function BoldoraHeroPreview({
                     >
                       {award.date}
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
           </div>
 
           {/* Bottom 4-Column Platform Recognition Cards */}
-          <div className="mt-10 grid grid-cols-1 gap-3.5 @sm:grid-cols-2 @2xl:mt-12 @2xl:grid-cols-4">
-            {PLATFORM_RECOGNITIONS.map((item) => (
-              <div
+          <div className="mt-8 grid grid-cols-2 gap-3 @md:grid-cols-4 @5xl:mt-12 @5xl:gap-3.5">
+            {PLATFORM_RECOGNITIONS.map((item, idx) => (
+              <motion.div
                 key={item.id}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.75,
+                  delay: prefersReducedMotion ? 0 : idx * 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
                   "flex flex-col items-center justify-center rounded-xl border px-4 py-6 text-center transition-colors duration-200",
                   isLight
@@ -1822,9 +2323,10 @@ function BoldoraHeroPreview({
                   <br />
                   {item.line2}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
+
         </div>
       </section>
 
@@ -1834,34 +2336,41 @@ function BoldoraHeroPreview({
         className={cn(
           "relative w-full overflow-hidden border-t pt-12 @md:pt-16",
           isLight
-            ? "border-black/[0.08] bg-[#f8f7f4] text-[#09090b]"
-            : "border-white/[0.08] bg-[#000000] text-white",
+            ? "border-black/[0.06] bg-[#efeee9] text-[#09090b]"
+            : "border-white/[0.06] bg-[#141414] text-white",
         )}
       >
-        <div className="mx-auto max-w-[1140px] px-5 @md:px-14">
-          <div className="flex flex-col justify-between gap-10 @2xl:flex-row @2xl:items-start">
+        <div className="mx-auto max-w-[1140px] px-5 @md:px-10 @5xl:px-14">
+          <div className="flex flex-col justify-between gap-8 @md:flex-row @md:items-start @5xl:gap-10">
             {/* Left: Brand Mark, Tagline, Copyright & Legal */}
             <div className="max-w-[300px]">
-              <div className="flex items-center gap-2.5">
-                {/* Geometric Triple-Chevron Studio Mark */}
-                <svg
-                  viewBox="0 0 28 24"
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -120 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center gap-2.5"
+              >
+                {/* Animated Studio Mark */}
+                <AtomIcon
                   className="size-6 shrink-0"
-                  fill="currentColor"
+                  animateOnMount
                   aria-hidden
-                >
-                  <path d="M2 2H11L15 6H6L2 2Z" />
-                  <path d="M13 2H22L26 6H17L13 2Z" />
-                  <path d="M2 10H11L15 14H6L2 10Z" />
-                  <path d="M13 10H22L26 14H17L13 10Z" />
-                  <path d="M6 18H15L19 22H10L6 18Z" />
-                </svg>
+                />
                 <span className="text-[16px] font-bold tracking-[-0.02em]">
                   Boldora Studio
                 </span>
-              </div>
+              </motion.div>
 
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.75,
+                  delay: prefersReducedMotion ? 0 : 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
                   "mt-4 text-[11.5px] leading-[1.6]",
                   isLight ? "text-black/70" : "text-white/75",
@@ -1869,37 +2378,55 @@ function BoldoraHeroPreview({
               >
                 Insight-driven creative team building digital products that
                 spark momentum.
-              </p>
+              </motion.p>
 
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{
+                  duration: 0.75,
+                  delay: prefersReducedMotion ? 0 : 0.55,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className={cn(
-                  "mt-10 text-[10px]",
+                  "mt-6 text-[10px] @md:mt-10",
                   isLight ? "text-black/45" : "text-white/45",
                 )}
               >
                 © 2026 Boldora Studio. Every right reserved.
-              </p>
+              </motion.p>
 
-              <div className="mt-5 flex items-center gap-5">
-                {["Terms of Service", "Data Privacy"].map((legal) => (
-                  <a
+              <div className="mt-3 flex items-center gap-5 @md:mt-5">
+                {["Terms of Service", "Data Privacy"].map((legal, idx) => (
+                  <motion.a
                     key={legal}
                     href="#footer"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: prefersReducedMotion ? 0 : 0.75 + idx * 0.14,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     className={cn(
-                      "text-[10px] transition-colors",
+                      "inline-block text-[10px] transition-colors",
                       isLight
                         ? "text-black/60 hover:text-black"
                         : "text-white/60 hover:text-white",
                     )}
                   >
                     {legal}
-                  </a>
+                  </motion.a>
                 ))}
               </div>
             </div>
 
             {/* Right: 2-Column Nav Links, Divider & Social Icons */}
-            <div className="w-full max-w-[260px] @2xl:ml-auto">
+            <div className="w-full max-w-[260px] @md:ml-auto">
               <div className="grid grid-cols-2 gap-x-12 gap-y-3 text-[11px]">
                 {[
                   { label: "Studio", href: "#about-us" },
@@ -1908,19 +2435,27 @@ function BoldoraHeroPreview({
                   { label: "Reviews", href: "#awards" },
                   { label: "Portfolio", href: "#case-study" },
                   { label: "Connect", href: "#footer" },
-                ].map((link) => (
-                  <a
+                ].map((link, idx) => (
+                  <motion.a
                     key={link.label}
                     href={link.href}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: prefersReducedMotion ? 0 : idx * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     className={cn(
-                      "transition-colors",
+                      "inline-block transition-colors",
                       isLight
                         ? "text-black/75 hover:text-black"
                         : "text-white/80 hover:text-white",
                     )}
                   >
                     {link.label}
-                  </a>
+                  </motion.a>
                 ))}
               </div>
 
@@ -1931,7 +2466,7 @@ function BoldoraHeroPreview({
                 )}
               />
 
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3.5 overflow-hidden">
                 {[
                   {
                     name: "Dribbble",
@@ -1987,24 +2522,33 @@ function BoldoraHeroPreview({
                       </svg>
                     ),
                   },
-                ].map((social) => (
-                  <a
+                ].map((social, idx) => (
+                  <motion.a
                     key={social.name}
                     href="#footer"
                     aria-label={social.name}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: prefersReducedMotion ? 0 : 1.2 + idx * 0.11,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
                     className={cn(
-                      "transition-colors",
+                      "inline-flex transition-colors",
                       isLight
                         ? "text-black/65 hover:text-black"
                         : "text-white/75 hover:text-white",
                     )}
                   >
                     {social.icon}
-                  </a>
+                  </motion.a>
                 ))}
               </div>
             </div>
           </div>
+
         </div>
 
         {/* Full-Bleed Giant Bottom Wordmark (Infinite Left-to-Right Marquee) */}
@@ -2029,13 +2573,13 @@ function BoldoraHeroPreview({
             {[0, 1].map((copyIdx) => (
               <div
                 key={copyIdx}
-                className="flex shrink-0 items-center gap-8 pr-8 @md:gap-12 @md:pr-12"
+                className="flex shrink-0 items-center gap-6 pr-6 @5xl:gap-12 @5xl:pr-12"
               >
                 {["Boldora Studio", "Boldora Studio"].map((word, idx) => (
                   <span
                     key={`${copyIdx}-${idx}`}
                     className={cn(
-                      "select-none whitespace-nowrap text-[clamp(2.6rem,11cqw,9rem)] font-normal leading-[0.84] tracking-[-0.03em]",
+                      "select-none whitespace-nowrap text-[clamp(1.75rem,9cqw,9rem)] font-normal leading-[0.84] tracking-[-0.03em]",
                       isLight ? "text-[#09090b]" : "text-white",
                     )}
                   >

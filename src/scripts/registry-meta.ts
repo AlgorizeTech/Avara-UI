@@ -110,6 +110,17 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "DesignsToolkitBlock.tsx": "designs-toolkit",
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
+  "MeetTheMakersBlock.tsx": "meet-the-makers",
+  "PrismMetricsBlock.tsx": "prism-metrics",
+  "EditorialReelBlock.tsx": "editorial-reel",
+  "DeckCascadeBlock.tsx": "deck-cascade",
+  "TactileWalletBlock.tsx": "tactile-wallet",
+  "CreatorCardsBlock.tsx": "creator-cards",
+  "ProfileRevealCardBlock.tsx": "profile-reveal-card",
+  "CalorieGoalCardBlock.tsx": "calorie-goal-card",
+  "DailyAgendaCardBlock.tsx": "daily-agenda-card",
+  "MemberAnalyticsCardBlock.tsx": "member-analytics-card",
+  "VerificationStackBlock.tsx": "verification-stack",
   "ProcessTimelineBlock.tsx": "process-timeline",
   "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
@@ -126,6 +137,83 @@ export const NAME_OVERRIDES: Record<string, string> = {
 };
 
 export const META: Record<string, ItemMeta> = {
+  "verification-stack": {
+    title: "Verification Stack",
+    description:
+      "A tactile 3D perspective checklist stack with cylindrical scale and opacity falloff, color-coded icon badges, and smooth spring focus transitions.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types.",
+  },
+  "member-analytics-card": {
+    title: "Member Analytics Card",
+    description:
+      "A tactile team and course-member analytics widget with gliding segmented filter pills, an interactive multi-stop gradient area chart, and a 5-slot bottom dock.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: MemberAnalyticsCard and the MemberAnalyticsCardProps type.",
+  },
+  "daily-agenda-card": {
+    title: "Daily Agenda Card",
+    description:
+      "A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, pill navigation dock, and quick-add event drawer.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types.",
+  },
+  "calorie-goal-card": {
+    title: "Calorie Goal Card",
+    description:
+      "A tactile wellness and calorie-goal widget featuring a greeting header, animated kcal counter, stepped trend-band chart with ruler ticks, and a 5-item bottom action dock.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CalorieGoalCard and the CalorieGoalCardProps type.",
+  },
+  "profile-reveal-card": {
+    title: "Profile Reveal Card",
+    description:
+      "A full-bleed portrait profile card with a frosted bottom mist at rest that smoothly retracts into a framed upper portrait on hover.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: ProfileRevealCard, DEFAULT_PROFILE_REVEAL and the ProfileRevealCardProps type.",
+  },
+  "creator-cards": {
+    title: "Creator Cards",
+    description:
+      "A pair of dark and light creator profile cards with gradient banners, overlapping avatars, tool badges, and 3-column metrics.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CreatorCards, DEFAULT_CREATOR_CARDS and the CreatorCardData, CreatorCardStat, CreatorCardsProps types.",
+  },
+  "tactile-wallet": {
+    title: "Tactile Wallet",
+    description:
+      "A soft tactile balance wallet block with floating contact avatars, recent transaction card, and glossy Receive / Send action dock.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: TactileWallet, DEFAULT_WALLET_CONTACTS, DEFAULT_WALLET_TRANSACTIONS and the WalletContact, WalletTransaction, TactileWalletProps types.",
+  },
+  "deck-cascade": {
+    title: "Deck Cascade",
+    description:
+      "A tilted Swiss-editorial slide deck cascade with S-curve fanning, vertical drag, wheel scroll, and responsive sizing across all screens.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: DeckCascade, DEFAULT_DECK_SLIDES and the DeckSlideData, DeckSlideKind, DeckCascadeProps types. Props: slides, defaultIndex, accentColor, themeColor, className.",
+  },
+  "editorial-reel": {
+    title: "Editorial Reel",
+    description:
+      "A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas with vertical drag, wheel scroll, and live index updates.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: EditorialReel, DEFAULT_EDITORIAL_REEL_ITEMS and the EditorialReelItem, EditorialReelProps types. Props: items, defaultIndex, topLeftLines, topRightLines, rightMiddleLines, bottomRightLines, themeColor, className.",
+  },
+  "prism-metrics": {
+    title: "Prism Metrics",
+    description:
+      "A WebGL lens-wrap metric carousel with six borderless analytics cards, hyperbolic edge flare, 16-tap optical smear, and RGB chromatic aberration.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: PrismMetrics, DEFAULT_PRISM_METRICS and the PrismMetricCardData, PrismMetricCardKind, PrismMetricsProps types. Props: cards, autoPlay, speed, themeColor, className.",
+  },
+  "meet-the-makers": {
+    title: "Meet the Makers",
+    description:
+      "An editorial studio team section with four hanging ID cards suspended from a curved wire, with hover shimmer and 3D click-to-flip profiles.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className.",
+  },
   "hover-peek-newsletter": {
     title: "Hover Peek Newsletter",
     description:

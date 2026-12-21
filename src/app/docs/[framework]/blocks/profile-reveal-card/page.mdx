@@ -1,0 +1,105 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/profile-reveal-card");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Profile Reveal Card
+
+A full-bleed portrait profile card with a frosted bottom mist at rest that smoothly retracts into a framed upper portrait on hover, revealing a crisp surface with verified badge, follower/project counts, and an interactive follow button.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { ProfileRevealCard } from "@/components/custom/blocks/ProfileRevealCardBlock";
+
+export default function ProfileRevealCardExample() {
+  return <ProfileRevealCard />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="profile-reveal-card"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={520}
+  installation={<Installation name="profile-reveal-card" usage="below" />}
+  examples={[
+    {
+      title: "Profile Reveal Card: full-bleed to framed hover transition",
+      description:
+        "Starts with a full-bleed portrait and frosted bottom gradient overlay, then smoothly crops into an upper rounded portrait frame on hover with interactive Follow state.",
+      propNotes: [
+        {
+          prop: "name",
+          effect: "sets the creator's display name.",
+        },
+        {
+          prop: "bio",
+          effect: "sets the two-line designer or creator bio.",
+        },
+        {
+          prop: "themeColor",
+          effect: "tints the verified badge and active Following pill.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/ProfileRevealCardBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Profile Reveal Card
+
+**What it is.** **Shadcn Profile Reveal Card** (`ProfileRevealCard`) is a tactile profile card that opens with a full-bleed portrait and frosted mist overlay, then smoothly transitions on hover into a framed upper portrait above a clean white or dark surface.
+
+**How it is built.** The image container animates its height and fades out the gradient/blur overlay with a cubic-bezier easing curve (`0.22, 1, 0.36, 1`), while the footer keeps follower/project counts and an interactive `Follow` pill button aligned.
+
+**When to use it.** Use it for designer portfolios, talent directories, creator marketplaces, or social profile grids.
+
+## For AI agents
+
+<AgentBrief name="profile-reveal-card">
+
+**When to use**
+
+- Full-bleed portrait profile card that transitions to a clean framed layout on hover
+- Creator or designer card with verified badge, follower/project counts, and Follow toggle
+
+**When not to use**
+
+- Multi-row data tables or dense directory lists
+- Full-screen hero banners
+
+**Agent notes**
+
+- Import `ProfileRevealCard`, `DEFAULT_PROFILE_REVEAL`, and `ProfileRevealCardProps` from `@/components/custom/blocks/ProfileRevealCardBlock`.
+- Works zero-config with `<ProfileRevealCard />` using a verified Cloudinary portrait image.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>name</code></td><td><code>string</code></td><td><code>"Sarah Swift"</code></td><td>Creator display name.</td></tr>
+      <tr><td><code>bio</code></td><td><code>string</code></td><td><code>"Product Designer..."</code></td><td>Short bio text below the name.</td></tr>
+      <tr><td><code>avatar</code></td><td><code>string</code></td><td>Cloudinary URL</td><td>Portrait image URL.</td></tr>
+      <tr><td><code>followers</code></td><td><code>number</code></td><td><code>312</code></td><td>Initial follower count (increments when followed).</td></tr>
+      <tr><td><code>projects</code></td><td><code>number</code></td><td><code>48</code></td><td>Project/post count.</td></tr>
+      <tr><td><code>verified</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Shows the verified check badge next to the name.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional accent color for the verified badge and Following state.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/profile-reveal-card" />
+<FaqJsonLd slug="blocks/profile-reveal-card" />

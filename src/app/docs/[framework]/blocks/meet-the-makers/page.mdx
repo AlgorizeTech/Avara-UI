@@ -1,0 +1,141 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/meet-the-makers");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Meet the Makers
+
+An editorial team showcase with four hanging ID cards suspended from a curved wire. Hover any card to flip it in 3D and reveal a full-card holographic profile with bio, featured projects, email, and QR code.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { MeetTheMakers } from "@/components/custom/blocks/MeetTheMakersBlock";
+
+export default function MeetTheMakersExample() {
+  return <MeetTheMakers />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="meet-the-makers"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={520}
+  installation={<Installation name="meet-the-makers" usage="below" />}
+  examples={[
+    {
+      title: "Meet the Makers: hanging studio cards",
+      description:
+        "Four suspended badge cards on a catenary wire. Cards sway gently in a breeze, react to cursor movement, and flip in 3D on hover or tap.",
+      propNotes: [
+        {
+          prop: "members",
+          effect:
+            "accepts an array of MakerProfile objects with custom names, roles, bio, projects, email, avatarUrl or built-in avatarPreset, and resting tilt/drop offsets.",
+        },
+        {
+          prop: "themeColor",
+          effect:
+            "tints the eyebrow dot, second headline line, team badge dot, action badge, and back-face location indicator.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/MeetTheMakersBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Meet the Makers
+
+**What it is.** **Shadcn Meet the Makers** (`MeetTheMakers`) is a responsive team section designed like physical studio badges hanging from a clothesline wire. Each card displays a portrait, name, and role on the front, and flips smoothly in 3D on hover or tap to reveal a holographic profile card on the back.
+
+**How it is built.** Each card and its vertical string form a single pendulum assembly pivoting from the wire dot (`transform-origin: top center`), combining a staggered CSS breeze animation (`maker-breeze`) with cursor-reactive wind sway and 3D perspective tilt. The back face renders a cursor-tracking iridescent holographic mesh tuned separately for light and dark themes, paired with an inline SVG QR code and featured project list. Respects `prefers-reduced-motion`.
+
+**When to use it.** Use it for studio About pages, creative agency team sections, product maker credits, or small-team showcases of 2 to 6 people.
+
+## For AI agents
+
+<AgentBrief name="meet-the-makers">
+
+**When to use**
+
+- A small-team or studio "Meet the team" section with interactive hanging badge cards
+- A playful, tactile showcase where hovering or tapping reveals each maker's bio, projects, and contact info
+
+**When not to use**
+
+- Large organization directories with dozens of members
+- Multi-column filterable tables or searchable staff rosters
+
+**Agent notes**
+
+- Import `MeetTheMakers`, `DEFAULT_MAKERS`, and types (`MakerProfile`, `MeetTheMakersProps`) from `@/components/custom/blocks/MeetTheMakersBlock`.
+- Works zero-config with `<MeetTheMakers />` using the built-in 4 illustrated presets (`"maya" | "leo" | "noah" | "amina"`), or pass custom `members` with `avatarUrl` for real photos.
+- `themeColor` defaults to `var(--primary)` so it adapts automatically to the site's theme palette.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>eyebrow</code></td><td><code>string</code></td><td><code>"OUR CREW · THE BUILDERS"</code></td><td>Small uppercase label above the main heading.</td></tr>
+      <tr><td><code>title</code></td><td><code>string</code></td><td><code>"Know the makers"</code></td><td>First line of the main section heading.</td></tr>
+      <tr><td><code>titleAccent</code></td><td><code>string</code></td><td><code>"shaping the art."</code></td><td>Second line of the heading, tinted with <code>themeColor</code>.</td></tr>
+      <tr><td><code>description</code></td><td><code>string</code></td><td><code>"Distinct minds, shared curiosity..."</code></td><td>Short editorial summary aligned to the right.</td></tr>
+      <tr><td><code>teamBadge</code></td><td><code>string</code></td><td><code>"04 MAKERS, ONE CREW"</code></td><td>Status label under the description.</td></tr>
+      <tr><td><code>footerLeft</code></td><td><code>string</code></td><td><code>"THE MAKERS SHAPE THE ART."</code></td><td>Left caption at the bottom of the section.</td></tr>
+      <tr><td><code>footerRight</code></td><td><code>string</code></td><td><code>"MOVE TO SHIMMER · TAP OR HOVER TO FLIP"</code></td><td>Right interaction hint at the bottom.</td></tr>
+      <tr><td><code>members</code></td><td><code>MakerProfile[]</code></td><td><code>DEFAULT_MAKERS</code></td><td>Team members rendered as hanging cards.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>"var(--primary)"</code></td><td>Accent colour for the headline, dots, and action badges.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### MakerProfile
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>number</code></td><td><code>string</code></td><td>Required. Unique key and badge index (e.g. <code>"#01"</code>).</td></tr>
+      <tr><td><code>name</code>, <code>role</code></td><td><code>string</code></td><td>Required. Displayed on both front and back faces.</td></tr>
+      <tr><td><code>bio</code>, <code>specialties</code></td><td><code>string</code>, <code>string[]</code></td><td>Required. Short summary and fallback list for projects.</td></tr>
+      <tr><td><code>avatarUrl</code>, <code>avatarPreset</code></td><td><code>string</code>, <code>"maya" | "leo" | "noah" | "amina"</code></td><td>Photo URL or one of the four built-in SVG 3D-style illustrations.</td></tr>
+      <tr><td><code>backdropGradient</code></td><td><code>string</code></td><td>CSS gradient string behind the portrait.</td></tr>
+      <tr><td><code>projects</code>, <code>email</code>, <code>location</code></td><td><code>string[]</code>, <code>string</code>, <code>string</code></td><td>Shown on the flipped holographic back face.</td></tr>
+      <tr><td><code>tiltDeg</code>, <code>dropOffsetPx</code></td><td><code>number</code></td><td>Resting pendulum angle in degrees and string drop offset in pixels.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## How do I use custom photos instead of the built-in illustrations?
+
+Pass `avatarUrl` on each `MakerProfile` object in `members`. When `avatarUrl` is provided, the portrait frame and back-face mini avatar render your image with `object-cover` instead of the built-in SVG preset.
+
+## Is it accessible on touch devices and keyboards?
+
+Yes. On desktop, hovering flips the card and moves the holographic foil; on touch devices, tapping toggles the flip state. Every card is also a focusable `role="button"` element that flips with `Enter` or `Space`.
+
+## How does the theme colour work?
+
+By default `themeColor` reads `var(--primary)`, so the block follows your Tailwind / shadcn theme automatically in both light and dark modes. Passing a custom hex or CSS colour to `themeColor` overrides the accent across the headline, dots, and badge buttons.
+
+## How do the hanging wires adapt on smaller screens?
+
+On `lg+` screens, all four cards hang from one wide catenary wire. On `sm` and `md` (2-column layout), each pair of cards gets its own curved wire, and on mobile (`<sm`) each individual card hangs from its own mini wire.
+
+<DocsJsonLd slug="blocks/meet-the-makers" />
+<FaqJsonLd slug="blocks/meet-the-makers" />
