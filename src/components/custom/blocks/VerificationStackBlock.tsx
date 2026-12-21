@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import {
   HandCoins,
   Home,
@@ -100,6 +100,48 @@ export function VerificationStack({
   );
 
   const stepSlotHeight = 52;
+  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mountedRef = useRef(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    steps.forEach((_, idx) => {
+      const el = cardRefs.current[idx];
+      if (!el) return;
+      const offset = idx - activeIndex;
+      const dist = Math.abs(offset);
+      const scale = Math.max(0.7, 1 - dist * 0.08);
+      const opacity =
+        dist === 0
+          ? 1
+          : dist === 1
+            ? 0.94
+            : dist === 2
+              ? 0.82
+              : dist === 3
+                ? 0.56
+                : 0.3;
+      const y = offset * stepSlotHeight;
+
+      if (!mountedRef.current || prefersReduced) {
+        gsap.set(el, { y, scale, opacity });
+      } else {
+        gsap.to(el, {
+          y,
+          scale,
+          opacity,
+          duration: 0.42,
+          ease: "back.out(1.2)",
+          overwrite: "auto",
+        });
+      }
+    });
+
+    mountedRef.current = true;
+  }, [activeIndex, steps]);
 
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     if (Math.abs(e.deltaY) < 8) return;
@@ -138,30 +180,17 @@ export function VerificationStack({
           const offset = idx - activeIndex;
           const dist = Math.abs(offset);
           const isCenter = dist === 0;
-          const scale = Math.max(0.7, 1 - dist * 0.08);
-          const opacity =
-            dist === 0 ? 1 : dist === 1 ? 0.94 : dist === 2 ? 0.82 : dist === 3 ? 0.56 : 0.3;
-          const y = offset * stepSlotHeight;
           const zIndex = 30 - dist;
 
           return (
-            <motion.button
+            <button
               key={step.id}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-pressed={isCenter}
-              animate={{
-                y,
-                scale,
-                opacity,
-                zIndex,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 26,
-                mass: 0.9,
-              }}
               style={{ zIndex }}
               className={cn(
                 "absolute flex h-[64px] w-full max-w-[348px] cursor-pointer items-center gap-3.5 rounded-[18px] px-4 text-left transition-shadow duration-300",
@@ -195,7 +224,7 @@ export function VerificationStack({
               >
                 {step.label}
               </span>
-            </motion.button>
+            </button>
           );
         })}
       </div>

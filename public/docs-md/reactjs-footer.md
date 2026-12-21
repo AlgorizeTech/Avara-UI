@@ -39,6 +39,36 @@ code: extractCode("src/components/custom/blocks/FooterSnapshotBlock.tsx"),
 />
 
 <ExampleShowcase headingLevel={2}
+name="footer-wordmark-glow"
+columns={1}
+installation={Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/footer-wordmark-glow.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/footer-wordmark-glow
+```}
+examples={[
+{
+title: "Wordmark Glow Footer",
+subheading: "Solution columns, contact info and a legal row under a giant particle-glow wordmark.",
+propNotes: [
+{ lead: "Pass", prop: "wordmarkFooter", value: "WordmarkFooterProps", effect: "to set the columns, contact, social and legal rows." },
+{ lead: "Logo", prop: "logo", value: '', effect: "replaces the default brand mark with your own logo (image string or JSX element)." },
+],
+props: {},
+usage: usageWordmark,
+code: extractCode("src/components/custom/blocks/FooterWordmarkGlowBlock.tsx"),
+},
+]}
+/>
+
+<ExampleShowcase headingLevel={2}
 name="footer-modern-stack"
 columns={1}
 installation={Add the component by URL — no setup needed:
@@ -64,36 +94,6 @@ propNotes: [
 props: {},
 usage: usageModernStack,
 code: extractCode("src/components/custom/blocks/FooterModernStackBlock.tsx"),
-},
-]}
-/>
-
-<ExampleShowcase headingLevel={2}
-name="footer-wordmark-glow"
-columns={1}
-installation={Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/footer-wordmark-glow.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/footer-wordmark-glow
-```}
-examples={[
-{
-title: "Wordmark Glow Footer",
-subheading: "Solution columns, contact info and a legal row under a giant wordmark that bounces in on scroll.",
-propNotes: [
-{ lead: "Pass", prop: "wordmarkFooter", value: "WordmarkFooterProps", effect: "to set the columns, contact, social and legal rows." },
-{ lead: "Logo", prop: "logo", value: '', effect: "replaces the default brand mark with your own logo (image string or JSX element)." },
-],
-props: {},
-usage: usageWordmark,
-code: extractCode("src/components/custom/blocks/FooterWordmarkGlowBlock.tsx"),
 },
 ]}
 />

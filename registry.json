@@ -3146,8 +3146,8 @@
         "layout"
       ],
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "gsap",
+        "lucide-react"
       ],
       "registryDependencies": [
         "utils"
@@ -3160,6 +3160,32 @@
         }
       ],
       "docs": "Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types."
+    },
+    {
+      "name": "daily-agenda-card-motion",
+      "type": "registry:component",
+      "title": "Daily Agenda Card (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, pill navigation dock, and quick-add event drawer.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/DailyAgendaCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DailyAgendaCardBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `daily-agenda-card` — same props, markup and install path; install one or the other. Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types."
     },
     {
       "name": "dashboard",
@@ -6994,8 +7020,8 @@
         "layout"
       ],
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "gsap",
+        "lucide-react"
       ],
       "registryDependencies": [
         "utils"
@@ -7008,6 +7034,32 @@
         }
       ],
       "docs": "Named exports: MemberAnalyticsCard and the MemberAnalyticsCardProps type."
+    },
+    {
+      "name": "member-analytics-card-motion",
+      "type": "registry:component",
+      "title": "Member Analytics Card (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A tactile team and course-member analytics widget with gliding segmented filter pills, an interactive multi-stop gradient area chart, and a 5-slot bottom dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/MemberAnalyticsCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MemberAnalyticsCardBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `member-analytics-card` — same props, markup and install path; install one or the other. Named exports: MemberAnalyticsCard and the MemberAnalyticsCardProps type."
     },
     {
       "name": "memories-card",
@@ -14754,8 +14806,8 @@
         "layout"
       ],
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "gsap",
+        "lucide-react"
       ],
       "registryDependencies": [
         "utils"
@@ -14768,6 +14820,32 @@
         }
       ],
       "docs": "Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types."
+    },
+    {
+      "name": "verification-stack-motion",
+      "type": "registry:component",
+      "title": "Verification Stack (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A tactile 3D perspective checklist stack with cylindrical scale and opacity falloff, color-coded icon badges, and smooth spring focus transitions.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/VerificationStackBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VerificationStackBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `verification-stack` — same props, markup and install path; install one or the other. Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types."
     },
     {
       "name": "verify-badge",

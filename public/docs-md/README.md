@@ -2,7 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Total files:** 383
+**Total files:** 389
 
 ## Available Files
 
@@ -27,12 +27,15 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/blocks](/docs-md/nextjs-blocks.md) - Source: `[framework]\blocks\page.mdx`
 - [nextjs/blocks/calorie-goal-card](/docs-md/nextjs-blocks-calorie-goal-card.md) - Source: `[framework]\blocks\calorie-goal-card\page.mdx`
 - [nextjs/blocks/creator-cards](/docs-md/nextjs-blocks-creator-cards.md) - Source: `[framework]\blocks\creator-cards\page.mdx`
+- [nextjs/blocks/daily-agenda-card](/docs-md/nextjs-blocks-daily-agenda-card.md) - Source: `[framework]\blocks\daily-agenda-card\page.mdx`
 - [nextjs/blocks/deck-cascade](/docs-md/nextjs-blocks-deck-cascade.md) - Source: `[framework]\blocks\deck-cascade\page.mdx`
 - [nextjs/blocks/editorial-reel](/docs-md/nextjs-blocks-editorial-reel.md) - Source: `[framework]\blocks\editorial-reel\page.mdx`
 - [nextjs/blocks/meet-the-makers](/docs-md/nextjs-blocks-meet-the-makers.md) - Source: `[framework]\blocks\meet-the-makers\page.mdx`
+- [nextjs/blocks/member-analytics-card](/docs-md/nextjs-blocks-member-analytics-card.md) - Source: `[framework]\blocks\member-analytics-card\page.mdx`
 - [nextjs/blocks/prism-metrics](/docs-md/nextjs-blocks-prism-metrics.md) - Source: `[framework]\blocks\prism-metrics\page.mdx`
 - [nextjs/blocks/profile-reveal-card](/docs-md/nextjs-blocks-profile-reveal-card.md) - Source: `[framework]\blocks\profile-reveal-card\page.mdx`
 - [nextjs/blocks/tactile-wallet](/docs-md/nextjs-blocks-tactile-wallet.md) - Source: `[framework]\blocks\tactile-wallet\page.mdx`
+- [nextjs/blocks/verification-stack](/docs-md/nextjs-blocks-verification-stack.md) - Source: `[framework]\blocks\verification-stack\page.mdx`
 - [nextjs/book-appointment](/docs-md/nextjs-book-appointment.md) - Source: `[framework]\book-appointment\page.mdx`
 - [nextjs/book-flip](/docs-md/nextjs-book-flip.md) - Source: `[framework]\book-flip\page.mdx`
 - [nextjs/booking-card](/docs-md/nextjs-booking-card.md) - Source: `[framework]\booking-card\page.mdx`
@@ -218,12 +221,15 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/blocks](/docs-md/reactjs-blocks.md) - Source: `[framework]\blocks\page.mdx`
 - [reactjs/blocks/calorie-goal-card](/docs-md/reactjs-blocks-calorie-goal-card.md) - Source: `[framework]\blocks\calorie-goal-card\page.mdx`
 - [reactjs/blocks/creator-cards](/docs-md/reactjs-blocks-creator-cards.md) - Source: `[framework]\blocks\creator-cards\page.mdx`
+- [reactjs/blocks/daily-agenda-card](/docs-md/reactjs-blocks-daily-agenda-card.md) - Source: `[framework]\blocks\daily-agenda-card\page.mdx`
 - [reactjs/blocks/deck-cascade](/docs-md/reactjs-blocks-deck-cascade.md) - Source: `[framework]\blocks\deck-cascade\page.mdx`
 - [reactjs/blocks/editorial-reel](/docs-md/reactjs-blocks-editorial-reel.md) - Source: `[framework]\blocks\editorial-reel\page.mdx`
 - [reactjs/blocks/meet-the-makers](/docs-md/reactjs-blocks-meet-the-makers.md) - Source: `[framework]\blocks\meet-the-makers\page.mdx`
+- [reactjs/blocks/member-analytics-card](/docs-md/reactjs-blocks-member-analytics-card.md) - Source: `[framework]\blocks\member-analytics-card\page.mdx`
 - [reactjs/blocks/prism-metrics](/docs-md/reactjs-blocks-prism-metrics.md) - Source: `[framework]\blocks\prism-metrics\page.mdx`
 - [reactjs/blocks/profile-reveal-card](/docs-md/reactjs-blocks-profile-reveal-card.md) - Source: `[framework]\blocks\profile-reveal-card\page.mdx`
 - [reactjs/blocks/tactile-wallet](/docs-md/reactjs-blocks-tactile-wallet.md) - Source: `[framework]\blocks\tactile-wallet\page.mdx`
+- [reactjs/blocks/verification-stack](/docs-md/reactjs-blocks-verification-stack.md) - Source: `[framework]\blocks\verification-stack\page.mdx`
 - [reactjs/book-appointment](/docs-md/reactjs-book-appointment.md) - Source: `[framework]\book-appointment\page.mdx`
 - [reactjs/book-flip](/docs-md/reactjs-book-flip.md) - Source: `[framework]\book-flip\page.mdx`
 - [reactjs/booking-card](/docs-md/reactjs-booking-card.md) - Source: `[framework]\booking-card\page.mdx`
