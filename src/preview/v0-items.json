@@ -198,16 +198,22 @@
   "daily-agenda-card": {
     "daily-agenda-card-weekly-strip-interactive-schedule": "Daily Agenda Card — Daily Agenda Card: weekly strip & interactive schedule"
   },
+  "daily-agenda-card-motion": {
+    "daily-agenda-card-weekly-strip-interactive-schedule": "Daily Agenda Card — Daily Agenda Card: weekly strip & interactive schedule"
+  },
   "deck-cascade": {
     "deck-cascade-tilted-editorial-slide-stack": "Deck Cascade — Deck Cascade: tilted editorial slide stack"
   },
   "editorial-reel": {
-    "editorial-reel-3d-vertical-photo-drum": "Editorial Reel — Editorial Reel: 3D vertical photo drum"
+    "editorial-reel-3d-horizontal-photo-drum": "Editorial Reel — Editorial Reel: 3D horizontal photo drum"
   },
   "meet-the-makers": {
     "meet-the-makers-hanging-studio-cards": "Meet the Makers — Meet the Makers: hanging studio cards"
   },
   "member-analytics-card": {
+    "member-analytics-card-segmented-growth-team-dock": "Member Analytics Card — Member Analytics Card: segmented growth & team dock"
+  },
+  "member-analytics-card-motion": {
     "member-analytics-card-segmented-growth-team-dock": "Member Analytics Card — Member Analytics Card: segmented growth & team dock"
   },
   "prism-metrics": {
@@ -220,6 +226,9 @@
     "tactile-wallet-soft-balance-card": "Tactile Wallet — Tactile Wallet: soft balance card"
   },
   "verification-stack": {
+    "verification-stack-perspective-kyc-onboarding-steps": "Verification Stack — Verification Stack: perspective KYC & onboarding steps"
+  },
+  "verification-stack-motion": {
     "verification-stack-perspective-kyc-onboarding-steps": "Verification Stack — Verification Stack: perspective KYC & onboarding steps"
   },
   "book-appointment": {

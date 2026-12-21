@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import {
   Check,
   FileText,
@@ -177,7 +177,107 @@ export function MemberAnalyticsCard({
 
   const instanceId = useId();
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const tabPanelRef = useRef<HTMLDivElement | null>(null);
+  const segmentPillRef = useRef<HTMLSpanElement | null>(null);
+  const prevSegmentRectRef = useRef<DOMRect | null>(null);
+  const monthPillRef = useRef<HTMLSpanElement | null>(null);
+  const prevMonthRectRef = useRef<DOMRect | null>(null);
+  const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const mountedTabRef = useRef(false);
+  const mountedTooltipRef = useRef(false);
   const [bodyHeight, setBodyHeight] = useState<number | undefined>(undefined);
+
+  useLayoutEffect(() => {
+    if (activeTab !== "team") {
+      prevSegmentRectRef.current = null;
+      return;
+    }
+    const el = segmentPillRef.current;
+    if (!el) return;
+    const curr = el.getBoundingClientRect();
+    const prev = prevSegmentRectRef.current;
+    prevSegmentRectRef.current = curr;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prev || prefersReduced) return;
+
+    const dx = prev.left - curr.left;
+    const sx = curr.width > 0 ? prev.width / curr.width : 1;
+    if (Math.abs(dx) < 0.5 && Math.abs(sx - 1) < 0.01) return;
+
+    gsap.fromTo(
+      el,
+      { x: dx, scaleX: sx, transformOrigin: "left center" },
+      {
+        x: 0,
+        scaleX: 1,
+        duration: 0.35,
+        ease: "back.out(1.4)",
+        clearProps: "transform",
+      },
+    );
+  }, [segment, activeTab]);
+
+  useLayoutEffect(() => {
+    if (activeTab !== "team") {
+      prevMonthRectRef.current = null;
+      return;
+    }
+    const el = monthPillRef.current;
+    if (!el) return;
+    const curr = el.getBoundingClientRect();
+    const prev = prevMonthRectRef.current;
+    prevMonthRectRef.current = curr;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prev || prefersReduced) return;
+
+    const dx = prev.left - curr.left;
+    const sx = curr.width > 0 ? prev.width / curr.width : 1;
+    if (Math.abs(dx) < 0.5 && Math.abs(sx - 1) < 0.01) return;
+
+    gsap.fromTo(
+      el,
+      { x: dx, scaleX: sx, transformOrigin: "left center" },
+      {
+        x: 0,
+        scaleX: 1,
+        duration: 0.35,
+        ease: "back.out(1.4)",
+        clearProps: "transform",
+      },
+    );
+  }, [selectedMonth, activeTab]);
+
+  useEffect(() => {
+    if (!mountedTabRef.current) {
+      mountedTabRef.current = true;
+      return;
+    }
+    const el = tabPanelRef.current;
+    if (!el) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: 12 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.35,
+        ease: "power3.out",
+        overwrite: "auto",
+        clearProps: "transform,opacity",
+      },
+    );
+  }, [activeTab]);
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -208,6 +308,30 @@ export function MemberAnalyticsCard({
     .map(([x, y], i) => `${i === 0 ? "M" : "L"} ${x} ${y}`)
     .join(" ");
   const areaPath = `${linePath} L 318 86 L 0 86 Z`;
+
+  useEffect(() => {
+    const el = tooltipRef.current;
+    if (!el || activeTab !== "team") return;
+    const left = `${(activeX / 318) * 100}%`;
+    const top = `${Math.max(4, activeY - 22)}px`;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!mountedTooltipRef.current || prefersReduced) {
+      mountedTooltipRef.current = true;
+      gsap.set(el, { left, top });
+      return;
+    }
+
+    gsap.to(el, {
+      left,
+      top,
+      duration: 0.35,
+      ease: "back.out(1.4)",
+      overwrite: "auto",
+    });
+  }, [activeX, activeY, activeTab]);
 
   const handleInviteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -262,15 +386,8 @@ export function MemberAnalyticsCard({
             style={bodyHeight !== undefined ? { height: bodyHeight } : undefined}
           >
             <div ref={bodyRef}>
-              <AnimatePresence mode="wait" initial={false}>
-                {activeTab === "team" && (
-                  <motion.div
-                    key="tab-team"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  >
+              {activeTab === "team" && (
+                <div ref={tabPanelRef}>
                     {/* Top Row: Segmented Pills + Total Members */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="inline-flex items-center rounded-full bg-[#f3f3f5] p-1 dark:bg-white/[0.06]">
@@ -295,13 +412,8 @@ export function MemberAnalyticsCard({
                               )}
                             >
                               {active && (
-                                <motion.span
-                                  layoutId={`${instanceId}-segment-pill`}
-                                  transition={{
-                                    type: "spring",
-                                    stiffness: 340,
-                                    damping: 28,
-                                  }}
+                                <span
+                                  ref={segmentPillRef}
                                   className="absolute inset-0 rounded-full bg-white shadow-xs dark:bg-[#323238]"
                                 />
                               )}
@@ -418,20 +530,12 @@ export function MemberAnalyticsCard({
                       </svg>
 
                       {/* Floating Black Tooltip Badge */}
-                      <motion.div
-                        animate={{
-                          left: `${(activeX / 318) * 100}%`,
-                          top: `${Math.max(4, activeY - 22)}px`,
-                        }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 300,
-                          damping: 26,
-                        }}
+                      <div
+                        ref={tooltipRef}
                         className="pointer-events-none absolute -translate-x-1/2 rounded-full bg-neutral-950 px-2.5 py-1 text-[11.5px] font-semibold text-white tabular-nums shadow-md dark:bg-white dark:text-neutral-950"
                       >
                         {activeMonthValue}
-                      </motion.div>
+                      </div>
                     </div>
 
                     {/* Month Selector Row */}
@@ -451,13 +555,8 @@ export function MemberAnalyticsCard({
                             )}
                           >
                             {active && (
-                              <motion.span
-                                layoutId={`${instanceId}-month-pill`}
-                                transition={{
-                                  type: "spring",
-                                  stiffness: 320,
-                                  damping: 28,
-                                }}
+                              <span
+                                ref={monthPillRef}
                                 className="absolute inset-0 rounded-lg bg-neutral-100 shadow-2xs dark:bg-white/[0.1]"
                               />
                             )}
@@ -466,18 +565,11 @@ export function MemberAnalyticsCard({
                         );
                       })}
                     </div>
-                  </motion.div>
-                )}
+                </div>
+              )}
 
-                {activeTab === "home" && (
-                  <motion.div
-                    key="tab-home"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-2.5 py-1"
-                  >
+              {activeTab === "home" && (
+                <div ref={tabPanelRef} className="space-y-2.5 py-1">
                     <p className="text-[12.5px] font-semibold text-neutral-900 dark:text-white">
                       Cohort Overview
                     </p>
@@ -499,18 +591,11 @@ export function MemberAnalyticsCard({
                         </p>
                       </div>
                     </div>
-                  </motion.div>
-                )}
+                </div>
+              )}
 
-                {activeTab === "chat" && (
-                  <motion.div
-                    key="tab-chat"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-2 py-1"
-                  >
+              {activeTab === "chat" && (
+                <div ref={tabPanelRef} className="space-y-2 py-1">
                     <p className="text-[12.5px] font-semibold text-neutral-900 dark:text-white">
                       Member Messages
                     </p>
@@ -552,18 +637,11 @@ export function MemberAnalyticsCard({
                         </div>
                       </button>
                     ))}
-                  </motion.div>
-                )}
+                </div>
+              )}
 
-                {activeTab === "tasks" && (
-                  <motion.div
-                    key="tab-tasks"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-2 py-1"
-                  >
+              {activeTab === "tasks" && (
+                <div ref={tabPanelRef} className="space-y-2 py-1">
                     <p className="text-[12.5px] font-semibold text-neutral-900 dark:text-white">
                       Team Tasks
                     </p>
@@ -602,9 +680,8 @@ export function MemberAnalyticsCard({
                         </span>
                       </button>
                     ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                </div>
+              )}
 
               {inviteOpen && (
                 <form

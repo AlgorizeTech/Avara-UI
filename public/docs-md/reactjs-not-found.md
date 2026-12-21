@@ -84,7 +84,7 @@ All 4 options as live previews: https://avaraui.com/view/not-found
    - Live: https://avaraui.com/view/not-found/broken-link
    - Best for: developer tools, APIs and connected products
    - Avoid if: you want a calm, text-led page
-   - Traits: plug and socket, spark in the gap, address chip, shortcuts
+   - Traits: plug and socket, address chip, shortcuts
    - Install: `npx shadcn@latest add @avara-ui/not-found-broken-link`
    - Docs: https://avaraui.com/docs/nextjs/not-found#broken-link-a-plug-that-never-quite-connects
 2. **Search** (`search`): A search field and a suggestions card with category tabs, so visitors find the page they meant.

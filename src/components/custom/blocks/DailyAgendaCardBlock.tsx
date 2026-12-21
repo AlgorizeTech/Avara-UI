@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import {
   Bone,
   BookOpen,
@@ -105,11 +105,125 @@ export function DailyAgendaCard({
   const [newPerson, setNewPerson] = useState("Alex Morgan");
   const [notes, setNotes] = useState(INITIAL_NOTES);
   const [avatarColor, setAvatarColor] = useState(false);
-  const instanceId = useId();
 
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const dayPillRef = useRef<HTMLSpanElement | null>(null);
+  const prevDayRectRef = useRef<DOMRect | null>(null);
+  const navPillRef = useRef<HTMLSpanElement | null>(null);
+  const prevNavRectRef = useRef<DOMRect | null>(null);
+  const dayEventsRef = useRef<HTMLDivElement | null>(null);
+  const tabPanelRef = useRef<HTMLDivElement | null>(null);
+  const mountedAnimRef = useRef(false);
   const [bodyHeight, setBodyHeight] = useState<number | undefined>(undefined);
   const accent = themeColor ?? "#ff7448";
+
+  useLayoutEffect(() => {
+    const el = dayPillRef.current;
+    if (!el) return;
+    const curr = el.getBoundingClientRect();
+    const prev = prevDayRectRef.current;
+    prevDayRectRef.current = curr;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prev || prefersReduced) return;
+
+    const dx = prev.left - curr.left;
+    const dy = prev.top - curr.top;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+
+    gsap.fromTo(
+      el,
+      { x: dx, y: dy },
+      { x: 0, y: 0, duration: 0.38, ease: "back.out(1.4)", clearProps: "transform" },
+    );
+  }, [selectedDay]);
+
+  useLayoutEffect(() => {
+    const el = navPillRef.current;
+    if (!el) return;
+    const curr = el.getBoundingClientRect();
+    const prev = prevNavRectRef.current;
+    prevNavRectRef.current = curr;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prev || prefersReduced) return;
+
+    const dx = prev.left - curr.left;
+    const sx = curr.width > 0 ? prev.width / curr.width : 1;
+    if (Math.abs(dx) < 0.5 && Math.abs(sx - 1) < 0.01) return;
+
+    gsap.fromTo(
+      el,
+      { x: dx, scaleX: sx, transformOrigin: "left center" },
+      {
+        x: 0,
+        scaleX: 1,
+        duration: 0.38,
+        ease: "back.out(1.4)",
+        clearProps: "transform",
+      },
+    );
+  }, [activeTab]);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!mountedAnimRef.current) {
+      mountedAnimRef.current = true;
+      return;
+    }
+    if (prefersReduced) return;
+
+    if (activeTab === "home" && dayEventsRef.current) {
+      const cards = dayEventsRef.current.querySelectorAll("[data-agenda-card]");
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.4,
+            stagger: 0.06,
+            ease: "power3.out",
+            overwrite: "auto",
+            clearProps: "transform,opacity",
+          },
+        );
+      } else {
+        gsap.fromTo(
+          dayEventsRef.current,
+          { opacity: 0, y: 12 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.35,
+            ease: "power3.out",
+            overwrite: "auto",
+            clearProps: "transform,opacity",
+          },
+        );
+      }
+    } else if (activeTab !== "home" && tabPanelRef.current) {
+      gsap.fromTo(
+        tabPanelRef.current,
+        { opacity: 0, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.38,
+          ease: "power3.out",
+          overwrite: "auto",
+          clearProps: "transform,opacity",
+        },
+      );
+    }
+  }, [activeTab, selectedDay]);
 
   useEffect(() => {
     const el = bodyRef.current;
@@ -233,13 +347,8 @@ export function DailyAgendaCard({
                           </span>
                           <span className="relative flex size-8 items-center justify-center text-[13px] font-medium tabular-nums">
                             {isSelected && (
-                              <motion.span
-                                layoutId={`${instanceId}-day-pill`}
-                                transition={{
-                                  type: "spring",
-                                  stiffness: 320,
-                                  damping: 28,
-                                }}
+                              <span
+                                ref={dayPillRef}
                                 className="absolute inset-0 rounded-full shadow-sm"
                                 style={{ backgroundColor: accent }}
                               />
@@ -269,18 +378,7 @@ export function DailyAgendaCard({
                 </div>
 
                 {/* Day Events */}
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={selectedDay}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{
-                      duration: 0.35,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="space-y-3"
-                  >
+                <div ref={dayEventsRef} className="space-y-3">
                 {dayEvents.length === 0 ? (
                   <div className="rounded-[24px] bg-[#f7f7f8] px-4 py-6 text-center dark:bg-[#222226]">
                     <p className="text-[13px] font-medium text-neutral-600 dark:text-neutral-300">
@@ -291,18 +389,12 @@ export function DailyAgendaCard({
                     </p>
                   </div>
                 ) : (
-                  dayEvents.map((event, idx) => {
+                  dayEvents.map((event) => {
                     const menuOpen = openMenuId === event.id;
                     return (
-                      <motion.div
+                      <div
                         key={event.id}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: 0.4,
-                          delay: idx * 0.06,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
+                        data-agenda-card
                         className="rounded-[24px] bg-[#f7f7f8] px-4 py-3.5 transition-colors duration-300 dark:bg-[#222226]"
                       >
                         <div className="flex items-center justify-between gap-3">
@@ -374,21 +466,17 @@ export function DailyAgendaCard({
                             </button>
                           </div>
                         )}
-                      </motion.div>
+                      </div>
                     );
                   })
                 )}
-                  </motion.div>
-                </AnimatePresence>
+                </div>
               </>
             )}
 
             {activeTab === "categories" && (
-              <motion.div
-                key="tab-categories"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              <div
+                ref={tabPanelRef}
                 className="rounded-[24px] bg-[#f7f7f8] p-4 dark:bg-[#222226]"
               >
                 <p className="text-[12.5px] font-semibold text-neutral-900 dark:text-white">
@@ -417,15 +505,12 @@ export function DailyAgendaCard({
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
 
             {activeTab === "notes" && (
-              <motion.div
-                key="tab-notes"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              <div
+                ref={tabPanelRef}
                 className="rounded-[24px] bg-[#f7f7f8] p-4 dark:bg-[#222226]"
               >
                 <p className="text-[12.5px] font-semibold text-neutral-900 dark:text-white">
@@ -459,15 +544,12 @@ export function DailyAgendaCard({
                     </button>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             )}
 
             {activeTab === "calendar" && (
-              <motion.div
-                key="tab-calendar"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              <div
+                ref={tabPanelRef}
                 className="rounded-[24px] bg-[#f7f7f8] p-4 dark:bg-[#222226]"
               >
                 <div className="flex items-center justify-between">
@@ -499,7 +581,7 @@ export function DailyAgendaCard({
                     </button>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             )}
 
             {/* Inline Quick-Add Form */}
@@ -572,9 +654,8 @@ export function DailyAgendaCard({
               )}
             >
               {activeTab === "home" && (
-                <motion.span
-                  layoutId={`${instanceId}-nav-pill`}
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                <span
+                  ref={navPillRef}
                   className="absolute inset-0 rounded-full bg-white shadow-xs dark:bg-[#2e2e34]"
                 />
               )}
@@ -605,9 +686,8 @@ export function DailyAgendaCard({
               )}
             >
               {activeTab === "categories" && (
-                <motion.span
-                  layoutId={`${instanceId}-nav-pill`}
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                <span
+                  ref={navPillRef}
                   className="absolute inset-0 rounded-full bg-white shadow-xs dark:bg-[#2e2e34]"
                 />
               )}
@@ -629,9 +709,8 @@ export function DailyAgendaCard({
               )}
             >
               {activeTab === "notes" && (
-                <motion.span
-                  layoutId={`${instanceId}-nav-pill`}
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                <span
+                  ref={navPillRef}
                   className="absolute inset-0 rounded-full bg-white shadow-xs dark:bg-[#2e2e34]"
                 />
               )}
@@ -653,9 +732,8 @@ export function DailyAgendaCard({
               )}
             >
               {activeTab === "calendar" && (
-                <motion.span
-                  layoutId={`${instanceId}-nav-pill`}
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                <span
+                  ref={navPillRef}
                   className="absolute inset-0 rounded-full bg-white shadow-xs dark:bg-[#2e2e34]"
                 />
               )}
