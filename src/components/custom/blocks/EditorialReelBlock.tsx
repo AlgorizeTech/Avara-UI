@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Aperture, Compass, Film, Layers, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface EditorialReelItem {
@@ -85,23 +86,23 @@ export function EditorialReel({
   const safeDefault = Math.max(0, Math.min(total - 1, defaultIndex));
   const [scrollPos, setScrollPos] = useState(safeDefault);
   const scrollPosRef = useRef(safeDefault);
-  const [cardWidth, setCardWidth] = useState(380);
+  const [stageWidth, setStageWidth] = useState(760);
   const reelRef = useRef<HTMLDivElement | null>(null);
   const targetRef = useRef<number | null>(null);
   const velocityRef = useRef(0);
   const wheelTimerRef = useRef<number | null>(null);
   const dragRef = useRef<{
     active: boolean;
-    startY: number;
+    startX: number;
     startPos: number;
-    lastY: number;
+    lastX: number;
     lastTime: number;
     moved: boolean;
   }>({
     active: false,
-    startY: 0,
+    startX: 0,
     startPos: safeDefault,
-    lastY: 0,
+    lastX: 0,
     lastTime: 0,
     moved: false,
   });
@@ -110,7 +111,7 @@ export function EditorialReel({
     const el = reelRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const update = () => {
-      if (el.clientWidth > 0) setCardWidth(el.clientWidth);
+      if (el.clientWidth > 0) setStageWidth(el.clientWidth);
     };
     update();
     const ro = new ResizeObserver(update);
@@ -180,9 +181,9 @@ export function EditorialReel({
       velocityRef.current = 0;
       dragRef.current = {
         active: true,
-        startY: e.clientY,
+        startX: e.clientX,
         startPos: scrollPosRef.current,
-        lastY: e.clientY,
+        lastX: e.clientX,
         lastTime: performance.now(),
         moved: false,
       };
@@ -194,19 +195,19 @@ export function EditorialReel({
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
       if (!dragRef.current.active) return;
-      const dy = e.clientY - dragRef.current.startY;
-      if (Math.abs(dy) > 4) dragRef.current.moved = true;
+      const dx = e.clientX - dragRef.current.startX;
+      if (Math.abs(dx) > 4) dragRef.current.moved = true;
 
-      // Dragging down pulls upper cards down into center; dragging up pulls lower cards up
-      const nextPos = dragRef.current.startPos - dy / 190;
+      // Dragging right pulls left cards right into center; dragging left pulls right cards left
+      const nextPos = dragRef.current.startPos - dx / 190;
       scrollPosRef.current = nextPos;
       setScrollPos(nextPos);
 
       const now = performance.now();
       const dt = Math.max(12, now - dragRef.current.lastTime) / 1000;
       velocityRef.current =
-        -((e.clientY - dragRef.current.lastY) / 190) / dt * 0.35;
-      dragRef.current.lastY = e.clientY;
+        -((e.clientX - dragRef.current.lastX) / 190) / dt * 0.35;
+      dragRef.current.lastX = e.clientX;
       dragRef.current.lastTime = now;
     },
     [],
@@ -222,12 +223,14 @@ export function EditorialReel({
   }, []);
 
   const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
-    if (Math.abs(e.deltaY) > 1) {
+    const delta =
+      Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) > 1) {
       e.preventDefault();
       velocityRef.current = 0;
       const base =
         targetRef.current !== null ? targetRef.current : scrollPosRef.current;
-      targetRef.current = base + e.deltaY / 240;
+      targetRef.current = base + delta / 240;
 
       if (wheelTimerRef.current !== null) {
         window.clearTimeout(wheelTimerRef.current);
@@ -241,14 +244,14 @@ export function EditorialReel({
   }, []);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowRight") {
       e.preventDefault();
       const base =
         targetRef.current !== null
           ? targetRef.current
           : Math.round(scrollPosRef.current);
       targetRef.current = base + 1;
-    } else if (e.key === "ArrowUp") {
+    } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       const base =
         targetRef.current !== null
@@ -260,14 +263,19 @@ export function EditorialReel({
 
   const activeIdx = ((Math.round(scrollPos) % total) + total) % total;
   const activeItem = items[activeIdx] ?? items[0];
+  const isCompact = stageWidth < 500;
+  const cardWidth = isCompact
+    ? Math.round(Math.min(175, Math.max(126, stageWidth * 0.42)))
+    : Math.round(Math.min(290, Math.max(190, stageWidth * 0.34)));
+  const cardGap = isCompact ? 6 : 10;
 
   return (
     <section
       tabIndex={0}
-      aria-label="3D vertical editorial photo reel"
+      aria-label="3D horizontal editorial photo reel"
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative flex h-[620px] w-full flex-col justify-between overflow-hidden rounded-[24px] bg-[#f4f4f6] px-4 py-5 text-neutral-900 select-none outline-none sm:h-[760px] sm:px-8 sm:py-7 md:h-[860px] dark:bg-[#242424] dark:text-white",
+        "relative flex h-[470px] w-full flex-col justify-between overflow-hidden rounded-[24px] bg-[#f4f4f6] px-4 py-4 text-neutral-900 select-none outline-none sm:h-[560px] sm:px-7 sm:py-6 md:h-[620px] md:px-8 md:py-7 dark:bg-[#242424] dark:text-white",
         className,
       )}
     >
@@ -277,57 +285,45 @@ export function EditorialReel({
         aria-hidden="true"
       />
 
-      {/* Top Corner Metadata (md+ only to keep mobile reel clean) */}
-      <div className="relative z-20 hidden items-start justify-between gap-4 md:flex">
-        <div className="space-y-1.5">
+      {/* Top Corner Metadata */}
+      <div className="relative z-20 flex items-start justify-between gap-3">
+        <div className="flex items-center gap-2 rounded-full border border-neutral-200/80 bg-white/80 px-2.5 py-1.5 shadow-2xs backdrop-blur-xs sm:px-3 dark:border-white/10 dark:bg-white/[0.06]">
           <span
-            className="block h-px w-5 bg-neutral-400/70 dark:bg-white/40"
-            style={themeColor ? { backgroundColor: themeColor } : undefined}
-          />
-          <div className="space-y-0.5 text-[7px] leading-[1.5] font-medium tracking-[0.26em] text-neutral-500 uppercase sm:text-[8px] dark:text-white/55">
-            {topLeftLines.map((line) => (
-              <div key={line}>{line}</div>
+            className="flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"
+            style={
+              themeColor
+                ? { backgroundColor: themeColor, color: "#ffffff" }
+                : undefined
+            }
+          >
+            <Compass className="size-3" />
+          </span>
+          <div className="flex flex-wrap items-center gap-x-1.5 text-[9px] font-semibold tracking-[0.16em] text-neutral-700 uppercase sm:text-[10px] dark:text-white/85">
+            <span>{topLeftLines[0]}</span>
+            {topLeftLines.slice(1, 3).map((line) => (
+              <React.Fragment key={line}>
+                <span className="text-neutral-300 dark:text-white/25">·</span>
+                <span className="text-neutral-500 dark:text-white/60">
+                  {line}
+                </span>
+              </React.Fragment>
             ))}
           </div>
         </div>
 
-        <div className="space-y-1.5 text-right">
-          <div className="space-y-0.5 text-[7px] leading-[1.5] font-medium tracking-[0.26em] text-neutral-500 uppercase sm:text-[8px] dark:text-white/55">
-            {topRightLines.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </div>
-          <span
-            className="ml-auto block h-px w-5 bg-neutral-400/70 dark:bg-white/40"
-            style={themeColor ? { backgroundColor: themeColor } : undefined}
+        <div className="flex items-center gap-2 rounded-full border border-neutral-200/80 bg-white/80 px-2.5 py-1.5 shadow-2xs backdrop-blur-xs sm:px-3 dark:border-white/10 dark:bg-white/[0.06]">
+          <Layers
+            className="size-3.5 shrink-0 text-primary"
+            style={themeColor ? { color: themeColor } : undefined}
           />
+          <span className="text-[9px] font-semibold tracking-[0.16em] text-neutral-700 uppercase sm:text-[10px] dark:text-white/85">
+            {topRightLines.join(" · ")}
+          </span>
         </div>
       </div>
 
-      {/* Middle 3D Vertical Reel + Side Editorial Callouts */}
+      {/* Middle 3D Horizontal Reel */}
       <div className="relative z-10 flex flex-1 items-center justify-center">
-        {/* Desktop Left Editorial Title (md+) */}
-        <div className="pointer-events-none absolute top-1/2 left-0 z-20 hidden -translate-y-1/2 md:block">
-          <div
-            className="font-serif text-[48px] leading-none italic tracking-[-0.04em] text-neutral-800 lg:text-[58px] dark:text-white/90"
-            style={themeColor ? { color: themeColor } : undefined}
-          >
-            {activeItem.number}
-          </div>
-          <span
-            className="my-3 block h-px w-6 bg-neutral-400/70 dark:bg-white/40"
-            style={themeColor ? { backgroundColor: themeColor } : undefined}
-          />
-          <h3 className="max-w-[165px] text-[22px] leading-[1.02] font-semibold tracking-[0.04em] text-neutral-900 uppercase lg:text-[26px] dark:text-white">
-            {activeItem.title}
-          </h3>
-          <div className="mt-3.5 space-y-0.5 text-[8px] leading-[1.55] font-medium tracking-[0.26em] text-neutral-500 uppercase dark:text-white/55">
-            {activeItem.subtitleLines.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </div>
-        </div>
-
         {/* Interactive 3D Cylindrical Drum */}
         <div
           ref={reelRef}
@@ -336,7 +332,7 @@ export function EditorialReel({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative flex h-[560px] w-[280px] cursor-grab touch-none items-center justify-center active:cursor-grabbing sm:h-[680px] sm:w-[340px] md:h-[780px] md:w-[380px]"
+          className="relative flex h-[190px] w-full cursor-grab touch-none items-center justify-center active:cursor-grabbing sm:h-[250px] md:h-[290px]"
           style={{ perspective: "2000px" }}
         >
           {items.map((item, idx) => {
@@ -346,20 +342,19 @@ export function EditorialReel({
             const abs = Math.abs(offset);
             if (abs > 2.32) return null;
 
-            // Compute exact 8px visual gap at rest AND mid-scroll on every screen size
-            const cardH = cardWidth * 0.64;
+            // Compute exact visual gap at rest AND mid-scroll on every screen size
             const a1 = (48 * Math.PI) / 180;
             const a2 = (62 * Math.PI) / 180;
-            const h0 = cardH;
-            const h1 = cardH * Math.cos(a1) * 0.985;
-            const h2 = cardH * Math.cos(a2) * 0.97;
-            const d1 = (h0 + h1) * 0.5 + 8;
-            const d2 = d1 + (h1 + h2) * 0.5 + 8;
+            const w0 = cardWidth;
+            const w1 = cardWidth * Math.cos(a1) * 0.985;
+            const w2 = cardWidth * Math.cos(a2) * 0.97;
+            const d1 = (w0 + w1) * 0.5 + cardGap;
+            const d2 = d1 + (w1 + w2) * 0.5 + cardGap;
 
             const sign = offset >= 0 ? 1 : -1;
             const angleDeg =
-              sign * (abs <= 1 ? abs * 48 : 48 + (abs - 1) * 14);
-            const translateY =
+              -sign * (abs <= 1 ? abs * 48 : 48 + (abs - 1) * 14);
+            const translateX =
               sign *
               (abs <= 1
                 ? d1 * Math.pow(abs, 0.84)
@@ -378,15 +373,16 @@ export function EditorialReel({
                   }
                 }}
                 style={{
+                  width: cardWidth,
                   zIndex,
                   opacity,
                   filter:
                     blurPx > 0.15 ? `blur(${blurPx.toFixed(2)}px)` : "none",
-                  transform: `translate3d(0, ${translateY.toFixed(1)}px, 0) rotateX(${angleDeg.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
+                  transform: `translate3d(${translateX.toFixed(1)}px, 0, 0) rotateY(${angleDeg.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
                   transformStyle: "preserve-3d",
                 }}
                 className={cn(
-                  "absolute aspect-[1/0.64] w-full overflow-hidden rounded-[14px] bg-neutral-200 shadow-[0_14px_34px_rgba(15,23,42,0.14)] will-change-transform dark:bg-neutral-800 dark:shadow-[0_18px_40px_rgba(0,0,0,0.45)]",
+                  "absolute aspect-[1/0.72] overflow-hidden rounded-[14px] bg-neutral-200 shadow-[0_14px_34px_rgba(15,23,42,0.14)] will-change-transform dark:bg-neutral-800 dark:shadow-[0_18px_40px_rgba(0,0,0,0.45)]",
                   abs > 0.2 ? "cursor-pointer" : "cursor-grab",
                 )}
               >
@@ -396,7 +392,7 @@ export function EditorialReel({
                   draggable={false}
                   className="h-full w-full object-cover"
                 />
-                {/* Subtle depth shading on angled upper/lower cards */}
+                {/* Subtle depth shading on angled left/right cards */}
                 <div
                   className="pointer-events-none absolute inset-0 bg-white/60 transition-opacity dark:bg-black/80"
                   style={{ opacity: Math.min(0.42, abs * 0.15) }}
@@ -406,34 +402,57 @@ export function EditorialReel({
             );
           })}
         </div>
-
-        {/* Desktop Right Editorial Vertical Rule + Copy (md+) */}
-        <div className="pointer-events-none absolute top-1/2 right-0 z-20 hidden -translate-y-1/2 items-center gap-4 md:flex">
-          <span className="h-24 w-px bg-neutral-300 dark:bg-white/30" />
-          <div className="space-y-1 text-[8px] leading-[1.55] font-medium tracking-[0.26em] text-neutral-500 uppercase dark:text-white/55">
-            {rightMiddleLines.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </div>
-        </div>
       </div>
 
-      {/* Bottom Bar (md+ only to keep mobile reel clean) */}
-      <div className="relative z-20 hidden items-end justify-between gap-4 md:flex">
-        <div className="flex items-center gap-2 text-[7px] font-medium tracking-[0.24em] text-neutral-500 uppercase sm:text-[8px] md:hidden dark:text-white/55">
-          <span>{rightMiddleLines.join(" · ")}</span>
+      {/* Bottom Bar: Active Editorial Title + Right Metadata */}
+      <div className="relative z-20 flex flex-wrap items-end justify-between gap-3">
+        <div className="pointer-events-none flex items-center gap-3">
+          <div
+            className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-[15px] font-bold tracking-tight text-primary-foreground tabular-nums shadow-sm sm:size-12 sm:text-[18px]"
+            style={
+              themeColor
+                ? { backgroundColor: themeColor, color: "#ffffff" }
+                : undefined
+            }
+          >
+            {activeItem.number}
+          </div>
+          <div className="min-w-0">
+            <h3 className="truncate text-[14px] leading-tight font-semibold tracking-[0.04em] text-neutral-900 uppercase sm:text-[18px] dark:text-white">
+              {activeItem.title}
+            </h3>
+            <div className="mt-1 flex items-center gap-1.5 text-[9px] font-medium tracking-[0.16em] text-neutral-500 uppercase sm:text-[10px] dark:text-white/60">
+              <Aperture
+                className="size-3 shrink-0 text-primary"
+                style={themeColor ? { color: themeColor } : undefined}
+              />
+              <span className="truncate">
+                {activeItem.subtitleLines.join(" · ")}
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div className="ml-auto space-y-1.5 text-right">
-          <div className="space-y-0.5 text-[7px] leading-[1.5] font-medium tracking-[0.26em] text-neutral-500 uppercase sm:text-[8px] dark:text-white/55">
-            {bottomRightLines.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
+        <div className="hidden items-center gap-2.5 md:flex">
+          <div className="flex items-center gap-2 rounded-full border border-neutral-200/80 bg-white/80 px-3 py-1.5 shadow-2xs backdrop-blur-xs dark:border-white/10 dark:bg-white/[0.06]">
+            <Film
+              className="size-3.5 shrink-0 text-primary"
+              style={themeColor ? { color: themeColor } : undefined}
+            />
+            <span className="text-[9.5px] font-semibold tracking-[0.16em] text-neutral-600 uppercase dark:text-white/75">
+              {rightMiddleLines.slice(0, 2).join(" · ")}
+            </span>
           </div>
-          <span
-            className="ml-auto block h-px w-5 bg-neutral-400/70 dark:bg-white/40"
-            style={themeColor ? { backgroundColor: themeColor } : undefined}
-          />
+
+          <div className="flex items-center gap-2 rounded-full border border-neutral-200/80 bg-white/80 px-3 py-1.5 shadow-2xs backdrop-blur-xs dark:border-white/10 dark:bg-white/[0.06]">
+            <Sparkles
+              className="size-3.5 shrink-0 text-primary"
+              style={themeColor ? { color: themeColor } : undefined}
+            />
+            <span className="text-[9.5px] font-semibold tracking-[0.16em] text-neutral-600 uppercase dark:text-white/75">
+              {bottomRightLines.slice(0, 2).join(" · ")}
+            </span>
+          </div>
         </div>
       </div>
     </section>

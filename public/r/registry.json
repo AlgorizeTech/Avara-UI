@@ -4074,7 +4074,9 @@
         "marketing",
         "layout"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils"
       ],

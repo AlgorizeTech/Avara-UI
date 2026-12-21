@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Editorial Reel
 
-A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas. Drag vertically, scroll, or click upper and lower cards to roll them sequentially into the center stage.
+A 3D horizontal cylindrical photo reel on a matte charcoal editorial canvas. Drag horizontally, scroll, or click left and right cards to roll them sequentially into the center stage.
 
 export const usageCode = `"use client";
 
@@ -25,13 +25,13 @@ export default function EditorialReelExample() {
   colorControl
   colorProp="themeColor"
   columns={1}
-  minHeight={720}
+  minHeight={640}
   installation={<Installation name="editorial-reel" usage="below" />}
   examples={[
     {
-      title: "Editorial Reel: 3D vertical photo drum",
+      title: "Editorial Reel: 3D horizontal photo drum",
       description:
-        "Drag up or down, scroll with the wheel, or click any angled card above or below to pull it into focus while the index and title update live.",
+        "Drag left or right, scroll with the wheel, or click any angled card to the left or right to pull it into focus while the index and title update live.",
       propNotes: [
         {
           prop: "items",
@@ -52,9 +52,9 @@ export default function EditorialReelExample() {
 
 ## About Shadcn Editorial Reel
 
-**What it is.** **Shadcn Editorial Reel** (`EditorialReel`) is a vertical 3D photo stack arranged along a cylindrical arc. The centered card sits flat and sharp, while cards above and below angle backward in 3D perspective with progressive depth blur and shading.
+**What it is.** **Shadcn Editorial Reel** (`EditorialReel`) is a horizontal 3D photo stack arranged along a cylindrical arc. The centered card sits flat and sharp, while cards to the left and right angle backward in 3D perspective with progressive depth blur and shading.
 
-**How it is built.** Continuous vertical pointer dragging (`touch-none`), wheel scrolling, click-to-focus, and `ArrowUp` / `ArrowDown` keyboard controls drive a spring-damped `scrollPos` loop. Each card computes its wrapped offset from center to apply `rotateX`, `translateY`, `translateZ`, `scale`, and depth blur.
+**How it is built.** Continuous horizontal pointer dragging (`touch-none`), wheel scrolling, click-to-focus, and `ArrowLeft` / `ArrowRight` keyboard controls drive a spring-damped `scrollPos` loop. Each card computes its wrapped offset from center to apply `rotateY`, `translateX`, `scale`, and depth blur.
 
 **When to use it.** Use it for editorial lookbooks, photography portfolios, fashion campaigns, or visual storytelling sections.
 
@@ -64,8 +64,8 @@ export default function EditorialReelExample() {
 
 **When to use**
 
-- A vertical 3D cylindrical photo carousel with editorial corner annotations
-- A lookbook or photography showcase where users drag up/down to roll cards through center
+- A horizontal 3D cylindrical photo carousel with editorial corner annotations
+- A lookbook or photography showcase where users drag left/right to roll cards through center
 
 **When not to use**
 
@@ -87,7 +87,7 @@ export default function EditorialReelExample() {
       <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>items</code></td><td><code>EditorialReelItem[]</code></td><td><code>DEFAULT_EDITORIAL_REEL_ITEMS</code></td><td>Array of editorial cards rendered in the 3D vertical reel.</td></tr>
+      <tr><td><code>items</code></td><td><code>EditorialReelItem[]</code></td><td><code>DEFAULT_EDITORIAL_REEL_ITEMS</code></td><td>Array of editorial cards rendered in the 3D horizontal reel.</td></tr>
       <tr><td><code>defaultIndex</code></td><td><code>number</code></td><td><code>2</code></td><td>Initial centered card index.</td></tr>
       <tr><td><code>topLeftLines</code></td><td><code>string[]</code></td><td><code>["EARTH", "HORIZON", "SILENCE", "LIGHT"]</code></td><td>Top-left stacked micro-copy.</td></tr>
       <tr><td><code>topRightLines</code></td><td><code>string[]</code></td><td><code>["VOLUME", "NO. 04"]</code></td><td>Top-right stacked micro-copy.</td></tr>
