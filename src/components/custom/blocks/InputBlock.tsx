@@ -20,13 +20,13 @@ import React, {
 
 export type InputColor = "primary" | "lavender" | "indigo" | "rose" | "emerald" | "zinc" | string;
 export type InputVariant =
-  /** A soft #F6F7F6 field with a faint border and a light focus ring. Made for white surfaces and modals. */
+  /** A flat #F6F7F6 field: no border, a light translucent focus ring. For white surfaces and modals. */
   | "default"
   /** A gray well sitting inside a white, shadowed pill. */
   | "soft"
-  /** A taller field whose label floats up from the placeholder spot. */
+  /** A taller white shadowed pill whose label floats up from the placeholder spot. */
   | "floating"
-  /** The default field with a live strength meter and rule chips. */
+  /** A white shadowed pill with a live strength meter and rule chips. */
   | "password-strength"
   /** No surface at all, for dropping into a surface you already have. */
   | "bare";
@@ -368,6 +368,7 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
     const isStrength = variant === "password-strength";
     const isFloating = variant === "floating";
     const isSoft = variant === "soft";
+    const isDefault = variant === "default";
     const isBare = variant === "bare";
     const isPassword = isStrength || type === "password";
     const hasList = !!suggestions?.length && !isPassword;
@@ -490,22 +491,32 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
     /* ---- surface (the lit shape) ---- */
     const radius = "rounded-full";
     const ring = hasError
-      ? "border-destructive/40 ring-4 ring-destructive/15"
+      ? "ring-4 ring-destructive/15"
       : isSoft
-        ? "border-transparent"
+        ? ""
         : focused
-          ? "border-[color-mix(in_oklab,var(--field-accent)_45%,transparent)] ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
-          : "border-black/[0.06] ring-0 hover:border-black/[0.1] dark:border-white/10 dark:hover:border-white/20";
-    // The soft variant keeps its white, shadowed pill; every other look is the flat #F6F7F6 field.
+          ? "ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
+          : "ring-1 ring-[#F7F7F6] dark:ring-border/60";
+    const shadow = hasError || focused ? SHADOW_RAISED : cn(SHADOW_SURFACE, !disabled && SHADOW_TRAY);
+    // The default look is a flat #F6F7F6 field: no border, and a ring that only
+    // appears on focus, tinted and translucent so it never reads as a solid line.
+    const flatRing = hasError
+      ? "ring-4 ring-destructive/15"
+      : focused
+        ? "ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
+        : "ring-0";
     const surface = isBare
       ? ""
-      : cn(
-          "border transition-[box-shadow,border-color] duration-300 motion-reduce:transition-none",
-          SOFT,
-          radius,
-          ring,
-          isSoft ? cn("bg-card", hasError || focused ? SHADOW_RAISED : cn(SHADOW_SURFACE, !disabled && SHADOW_TRAY), size.soft) : FIELD_BG,
-        );
+      : isDefault
+        ? cn("transition-shadow duration-300 motion-reduce:transition-none", SOFT, radius, FIELD_BG, flatRing)
+        : cn(
+            "bg-card transition-shadow duration-500 motion-reduce:transition-none",
+            SOFT,
+            radius,
+            ring,
+            shadow,
+            isSoft && size.soft,
+          );
 
     /* ---- well (what holds the content) ---- */
     const well = cn(
@@ -620,7 +631,7 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
                   <label
                     htmlFor={fieldId}
                     className={cn(
-                      "pointer-events-none absolute -left-1.5 top-1/2 origin-left -translate-y-1/2 rounded-full bg-[#F6F7F6] px-1.5 text-muted-foreground dark:bg-[color-mix(in_oklab,var(--background)_50%,var(--card))]",
+                      "pointer-events-none absolute -left-1.5 top-1/2 origin-left -translate-y-1/2 rounded-full bg-card px-1.5 text-muted-foreground",
                       "transition-[translate,scale,color] duration-500 motion-reduce:transition-none",
                       SOFT,
                       size.text,
