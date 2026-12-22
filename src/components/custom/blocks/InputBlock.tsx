@@ -20,7 +20,7 @@ import React, {
 
 export type InputColor = "primary" | "lavender" | "indigo" | "rose" | "emerald" | "zinc" | string;
 export type InputVariant =
-  /** An elevated white pill: soft shadow, no border. */
+  /** A soft #F6F7F6 field with a faint border and a light focus ring. Made for white surfaces and modals. */
   | "default"
   /** A gray well sitting inside a white, shadowed pill. */
   | "soft"
@@ -72,6 +72,7 @@ const SHADOW_TRAY =
   "hover:shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 const SHADOW_RAISED = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const FIELD_BG = "bg-[#F6F7F6] dark:bg-background/50";
 
 const SIZES = {
   xs: {
@@ -83,28 +84,28 @@ const SIZES = {
     soft: "p-0.5",
   },
   sm: {
-    well: "h-9 sm:h-10",
-    floating: "h-12 sm:h-14",
-    lift: "[--lift:1.5rem] sm:[--lift:1.75rem]",
+    well: "h-8 sm:h-9",
+    floating: "h-11 sm:h-12",
+    lift: "[--lift:1.35rem] sm:[--lift:1.5rem]",
     text: "text-xs sm:text-[13px]",
     pad: "px-3.5",
     soft: "p-1",
   },
   md: {
+    well: "h-10",
+    floating: "h-12 sm:h-13",
+    lift: "[--lift:1.5rem] sm:[--lift:1.65rem]",
+    text: "text-[13px] sm:text-sm",
+    pad: "px-3.5",
+    soft: "p-1",
+  },
+  lg: {
     well: "h-11 sm:h-12",
     floating: "h-14 sm:h-16",
     lift: "[--lift:1.75rem] sm:[--lift:2rem]",
-    text: "text-[13px] sm:text-sm",
-    pad: "px-4",
-    soft: "p-1 sm:p-1.5",
-  },
-  lg: {
-    well: "h-12 sm:h-14",
-    floating: "h-16 sm:h-[4.5rem]",
-    lift: "[--lift:2rem] sm:[--lift:2.25rem]",
     text: "text-sm sm:text-base",
     pad: "px-4 sm:px-5",
-    soft: "p-1.5",
+    soft: "p-1",
   },
 } satisfies Record<InputSize, Record<string, string>>;
 
@@ -489,22 +490,21 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
     /* ---- surface (the lit shape) ---- */
     const radius = "rounded-full";
     const ring = hasError
-      ? "ring-4 ring-destructive/15"
+      ? "border-destructive/40 ring-4 ring-destructive/15"
       : isSoft
-        ? ""
+        ? "border-transparent"
         : focused
-        ? "ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
-        : "ring-1 ring-[#F7F7F6] dark:ring-border/60";
-    const shadow = hasError || focused ? SHADOW_RAISED : cn(SHADOW_SURFACE, !disabled && SHADOW_TRAY);
+          ? "border-[color-mix(in_oklab,var(--field-accent)_45%,transparent)] ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
+          : "border-black/[0.06] ring-0 hover:border-black/[0.1] dark:border-white/10 dark:hover:border-white/20";
+    // The soft variant keeps its white, shadowed pill; every other look is the flat #F6F7F6 field.
     const surface = isBare
       ? ""
       : cn(
-          "bg-card transition-shadow duration-500 motion-reduce:transition-none",
+          "border transition-[box-shadow,border-color] duration-300 motion-reduce:transition-none",
           SOFT,
           radius,
           ring,
-          shadow,
-          isSoft && size.soft,
+          isSoft ? cn("bg-card", hasError || focused ? SHADOW_RAISED : cn(SHADOW_SURFACE, !disabled && SHADOW_TRAY), size.soft) : FIELD_BG,
         );
 
     /* ---- well (what holds the content) ---- */
@@ -620,7 +620,7 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
                   <label
                     htmlFor={fieldId}
                     className={cn(
-                      "pointer-events-none absolute -left-1.5 top-1/2 origin-left -translate-y-1/2 rounded-full bg-card px-1.5 text-muted-foreground",
+                      "pointer-events-none absolute -left-1.5 top-1/2 origin-left -translate-y-1/2 rounded-full bg-[#F6F7F6] px-1.5 text-muted-foreground dark:bg-[color-mix(in_oklab,var(--background)_50%,var(--card))]",
                       "transition-[translate,scale,color] duration-500 motion-reduce:transition-none",
                       SOFT,
                       size.text,

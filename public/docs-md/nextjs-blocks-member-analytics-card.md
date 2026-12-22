@@ -23,6 +23,12 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/member-analytics-card
 ```
 
+Or the Motion build (same props, same file — install one):
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/member-analytics-card-motion.json
+```
+
 ## Member Analytics Card: segmented growth & team dock
 
 An interactive analytics card featuring gliding filter pills, animated member counters, clickable Jan–Jul chart scrubbing, and a 5-slot bottom dock.
