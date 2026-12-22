@@ -1,0 +1,97 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/member-analytics-card");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Member Analytics Card
+
+A tactile team & course-member analytics widget with gliding segmented filter pills (`All`, `Active`, `Enrolled`), an interactive multi-stop gradient area chart with floating month badge, and a 5-slot bottom dock with smooth height transitions.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { MemberAnalyticsCard } from "@/components/custom/blocks/MemberAnalyticsCardBlock";
+
+export default function MemberAnalyticsCardExample() {
+  return <MemberAnalyticsCard />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="member-analytics-card"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={540}
+  installation={<Installation name="member-analytics-card" usage="below" />}
+  examples={[
+    {
+      title: "Member Analytics Card: segmented growth & team dock",
+      description:
+        "An interactive analytics card featuring gliding filter pills, animated member counters, clickable Jan–Jul chart scrubbing, and a 5-slot bottom dock.",
+      propNotes: [
+        {
+          prop: "dateLabel",
+          effect: "sets the date label above the greeting.",
+        },
+        {
+          prop: "themeColor",
+          effect: "tints the growth curve, area gradient, and notification dot.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/MemberAnalyticsCardBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Member Analytics Card
+
+**What it is.** **Shadcn Member Analytics Card** (`MemberAnalyticsCard`) combines a clean greeting header, a segmented member-filter card (`All`, `Active`, `Enrolled`), an interactive gradient area chart (`Jan`–`Jul`), and a functional 5-slot dock (`Home`, `Chat`, `Team`, `Tasks`, `+`).
+
+**How it is built.** Gliding `layoutId` spring pills animate both the segment switcher and the active month selector, while `ResizeObserver` and `AnimatePresence` deliver smooth height and bottom-to-top panel transitions.
+
+**When to use it.** Use it for course platforms, SaaS team summaries, community dashboards, or mobile-first admin widgets.
+
+## For AI agents
+
+<AgentBrief name="member-analytics-card">
+
+**When to use**
+
+- Compact member growth card with segmented filters and interactive monthly scrubbing
+- Mobile-web team widget with smooth height transitions and inline member invite
+
+**When not to use**
+
+- Full-screen BI dashboards or wide multi-column data grids
+
+**Agent notes**
+
+- Import `MemberAnalyticsCard` and `MemberAnalyticsCardProps` from `@/components/custom/blocks/MemberAnalyticsCardBlock`.
+- Works zero-config with `<MemberAnalyticsCard />` using a verified Cloudinary avatar.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>dateLabel</code></td><td><code>string</code></td><td><code>"December 10, 2025"</code></td><td>Date label above the greeting.</td></tr>
+      <tr><td><code>greeting</code></td><td><code>string</code></td><td><code>"Good morning"</code></td><td>Primary greeting heading.</td></tr>
+      <tr><td><code>avatar</code></td><td><code>string</code></td><td>Cloudinary URL</td><td>Circular user avatar image URL.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional accent color for chart gradient and highlights.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/member-analytics-card" />
+<FaqJsonLd slug="blocks/member-analytics-card" />

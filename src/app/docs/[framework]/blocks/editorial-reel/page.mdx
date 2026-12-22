@@ -1,0 +1,123 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/editorial-reel");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Editorial Reel
+
+A 3D horizontal cylindrical photo reel on a matte charcoal editorial canvas. Drag horizontally, scroll, or click left and right cards to roll them sequentially into the center stage.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { EditorialReel } from "@/components/custom/blocks/EditorialReelBlock";
+
+export default function EditorialReelExample() {
+  return <EditorialReel />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="editorial-reel"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={640}
+  installation={<Installation name="editorial-reel" usage="below" />}
+  examples={[
+    {
+      title: "Editorial Reel: 3D horizontal photo drum",
+      description:
+        "Drag left or right, scroll with the wheel, or click any angled card to the left or right to pull it into focus while the index and title update live.",
+      propNotes: [
+        {
+          prop: "items",
+          effect:
+            "accepts an array of EditorialReelItem objects with number, title, subtitleLines, and image URL.",
+        },
+        {
+          prop: "themeColor",
+          effect:
+            "tints the active index number and editorial divider rules.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/EditorialReelBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Editorial Reel
+
+**What it is.** **Shadcn Editorial Reel** (`EditorialReel`) is a horizontal 3D photo stack arranged along a cylindrical arc. The centered card sits flat and sharp, while cards to the left and right angle backward in 3D perspective with progressive depth blur and shading.
+
+**How it is built.** Continuous horizontal pointer dragging (`touch-none`), wheel scrolling, click-to-focus, and `ArrowLeft` / `ArrowRight` keyboard controls drive a spring-damped `scrollPos` loop. Each card computes its wrapped offset from center to apply `rotateY`, `translateX`, `scale`, and depth blur.
+
+**When to use it.** Use it for editorial lookbooks, photography portfolios, fashion campaigns, or visual storytelling sections.
+
+## For AI agents
+
+<AgentBrief name="editorial-reel">
+
+**When to use**
+
+- A horizontal 3D cylindrical photo carousel with editorial corner annotations
+- A lookbook or photography showcase where users drag left/right to roll cards through center
+
+**When not to use**
+
+- Multi-column masonry galleries where every image must be visible at once
+- Standard horizontal sliders or data-heavy product grids
+
+**Agent notes**
+
+- Import `EditorialReel`, `DEFAULT_EDITORIAL_REEL_ITEMS`, and `EditorialReelItem` from `@/components/custom/blocks/EditorialReelBlock`.
+- Works zero-config with `<EditorialReel />` or pass custom `items` and corner micro-copy props.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>items</code></td><td><code>EditorialReelItem[]</code></td><td><code>DEFAULT_EDITORIAL_REEL_ITEMS</code></td><td>Array of editorial cards rendered in the 3D horizontal reel.</td></tr>
+      <tr><td><code>defaultIndex</code></td><td><code>number</code></td><td><code>2</code></td><td>Initial centered card index.</td></tr>
+      <tr><td><code>topLeftLines</code></td><td><code>string[]</code></td><td><code>["EARTH", "HORIZON", "SILENCE", "LIGHT"]</code></td><td>Top-left stacked micro-copy.</td></tr>
+      <tr><td><code>topRightLines</code></td><td><code>string[]</code></td><td><code>["VOLUME", "NO. 04"]</code></td><td>Top-right stacked micro-copy.</td></tr>
+      <tr><td><code>rightMiddleLines</code></td><td><code>string[]</code></td><td><code>["STILL", "FRAMES", "PURE", "FORM"]</code></td><td>Right-middle stacked micro-copy.</td></tr>
+      <tr><td><code>bottomRightLines</code></td><td><code>string[]</code></td><td><code>["NATURE", "SPEAKS", "THROUGH", "LIGHT"]</code></td><td>Bottom-right stacked micro-copy.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Accent colour for the active index number and divider rules.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### EditorialReelItem
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>number</code></td><td><code>string</code></td><td>Required. Unique key and two-digit index label (e.g. <code>"03"</code>).</td></tr>
+      <tr><td><code>title</code>, <code>image</code></td><td><code>string</code></td><td>Required. Bold uppercase headline and image URL.</td></tr>
+      <tr><td><code>subtitleLines</code></td><td><code>string[]</code></td><td>Required. Stacked uppercase lines below the headline.</td></tr>
+      <tr><td><code>alt</code></td><td><code>string</code></td><td>Optional image alt text.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## How do visitors interact with the reel?
+
+Visitors can drag vertically anywhere on the photo stack, scroll with a mouse wheel or trackpad, click any angled card above or below the center to bring it forward, or press `ArrowUp` / `ArrowDown` when focused.
+
+<DocsJsonLd slug="blocks/editorial-reel" />
+<FaqJsonLd slug="blocks/editorial-reel" />

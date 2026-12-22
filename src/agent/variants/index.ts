@@ -192,6 +192,12 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  "blocks/creator-cards",
+  "blocks/tactile-wallet",
+  "blocks/deck-cascade",
+  "blocks/editorial-reel",
+  "blocks/prism-metrics",
+  "blocks/meet-the-makers",
   // One look, one `book-appointment` item, no `variant` prop.
   "book-appointment",
   // Two different components (glass folder cards and a folder tile), each with its own item and
@@ -248,6 +254,11 @@ export const NO_CHOICE_NEEDED: string[] = [
   // One wall: the filter row and the gap are props, and `MasonryGrid` alone is the same
   // layout for your own tiles, not another design (audited 2026-12-06).
   "masonry-grid",
+  "blocks/profile-reveal-card",
+  "blocks/calorie-goal-card",
+  "blocks/daily-agenda-card",
+  "blocks/member-analytics-card",
+  "blocks/verification-stack",
 ];
 
 /**

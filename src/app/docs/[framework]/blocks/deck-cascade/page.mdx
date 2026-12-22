@@ -1,0 +1,114 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/deck-cascade");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Deck Cascade
+
+A tilted Swiss-editorial slide deck cascade. Drag vertically, scroll, or click any angled presentation card above or below to rotate it smoothly into the center stage.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { DeckCascade } from "@/components/custom/blocks/DeckCascadeBlock";
+
+export default function DeckCascadeExample() {
+  return <DeckCascade />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="deck-cascade"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={720}
+  installation={<Installation name="deck-cascade" usage="below" />}
+  examples={[
+    {
+      title: "Deck Cascade: tilted editorial slide stack",
+      description:
+        "Five Swiss-grid presentation slides arranged along a tilted S-curve. Drag, scroll, or click any slide to bring it flat to center.",
+      propNotes: [
+        {
+          prop: "slides",
+          effect:
+            "accepts an array of DeckSlideData objects using the built-in layout presets (process, opportunity, metrics-dark, brand-cover, metrics-light).",
+        },
+        {
+          prop: "themeColor",
+          effect:
+            "tints the brand-cover slide background and metric highlight bars.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/DeckCascadeBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Deck Cascade
+
+**What it is.** **Shadcn Deck Cascade** (`DeckCascade`) is a 16:10 presentation-slide cascade styled with high-contrast monochrome and vermilion Swiss typography. The active slide sits flat at `0deg` in the center while slides above and below fan out along an S-curve with opposing tilts.
+
+**How it is built.** A `requestAnimationFrame` spring loop drives a wrapped `scrollPos` across all slides. Vertical dragging (`touch-none`), wheel scrolling, click-to-center, and `ArrowUp` / `ArrowDown` keyboard controls rotate slides smoothly along the arc. `ResizeObserver` scales the cascade spacing proportionally across mobile, tablet, and desktop viewports.
+
+**When to use it.** Use it for agency case studies, design-system pitch decks, product milestone showcases, or editorial portfolio highlights.
+
+## For AI agents
+
+<AgentBrief name="deck-cascade">
+
+**When to use**
+
+- A tilted vertical cascade of editorial presentation slides or case-study cards
+- An interactive pitch deck preview where visitors scroll or drag through slides
+
+**When not to use**
+
+- Dense multi-column spreadsheets or standard tabular dashboards
+- Full-screen modal slide viewers requiring keyboard-only presenter notes
+
+**Agent notes**
+
+- Import `DeckCascade`, `DEFAULT_DECK_SLIDES`, and `DeckSlideData` from `@/components/custom/blocks/DeckCascadeBlock`.
+- Works zero-config with `<DeckCascade />` or pass custom `slides` and `themeColor`.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>slides</code></td><td><code>DeckSlideData[]</code></td><td><code>DEFAULT_DECK_SLIDES</code></td><td>Array of presentation slides in the cascade.</td></tr>
+      <tr><td><code>defaultIndex</code></td><td><code>number</code></td><td><code>2</code></td><td>Initial centered slide index.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>"#e65233"</code></td><td>Accent colour for the brand-cover slide and metric bars.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer stage container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### DeckSlideData
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>kind</code></td><td><code>string</code>, <code>DeckSlideKind</code></td><td>Required. Unique key and built-in slide template.</td></tr>
+      <tr><td><code>indexLabel</code>, <code>title</code></td><td><code>string</code></td><td>Required. Section index (e.g. <code>"4.1"</code>) and slide headline.</td></tr>
+      <tr><td><code>image</code></td><td><code>string</code></td><td>Optional photo URL for metrics slides.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/deck-cascade" />
+<FaqJsonLd slug="blocks/deck-cascade" />

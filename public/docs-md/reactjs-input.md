@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Input"
-description: "A soft, shadow-lit text field with floating labels, a clear button, live validation, autocomplete and a password strength meter. Free shadcn/ui Input component."
+description: "A soft, light-bordered text field with floating labels, a clear button, live validation, autocomplete and a password strength meter. Free shadcn/ui component."
 url: https://avaraui.com/docs/nextjs/input
 ---
 
 # Shadcn Input
 
-A soft, shadow-lit text field with floating labels, a clear button, live validation, autocomplete and a password strength meter.
+A soft, light-bordered text field with floating labels, a clear button, live validation, autocomplete and a password strength meter.
 
 ## Installation
 
@@ -190,7 +190,7 @@ export default function DestinationInput() {
 
 ## About Shadcn Input
 
-**What it is.** `InputBlock` is the text field for forms: a borderless, shadow-lit pill in five looks (`default`, `soft`, `floating`, `password-strength` and an embeddable `bare`), with a clear button, character count, validation message, autocomplete and a show/hide password toggle.
+**What it is.** `InputBlock` is the text field for forms: a soft #F6F7F6 pill with a faint border in five looks (`default`, `soft`, `floating`, `password-strength` and an embeddable `bare`), with a clear button, character count, validation message, autocomplete and a show/hide password toggle.
 
 **How it is built.** It extends the native `<input>`, so every standard prop and the ref pass through. It depends on `@/lib/animate` (the sliding hover pill and blur helpers) and the animated icon set, with no animation library. Focus colour follows `--primary` or `color`; the label, error, strength meter and clear button blur in and out with CSS transitions, which end at their resting state under `prefers-reduced-motion`.
 
@@ -213,7 +213,8 @@ export default function DestinationInput() {
 **Agent notes**
 
 - Named export: `import { InputBlock } from "@/components/custom/blocks/InputBlock"`. Pass icons from `@/components/custom/ui/animated-icons`
-- Ask the user which look they want: `default`, `soft`, `floating` or `password-strength`. `bare` has no surface and is only for embedding inside a surface you already have, such as a newsletter pill
+- On a white background or inside a modal or dialog, use the default variant (`<InputBlock />`, no `variant`): a soft #F6F7F6 field with a faint border and a light focus ring. Do not switch to another look unless the user asks
+- Other looks: `default`, `soft`, `floating` or `password-strength`. `bare` has no surface and is only for embedding inside a surface you already have, such as a newsletter pill
 - `label` is linked to the input, and `error` sets `aria-invalid` and `aria-describedby` for you
 - `variant="password-strength"` always renders a password field with its own toggle, whatever `type` is
 

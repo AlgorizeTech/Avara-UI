@@ -1479,6 +1479,31 @@
       "docs": "Named exports: Calendar, CalendarDayButton. Takes every react-day-picker prop (`mode`, `selected`, `onItemClick`, `captionLayout`, `numberOfMonths`, `disabled`) plus `buttonVariant` for the nav buttons. Needs react-day-picker, ui-button and ui-animated-icons. For a dashboard with events use `calendar`; for a date field with a popover use `date-picker`."
     },
     {
+      "name": "calorie-goal-card",
+      "type": "registry:component",
+      "title": "Calorie Goal Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile wellness and calorie-goal widget featuring a greeting header, animated kcal counter, stepped trend-band chart with ruler ticks, and a 5-item bottom action dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CalorieGoalCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CalorieGoalCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CalorieGoalCard and the CalorieGoalCardProps type."
+    },
+    {
       "name": "card",
       "type": "registry:component",
       "title": "Card",
@@ -2800,6 +2825,32 @@
       "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onItemClick`."
     },
     {
+      "name": "creator-cards",
+      "type": "registry:component",
+      "title": "Creator Cards",
+      "author": "AlgorizeTech",
+      "description": "A pair of dark and light creator profile cards with gradient banners, overlapping avatars, tool badges, and 3-column metrics.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/liquid-fill-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CreatorCardsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CreatorCardsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CreatorCards, DEFAULT_CREATOR_CARDS and the CreatorCardData, CreatorCardStat, CreatorCardsProps types."
+    },
+    {
       "name": "cta-section",
       "type": "registry:component",
       "title": "Cta Section",
@@ -3083,6 +3134,58 @@
         }
       ],
       "docs": "Named exports: CurvedCarousel, CurvedCarouselCard. `layout` is arc-sweep (default) | infinite-marquee (`variant` is the deprecated old name). `speed` sets the drift rate and `autoPlay` toggles motion. Loops continuously rather than paging, so it suits decorative rows more than navigable content."
+    },
+    {
+      "name": "daily-agenda-card",
+      "type": "registry:component",
+      "title": "Daily Agenda Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, pill navigation dock, and quick-add event drawer.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DailyAgendaCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DailyAgendaCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types."
+    },
+    {
+      "name": "daily-agenda-card-motion",
+      "type": "registry:component",
+      "title": "Daily Agenda Card (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A tactile daily schedule and appointment widget with an interactive 7-day calendar strip, event cards with action menus, pill navigation dock, and quick-add event drawer.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/DailyAgendaCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DailyAgendaCardBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `daily-agenda-card` — same props, markup and install path; install one or the other. Named exports: DailyAgendaCard and the AgendaEventItem, DailyAgendaCardProps types."
     },
     {
       "name": "dashboard",
@@ -3516,6 +3619,29 @@
       "docs": "Named exports: DateRangePicker, DateRange, DateRangePreset. `value` is { from, to } (each Date | null) with `onChange`, or uncontrolled when omitted; `onComplete` fires once both ends are set. `months` (1 | 2) shows two side by side from 768 px up, `presets` (true or { label, range }[]) adds quick ranges, `getPrice` puts a note under each day. `inline` draws the calendar on the page; `disablePast`, `minDate`, `maxDate`, `weekStartsOn` and `locale` bound and localise it. One look, themed by tokens: there is no variant or color prop."
     },
     {
+      "name": "deck-cascade",
+      "type": "registry:component",
+      "title": "Deck Cascade",
+      "author": "AlgorizeTech",
+      "description": "A tilted Swiss-editorial slide deck cascade with S-curve fanning, vertical drag, wheel scroll, and responsive sizing across all screens.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DeckCascadeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DeckCascadeBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: DeckCascade, DEFAULT_DECK_SLIDES and the DeckSlideData, DeckSlideKind, DeckCascadeProps types. Props: slides, defaultIndex, accentColor, themeColor, className."
+    },
+    {
       "name": "design-components-folder",
       "type": "registry:component",
       "title": "Design Components Folder",
@@ -3937,6 +4063,31 @@
         }
       ],
       "docs": "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes."
+    },
+    {
+      "name": "editorial-reel",
+      "type": "registry:component",
+      "title": "Editorial Reel",
+      "author": "AlgorizeTech",
+      "description": "A 3D vertical cylindrical photo reel on a matte charcoal editorial canvas with vertical drag, wheel scroll, and live index updates.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/EditorialReelBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/EditorialReelBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: EditorialReel, DEFAULT_EDITORIAL_REEL_ITEMS and the EditorialReelItem, EditorialReelProps types. Props: items, defaultIndex, topLeftLines, topRightLines, rightMiddleLines, bottomRightLines, themeColor, className."
     },
     {
       "name": "email",
@@ -6836,6 +6987,83 @@
       "docs": "Motion build of `masonry-grid` — same props, markup and install path; install one or the other. Named exports: MasonryGallery, MasonryGrid, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile and a body a note tile. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
     },
     {
+      "name": "meet-the-makers",
+      "type": "registry:component",
+      "title": "Meet the Makers",
+      "author": "AlgorizeTech",
+      "description": "An editorial studio team section with four hanging ID cards suspended from a curved wire, with hover shimmer and 3D click-to-flip profiles.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MeetTheMakersBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MeetTheMakersBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MeetTheMakers, DEFAULT_MAKERS and the MakerProfile, MeetTheMakersProps, MakerAvatarPreset types. Props: eyebrow, title, titleAccent, description, teamBadge, footerLeft, footerRight, members, themeColor, className."
+    },
+    {
+      "name": "member-analytics-card",
+      "type": "registry:component",
+      "title": "Member Analytics Card",
+      "author": "AlgorizeTech",
+      "description": "A tactile team and course-member analytics widget with gliding segmented filter pills, an interactive multi-stop gradient area chart, and a 5-slot bottom dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MemberAnalyticsCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MemberAnalyticsCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: MemberAnalyticsCard and the MemberAnalyticsCardProps type."
+    },
+    {
+      "name": "member-analytics-card-motion",
+      "type": "registry:component",
+      "title": "Member Analytics Card (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A tactile team and course-member analytics widget with gliding segmented filter pills, an interactive multi-stop gradient area chart, and a 5-slot bottom dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/MemberAnalyticsCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MemberAnalyticsCardBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `member-analytics-card` — same props, markup and install path; install one or the other. Named exports: MemberAnalyticsCard and the MemberAnalyticsCardProps type."
+    },
+    {
       "name": "memories-card",
       "type": "registry:component",
       "title": "Memories Card",
@@ -6987,7 +7215,7 @@
       "type": "registry:component",
       "title": "Modal",
       "author": "AlgorizeTech",
-      "description": "A composable overlay handling the portal, backdrop, scroll lock, Escape and backdrop dismissal, with no preset layout of its own. Use it when you hold the open state and want the panel to render your own markup.",
+      "description": "A controlled modal with seven ready skins (standard, confirmation, form, fullscreen, glass, liquid-glass, custom) that grows out of the button that opened it. Use it for confirmations, forms, settings and any popup where you hold the open state.",
       "categories": [
         "overlays"
       ],
@@ -7006,7 +7234,7 @@
           "target": "components/custom/blocks/ModalBlock.tsx"
         }
       ],
-      "docs": "Named exports: Modal, ModalHeader, ModalBody, ModalFooter, plus the ModalProps and ModalSectionProps types. Modal is controlled — pass `isOpen` and `onClose`; there is no trigger and no `type` or `variant`. Size and skin the panel with `contentClassName` and the backdrop with `overlayClassName`; `hideCloseButton` drops the built-in X and `primaryCloseButton` tints it. Pass `ariaLabel` whenever the heading is not inside ModalHeader. Every slot is optional. The documented form example uses `select`. For a trigger-driven dialog with uncontrolled open state, use `dialog`."
+      "docs": "Named exports: Modal, ModalHeader, ModalBody, ModalFooter, plus the ModalProps and ModalSectionProps types. Modal is controlled: pass `isOpen` and `onClose`. KEEP THE OPENING ANIMATION: create a ref for your trigger button (`const triggerRef = useRef<HTMLElement | null>(null)`), set it on the button that opens the modal (`ref={triggerRef}`) and pass it as `triggerRef`. The panel then leaves that button, swells into the modal and shrinks back on close; without `triggerRef` it falls back to a plain blur-and-rise. Never replace Modal with a hand-built overlay or a bare `dialog` to avoid wiring it. `variant` is standard | confirmation | form | fullscreen | glass | liquid-glass | custom. Pass `title`, `description`, `confirmText` and `cancelText` for the preset layout (confirmation also takes `onConfirm`, fullscreen takes `deleteText` and `onDelete`); with none of them and no `variant` it is `custom` and renders only your children. Keep the `variant` and its look; restyle with `contentClassName`. `hideCloseButton` drops the X; pass `ariaLabel` whenever the title is not a plain string. The form example uses `select`. For a trigger-driven dialog with uncontrolled open state, use `dialog`."
     },
     {
       "name": "modern-scroll-stack",
@@ -8653,6 +8881,29 @@
       "docs": "Named exports: PricingTypographic and the PricingTypographicPlan, PricingTypographicGroups, PricingTypographicPackages and PricingTypographicProps types. Pass `packages` (grouped plans). `color`, `counting` and `linkComponent` are optional."
     },
     {
+      "name": "prism-metrics",
+      "type": "registry:component",
+      "title": "Prism Metrics",
+      "author": "AlgorizeTech",
+      "description": "A WebGL lens-wrap metric carousel with six borderless analytics cards, hyperbolic edge flare, 16-tap optical smear, and RGB chromatic aberration.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PrismMetricsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PrismMetricsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: PrismMetrics, DEFAULT_PRISM_METRICS and the PrismMetricCardData, PrismMetricCardKind, PrismMetricsProps types. Props: cards, autoPlay, speed, themeColor, className."
+    },
+    {
       "name": "process-stepper",
       "type": "registry:component",
       "title": "Process Stepper",
@@ -9048,6 +9299,32 @@
         }
       ],
       "docs": "Named exports: ProfilePageSplit and its props type. Takes the same `profile` (ProfileData), defaultTab, onFollowChange, onMessage, onShare and className as profile-page, and shows a finished sample with no `profile`. The identity column sticks on screens from 1024 px up and stacks above the tabs below that. profile-page-parts.tsx installs alongside. Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers."
+    },
+    {
+      "name": "profile-reveal-card",
+      "type": "registry:component",
+      "title": "Profile Reveal Card",
+      "author": "AlgorizeTech",
+      "description": "A full-bleed portrait profile card with a frosted bottom mist at rest that smoothly retracts into a framed upper portrait on hover.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/follow-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProfileRevealCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProfileRevealCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProfileRevealCard, DEFAULT_PROFILE_REVEAL and the ProfileRevealCardProps type."
     },
     {
       "name": "progress",
@@ -11680,6 +11957,31 @@
         }
       ],
       "docs": "Named exports: Tabs, type TabItem, getThemeStyles (from tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, badge?, disabled?, content }. `variant` is pill (default) | solid | soft | underline | glass | card (one single card: rail on top, inset panel directly under); `color` (theme name or any hex) tints solid, soft and underline, while pill and glass ignore it. `orientation` is horizontal | vertical and stacks below md. Uncontrolled by default (`defaultActiveId`); pass `activeId` with `onActiveChange` to control it. `bare` drops the panel surface and padding. Full tablist semantics: arrow keys along the rail, Home/End, disabled tabs skipped. Pass icons from ui-animated-icons so they animate on hover. Motion is skipped under prefers-reduced-motion."
+    },
+    {
+      "name": "tactile-wallet",
+      "type": "registry:component",
+      "title": "Tactile Wallet",
+      "author": "AlgorizeTech",
+      "description": "A soft tactile balance wallet block with floating contact avatars, recent transaction card, and glossy Receive / Send action dock.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/TactileWalletBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/TactileWalletBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: TactileWallet, DEFAULT_WALLET_CONTACTS, DEFAULT_WALLET_TRANSACTIONS and the WalletContact, WalletTransaction, TactileWalletProps types."
     },
     {
       "name": "tech-stack",
@@ -14494,6 +14796,58 @@
         }
       ],
       "docs": "Named export: VeloceHero. Pass `headingStart`, `headingEnd`, `headingLine`, `description`, `primaryAction`, `secondaryAction`, `guide` ({ title, text, action, image }), `portrait` ({ src, alt }, a cut-out), `floating` ({ pill, reachLabel, reachValue, campaigns, visits }), `proof` ({ title, text }[]) and `avatars`. Composed from the ui-hero-reveal and animated-icons items, which install alongside it. Plain CSS keyframes, no animation library; reduced motion shows the end state. `linkComponent` takes your router's Link."
+    },
+    {
+      "name": "verification-stack",
+      "type": "registry:component",
+      "title": "Verification Stack",
+      "author": "AlgorizeTech",
+      "description": "A tactile 3D perspective checklist stack with cylindrical scale and opacity falloff, color-coded icon badges, and smooth spring focus transitions.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VerificationStackBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VerificationStackBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types."
+    },
+    {
+      "name": "verification-stack-motion",
+      "type": "registry:component",
+      "title": "Verification Stack (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A tactile 3D perspective checklist stack with cylindrical scale and opacity falloff, color-coded icon badges, and smooth spring focus transitions.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/motion/VerificationStackBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VerificationStackBlock.tsx"
+        }
+      ],
+      "docs": "Motion build of `verification-stack` — same props, markup and install path; install one or the other. Named exports: VerificationStack, DEFAULT_VERIFICATION_STEPS and the VerificationStepItem, VerificationStackProps types."
     },
     {
       "name": "verify-badge",

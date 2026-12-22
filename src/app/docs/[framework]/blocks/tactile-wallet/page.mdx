@@ -1,0 +1,100 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("blocks/tactile-wallet");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Tactile Wallet
+
+A soft neumorphic-frosted balance wallet block with a recessed balance well, floating quick-send contact avatars, recent transaction card, and glossy action dock.
+
+export const usageCode = `"use client";
+
+import React from "react";
+import { TactileWallet } from "@/components/custom/blocks/TactileWalletBlock";
+
+export default function TactileWalletExample() {
+  return <TactileWallet />;
+}`;
+
+<ExampleShowcase
+  headingLevel={2}
+  name="tactile-wallet"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={540}
+  installation={<Installation name="tactile-wallet" usage="below" />}
+  examples={[
+    {
+      title: "Tactile Wallet: soft balance card",
+      description:
+        "Click contact avatars to select a recipient, toggle View all to expand recent transactions, or tap Receive / Send to update the balance live.",
+      propNotes: [
+        {
+          prop: "balance",
+          value: "52002.5",
+          effect: "initial USD balance formatted with tabular numerals.",
+        },
+        {
+          prop: "themeColor",
+          effect: "overrides the glossy Send pill button fill.",
+        },
+      ],
+      usage: usageCode,
+      code: extractCode("src/components/custom/blocks/TactileWalletBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Tactile Wallet
+
+**What it is.** **Shadcn Tactile Wallet** (`TactileWallet`) is a soft, squircle-framed balance card featuring layered off-white wells, five pastel contact avatars bridging the balance and transaction panels, and tactile circular/pill action buttons.
+
+**How it is built.** Pure React + Tailwind CSS with self-contained SVG contact illustrations and interactive state for selecting contacts, toggling account info, expanding transactions, and simulating Receive (`+$250`) and Send (`-$60`) actions.
+
+**When to use it.** Use it for fintech landing previews, consumer wallet dashboards, or interactive payment UI showcases.
+
+## For AI agents
+
+<AgentBrief name="tactile-wallet">
+
+**When to use**
+
+- A soft tactile balance card with quick-send contact avatars and a recent transaction row
+- A fintech hero widget or payment showcase block
+
+**When not to use**
+
+- Multi-account enterprise treasury tables or full ledger pages
+- Multi-currency exchange rate charts
+
+**Agent notes**
+
+- Import `TactileWallet`, `DEFAULT_WALLET_CONTACTS`, and `DEFAULT_WALLET_TRANSACTIONS` from `@/components/custom/blocks/TactileWalletBlock`.
+- Works zero-config with `<TactileWallet />` and adapts cleanly to light and dark modes.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>ownerName</code></td><td><code>string</code></td><td><code>"Ana"</code></td><td>Account holder name displayed at top-left.</td></tr>
+      <tr><td><code>balance</code></td><td><code>number</code></td><td><code>52002.5</code></td><td>Initial balance formatted in USD.</td></tr>
+      <tr><td><code>contacts</code></td><td><code>WalletContact[]</code></td><td><code>DEFAULT_WALLET_CONTACTS</code></td><td>Five quick-send contact avatars.</td></tr>
+      <tr><td><code>transactions</code></td><td><code>WalletTransaction[]</code></td><td><code>DEFAULT_WALLET_TRANSACTIONS</code></td><td>Transaction history items.</td></tr>
+      <tr><td><code>themeColor</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Optional fill override for the Send button.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Additional classes for the outer section container.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="blocks/tactile-wallet" />
+<FaqJsonLd slug="blocks/tactile-wallet" />
