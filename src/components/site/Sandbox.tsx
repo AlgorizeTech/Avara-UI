@@ -106,9 +106,10 @@ const DEVICE_PILL =
  * PREVIEW_WELL), so the shell, the well and the stage always read as one tone
  * family instead of a fixed grey that clashes with a warm stage.
  */
-export type PreviewGround = "stone";
+export type PreviewGround = "stone" | "white";
 const PREVIEW_GROUNDS: Record<PreviewGround, string> = {
   stone: "[--preview-stage:#F5F5F4] dark:[--preview-stage:#202023]",
+  white: "[--preview-stage:#FFFFFF] dark:[--preview-stage:#202023]",
 };
 /** Outer tray: the stage tone, deepened toward the ink. */
 const PREVIEW_SHELL = "bg-[color-mix(in_oklab,var(--preview-stage),var(--foreground)_5%)]";

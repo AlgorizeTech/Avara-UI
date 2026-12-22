@@ -7215,7 +7215,7 @@
       "type": "registry:component",
       "title": "Modal",
       "author": "AlgorizeTech",
-      "description": "A composable overlay handling the portal, backdrop, scroll lock, Escape and backdrop dismissal, with no preset layout of its own. Use it when you hold the open state and want the panel to render your own markup.",
+      "description": "A controlled modal with seven ready skins (standard, confirmation, form, fullscreen, glass, liquid-glass, custom) that grows out of the button that opened it. Use it for confirmations, forms, settings and any popup where you hold the open state.",
       "categories": [
         "overlays"
       ],
@@ -7234,7 +7234,7 @@
           "target": "components/custom/blocks/ModalBlock.tsx"
         }
       ],
-      "docs": "Named exports: Modal, ModalHeader, ModalBody, ModalFooter, plus the ModalProps and ModalSectionProps types. Modal is controlled — pass `isOpen` and `onClose`; there is no trigger and no `type` or `variant`. Size and skin the panel with `contentClassName` and the backdrop with `overlayClassName`; `hideCloseButton` drops the built-in X and `primaryCloseButton` tints it. Pass `ariaLabel` whenever the heading is not inside ModalHeader. Every slot is optional. The documented form example uses `select`. For a trigger-driven dialog with uncontrolled open state, use `dialog`."
+      "docs": "Named exports: Modal, ModalHeader, ModalBody, ModalFooter, plus the ModalProps and ModalSectionProps types. Modal is controlled: pass `isOpen` and `onClose`. KEEP THE OPENING ANIMATION: create a ref for your trigger button (`const triggerRef = useRef<HTMLElement | null>(null)`), set it on the button that opens the modal (`ref={triggerRef}`) and pass it as `triggerRef`. The panel then leaves that button, swells into the modal and shrinks back on close; without `triggerRef` it falls back to a plain blur-and-rise. Never replace Modal with a hand-built overlay or a bare `dialog` to avoid wiring it. `variant` is standard | confirmation | form | fullscreen | glass | liquid-glass | custom. Pass `title`, `description`, `confirmText` and `cancelText` for the preset layout (confirmation also takes `onConfirm`, fullscreen takes `deleteText` and `onDelete`); with none of them and no `variant` it is `custom` and renders only your children. Keep the `variant` and its look; restyle with `contentClassName`. `hideCloseButton` drops the X; pass `ariaLabel` whenever the title is not a plain string. The form example uses `select`. For a trigger-driven dialog with uncontrolled open state, use `dialog`."
     },
     {
       "name": "modern-scroll-stack",

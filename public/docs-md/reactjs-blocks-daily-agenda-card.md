@@ -23,6 +23,12 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/daily-agenda-card
 ```
 
+Or the Motion build (same props, same file — install one):
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/daily-agenda-card-motion.json
+```
+
 ## Daily Agenda Card: weekly strip & interactive schedule
 
 A rounded schedule card with interactive day selection, appointment cards with complete/remove actions, multi-tab pill dock, and smooth height transitions.

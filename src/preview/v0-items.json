@@ -801,7 +801,8 @@
     "password-strength": "Input — Password strength",
     "search": "Input — Search",
     "validation": "Input — Validation and count",
-    "autocomplete": "Input — Autocomplete"
+    "autocomplete": "Input — Autocomplete",
+    "default": "Input — Default"
   },
   "invoice": {
     "default": "Invoice — Default",

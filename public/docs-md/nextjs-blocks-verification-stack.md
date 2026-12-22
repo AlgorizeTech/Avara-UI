@@ -23,6 +23,12 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/verification-stack
 ```
 
+Or the Motion build (same props, same file — install one):
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/verification-stack-motion.json
+```
+
 ## Verification Stack: perspective KYC & onboarding steps
 
 Seven layered compliance and onboarding cards that smoothly scale, fade, and re-center with spring physics when clicked, scrolled, or navigated with arrow keys.

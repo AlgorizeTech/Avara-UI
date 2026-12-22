@@ -20,13 +20,13 @@ import React, {
 
 export type InputColor = "primary" | "lavender" | "indigo" | "rose" | "emerald" | "zinc" | string;
 export type InputVariant =
-  /** An elevated white pill: soft shadow, no border. */
+  /** A flat #F6F7F6 field: no border, a light translucent focus ring. For white surfaces and modals. */
   | "default"
   /** A gray well sitting inside a white, shadowed pill. */
   | "soft"
-  /** A taller field whose label floats up from the placeholder spot. */
+  /** A taller white shadowed pill whose label floats up from the placeholder spot. */
   | "floating"
-  /** The default field with a live strength meter and rule chips. */
+  /** A white shadowed pill with a live strength meter and rule chips. */
   | "password-strength"
   /** No surface at all, for dropping into a surface you already have. */
   | "bare";
@@ -72,6 +72,7 @@ const SHADOW_TRAY =
   "hover:shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 const SHADOW_RAISED = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const FIELD_BG = "bg-[#F6F7F6] dark:bg-background/50";
 
 const SIZES = {
   xs: {
@@ -83,28 +84,28 @@ const SIZES = {
     soft: "p-0.5",
   },
   sm: {
-    well: "h-9 sm:h-10",
-    floating: "h-12 sm:h-14",
-    lift: "[--lift:1.5rem] sm:[--lift:1.75rem]",
+    well: "h-8 sm:h-9",
+    floating: "h-11 sm:h-12",
+    lift: "[--lift:1.35rem] sm:[--lift:1.5rem]",
     text: "text-xs sm:text-[13px]",
     pad: "px-3.5",
     soft: "p-1",
   },
   md: {
+    well: "h-10",
+    floating: "h-12 sm:h-13",
+    lift: "[--lift:1.5rem] sm:[--lift:1.65rem]",
+    text: "text-[13px] sm:text-sm",
+    pad: "px-3.5",
+    soft: "p-1",
+  },
+  lg: {
     well: "h-11 sm:h-12",
     floating: "h-14 sm:h-16",
     lift: "[--lift:1.75rem] sm:[--lift:2rem]",
-    text: "text-[13px] sm:text-sm",
-    pad: "px-4",
-    soft: "p-1 sm:p-1.5",
-  },
-  lg: {
-    well: "h-12 sm:h-14",
-    floating: "h-16 sm:h-[4.5rem]",
-    lift: "[--lift:2rem] sm:[--lift:2.25rem]",
     text: "text-sm sm:text-base",
     pad: "px-4 sm:px-5",
-    soft: "p-1.5",
+    soft: "p-1",
   },
 } satisfies Record<InputSize, Record<string, string>>;
 
@@ -367,6 +368,7 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
     const isStrength = variant === "password-strength";
     const isFloating = variant === "floating";
     const isSoft = variant === "soft";
+    const isDefault = variant === "default";
     const isBare = variant === "bare";
     const isPassword = isStrength || type === "password";
     const hasList = !!suggestions?.length && !isPassword;
@@ -493,19 +495,28 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
       : isSoft
         ? ""
         : focused
-        ? "ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
-        : "ring-1 ring-[#F7F7F6] dark:ring-border/60";
+          ? "ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
+          : "ring-1 ring-[#F7F7F6] dark:ring-border/60";
     const shadow = hasError || focused ? SHADOW_RAISED : cn(SHADOW_SURFACE, !disabled && SHADOW_TRAY);
+    // The default look is a flat #F6F7F6 field: no border, and a ring that only
+    // appears on focus, tinted and translucent so it never reads as a solid line.
+    const flatRing = hasError
+      ? "ring-4 ring-destructive/15"
+      : focused
+        ? "ring-4 ring-[color-mix(in_oklab,var(--field-accent)_14%,transparent)]"
+        : "ring-0";
     const surface = isBare
       ? ""
-      : cn(
-          "bg-card transition-shadow duration-500 motion-reduce:transition-none",
-          SOFT,
-          radius,
-          ring,
-          shadow,
-          isSoft && size.soft,
-        );
+      : isDefault
+        ? cn("transition-shadow duration-300 motion-reduce:transition-none", SOFT, radius, FIELD_BG, flatRing)
+        : cn(
+            "bg-card transition-shadow duration-500 motion-reduce:transition-none",
+            SOFT,
+            radius,
+            ring,
+            shadow,
+            isSoft && size.soft,
+          );
 
     /* ---- well (what holds the content) ---- */
     const well = cn(
