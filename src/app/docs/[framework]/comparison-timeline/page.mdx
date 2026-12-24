@@ -1,0 +1,111 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("comparison-timeline");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Comparison Timeline
+
+A scroll-driven comparison of launch times: a playhead crosses a ruler of weeks while each competitor's lane fills block by block with the work it leaves out, and your own lane launches on day one.
+
+<ExampleShowcase headingLevel={2}
+  name="comparison-timeline"
+  columns={1}
+  minHeight={780}
+  installation={<Installation name="comparison-timeline" usage="below" />}
+  examples={[
+    {
+      title: "Comparison Timeline: where the weeks go",
+      subheading: "Scroll inside the frame. The playhead moves across the weeks, each lane fills with the work it leaves out, and hovering a block explains it. On a phone the same facts become a table.",
+      propNotes: [
+        {
+          prop: "runway",
+          value: "28rem",
+          effect: "sets how far the reader scrolls while the section is pinned. The default is 180svh, which suits a full page.",
+        },
+      ],
+      usage: extractCode("src/preview/demos/comparison-timeline-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/ComparisonTimelineBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Comparison Timeline
+
+**What it is.** A "why choose us" section that shows time instead of a feature grid. Each competitor is a lane of `steps` (the work it leaves for you to build, with a `duration` in hours); your own lane launches on day zero and fills with the product you ship. A big day counter and one line per lane say what each is doing right now.
+
+**How it is built.** `position: sticky` pins the chart and GSAP ScrollTrigger maps scroll to the playhead on the nearest scrolling ancestor, or the window. Fills are clipped with `clip-path`, so hatching and tints keep their shape. Colours come from theme tokens; each lane's tint is its `color`, or a chart colour. Under `prefers-reduced-motion` it shows the finished timeline without pinning. Below the `md` breakpoint it renders a table (one row per step, one column per option) instead of the chart.
+
+**When to use it.** Use it where you compare yourself with alternatives on speed or effort. For a feature checklist, use <DocLink to="pricing">Pricing</DocLink>; for a dated history, use <DocLink to="animated-timeline">Animated Timeline</DocLink>.
+
+## For AI agents
+
+<AgentBrief name="comparison-timeline">
+
+**When to use**
+
+- A scroll-driven "time to launch" or "effort" comparison against two or three alternatives
+
+**When not to use**
+
+- A dated changelog or event history: use <DocLink to="animated-timeline">Animated Timeline</DocLink>
+
+**Agent notes**
+
+- Import `ComparisonTimeline` from `@/components/custom/blocks/ComparisonTimelineBlock`. `lanes` and `ours` are required; step `duration` is in hours.
+- Give it page height: it needs `runway` of scroll distance. Do not put it inside an `overflow: hidden` ancestor or the pinning stops.
+- Use steps with the same `id` across lanes for the same piece of work, so the phone table lines the rows up.
+- Put a footnote and a call-to-action in `footer`.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="mb-8 overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>lanes</code></td><td><code>ComparisonLane[]</code></td><td>Required</td><td>The competitors: <code>{"{ id, name, mark?, color?, steps }"}</code>. Steps run one after another.</td></tr>
+      <tr><td><code>ours</code></td><td><code>ComparisonOurs</code></td><td>Required</td><td>Your lane: <code>{"{ name, mark?, label?, milestones? }"}</code>. Milestone <code>at</code> is a share (0 to 1) of the timeline.</td></tr>
+      <tr><td><code>eyebrow</code>, <code>title</code>, <code>highlight</code>, <code>description</code></td><td><code>ReactNode</code></td><td>None</td><td>The heading block. <code>highlight</code> is a second line in the brand colour.</td></tr>
+      <tr><td><code>footer</code></td><td><code>ReactNode</code></td><td>None</td><td>Under the chart: a footnote, a button.</td></tr>
+      <tr><td><code>weekHours</code></td><td><code>number</code></td><td><code>40</code></td><td>Hours per ruler division.</td></tr>
+      <tr><td><code>dayHours</code></td><td><code>number</code></td><td><code>8</code></td><td>Hours per counted day.</td></tr>
+      <tr><td><code>runway</code></td><td><code>string</code></td><td><code>"180svh"</code></td><td>Scroll distance while pinned, any CSS length.</td></tr>
+      <tr><td><code>stageHeight</code></td><td><code>string</code></td><td><code>"100svh"</code></td><td>Height of the pinned stage. Match the height of the scrolling viewport.</td></tr>
+      <tr><td><code>labels</code></td><td><code>Partial&lt;ComparisonTimelineLabels&gt;</code></td><td>English defaults</td><td>Every printed word, for translation or rewording.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### ComparisonStep
+
+<div className="mb-8 overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>label</code>, <code>duration</code></td><td><code>string</code>, <code>string</code>, <code>number</code></td><td>Required. <code>duration</code> is in hours.</td></tr>
+      <tr><td><code>short</code></td><td><code>string</code></td><td>A name that fits a small block. Defaults to <code>label</code>.</td></tr>
+      <tr><td><code>description</code>, <code>note</code></td><td><code>string</code></td><td>Shown on the hover card: what it is, and what this lane gives you of it.</td></tr>
+      <tr><td><code>icon</code></td><td><code>ComponentType</code></td><td>A Lucide or animated icon.</td></tr>
+      <tr><td><code>coverage</code></td><td><code>"missing" | "partial"</code></td><td>The mark in the phone table. Default <code>"missing"</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<DocsJsonLd slug="comparison-timeline" />

@@ -8,7 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Navbar
 
-Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
+Six navbars: an online-store header, a floating pill, a SaaS mega menu, a plain bar with dropdowns, the same bar on frosted glass, and a SaaS bar whose glass pill grows into the bar as you scroll.
 
 export const usageStore = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
 
@@ -38,6 +38,19 @@ export const usageSimpleCenter = `import { NavbarSimpleGlassBlock } from "@/comp
 
 export default function SiteHeader() {
   return <NavbarSimpleGlassBlock color="primary" logoText="Lumen" layout="center" />;
+}`;
+
+export const usageSaas = `import { NavbarSaasBlock } from "@/components/custom/blocks/NavbarSaasBlock";
+
+export default function SiteHeader() {
+  return <NavbarSaasBlock logoText="Lumen" />;
+}`;
+
+export const usageSaasScrolled = `import { NavbarSaasBlock } from "@/components/custom/blocks/NavbarSaasBlock";
+
+// \`scrolled\` forces the full-width bar; leave it out and the bar follows the page's scroll.
+export default function SiteHeader() {
+  return <NavbarSaasBlock logoText="Lumen" scrolled />;
 }`;
 
 <ExampleShowcase headingLevel={2}
@@ -172,13 +185,45 @@ export default function SiteHeader() {
   ]}
 />
 
+<ExampleShowcase
+  name="navbar-saas"
+  columns={1}
+  minHeight={360}
+  installation={<Installation name="navbar-saas" usage="below" />}
+  examples={[
+    {
+      title: "Navbar SaaS: a glass pill that grows into the bar",
+      subheading: "At the top of the page the frosted glass hugs the centre links. Scroll the page and it grows into a full-width bar.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "scrolled",
+          value: "true",
+          effect: "to hold the full-width bar, as below. Leave it out and the bar follows the page's scroll.",
+        },
+      ],
+      props: { logoText: "Lumen", scrolled: false },
+      align: "top",
+      usage: usageSaas,
+      code: extractCode("src/components/custom/blocks/NavbarSaasBlock.tsx"),
+    },
+    {
+      title: "Scrolled: the full-width bar",
+      props: { logoText: "Lumen", scrolled: true },
+      align: "top",
+      usage: usageSaasScrolled,
+      code: extractCode("src/components/custom/blocks/NavbarSaasBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Navbar
 
-**What it is.** Five navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns and a `layout` of `left` or `center`, and `navbar-simple-glass` is the same bar on a frosted surface. All collapse into a slide-in menu on phones.
+**What it is.** Six navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns and a `layout` of `left` or `center`, and `navbar-simple-glass` is the same bar on a frosted surface. `navbar-saas` is a SaaS bar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar on scroll, with a gradient call to action. All collapse into a slide-in menu on phones.
 
-**How it is built.** Composed from this library's own <DocLink to="popover">Popover</DocLink>, <DocLink to="dialog">Dialog</DocLink> and <DocLink to="drawer">Drawer</DocLink>, with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The three SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
+**How it is built.** Composed from this library's own <DocLink to="popover">Popover</DocLink>, <DocLink to="dialog">Dialog</DocLink> and <DocLink to="drawer">Drawer</DocLink>, with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
 
-**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else, or `navbar-simple-glass` over imagery. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
+**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else, or `navbar-simple-glass` over imagery, and `navbar-saas` over a hero when you want the glass to react to scroll. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
 
 ## For AI agents
 
@@ -196,8 +241,8 @@ export default function SiteHeader() {
 
 **Agent notes**
 
-- These are five separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple` or `navbar-simple-glass`), then install only that one.
-- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }` or `{ NavbarSimpleGlassBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
+- These are six separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple`, `navbar-simple-glass` or `navbar-saas`), then install only that one.
+- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }`, `{ NavbarSimpleGlassBlock }` or `{ NavbarSaasBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
 - The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
 </AgentBrief>
@@ -340,6 +385,23 @@ export default function SiteHeader() {
   </table>
 </div>
 
+### Navbar SaaS
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>items</code></td><td><code>NavItem[]</code></td><td>Sample menu</td><td>Links and Popover dropdowns, in the same shape as Navbar Mega. The glass pill wraps these links.</td></tr>
+      <tr><td><code>scrolled</code></td><td><code>boolean</code></td><td>Follows the page</td><td>Forces the full-width bar (<code>true</code>) or the pill (<code>false</code>).</td></tr>
+      <tr><td><code>sticky</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Sticks to the top of the page while scrolling.</td></tr>
+      <tr><td><code>children</code></td><td><code>ReactNode</code></td><td></td><td>A slot at the right, before the buttons, such as a theme switch.</td></tr>
+      <tr><td><code>signIn</code>, <code>cta</code>, <code>logoText</code>, <code>logo</code>, <code>homeHref</code>, <code>linkComponent</code></td><td></td><td></td><td>As in Navbar Simple. <code>cta</code> is drawn as the gradient pill with an icon chip.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair with <DocLink to="product-details">Product Details</DocLink> for the page a product card opens.
@@ -348,7 +410,7 @@ export default function SiteHeader() {
 
 ## Which navbar do I install?
 
-A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`, or `navbar-simple-glass` for a frosted bar. Each installs on its own.
+A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`, `navbar-simple-glass` for a frosted bar, or `navbar-saas` for a glass pill that grows into the bar on scroll. Each installs on its own.
 
 ## How do I connect my own cart?
 

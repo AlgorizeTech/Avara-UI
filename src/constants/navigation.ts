@@ -551,6 +551,24 @@ const rawNavigation: NavigationItem[] = [
         ],
       },
       {
+        label: "Comparison Timeline",
+        slug: "comparison-timeline",
+        badge: "New",
+        addedOn: "2026-12-24",
+        keywords: [
+          "comparison",
+          "compare",
+          "launch timeline",
+          "why choose us",
+          "versus",
+          "competitors",
+          "scroll timeline",
+          "time to launch",
+          "race",
+          "alternatives",
+        ],
+      },
+      {
         label: "Auth Forms",
         slug: "auth-forms", badge: "Updated", updatedOn: "2026-12-16",
         keywords: [
@@ -707,7 +725,7 @@ const rawNavigation: NavigationItem[] = [
           "honeycomb", "hexagon", "mosaic", "norway", "travel", "nature",
           "carousel", "slider", "tour", "queue", "glass", "autoplay",
           "fashion", "lookbook", "editorial", "clothing", "store", "tilt",
-          "support", "ai", "saas", "bento", "counter", "cta",
+          "support", "ai", "saas", "saas hero", "connectors", "announcement", "bento", "counter", "cta",
           "veloce", "orbique", "animora", "artora", "wordmark", "marvella", "template", "studio", "agency", "interiors", "video hero",
           "collage", "kindergarten", "school", "photos", "badge", "video", "playful",
           "typing", "typewriter", "bounce", "pet shop", "doctor", "healthcare",
@@ -740,7 +758,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Navbar",
         slug: "navbar", badge: "Updated", updatedOn: "2026-12-20",
-        keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "store", "cart", "search", "pill navbar", "floating navbar", "saas", "dropdown", "navigation", "top bar"],
+        keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "store", "cart", "search", "pill navbar", "floating navbar", "saas", "glass", "scroll", "dropdown", "navigation", "top bar"],
       },
       {
         label: "Platform Grid",
@@ -780,6 +798,11 @@ const rawNavigation: NavigationItem[] = [
         slug: "support-dashboard",
         badge: "Updated",
         keywords: ["support dashboard", "support desk", "helpdesk", "help desk", "ticket", "tickets", "inbox", "sla", "zendesk", "intercom", "customer support", "ai reply", "macros"],
+      },
+      {
+        label: "Blog Details",
+        slug: "blog-details", badge: "New", addedOn: "2026-12-24",
+        keywords: ["blog", "blog details", "blog post", "article", "single post", "reading progress", "author", "related articles", "sidebar", "breadcrumb", "saas blog"],
       },
       {
         label: "Newsletter",

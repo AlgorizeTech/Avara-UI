@@ -3,7 +3,7 @@
   "name": "navbar-pill",
   "title": "Navbar Pill",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
+  "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/navbar-nav-data.json",

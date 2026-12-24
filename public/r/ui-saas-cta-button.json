@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-saas-cta-button",
+  "title": "UI Saas Cta Button",
+  "author": "AlgorizeTech",
+  "description": "The call-to-action pill of the SaaS hero and navbar: a label and a round icon chip, in a primary gradient or a card-coloured secondary. Installs with them; you rarely add it yourself.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/ui-animated-icons.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/ui/saas-cta-button.tsx",
+      "content": "import React from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { ArrowUpRightIcon } from \"@/components/custom/ui/animated-icons\";\n\nexport interface SaasCtaButtonProps {\n  children: React.ReactNode;\n  /** Renders a link when given, a button otherwise. */\n  href?: string;\n  onClick?: React.MouseEventHandler<HTMLElement>;\n  /** `primary` is a gradient pill with a card-coloured chip; `secondary` swaps them. */\n  variant?: \"primary\" | \"secondary\";\n  /** `sm` is the navbar size. */\n  size?: \"default\" | \"sm\";\n  className?: string;\n  /** Replaces the arrow in the round chip. */\n  icon?: React.ReactNode;\n  /** In Next.js pass `next/link`. */\n  linkComponent?: React.ElementType;\n}\n\nconst GRADIENT =\n  \"bg-[linear-gradient(110deg,color-mix(in_oklab,var(--primary)_72%,white)_0%,var(--primary)_50%,color-mix(in_oklab,var(--primary)_82%,black)_100%)]\";\n\nconst VARIANT = {\n  primary: cn(\n    GRADIENT,\n    \"text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_28px_-14px_color-mix(in_oklab,var(--primary)_80%,transparent)] hover:brightness-105\",\n  ),\n  secondary:\n    \"bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-foreground/[0.04]\",\n} as const;\n\nconst CHIP = {\n  primary: \"bg-card text-primary shadow-sm\",\n  secondary: cn(GRADIENT, \"text-primary-foreground\"),\n} as const;\n\nconst SIZE = {\n  default: { pill: \"h-12 gap-3 pl-6 text-[0.9375rem]\", chip: \"size-10\" },\n  sm: { pill: \"h-10 gap-2 pl-4 text-sm\", chip: \"size-8\" },\n} as const;\n\n/**\n * The call-to-action pill of the SaaS hero and navbar: a label and a round\n * icon chip on the right. Painted from the theme's `--primary`, so presets and\n * dark mode recolour it.\n */\nexport function SaasCtaButton({\n  children,\n  href,\n  onClick,\n  variant = \"primary\",\n  size = \"default\",\n  className,\n  icon,\n  linkComponent: Link = \"a\",\n}: SaasCtaButtonProps) {\n  const Comp: React.ElementType = href ? Link : \"button\";\n  const sizes = SIZE[size];\n  return (\n    <Comp\n      {...(href ? { href } : { type: \"button\" })}\n      onClick={onClick}\n      className={cn(\n        \"group relative inline-flex shrink-0 items-center justify-between whitespace-nowrap rounded-full py-1 pr-1 font-medium outline-none transition-[filter,background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] motion-reduce:transition-none\",\n        sizes.pill,\n        VARIANT[variant],\n        className,\n      )}\n    >\n      {children}\n      <span\n        aria-hidden\n        className={cn(\"flex shrink-0 items-center justify-center rounded-full [&_svg]:size-4\", sizes.chip, CHIP[variant])}\n      >\n        {icon ?? (\n          <ArrowUpRightIcon\n            animated={false}\n            className=\"transition-transform duration-300 group-hover:rotate-45 motion-reduce:transition-none\"\n          />\n        )}\n      </span>\n    </Comp>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/saas-cta-button.tsx"
+    }
+  ],
+  "docs": "Not used on its own. Named export: SaasCtaButton and the SaasCtaButtonProps type. `href` renders a link (`linkComponent` takes your router's Link), otherwise a button; `variant` primary | secondary, `size` default | sm, `icon` replaces the arrow.",
+  "categories": [
+    "marketing",
+    "utilities"
+  ],
+  "type": "registry:ui"
+}

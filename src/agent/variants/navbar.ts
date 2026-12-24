@@ -1,13 +1,13 @@
 import type { PageVariants } from "./types";
 
 /**
- * Navbar: five separate registry items (`navbar`, `navbar-pill`, `navbar-mega`,
- * `navbar-simple`, `navbar-simple-glass`).
+ * Navbar: six separate registry items (`navbar`, `navbar-pill`, `navbar-mega`,
+ * `navbar-simple`, `navbar-simple-glass`, `navbar-saas`).
  * Claims come from src/app/docs/[framework]/navbar/page.mdx.
  */
 export const navbar: PageVariants = {
   slug: "navbar",
-  intro: "A site header in four designs: a store header, a floating pill, a mega-menu bar and a simple everyday header.",
+  intro: "A site header in several designs: a store header, a floating pill, a mega-menu bar, a SaaS glass bar and a simple everyday header.",
   gotchas: ["Each design is its own item; install only the one the user picks. Both simple headers take `layout`; set it from the index."],
   variants: [
     {
@@ -72,6 +72,18 @@ export const navbar: PageVariants = {
       example: "Centered and glass",
       props: { layout: "center" },
       setProps: { layout: "center" },
+    },
+    {
+      id: "saas",
+      group: "Specialised bars",
+      label: "SaaS glass navbar",
+      summary: "A glass pill around the centre links that grows into a full-width bar on scroll, with a gradient call to action.",
+      bestFor: ["a SaaS landing page with a hero under the header"],
+      avoidIf: ["you need a store cart or search", "your page has no scroll"],
+      traits: ["glass pill", "grows on scroll", "gradient call to action", "popover dropdowns"],
+      item: "navbar-saas",
+      demo: "navbar-saas",
+      example: "Navbar SaaS: a glass pill that grows into the bar",
     },
   ],
 };

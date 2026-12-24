@@ -3,7 +3,7 @@
   "name": "navbar-mega",
   "title": "Navbar Mega",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+  "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/navbar-nav-data.json",

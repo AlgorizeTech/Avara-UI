@@ -128,7 +128,7 @@ export const COMPONENT_TYPES = {
 		description: "Features, stats, pricing, social proof and sign-ups.",
 		icon: Megaphone,
 		kind: "section",
-		slugs: ["bento-showcase", "platform-grid", "data-flow", "counter-section", "cta-section", "pricing", "reviews", "faq-section", "newsletter", "waitlist"],
+		slugs: ["bento-showcase", "platform-grid", "data-flow", "counter-section", "cta-section", "pricing", "reviews", "faq-section", "newsletter", "blog-details", "waitlist"],
 	},
 	chrome: {
 		label: "Headers & Footers",
