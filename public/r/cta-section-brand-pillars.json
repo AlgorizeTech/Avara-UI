@@ -3,7 +3,7 @@
   "name": "cta-section-brand-pillars",
   "title": "Cta Section Brand Pillars",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Brand pillars. Skip the question if the user already named one. Call-to-action section, brand pillars: an interconnected call to action with service cards and a synchronised scorecard with animated progress meters.",
+  "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Brand pillars. Skip the question if the user already named one. Call-to-action section, brand pillars: an interconnected call to action with service cards and a synchronised scorecard with animated progress meters.",
   "dependencies": [
     "lucide-react"
   ],

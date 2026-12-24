@@ -573,6 +573,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "layout"],
     docs: "Named exports: CtaSectionOfferShowcase and its CtaSectionOfferShowcaseProps type. Accepts badge, heading, subheading, price, compareAtPrice, currency, period, savingsText, ctaText, ctaHref, footnote, images or mediaItems, enableHoverSlowdown and color. Pulls in ui-cta-section-kit.",
   },
+  "cta-section-tablet": {
+    description:
+      "Call-to-action section, tablet: a headline with two buttons beside a tilted tablet that shows your product, on a soft card.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: CtaSectionTablet and its CtaSectionTabletProps type. Accepts heading (use \n for a line break; text after it is muted), subheading, primaryCtaText, primaryCtaHref, secondaryCtaText (empty hides the button), secondaryCtaHref, previewImage, avatars and className. Self-contained: no other registry items.",
+  },
   "cta-section-concentric-portal": {
     description:
       "Call-to-action section, concentric portal: a circular lens that expands as you scroll, ringed by orbiting monospace text on a canvas.",

@@ -117,6 +117,7 @@
     "src/components/custom/blocks/CtaSectionMobileAppBlock.tsx",
     "src/components/custom/blocks/CtaSectionOfferShowcaseBlock.tsx",
     "src/components/custom/blocks/CtaSectionSubscribeFolderBlock.tsx",
+    "src/components/custom/blocks/CtaSectionTabletBlock.tsx",
     "src/components/custom/blocks/CtaSignupBlock.tsx",
     "src/components/custom/blocks/CursorAnimationBlock.tsx",
     "src/components/custom/blocks/CurvedCarouselBlock.tsx",

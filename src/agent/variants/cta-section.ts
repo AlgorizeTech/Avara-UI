@@ -64,6 +64,18 @@ export const ctaSection: PageVariants = {
       example: "Offer Showcase",
     },
     {
+      id: "tablet",
+      group: "Offers and apps",
+      label: "Tablet showcase",
+      summary: "A headline and two buttons beside a tilted tablet that previews the product, on a soft card.",
+      bestFor: ["a SaaS or tool close that should show the product beside the ask"],
+      avoidIf: ["you have no product UI to hint at", "you want a bare email box"],
+      traits: ["tilted tablet mockup", "primary and outlined buttons", "theme tokens only"],
+      item: "cta-section-tablet",
+      demo: "cta-section-tablet",
+      example: "Tablet Showcase",
+    },
+    {
       id: "mobile-app",
       group: "Offers and apps",
       label: "Mobile app showcase",
