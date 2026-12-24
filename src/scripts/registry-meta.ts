@@ -249,6 +249,14 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "layout", "scroll"],
     docs: "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ARC_COLOR_PRESETS and the ArcProcessStep, ArcProcessProps types. Props: steps ({ id, stepNumber, title, description, icon, meta? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, autoPlay, autoPlayInterval. Page scroll, wheel, drag, arrow keys and the dots all move the ring; auto-play pauses on hover and when off screen. Installs ui-process-kit and ui-animated-icons. No animation library.",
   },
+  "comparison-timeline": {
+    title: "Comparison Timeline",
+    description:
+      "A scroll-driven comparison of launch times: a playhead crosses a ruler of weeks while each competitor's lane fills block by block with the work it leaves out, and your own lane launches on day one. Phones get a comparison table.",
+    categories: ["marketing", "layout", "scroll"],
+    docs: "Named export: ComparisonTimeline, plus the ComparisonLane, ComparisonStep, ComparisonOurs and ComparisonTimelineLabels types. Props: lanes ({ id, name, mark?, color?, steps: { id, label, short?, description?, note?, icon?, duration, coverage? }[] }), ours ({ name, mark?, label?, milestones? }), eyebrow, title, highlight, description, footer, weekHours, dayHours, runway, stageHeight, labels. Step `duration` is in hours. Pins with position: sticky and is driven by GSAP ScrollTrigger on the nearest scrolling ancestor (or the window), so it needs real page height; `runway` sets how far the reader scrolls while it is pinned and `stageHeight` should match the scrolling viewport (default 100svh). Under prefers-reduced-motion it shows the finished timeline without pinning.",
+    usageDependencies: ["button"],
+  },
   "process-timeline": {
     title: "Process Timeline",
     description:
@@ -1261,6 +1269,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["navigation", "marketing"],
     docs: "Named exports: NavbarSimpleGlassBlock (also default) and the type NavbarSimpleGlassProps. Props: items (NavItem), layout ('left' | 'center'), children (a slot at the right, for a theme switch), signIn, cta, color, logoText or logo, sticky, linkComponent. Dropdowns are the popover item and open on click. Below md the links move into the mobile menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Pulls in ui-navbar-simple-kit.",
   },
+  "navbar-saas": {
+    description:
+      "A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
+    categories: ["navigation", "marketing"],
+    docs: "Named exports: NavbarSaasBlock (also default) and the types NavbarSaasProps, NavItem, NavLeaf and NavAction. Props: items (NavItem; dropdowns open on click), signIn, cta, children (a slot at the right, for a theme switch), logoText or logo, homeHref, sticky, scrolled, linkComponent. `scrolled` forces the bar or pill state; left out, the bar follows the page's scroll. Below md the links move into the drawer menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Composed from the popover, ui-navbar-kit and ui-saas-cta-button items.",
+  },
   "navbar-nav-data": {
     description:
       "The sample menu behind the Pill, Mega and Simple navbars: a Product, Solutions and Resources menu with icons, plus five pill links. Installs with them; replace it with your own.",
@@ -1272,6 +1286,12 @@ export const META: Record<string, ItemMeta> = {
       "The shared bar of the Simple navbars: logo, links with Popover dropdowns, actions and the phone menu, on a surface each design chooses. Installs with a Simple navbar; you rarely add it yourself.",
     categories: ["navigation", "marketing"],
     docs: "Not used on its own: navbar-simple and navbar-simple-glass import it. Named exports: NavbarSimpleEngine (takes a `surface` class string) and the NavbarSimpleProps type.",
+  },
+  "ui-saas-cta-button": {
+    description:
+      "The call-to-action pill of the SaaS hero and navbar: a label and a round icon chip, in a primary gradient or a card-coloured secondary. Installs with them; you rarely add it yourself.",
+    categories: ["marketing", "utilities"],
+    docs: "Not used on its own. Named export: SaasCtaButton and the SaasCtaButtonProps type. `href` renders a link (`linkComponent` takes your router's Link), otherwise a button; `variant` primary | secondary, `size` default | sm, `icon` replaces the arrow.",
   },
   "ui-navbar-kit": {
     description:
@@ -1736,6 +1756,18 @@ export const META: Record<string, ItemMeta> = {
       "A product hero on a soft grey ground: a headline that rises in word by word, one line and one call to action, then a bento of frosted cards — integrations, two figures that count up, two portraits and a team card with faces scattered over it. Use it as the opening section of a SaaS or AI product site.",
     categories: ["marketing", "layout"],
     docs: "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, animated-typography and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`.",
+  },
+  "saas-hero": {
+    description:
+      "A SaaS product hero: a dismissible announcement bar, a laurel badge, a headline that blurs in word by word with a gradient last line, two pill calls to action and a stage where provider tiles feed a checklist card through dotted connectors with travelling dots. Use it as the opening section of a SaaS starter or platform site.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: SaasHero (also default), with the part SaasHero.Card, and the types SaasHeroProps, SaasHeroTile, SaasHeroAction and SaasHeroCardProps. Pass `announcement`, `badge` ({ title, byline, href }), `headline` (string[], one per line; the last takes the gradient), `description`, `primaryCta` and `secondaryCta` ({ label, href or onClick }) and `tiles` ({ left, right }, up to three { name, logo } per side). Children fill the stage: `SaasHero.Card` is the checklist card (`badge`, `title`, `description`, `author`, `count`, `countLabel`, `prompt`, `avatars`), or place any card. From lg the tiles join the card by dotted connectors; below it they become a row under the card. Composed from the glass-panel, avatar-stack, animated-number, ui-hero-reveal and ui-saas-cta-button items, which install alongside it. Colours follow the theme's primary. Dots and the count-up stop under reduced motion. `linkComponent` takes your router's Link.",
+  },
+  "blog-details": {
+    description:
+      "The page of one article: a breadcrumb, category pills, a title and an author line that settle in, a wide cover, a body that styles plain HTML, a back link, and a sticky sidebar with an author card and related articles. A thin bar fills as the page is read. Use it as the /blog/[slug] page of a product or marketing site.",
+    categories: ["marketing", "layout"],
+    docs: "Named export: BlogDetails (also default), with the parts Header, Layout, Article, Cover, Content, BackLink, Sidebar, AuthorCard and Related, and the types BlogDetailsProps, BlogDetailsHeaderProps, BlogDetailsAuthor, BlogDetailsCategory and BlogDetailsRelated. BlogDetails is the page frame; place `Header` then `Layout`. Header takes `title`, `breadcrumb` ({ label, href? }[]), `categories` ({ name, href? }[]), `author` ({ name, avatar?, href? }), `date`, `dateTime` and `progress` (the reading bar, default on). Layout holds an `Article` (with `Cover`, `Content` and `BackLink`) and an optional `Sidebar` (with `AuthorCard` and `Related`); an Article with no Sidebar is centred at reading width. Content styles plain HTML (p, h2, h3, ul, ol, blockquote, img, pre, a), so a CMS body or MDX renders without a typography plugin. Composed from the breadcrumb, glass-panel, avatar and ui-hero-reveal items, which install alongside it. Plain CSS; reduced motion shows the end state. `linkComponent` takes your router's Link on Header, BackLink, AuthorCard and Related.",
   },
   "circular-text": {
     description:

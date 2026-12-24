@@ -231,6 +231,9 @@
   "verification-stack-motion": {
     "verification-stack-perspective-kyc-onboarding-steps": "Verification Stack — Verification Stack: perspective KYC & onboarding steps"
   },
+  "blog-page": {
+    "filters-search-grid-and-pagination": "Blog Page — Filters, search, grid and pagination"
+  },
   "book-appointment": {
     "clinic-booking-page": "Book Appointment — Clinic booking page"
   },
@@ -385,6 +388,9 @@
     "linear": "Command Palette — Linear",
     "nested": "Command Palette — Nested",
     "ask-ai": "Command Palette — Ask AI"
+  },
+  "comparison-timeline": {
+    "comparison-timeline-where-the-weeks-go": "Comparison Timeline — Comparison Timeline: where the weeks go"
   },
   "component-wall": {
     "build-interactive-interfaces": "Component Wall — Build interactive interfaces"
@@ -730,6 +736,9 @@
   "support-hero": {
     "headline-call-to-action-six-cards": "Support Hero — Headline, call to action, six cards"
   },
+  "saas-hero": {
+    "announcement-headline-two-actions-and-a-connected-card": "Saas Hero — Announcement, headline, two actions and a connected card"
+  },
   "collage-hero": {
     "a-bright-place": "Collage Hero — A bright place"
   },
@@ -936,6 +945,10 @@
   },
   "navbar-simple-glass": {
     "centered-and-glass": "Navbar Simple Glass — Centered and glass"
+  },
+  "navbar-saas": {
+    "navbar-saas-a-glass-pill-that-grows-into-the-bar": "Navbar Saas — Navbar SaaS: a glass pill that grows into the bar",
+    "scrolled-the-full-width-bar": "Navbar Saas — Scrolled: the full-width bar"
   },
   "navigation-menu": {
     "with-dropdown-panels": "Navigation Menu — With dropdown panels",

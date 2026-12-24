@@ -3,7 +3,7 @@
   "name": "navbar-simple",
   "title": "Navbar Simple",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+  "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-navbar-simple-kit.json"

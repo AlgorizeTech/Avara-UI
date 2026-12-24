@@ -396,6 +396,85 @@ export default function Hero() {
   ]}
 />
 
+export const usageSaasHero = `"use client";
+
+import { SaasHero } from "@/components/custom/blocks/SaasHeroBlock";
+import { DiscordIcon, GitHubIcon, GoogleCalendarIcon, OpenAIIcon, SlackIcon, StripeIcon } from "@/components/custom/blocks/Icons";
+
+const AVATARS = [
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg", alt: "Marcus" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg", alt: "Elena" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg", alt: "Daniel" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg", alt: "Priya" },
+];
+
+export default function Hero() {
+  return (
+    <SaasHero
+      announcement={{ text: "New: 14 theme presets and a live theme customizer.", linkLabel: "See pricing", href: "#pricing" }}
+      badge={{ title: "SaaS Starter Kit", byline: "by Algorizetech", href: "#" }}
+      headline={["Skip the setup.", "Ship your SaaS."]}
+      description="Authentication, roles, billing, email and analytics are already built and wired to a typed API. Plug in your providers and launch."
+      primaryCta={{ label: "Get Started", href: "#start" }}
+      secondaryCta={{ label: "View pricing", href: "#pricing" }}
+      tiles={{
+        left: [
+          { name: "Stripe", logo: <StripeIcon size={28} /> },
+          { name: "Slack", logo: <SlackIcon /> },
+          { name: "GitHub", logo: <GitHubIcon size={28} /> },
+        ],
+        right: [
+          { name: "Google Calendar", logo: <GoogleCalendarIcon size={28} /> },
+          { name: "Discord", logo: <DiscordIcon size={28} /> },
+          { name: "OpenAI", logo: <OpenAIIcon size={28} /> },
+        ],
+      }}
+    >
+      <SaasHero.Card
+        badge="Launch checklist"
+        title="Take your first payment, end to end"
+        description="Sign up, create a role, invite the team, test checkout and make a protected API call. Six steps, all in the dashboard."
+        author={{ avatar: AVATARS[0].src, name: "You", time: "just now" }}
+        count={6}
+        prompt={
+          <>
+            Invite my team as <span className="text-primary">editors</span> and give{" "}
+            <span className="text-primary">billing access</span> to the owner
+          </>
+        }
+        avatars={AVATARS}
+      />
+    </SaasHero>
+  );
+}
+`;
+
+<ExampleShowcase
+  name="saas-hero"
+  columns={1}
+  installation={<Installation name="saas-hero" usage="below" />}
+  examples={[
+    {
+      title: "Announcement, headline, two actions and a connected card",
+      subheading: "From lg up, provider tiles feed the card through dotted connectors; below that they become a row under it.",
+      propNotes: [
+        {
+          prop: "tiles",
+          effect: "takes up to three `{ name, logo }` per side. `logo` is any element, such as an icon or an `<img>`.",
+        },
+        {
+          prop: "children",
+          effect: "fill the stage. `SaasHero.Card` is the checklist card; place any card of your own instead.",
+        },
+      ],
+      props: { rounded: true },
+      usage: usageSaasHero,
+      code: extractCode("src/components/custom/blocks/SaasHeroBlock.tsx"),
+      minHeight: 760,
+    },
+  ]}
+/>
+
 export const usageCollage = `"use client";
 
 import { CollageHero } from "@/components/custom/blocks/CollageHeroBlock";
@@ -1575,6 +1654,53 @@ The call to action is a `Button`. Give `cta` an `onClick`, or an `href` to navig
 
 A <code>GlassPanel</code> that takes part in the reveal: <code>shape="tile"</code>, <code>interactive</code>, three columns wide and <code>13rem</code> tall at <code>lg</code>. All <code>GlassPanel</code> props apply.
 
+## SaaS Hero
+
+A product hero for a SaaS starter or platform site: a dismissible announcement, a laurel badge, a headline that blurs in word by word with a gradient last line, two pill calls to action, and a stage where provider tiles feed a checklist card through dotted connectors with a dot travelling along each line.
+
+`SaasHero` is built from library pieces: the card is a <DocLink to="glass-panel">Glass Panel</DocLink>, the faces are an <DocLink to="avatar-stack">Avatar Stack</DocLink>, the count is an <DocLink to="animated-number">Animated Number</DocLink>, and the calls to action are one gradient pill, `ui-saas-cta-button`, shared with the <DocLink to="navbar">SaaS navbar</DocLink>. Everything is painted from `--primary`, so presets and dark mode recolour it.
+
+### The stage
+
+From `lg` up the stage is a fixed 1028 by 330 drawing that scales with its width, so lines, arrowheads and tiles keep their proportions: three tiles each side, joined to the card by dotted brackets. Below `lg` the same tiles sit in one row under the card. The card is whatever you pass as `children`; `SaasHero.Card` is the launch-checklist card. Under `prefers-reduced-motion` the lines stay and the travelling dots and the count-up stop.
+
+### Props Reference
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>headline</code></td><td><code>string[]</code></td><td></td><td>One string per line. The last line takes the gradient when there is more than one.</td></tr>
+      <tr><td><code>description</code></td><td><code>string</code></td><td></td><td>The line under the headline.</td></tr>
+      <tr><td><code>announcement</code></td><td><code>{"{ text, linkLabel?, href? }"}</code></td><td></td><td>A dark bar above the hero that the visitor can dismiss.</td></tr>
+      <tr><td><code>badge</code></td><td><code>{"{ title, byline, href? }"}</code></td><td></td><td>The laurel mark above the headline.</td></tr>
+      <tr><td><code>primaryCta</code>, <code>secondaryCta</code></td><td><code>{"{ label, href?, onClick? }"}</code></td><td></td><td>A link when there is an <code>href</code>, a button otherwise.</td></tr>
+      <tr><td><code>tiles</code></td><td><code>{"{ left?, right? }"}</code></td><td></td><td>Up to three <code>{"{ name, logo }"}</code> per side.</td></tr>
+      <tr><td><code>children</code></td><td><code>ReactNode</code></td><td></td><td>The card in the middle of the stage.</td></tr>
+      <tr><td><code>linkComponent</code></td><td><code>ElementType</code></td><td><code>"a"</code></td><td>In Next.js pass <code>next/link</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+#### SaasHero.Card
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>badge</code>, <code>title</code>, <code>description</code></td><td><code>string</code></td><td></td><td>The status chip, the card's title and its line of text.</td></tr>
+      <tr><td><code>author</code></td><td><code>{"{ avatar, name, time }"}</code></td><td></td><td>The row under the text.</td></tr>
+      <tr><td><code>count</code>, <code>countLabel</code></td><td><code>number</code>, <code>string</code></td><td><code>"steps"</code></td><td>The figure that counts up beside the chevron.</td></tr>
+      <tr><td><code>prompt</code></td><td><code>ReactNode</code></td><td></td><td>The line in the prompt bar. Wrap words in a <code>text-primary</code> span to accent them.</td></tr>
+      <tr><td><code>avatars</code></td><td><code>StackAvatar[]</code></td><td></td><td>Faces at the end of the prompt bar; three show.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Collage Hero
 
 A hero for a place that is warm and busy — a kindergarten here, but any studio, school or workshop: a badge whose name turns around a mark, a serif headline with two words in colour, hashtag pills, a collage of photographs in five staggered columns, and a footer with a quote and a watch-video trigger.
@@ -1919,7 +2045,7 @@ A lightweight hero with a pointer-following sun orb, typographic curtain buttons
 
 **Agent notes**
 
-- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `collage-hero`, `bento-cascade-hero`, `solar-snapshot-hero`, `veloce-hero`, `orbique-hero`, `animora-hero`, `artora-hero`, `wordmark-hero`, `marvella-hero` or `hero`. Installing `hero` also installs the Bento Cascade and Solar Snapshot heroes.
+- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `saas-hero`, `collage-hero`, `bento-cascade-hero`, `solar-snapshot-hero`, `veloce-hero`, `orbique-hero`, `animora-hero`, `artora-hero`, `wordmark-hero`, `marvella-hero` or `hero`. Installing `hero` also installs the Bento Cascade and Solar Snapshot heroes.
 - Import from `@/components/custom/blocks/<Name>Block`, for example `{ HoneycombHero }` from `HoneycombHeroBlock` or `{ HeroBlock }` from `HeroBlock`. Use the Props Reference under each section for the data shape; most heroes need photos you supply.
 - Pass `linkComponent={Link}` from `next/link` in Next.js; the blocks never import it.
 
