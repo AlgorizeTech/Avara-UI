@@ -3,7 +3,7 @@
   "name": "cta-section-subscribe-folder",
   "title": "Cta Section Subscribe Folder",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Subscribe folder. Skip the question if the user already named one. Call-to-action section, subscribe folder: a newsletter card with an email field, a liquid-fill Subscribe button, cycling highlight cards and a hanging sponsor tab.",
+  "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Subscribe folder. Skip the question if the user already named one. Call-to-action section, subscribe folder: a newsletter card with an email field, a liquid-fill Subscribe button, cycling highlight cards and a hanging sponsor tab.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/liquid-fill-button.json",

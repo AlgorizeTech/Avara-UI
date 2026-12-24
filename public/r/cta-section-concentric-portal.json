@@ -3,7 +3,7 @@
   "name": "cta-section-concentric-portal",
   "title": "Cta Section Concentric Portal",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Concentric portal. Skip the question if the user already named one. Call-to-action section, concentric portal: a circular lens that expands as you scroll, ringed by orbiting monospace text on a canvas.",
+  "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Concentric portal. Skip the question if the user already named one. Call-to-action section, concentric portal: a circular lens that expands as you scroll, ringed by orbiting monospace text on a canvas.",
   "dependencies": [
     "lucide-react"
   ],
