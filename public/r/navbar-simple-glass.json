@@ -3,7 +3,7 @@
   "name": "navbar-simple-glass",
   "title": "Navbar Simple Glass",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
+  "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-navbar-simple-kit.json"

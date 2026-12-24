@@ -152,7 +152,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
 - `video-accordion`: 2 variants. All live: https://avaraui.com/view/video-accordion
 - `hover-peek`: 4 variants. All live: https://avaraui.com/view/hover-peek
-- `navbar`: 5 variants. All live: https://avaraui.com/view/navbar
+- `navbar`: 6 variants. All live: https://avaraui.com/view/navbar
 - `platform-grid`: 5 variants. All live: https://avaraui.com/view/platform-grid
 - `top-destinations`: 2 variants. All live: https://avaraui.com/view/top-destinations
 

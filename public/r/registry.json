@@ -1149,6 +1149,34 @@
       "docs": "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, star-rating, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className."
     },
     {
+      "name": "blog-details",
+      "type": "registry:component",
+      "title": "Blog Details",
+      "author": "AlgorizeTech",
+      "description": "The page of one article: a breadcrumb, category pills, a title and an author line that settle in, a wide cover, a body that styles plain HTML, a back link, and a sticky sidebar with an author card and related articles. A thin bar fills as the page is read. Use it as the /blog/[slug] page of a product or marketing site.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/breadcrumb.json",
+        "https://avaraui.com/r/glass-panel.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-avatar.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/BlogDetailsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/BlogDetailsBlock.tsx"
+        }
+      ],
+      "docs": "Named export: BlogDetails (also default), with the parts Header, Layout, Article, Cover, Content, BackLink, Sidebar, AuthorCard and Related, and the types BlogDetailsProps, BlogDetailsHeaderProps, BlogDetailsAuthor, BlogDetailsCategory and BlogDetailsRelated. BlogDetails is the page frame; place `Header` then `Layout`. Header takes `title`, `breadcrumb` ({ label, href? }[]), `categories` ({ name, href? }[]), `author` ({ name, avatar?, href? }), `date`, `dateTime` and `progress` (the reading bar, default on). Layout holds an `Article` (with `Cover`, `Content` and `BackLink`) and an optional `Sidebar` (with `AuthorCard` and `Related`); an Article with no Sidebar is centred at reading width. Content styles plain HTML (p, h2, h3, ul, ol, blockquote, img, pre, a), so a CMS body or MDX renders without a typography plugin. Composed from the breadcrumb, glass-panel, avatar and ui-hero-reveal items, which install alongside it. Plain CSS; reduced motion shows the end state. `linkComponent` takes your router's Link on Header, BackLink, AuthorCard and Related."
+    },
+    {
       "name": "boarding-pass-envelope",
       "type": "registry:component",
       "title": "Boarding Pass Envelope",
@@ -2352,6 +2380,35 @@
         }
       ],
       "docs": "Named and default export: CommandPaletteNested, StatusIcon, PriorityIcon, DEFAULT_NESTED_PALETTE_STATE and the CommandPaletteNestedProps, NestedPaletteState types. Pass `contextId`, `contextTitle`, `nestedState` with `onNestedStateChange` (keep it in React state; without it the palette keeps its own copy), `placeholder` and `onItemClick`. Installs ui-command-palette-parts."
+    },
+    {
+      "name": "comparison-timeline",
+      "type": "registry:component",
+      "title": "Comparison Timeline",
+      "author": "AlgorizeTech",
+      "description": "A scroll-driven comparison of launch times: a playhead crosses a ruler of weeks while each competitor's lane fills block by block with the work it leaves out, and your own lane launches on day one. Phones get a comparison table.",
+      "categories": [
+        "marketing",
+        "layout",
+        "scroll"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ComparisonTimelineBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ComparisonTimelineBlock.tsx"
+        }
+      ],
+      "docs": "Named export: ComparisonTimeline, plus the ComparisonLane, ComparisonStep, ComparisonOurs and ComparisonTimelineLabels types. Props: lanes ({ id, name, mark?, color?, steps: { id, label, short?, description?, note?, icon?, duration, coverage? }[] }), ours ({ name, mark?, label?, milestones? }), eyebrow, title, highlight, description, footer, weekHours, dayHours, runway, stageHeight, labels. Step `duration` is in hours. Pins with position: sticky and is driven by GSAP ScrollTrigger on the nearest scrolling ancestor (or the window), so it needs real page height; `runway` sets how far the reader scrolls while it is pinned and `stageHeight` should match the scrolling viewport (default 100svh). Under prefers-reduced-motion it shows the finished timeline without pinning."
     },
     {
       "name": "component-wall",
@@ -7323,7 +7380,7 @@
       "type": "registry:component",
       "title": "Navbar",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
+      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
       "categories": [
         "navigation",
         "commerce"
@@ -7365,7 +7422,7 @@
       "type": "registry:component",
       "title": "Navbar Mega",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
       "categories": [
         "navigation",
         "marketing"
@@ -7425,7 +7482,7 @@
       "type": "registry:component",
       "title": "Navbar Pill",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
+      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
       "categories": [
         "navigation",
         "marketing"
@@ -7457,11 +7514,39 @@
       "docs": "Named exports: NavbarPillBlock (also default) and the types NavbarPillProps, NavbarPillLink. Props: links ({ label, href }, about six at most), activeHref or defaultActiveHref with onActiveChange, cta, signIn, color, logoText or logo, sticky, linkComponent. The active link gets aria-current=page. Below md the links move into the mobile menu (the drawer item, installed with ui-navbar-kit). Sample links live in navbar-nav-data.tsx, which installs alongside."
     },
     {
+      "name": "navbar-saas",
+      "type": "registry:component",
+      "title": "Navbar Saas",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
+      "categories": [
+        "navigation",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/navbar-nav-data.json",
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-navbar-kit.json",
+        "https://avaraui.com/r/ui-saas-cta-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavbarSaasBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavbarSaasBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: NavbarSaasBlock (also default) and the types NavbarSaasProps, NavItem, NavLeaf and NavAction. Props: items (NavItem; dropdowns open on click), signIn, cta, children (a slot at the right, for a theme switch), logoText or logo, homeHref, sticky, scrolled, linkComponent. `scrolled` forces the bar or pill state; left out, the bar follows the page's scroll. Below md the links move into the drawer menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Composed from the popover, ui-navbar-kit and ui-saas-cta-button items."
+    },
+    {
       "name": "navbar-simple",
       "type": "registry:component",
       "title": "Navbar Simple",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
       "categories": [
         "navigation",
         "marketing"
@@ -7484,7 +7569,7 @@
       "type": "registry:component",
       "title": "Navbar Simple Glass",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
+      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
       "categories": [
         "navigation",
         "marketing"
@@ -10567,6 +10652,40 @@
         }
       ],
       "docs": "Default export: RouteMap (also DEFAULT_ROUTE_STOPS, DEFAULT_ROUTE_PATH, RouteStop). `stops` take { id, label, detail?, lngLat }; `path` is the ordered [lng, lat] line from origin to destination. `live` animates a courier along it (about 40 s a loop, still under reduced motion); without it the planned route shows. `durationMin` drives the ETA text. The path is yours to supply: fetch it from a routing API."
+    },
+    {
+      "name": "saas-hero",
+      "type": "registry:component",
+      "title": "Saas Hero",
+      "author": "AlgorizeTech",
+      "description": "A SaaS product hero: a dismissible announcement bar, a laurel badge, a headline that blurs in word by word with a gradient last line, two pill calls to action and a stage where provider tiles feed a checklist card through dotted connectors with travelling dots. Use it as the opening section of a SaaS starter or platform site.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/animated-number.json",
+        "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/glass-panel.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-hero-reveal.json",
+        "https://avaraui.com/r/ui-saas-cta-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SaasHeroBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SaasHeroBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: SaasHero (also default), with the part SaasHero.Card, and the types SaasHeroProps, SaasHeroTile, SaasHeroAction and SaasHeroCardProps. Pass `announcement`, `badge` ({ title, byline, href }), `headline` (string[], one per line; the last takes the gradient), `description`, `primaryCta` and `secondaryCta` ({ label, href or onClick }) and `tiles` ({ left, right }, up to three { name, logo } per side). Children fill the stage: `SaasHero.Card` is the checklist card (`badge`, `title`, `description`, `author`, `count`, `countLabel`, `prompt`, `avatars`), or place any card. From lg the tiles join the card by dotted connectors; below it they become a row under the card. Composed from the glass-panel, avatar-stack, animated-number, ui-hero-reveal and ui-saas-cta-button items, which install alongside it. Colours follow the theme's primary. Dots and the count-up stop under reduced motion. `linkComponent` takes your router's Link."
     },
     {
       "name": "scale-picker",
@@ -14485,6 +14604,30 @@
         }
       ],
       "docs": "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles."
+    },
+    {
+      "name": "ui-saas-cta-button",
+      "type": "registry:ui",
+      "title": "UI Saas Cta Button",
+      "author": "AlgorizeTech",
+      "description": "The call-to-action pill of the SaaS hero and navbar: a label and a round icon chip, in a primary gradient or a card-coloured secondary. Installs with them; you rarely add it yourself.",
+      "categories": [
+        "marketing",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/saas-cta-button.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/saas-cta-button.tsx"
+        }
+      ],
+      "docs": "Not used on its own. Named export: SaasCtaButton and the SaasCtaButtonProps type. `href` renders a link (`linkComponent` takes your router's Link), otherwise a button; `variant` primary | secondary, `size` default | sm, `icon` replaces the arrow."
     },
     {
       "name": "ui-sheet",
