@@ -231,8 +231,9 @@
   "verification-stack-motion": {
     "verification-stack-perspective-kyc-onboarding-steps": "Verification Stack — Verification Stack: perspective KYC & onboarding steps"
   },
-  "blog-page": {
-    "filters-search-grid-and-pagination": "Blog Page — Filters, search, grid and pagination"
+  "blog-details": {
+    "header-cover-article-and-sidebar": "Blog Details — Header, cover, article and sidebar",
+    "without-a-sidebar": "Blog Details — Without a sidebar"
   },
   "book-appointment": {
     "clinic-booking-page": "Book Appointment — Clinic booking page"
