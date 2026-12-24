@@ -84,6 +84,7 @@ export const sandboxNames = [
   "cta-section-mobile-app",
   "cta-section-offer-showcase",
   "cta-section-subscribe-folder",
+  "cta-section-tablet",
   "cta-signup",
   "cursor-animation",
   "curved-carousel",

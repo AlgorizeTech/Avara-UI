@@ -2891,7 +2891,7 @@
       "type": "registry:component",
       "title": "Cta Section Brand Pillars",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Brand pillars. Skip the question if the user already named one. Call-to-action section, brand pillars: an interconnected call to action with service cards and a synchronised scorecard with animated progress meters.",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Brand pillars. Skip the question if the user already named one. Call-to-action section, brand pillars: an interconnected call to action with service cards and a synchronised scorecard with animated progress meters.",
       "categories": [
         "marketing",
         "layout"
@@ -2922,7 +2922,7 @@
       "type": "registry:component",
       "title": "Cta Section Concentric Portal",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Concentric portal. Skip the question if the user already named one. Call-to-action section, concentric portal: a circular lens that expands as you scroll, ringed by orbiting monospace text on a canvas.",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Concentric portal. Skip the question if the user already named one. Call-to-action section, concentric portal: a circular lens that expands as you scroll, ringed by orbiting monospace text on a canvas.",
       "categories": [
         "marketing",
         "layout"
@@ -2948,7 +2948,7 @@
       "type": "registry:component",
       "title": "Cta Section Mobile App",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Mobile app showcase. Skip the question if the user already named one. Call-to-action section, mobile app showcase: an iPhone mockup that glides from the centre to the left on scroll while the headline and store badges appear on the right.",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Mobile app showcase. Skip the question if the user already named one. Call-to-action section, mobile app showcase: an iPhone mockup that glides from the centre to the left on scroll while the headline and store badges appear on the right.",
       "categories": [
         "marketing",
         "layout"
@@ -2980,7 +2980,7 @@
       "type": "registry:component",
       "title": "Cta Section Offer Showcase",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Offer showcase. Skip the question if the user already named one. Call-to-action section, offer showcase: a promotional offer card with a price that counts up, flanked by moving reels of photos.",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Offer showcase. Skip the question if the user already named one. Call-to-action section, offer showcase: a promotional offer card with a price that counts up, flanked by moving reels of photos.",
       "categories": [
         "marketing",
         "layout"
@@ -3009,7 +3009,7 @@
       "type": "registry:component",
       "title": "Cta Section Subscribe Folder",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Subscribe folder. Skip the question if the user already named one. Call-to-action section, subscribe folder: a newsletter card with an email field, a liquid-fill Subscribe button, cycling highlight cards and a hanging sponsor tab.",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Subscribe folder. Skip the question if the user already named one. Call-to-action section, subscribe folder: a newsletter card with an email field, a liquid-fill Subscribe button, cycling highlight cards and a hanging sponsor tab.",
       "categories": [
         "marketing",
         "layout"
@@ -3042,11 +3042,36 @@
       "docs": "Named exports: CtaSectionSubscribeFolder and its CtaSectionSubscribeFolderProps type. Accepts badge, heading (use \n for a line break), subheading, ctaText, placeholder, footnote, sponsors ({ name, logo?, href? }), highlights ({ title, description, icon? }), image, color, successText and onSubscribe(email), which may be async: resolve to pour the confirmation, throw to stay on the form. Pulls in ui-cta-section-kit."
     },
     {
+      "name": "cta-section-tablet",
+      "type": "registry:component",
+      "title": "Cta Section Tablet",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Tablet showcase. Skip the question if the user already named one. Call-to-action section, tablet: a headline with two buttons beside a tilted tablet that shows your product, on a soft card.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CtaSectionTabletBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CtaSectionTabletBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: CtaSectionTablet and its CtaSectionTabletProps type. Accepts heading (use \n for a line break; text after it is muted), subheading, primaryCtaText, primaryCtaHref, secondaryCtaText (empty hides the button), secondaryCtaHref, previewImage, avatars and className. Self-contained: no other registry items."
+    },
+    {
       "name": "cta-signup",
       "type": "registry:component",
       "title": "Cta Signup",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Developer beta waitlist. Skip the question if the user already named one. A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
+      "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Developer beta waitlist. Skip the question if the user already named one. A closing sign-up section with an email field that confirms in place, rating and avatar proof beside the button, and a live product preview with a drawing trend line and drifting joins.",
       "categories": [
         "marketing",
         "forms",

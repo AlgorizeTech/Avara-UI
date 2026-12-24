@@ -3,7 +3,7 @@
   "name": "cta-section-offer-showcase",
   "title": "Cta Section Offer Showcase",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Offer showcase. Skip the question if the user already named one. Call-to-action section, offer showcase: a promotional offer card with a price that counts up, flanked by moving reels of photos.",
+  "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Offer showcase. Skip the question if the user already named one. Call-to-action section, offer showcase: a promotional offer card with a price that counts up, flanked by moving reels of photos.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-cta-section-kit.json",

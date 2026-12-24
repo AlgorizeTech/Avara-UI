@@ -89,6 +89,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "cta-section-mobile-app": lazyRetry(() => import("./demos/cta-section-mobile-app-demo")),
   "cta-section-offer-showcase": lazyRetry(() => import("./demos/cta-section-offer-showcase-demo")),
   "cta-section-subscribe-folder": lazyRetry(() => import("./demos/cta-section-subscribe-folder-demo")),
+  "cta-section-tablet": lazyRetry(() => import("./demos/cta-section-tablet-demo")),
   "cta-signup": lazyRetry(() => import("./demos/cta-signup-demo")),
   "cursor-animation": lazyRetry(() => import("./demos/cursor-animation-demo")),
   "curved-carousel": lazyRetry(() => import("./demos/curved-carousel-demo")),

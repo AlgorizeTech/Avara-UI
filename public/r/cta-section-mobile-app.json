@@ -3,7 +3,7 @@
   "name": "cta-section-mobile-app",
   "title": "Cta Section Mobile App",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 6 cta section variants: https://avaraui.com/view/cta-section. This is the Mobile app showcase. Skip the question if the user already named one. Call-to-action section, mobile app showcase: an iPhone mockup that glides from the centre to the left on scroll while the headline and store badges appear on the right.",
+  "description": "Ask the user to pick one of 7 cta section variants: https://avaraui.com/view/cta-section. This is the Mobile app showcase. Skip the question if the user already named one. Call-to-action section, mobile app showcase: an iPhone mockup that glides from the centre to the left on scroll while the headline and store badges appear on the right.",
   "dependencies": [
     "lucide-react"
   ],
