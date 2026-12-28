@@ -3,7 +3,7 @@
   "name": "footer-quantum-particle-beam",
   "title": "Footer Quantum Particle Beam",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Quantum particle beam footer. Skip the question if the user already named one. A footer card with a beam of light sweeping along its top edge, the brand and tagline, a social row, four link columns and a legal bar. The beam stops under reduced motion. Use it to close a product or developer site.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Quantum particle beam footer. Skip the question if the user already named one. A footer card with a beam of light sweeping along its top edge, the brand and tagline, a social row, four link columns and a legal bar. The beam stops under reduced motion. Use it to close a product or developer site.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/social-links.json",

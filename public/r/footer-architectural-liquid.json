@@ -3,7 +3,7 @@
   "name": "footer-architectural-liquid",
   "title": "Footer Architectural Liquid",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Architectural blueprint and liquid ink footer. Skip the question if the user already named one. A blueprint drafting-grid footer: a 3D isometric brand cube, technical metrics, an email sign-up with address and directions, and a wordmark that fills like liquid ink on hover. Use it to close a developer tool or AI product site.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Architectural blueprint and liquid ink footer. Skip the question if the user already named one. A blueprint drafting-grid footer: a 3D isometric brand cube, technical metrics, an email sign-up with address and directions, and a wordmark that fills like liquid ink on hover. Use it to close a developer tool or AI product site.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-footer-brand-kit.json",

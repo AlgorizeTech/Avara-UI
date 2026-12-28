@@ -387,6 +387,21 @@ export default function FooterOrbiqueExample() {
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="footer-roamio"
+  columns={1}
+  installation={<Installation name="footer-roamio" usage="below" />}
+  examples={[
+    {
+      title: "Footer Roamio: three-column directory footer",
+      propNotes: [{ lead: "Pass", prop: "columns", value: "FooterRoamioColumn[]", effect: "to set the three-column link directory, along with `legalLinks`, `language`, `currency` and `socialLinks`." }],
+      props: {},
+      usage: extractCode("src/preview/demos/footer-roamio-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/FooterRoamioBlock.tsx"),
+    },
+  ]}
+/>
+
 
 ## About Shadcn Footer
 
@@ -548,6 +563,89 @@ Every template footer takes `className` and its own copy props (headline, email,
         <td><code>string</code></td>
         <td>Avara, Offgrid, Orbique / Animora, Marvella</td>
         <td>The giant name that rises into place, or the line that drifts across the base.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### FooterRoamio
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>columns</code></td>
+        <td><code>FooterRoamioColumn[]</code></td>
+        <td>Built-in 3 columns</td>
+        <td>Three-column link directory (<code>&#123; title, links &#125;</code>).</td>
+      </tr>
+      <tr>
+        <td><code>copyright</code></td>
+        <td><code>string</code></td>
+        <td><code>"© 2026 Roamio, Inc."</code></td>
+        <td>Copyright text displayed on the bottom-left.</td>
+      </tr>
+      <tr>
+        <td><code>legalLinks</code></td>
+        <td><code>FooterRoamioLink[]</code></td>
+        <td>Privacy, Terms, Your Privacy Choices</td>
+        <td>Legal links rendered next to <code>copyright</code>; set <code>privacyChoices: true</code> for the blue pill badge.</td>
+      </tr>
+      <tr>
+        <td><code>language</code></td>
+        <td><code>string</code></td>
+        <td><code>"en-US"</code></td>
+        <td>Selected language value matching <code>languageOptions[].value</code>.</td>
+      </tr>
+      <tr>
+        <td><code>languageOptions</code></td>
+        <td><code>FooterRoamioLanguageOption[]</code></td>
+        <td>12 languages</td>
+        <td>Options rendered inside the "Choose a language and region" <code>Modal</code>.</td>
+      </tr>
+      <tr>
+        <td><code>onLanguageChange</code></td>
+        <td><code>(value: string) =&gt; void</code></td>
+        <td>-</td>
+        <td>Callback fired when a language option is selected.</td>
+      </tr>
+      <tr>
+        <td><code>currency</code></td>
+        <td><code>string</code></td>
+        <td><code>"USD"</code></td>
+        <td>Selected currency value matching <code>currencyOptions[].value</code>.</td>
+      </tr>
+      <tr>
+        <td><code>currencyOptions</code></td>
+        <td><code>FooterRoamioCurrencyOption[]</code></td>
+        <td>12 currencies</td>
+        <td>Options rendered inside the "Choose a currency" <code>Modal</code>.</td>
+      </tr>
+      <tr>
+        <td><code>onCurrencyChange</code></td>
+        <td><code>(value: string) =&gt; void</code></td>
+        <td>-</td>
+        <td>Callback fired when a currency option is selected.</td>
+      </tr>
+      <tr>
+        <td><code>socialLinks</code></td>
+        <td><code>FooterRoamioSocialLink[]</code></td>
+        <td>Facebook, X, Instagram</td>
+        <td>Social links rendered on the bottom-right.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Additional classes merged onto the root <code>&lt;footer&gt;</code>.</td>
       </tr>
     </tbody>
   </table>

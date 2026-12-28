@@ -3,7 +3,7 @@
   "name": "footer-animora",
   "title": "Footer Animora",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Animora footer. Skip the question if the user already named one. A studio footer: a headline with an email field, four contact facts, link columns with socials, and a wordmark that drifts across the base. Use it for studios, agencies and portfolios.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Animora footer. Skip the question if the user already named one. A studio footer: a headline with an email field, four contact facts, link columns with socials, and a wordmark that drifts across the base. Use it for studios, agencies and portfolios.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

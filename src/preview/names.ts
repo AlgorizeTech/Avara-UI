@@ -147,6 +147,7 @@ export const sandboxNames = [
   "footer-offgrid",
   "footer-orbique",
   "footer-quantum-particle-beam",
+  "footer-roamio",
   "footer-simple-centered",
   "footer-snapshot",
   "footer-veloce",

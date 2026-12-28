@@ -1688,6 +1688,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "navigation", "layout"],
     docs: "Named exports: FooterOrbique (also default) and FooterOrbiqueProps. Props: wordmark, invitation, email, columns, hours, address, directEmail, phone, legal, className.",
   },
+  "footer-roamio": {
+    description:
+      "A clean three-column directory footer on a soft surface with a bottom legal row, Your Privacy Choices pill, language/currency selectors, and social links.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterRoamio (also default) and FooterRoamioProps / FooterRoamioColumn / FooterRoamioLink / FooterRoamioSocialLink / FooterRoamioLanguageOption / FooterRoamioCurrencyOption types. Uses Modal from ModalBlock for language/region and currency pickers. Props: columns, copyright, legalLinks, language, languageOptions, onLanguageChange, currency, currencyOptions, onCurrencyChange, socialLinks, className.",
+  },
   "ui-footer-kit": {
     description:
       "The FooterColumn, FooterLink and FooterSocial types, the link list with a sliding hover highlight, the social row, the drifting marquee and the rising wordmark shared by the footer-* items. Installs with them; you rarely add it yourself.",

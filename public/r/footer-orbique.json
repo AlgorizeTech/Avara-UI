@@ -3,7 +3,7 @@
   "name": "footer-orbique",
   "title": "Footer Orbique",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Orbique footer. Skip the question if the user already named one. A footer under an arch: link columns, a start-a-conversation email, three facts in a soft card and the brand name filling the base. Use it for studios, galleries and luxury goods.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Orbique footer. Skip the question if the user already named one. A footer under an arch: link columns, a start-a-conversation email, three facts in a soft card and the brand name filling the base. Use it for studios, galleries and luxury goods.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-footer-kit.json",

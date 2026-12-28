@@ -152,6 +152,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "footer-offgrid": lazyRetry(() => import("./demos/footer-offgrid-demo")),
   "footer-orbique": lazyRetry(() => import("./demos/footer-orbique-demo")),
   "footer-quantum-particle-beam": lazyRetry(() => import("./demos/footer-quantum-particle-beam-demo")),
+  "footer-roamio": lazyRetry(() => import("./demos/footer-roamio-demo")),
   "footer-simple-centered": lazyRetry(() => import("./demos/footer-simple-centered-demo")),
   "footer-snapshot": lazyRetry(() => import("./demos/footer-snapshot-demo")),
   "footer-veloce": lazyRetry(() => import("./demos/footer-veloce-demo")),

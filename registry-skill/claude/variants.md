@@ -69,7 +69,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `animated-timeline`: 6 variants. All live: https://avaraui.com/view/animated-timeline
 - `error`: 4 variants. All live: https://avaraui.com/view/error
 - `hero`: 16 variants. All live: https://avaraui.com/view/hero
-- `footer`: 15 variants. All live: https://avaraui.com/view/footer
+- `footer`: 16 variants. All live: https://avaraui.com/view/footer
 - `pricing`: 14 variants. All live: https://avaraui.com/view/pricing
 - `scroll-stack`: 6 variants. All live: https://avaraui.com/view/scroll-stack
 - `file-upload`: 5 variants. All live: https://avaraui.com/view/file-upload

@@ -3,7 +3,7 @@
   "name": "footer-snapshot",
   "title": "Footer Snapshot",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Snapshot footer. Skip the question if the user already named one. A modern studio footer with sunken interactive cards, an address and opening hours, and a say-hi sticker that lifts out on hover. Use it to close a small studio or agency site.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Snapshot footer. Skip the question if the user already named one. A modern studio footer with sunken interactive cards, an address and opening hours, and a say-hi sticker that lifts out on hover. Use it to close a small studio or agency site.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-footer-snapshot-kit.json"

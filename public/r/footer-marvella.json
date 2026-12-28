@@ -3,7 +3,7 @@
   "name": "footer-marvella",
   "title": "Footer Marvella",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Marvella footer. Skip the question if the user already named one. A fashion footer: address and socials, three shop columns, one call to action card and an oversized name drifting across the base. Use it for clothing, jewellery and boutique stores.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Marvella footer. Skip the question if the user already named one. A fashion footer: address and socials, three shop columns, one call to action card and an oversized name drifting across the base. Use it for clothing, jewellery and boutique stores.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",
