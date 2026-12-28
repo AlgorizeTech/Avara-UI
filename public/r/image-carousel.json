@@ -3,7 +3,7 @@
   "name": "image-carousel",
   "title": "Image Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+  "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

@@ -314,6 +314,7 @@ export const sandboxNames = [
   "squircle-carousel",
   "star-button-motion",
   "star-rating",
+  "stay-carousel",
   "stepper",
   "sticky-scroll-stack",
   "sticky-scroll-stack-motion",

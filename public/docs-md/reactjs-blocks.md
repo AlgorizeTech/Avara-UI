@@ -33,13 +33,14 @@ built from Avara UI's own components, so installing one also installs its pieces
 - [Platform Grid](https://avaraui.com/docs-md/nextjs-platform-grid.md): A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
 - [Pricing Section](https://avaraui.com/docs-md/nextjs-pricing.md): Responsive pricing sections in fourteen layouts, from a spotlight plan grid to a comparison table and a quote builder, in light and dark.
 - [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): Sixteen testimonial layouts, from a drifting card marquee to a wall of posts and six editorial quotes from our templates, each its own install.
+- [Blog Details](https://avaraui.com/docs-md/nextjs-blog-details.md): The page of a single blog article: a header, a cover, a styled body and a sidebar with the author and related articles, each its own part.
 - [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. (Motion build available)
 - [Waitlist](https://avaraui.com/docs-md/nextjs-waitlist.md): Five waitlists for a pre-launch page: a full-bleed coming-soon scene, a referral pass with a reward ladder, a countdown panel, a compact card and a…
 
 **Headers & Footers**
 
 - [Footer](https://avaraui.com/docs-md/nextjs-footer.md): Fifteen responsive footers for marketing, product and studio sites. Each is its own install, so you only take the design you want.
-- [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
+- [Navbar](https://avaraui.com/docs-md/nextjs-navbar.md): Six navbars: an online-store header, a floating pill, a SaaS mega menu, a plain bar with dropdowns, the same bar on frosted glass, and a SaaS bar…
 - [Sidebar Section](https://avaraui.com/docs-md/nextjs-sidebar.md): App sidebars that fold to an icon rail on desktop and open as a drawer on a phone.
 
 **Pages & App Screens**
@@ -54,6 +55,7 @@ built from Avara UI's own components, so installing one also installs its pieces
 **More Sections**
 
 - [Arc Process](https://avaraui.com/docs-md/nextjs-arc-process.md): Three ways to show a process on a website: a scroll-driven `ArcProcess`, a vertical `ProcessTimeline` with a filling beam, and a tabbed…
+- [Comparison Timeline](https://avaraui.com/docs-md/nextjs-comparison-timeline.md): A scroll-driven comparison of launch times: a playhead crosses a ruler of weeks while each competitor's lane fills block by block with the work it…
 - [Error](https://avaraui.com/docs-md/nextjs-error.md): Full-page error screens in four designs, for error boundaries, incident pages and maintenance windows.
 - [Not Found](https://avaraui.com/docs-md/nextjs-not-found.md): Four animated 404 pages with soft blur-in motion and links back into your site.
 - [Hover Peek](https://avaraui.com/docs-md/nextjs-hover-peek.md): An editorial statement where a highlighted phrase blurs in a stack of photos under the cursor, or opens a soft newsletter, contact or chat panel.

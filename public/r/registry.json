@@ -1738,7 +1738,7 @@
       "type": "registry:component",
       "title": "Carousel 3D",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
       "categories": [
         "media",
         "marketing"
@@ -1779,7 +1779,7 @@
       "type": "registry:component",
       "title": "Carousel 3D (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
       "categories": [
         "media",
         "marketing"
@@ -1810,7 +1810,7 @@
       "type": "registry:component",
       "title": "Carousel Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
       "categories": [
         "media",
         "marketing"
@@ -1871,7 +1871,7 @@
       "type": "registry:component",
       "title": "Cascade Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
       "categories": [
         "media",
         "marketing"
@@ -3194,7 +3194,7 @@
       "type": "registry:component",
       "title": "Curved Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This item holds 2 of them as looks of one component (arc-sweep, infinite-marquee). Skip the question if the user already named one. A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This item holds 2 of them as looks of one component (arc-sweep, infinite-marquee). Skip the question if the user already named one. A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
       "categories": [
         "media",
         "marketing"
@@ -4718,7 +4718,7 @@
       "type": "registry:component",
       "title": "Fluid Glass Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
       "categories": [
         "media",
         "marketing"
@@ -5816,7 +5816,7 @@
       "type": "registry:component",
       "title": "Honeycomb Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
       "categories": [
         "media",
         "marketing"
@@ -6093,7 +6093,7 @@
       "type": "registry:component",
       "title": "Image Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
       "categories": [
         "media",
         "navigation"
@@ -8006,7 +8006,7 @@
       "type": "registry:component",
       "title": "Orbit Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
       "categories": [
         "media",
         "marketing"
@@ -9693,7 +9693,7 @@
       "type": "registry:component",
       "title": "Radial Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
       "categories": [
         "media",
         "navigation"
@@ -11695,7 +11695,7 @@
       "type": "registry:component",
       "title": "Squircle Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
       "categories": [
         "media",
         "scroll"
@@ -11828,6 +11828,32 @@
         }
       ],
       "docs": "Named export: StayCard (also default-exported) and StayCardVariant (`\"compact\" | \"minimal\"`). All content props are optional: `variant`, `image` / `images`, `badge`, `title`, `subtitle`, `details`, `dates`, `price`, `priceSuffix`, `rating`, `reviewCount`, `ratingPosition`, `showFavorite`, `favorite`, `defaultFavorite`, `onFavoriteChange`, and `imageComponent`."
+    },
+    {
+      "name": "stay-carousel",
+      "type": "registry:component",
+      "title": "Stay Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Stay card carousel. Skip the question if the user already named one. A horizontal scrollable carousel of minimal StayCard listings with a section heading, arrow indicator, and previous/next navigation buttons.",
+      "categories": [
+        "media",
+        "commerce"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/stay-card.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StayCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StayCarouselBlock.tsx"
+        }
+      ],
+      "docs": "Named export: StayCarousel (also default-exported) and StayCarouselItem / StayCarouselProps types. Built on StayCard (`variant=\"minimal\"`). Props: `title`, `titleHref`, `onTitleClick`, `items`, `slideBy` (cards per click, default `1`), `showArrows`, `renderItem`, `rootClassName`, `trackClassName`, `cardClassName`, and `showTitleArrow`."
     },
     {
       "name": "stepper",
@@ -12326,7 +12352,7 @@
       "type": "registry:component",
       "title": "Thumbnail Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
       "categories": [
         "media",
         "navigation"

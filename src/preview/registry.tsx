@@ -319,6 +319,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "squircle-carousel": lazyRetry(() => import("./demos/squircle-carousel-demo")),
   "star-button-motion": lazyRetry(() => import("./demos/star-button-motion-demo")),
   "star-rating": lazyRetry(() => import("./demos/star-rating-demo")),
+  "stay-carousel": lazyRetry(() => import("./demos/stay-carousel-demo")),
   "stepper": lazyRetry(() => import("./demos/stepper-demo")),
   "sticky-scroll-stack": lazyRetry(() => import("./demos/sticky-scroll-stack-demo")),
   "sticky-scroll-stack-motion": lazyRetry(() => import("./demos/sticky-scroll-stack-motion-demo")),

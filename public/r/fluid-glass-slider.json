@@ -3,7 +3,7 @@
   "name": "fluid-glass-slider",
   "title": "Fluid Glass Slider",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+  "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

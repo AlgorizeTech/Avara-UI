@@ -41,7 +41,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Media & Carousels**
 
-- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. (Motion build available)
+- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. (Motion build available)
 
 **Apps & Messaging**
 
@@ -58,6 +58,10 @@ runs on GSAP. Prefer Motion? Many of these also have a
 - [Action Button](https://avaraui.com/docs-md/nextjs-action-buttons.md): Animated action buttons: slide to confirm, hold to delete, star, add to cart, waitlist and payment. (Motion build available)
 - [Guest Morph](https://avaraui.com/docs-md/nextjs-guest-morph.md): A pill of overlapping faces that morphs into a guest list, with an invite form and pending invites. (Motion build available)
 
+**Hero Sections**
+
+- [Hero](https://avaraui.com/docs-md/nextjs-hero.md): Ask the user to pick one of 16 hero variants: https://avaraui.com/view/hero. This is the Honeycomb hero.
+
 **Marketing Sections**
 
 - [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards, a divider grid and two kinds…
@@ -69,6 +73,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **More Sections**
 
+- [Comparison Timeline](https://avaraui.com/docs-md/nextjs-comparison-timeline.md): A scroll-driven comparison of launch times: a playhead crosses a ruler of weeks while each competitor's lane fills block by block with the work it…
 - [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two destination showcases on one page: `TopDestinations`, scroll-driven rows of photo cards, and `DestinationBento`, a bento grid with glass price… (Motion build available)
 
 ## Which components use GSAP?

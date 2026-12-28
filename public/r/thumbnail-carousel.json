@@ -3,7 +3,7 @@
   "name": "thumbnail-carousel",
   "title": "Thumbnail Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+  "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-carousel-kit.json"

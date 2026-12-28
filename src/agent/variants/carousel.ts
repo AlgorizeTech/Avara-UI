@@ -156,6 +156,18 @@ export const carousel: PageVariants = {
       props: { carouselType: "image" },
     },
     {
+      id: "stay-carousel",
+      label: "Stay card carousel",
+      group: "Strips and walls",
+      summary: "Horizontal scrollable row of minimal StayCard listings with a section title and prev/next buttons.",
+      bestFor: ["Airbnb-style stay, rental or listing rows"],
+      avoidIf: ["you want a single full-width photo or autoplay hero banner"],
+      traits: ["StayCard minimal", "prev/next scroll buttons", "horizontal snap rail"],
+      item: "stay-carousel",
+      demo: "stay-carousel",
+      example: "Stay card carousel",
+    },
+    {
       id: "hero",
       label: "Hero carousel",
       group: "Full-bleed",

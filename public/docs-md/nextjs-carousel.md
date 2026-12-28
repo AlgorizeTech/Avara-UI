@@ -13,45 +13,108 @@ url: https://avaraui.com/docs/nextjs/carousel
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/cascade-carousel.json
+npx shadcn@latest add https://avaraui.com/r/stay-carousel.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/cascade-carousel
+npx shadcn@latest add @avara-ui/stay-carousel
 ```
 
-### Infinite photograph wall
+### Stay card carousel
 
-- `columns` is 2, 3 or 4 on a wide screen; a narrow one shows two.
-- `speed` is the seconds one column takes to scroll once. The wall stops on hover, off screen and under reduced motion.
+Horizontal scrollable row of `StayCard` (`variant="minimal"`) cards with a section title, arrow link, and previous/next scroll controls.
+
+- `slideBy=number` sets how many cards to scroll per arrow click (defaults to `1`).
 
 ```tsx
-import { CascadeCarousel, type CascadeCarouselItem } from "@/components/custom/blocks/CascadeCarouselBlock";
+"use client";
 
-const items: CascadeCarouselItem[] = [
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "Misty pines" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg", title: "Autumn path" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg", title: "Emerald peak" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg", title: "Coastal shore" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg", title: "Alpine ridge" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg", title: "Canyon river" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
+import {
+  StayCarousel,
+  type StayCarouselItem,
+} from "@/components/custom/blocks/StayCarouselBlock";
+
+const STAYS: StayCarouselItem[] = [
+  {
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+    ],
+    badge: "Guest favorite",
+    title: "Apartment in Lalitpur",
+    price: "$92",
+    priceSuffix: "for 2 nights",
+    rating: 5.0,
+  },
+  {
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+    badge: "Guest favorite",
+    title: "Apartment in Lalitpur",
+    price: "$85",
+    priceSuffix: "for 2 nights",
+    rating: 4.97,
+  },
+  {
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790150483/photo-1541701494587-cb58502866ab-1790150482281.jpg",
+    ],
+    title: "Apartment in Kathmandu",
+    price: "$106",
+    priceSuffix: "for 2 nights",
+    rating: 5.0,
+  },
+  {
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790150483/photo-1541701494587-cb58502866ab-1790150482281.jpg",
+    badge: "Guest favorite",
+    title: "Apartment in Kathmandu",
+    price: "$66",
+    priceSuffix: "for 2 nights",
+    rating: 5.0,
+  },
+  {
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
+    title: "Apartment in Lalitpur",
+    price: "$126",
+    priceSuffix: "for 2 nights",
+    rating: 5.0,
+  },
+  {
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+    badge: "Guest favorite",
+    title: "Room in Lalitpur",
+    price: "$80",
+    priceSuffix: "for 2 nights",
+    rating: 4.98,
+  },
+  {
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+    badge: "Guest favorite",
+    title: "Home in Lalitpur",
+    price: "$76",
+    priceSuffix: "for 2 nights",
+    rating: 4.93,
+  },
 ];
 
-export default function CascadeCarouselDemo() {
+export default function StayCarouselDemo() {
   return (
-    <div className="w-full">
-      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
-        <CascadeCarousel items={items} columns={3} speed={40} />
-      </div>
+    <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+      <StayCarousel
+        title="Popular homes in Kathmandu"
+        showTitleArrow
+        slideBy={1}
+        items={STAYS}
+      />
     </div>
   );
 }
@@ -90,9 +153,9 @@ export default function CascadeCarouselDemo() {
 - `OrbitCarousel` and `HoneycombCarousel` take `items` as `{ image, title, subtitle?, alt? }`, `interval` in ms (`0` turns autoplay off) and `onChange`. `CascadeCarousel` takes `items` as `{ image, title? }`, `columns` (2, 3 or 4) and `speed`. All three pause on hover and stay still under reduced motion.
 - `SquircleCarousel` takes `items` as `{ id, title, imageUrl }` plus `rows`, `gridGap` and `fadeWidthPercent`. Prefer landscape images (`1200x800` or larger) so tiles stay crisp.
 
-**Ask before you pick.** This page has 12 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 13 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 12 options as live previews: https://avaraui.com/view/carousel
+All 13 options as live previews: https://avaraui.com/view/carousel
 
 **When to use it.** Image and content carousels. Five sliders (radial wheel, fluid glass, image, hero, thumbnails) are one item each; the 3D coverflow deck, the curved arc, the squircle tiles and the orbit, honeycomb and cascade photo carousels are their own items.
 
@@ -109,7 +172,7 @@ All 12 options as live previews: https://avaraui.com/view/carousel
 - The orbit, honeycomb and cascade carousels are separate items (`orbit-carousel`, `honeycomb-carousel`, `cascade-carousel`) that take photographs with a short caption; they pause on hover and stay still under reduced motion.
 - The squircle tiles are a separate `squircle-carousel` item with its own `SquircleCarousel` API.
 
-### The 12 variants
+### The 13 variants
 
 1. **Radial carousel** (`radial`): Cards on a 360-degree 3D wheel around a central hub, with drag momentum and an autoplay toggle.
    - Live: https://avaraui.com/view/carousel/radial
@@ -183,14 +246,21 @@ All 12 options as live previews: https://avaraui.com/view/carousel
    - Traits: arrows and dots, swipe, autoplay
    - Install: `npx shadcn@latest add @avara-ui/image-carousel`
    - Docs: https://avaraui.com/docs/nextjs/carousel#image-carousel
-11. **Hero carousel** (`hero`): Copy overlaid on a full-bleed image; click an image card to make it the background.
+11. **Stay card carousel** (`stay-carousel`): Horizontal scrollable row of minimal StayCard listings with a section title and prev/next buttons.
+   - Live: https://avaraui.com/view/carousel/stay-carousel
+   - Best for: Airbnb-style stay, rental or listing rows
+   - Avoid if: you want a single full-width photo or autoplay hero banner
+   - Traits: StayCard minimal, prev/next scroll buttons, horizontal snap rail
+   - Install: `npx shadcn@latest add @avara-ui/stay-carousel`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#stay-card-carousel
+12. **Hero carousel** (`hero`): Copy overlaid on a full-bleed image; click an image card to make it the background.
    - Live: https://avaraui.com/view/carousel/hero
    - Best for: a landing-page hero with headline copy per slide
    - Avoid if: you only have images with no text
    - Traits: full-bleed background, copy overlay, clickable cards
    - Install: `npx shadcn@latest add @avara-ui/carousel-hero`
    - Docs: https://avaraui.com/docs/nextjs/carousel#hero-carousel
-12. **Thumbnail carousel** (`thumbnails`): One large image with copy over it and a rail of thumbnails that slides to the active one.
+13. **Thumbnail carousel** (`thumbnails`): One large image with copy over it and a rail of thumbnails that slides to the active one.
    - Live: https://avaraui.com/view/carousel/thumbnails
    - Best for: a product or destination gallery where people jump to a slide
    - Avoid if: you have no captions or want arrows and dots only
@@ -332,6 +402,23 @@ All 12 options as live previews: https://avaraui.com/view/carousel
 | `speed` | `number` | `40` | Seconds one column takes to scroll through its cards once. Each column is a little slower than the one before. |
 | `pauseOnHover` | `boolean` | `true` | Stops the wall while the pointer is over it. It also stops off screen and under reduced motion. |
 | `className` | `string` | - | Classes for the root surface. |
+
+### StayCarousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `T[]` | Required | Array of listing items (defaults to `StayCarouselItem[]` rendered via `StayCard` `minimal` variant). |
+| `title` | `string` | `"Featured stays"` | Section heading shown at the top-left of the carousel. |
+| `showTitleArrow` | `boolean` | `false` | Shows the circular right-arrow icon beside `title` when set to `true`. |
+| `onTitleClick` | `() => void` | - | Click handler fired when the title (and optional arrow icon) is clicked. |
+| `titleHref` | `string` | - | Optional link URL for the title; renders the heading as an anchor when provided. |
+| `slideBy` | `number` | `1` | Number of cards to scroll per previous/next arrow click. |
+| `showArrows` | `boolean` | `true` | Shows or hides the top-right previous/next scroll buttons. |
+| `renderItem` | `(item: T, index: number) => ReactNode` | - | Optional custom renderer for each item instead of the default `StayCard`. |
+| `rootClassName` | `string` | - | Classes applied to the outer `<section>` wrapper. |
+| `trackClassName` | `string` | - | Classes applied to the horizontal scroll track. |
+| `cardClassName` | `string` | - | Extra classes applied to each default card wrapper. |
+| `className` | `string` | - | Additional classes merged onto the root `<section>`. |
 
 ## Works with other components
 

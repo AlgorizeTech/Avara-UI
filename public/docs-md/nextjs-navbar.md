@@ -6,42 +6,55 @@ url: https://avaraui.com/docs/nextjs/navbar
 
 # Shadcn Navbar
 
-Four navbars: an online-store header, a floating pill, a SaaS mega menu and a plain bar with dropdowns.
+Six navbars: an online-store header, a floating pill, a SaaS mega menu, a plain bar with dropdowns, the same bar on frosted glass, and a SaaS bar whose glass pill grows into the bar as you scroll.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/navbar-simple-glass.json
+npx shadcn@latest add https://avaraui.com/r/navbar-saas.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/navbar-simple-glass
+npx shadcn@latest add @avara-ui/navbar-saas
 ```
 
-### Centered and glass
+### Navbar SaaS: a glass pill that grows into the bar
 
-- Set `layout="center"` to put the links in the middle, with the logo and actions at the ends.
+At the top of the page the frosted glass hugs the centre links. Scroll the page and it grows into a full-width bar.
+
+- Set `scrolled=true` to hold the full-width bar, as below. Leave it out and the bar follows the page's scroll.
 
 ```tsx
-import { NavbarSimpleGlassBlock } from "@/components/custom/blocks/NavbarSimpleGlassBlock";
+import { NavbarSaasBlock } from "@/components/custom/blocks/NavbarSaasBlock";
 
 export default function SiteHeader() {
-  return <NavbarSimpleGlassBlock color="primary" logoText="Lumen" layout="center" />;
+  return <NavbarSaasBlock logoText="Lumen" />;
+}
+```
+
+### Scrolled: the full-width bar
+
+```tsx
+import { NavbarSaasBlock } from "@/components/custom/blocks/NavbarSaasBlock";
+
+// `scrolled` forces the full-width bar; leave it out and the bar follows the page's scroll.
+export default function SiteHeader() {
+  return <NavbarSaasBlock logoText="Lumen" scrolled />;
 }
 ```
 
 ## About Shadcn Navbar
 
-**What it is.** Five navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns and a `layout` of `left` or `center`, and `navbar-simple-glass` is the same bar on a frosted surface. All collapse into a slide-in menu on phones.
+**What it is.** Six navbars, each its own install. `navbar` is a store header with an announcement strip, search, a live cart and product mega menus. `navbar-pill` is a floating pill with a sliding active indicator. `navbar-mega` is a SaaS bar whose dropdowns share one panel that morphs between sections. `navbar-simple` is a conventional bar with Popover dropdowns and a `layout` of `left` or `center`, and `navbar-simple-glass` is the same bar on a frosted surface. `navbar-saas` is a SaaS bar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar on scroll, with a gradient call to action. All collapse into a slide-in menu on phones.
 
-**How it is built.** Composed from this library's own [Popover](https://avaraui.com/docs/nextjs/popover), [Dialog](https://avaraui.com/docs/nextjs/dialog) and [Drawer](https://avaraui.com/docs/nextjs/drawer), with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The three SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
+**How it is built.** Composed from this library's own [Popover](https://avaraui.com/docs/nextjs/popover), [Dialog](https://avaraui.com/docs/nextjs/dialog) and [Drawer](https://avaraui.com/docs/nextjs/drawer), with animated icons and theme tokens, and no animation library. Content blurs in with a short stagger, one pill slides under the hovered or active link, and everything honours `prefers-reduced-motion`. The SaaS bars share `ui-navbar-kit` (types, the phone menu), and their sample menus sit in `navbar-nav-data.tsx`.
 
-**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else, or `navbar-simple-glass` over imagery. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
+**When to use it.** Pick `navbar` for a shop, `navbar-pill` for a landing page with up to six links, `navbar-mega` when a product has sections worth browsing, and `navbar-simple` for everything else, or `navbar-simple-glass` over imagery, and `navbar-saas` over a hero when you want the glass to react to scroll. Past about eight destinations, use `navbar-mega` or `navbar-simple`, not the pill.
 
 ## For AI agents
 
@@ -57,21 +70,21 @@ export default function SiteHeader() {
 
 **Agent notes**
 
-- These are five separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple` or `navbar-simple-glass`), then install only that one.
-- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }` or `{ NavbarSimpleGlassBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
+- These are six separate items. Ask the user which one they want (`navbar`, `navbar-pill`, `navbar-mega`, `navbar-simple`, `navbar-simple-glass` or `navbar-saas`), then install only that one.
+- Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }`, `{ NavbarSimpleGlassBlock }` or `{ NavbarSaasBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
 - The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/navbar
+All 6 options as live previews: https://avaraui.com/view/navbar
 
-**When to use it.** A site header in four designs: a store header, a floating pill, a mega-menu bar and a simple everyday header.
+**When to use it.** A site header in several designs: a store header, a floating pill, a mega-menu bar, a SaaS glass bar and a simple everyday header.
 
 **Gotchas:**
 
 - Each design is its own item; install only the one the user picks. Both simple headers take `layout`; set it from the index.
 
-### The 5 variants
+### The 6 variants
 
 1. **Store navbar** (`store`): An announcement strip, search, a live cart and product mega menus with promos.
    - Live: https://avaraui.com/view/navbar/store
@@ -109,6 +122,13 @@ All 5 options as live previews: https://avaraui.com/view/navbar
    - Install: `npx shadcn@latest add @avara-ui/navbar-simple-glass`
    - Set these props: `{"layout":"center"}`
    - Docs: https://avaraui.com/docs/nextjs/navbar#centered-and-glass
+6. **SaaS glass navbar** (`saas`): A glass pill around the centre links that grows into a full-width bar on scroll, with a gradient call to action.
+   - Live: https://avaraui.com/view/navbar/saas
+   - Best for: a SaaS landing page with a hero under the header
+   - Avoid if: you need a store cart or search; your page has no scroll
+   - Traits: glass pill, grows on scroll, gradient call to action, popover dropdowns
+   - Install: `npx shadcn@latest add @avara-ui/navbar-saas`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-saas-a-glass-pill-that-grows-into-the-bar
 
 ## Props Reference
 
@@ -155,6 +175,16 @@ All 5 options as live previews: https://avaraui.com/view/navbar
 | `children` | `ReactNode` |  | A slot at the right, before the buttons. |
 | `signIn`, `cta`, `color`, `logoText`, `logo`, `homeHref`, `sticky`, `linkComponent` |  |  | As in Navbar Mega. |
 
+### Navbar SaaS
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `NavItem[]` | Sample menu | Links and Popover dropdowns, in the same shape as Navbar Mega. The glass pill wraps these links. |
+| `scrolled` | `boolean` | Follows the page | Forces the full-width bar (`true`) or the pill (`false`). |
+| `sticky` | `boolean` | `true` | Sticks to the top of the page while scrolling. |
+| `children` | `ReactNode` |  | A slot at the right, before the buttons, such as a theme switch. |
+| `signIn`, `cta`, `logoText`, `logo`, `homeHref`, `linkComponent` |  |  | As in Navbar Simple. `cta` is drawn as the gradient pill with an icon chip. |
+
 ## Works with other components
 
 - Pair with [Product Details](https://avaraui.com/docs/nextjs/product-details) for the page a product card opens.
@@ -163,7 +193,7 @@ All 5 options as live previews: https://avaraui.com/view/navbar
 
 ## Which navbar do I install?
 
-A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`, or `navbar-simple-glass` for a frosted bar. Each installs on its own.
+A shop with a cart and search wants `navbar`. A landing page with a handful of links wants `navbar-pill`. A product with sections to browse wants `navbar-mega`. Anything else wants `navbar-simple`, `navbar-simple-glass` for a frosted bar, or `navbar-saas` for a glass pill that grows into the bar on scroll. Each installs on its own.
 
 ## How do I connect my own cart?
 

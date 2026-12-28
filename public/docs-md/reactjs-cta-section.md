@@ -10,7 +10,7 @@ A closing call-to-action section: a newsletter card with a liquid-fill subscribe
 
 ## CTA layouts
 
-Five designs, each its own install.
+Six designs, each its own install.
 
 ## Installation
 
@@ -156,7 +156,7 @@ export default function Signup() {
 
 ## About Shadcn CTA Section
 
-**What it is.** Two items on one page. `cta-section` is the set of layouts: `subscribe-folder`, `brand-pillars`, `concentric-portal`, `mobile-app` and `offer-showcase`. `cta-signup` is a sign-up closing section: an email field that turns into a confirmation, rating and avatar proof beside the button and a live product preview.
+**What it is.** Two items on one page. `cta-section` is the set of layouts: `subscribe-folder`, `brand-pillars`, `concentric-portal`, `mobile-app`, `offer-showcase` and `tablet`. `cta-signup` is a sign-up closing section: an email field that turns into a confirmation, rating and avatar proof beside the button and a live product preview.
 
 **How it is built.** Both are theme-token surfaces separated by soft shadows. Copy and controls rise out of a blur one after another, and `subscribe-folder` reuses the Liquid Fill Button from Action Buttons for its submit. `cta-signup` is plain React and CSS keyframes, composed from the Pill Tabs, Avatar Stack and animated icons items. Looping parts pause off screen and everything shows its end state under `prefers-reduced-motion`.
 
@@ -177,13 +177,13 @@ export default function Signup() {
 
 **Agent notes**
 
-- `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and five `cta-section-*` designs, each its own item and block: `cta-section-subscribe-folder`, `-offer-showcase`, `-concentric-portal`, `-brand-pillars`, `-mobile-app` (import `{ CtaSection<Design> }` from `@/components/custom/blocks/CtaSection<Design>Block`). Ask which one the user wants, then install only that item.
+- `cta-signup` (import `{ CtaSignup }` from `@/components/custom/blocks/CtaSignupBlock`) and six `cta-section-*` designs, each its own item and block: `cta-section-subscribe-folder`, `-offer-showcase`, `-tablet`, `-concentric-portal`, `-brand-pillars`, `-mobile-app` (import `{ CtaSection<Design> }` from `@/components/custom/blocks/CtaSection<Design>Block`). Ask which one the user wants, then install only that item.
 - `cta-signup` takes `audiences` (one is enough) with a `preview` each; pass `onSubmit` to post the email, or the form only simulates a request. Keep it in a column no wider than `max-w-6xl`.
 - `cta-section-subscribe-folder` needs `onSubscribe(email)` wired to the user's endpoint.
 
-**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 6 options as live previews: https://avaraui.com/view/cta-section
+All 7 options as live previews: https://avaraui.com/view/cta-section
 
 **When to use it.** A closing call-to-action block. Five designs, from a newsletter card with a hanging sponsor tab to a promotional offer card to a mobile app showcase, a scroll-driven portal and a brand scorecard.
 
@@ -196,7 +196,7 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
 
 - Each design is its own `cta-section-<design>` item: install only the one you want. The developer waitlist is the separate `cta-signup` item.
 
-### The 6 variants
+### The 7 variants
 
 1. **Developer beta waitlist** (`developer-waitlist`): A sign-up section for a developer tool beta, in its own `cta-signup` item with no `variant` prop.
    - Live: https://avaraui.com/view/cta-section/developer-waitlist
@@ -219,21 +219,28 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
    - Traits: animated price count-up, compare-at price and discount badge, four moving image reels
    - Install: `npx shadcn@latest add @avara-ui/cta-section-offer-showcase`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#offer-showcase
-4. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
+4. **Tablet showcase** (`tablet`): A headline and two buttons beside a tilted tablet that previews the product, on a soft card.
+   - Live: https://avaraui.com/view/cta-section/tablet
+   - Best for: a SaaS or tool close that should show the product beside the ask
+   - Avoid if: you have no product UI to hint at; you want a bare email box
+   - Traits: tilted tablet mockup, primary and outlined buttons, theme tokens only
+   - Install: `npx shadcn@latest add @avara-ui/cta-section-tablet`
+   - Docs: https://avaraui.com/docs/nextjs/cta-section#tablet-showcase
+5. **Mobile app showcase** (`mobile-app`): An upright Android phone mockup showing your app, with a serif italic highlight in the headline and store buttons.
    - Live: https://avaraui.com/view/cta-section/mobile-app
    - Best for: driving downloads of a mobile app
    - Avoid if: you do not have a mobile app
    - Traits: Pixel 8 phone mockup, App Store and Google Play buttons, serif italic headline phrase
    - Install: `npx shadcn@latest add @avara-ui/cta-section-mobile-app`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#mobile-app-showcase
-5. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
+6. **Concentric portal** (`concentric-portal`): A scroll-driven circular lens that expands, ringed by slowly rotating orbital text.
    - Live: https://avaraui.com/view/cta-section/concentric-portal
    - Best for: a memorable closing moment for a launch or event page
    - Avoid if: you want a plain, quick-to-read call to action
    - Traits: scroll-scrubbed expansion, rotating text orbits, monospace orbit text
    - Install: `npx shadcn@latest add @avara-ui/cta-section-concentric-portal`
    - Docs: https://avaraui.com/docs/nextjs/cta-section#concentric-portal
-6. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
+7. **Brand pillars** (`brand-pillars`): An interactive scorecard of brand pillars with live progress meters that recalculate as you choose.
    - Live: https://avaraui.com/view/cta-section/brand-pillars
    - Best for: agencies and services that want to show what they offer before the ask
    - Avoid if: you want a single headline and button
@@ -256,6 +263,15 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
 | `proof` | `{ avatars, rating?, label }` | five faces, 4.9 | Avatars, a star rating out of five and a caption. |
 | `ticker` | `{ name, action, avatar? }[]` | three joins | Up to three names that drift over the preview. Pass `[]` to hide it. |
 | `successTitle`, `successMessage` | `string` | "You're on the list" | The confirmation. `{email}` in the message becomes the address. |
+
+### CtaSectionTablet
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `heading`, `subheading` | `string` | sample copy | The headline (`\n` breaks the line and mutes what follows) and the line under it. |
+| `primaryCtaText`, `primaryCtaHref` | `string` | `"Get Started Free"`, `"#"` | The filled button. |
+| `secondaryCtaText`, `secondaryCtaHref` | `string` | `"Tour the Product"`, `"#"` | The outlined button with a play mark. An empty text hides it. |
+| `previewImage`, `avatars` | `string`, `string[]` | sample photos | The photo and faces drawn on the tablet screen. |
 
 ### CTASection
 
@@ -288,7 +304,7 @@ All 6 options as live previews: https://avaraui.com/view/cta-section
 
 ## Which CTA do I install?
 
-Install `cta-section-subscribe-folder` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section-offer-showcase` (a promotion), `cta-section-mobile-app` (an app download), `cta-section-concentric-portal` (a scroll-led close) or `cta-section-brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
+Install `cta-section-subscribe-folder` for a newsletter card with sponsors, or `cta-signup` for a sign-up with a product peek and proof. Install `cta-section-offer-showcase` (a promotion), `cta-section-tablet` (a product peek on a tilted tablet), `cta-section-mobile-app` (an app download), `cta-section-concentric-portal` (a scroll-led close) or `cta-section-brand-pillars` (a feature scorecard). They are separate items, so a project only receives the one it uses.
 
 ## How do I send the email to my backend?
 

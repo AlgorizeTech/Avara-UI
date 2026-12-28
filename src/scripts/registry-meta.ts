@@ -817,6 +817,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "commerce"],
     docs: "Named export: StayCard (also default-exported) and StayCardVariant (`\"compact\" | \"minimal\"`). All content props are optional: `variant`, `image` / `images`, `badge`, `title`, `subtitle`, `details`, `dates`, `price`, `priceSuffix`, `rating`, `reviewCount`, `ratingPosition`, `showFavorite`, `favorite`, `defaultFavorite`, `onFavoriteChange`, and `imageComponent`.",
   },
+  "stay-carousel": {
+    description:
+      "A horizontal scrollable carousel of minimal StayCard listings with a section heading, arrow indicator, and previous/next navigation buttons.",
+    categories: ["media", "commerce"],
+    docs: "Named export: StayCarousel (also default-exported) and StayCarouselItem / StayCarouselProps types. Built on StayCard (`variant=\"minimal\"`). Props: `title`, `titleHref`, `onTitleClick`, `items`, `slideBy` (cards per click, default `1`), `showArrows`, `renderItem`, `rootClassName`, `trackClassName`, `cardClassName`, and `showTitleArrow`.",
+  },
   "date-range-picker": {
     description:
       "A soft, animated start-to-end date picker: a pill field that opens a two-month calendar with a filled range band, gliding end pills and optional quick ranges. Use it for stays, reports and time off.",

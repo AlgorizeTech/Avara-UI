@@ -1,3 +1,4 @@
+import Script from "next/script";
 import {
   COLOR_TOKENS,
   DEFAULT_PRESET,
@@ -62,5 +63,11 @@ document.head.appendChild(l);}
 var dir=localStorage.getItem("dir");if(dir==="rtl"||dir==="ltr")d.setAttribute("dir",dir);
 }catch(e){}})();`;
 
-  return <script dangerouslySetInnerHTML={{ __html: script }} />;
+  return (
+    <Script
+      id="theme-init"
+      strategy="beforeInteractive"
+      dangerouslySetInnerHTML={{ __html: script }}
+    />
+  );
 }
