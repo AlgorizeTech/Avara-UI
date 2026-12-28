@@ -43,7 +43,7 @@ export type ThumbnailCarouselProps = {
 
 export function ThumbnailCarousel({
   items = [],
-  rootClassName = "relative flex h-60 min-w-0 flex-1 flex-col items-center justify-center gap-5 overflow-hidden rounded-[1.25rem] sm:h-96 md:h-[540px] lg:gap-10",
+  rootClassName = "relative flex h-60 flex-col items-center justify-center gap-5 overflow-hidden rounded-[1.25rem] sm:h-96 md:h-[540px] lg:gap-10",
   textClassName = "relative px-5 text-center text-white drop-shadow-lg",
   titleClassName = "mb-3 text-xl font-semibold lg:text-3xl",
   descClassName = "text-sm md:text-base lg:text-lg",
@@ -74,7 +74,7 @@ export function ThumbnailCarousel({
   const isRail = imageButtonPosition !== "bottom";
 
   const Stage = (
-    <div className={rootClassName}>
+    <div className={`${isRail ? "min-w-0 flex-1" : "w-full shrink-0"} ${rootClassName}`}>
       <Backdrop srcs={items.map((item) => srcOf(item.img))} active={current} />
       <div ref={textRef} className={textClassName}>
         <h1 data-swap="" className={titleClassName}>{items[current].title}</h1>
