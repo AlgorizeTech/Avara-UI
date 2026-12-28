@@ -220,6 +220,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "navbar": lazyRetry(() => import("./demos/navbar-demo")),
   "navbar-mega": lazyRetry(() => import("./demos/navbar-mega-demo")),
   "navbar-pill": lazyRetry(() => import("./demos/navbar-pill-demo")),
+  "navbar-roamio": lazyRetry(() => import("./demos/navbar-roamio-demo")),
   "navbar-saas": lazyRetry(() => import("./demos/navbar-saas-demo")),
   "navbar-simple": lazyRetry(() => import("./demos/navbar-simple-demo")),
   "navbar-simple-glass": lazyRetry(() => import("./demos/navbar-simple-glass-demo")),

@@ -85,5 +85,17 @@ export const navbar: PageVariants = {
       demo: "navbar-saas",
       example: "Navbar SaaS: a glass pill that grows into the bar",
     },
+    {
+      id: "roamio",
+      group: "Everyday headers",
+      label: "Roamio travel search navbar",
+      summary: "Five category tabs, a morphing Where/When/Who search pill with date pickers, modals and a mobile search sheet.",
+      bestFor: ["a stays, experiences or travel marketplace"],
+      avoidIf: ["you only need plain navigation links"],
+      traits: ["category tabs", "morphing search pill", "date range picker", "mobile search sheet"],
+      item: "navbar-roamio",
+      demo: "navbar-roamio",
+      example: "Navbar Roamio: morphing travel search bar",
+    },
   ],
 };

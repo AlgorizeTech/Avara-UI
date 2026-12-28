@@ -215,6 +215,7 @@ export const sandboxNames = [
   "navbar",
   "navbar-mega",
   "navbar-pill",
+  "navbar-roamio",
   "navbar-saas",
   "navbar-simple",
   "navbar-simple-glass",

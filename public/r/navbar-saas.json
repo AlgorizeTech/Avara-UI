@@ -3,7 +3,7 @@
   "name": "navbar-saas",
   "title": "Navbar Saas",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
+  "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/navbar-nav-data.json",

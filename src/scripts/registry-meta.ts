@@ -97,6 +97,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "NavbarMegaBlock.tsx": "navbar-mega",
   "NavbarSimpleBlock.tsx": "navbar-simple",
   "NavbarSimpleGlassBlock.tsx": "navbar-simple-glass",
+  "NavbarRoamioBlock.tsx": "navbar-roamio",
   "WalletBlock.tsx": "wallet",
   "WalletStackBlock.tsx": "wallet-stack",
   "WalletBalanceBlock.tsx": "wallet-balance",
@@ -1292,6 +1293,12 @@ export const META: Record<string, ItemMeta> = {
       "A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
     categories: ["navigation", "marketing"],
     docs: "Named exports: NavbarSaasBlock (also default) and the types NavbarSaasProps, NavItem, NavLeaf and NavAction. Props: items (NavItem; dropdowns open on click), signIn, cta, children (a slot at the right, for a theme switch), logoText or logo, homeHref, sticky, scrolled, linkComponent. `scrolled` forces the bar or pill state; left out, the bar follows the page's scroll. Below md the links move into the drawer menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Composed from the popover, ui-navbar-kit and ui-saas-cta-button items.",
+  },
+  "navbar-roamio": {
+    description:
+      "A travel-marketplace navbar with five illustrated category tabs, a morphing Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
+    categories: ["navigation", "commerce"],
+    docs: "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the date-range-picker and modal items.",
   },
   "navbar-nav-data": {
     description:

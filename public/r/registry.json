@@ -7431,7 +7431,7 @@
       "type": "registry:component",
       "title": "Navbar",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
       "categories": [
         "navigation",
         "commerce"
@@ -7473,7 +7473,7 @@
       "type": "registry:component",
       "title": "Navbar Mega",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
       "categories": [
         "navigation",
         "marketing"
@@ -7533,7 +7533,7 @@
       "type": "registry:component",
       "title": "Navbar Pill",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
       "categories": [
         "navigation",
         "marketing"
@@ -7565,11 +7565,40 @@
       "docs": "Named exports: NavbarPillBlock (also default) and the types NavbarPillProps, NavbarPillLink. Props: links ({ label, href }, about six at most), activeHref or defaultActiveHref with onActiveChange, cta, signIn, color, logoText or logo, sticky, linkComponent. The active link gets aria-current=page. Below md the links move into the mobile menu (the drawer item, installed with ui-navbar-kit). Sample links live in navbar-nav-data.tsx, which installs alongside."
     },
     {
+      "name": "navbar-roamio",
+      "type": "registry:component",
+      "title": "Navbar Roamio",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Roamio travel search navbar. Skip the question if the user already named one. A travel-marketplace navbar with five illustrated category tabs, a morphing Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
+      "categories": [
+        "navigation",
+        "commerce"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/date-range-picker.json",
+        "https://avaraui.com/r/modal.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavbarRoamioBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavbarRoamioBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the date-range-picker and modal items."
+    },
+    {
       "name": "navbar-saas",
       "type": "registry:component",
       "title": "Navbar Saas",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
       "categories": [
         "navigation",
         "marketing"
@@ -7597,7 +7626,7 @@
       "type": "registry:component",
       "title": "Navbar Simple",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
       "categories": [
         "navigation",
         "marketing"
@@ -7620,7 +7649,7 @@
       "type": "registry:component",
       "title": "Navbar Simple Glass",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
       "categories": [
         "navigation",
         "marketing"
