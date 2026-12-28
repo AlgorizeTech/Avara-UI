@@ -1113,7 +1113,8 @@
     "classic": "Range Slider — Classic",
     "tile": "Range Slider — Tile",
     "flight": "Range Slider — Flight",
-    "circular": "Range Slider — Circular"
+    "circular": "Range Slider — Circular",
+    "histogram-range": "Range Slider — Histogram range"
   },
   "resizable": {
     "inbox": "Resizable — Inbox",

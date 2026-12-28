@@ -5705,6 +5705,30 @@
       "docs": "Named export: HeroCarousel. Composed from the avatar-stack item, which installs alongside it. Pass `slides` ({ image, alt, title, description?, heading?, position? }), `eyebrow`, `heading`, `intro`, `avatars` + `avatarsLabel`, `cta` ({ label, href }) and `linkComponent`. `interval` is the autoplay gap in ms (0 turns it off), `accent` sets --primary, `reveal` is in-view or immediate, `onChange` reports the front slide."
     },
     {
+      "name": "histogram-range-slider",
+      "type": "registry:component",
+      "title": "Histogram Range Slider",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 range slider variants: https://avaraui.com/view/range-slider. This is the Histogram range. Skip the question if the user already named one. A standalone price-range histogram slider card with distribution bars, dual circular thumbs, min/max labels, and a dynamic filtered-results action button.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/HistogramRangeSliderBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HistogramRangeSliderBlock.tsx"
+        }
+      ],
+      "docs": "Named export: HistogramRangeSlider (also default-exported). Props: `title`, `subtitle`, `value` / `defaultValue` (`[number, number]`), `min`, `max`, `step`, `histogram` (number[]), `onValueChange`, `formatValue`, `maxPlusSuffix`, `label`, `totalPlaces`, `placeCount`, `formatActionLabel`, `alwaysShowAction`, `onShowResults`, `accentColor`, and `disabled`."
+    },
+    {
       "name": "hold-to-confirm",
       "type": "registry:component",
       "title": "Hold To Confirm",
@@ -9788,7 +9812,7 @@
       "type": "registry:component",
       "title": "Range Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
+      "description": "Ask the user to pick one of 7 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
       "categories": [
         "forms",
         "data-display"

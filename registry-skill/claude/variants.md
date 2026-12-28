@@ -107,7 +107,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
 - `world-map`: 2 variants. All live: https://avaraui.com/view/world-map
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
-- `range-slider`: 6 variants. All live: https://avaraui.com/view/range-slider
+- `range-slider`: 7 variants. All live: https://avaraui.com/view/range-slider
 - `floating-contact-button`: 2 variants. All live: https://avaraui.com/view/floating-contact-button
 - `star-rating`: 3 variants. All live: https://avaraui.com/view/star-rating
 - `heart-signal`: 2 variants. All live: https://avaraui.com/view/heart-signal

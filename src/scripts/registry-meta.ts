@@ -1001,6 +1001,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["forms", "data-display"],
     docs: "Named exports: RangeSlider (straight) and CircularRangeSlider (a full ring whose `children` sit in the middle). Neither draws a heading or readout: render those beside the slider. `value` / `defaultValue` is a number for one thumb or `[from, to]` for two (thumbs never cross); `onValueChange` returns the same shape. `min`, `max`, `step`, `format(value)` (bubble and aria-valuetext), `label` (accessible name only), `marks` (RangeSlider only; values labelled under the track; with 24 steps or fewer the track also shows a tick per step) and `disabled`. Each thumb is a role=slider: arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends.",
   },
+  "histogram-range-slider": {
+    description:
+      "A standalone price-range histogram slider card with distribution bars, dual circular thumbs, min/max labels, and a dynamic filtered-results action button.",
+    categories: ["forms", "data-display"],
+    docs: "Named export: HistogramRangeSlider (also default-exported). Props: `title`, `subtitle`, `value` / `defaultValue` (`[number, number]`), `min`, `max`, `step`, `histogram` (number[]), `onValueChange`, `formatValue`, `maxPlusSuffix`, `label`, `totalPlaces`, `placeCount`, `formatActionLabel`, `alwaysShowAction`, `onShowResults`, `accentColor`, and `disabled`.",
+  },
   "heart-signal": {
     description:
       "A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it. Use it for health and fitness dashboards.",
