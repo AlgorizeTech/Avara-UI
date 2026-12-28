@@ -7,7 +7,7 @@ import {
 
 export function NavbarRoamioDemo(props: NavbarRoamioProps) {
   return (
-    <div className="min-h-[420px] w-full bg-[#FAFAFA]">
+    <div className="min-h-[810px] w-full bg-[#FAFAFA]">
       <NavbarRoamioBlock
         nonSticky
         hideMobileBottomNav

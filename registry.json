@@ -7578,10 +7578,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/date-range-picker.json",
         "https://avaraui.com/r/modal.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-date-picker-kit.json",
+        "https://avaraui.com/r/ui-roamio-date-range-picker.json",
+        "https://avaraui.com/r/ui-roamio-navigation-menu.json",
         "utils"
       ],
       "files": [
@@ -7591,7 +7592,7 @@
           "target": "components/custom/blocks/NavbarRoamioBlock.tsx"
         }
       ],
-      "docs": "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the date-range-picker and modal items."
+      "docs": "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items."
     },
     {
       "name": "navbar-saas",
@@ -14735,6 +14736,70 @@
         }
       ],
       "docs": "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles."
+    },
+    {
+      "name": "ui-roamio-date-range-picker",
+      "type": "registry:ui",
+      "title": "UI Roamio Date Range Picker",
+      "author": "AlgorizeTech",
+      "description": "Inline date-range picker helper with bare, hideHeader and vertical modes used exclusively by navbar-roamio.",
+      "categories": [
+        "navigation",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/roamio-date-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/roamio-date-range-picker.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: navbar-roamio imports it."
+    },
+    {
+      "name": "ui-roamio-navigation-menu",
+      "type": "registry:ui",
+      "title": "UI Roamio Navigation Menu",
+      "author": "AlgorizeTech",
+      "description": "Controlled morphing navigation menu helper used exclusively by navbar-roamio for the Where / When / Who search pill.",
+      "categories": [
+        "navigation",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/roamio-navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/roamio-navigation-menu.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/navigation-menu-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/navigation-menu-base.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: navbar-roamio imports it."
     },
     {
       "name": "ui-saas-cta-button",

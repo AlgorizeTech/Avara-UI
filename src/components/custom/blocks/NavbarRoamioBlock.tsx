@@ -5,10 +5,17 @@ import { ArrowLeft, ChevronDown, ChevronLeft, ChevronRight, CircleUserRound, Hea
 import { cn } from "@/lib/utils";
 import { Modal } from "@/components/custom/blocks/ModalBlock";
 import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/custom/ui/roamio-navigation-menu";
+import {
   DateRangePicker,
   type DateRange,
   type DateRangePreset,
-} from "@/components/custom/date-range-picker";
+} from "@/components/custom/ui/roamio-date-range-picker";
 import { addDays, isSameDay, startOfDay } from "@/components/custom/ui/date-picker-kit";
 import {
   CalendarIcon,
@@ -52,6 +59,29 @@ interface GuestCounts {
   infants: number;
   pets: number;
 }
+
+const ROAMIO_ANIMATIONS_CSS = `
+@keyframes roamio-pop-in {
+  from { opacity: 0; scale: 0.9; translate: 0 -6px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+.roamio-animate-pop-in {
+  animation: roamio-pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes roamio-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.roamio-animate-sheet-up {
+  animation: roamio-sheet-up 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roamio-animate-pop-in,
+  .roamio-animate-sheet-up {
+    animation: none;
+  }
+}
+`;
 
 const SUGGESTED_DESTINATIONS = [
   { name: "Nearby", subtitle: "Find what's around you", accent: "bg-[#EFF6FF] text-[#2563EB]" },
@@ -324,7 +354,7 @@ function FlexibleMonthsCarousel({
       <div
         ref={trackRef}
         onScroll={syncScroll}
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory gap-3 [overflow-x:auto] scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {FLEXIBLE_MONTH_CARDS.map((m) => {
           const selected = flexibleMonths.includes(m.key);
@@ -555,6 +585,7 @@ export function NavbarRoamioBlock({
 
   return (
     <>
+      <style>{ROAMIO_ANIMATIONS_CSS}</style>
       {(forceExpanded || activeSegment !== null) && (
         <div
           aria-hidden="true"
@@ -767,7 +798,11 @@ export function NavbarRoamioBlock({
 
           {/* Single Morphing Search Pill (Expands below top bar <-> Shrinks into top bar) */}
           <div className="pointer-events-none absolute inset-x-6 top-0 z-20 flex justify-center md:inset-x-10 lg:inset-x-14">
-            <nav
+            <NavigationMenu
+              open={activeSegment}
+              onOpenChange={(next) => setActiveSegment(next as SearchSegment)}
+              openOnHover={false}
+              panelClassName="rounded-3xl border border-[#EBEBEB] bg-white ring-0 shadow-[0_12px_32px_rgba(0,0,0,0.15)]"
               aria-label="Search"
               className={cn(
                 "pointer-events-auto relative w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -844,8 +879,11 @@ export function NavbarRoamioBlock({
                 </div>
 
                 {/* Expanded inner content */}
-                <div
+                <NavigationMenuList
+                  bare
                   aria-hidden={isCompactDesktop}
+                  activePillClassName="bg-white"
+                  hoverPillClassName="bg-[#E0E0E0]/50"
                   className={cn(
                     "relative flex h-full w-full items-center transition-opacity duration-300",
                     isCompactDesktop
@@ -854,509 +892,490 @@ export function NavbarRoamioBlock({
                   )}
                 >
                   {/* WHERE */}
-                  <div
-                    role="button"
-                    tabIndex={isCompactDesktop ? -1 : 0}
-                    onClick={() => setActiveSegment(activeSegment === "where" ? null : "where")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setActiveSegment("where");
-                      }
-                    }}
-                    className={cn(
-                      "relative z-10 flex h-full min-w-0 flex-1 cursor-pointer flex-col justify-center rounded-full pl-7 pr-9 text-left transition-all focus:outline-none",
-                      activeSegment === "where"
-                        ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
-                        : "hover:bg-[#E0E0E0]/50",
-                    )}
-                  >
-                    <label
-                      htmlFor="airbnb-where-input"
-                      className="block cursor-pointer text-xs font-semibold text-[#222222]"
+                  <NavigationMenuItem value="where" className="h-full min-w-0 flex-1">
+                    <NavigationMenuTrigger
+                      bare
+                      renderAs="div"
+                      hideChevron
+                      className="relative z-10 flex h-full w-full min-w-0 cursor-pointer flex-col justify-center rounded-full pl-7 pr-9 text-left transition-colors focus:outline-none"
                     >
-                      Where
-                    </label>
-                    <input
-                      id="airbnb-where-input"
-                      type="text"
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                      onFocus={() => setActiveSegment("where")}
-                      onClick={(e) => e.stopPropagation()}
-                      placeholder={
-                        activeTab === "experiences"
-                          ? "Search by city or landmark"
-                          : "Search destinations"
-                      }
-                      className="w-full truncate bg-transparent text-sm text-[#222222] placeholder:text-[#717171] focus:outline-none"
-                    />
-                    {activeSegment === "where" && location.length > 0 && (
-                      <button
-                        type="button"
-                        aria-label="Clear location"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setLocation("");
-                        }}
-                        className="absolute right-3 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-transparent text-[#222222] transition-colors hover:bg-[#EBEBEB]"
+                      <label
+                        htmlFor="airbnb-where-input"
+                        className="block cursor-pointer text-xs font-semibold text-[#222222]"
                       >
-                        <XIcon className="size-3.5" animated={false} />
-                      </button>
-                    )}
-                  </div>
-
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      "relative z-10 h-8 w-px shrink-0 bg-[#DDDDDD] transition-opacity duration-200",
-                      (activeSegment === "where" || activeSegment === "when") && "opacity-0",
-                    )}
-                  />
-
-                  {/* WHEN */}
-                  <div
-                    role="button"
-                    tabIndex={isCompactDesktop ? -1 : 0}
-                    onClick={() => setActiveSegment(activeSegment === "when" ? null : "when")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setActiveSegment("when");
-                      }
-                    }}
-                    className={cn(
-                      "relative z-10 flex h-full min-w-0 flex-1 cursor-pointer flex-col justify-center rounded-full pl-7 pr-9 text-left transition-all focus:outline-none",
-                      activeSegment === "when"
-                        ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
-                        : "hover:bg-[#E0E0E0]/50",
-                    )}
-                  >
-                    <div className="text-xs font-semibold text-[#222222]">When</div>
-                    <div
-                      className={cn(
-                        "truncate text-sm",
-                        whenLabel !== "Add dates" ? "font-medium text-[#222222]" : "text-[#717171]",
-                      )}
-                    >
-                      {whenLabel}
-                    </div>
-                    {activeSegment === "when" &&
-                      (dateRange.from !== null ||
-                        dateRange.to !== null ||
-                        (dateMode === "flexible" && flexibleMonths.length > 0)) && (
+                        Where
+                      </label>
+                      <input
+                        id="airbnb-where-input"
+                        type="text"
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        onFocus={() => setActiveSegment("where")}
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => {
+                          if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) {
+                            e.stopPropagation();
+                          }
+                        }}
+                        placeholder={
+                          activeTab === "experiences"
+                            ? "Search by city or landmark"
+                            : "Search destinations"
+                        }
+                        className="w-full truncate bg-transparent text-sm text-[#222222] placeholder:text-[#717171] focus:outline-none"
+                      />
+                      {activeSegment === "where" && location.length > 0 && (
                         <button
                           type="button"
-                          aria-label="Clear dates"
+                          aria-label="Clear location"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setDateRange({ from: null, to: null });
-                            setFlexibleMonths([]);
+                            setLocation("");
                           }}
                           className="absolute right-3 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-transparent text-[#222222] transition-colors hover:bg-[#EBEBEB]"
                         >
                           <XIcon className="size-3.5" animated={false} />
                         </button>
                       )}
-                  </div>
+                    </NavigationMenuTrigger>
 
-                  <div
-                    aria-hidden="true"
-                    className={cn(
-                      "relative z-10 h-8 w-px shrink-0 bg-[#DDDDDD] transition-opacity duration-200",
-                      (activeSegment === "when" || activeSegment === "who") && "opacity-0",
-                    )}
-                  />
-
-                  {/* WHO / TYPE OF SERVICE + SEARCH BUTTON */}
-                  <div
-                    role="button"
-                    tabIndex={isCompactDesktop ? -1 : 0}
-                    onClick={() => setActiveSegment(activeSegment === "who" ? null : "who")}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setActiveSegment("who");
-                      }
-                    }}
-                    className={cn(
-                      "relative z-10 flex h-full min-w-0 flex-1 cursor-pointer items-center justify-between rounded-full pl-7 pr-2 text-left transition-all focus:outline-none",
-                      activeSegment === "who"
-                        ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
-                        : "hover:bg-[#E0E0E0]/50",
-                    )}
-                  >
-                    <div className="min-w-0 flex-1 pr-2">
-                      <div className="whitespace-nowrap text-xs font-semibold text-[#222222]">
-                        {activeTab === "services" ? "Type of service" : "Who"}
+                    <NavigationMenuContent className="w-[420px] max-w-[calc(100vw-2rem)] p-6">
+                      <div className="mb-3 text-xs font-semibold text-[#222222]">
+                        Suggested destinations
                       </div>
+                      <div className="space-y-1">
+                        {SUGGESTED_DESTINATIONS.filter((d) =>
+                          !location
+                            ? true
+                            : d.name.toLowerCase().includes(location.toLowerCase()),
+                        ).map((dest) => (
+                          <button
+                            key={dest.name}
+                            type="button"
+                            onClick={() => {
+                              setLocation(dest.name);
+                              setActiveSegment("when");
+                            }}
+                            className="flex w-full items-center gap-3.5 rounded-xl p-2.5 text-left transition-colors hover:bg-[#F7F7F7]"
+                          >
+                            <span
+                              className={cn(
+                                "grid size-12 shrink-0 place-items-center rounded-xl",
+                                dest.accent,
+                              )}
+                            >
+                              <MapPinIcon className="size-5" animated={false} />
+                            </span>
+                            <div>
+                              <div className="text-sm font-semibold text-[#222222]">{dest.name}</div>
+                              <div className="text-xs text-[#717171]">{dest.subtitle}</div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+
+                  <li aria-hidden="true" className="flex items-center">
+                    <div
+                      className={cn(
+                        "relative z-10 h-8 w-px shrink-0 bg-[#DDDDDD] transition-opacity duration-200",
+                        (activeSegment === "where" || activeSegment === "when") && "opacity-0",
+                      )}
+                    />
+                  </li>
+
+                  {/* WHEN */}
+                  <NavigationMenuItem value="when" className="h-full min-w-0 flex-1">
+                    <NavigationMenuTrigger
+                      bare
+                      renderAs="div"
+                      hideChevron
+                      className="relative z-10 flex h-full w-full min-w-0 cursor-pointer flex-col justify-center rounded-full pl-7 pr-9 text-left transition-colors focus:outline-none"
+                    >
+                      <div className="text-xs font-semibold text-[#222222]">When</div>
                       <div
                         className={cn(
                           "truncate text-sm",
-                          activeTab === "services"
-                            ? selectedServices.length > 0
-                              ? "font-medium text-[#222222]"
-                              : "text-[#717171]"
-                            : totalGuests > 0
-                              ? "font-medium text-[#222222]"
-                              : "text-[#717171]",
+                          whenLabel !== "Add dates" ? "font-medium text-[#222222]" : "text-[#717171]",
                         )}
                       >
-                        {activeTab === "services" ? serviceLabel : guestLabel}
+                        {whenLabel}
                       </div>
-                    </div>
+                      {activeSegment === "when" &&
+                        (dateRange.from !== null ||
+                          dateRange.to !== null ||
+                          (dateMode === "flexible" && flexibleMonths.length > 0)) && (
+                          <button
+                            type="button"
+                            aria-label="Clear dates"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDateRange({ from: null, to: null });
+                              setFlexibleMonths([]);
+                            }}
+                            className="absolute right-3 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-transparent text-[#222222] transition-colors hover:bg-[#EBEBEB]"
+                          >
+                            <XIcon className="size-3.5" animated={false} />
+                          </button>
+                        )}
+                    </NavigationMenuTrigger>
 
-                    {activeSegment === "who" &&
-                      (activeTab === "services"
-                        ? selectedServices.length > 0
-                        : totalGuests > 0 || guests.infants > 0 || guests.pets > 0) && (
-                        <button
-                          type="button"
-                          aria-label={activeTab === "services" ? "Clear services" : "Clear guests"}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (activeTab === "services") {
-                              setSelectedServices([]);
-                            } else {
-                              setGuests({ adults: 0, children: 0, infants: 0, pets: 0 });
-                            }
-                          }}
-                          className="mr-2.5 grid size-6 shrink-0 place-items-center rounded-full bg-transparent text-[#222222] transition-colors hover:bg-[#EBEBEB]"
-                        >
-                          <XIcon className="size-3.5" animated={false} />
-                        </button>
-                      )}
-
-                    <button
-                      type="button"
-                      aria-label="Search"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSubmitSearch();
-                      }}
+                    <NavigationMenuContent
                       className={cn(
-                        "flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white transition-all duration-200 hover:brightness-95",
-                        activeSegment ? "px-5" : "w-12",
+                        "max-w-[calc(100vw-2rem)]",
+                        isServiceOrExp ? "w-[660px] p-7" : "w-[850px] px-8 py-7",
                       )}
                     >
-                      <SearchIcon className="size-[18px]" />
-                      {activeSegment && (
-                        <span className="text-sm font-semibold tracking-tight">Search</span>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Expanded Dropdown Panels */}
-              {activeSegment === "where" && !isCompactDesktop && (
-                <div className="absolute left-0 top-full z-30 mt-3 w-[420px] max-w-[calc(100vw-2rem)] rounded-3xl border border-[#EBEBEB] bg-white p-6 shadow-[0_12px_32px_rgba(0,0,0,0.15)]">
-                  <div className="mb-3 text-xs font-semibold text-[#222222]">
-                    Suggested destinations
-                  </div>
-                  <div className="space-y-1">
-                    {SUGGESTED_DESTINATIONS.filter((d) =>
-                      !location ? true : d.name.toLowerCase().includes(location.toLowerCase()),
-                    ).map((dest) => (
-                      <button
-                        key={dest.name}
-                        type="button"
-                        onClick={() => {
-                          setLocation(dest.name);
-                          setActiveSegment("when");
-                        }}
-                        className="flex w-full items-center gap-3.5 rounded-xl p-2.5 text-left transition-colors hover:bg-[#F7F7F7]"
-                      >
-                        <span
-                          className={cn(
-                            "grid size-12 shrink-0 place-items-center rounded-xl",
-                            dest.accent,
-                          )}
-                        >
-                          <MapPinIcon className="size-5" animated={false} />
-                        </span>
-                        <div>
-                          <div className="text-sm font-semibold text-[#222222]">{dest.name}</div>
-                          <div className="text-xs text-[#717171]">{dest.subtitle}</div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeSegment === "when" && !isCompactDesktop && (
-                <div
-                  className={cn(
-                    "absolute left-1/2 top-full z-30 mt-3 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-3xl border border-[#EBEBEB] bg-white shadow-[0_12px_32px_rgba(0,0,0,0.15)]",
-                    isServiceOrExp ? "w-[660px] p-7" : "w-[850px] px-8 py-7",
-                  )}
-                >
-                  {isServiceOrExp ? (
-                    <div className="flex flex-col gap-7 sm:flex-row">
-                      {/* Left: Today / Tomorrow / This weekend */}
-                      <div className="flex w-full shrink-0 flex-col gap-3 sm:w-[215px]">
-                        {SERVICE_DATE_PRESETS.map((preset) => {
-                          const r = mounted ? preset.range() : { from: null, to: null };
-                          const isSelected =
-                            !!r.from &&
-                            !!r.to &&
-                            !!dateRange.from &&
-                            !!dateRange.to &&
-                            isSameDay(dateRange.from, r.from) &&
-                            isSameDay(dateRange.to, r.to);
-                          const sub =
-                            r.from && r.to && !isSameDay(r.from, r.to)
-                              ? `${formatShortDate(r.from)} – ${
-                                  r.from.getMonth() === r.to.getMonth()
-                                    ? r.to.getDate()
-                                    : formatShortDate(r.to)
-                                }`
-                              : r.from
-                                ? formatShortDate(r.from)
-                                : "";
-                          return (
-                            <button
-                              key={preset.label}
-                              type="button"
-                              onClick={() =>
-                                setDateRange(isSelected ? { from: null, to: null } : r)
-                              }
-                              className={cn(
-                                "flex h-[106px] shrink-0 flex-col justify-center rounded-2xl border px-5 text-left transition-all duration-150 ease-out active:scale-[0.97]",
-                                isSelected
-                                  ? "border-2 border-[#222222] bg-[#F7F7F7]"
-                                  : "border-[#DDDDDD] bg-white hover:border-[#222222]",
-                              )}
-                            >
-                              <div className="text-sm font-semibold text-[#222222]">
-                                {preset.label}
-                              </div>
-                              <div className="mt-0.5 text-xs text-[#717171]">{sub}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-
-                      {/* Right: Single-month DateRangePicker */}
-                      <div className="flex-1">
-                        <DateRangePicker
-                          inline
-                          months={1}
-                          disablePast
-                          weekStartsOn={0}
-                          value={dateRange}
-                          onChange={setDateRange}
-                          className="border-0 p-0 shadow-none"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <>
-                      {/* Dates / Flexible Switcher with sliding pill */}
-                      <div className="mb-7 flex justify-center">
-                        <div className="relative inline-grid grid-cols-2 rounded-full bg-[#EBEBEB] p-1">
-                          <span
-                            aria-hidden="true"
-                            className={cn(
-                              "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                              dateMode === "flexible" && "translate-x-full",
-                            )}
-                          />
-                          {(["dates", "flexible"] as const).map((mode) => (
-                            <button
-                              key={mode}
-                              type="button"
-                              onClick={() => setDateMode(mode)}
-                              className="relative z-10 rounded-full px-8 py-1.5 text-sm font-semibold capitalize text-[#222222]"
-                            >
-                              {mode}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      {dateMode === "dates" ? (
-                        <>
-                          <DateRangePicker
-                            inline
-                            months={2}
-                            disablePast
-                            weekStartsOn={0}
-                            value={dateRange}
-                            onChange={setDateRange}
-                            className="mx-auto border-0 p-0 shadow-none"
-                          />
-
-                          {/* Bottom Tolerance Pills */}
-                          <div className="mt-6 flex flex-wrap items-center gap-2">
-                            {DATE_TOLERANCES.map((tol) => {
-                              const active = dateTolerance === tol;
+                      {isServiceOrExp ? (
+                        <div className="flex flex-col gap-7 sm:flex-row">
+                          {/* Left: Today / Tomorrow / This weekend */}
+                          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-[215px]">
+                            {SERVICE_DATE_PRESETS.map((preset) => {
+                              const r = mounted ? preset.range() : { from: null, to: null };
+                              const isSelected =
+                                !!r.from &&
+                                !!r.to &&
+                                !!dateRange.from &&
+                                !!dateRange.to &&
+                                isSameDay(dateRange.from, r.from) &&
+                                isSameDay(dateRange.to, r.to);
+                              const sub =
+                                r.from && r.to && !isSameDay(r.from, r.to)
+                                  ? `${formatShortDate(r.from)} – ${
+                                      r.from.getMonth() === r.to.getMonth()
+                                        ? r.to.getDate()
+                                        : formatShortDate(r.to)
+                                    }`
+                                  : r.from
+                                    ? formatShortDate(r.from)
+                                    : "";
                               return (
                                 <button
-                                  key={tol}
+                                  key={preset.label}
                                   type="button"
-                                  onClick={() => setDateTolerance(tol)}
+                                  onClick={() =>
+                                    setDateRange(isSelected ? { from: null, to: null } : r)
+                                  }
                                   className={cn(
-                                    "rounded-full border px-3.5 py-1.5 text-xs font-medium text-[#222222] transition-colors",
-                                    active
-                                      ? "border-[#222222] bg-[#F7F7F7]"
+                                    "flex h-[106px] shrink-0 flex-col justify-center rounded-2xl border px-5 text-left transition-all duration-150 ease-out active:scale-[0.97]",
+                                    isSelected
+                                      ? "border-2 border-[#222222] bg-[#F7F7F7]"
                                       : "border-[#DDDDDD] bg-white hover:border-[#222222]",
                                   )}
                                 >
-                                  {tol}
+                                  <div className="text-sm font-semibold text-[#222222]">
+                                    {preset.label}
+                                  </div>
+                                  <div className="mt-0.5 text-xs text-[#717171]">{sub}</div>
                                 </button>
                               );
                             })}
                           </div>
-                        </>
+
+                          {/* Right: Single-month DateRangePicker */}
+                          <div className="flex-1">
+                            <DateRangePicker
+                              inline
+                              bare
+                              hideHeader
+                              months={1}
+                              disablePast
+                              weekStartsOn={0}
+                              value={dateRange}
+                              onChange={setDateRange}
+                            />
+                          </div>
+                        </div>
                       ) : (
-                        <div className="space-y-7 pb-2 text-center">
-                          <div>
-                            <div className="mb-4 text-base font-semibold text-[#222222]">
-                              How long would you like to stay?
-                            </div>
-                            <div className="flex justify-center gap-2.5">
-                              {FLEXIBLE_DURATIONS.map((dur) => (
+                        <>
+                          {/* Dates / Flexible Switcher with sliding pill */}
+                          <div className="mb-7 flex justify-center">
+                            <div className="relative inline-grid grid-cols-2 rounded-full bg-[#EBEBEB] p-1">
+                              <span
+                                aria-hidden="true"
+                                className={cn(
+                                  "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                  dateMode === "flexible" && "translate-x-full",
+                                )}
+                              />
+                              {(["dates", "flexible"] as const).map((mode) => (
                                 <button
-                                  key={dur}
+                                  key={mode}
                                   type="button"
-                                  onClick={() => setFlexibleDuration(dur)}
-                                  className={cn(
-                                    "rounded-full border px-5 py-2 text-sm font-medium text-[#222222] transition-colors",
-                                    flexibleDuration === dur
-                                      ? "border-[#222222] bg-[#F7F7F7]"
-                                      : "border-[#DDDDDD] bg-white hover:border-[#222222]",
-                                  )}
+                                  onClick={() => setDateMode(mode)}
+                                  className="relative z-10 rounded-full px-8 py-1.5 text-sm font-semibold capitalize text-[#222222]"
                                 >
-                                  {dur}
+                                  {mode}
                                 </button>
                               ))}
                             </div>
                           </div>
 
-                          <div>
-                            <div className="mb-4 text-base font-semibold text-[#222222]">
-                              {flexibleMonths.length === 0
-                                ? "Go anytime"
-                                : `Go in ${flexibleMonths
-                                    .map((k) => FLEXIBLE_MONTH_CARDS.find((m) => m.key === k)?.month)
-                                    .filter(Boolean)
-                                    .join(", ")}`}
-                            </div>
-                            <FlexibleMonthsCarousel
-                              flexibleMonths={flexibleMonths}
-                              onToggleMonth={(key) =>
-                                setFlexibleMonths((prev) =>
-                                  prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
-                                )
-                              }
-                            />
-                          </div>
-                        </div>
-                      )}
-                    </>
-                  )}
-                </div>
-              )}
+                          {dateMode === "dates" ? (
+                            <>
+                              <DateRangePicker
+                                inline
+                                bare
+                                hideHeader
+                                months={2}
+                                disablePast
+                                weekStartsOn={0}
+                                value={dateRange}
+                                onChange={setDateRange}
+                              />
 
-              {activeSegment === "who" && !isCompactDesktop && (
-                <div
-                  className={cn(
-                    "absolute right-0 top-full z-30 mt-3 max-w-[calc(100vw-2rem)] rounded-3xl border border-[#EBEBEB] bg-white shadow-[0_12px_32px_rgba(0,0,0,0.15)]",
-                    activeTab === "services" ? "w-[490px] p-8" : "w-[400px] p-6",
-                  )}
-                >
-                  {activeTab === "services" ? (
-                    <div className="flex flex-wrap gap-3">
-                      {SERVICE_TYPES.map((service) => {
-                        const active = selectedServices.includes(service);
-                        return (
-                          <button
-                            key={service}
-                            type="button"
-                            onClick={() =>
-                              setSelectedServices((prev) =>
-                                prev.includes(service)
-                                  ? prev.filter((s) => s !== service)
-                                  : [...prev, service],
-                              )
-                            }
-                            className={cn(
-                              "inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
-                              active
-                                ? "border-2 border-[#222222] bg-[#F7F7F7] font-semibold text-[#222222]"
-                                : "border-[#DDDDDD] text-[#222222] hover:border-[#222222]",
-                            )}
-                          >
-                            <ServiceChipIcon name={service} />
-                            <span>{service}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <>
-                      {(
-                        [
-                          { key: "adults", title: "Adults", desc: "Ages 13 or above", underline: false },
-                          { key: "children", title: "Children", desc: "Ages 2 – 12", underline: false },
-                          { key: "infants", title: "Infants", desc: "Under 2", underline: false },
-                          {
-                            key: "pets",
-                            title: "Pets",
-                            desc: "Bringing a service animal?",
-                            underline: true,
-                          },
-                        ] as const
-                      ).map((row, idx) => (
+                              {/* Bottom Tolerance Pills */}
+                              <div className="mt-6 flex flex-wrap items-center gap-2">
+                                {DATE_TOLERANCES.map((tol) => {
+                                  const active = dateTolerance === tol;
+                                  return (
+                                    <button
+                                      key={tol}
+                                      type="button"
+                                      onClick={() => setDateTolerance(tol)}
+                                      className={cn(
+                                        "rounded-full border px-3.5 py-1.5 text-xs font-medium text-[#222222] transition-colors",
+                                        active
+                                          ? "border-[#222222] bg-[#F7F7F7]"
+                                          : "border-[#DDDDDD] bg-white hover:border-[#222222]",
+                                      )}
+                                    >
+                                      {tol}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </>
+                          ) : (
+                            <div className="space-y-7 pb-2 text-center">
+                              <div>
+                                <div className="mb-4 text-base font-semibold text-[#222222]">
+                                  How long would you like to stay?
+                                </div>
+                                <div className="flex justify-center gap-2.5">
+                                  {FLEXIBLE_DURATIONS.map((dur) => (
+                                    <button
+                                      key={dur}
+                                      type="button"
+                                      onClick={() => setFlexibleDuration(dur)}
+                                      className={cn(
+                                        "rounded-full border px-5 py-2 text-sm font-medium text-[#222222] transition-colors",
+                                        flexibleDuration === dur
+                                          ? "border-[#222222] bg-[#F7F7F7]"
+                                          : "border-[#DDDDDD] bg-white hover:border-[#222222]",
+                                      )}
+                                    >
+                                      {dur}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div>
+                                <div className="mb-4 text-base font-semibold text-[#222222]">
+                                  {flexibleMonths.length === 0
+                                    ? "Go anytime"
+                                    : `Go in ${flexibleMonths
+                                        .map((k) => FLEXIBLE_MONTH_CARDS.find((m) => m.key === k)?.month)
+                                        .filter(Boolean)
+                                        .join(", ")}`}
+                                </div>
+                                <FlexibleMonthsCarousel
+                                  flexibleMonths={flexibleMonths}
+                                  onToggleMonth={(key) =>
+                                    setFlexibleMonths((prev) =>
+                                      prev.includes(key)
+                                        ? prev.filter((k) => k !== key)
+                                        : [...prev, key],
+                                    )
+                                  }
+                                />
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      )}
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+
+                  <li aria-hidden="true" className="flex items-center">
+                    <div
+                      className={cn(
+                        "relative z-10 h-8 w-px shrink-0 bg-[#DDDDDD] transition-opacity duration-200",
+                        (activeSegment === "when" || activeSegment === "who") && "opacity-0",
+                      )}
+                    />
+                  </li>
+
+                  {/* WHO / TYPE OF SERVICE + SEARCH BUTTON */}
+                  <NavigationMenuItem value="who" className="h-full min-w-0 flex-1">
+                    <NavigationMenuTrigger
+                      bare
+                      renderAs="div"
+                      hideChevron
+                      className="relative z-10 flex h-full w-full min-w-0 cursor-pointer items-center justify-between rounded-full pl-7 pr-2 text-left transition-colors focus:outline-none"
+                    >
+                      <div className="min-w-0 flex-1 pr-2">
+                        <div className="whitespace-nowrap text-xs font-semibold text-[#222222]">
+                          {activeTab === "services" ? "Type of service" : "Who"}
+                        </div>
                         <div
-                          key={row.key}
                           className={cn(
-                            "flex items-center justify-between py-4",
-                            idx !== 3 && "border-b border-[#EBEBEB]",
+                            "truncate text-sm",
+                            activeTab === "services"
+                              ? selectedServices.length > 0
+                                ? "font-medium text-[#222222]"
+                                : "text-[#717171]"
+                              : totalGuests > 0
+                                ? "font-medium text-[#222222]"
+                                : "text-[#717171]",
                           )}
                         >
-                          <div>
-                            <div className="text-sm font-semibold text-[#222222]">{row.title}</div>
+                          {activeTab === "services" ? serviceLabel : guestLabel}
+                        </div>
+                      </div>
+
+                      {activeSegment === "who" &&
+                        (activeTab === "services"
+                          ? selectedServices.length > 0
+                          : totalGuests > 0 || guests.infants > 0 || guests.pets > 0) && (
+                          <button
+                            type="button"
+                            aria-label={
+                              activeTab === "services" ? "Clear services" : "Clear guests"
+                            }
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (activeTab === "services") {
+                                setSelectedServices([]);
+                              } else {
+                                setGuests({ adults: 0, children: 0, infants: 0, pets: 0 });
+                              }
+                            }}
+                            className="mr-2.5 grid size-6 shrink-0 place-items-center rounded-full bg-transparent text-[#222222] transition-colors hover:bg-[#EBEBEB]"
+                          >
+                            <XIcon className="size-3.5" animated={false} />
+                          </button>
+                        )}
+
+                      <button
+                        type="button"
+                        aria-label="Search"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSubmitSearch();
+                        }}
+                        className={cn(
+                          "flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white transition-all duration-200 hover:brightness-95",
+                          activeSegment ? "px-5" : "w-12",
+                        )}
+                      >
+                        <SearchIcon className="size-[18px]" />
+                        {activeSegment && (
+                          <span className="text-sm font-semibold tracking-tight">Search</span>
+                        )}
+                      </button>
+                    </NavigationMenuTrigger>
+
+                    <NavigationMenuContent
+                      className={cn(
+                        "max-w-[calc(100vw-2rem)]",
+                        activeTab === "services" ? "w-[490px] p-8" : "w-[400px] p-6",
+                      )}
+                    >
+                      {activeTab === "services" ? (
+                        <div className="flex flex-wrap gap-3">
+                          {SERVICE_TYPES.map((service) => {
+                            const active = selectedServices.includes(service);
+                            return (
+                              <button
+                                key={service}
+                                type="button"
+                                onClick={() =>
+                                  setSelectedServices((prev) =>
+                                    prev.includes(service)
+                                      ? prev.filter((s) => s !== service)
+                                      : [...prev, service],
+                                  )
+                                }
+                                className={cn(
+                                  "inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
+                                  active
+                                    ? "border-2 border-[#222222] bg-[#F7F7F7] font-semibold text-[#222222]"
+                                    : "border-[#DDDDDD] text-[#222222] hover:border-[#222222]",
+                                )}
+                              >
+                                <ServiceChipIcon name={service} />
+                                <span>{service}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <>
+                          {(
+                            [
+                              { key: "adults", title: "Adults", desc: "Ages 13 or above", underline: false },
+                              { key: "children", title: "Children", desc: "Ages 2 – 12", underline: false },
+                              { key: "infants", title: "Infants", desc: "Under 2", underline: false },
+                              {
+                                key: "pets",
+                                title: "Pets",
+                                desc: "Bringing a service animal?",
+                                underline: true,
+                              },
+                            ] as const
+                          ).map((row, idx) => (
                             <div
+                              key={row.key}
                               className={cn(
-                                "text-xs text-[#717171]",
-                                row.underline && "underline",
+                                "flex items-center justify-between py-4",
+                                idx !== 3 && "border-b border-[#EBEBEB]",
                               )}
                             >
-                              {row.desc}
+                              <div>
+                                <div className="text-sm font-semibold text-[#222222]">{row.title}</div>
+                                <div
+                                  className={cn(
+                                    "text-xs text-[#717171]",
+                                    row.underline && "underline",
+                                  )}
+                                >
+                                  {row.desc}
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                <button
+                                  type="button"
+                                  aria-label={`Decrease ${row.title}`}
+                                  disabled={guests[row.key] === 0}
+                                  onClick={() => updateGuest(row.key, -1)}
+                                  className="grid size-8 place-items-center rounded-full border border-[#DDDDDD] bg-[#F7F7F7] text-[#717171] transition-colors hover:border-[#222222] hover:text-[#222222] disabled:cursor-not-allowed disabled:opacity-40"
+                                >
+                                  <MinusIcon className="size-3.5" animated={false} />
+                                </button>
+                                <span className="w-5 text-center text-sm font-medium text-[#222222]">
+                                  {guests[row.key]}
+                                </span>
+                                <button
+                                  type="button"
+                                  aria-label={`Increase ${row.title}`}
+                                  onClick={() => updateGuest(row.key, 1)}
+                                  className="grid size-8 place-items-center rounded-full border border-[#DDDDDD] bg-[#F7F7F7] text-[#222222] transition-colors hover:border-[#222222]"
+                                >
+                                  <PlusIcon className="size-3.5" animated={false} />
+                                </button>
+                              </div>
                             </div>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <button
-                              type="button"
-                              aria-label={`Decrease ${row.title}`}
-                              disabled={guests[row.key] === 0}
-                              onClick={() => updateGuest(row.key, -1)}
-                              className="grid size-8 place-items-center rounded-full border border-[#DDDDDD] bg-[#F7F7F7] text-[#717171] transition-colors hover:border-[#222222] hover:text-[#222222] disabled:cursor-not-allowed disabled:opacity-40"
-                            >
-                              <MinusIcon className="size-3.5" animated={false} />
-                            </button>
-                            <span className="w-5 text-center text-sm font-medium text-[#222222]">
-                              {guests[row.key]}
-                            </span>
-                            <button
-                              type="button"
-                              aria-label={`Increase ${row.title}`}
-                              onClick={() => updateGuest(row.key, 1)}
-                              className="grid size-8 place-items-center rounded-full border border-[#DDDDDD] bg-[#F7F7F7] text-[#222222] transition-colors hover:border-[#222222]"
-                            >
-                              <PlusIcon className="size-3.5" animated={false} />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </>
-                  )}
-                </div>
-              )}
-            </nav>
+                          ))}
+                        </>
+                      )}
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </div>
+            </NavigationMenu>
           </div>
         </div>
 
@@ -1377,7 +1396,7 @@ export function NavbarRoamioBlock({
           {!hideMobileCategories && (
             <nav
               aria-label="Mobile categories"
-              className="-mx-4 mt-3.5 flex items-center gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="-mx-4 mt-3.5 flex flex-row flex-nowrap items-center gap-2.5 [overflow-x:auto] px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {CATEGORY_TABS.map((tab) => {
                 const active = activeTab === tab.id;
@@ -1416,7 +1435,7 @@ export function NavbarRoamioBlock({
 
       {/* MOBILE WISHLISTS & LOG IN VIEWS (< md) */}
       {!mobileSearchOpen && mobileNavTab === "wishlists" && (
-        <div className="fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-12 md:hidden">
+        <div className="roamio-animate-sheet-up fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-12 md:hidden">
           <h1 className="text-[32px] font-bold tracking-tight text-[#222222]">Wishlists</h1>
           <h2 className="mt-8 text-xl font-semibold text-[#222222]">
             Log in to view your wishlists
@@ -1435,7 +1454,7 @@ export function NavbarRoamioBlock({
       )}
 
       {!mobileSearchOpen && mobileNavTab === "login" && (
-        <div className="fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-14 md:hidden">
+        <div className="roamio-animate-sheet-up fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-14 md:hidden">
           <div className="mx-auto max-w-[400px]">
             <div className="flex flex-col items-center">
               <RoamioMark className="size-10" />
@@ -1593,7 +1612,7 @@ export function NavbarRoamioBlock({
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[440px] rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
+            className="roamio-animate-pop-in relative w-full max-w-[440px] rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
           >
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#222222]">Languages &amp; currency</h2>
@@ -1641,8 +1660,8 @@ export function NavbarRoamioBlock({
       {/* FULL-SCREEN MOBILE SEARCH SHEET */}
       {mobileSearchOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-[#F7F7F7] md:hidden">
-          <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-3">
-            <div className="flex flex-1 items-center justify-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex flex-row items-center justify-between gap-2 px-4 pb-2 pt-3">
+            <div className="flex min-w-0 flex-1 flex-row flex-nowrap items-center justify-around gap-2 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center sm:gap-6">
               {CATEGORY_TABS.filter((t) => t.id !== "all").map((t) => {
                 const active = activeTab === t.id;
                 return (
@@ -1651,7 +1670,7 @@ export function NavbarRoamioBlock({
                     type="button"
                     onClick={() => setActiveTab(t.id)}
                     className={cn(
-                      "relative flex shrink-0 flex-col items-center gap-0.5 pb-2 text-xs font-semibold transition-colors",
+                      "relative flex shrink-0 flex-col items-center gap-0.5 whitespace-nowrap pb-2 text-xs font-semibold transition-colors",
                       active ? "text-[#222222]" : "text-[#717171]",
                     )}
                   >
@@ -1707,7 +1726,7 @@ export function NavbarRoamioBlock({
                 </div>
                 <div
                   ref={mobileWhereListRef}
-                  className="mt-2 min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-1"
+                  className="mt-2 min-h-0 flex-1 space-y-1.5 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 >
                   {SUGGESTED_DESTINATIONS.filter((d) =>
                     !location ? true : d.name.toLowerCase().includes(location.toLowerCase()),
@@ -1817,15 +1836,17 @@ export function NavbarRoamioBlock({
                       })}
                     </div>
 
-                    <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+                    <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                       <DateRangePicker
                         inline
-                        months={1}
+                        bare
+                        hideHeader
+                        months={4}
+                        vertical
                         disablePast
                         weekStartsOn={0}
                         value={dateRange}
                         onChange={setDateRange}
-                        className="w-full max-w-full border-0 p-0 shadow-none"
                       />
                     </div>
                   </div>
@@ -1853,19 +1874,21 @@ export function NavbarRoamioBlock({
 
                     {dateMode === "dates" ? (
                       <div className="flex min-h-0 flex-1 flex-col">
-                        <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+                        <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                           <DateRangePicker
                             inline
-                            months={1}
+                            bare
+                            hideHeader
+                            months={4}
+                            vertical
                             disablePast
                             weekStartsOn={0}
                             value={dateRange}
                             onChange={setDateRange}
-                            className="w-full max-w-full border-0 p-0 shadow-none"
                           />
                         </div>
                         <div className="-mx-5 mt-2 shrink-0 border-t border-[#EBEBEB] px-5 pt-3">
-                          <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                          <div className="flex items-center gap-2 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                             {DATE_TOLERANCES.map((tol) => {
                               const active = dateTolerance === tol;
                               return (
@@ -1888,7 +1911,7 @@ export function NavbarRoamioBlock({
                         </div>
                       </div>
                     ) : (
-                      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pt-1">
+                      <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         <div className="h-px bg-[#EBEBEB]" />
 
                         <div>
@@ -1925,7 +1948,7 @@ export function NavbarRoamioBlock({
                                   .filter(Boolean)
                                   .join(", ")}`}
                           </div>
-                          <div className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                          <div className="-mx-1 flex gap-2.5 [overflow-x:auto] px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                             {FLEXIBLE_MONTH_CARDS.map((m) => {
                               const selected =
                                 dateMode === "flexible" && flexibleMonths.includes(m.key);
@@ -1986,7 +2009,7 @@ export function NavbarRoamioBlock({
                 </h2>
 
                 {activeTab === "services" ? (
-                  <div className="mt-4 flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-y-auto pr-1">
+                  <div className="mt-4 flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {SERVICE_TYPES.map((service) => {
                       const active = selectedServices.includes(service);
                       return (
@@ -2014,7 +2037,7 @@ export function NavbarRoamioBlock({
                     })}
                   </div>
                 ) : (
-                  <div className="mt-2 min-h-0 flex-1 divide-y divide-[#EBEBEB] overflow-y-auto pr-1">
+                  <div className="mt-2 min-h-0 flex-1 divide-y divide-[#EBEBEB] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {(
                       [
                         { key: "adults", title: "Adults", desc: "Ages 13 or above" },
@@ -2116,7 +2139,7 @@ export function NavbarRoamioBlock({
 
           {/* BOTTOM-UP DESTINATION SEARCH SHEET */}
           {mobileWhereFocused && (
-            <div className="fixed inset-x-0 bottom-0 top-3 z-[60] flex flex-col rounded-t-3xl bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.16)]">
+            <div className="roamio-animate-sheet-up fixed inset-x-0 bottom-0 top-3 z-[60] flex flex-col rounded-t-3xl bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.16)]">
               <div className="border-b border-[#EBEBEB] px-4 pb-3.5 pt-4">
                 <div className="flex items-center gap-3 rounded-xl border border-[#717171] px-3.5 py-3">
                   <button
@@ -2148,7 +2171,7 @@ export function NavbarRoamioBlock({
                 </div>
               </div>
 
-              <div className="flex-1 space-y-1.5 overflow-y-auto px-4 py-3">
+              <div className="flex-1 space-y-1.5 overflow-y-auto px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {SUGGESTED_DESTINATIONS.filter((d) =>
                   !location ? true : d.name.toLowerCase().includes(location.toLowerCase()),
                 ).map((d) => (
