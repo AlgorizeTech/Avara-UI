@@ -1536,7 +1536,7 @@
       "type": "registry:component",
       "title": "Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
+      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
       "categories": [
         "layout"
       ],
@@ -9093,7 +9093,7 @@
       "type": "registry:component",
       "title": "Product Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
+      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
       "categories": [
         "data-display",
         "commerce"
@@ -9498,7 +9498,7 @@
       "type": "registry:component",
       "title": "Project Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
       "categories": [
         "data-display",
         "marketing"
@@ -11803,6 +11803,31 @@
         }
       ],
       "docs": "Named exports: StarRating, RatingPicker, RatingSummary, RatingChip. StarRating fills stars to any decimal (`rating`, `maxStars`, `size`, `activeColor` / `inactiveColor` as text classes); with `interactive` it is a keyboard slider (`step` or `allowHalf`, `onRatingChange`, `onHoverChange`). RatingPicker holds its own value (`title`, `labels`, `allowHalf`, `withComment`, `onChange`, `onSubmit({ rating, comment })`). RatingSummary takes `rating` and `distribution` (counts, five stars first). RatingChip takes `rating`, `count`, `label`."
+    },
+    {
+      "name": "stay-card",
+      "type": "registry:component",
+      "title": "Stay Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the Stay card. Skip the question if the user already named one. A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
+      "categories": [
+        "data-display",
+        "commerce"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StayCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StayCardBlock.tsx"
+        }
+      ],
+      "docs": "Named export: StayCard (also default-exported) and StayCardVariant (`\"compact\" | \"minimal\"`). All content props are optional: `variant`, `image` / `images`, `badge`, `title`, `subtitle`, `details`, `dates`, `price`, `priceSuffix`, `rating`, `reviewCount`, `ratingPosition`, `showFavorite`, `favorite`, `defaultFavorite`, `onFavoriteChange`, and `imageComponent`."
     },
     {
       "name": "stepper",

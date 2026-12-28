@@ -811,6 +811,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "marketing"],
     docs: "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside.",
   },
+  "stay-card": {
+    description:
+      "A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
+    categories: ["data-display", "commerce"],
+    docs: "Named export: StayCard (also default-exported) and StayCardVariant (`\"compact\" | \"minimal\"`). All content props are optional: `variant`, `image` / `images`, `badge`, `title`, `subtitle`, `details`, `dates`, `price`, `priceSuffix`, `rating`, `reviewCount`, `ratingPosition`, `showFavorite`, `favorite`, `defaultFavorite`, `onFavoriteChange`, and `imageComponent`.",
+  },
   "date-range-picker": {
     description:
       "A soft, animated start-to-end date picker: a pill field that opens a two-month calendar with a filled range band, gliding end pills and optional quick ranges. Use it for stays, reports and time off.",

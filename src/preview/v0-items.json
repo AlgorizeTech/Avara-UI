@@ -291,7 +291,8 @@
     "standard-card": "Card — Standard Card",
     "boarding-pass": "Card — Boarding pass",
     "e-commerce-product-cards": "Card — E-commerce Product Cards",
-    "platform-grid": "Card — Platform grid"
+    "platform-grid": "Card — Platform grid",
+    "stay-card": "Card — Stay card"
   },
   "card-stack": {
     "swipe-to-discard": "Card Stack — Swipe to Discard",

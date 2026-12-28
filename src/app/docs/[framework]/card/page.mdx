@@ -1174,6 +1174,29 @@ export default function ProjectShowcaseCardDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={360}
+  name="card"
+  columns={1}
+  installation={<Installation name="stay-card" usage="below" />}
+  examples={[
+    {
+      title: "Stay card",
+      description: "Standalone listing card (`StayCard`) in two variants (`\"compact\"` and `\"minimal\"`) where every field is optional—omitted props render nothing, single images hide slide controls, multiple images enable the carousel, and `badge` shows only when provided.",
+      propNotes: [
+        {
+          prop: "variant",
+          value: '"compact" | "minimal"',
+          effect: "switches between the detailed compact layout (header rating, subtitle, details, dates, underlined price) and the minimal layout (inline rating beside price).",
+        },
+      ],
+      props: { layout: "stay-card" },
+      usage: extractCode("src/preview/demos/card-examples/stay-card.tsx"),
+      code: extractCode("src/components/custom/blocks/StayCardBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Card
 
 **What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, and dashboard tiles.
@@ -1579,6 +1602,137 @@ export default function ProjectShowcaseCardDemo() {
         <td><code>string</code></td>
         <td><code>npx shadcn@latest add @scope/slug</code></td>
         <td>Custom CLI command string for the copyable bottom terminal bar.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### StayCard
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>variant</code></td>
+        <td><code>"compact" | "minimal"</code></td>
+        <td>Auto</td>
+        <td>Layout style. Defaults to <code>"minimal"</code> when <code>subtitle</code>, <code>details</code>, <code>dates</code> and <code>reviewCount</code> are omitted, otherwise <code>"compact"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>image</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Single image URL (used when <code>images</code> is omitted). No slide controls are shown for a single image.</td>
+      </tr>
+      <tr>
+        <td><code>images</code></td>
+        <td><code>string[]</code></td>
+        <td>-</td>
+        <td>Array of image URLs. Carousel arrows and dot indicators appear only when 2 or more images are provided.</td>
+      </tr>
+      <tr>
+        <td><code>imageAlt</code></td>
+        <td><code>string</code></td>
+        <td><code>title</code></td>
+        <td>Alt text fallback for listing images.</td>
+      </tr>
+      <tr>
+        <td><code>badge</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Optional pill badge at the top-left (e.g. <code>"Guest favorite"</code>). Hidden when omitted.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Primary listing title. Omitted when not provided.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Secondary description line (shown in <code>"compact"</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>details</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Property details line such as beds/baths (shown in <code>"compact"</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>dates</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Date range line (shown in <code>"compact"</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>price</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Formatted price string (e.g. <code>"$92"</code>). Omitted when not provided.</td>
+      </tr>
+      <tr>
+        <td><code>priceSuffix</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Text rendered next to <code>price</code> (e.g. <code>"for 2 nights"</code>).</td>
+      </tr>
+      <tr>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td>-</td>
+        <td>Star rating value (e.g. <code>5.0</code> or <code>4.98</code>).</td>
+      </tr>
+      <tr>
+        <td><code>reviewCount</code></td>
+        <td><code>number</code></td>
+        <td>-</td>
+        <td>Optional review count shown in parentheses beside <code>rating</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ratingPosition</code></td>
+        <td><code>"header" | "inline"</code></td>
+        <td>Auto</td>
+        <td>Overrides where <code>rating</code> renders (<code>"header"</code> next to <code>title</code>, or <code>"inline"</code> beside <code>price</code>).</td>
+      </tr>
+      <tr>
+        <td><code>showFavorite</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the top-right heart favorite button.</td>
+      </tr>
+      <tr>
+        <td><code>favorite</code></td>
+        <td><code>boolean</code></td>
+        <td>-</td>
+        <td>Controlled favorite state.</td>
+      </tr>
+      <tr>
+        <td><code>defaultFavorite</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Initial uncontrolled favorite state.</td>
+      </tr>
+      <tr>
+        <td><code>onFavoriteChange</code></td>
+        <td><code>(favorite: boolean) =&gt; void</code></td>
+        <td>-</td>
+        <td>Callback fired when the heart button is toggled.</td>
+      </tr>
+      <tr>
+        <td><code>imageComponent</code></td>
+        <td><code>React.ElementType</code></td>
+        <td><code>"img"</code></td>
+        <td>Custom image component (e.g. <code>next/image</code>).</td>
       </tr>
     </tbody>
   </table>
