@@ -530,26 +530,37 @@ function RangePanel({
   };
 
   // Reset to the selected start (or today) each time the panel opens.
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) {
+      const start = startOfDay(value.from ?? today);
+      setView(startOfMonth(start));
+      setFocusDay(start);
+      setHoverDay(null);
+      setStep(value.from && !value.to ? "end" : "start");
+    }
+  }
+
   useEffect(() => {
     if (!open) return;
-    const start = startOfDay(value.from ?? today);
-    setView(startOfMonth(start));
-    setFocusDay(start);
-    setHoverDay(null);
-    setStep(value.from && !value.to ? "end" : "start");
     wantFocus.current = focusOnOpen;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, focusOnOpen]);
 
   // Follow the range when it is changed from outside (a preset, a controlled reset).
-  useEffect(() => {
-    if (!value.from) setStep("start");
-    else if (!inView(value.from)) {
-      goToMonth(value.from);
+  const fromTime = value.from?.getTime() ?? null;
+  const [prevFromTime, setPrevFromTime] = useState<number | null>(fromTime);
+  if (fromTime !== prevFromTime) {
+    setPrevFromTime(fromTime);
+    if (!value.from) {
+      setStep("start");
+    } else if (!inView(value.from)) {
+      const target = startOfMonth(value.from);
+      setDirection(target > view ? 1 : -1);
+      setView(target);
       setFocusDay(startOfDay(value.from));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value.from]);
+  }
 
   // Arrival: every part blurs in top to bottom each time the panel opens.
   useEffect(() => {
@@ -843,7 +854,7 @@ function MonthGrid({
   onHover,
   onKeyDown,
 }: MonthGridProps) {
-  const hover = useHoverPill<HTMLDivElement>();
+  const { containerProps: hoverContainerProps, pillRef: hoverPillRef } = useHoverPill<HTMLDivElement>();
   const scope = `${month.getFullYear()}-${month.getMonth()}`;
   const inMonth = (d: Date | null) => !!d && d.getFullYear() === month.getFullYear() && d.getMonth() === month.getMonth();
   const startPill = useActivePill(inMonth(from) ? dayKey(from!) : null, scope);
@@ -881,13 +892,13 @@ function MonthGrid({
         ))}
       </div>
       <div
-        {...hover.containerProps}
+        {...hoverContainerProps}
         role="group"
         aria-label={fmt.title.format(month)}
         onKeyDown={onKeyDown}
         className="relative grid grid-cols-7"
       >
-        <span ref={hover.pillRef} aria-hidden className={HOVER_PILL} />
+        <span ref={hoverPillRef} aria-hidden className={HOVER_PILL} />
         <ActivePill box={startPill.box} className={cn("ui-drp-pop z-[1] bg-primary", PILL_SHADOW)} />
         <ActivePill box={endPill.box} className={cn("ui-drp-pop z-[1] bg-primary", PILL_SHADOW)} />
         {cells.map((day, i) => {
@@ -1007,7 +1018,7 @@ function PresetRail({
   max?: Date;
   onApply: (preset: DateRangePreset) => void;
 }) {
-  const hover = useHoverPill<HTMLDivElement>();
+  const { containerProps: hoverContainerProps, pillRef: hoverPillRef } = useHoverPill<HTMLDivElement>();
   const ranges = presets.map((p) => p.range());
   const activeIndex = ranges.findIndex((r) => sameRange(r, value));
   const pill = useActivePill(activeIndex >= 0 ? String(activeIndex) : null, "presets");
@@ -1018,8 +1029,8 @@ function PresetRail({
       role="group"
       className="[overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[overflow-x:visible]"
     >
-      <div {...hover.containerProps} className="relative flex gap-1 sm:flex-col">
-        <span ref={hover.pillRef} aria-hidden className={HOVER_PILL} />
+      <div {...hoverContainerProps} className="relative flex gap-1 sm:flex-col">
+        <span ref={hoverPillRef} aria-hidden className={HOVER_PILL} />
         <ActivePill box={pill.box} className={cn("bg-card", PILL_SHADOW)} />
         {presets.map((preset, i) => {
           const r = ranges[i];
