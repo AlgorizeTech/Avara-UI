@@ -6,6 +6,11 @@ import { DocLink } from "@/components/site/doc-link";
 import { agentBlockForSlug } from "@/agent/variants/render";
 import { DEFAULT_FRAMEWORK, docsMarkdownHref } from "@/lib/framework";
 import { addArgsFor } from "@/lib/registry";
+import registry from "../../../registry.json";
+
+const REGISTRY_ITEMS = new Set(
+  (registry.items as { name: string }[]).map((item) => item.name),
+);
 
 /** A row of the machine-readable list: a label, then what to fetch or run. */
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -52,7 +57,10 @@ export function AgentBrief({
   children: ReactNode;
 }) {
   const markdown = docsMarkdownHref(DEFAULT_FRAMEWORK, slug);
-  const hasVariants = Boolean(agentBlockForSlug(slug));
+  const block = agentBlockForSlug(slug);
+  const hasVariants = Boolean(block);
+  const firstVariantItem = block?.variants.find((variant) => REGISTRY_ITEMS.has(variant.item))?.item;
+  const resolvedName = REGISTRY_ITEMS.has(name) ? name : (firstVariantItem ?? name);
 
   return (
     <div className="not-prose my-6 rounded-[20px] border border-foreground/[0.06] bg-foreground/[0.04] p-1.5">
@@ -87,10 +95,10 @@ export function AgentBrief({
           </Row>
           <Row label="Install">
             {/* Wraps at the spaces first, then inside the URL, so it never widens the row. */}
-            <code>npx shadcn@latest {addArgsFor(name, "url")}</code>
+            <code>npx shadcn@latest {addArgsFor(resolvedName, "url")}</code>
           </Row>
           <Row label="Registry name">
-            <code>{addArgsFor(name, "namespace").replace(/^add /, "")}</code>, through the{" "}
+            <code>{addArgsFor(resolvedName, "namespace").replace(/^add /, "")}</code>, through the{" "}
             <DocLink to="mcp">shadcn MCP server</DocLink>
           </Row>
           <Row label="Index">
