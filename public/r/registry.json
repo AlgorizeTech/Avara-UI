@@ -1536,7 +1536,7 @@
       "type": "registry:component",
       "title": "Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
       "categories": [
         "layout"
       ],
@@ -5563,6 +5563,33 @@
       "docs": "Named export: GradientPicker and the GradientPickerProps type. `value` and `onChange` are a CSS gradient string such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`; `defaultValue` seeds it. `label` names the collapsed pill. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Installs ui-color-math."
     },
     {
+      "name": "guest-favorite-card",
+      "type": "registry:component",
+      "title": "Guest Favorite Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This item is not one of them but is also a card, so ask before installing it. Skip the question if the user already named it. A compact horizontal trust banner card featuring a laurel-framed Guest favorite badge, tagline, animated star rating, and review count.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/animated-number.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/GuestFavoriteCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/GuestFavoriteCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: GuestFavoriteCard and the GuestFavoriteCardProps type. Accepts `badgeTitle`, `subtitle`, `rating`, `reviewCount`, `reviewLabel`, `showLaurel`, and `className`."
+    },
+    {
       "name": "guest-morph",
       "type": "registry:component",
       "title": "Guest Morph",
@@ -9178,7 +9205,7 @@
       "type": "registry:component",
       "title": "Product Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
       "categories": [
         "data-display",
         "commerce"
@@ -9613,7 +9640,7 @@
       "type": "registry:component",
       "title": "Project Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
       "categories": [
         "data-display",
         "marketing"
@@ -9632,6 +9659,33 @@
         }
       ],
       "docs": "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside."
+    },
+    {
+      "name": "promo-banner-card",
+      "type": "registry:component",
+      "title": "Promo Banner Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Promo banner cards. Skip the question if the user already named one. Horizontal promo banner cards with a left illustration, headline/subtitle, and a scenic-secondary pill action button.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PromoBannerCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PromoBannerCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: PromoBannerCard, PromoBannerRow, and the PromoBannerCardProps, PromoBannerRowProps and PromoBannerIllustration types. Accepts `items` (for PromoBannerRow) or `title`, `subtitle`, `actionLabel`, `icon`, `onAction`, and `className` (for PromoBannerCard)."
     },
     {
       "name": "property-map",
@@ -11950,7 +12004,7 @@
       "type": "registry:component",
       "title": "Stay Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the Stay card. Skip the question if the user already named one. A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Stay card. Skip the question if the user already named one. A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
       "categories": [
         "data-display",
         "commerce"

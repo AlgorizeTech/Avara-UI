@@ -424,6 +424,25 @@ The four `ProductDetailsPro*` components take every prop above except `onAddToCa
   </table>
 </div>
 
+### ProductDetailsModal
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>rooms</code></td><td><code>RoomListingOption[]</code></td><td>Three sample rooms</td><td>Array of room objects shown in the 3-card trigger grid and left thumbnail switcher.</td></tr>
+      <tr><td><code>isOpen</code></td><td><code>boolean</code></td><td><code>undefined</code></td><td>Controlled modal open state. When omitted, renders the built-in 3-card trigger grid.</td></tr>
+      <tr><td><code>onClose</code></td><td><code>() =&gt; void</code></td><td><code>undefined</code></td><td>Called when the modal closes via the <code>X</code> button, Escape, or backdrop click.</td></tr>
+      <tr><td><code>onReserve</code></td><td><code>(room: RoomListingOption) =&gt; void</code></td><td><code>undefined</code></td><td>Called with the active room when the <code>Reserve</code> button is pressed.</td></tr>
+      <tr><td><code>defaultRoomIndex</code></td><td><code>number</code></td><td><code>0</code></td><td>Initial active room index when opened.</td></tr>
+      <tr><td><code>hideTrigger</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Hides the built-in trigger cards when controlling the modal externally.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Classes merged onto the root wrapper.</td></tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Each section already includes the <DocLink to="cart">Cart</DocLink> and the <DocLink to="action-buttons">Add to cart button</DocLink>; add the <DocLink to="star-rating">Star Rating</DocLink> elsewhere for the same stars.

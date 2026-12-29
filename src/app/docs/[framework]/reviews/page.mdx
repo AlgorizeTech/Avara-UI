@@ -659,6 +659,65 @@ export default function TestimonialSwitcherDemo() {
   </table>
 </div>
 
+### ReviewsGuestFavorite
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td><code>5.0</code></td>
+        <td>Overall rating score displayed inside the laurel wreath with count-up animation.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td><code>"Guest favorite"</code></td>
+        <td>Headline displayed below the rating score.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td><code>"This home is a guest favorite..."</code></td>
+        <td>Supporting copy below the headline.</td>
+      </tr>
+      <tr>
+        <td><code>distribution</code></td>
+        <td><code>RatingDistributionItem[]</code></td>
+        <td>5 to 1 bars</td>
+        <td>Array of <code>{"{ level, percentage }"}</code> driving the animated 5-to-1 rating bars.</td>
+      </tr>
+      <tr>
+        <td><code>categories</code></td>
+        <td><code>RatingCategoryItem[]</code></td>
+        <td>6 categories</td>
+        <td>Array of <code>{"{ label, score, icon? }"}</code> for the category breakdown columns.</td>
+      </tr>
+      <tr>
+        <td><code>showLaurel</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the left and right laurel wreaths around the score.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the outer tray container.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ### ReviewsSummary
 
 <div className="overflow-x-auto my-6">

@@ -3,7 +3,7 @@
   "name": "card",
   "title": "Card",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
+  "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/product-card.json",

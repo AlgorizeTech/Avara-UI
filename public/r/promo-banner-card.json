@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "promo-banner-card",
+  "title": "Promo Banner Card",
+  "author": "AlgorizeTech",
+  "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Promo banner cards. Skip the question if the user already named one. Horizontal promo banner cards with a left illustration, headline/subtitle, and a scenic-secondary pill action button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://avaraui.com/r/button.json",
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/PromoBannerCardBlock.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { Award, Luggage, MapPin } from \"lucide-react\";\nimport Button from \"@/components/custom/blocks/Button\";\nimport { cn } from \"@/lib/utils\";\n\nexport type PromoBannerIllustration = \"luggage-cart\" | \"map-pin\" | \"gold-laurel\";\n\nexport interface PromoBannerCardProps {\n  /** Headline text inside the banner card. */\n  title: string;\n  /** Optional secondary line under the headline. */\n  subtitle?: string;\n  /** Action button label. Default \"Browse\". */\n  actionLabel?: string;\n  /** Built-in icon key or custom ReactNode on the left. */\n  icon?: PromoBannerIllustration | React.ReactNode;\n  /** Optional click handler for the action button. */\n  onAction?: () => void;\n  className?: string;\n}\n\nexport interface PromoBannerRowProps {\n  items?: PromoBannerCardProps[];\n  className?: string;\n}\n\nfunction BannerIcon({\n  icon,\n}: {\n  icon?: PromoBannerIllustration | React.ReactNode;\n}) {\n  if (!icon) return null;\n  if (typeof icon !== \"string\") return <div className=\"shrink-0\">{icon}</div>;\n\n  switch (icon) {\n    case \"luggage-cart\":\n      return (\n        <div\n          aria-hidden=\"true\"\n          className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-rose-500/10 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400\"\n        >\n          <Luggage className=\"size-5\" strokeWidth={1.75} />\n        </div>\n      );\n    case \"map-pin\":\n      return (\n        <div\n          aria-hidden=\"true\"\n          className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400\"\n        >\n          <MapPin className=\"size-5\" strokeWidth={1.75} />\n        </div>\n      );\n    case \"gold-laurel\":\n      return (\n        <div\n          aria-hidden=\"true\"\n          className=\"flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400\"\n        >\n          <Award className=\"size-5\" strokeWidth={1.75} />\n        </div>\n      );\n    default:\n      return null;\n  }\n}\n\nconst DEFAULT_BANNERS: PromoBannerCardProps[] = [\n  {\n    title: \"Save 15% on featured boutique hotels this season\",\n    actionLabel: \"Browse hotels\",\n    icon: \"luggage-cart\",\n  },\n  {\n    title: \"Check out weekend getaways near you\",\n    actionLabel: \"Browse stays\",\n    icon: \"map-pin\",\n  },\n  {\n    title: \"Discover Guest favorites\",\n    subtitle: \"Top-rated stays loved by travelers\",\n    actionLabel: \"Explore top\",\n    icon: \"gold-laurel\",\n  },\n];\n\n/**\n * A sleek horizontal promo banner card with a left icon badge, concise\n * message, and a `scenic-secondary` pill button on the right.\n */\nexport function PromoBannerCard({\n  title,\n  subtitle,\n  actionLabel = \"Browse\",\n  icon,\n  onAction,\n  className,\n}: PromoBannerCardProps) {\n  return (\n    <div\n      className={cn(\n        \"flex items-center gap-3.5 rounded-[1.25rem] bg-card px-4 py-3.5 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_28px_-14px_rgb(0_0_0/0.16)] ring-1 ring-[#F2F2F1] dark:ring-border/60 sm:px-5 sm:py-4\",\n        className,\n      )}\n    >\n      <BannerIcon icon={icon} />\n\n      <div className=\"min-w-0 flex-1\">\n        <p className=\"text-[13px] font-medium leading-snug text-foreground sm:text-sm\">\n          {title}\n        </p>\n        {subtitle && (\n          <p className=\"mt-0.5 text-xs leading-snug text-muted-foreground\">\n            {subtitle}\n          </p>\n        )}\n      </div>\n\n      <Button\n        type=\"button\"\n        variant=\"scenic-secondary\"\n        size=\"sm\"\n        onClick={onAction}\n        className=\"shrink-0 rounded-full px-3.5 text-xs\"\n      >\n        {actionLabel}\n      </Button>\n    </div>\n  );\n}\n\n/**\n * A responsive 3-column strip of `PromoBannerCard` items.\n */\nexport function PromoBannerRow({\n  items = DEFAULT_BANNERS,\n  className,\n}: PromoBannerRowProps) {\n  return (\n    <div\n      className={cn(\n        \"mx-auto grid w-full grid-cols-1 gap-3.5 md:max-w-xl lg:max-w-none lg:grid-cols-3 lg:gap-4\",\n        className,\n      )}\n    >\n      {items.map((item, idx) => (\n        <PromoBannerCard key={`${item.title}-${idx}`} {...item} />\n      ))}\n    </div>\n  );\n}\n\nexport default PromoBannerRow;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/PromoBannerCardBlock.tsx"
+    }
+  ],
+  "docs": "Named exports: PromoBannerCard, PromoBannerRow, and the PromoBannerCardProps, PromoBannerRowProps and PromoBannerIllustration types. Accepts `items` (for PromoBannerRow) or `title`, `subtitle`, `actionLabel`, `icon`, `onAction`, and `className` (for PromoBannerCard).",
+  "categories": [
+    "commerce",
+    "marketing",
+    "layout"
+  ],
+  "type": "registry:component"
+}

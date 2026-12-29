@@ -3,7 +3,7 @@
   "name": "stay-card",
   "title": "Stay Card",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the Stay card. Skip the question if the user already named one. A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
+  "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Stay card. Skip the question if the user already named one. A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
   "dependencies": [
     "lucide-react"
   ],

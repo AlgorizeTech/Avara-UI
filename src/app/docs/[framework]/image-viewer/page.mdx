@@ -229,6 +229,47 @@ export default function Example() {
   </table>
 </div>
 
+### ImageViewerEye
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>images</code></td>
+        <td><code>ImageViewerEyeImage[]</code></td>
+        <td>required</td>
+        <td>Array of <code>{"{ src, alt? }"}</code> rendered in the 1 + 3 bento grid and masonry modal.</td>
+      </tr>
+      <tr>
+        <td><code>onEyeClick</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional callback invoked when the circular eye button is pressed.</td>
+      </tr>
+      <tr>
+        <td><code>onImageClick</code></td>
+        <td><code>(index: number) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional callback receiving the clicked tile index; defaults to opening the masonry modal.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the outer tray container.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Use <DocLink to="product-details">Product Details</DocLink> when the photos belong on a full product page with price, options and a buy button.

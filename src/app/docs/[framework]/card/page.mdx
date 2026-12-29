@@ -3,8 +3,11 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("card");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const promoBannerDemo = "src/preview/demos/promo-banner-card-demo.tsx";
+export const guestFavoriteCardDemo = "src/preview/demos/guest-favorite-card-demo.tsx";
 
 # Shadcn Card
 
@@ -1197,6 +1200,50 @@ export default function ProjectShowcaseCardDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={220}
+  name="promo-banner-card"
+  columns={1}
+  installation={<Installation name="promo-banner-card" usage="below" />}
+  examples={[
+    {
+      title: "Promo banner cards",
+      description: "Horizontal promo strip cards with left illustration, concise headline/subtitle, and a `scenic-secondary` pill button.",
+      propNotes: [
+        {
+          prop: "items",
+          effect: "configures the promo banner cards rendered in the responsive 3-column strip.",
+        },
+      ],
+      ground: "stone",
+      usage: extractSnippet(promoBannerDemo, "promo-banners"),
+      code: extractCode("src/components/custom/blocks/PromoBannerCardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={180}
+  name="guest-favorite-card"
+  columns={1}
+  installation={<Installation name="guest-favorite-card" usage="below" />}
+  examples={[
+    {
+      title: "Guest favorite card",
+      description: "A compact horizontal trust banner card with a laurel-framed badge, tagline, animated rating score with stars, and review count.",
+      propNotes: [
+        {
+          prop: "rating",
+          effect: "renders the average rating with count-up animation and fills up to five stars.",
+        },
+      ],
+      ground: "stone",
+      usage: extractSnippet(guestFavoriteCardDemo, "guest-favorite-card"),
+      code: extractCode("src/components/custom/blocks/GuestFavoriteCardBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Card
 
 **What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, and dashboard tiles.
@@ -1733,6 +1780,124 @@ export default function ProjectShowcaseCardDemo() {
         <td><code>React.ElementType</code></td>
         <td><code>"img"</code></td>
         <td>Custom image component (e.g. <code>next/image</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### GuestFavoriteCard
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>badgeTitle</code></td>
+        <td><code>string</code></td>
+        <td><code>"Guest favorite"</code></td>
+        <td>Title framed between the left and right laurel branches.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td><code>"One of the most loved stays..."</code></td>
+        <td>Supporting tagline beside the laurel badge.</td>
+      </tr>
+      <tr>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td><code>4.97</code></td>
+        <td>Average rating score with count-up animation and 5-star display.</td>
+      </tr>
+      <tr>
+        <td><code>reviewCount</code></td>
+        <td><code>number</code></td>
+        <td><code>31</code></td>
+        <td>Total review count with count-up animation.</td>
+      </tr>
+      <tr>
+        <td><code>reviewLabel</code></td>
+        <td><code>string</code></td>
+        <td><code>"Reviews"</code></td>
+        <td>Label displayed under <code>reviewCount</code>.</td>
+      </tr>
+      <tr>
+        <td><code>showLaurel</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the laurel branches around <code>badgeTitle</code>.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the card container.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### PromoBannerCard & PromoBannerRow
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>PromoBannerCardProps[]</code></td>
+        <td>Three promo cards</td>
+        <td>For <code>PromoBannerRow</code>: array of banner card configurations rendered in a 3-column strip.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>required</td>
+        <td>Headline text inside <code>PromoBannerCard</code>.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional secondary line rendered below <code>title</code>.</td>
+      </tr>
+      <tr>
+        <td><code>actionLabel</code></td>
+        <td><code>string</code></td>
+        <td><code>"Browse"</code></td>
+        <td>Label for the right-aligned <code>scenic-secondary</code> pill button.</td>
+      </tr>
+      <tr>
+        <td><code>icon</code></td>
+        <td><code>"luggage-cart" | "map-pin" | "gold-laurel" | ReactNode</code></td>
+        <td><code>undefined</code></td>
+        <td>Built-in tinted icon badge or custom React node on the left.</td>
+      </tr>
+      <tr>
+        <td><code>onAction</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional click handler for the action button.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the card or row container.</td>
       </tr>
     </tbody>
   </table>

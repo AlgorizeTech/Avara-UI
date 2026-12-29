@@ -169,7 +169,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Card",
         slug: "card",
-        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched"],
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched", "promo banner"],
       },
       {
         label: "Card Stack",

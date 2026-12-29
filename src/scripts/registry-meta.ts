@@ -812,6 +812,18 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "marketing"],
     docs: "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside.",
   },
+  "guest-favorite-card": {
+    description:
+      "A compact horizontal trust banner card featuring a laurel-framed Guest favorite badge, tagline, animated star rating, and review count.",
+    categories: ["commerce", "marketing", "data-display"],
+    docs: "Named exports: GuestFavoriteCard and the GuestFavoriteCardProps type. Accepts `badgeTitle`, `subtitle`, `rating`, `reviewCount`, `reviewLabel`, `showLaurel`, and `className`.",
+  },
+  "promo-banner-card": {
+    description:
+      "Horizontal promo banner cards with a left illustration, headline/subtitle, and a scenic-secondary pill action button.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: PromoBannerCard, PromoBannerRow, and the PromoBannerCardProps, PromoBannerRowProps and PromoBannerIllustration types. Accepts `items` (for PromoBannerRow) or `title`, `subtitle`, `actionLabel`, `icon`, `onAction`, and `className` (for PromoBannerCard).",
+  },
   "stay-card": {
     description:
       "A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",

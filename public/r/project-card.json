@@ -3,7 +3,7 @@
   "name": "project-card",
   "title": "Project Card",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+  "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",
