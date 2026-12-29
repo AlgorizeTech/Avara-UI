@@ -15,6 +15,7 @@ export const insetDemo = "src/preview/demos/reviews-inset-demo.tsx";
 export const spotlightDemo = "src/preview/demos/reviews-spotlight-demo.tsx";
 export const bentoDemo = "src/preview/demos/reviews-bento-demo.tsx";
 export const summaryDemo = "src/preview/demos/reviews-summary-demo.tsx";
+export const guestFavoriteDemo = "src/preview/demos/reviews-guest-favorite-demo.tsx";
 export const wallDemo = "src/preview/demos/reviews-wall-demo.tsx";
 export const editorialDemo = "src/preview/demos/reviews-editorial-demo.tsx";
 export const counterDemo = "src/preview/demos/reviews-counter-demo.tsx";
@@ -278,6 +279,30 @@ export default function TestimonialSwitcherDemo() {
   ]}
 />
 
+<ExampleShowcase minHeight={400} headingLevel={2}
+  name="reviews-guest-favorite"
+  columns={1}
+  colorControl={false}
+  installation={<Installation name="reviews-guest-favorite" usage="below" />}
+  examples={[
+    {
+      title: "Reviews Guest Favorite: laurel-framed score with category breakdown",
+      subheading:
+        "A centered overall score flanked by laurel wreaths, paired with 5-to-1 distribution bars and six category ratings.",
+      propNotes: [
+        {
+          prop: "categories",
+          effect: "sets the six category columns and icons beside the overall rating bars.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: extractSnippet(guestFavoriteDemo, "guest-favorite"),
+      code: extractCode("src/components/custom/blocks/ReviewsGuestFavoriteBlock.tsx"),
+    },
+  ]}
+/>
+
 <ExampleShowcase minHeight={640} headingLevel={2}
   name="reviews-summary"
   columns={1}
@@ -473,7 +498,7 @@ export default function TestimonialSwitcherDemo() {
 
 **Agent notes**
 
-- Sixteen registry items, one per layout: ask the user which one they want, then install only that item. Import each from its own file in `@/components/custom/blocks/`: `ReviewsInset` (`reviews-inset`), `ReviewsSpotlight` (`reviews-spotlight`), `ReviewsBento` (`reviews-bento`), `ReviewsSummary` (`reviews-summary`), `ReviewsWall` (`reviews-wall`), `ReviewsEditorial` (`reviews-editorial`), `ReviewsCounter` (`reviews-counter`), `ReviewsChamfer` (`reviews-chamfer`), `ReviewsAtelier` (`reviews-atelier`), `ReviewsArc` (`reviews-arc`), `ReviewsStagger` (`reviews-stagger`), `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each named `<Name>Block`.
+- Sixteen registry items, one per layout: ask the user which one they want, then install only that item. Import each from its own file in `@/components/custom/blocks/`: `ReviewsInset` (`reviews-inset`), `ReviewsSpotlight` (`reviews-spotlight`), `ReviewsBento` (`reviews-bento`), `ReviewsSummary` (`reviews-summary`), `ReviewsGuestFavorite` (`reviews-guest-favorite`), `ReviewsWall` (`reviews-wall`), `ReviewsEditorial` (`reviews-editorial`), `ReviewsCounter` (`reviews-counter`), `ReviewsChamfer` (`reviews-chamfer`), `ReviewsAtelier` (`reviews-atelier`), `ReviewsArc` (`reviews-arc`), `ReviewsStagger` (`reviews-stagger`), `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each named `<Name>Block`.
 - `ReviewsBlock` with `variant` still works and forwards to the original five, but it makes `reviews` install all of them. Do not use it in new code.
 - All but `ReviewsWall` take `reviews` as `ReviewItem[]` and show sample reviews without it, so replace them. `ReviewsSpotlight` and `ReviewsBento` read `metric` (an object with `value` and `label`); `ReviewsSummary` reads `title`, `date` (YYYY-MM-DD), `verified` and `helpful`.
 - `autoSlide` is read by `ReviewsSpotlight`, `ReviewsStacked` and `ReviewsLoom`, `autoSlideInterval` by `ReviewsSpotlight` and `ReviewsStacked`, and `marqueeSpeed` by `ReviewsMarquee`, `ReviewsLogoCarousel` and `ReviewsLoom`.

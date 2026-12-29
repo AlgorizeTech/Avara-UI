@@ -186,7 +186,7 @@ for (const page of pageVariants) {
   // Every item the page installs must be offered by some variant, or the agent
   // can never recommend it (a new item added by a split and forgotten here).
   if (installations.size >= 2) {
-    const offered = new Set(page.variants.map((v) => v.item));
+    const offered = new Set([...page.variants.map((v) => v.item), ...(page.relatedItems ?? [])]);
     for (const name of installations) {
       if (!offered.has(name)) gap(page.slug, `${page.slug}: the page installs "${name}" but no variant in src/agent/variants/${page.slug}.ts uses it as its item`);
     }

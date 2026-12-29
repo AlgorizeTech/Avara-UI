@@ -8,6 +8,7 @@ import type { PageVariants } from "./types";
  */
 export const reviews: PageVariants = {
   slug: "reviews",
+  relatedItems: ["reviews-guest-favorite"],
   intro:
     "A testimonials section. Sixteen designs: six taken from the site templates (an editorial quote, a counter quote, a chamfered portrait, an atelier quote, a tilted arc and a staggered loop), five newer ones (an inset accordion of reviews, a spotlight quote with its result, a bento wall, a rating summary with filter and sort, and a wall of social posts) and the original five: an interactive spotlight card with thumbnail switching and video play modal, an envelope that opens to a letter, rolling stacked cards, a logo-tab carousel with a quote card, and a wall of vertical marquee columns.",
   gotchas: [

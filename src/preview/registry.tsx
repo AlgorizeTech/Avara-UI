@@ -286,6 +286,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "reviews-counter": lazyRetry(() => import("./demos/reviews-counter-demo")),
   "reviews": lazyRetry(() => import("./demos/reviews-demo")),
   "reviews-editorial": lazyRetry(() => import("./demos/reviews-editorial-demo")),
+  "reviews-guest-favorite": lazyRetry(() => import("./demos/reviews-guest-favorite-demo")),
   "reviews-inset": lazyRetry(() => import("./demos/reviews-inset-demo")),
   "reviews-spotlight": lazyRetry(() => import("./demos/reviews-spotlight-demo")),
   "reviews-stagger": lazyRetry(() => import("./demos/reviews-stagger-demo")),

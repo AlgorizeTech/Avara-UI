@@ -10313,6 +10313,29 @@
       "docs": "Named exports: ReviewsEditorial and the ReviewsEditorialProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `label` (the small text under the portrait) and `className`. Prev and next buttons, dots and a next-story preview step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library."
     },
     {
+      "name": "reviews-guest-favorite",
+      "type": "registry:component",
+      "title": "Reviews Guest Favorite",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This item is not one of them but is also a reviews, so ask before installing it. Skip the question if the user already named it. A laurel-framed guest favorite rating showcase with 5-to-1 overall rating distribution bars and a 6-category breakdown row.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsGuestFavoriteBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsGuestFavoriteBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsGuestFavorite and the ReviewsGuestFavoriteProps, RatingDistributionItem, RatingCategoryItem and GuestFavoriteIconName types. Pass `rating`, `title`, `subtitle`, `distribution` (levels 5 down to 1 with percentage), `categories` (label, score and built-in icon key or custom React node), `showLaurel` and `className`. No animation library."
+    },
+    {
       "name": "reviews-inset",
       "type": "registry:component",
       "title": "Reviews Inset",

@@ -3249,6 +3249,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "data-display"],
     docs: "Named exports: ReviewsBento and the ReviewsBentoProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `totalReviews` (the count shown on the rating tile when it is larger than reviews.length) and `className`. The first review fills the featured tile, the first other review with a `metric` fills the stat tile, and the next four fill the quote tiles. No animation library.",
   },
+  "reviews-guest-favorite": {
+    description:
+      "A laurel-framed guest favorite rating showcase with 5-to-1 overall rating distribution bars and a 6-category breakdown row.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsGuestFavorite and the ReviewsGuestFavoriteProps, RatingDistributionItem, RatingCategoryItem and GuestFavoriteIconName types. Pass `rating`, `title`, `subtitle`, `distribution` (levels 5 down to 1 with percentage), `categories` (label, score and built-in icon key or custom React node), `showLaurel` and `className`. No animation library.",
+  },
   "reviews-summary": {
     description:
       "A product-page review block: the average, a bar per star level that filters the list, a sliding sort control and review rows with a helpful vote. Use it where buyers decide.",

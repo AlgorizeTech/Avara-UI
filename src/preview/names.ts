@@ -281,6 +281,7 @@ export const sandboxNames = [
   "reviews-counter",
   "reviews",
   "reviews-editorial",
+  "reviews-guest-favorite",
   "reviews-inset",
   "reviews-spotlight",
   "reviews-stagger",
