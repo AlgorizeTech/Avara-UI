@@ -222,6 +222,7 @@ export const sandboxNames = [
   "navbar-simple",
   "navbar-simple-glass",
   "navigation-menu",
+  "neighborhood-map",
   "network-graph",
   "newsletter-crowd",
   "newsletter",

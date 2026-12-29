@@ -3,7 +3,7 @@
   "name": "incident-map",
   "title": "Incident Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

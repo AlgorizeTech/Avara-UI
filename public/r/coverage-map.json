@@ -3,7 +3,7 @@
   "name": "coverage-map",
   "title": "Coverage Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

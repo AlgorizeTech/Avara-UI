@@ -2861,7 +2861,7 @@
       "type": "registry:component",
       "title": "Coverage Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
       "categories": [
         "maps",
         "data-display"
@@ -3947,7 +3947,7 @@
       "type": "registry:component",
       "title": "Dispatch Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
       "categories": [
         "maps",
         "data-display"
@@ -5680,7 +5680,7 @@
       "type": "registry:component",
       "title": "Heat Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
       "categories": [
         "maps",
         "data-display"
@@ -6317,7 +6317,7 @@
       "type": "registry:component",
       "title": "Incident Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
       "categories": [
         "maps",
         "data-display"
@@ -7789,6 +7789,32 @@
         }
       ],
       "docs": "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it."
+    },
+    {
+      "name": "neighborhood-map",
+      "type": "registry:component",
+      "title": "Neighborhood Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Neighborhood Explorer Map. Skip the question if the user already named one. A neighborhood explorer map with a floating search pill, 6-category picker, scrollable nearby places list, place detail card, and a dotted walking/driving ETA route.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NeighborhoodMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NeighborhoodMapBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: NeighborhoodMap, DEFAULT_NEIGHBORHOOD_PLACES, and the NeighborhoodMapProps, NeighborhoodPlace, NeighborhoodCategory and NeighborhoodCategoryId types. Accepts `anchor`, `address`, `places`, `placeholder`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, and `className`."
     },
     {
       "name": "network-graph",
@@ -9692,7 +9718,7 @@
       "type": "registry:component",
       "title": "Property Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
       "categories": [
         "maps",
         "data-display"
@@ -10852,7 +10878,7 @@
       "type": "registry:component",
       "title": "Route Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
       "categories": [
         "maps",
         "data-display"
@@ -12138,7 +12164,7 @@
       "type": "registry:component",
       "title": "Store Locator",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
       "categories": [
         "maps",
         "data-display"

@@ -117,7 +117,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `invoice`: 3 variants. All live: https://avaraui.com/view/invoice
 - `item`: 4 variants. All live: https://avaraui.com/view/item
 - `fleet-tracker`: 3 variants. All live: https://avaraui.com/view/fleet-tracker
-- `map`: 8 variants. All live: https://avaraui.com/view/map
+- `map`: 9 variants. All live: https://avaraui.com/view/map
 - `modern-scroll-stack`: 4 variants. All live: https://avaraui.com/view/modern-scroll-stack
 - `particle-canvas`: 2 variants. All live: https://avaraui.com/view/particle-canvas
 - `scroll-area`: 2 variants. All live: https://avaraui.com/view/scroll-area

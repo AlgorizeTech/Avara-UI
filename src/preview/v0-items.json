@@ -294,6 +294,12 @@
     "platform-grid": "Card — Platform grid",
     "stay-card": "Card — Stay card"
   },
+  "promo-banner-card": {
+    "promo-banner-cards": "Promo Banner Card — Promo banner cards"
+  },
+  "guest-favorite-card": {
+    "guest-favorite-card": "Guest Favorite Card"
+  },
   "card-stack": {
     "swipe-to-discard": "Card Stack — Swipe to Discard",
     "infinite-loop": "Card Stack — Infinite Loop",

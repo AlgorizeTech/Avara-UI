@@ -3,7 +3,7 @@
   "name": "property-map",
   "title": "Property Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

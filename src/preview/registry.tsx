@@ -227,6 +227,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "navbar-simple": lazyRetry(() => import("./demos/navbar-simple-demo")),
   "navbar-simple-glass": lazyRetry(() => import("./demos/navbar-simple-glass-demo")),
   "navigation-menu": lazyRetry(() => import("./demos/navigation-menu-demo")),
+  "neighborhood-map": lazyRetry(() => import("./demos/neighborhood-map-demo")),
   "network-graph": lazyRetry(() => import("./demos/network-graph-demo")),
   "newsletter-crowd": lazyRetry(() => import("./demos/newsletter-crowd-demo")),
   "newsletter": lazyRetry(() => import("./demos/newsletter-demo")),

@@ -2996,6 +2996,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["maps", "data-display"],
     docs: "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. The locate button asks the browser for position and falls back to `center`.",
   },
+  "neighborhood-map": {
+    description:
+      "A neighborhood explorer map with a floating search pill, 6-category picker, scrollable nearby places list, place detail card, and a dotted walking/driving ETA route.",
+    categories: ["maps", "data-display"],
+    docs: "Named exports: NeighborhoodMap, DEFAULT_NEIGHBORHOOD_PLACES, and the NeighborhoodMapProps, NeighborhoodPlace, NeighborhoodCategory and NeighborhoodCategoryId types. Accepts `anchor`, `address`, `places`, `placeholder`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, and `className`.",
+  },
   "property-map": {
     description:
       "A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",

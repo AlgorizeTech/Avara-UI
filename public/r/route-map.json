@@ -3,7 +3,7 @@
   "name": "route-map",
   "title": "Route Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",
