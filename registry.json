@@ -7801,9 +7801,11 @@
         "data-display"
       ],
       "dependencies": [
+        "gsap",
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/stay-card.json",
         "https://avaraui.com/r/ui-map-kit.json",
         "utils"
       ],

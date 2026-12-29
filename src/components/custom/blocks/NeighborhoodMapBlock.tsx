@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
 import {
+  Building2,
   Car,
   ChevronDown,
   Coffee,
+  Compass,
   Footprints,
   Home,
   Landmark,
-  MapPin,
   Search,
-  ShoppingBag,
-  ShoppingCart,
-  TrainFront,
-  Utensils,
+  Trees,
   X,
 } from "lucide-react";
+import { StayCard } from "@/components/custom/blocks/StayCardBlock";
 import {
   FLOAT_SURFACE,
   MapCanvas,
@@ -29,49 +29,35 @@ import {
 } from "@/components/custom/ui/map-kit";
 import { cn } from "@/lib/utils";
 
-export type NeighborhoodCategoryId =
-  | "restaurants"
-  | "groceries"
-  | "shopping"
-  | "transit"
-  | "attractions"
-  | "cafe";
-
-export interface NeighborhoodCategory {
-  id: NeighborhoodCategoryId;
-  label: string;
-  color: string;
-  badgeBg: string;
+export interface NeighborhoodStay {
+  id: string;
+  title: string;
+  subtitle: string;
+  details: string;
+  price: string;
+  priceSuffix: string;
+  rating: number;
+  reviewCount: number;
+  badge?: string;
+  walkMinutes: number;
+  images: string[];
+  lngLat: LngLat;
 }
 
 export interface NeighborhoodLocation {
   id: string;
   name: string;
-  address: string;
-  lngLat: LngLat;
-}
-
-export interface NeighborhoodPlace {
-  id: string;
-  name: string;
-  subtitle: string;
-  category: NeighborhoodCategoryId;
   distance: string;
-  walkMinutes: number;
-  image: string;
+  badgeBg: string;
+  icon: "building" | "coffee" | "trees" | "landmark" | "compass";
   lngLat: LngLat;
+  stays: NeighborhoodStay[];
 }
 
 export interface NeighborhoodMapProps {
-  /** Anchor property/home coordinates `[lng, lat]`. */
-  anchor?: LngLat;
-  /** Optional address caption above the map. */
-  address?: string;
-  /** Selectable anchor locations shown in the left location picker. */
+  /** Selectable locations shown in the filter. */
   locations?: NeighborhoodLocation[];
-  /** Places shown across categories. */
-  places?: NeighborhoodPlace[];
-  /** Search input placeholder. Default "Find public transit". */
+  /** Search input placeholder. Default "Search locations". */
   placeholder?: string;
   zoom?: number;
   height?: number | string;
@@ -80,165 +66,152 @@ export interface NeighborhoodMapProps {
   darkStyleUrl?: string;
 }
 
-const DEFAULT_ANCHOR: LngLat = [-122.4194, 37.7749];
+const STAY_IMAGES = [
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600/v1790516400/red-shows-1790516403807.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600/v1790516403/purple-shows-1790516403806.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600/v1790516399/blue-shows-1790516403806.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600/v1790516397/baby-pink-shows-1790516403806.jpg",
+];
+
+const SCATTER_OFFSETS: [number, number, number][] = [
+  [0.0024, 0.0018, 4],
+  [-0.0032, 0.0022, 6],
+  [0.0046, -0.0014, 8],
+  [-0.0021, -0.0031, 5],
+  [0.0015, 0.0042, 7],
+  [-0.0054, 0.0008, 9],
+  [0.0062, 0.0031, 11],
+  [-0.0045, -0.0046, 10],
+  [0.0031, -0.0049, 9],
+  [-0.0012, 0.0055, 10],
+];
+
+function buildStaysAround(
+  prefix: string,
+  area: string,
+  center: LngLat,
+): NeighborhoodStay[] {
+  const titles = [
+    `Sunlit loft in ${area}`,
+    `Quiet garden studio in ${area}`,
+    `Boutique flat near ${area}`,
+    `Corner terrace suite in ${area}`,
+    `Modern townhouse in ${area}`,
+    `Skyline view apartment`,
+    `Minimalist retreat in ${area}`,
+    `Cozy brick flat in ${area}`,
+    `Designer penthouse in ${area}`,
+    `Courtyard residence in ${area}`,
+  ];
+  const prices = ["$128", "$164", "$95", "$210", "$145", "$189", "$112", "$240", "$155", "$175"];
+  const ratings = [4.96, 4.89, 4.92, 5.0, 4.84, 4.95, 4.91, 4.98, 4.87, 4.93];
+  const reviews = [42, 18, 67, 31, 24, 53, 19, 84, 29, 37];
+
+  return SCATTER_OFFSETS.map(([dlng, dlat, walkMin], i) => ({
+    id: `${prefix}-stay-${i + 1}`,
+    title: titles[i],
+    subtitle: `${area} · Private stay`,
+    details: `${(i % 2) + 1} bedroom · ${(i % 3) + 1} beds · 1 bath`,
+    price: prices[i],
+    priceSuffix: "for 2 nights",
+    rating: ratings[i],
+    reviewCount: reviews[i],
+    badge: i % 3 === 0 ? "Guest favorite" : undefined,
+    walkMinutes: walkMin,
+    images: [
+      STAY_IMAGES[i % STAY_IMAGES.length],
+      STAY_IMAGES[(i + 1) % STAY_IMAGES.length],
+      STAY_IMAGES[(i + 2) % STAY_IMAGES.length],
+      STAY_IMAGES[(i + 3) % STAY_IMAGES.length],
+    ],
+    lngLat: [center[0] + dlng, center[1] + dlat],
+  }));
+}
 
 export const DEFAULT_LOCATIONS: NeighborhoodLocation[] = [
   {
     id: "loc-central",
     name: "Civic Center",
-    address: "120 Larkin St, Civic Center, San Francisco",
+    distance: "0.2 km",
+    badgeBg: "bg-amber-500 text-white",
+    icon: "landmark",
     lngLat: [-122.4194, 37.7749],
+    stays: buildStaysAround("civic", "Civic Center", [-122.4194, 37.7749]),
   },
   {
     id: "loc-soma",
     name: "SoMa District",
-    address: "450 Howard St, South of Market, San Francisco",
-    lngLat: [-122.4008, 37.7876],
-  },
-  {
-    id: "loc-mission",
-    name: "Mission Dolores",
-    address: "612 Valencia St, Mission District, San Francisco",
-    lngLat: [-122.4216, 37.7618],
+    distance: "0.8 km",
+    badgeBg: "bg-blue-500 text-white",
+    icon: "building",
+    lngLat: [-122.4045, 37.7818],
+    stays: buildStaysAround("soma", "SoMa", [-122.4045, 37.7818]),
   },
   {
     id: "loc-hayes",
     name: "Hayes Valley",
-    address: "380 Octavia St, Hayes Valley, San Francisco",
-    lngLat: [-122.4244, 37.7764],
+    distance: "0.5 km",
+    badgeBg: "bg-blue-600 text-white",
+    icon: "coffee",
+    lngLat: [-122.4265, 37.7768],
+    stays: buildStaysAround("hayes", "Hayes Valley", [-122.4265, 37.7768]),
+  },
+  {
+    id: "loc-mission",
+    name: "Mission Dolores",
+    distance: "1.1 km",
+    badgeBg: "bg-violet-500 text-white",
+    icon: "trees",
+    lngLat: [-122.4242, 37.7642],
+    stays: buildStaysAround("mission", "Mission Dolores", [-122.4242, 37.7642]),
   },
   {
     id: "loc-marina",
     name: "Marina District",
-    address: "2140 Chestnut St, Marina District, San Francisco",
-    lngLat: [-122.4368, 37.8005],
+    distance: "1.8 km",
+    badgeBg: "bg-amber-400 text-white",
+    icon: "compass",
+    lngLat: [-122.4345, 37.7925],
+    stays: buildStaysAround("marina", "Marina District", [-122.4345, 37.7925]),
+  },
+  {
+    id: "loc-union",
+    name: "Union Square",
+    distance: "1.2 km",
+    badgeBg: "bg-emerald-500 text-white",
+    icon: "building",
+    lngLat: [-122.4074, 37.7879],
+    stays: buildStaysAround("union", "Union Square", [-122.4074, 37.7879]),
   },
 ];
 
-const CATEGORIES: NeighborhoodCategory[] = [
-  { id: "restaurants", label: "Restaurants", color: "#F59E0B", badgeBg: "bg-amber-500 text-white" },
-  { id: "groceries", label: "Groceries", color: "#3B82F6", badgeBg: "bg-blue-500 text-white" },
-  { id: "shopping", label: "Shopping", color: "#2563EB", badgeBg: "bg-blue-600 text-white" },
-  { id: "transit", label: "Transit", color: "#64748B", badgeBg: "bg-slate-400 text-white" },
-  { id: "attractions", label: "Attractions", color: "#8B5CF6", badgeBg: "bg-violet-500 text-white" },
-  { id: "cafe", label: "Cafe", color: "#F59E0B", badgeBg: "bg-amber-400 text-white" },
-];
-
-export const DEFAULT_NEIGHBORHOOD_PLACES: NeighborhoodPlace[] = [
-  {
-    id: "r1",
-    name: "Nori & Cedar",
-    subtitle: "Japanese restaurant",
-    category: "restaurants",
-    distance: "0.1 km",
-    walkMinutes: 3,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-    lngLat: [-122.4172, 37.7758],
-  },
-  {
-    id: "r2",
-    name: "Saffron Thai Kitchen",
-    subtitle: "Thai restaurant",
-    category: "restaurants",
-    distance: "0.1 km",
-    walkMinutes: 4,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516400/red-shows-1790516403807.jpg",
-    lngLat: [-122.4216, 37.7764],
-  },
-  {
-    id: "r3",
-    name: "Veranda Bistro",
-    subtitle: "Seasonal dining",
-    category: "restaurants",
-    distance: "0.2 km",
-    walkMinutes: 5,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516403/purple-shows-1790516403806.jpg",
-    lngLat: [-122.4164, 37.7734],
-  },
-  {
-    id: "r4",
-    name: "Harbor Noodle House",
-    subtitle: "Ramen & bowls",
-    category: "restaurants",
-    distance: "0.3 km",
-    walkMinutes: 6,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516399/blue-shows-1790516403806.jpg",
-    lngLat: [-122.4222, 37.7736],
-  },
-  {
-    id: "g1",
-    name: "Market Lane Grocers",
-    subtitle: "Organic market",
-    category: "groceries",
-    distance: "0.2 km",
-    walkMinutes: 4,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516397/baby-pink-shows-1790516403806.jpg",
-    lngLat: [-122.418, 37.7735],
-  },
-  {
-    id: "s1",
-    name: "Atrium Arcade",
-    subtitle: "Boutique shopping",
-    category: "shopping",
-    distance: "0.2 km",
-    walkMinutes: 5,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516400/red-shows-1790516403807.jpg",
-    lngLat: [-122.4208, 37.7755],
-  },
-  {
-    id: "t1",
-    name: "Civic Center Station",
-    subtitle: "Metro & rapid transit",
-    category: "transit",
-    distance: "0.1 km",
-    walkMinutes: 3,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516399/blue-shows-1790516403806.jpg",
-    lngLat: [-122.4168, 37.7768],
-  },
-  {
-    id: "a1",
-    name: "City Arts Pavilion",
-    subtitle: "Gallery & sculpture garden",
-    category: "attractions",
-    distance: "0.3 km",
-    walkMinutes: 6,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516403/purple-shows-1790516403806.jpg",
-    lngLat: [-122.4215, 37.7741],
-  },
-  {
-    id: "c1",
-    name: "Halfway Roasters",
-    subtitle: "Specialty coffee",
-    category: "cafe",
-    distance: "0.1 km",
-    walkMinutes: 2,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_400/v1790516397/baby-pink-shows-1790516403806.jpg",
-    lngLat: [-122.4184, 37.7762],
-  },
-];
-
-function CategoryIcon({ id, className }: { id: NeighborhoodCategoryId; className?: string }) {
+function LocationIcon({
+  icon,
+  className,
+}: {
+  icon: NeighborhoodLocation["icon"];
+  className?: string;
+}) {
   const cls = cn("size-3.5", className);
-  switch (id) {
-    case "restaurants":
-      return <Utensils className={cls} strokeWidth={2} />;
-    case "groceries":
-      return <ShoppingCart className={cls} strokeWidth={2} />;
-    case "shopping":
-      return <ShoppingBag className={cls} strokeWidth={2} />;
-    case "transit":
-      return <TrainFront className={cls} strokeWidth={2} />;
-    case "attractions":
-      return <Landmark className={cls} strokeWidth={2} />;
-    case "cafe":
+  switch (icon) {
+    case "building":
+      return <Building2 className={cls} strokeWidth={2} />;
+    case "coffee":
       return <Coffee className={cls} strokeWidth={2} />;
+    case "trees":
+      return <Trees className={cls} strokeWidth={2} />;
+    case "landmark":
+      return <Landmark className={cls} strokeWidth={2} />;
+    case "compass":
+      return <Compass className={cls} strokeWidth={2} />;
   }
 }
 
-/** Generates a gentle curved path between anchor and destination. */
+/** Generates a gentle curved path between Home anchor and selected stay. */
 function buildArcPath(from: LngLat, to: LngLat, steps = 20): LngLat[] {
   const mx = (from[0] + to[0]) / 2;
-  const my = (from[1] + to[1]) / 2 + 0.00065;
+  const my = (from[1] + to[1]) / 2 + 0.0008;
   const pts: LngLat[] = [];
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
@@ -250,74 +223,168 @@ function buildArcPath(from: LngLat, to: LngLat, steps = 20): LngLat[] {
   return pts;
 }
 
-function CameraSync({
+function CenterOnStayFit({
+  anchor,
   target,
-  zoom,
-  paused,
 }: {
+  anchor: LngLat;
   target: LngLat;
-  zoom: number;
-  paused: boolean;
 }) {
-  const { flyTo } = useMapCamera();
-  useEffect(() => {
-    if (!paused) flyTo(target, zoom);
-  }, [target, zoom, paused, flyTo]);
-  return null;
-}
-
-function SmoothRouteFit({ points }: { points: LngLat[] }) {
   const { map } = useMapCamera();
   useEffect(() => {
-    if (!map || !points.length) return;
+    if (!map) return;
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lons = points.map((p) => p[0]);
-    const lats = points.map((p) => p[1]);
-    const container = map.getContainer();
-    const wide = (container?.clientWidth ?? 0) >= 640;
-    map.fitBounds(
-      [
-        [Math.min(...lons), Math.min(...lats)],
-        [Math.max(...lons), Math.max(...lats)],
-      ],
+    const dlng = Math.abs(target[0] - anchor[0]);
+    const dlat = Math.abs(target[1] - anchor[1]);
+    const span = Math.max(dlng, dlat * 1.3);
+    // Pick a zoom level that keeps the Home anchor visible while centering on `target`
+    const zoom =
+      span > 0.012 ? 13.4 : span > 0.006 ? 14.0 : span > 0.003 ? 14.6 : 15.1;
+
+    map.flyTo({
+      center: target,
+      zoom,
+      duration: reduced ? 0 : 1100,
+      essential: true,
+    });
+  }, [map, anchor, target]);
+  return null;
+}
+
+function StayPopupCard({
+  stay,
+  etaMin,
+  travelMode,
+  onToggleMode,
+  onClose,
+}: {
+  stay: NeighborhoodStay;
+  etaMin: number;
+  travelMode: "walk" | "drive";
+  onToggleMode: () => void;
+  onClose: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const tween = gsap.fromTo(
+      el,
+      { scale: 0.68, opacity: 0 },
       {
-        padding: wide
-          ? { top: 80, right: 80, bottom: 60, left: 300 }
-          : { top: 90, right: 50, bottom: 240, left: 50 },
-        duration: reduced ? 0 : 1100,
-        easing: (t) => 1 - Math.pow(1 - t, 3),
-        maxZoom: 15.2,
+        scale: 1,
+        opacity: 1,
+        duration: 0.36,
+        ease: "back.out(1.45)",
+        clearProps: "transform,opacity",
       },
     );
-  }, [map, points]);
+    return () => {
+      tween.kill();
+    };
+  }, [stay.id]);
+
+  return (
+    <div
+      ref={cardRef}
+      onClick={(e) => e.stopPropagation()}
+      className="pointer-events-auto absolute left-1/2 top-1/2 z-40 w-[195px] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-card p-2 text-left shadow-2xl ring-1 ring-border/60 sm:w-[228px] sm:p-2.5"
+    >
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+        aria-label="Close stay card"
+        className="absolute right-3.5 top-3.5 z-30 flex size-6 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-xs transition-colors hover:bg-black/75 sm:size-7"
+      >
+        <X className="size-3 sm:size-3.5" />
+      </button>
+      <StayCard
+        variant="compact"
+        images={stay.images}
+        badge={stay.badge}
+        title={stay.title}
+        subtitle={stay.subtitle}
+        details={stay.details}
+        price={stay.price}
+        priceSuffix={stay.priceSuffix}
+        rating={stay.rating}
+        reviewCount={stay.reviewCount}
+      />
+      <div className="mt-1.5 flex items-center justify-center">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleMode();
+          }}
+          className={cn(
+            "inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium text-foreground ring-1 ring-border/60 transition-colors hover:bg-muted/60",
+            FLOAT_SURFACE,
+          )}
+        >
+          {travelMode === "walk" ? (
+            <Footprints className="size-3" />
+          ) : (
+            <Car className="size-3" />
+          )}
+          <span>{etaMin} min</span>
+          <ChevronDown className="size-3 text-muted-foreground" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function CameraCenterSync({
+  active,
+  center,
+  zoom,
+}: {
+  active: boolean;
+  center: LngLat;
+  zoom: number;
+}) {
+  const { flyTo } = useMapCamera();
+  useEffect(() => {
+    if (active) flyTo(center, zoom);
+  }, [active, center, zoom, flyTo]);
   return null;
 }
 
 function NeighborhoodMapMarkers({
   anchor,
-  places,
-  selectedPlace,
+  stays,
+  selectedStay,
   travelMode,
   onToggleMode,
-  onSelectPlace,
+  onSelectStay,
+  onCloseStay,
 }: {
   anchor: LngLat;
-  places: NeighborhoodPlace[];
-  selectedPlace: NeighborhoodPlace | null;
+  stays: NeighborhoodStay[];
+  selectedStay: NeighborhoodStay | null;
   travelMode: "walk" | "drive";
   onToggleMode: () => void;
-  onSelectPlace: (place: NeighborhoodPlace) => void;
+  onSelectStay: (stay: NeighborhoodStay) => void;
+  onCloseStay: () => void;
 }) {
-  const { flyTo } = useMapCamera();
-
   const arcPath = useMemo(
-    () => (selectedPlace ? buildArcPath(anchor, selectedPlace.lngLat, 20) : null),
-    [anchor, selectedPlace],
+    () => (selectedStay ? buildArcPath(anchor, selectedStay.lngLat, 20) : null),
+    [anchor, selectedStay],
   );
 
-  // Progressive dot-by-dot growth from anchor to selectedPlace
+  // Progressive dot-by-dot growth from Home anchor to selected stay
   const [revealedCount, setRevealedCount] = useState(0);
 
   useEffect(() => {
@@ -349,18 +416,18 @@ function NeighborhoodMapMarkers({
 
   const visibleArc = arcPath ? arcPath.slice(0, Math.max(2, revealedCount)) : null;
 
-  const etaMin = selectedPlace
+  const etaMin = selectedStay
     ? travelMode === "walk"
-      ? selectedPlace.walkMinutes
-      : Math.max(1, Math.round(selectedPlace.walkMinutes / 2.5))
+      ? selectedStay.walkMinutes
+      : Math.max(1, Math.round(selectedStay.walkMinutes / 2.5))
     : 0;
 
   return (
     <>
-      {/* Smoothly fit map camera so the entire route line stays inside view */}
-      {arcPath && <SmoothRouteFit points={arcPath} />}
+      {selectedStay && (
+        <CenterOnStayFit anchor={anchor} target={selectedStay.lngLat} />
+      )}
 
-      {/* Dotted route line growing dot-by-dot from anchor */}
       {visibleArc && visibleArc.length >= 2 && (
         <MapLine
           id="neighborhood-route"
@@ -371,7 +438,7 @@ function NeighborhoodMapMarkers({
         />
       )}
 
-      {/* Anchor home marker */}
+      {/* Home anchor marker */}
       <MapMarker lngLat={anchor} zIndex={25}>
         <div
           aria-label="Your location"
@@ -381,50 +448,38 @@ function NeighborhoodMapMarkers({
         </div>
       </MapMarker>
 
-      {/* Place markers */}
-      {places.map((place) => {
-        const cat = CATEGORIES.find((c) => c.id === place.category);
-        const active = selectedPlace?.id === place.id;
+      {/* Scattered stay price-pill markers */}
+      {stays.map((stay) => {
+        const active = selectedStay?.id === stay.id;
         return (
           <MapMarker
-            key={place.id}
-            lngLat={place.lngLat}
-            zIndex={active ? 35 : 15}
+            key={stay.id}
+            lngLat={stay.lngLat}
+            zIndex={active ? 40 : 15}
           >
-            <div className="relative flex flex-col items-center">
+            <div className="relative flex flex-col items-center justify-center">
+              {/* StayCard centered directly over the clicked pin with zoom-in animation */}
               {active && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleMode();
-                  }}
-                  className={cn(
-                    "mb-1.5 flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium text-foreground shadow-md",
-                    FLOAT_SURFACE,
-                  )}
-                >
-                  {travelMode === "walk" ? (
-                    <Footprints className="size-3" />
-                  ) : (
-                    <Car className="size-3" />
-                  )}
-                  <span>{etaMin} min</span>
-                  <ChevronDown className="size-3 text-muted-foreground" />
-                </button>
+                <StayPopupCard
+                  stay={stay}
+                  etaMin={etaMin}
+                  travelMode={travelMode}
+                  onToggleMode={onToggleMode}
+                  onClose={onCloseStay}
+                />
               )}
+
               <button
                 type="button"
-                aria-label={place.name}
-                onClick={() => {
-                  onSelectPlace(place);
-                }}
+                onClick={() => onSelectStay(stay)}
                 className={cn(
-                  "flex size-7 cursor-pointer items-center justify-center rounded-full border-2 border-white shadow-md transition-transform",
-                  active ? "scale-125 bg-foreground text-background" : cat?.badgeBg,
+                  "relative z-10 cursor-pointer whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold shadow-md ring-1 transition-transform hover:scale-105",
+                  active
+                    ? "bg-foreground text-background ring-foreground"
+                    : "bg-card text-foreground ring-black/10 dark:ring-border",
                 )}
               >
-                <CategoryIcon id={place.category} className="size-3.5" />
+                {stay.price}
               </button>
             </div>
           </MapMarker>
@@ -435,88 +490,67 @@ function NeighborhoodMapMarkers({
 }
 
 /**
- * A neighborhood explorer map with a location search/picker on the left,
- * a 6-category place search/picker beside it, scrollable results, place detail
- * card, and a dot-by-dot animated walking/driving route.
+ * A neighborhood explorer map with a colorful location filter, scattered stay
+ * price-pill pins around each area, dot-by-dot route animation, and a multi-image
+ * `StayCard` popup on pin click.
  */
 export function NeighborhoodMap({
-  anchor = DEFAULT_ANCHOR,
-  address,
   locations = DEFAULT_LOCATIONS,
-  places = DEFAULT_NEIGHBORHOOD_PLACES,
-  placeholder = "Find public transit",
-  zoom = 15.2,
-  height = 480,
+  placeholder = "Search locations",
+  zoom = 14.3,
+  height = 520,
   className,
   lightStyleUrl,
   darkStyleUrl,
 }: NeighborhoodMapProps) {
-  const [selectedLocation, setSelectedLocation] = useState<NeighborhoodLocation>(
-    locations[0] ?? {
-      id: "default",
-      name: "Current location",
-      address: address ?? "120 Larkin St, Civic Center, San Francisco",
-      lngLat: anchor,
-    },
+  const [activeLocation, setActiveLocation] = useState<NeighborhoodLocation>(
+    locations[0],
   );
-  const [locationOpen, setLocationOpen] = useState(false);
-  const [locationQuery, setLocationQuery] = useState("");
-
-  const [placesOpen, setPlacesOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<NeighborhoodCategoryId | null>(null);
-  const [selectedPlace, setSelectedPlace] = useState<NeighborhoodPlace | null>(null);
+  const [selectedStay, setSelectedStay] = useState<NeighborhoodStay | null>(null);
   const [travelMode, setTravelMode] = useState<"walk" | "drive">("walk");
-  const panelsRef = useRef<HTMLDivElement>(null);
+  const [thumb, setThumb] = useState<{ visible: boolean; topPct: number }>({
+    visible: false,
+    topPct: 0,
+  });
+  const panelRef = useRef<HTMLDivElement>(null);
+  const listScrollRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdowns when clicking outside the search panels
+  const syncListScrollbar = useCallback(() => {
+    const el = listScrollRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    if (scrollHeight <= clientHeight + 1) {
+      setThumb((prev) => (prev.visible ? { visible: false, topPct: 0 } : prev));
+      return;
+    }
+    const maxScroll = scrollHeight - clientHeight;
+    const topPct = maxScroll > 0 ? (scrollTop / maxScroll) * 68 : 0;
+    setThumb({ visible: true, topPct });
+  }, []);
+
+  useEffect(() => {
+    if (!dropdownOpen) return;
+    const id = requestAnimationFrame(syncListScrollbar);
+    return () => cancelAnimationFrame(id);
+  }, [dropdownOpen, query, syncListScrollbar]);
+
   useEffect(() => {
     const onPointerDown = (e: PointerEvent) => {
-      if (panelsRef.current && !panelsRef.current.contains(e.target as Node)) {
-        setLocationOpen(false);
-        setPlacesOpen(false);
+      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
-  const activeAnchor = selectedLocation.lngLat;
-  const activeAddress = address ?? selectedLocation.address;
-  const activeCategoryMeta = CATEGORIES.find((c) => c.id === activeCategory) ?? null;
-
   const filteredLocations = useMemo(() => {
-    const q = locationQuery.trim().toLowerCase();
-    if (!q) return locations;
-    return locations.filter(
-      (loc) =>
-        loc.name.toLowerCase().includes(q) ||
-        loc.address.toLowerCase().includes(q),
-    );
-  }, [locations, locationQuery]);
-
-  const filteredPlaces = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return places.filter((p) => {
-      if (activeCategory && p.category !== activeCategory) return false;
-      if (!q) return true;
-      return (
-        p.name.toLowerCase().includes(q) ||
-        p.subtitle.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q)
-      );
-    });
-  }, [places, activeCategory, query]);
-
-  const showCategories = placesOpen && !activeCategory && !query.trim() && !selectedPlace;
-  const showResultsList = placesOpen && Boolean(activeCategory || query.trim()) && !selectedPlace;
-
-  const handleResetPlaces = () => {
-    setQuery("");
-    setActiveCategory(null);
-    setSelectedPlace(null);
-    setPlacesOpen(true);
-  };
+    if (!q) return locations;
+    return locations.filter((loc) => loc.name.toLowerCase().includes(q));
+  }, [locations, query]);
 
   return (
     <div className={cn("w-full", className)}>
@@ -526,292 +560,159 @@ export function NeighborhoodMap({
         style={mapHeightStyle(height)}
       >
         <MapCanvas
-          center={activeAnchor}
+          center={activeLocation.lngLat}
           zoom={zoom}
           lightStyleUrl={lightStyleUrl}
           darkStyleUrl={darkStyleUrl}
-          className="h-[440px] rounded-[1.25rem] md:h-[var(--map-h)]"
+          className="h-[460px] rounded-[1.25rem] md:h-[var(--map-h)]"
         >
-          <CameraSync target={activeAnchor} zoom={zoom} paused={Boolean(selectedPlace)} />
+          <CameraCenterSync
+            active={!selectedStay}
+            center={activeLocation.lngLat}
+            zoom={zoom}
+          />
           <NeighborhoodMapMarkers
-            anchor={activeAnchor}
-            places={activeCategory || query.trim() ? filteredPlaces : places}
-            selectedPlace={selectedPlace}
+            anchor={activeLocation.lngLat}
+            stays={activeLocation.stays}
+            selectedStay={selectedStay}
             travelMode={travelMode}
             onToggleMode={() =>
               setTravelMode((m) => (m === "walk" ? "drive" : "walk"))
             }
-            onSelectPlace={(p) => {
-              setActiveCategory(p.category);
-              setSelectedPlace(p);
-              setLocationOpen(false);
-              setPlacesOpen(false);
+            onSelectStay={(stay) => {
+              setSelectedStay(stay);
+              setDropdownOpen(false);
             }}
+            onCloseStay={() => setSelectedStay(null)}
           />
-          <MapControls />
+          <MapControls className="hidden sm:flex" />
         </MapCanvas>
 
-        {/* Top-left floating panels: Location search/select + Category/Places search/select */}
+        {/* Single Location Filter Panel */}
         <div
-          ref={panelsRef}
-          className="pointer-events-none absolute left-3 right-14 top-3 z-20 flex flex-col items-start gap-2 sm:flex-row sm:items-start sm:gap-2.5"
+          ref={panelRef}
+          className="pointer-events-none absolute left-3 right-3 top-3 z-20 flex flex-col gap-2 sm:right-auto sm:w-[255px]"
         >
-          {/* Panel 1: Location search & select */}
-          <div className="flex w-full flex-col gap-2 sm:w-[235px]">
-            <div className="pointer-events-auto flex items-center gap-2">
-              <div
-                className={cn(
-                  "flex h-10 flex-1 items-center gap-2 rounded-full px-3.5 shadow-md",
-                  FLOAT_SURFACE,
-                )}
-              >
-                <MapPin className="size-4 shrink-0 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={locationQuery}
-                  onFocus={() => {
-                    setLocationOpen(true);
-                    setPlacesOpen(false);
-                  }}
-                  onChange={(e) => {
-                    setLocationOpen(true);
-                    setPlacesOpen(false);
-                    setLocationQuery(e.target.value);
-                  }}
-                  placeholder={selectedLocation.name}
-                  aria-label="Search location"
-                  className="w-full bg-transparent text-xs font-medium text-foreground outline-none placeholder:text-foreground sm:text-sm"
-                />
-              </div>
-
-              {locationQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLocationQuery("");
-                    setLocationOpen(true);
-                  }}
-                  aria-label="Clear location search"
-                  className={cn(
-                    "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground shadow-md transition-transform hover:scale-105 active:scale-95",
-                    FLOAT_SURFACE,
-                  )}
-                >
-                  <X className="size-4" />
-                </button>
+          <div className="pointer-events-auto flex items-center gap-2">
+            <div
+              className={cn(
+                "flex h-10 flex-1 items-center gap-2 rounded-full px-3.5 shadow-md",
+                FLOAT_SURFACE,
               )}
+            >
+              <Search className="size-4 shrink-0 text-muted-foreground" />
+              <input
+                type="text"
+                value={dropdownOpen ? query : activeLocation.name}
+                onFocus={() => {
+                  setDropdownOpen(true);
+                  setQuery("");
+                }}
+                onChange={(e) => {
+                  setDropdownOpen(true);
+                  setQuery(e.target.value);
+                }}
+                placeholder={placeholder}
+                aria-label="Search locations"
+                className="min-w-0 w-full bg-transparent text-xs font-medium text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
+              />
             </div>
 
-            {locationOpen && (
-              <div
+            {(query || selectedStay) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setSelectedStay(null);
+                  setDropdownOpen(false);
+                }}
+                aria-label="Clear selection"
                 className={cn(
-                  "pointer-events-auto max-h-[280px] overflow-y-auto rounded-2xl p-1.5 shadow-lg [scrollbar-width:thin]",
+                  "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground shadow-md transition-transform hover:scale-105 active:scale-95",
                   FLOAT_SURFACE,
                 )}
               >
+                <X className="size-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Focus-triggered colorful location dropdown with custom 6px centered overlay scrollbar */}
+          {dropdownOpen && (
+            <div
+              className={cn(
+                "pointer-events-auto relative overflow-hidden rounded-2xl shadow-lg",
+                FLOAT_SURFACE,
+              )}
+            >
+              <div
+                ref={listScrollRef}
+                onScroll={syncListScrollbar}
+                className="max-h-[260px] overflow-y-auto p-2 pr-3.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
                 {filteredLocations.length === 0 ? (
-                  <p className="px-3 py-3 text-center text-xs text-muted-foreground">
+                  <p className="px-3 py-4 text-center text-xs text-muted-foreground">
                     No locations found
                   </p>
                 ) : (
-                  filteredLocations.map((loc) => {
-                    const isCurrent = loc.id === selectedLocation.id;
-                    return (
-                      <button
-                        key={loc.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedLocation(loc);
-                          setLocationQuery("");
-                          setLocationOpen(false);
-                          setSelectedPlace(null);
-                        }}
-                        className={cn(
-                          "flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-muted/70",
-                          isCurrent && "bg-muted/80",
-                        )}
-                      >
-                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-background">
-                          <MapPin className="size-3.5" />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-xs font-medium text-foreground">
-                            {loc.name}
+                  <div className="flex flex-col gap-1">
+                    {filteredLocations.map((loc) => {
+                      const isCurrent = loc.id === activeLocation.id;
+                      return (
+                        <button
+                          key={loc.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveLocation(loc);
+                            setSelectedStay(null);
+                            setQuery("");
+                            setDropdownOpen(false);
+                          }}
+                          className={cn(
+                            "flex w-full cursor-pointer items-center gap-3 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-muted/70",
+                            isCurrent && "bg-muted/80",
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "flex size-7 shrink-0 items-center justify-center rounded-full",
+                              loc.badgeBg,
+                            )}
+                          >
+                            <LocationIcon icon={loc.icon} />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate text-xs font-medium text-foreground sm:text-[13px]">
+                              {loc.name}
+                            </div>
                           </div>
-                          <div className="truncate text-[10px] text-muted-foreground">
-                            {loc.address}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })
+                          <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
+                            {loc.distance}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
 
-          {/* Panel 2: Category / Places search & select */}
-          <div className="flex w-full flex-col gap-2 sm:w-[255px]">
-            {/* Search pill + reset button */}
-            <div className="pointer-events-auto flex items-center gap-2">
-              <div
-                className={cn(
-                  "flex h-10 flex-1 items-center gap-2 rounded-full px-3.5 shadow-md",
-                  FLOAT_SURFACE,
-                )}
-              >
-                <Search className="size-4 shrink-0 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={activeCategoryMeta && !query ? activeCategoryMeta.label : query}
-                  onFocus={() => {
-                    setPlacesOpen(true);
-                    setLocationOpen(false);
-                  }}
-                  onChange={(e) => {
-                    setPlacesOpen(true);
-                    setQuery(e.target.value);
-                    setSelectedPlace(null);
-                    setLocationOpen(false);
-                  }}
-                  placeholder={placeholder}
-                  aria-label="Search neighborhood places"
-                  className="w-full bg-transparent text-xs font-medium text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
-                />
-              </div>
-
-              {(activeCategory || query || selectedPlace) && (
-                <button
-                  type="button"
-                  onClick={handleResetPlaces}
-                  aria-label="Clear search"
-                  className={cn(
-                    "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground shadow-md transition-transform hover:scale-105 active:scale-95",
-                    FLOAT_SURFACE,
-                  )}
+              {thumb.visible && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-1.5 top-1/2 z-20 h-24 w-[6px] -translate-y-1/2"
                 >
-                  <X className="size-4" />
-                </button>
+                  <div
+                    className="h-[32%] w-full rounded-full bg-neutral-300/85 transition-transform duration-75 dark:bg-neutral-600/75"
+                    style={{
+                      transform: `translateY(${(thumb.topPct / 32) * 100}%)`,
+                    }}
+                  />
+                </div>
               )}
             </div>
-
-            {/* State 1: Category picker */}
-            {showCategories && (
-              <div
-                className={cn(
-                  "pointer-events-auto flex flex-col gap-1 rounded-2xl p-2 shadow-lg",
-                  FLOAT_SURFACE,
-                )}
-              >
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveCategory(cat.id);
-                      setPlacesOpen(true);
-                      setSelectedPlace(null);
-                      setLocationOpen(false);
-                    }}
-                    className="flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-1.5 text-left transition-colors hover:bg-muted/70"
-                  >
-                    <span
-                      className={cn(
-                        "flex size-7 shrink-0 items-center justify-center rounded-full",
-                        cat.badgeBg,
-                      )}
-                    >
-                      <CategoryIcon id={cat.id} />
-                    </span>
-                    <span className="text-xs font-medium text-foreground sm:text-[13px]">
-                      {cat.label}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* State 2: Scrollable results list */}
-            {showResultsList && (
-              <div
-                className={cn(
-                  "pointer-events-auto max-h-[260px] overflow-y-auto rounded-2xl p-2 shadow-lg [scrollbar-width:thin]",
-                  FLOAT_SURFACE,
-                )}
-              >
-                {filteredPlaces.length === 0 ? (
-                  <p className="px-3 py-4 text-center text-xs text-muted-foreground">
-                    No places found
-                  </p>
-                ) : (
-                  <div className="divide-y divide-border/50">
-                    {filteredPlaces.map((place) => (
-                      <button
-                        key={place.id}
-                        type="button"
-                        onClick={() => setSelectedPlace(place)}
-                        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2 py-2 text-left transition-colors hover:bg-muted/60"
-                      >
-                        {/* eslint-disable-next-line @next/next/img-element */}
-                        <img
-                          src={place.image}
-                          alt={place.name}
-                          className="size-11 shrink-0 rounded-xl bg-muted object-cover"
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-xs font-medium text-foreground">
-                            {place.name}
-                          </div>
-                          <div className="truncate text-[11px] text-muted-foreground">
-                            {place.subtitle}
-                          </div>
-                        </div>
-                        <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">
-                          {place.distance}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* State 3: Selected place detail card */}
-            {selectedPlace && (
-              <div
-                className={cn(
-                  "pointer-events-auto overflow-hidden rounded-2xl shadow-lg",
-                  FLOAT_SURFACE,
-                )}
-              >
-                <div className="relative aspect-[16/10] w-full bg-muted">
-                  {/* eslint-disable-next-line @next/next/img-element */}
-                  <img
-                    src={selectedPlace.image}
-                    alt={selectedPlace.name}
-                    className="size-full object-cover"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPlace(null)}
-                    aria-label="Back to places list"
-                    className="absolute right-2.5 top-2.5 flex size-7 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-xs transition-colors hover:bg-black/75"
-                  >
-                    <X className="size-3.5" />
-                  </button>
-                </div>
-                <div className="px-4 py-3 text-center">
-                  <div className="text-sm font-semibold text-foreground">
-                    {selectedPlace.name}
-                  </div>
-                  <div className="mt-0.5 text-xs text-muted-foreground">
-                    {selectedPlace.subtitle}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
+          )}
         </div>
+
       </section>
     </div>
   );

@@ -885,6 +885,9 @@
   "property-map": {
     "property-map": "Property Map"
   },
+  "neighborhood-map": {
+    "neighborhood-explorer-map": "Neighborhood Map — Neighborhood Explorer Map"
+  },
   "route-map": {
     "route-map": "Route Map",
     "route-map-live-courier": "Route Map — Route Map, live courier"
