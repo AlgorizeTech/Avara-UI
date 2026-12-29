@@ -3,7 +3,7 @@
   "name": "product-details-split-gallery",
   "title": "Product Details Split Gallery",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Modern split gallery slider. Skip the question if the user already named one. Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Modern split gallery slider. Skip the question if the user already named one. Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

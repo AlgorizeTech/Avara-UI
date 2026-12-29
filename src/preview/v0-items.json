@@ -806,6 +806,9 @@
     "mosaic": "Image Viewer — Mosaic",
     "zoom-viewer": "Image Viewer — Zoom viewer"
   },
+  "image-viewer-eye": {
+    "mosaic-eye": "Image Viewer Eye — Mosaic eye"
+  },
   "image-wall": {
     "a-camera-over-the-wall": "Image Wall — A camera over the wall",
     "a-band-shuffled": "Image Wall — A band, shuffled",
@@ -1077,6 +1080,9 @@
   },
   "product-details-pro-bento-showcase": {
     "bento-editorial-showcase-pro": "Product Details Pro Bento Showcase — Bento Editorial Showcase (Pro)"
+  },
+  "product-details-modal": {
+    "room-details-modal": "Product Details Modal — Room Details Modal"
   },
   "profile-card": {
     "aurora": "Profile Card — Aurora",

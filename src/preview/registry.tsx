@@ -256,6 +256,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "product-details-bento-showcase": lazyRetry(() => import("./demos/product-details-bento-showcase-demo")),
   "product-details-color-sync": lazyRetry(() => import("./demos/product-details-color-sync-demo")),
   "product-details-floating-card": lazyRetry(() => import("./demos/product-details-floating-card-demo")),
+  "product-details-modal": lazyRetry(() => import("./demos/product-details-modal-demo")),
   "product-details-pro-bento-showcase": lazyRetry(() => import("./demos/product-details-pro-bento-showcase-demo")),
   "product-details-pro-color-sync": lazyRetry(() => import("./demos/product-details-pro-color-sync-demo")),
   "product-details-pro-floating-card": lazyRetry(() => import("./demos/product-details-pro-floating-card-demo")),

@@ -9207,7 +9207,7 @@
       "type": "registry:component",
       "title": "Product Details Bento Showcase",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Bento editorial showcase. Skip the question if the user already named one. Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Bento editorial showcase. Skip the question if the user already named one. Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9232,7 +9232,7 @@
       "type": "registry:component",
       "title": "Product Details Color Sync",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Colour swatch synced gallery. Skip the question if the user already named one. Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Colour swatch synced gallery. Skip the question if the user already named one. Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9258,7 +9258,7 @@
       "type": "registry:component",
       "title": "Product Details Floating Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Floating glassmorphism card. Skip the question if the user already named one. Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Floating glassmorphism card. Skip the question if the user already named one. Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9279,11 +9279,41 @@
       "docs": "Named exports: ProductDetailsFloatingCard and its ProductDetailsFloatingCardProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit."
     },
     {
+      "name": "product-details-modal",
+      "type": "registry:component",
+      "title": "Product Details Modal",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Room details quick-view modal. Skip the question if the user already named one. A split room and listing quick-view modal built with Modal and ImageViewerEye, featuring a vertical room switcher rail, amenities grid, scrollable description and sticky reserve footer.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/image-viewer-eye.json",
+        "https://avaraui.com/r/modal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProductDetailsModalBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProductDetailsModalBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProductDetailsModal and the ProductDetailsModalProps, RoomListingOption, RoomAmenity and RoomAmenityIconName types. Accepts `rooms`, `isOpen`, `onClose`, `onReserve`, `defaultRoomIndex`, `hideTrigger` and `className`."
+    },
+    {
       "name": "product-details-pro-bento-showcase",
       "type": "registry:component",
       "title": "Product Details Pro Bento Showcase",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro bento editorial. Skip the question if the user already named one. Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro bento editorial. Skip the question if the user already named one. Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9308,7 +9338,7 @@
       "type": "registry:component",
       "title": "Product Details Pro Color Sync",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9333,7 +9363,7 @@
       "type": "registry:component",
       "title": "Product Details Pro Floating Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9358,7 +9388,7 @@
       "type": "registry:component",
       "title": "Product Details Pro Split Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9383,7 +9413,7 @@
       "type": "registry:component",
       "title": "Product Details Split Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Modern split gallery slider. Skip the question if the user already named one. Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Modern split gallery slider. Skip the question if the user already named one. Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",

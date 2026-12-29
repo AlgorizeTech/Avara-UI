@@ -63,6 +63,18 @@ export const productDetails: PageVariants = {
       example: "Bento Editorial Showcase Details",
     },
     {
+      id: "room-details-modal",
+      group: "Cards and showcases",
+      label: "Room details quick-view modal",
+      summary: "Center-opening split modal with ImageViewerEye, room switcher rail, amenities grid and sticky reserve bar.",
+      bestFor: ["hospitality, stays, rentals and multi-room quick-view modals"],
+      avoidIf: ["you want an inline full-page product layout with no modal"],
+      traits: ["center modal", "bento gallery", "room switcher", "amenities grid", "sticky reserve bar"],
+      item: "product-details-modal",
+      demo: "product-details-modal",
+      example: "Room Details Modal",
+    },
+    {
       id: "pro-color-sync-gallery",
       group: "Pro gallery layouts",
       label: "Pro colour swatch gallery",

@@ -82,7 +82,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `counter-section`: 6 variants. All live: https://avaraui.com/view/counter-section
 - `cta-section`: 7 variants. All live: https://avaraui.com/view/cta-section
 - `reviews`: 16 variants. All live: https://avaraui.com/view/reviews
-- `product-details`: 8 variants. All live: https://avaraui.com/view/product-details
+- `product-details`: 9 variants. All live: https://avaraui.com/view/product-details
 - `newsletter`: 4 variants. All live: https://avaraui.com/view/newsletter
 - `waitlist`: 5 variants. All live: https://avaraui.com/view/waitlist
 - `not-found`: 4 variants. All live: https://avaraui.com/view/not-found

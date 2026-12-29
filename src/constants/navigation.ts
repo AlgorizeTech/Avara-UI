@@ -772,7 +772,13 @@ const rawNavigation: NavigationItem[] = [
         slug: "pricing", badge: "Updated", updatedOn: "2026-12-20",
         keywords: ["pricing", "plans", "price cards", "pricing table", "pricing slider", "quote builder", "comparison", "typographic", "dot pattern", "scale", "plans pro", "seats", "billing"],
       },
-      { label: "Product Details", slug: "product-details", badge: "Updated", updatedOn: "2026-12-20" },
+      {
+        label: "Product Details",
+        slug: "product-details",
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["product details", "room details", "modal", "quick view", "amenities", "reserve"],
+      },
       {
         label: "Profile Page",
         slug: "profile-page",

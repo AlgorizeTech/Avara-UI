@@ -4,7 +4,9 @@ export const metadata = docsPageMetadata("product-details");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
+
+export const modalDemo = "src/preview/demos/product-details-modal-demo.tsx";
 
 # Shadcn Product Details
 
@@ -215,6 +217,27 @@ export default function ${comp}Demo() {
       ground: "stone",
       usage: proUsage("ProductDetailsProBentoShowcase"),
       code: extractCode("src/components/custom/blocks/ProductDetailsProBentoShowcaseBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={720} headingLevel={2}
+  name="product-details-modal"
+  columns={1}
+  installation={<Installation name="product-details-modal" usage="below" />}
+  examples={[
+    {
+      title: "Room Details Modal",
+      subheading: "A split quick-view modal combining ImageViewerEye, a room thumbnail switcher, amenities grid and sticky reserve bar.",
+      propNotes: [
+        {
+          prop: "rooms",
+          effect: "configures the room options shown in the left vertical thumbnail switcher.",
+        },
+      ],
+      ground: "stone",
+      usage: extractSnippet(modalDemo, "room-modal"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsModalBlock.tsx"),
     },
   ]}
 />

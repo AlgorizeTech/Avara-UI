@@ -251,6 +251,7 @@ export const sandboxNames = [
   "product-details-bento-showcase",
   "product-details-color-sync",
   "product-details-floating-card",
+  "product-details-modal",
   "product-details-pro-bento-showcase",
   "product-details-pro-color-sync",
   "product-details-pro-floating-card",

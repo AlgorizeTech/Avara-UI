@@ -2107,6 +2107,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["layout", "marketing"],
     docs: "Named exports: ProfilePageSplit and its props type. Takes the same `profile` (ProfileData), defaultTab, onFollowChange, onMessage, onShare and className as profile-page, and shows a finished sample with no `profile`. The identity column sticks on screens from 1024 px up and stacks above the tabs below that. profile-page-parts.tsx installs alongside. Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers.",
   },
+  "product-details-modal": {
+    description:
+      "A split room and listing quick-view modal built with Modal and ImageViewerEye, featuring a vertical room switcher rail, amenities grid, scrollable description and sticky reserve footer.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsModal and the ProductDetailsModalProps, RoomListingOption, RoomAmenity and RoomAmenityIconName types. Accepts `rooms`, `isOpen`, `onClose`, `onReserve`, `defaultRoomIndex`, `hideTrigger` and `className`.",
+  },
   "product-details-color-sync": {
     description:
       "Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
