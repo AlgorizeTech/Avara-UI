@@ -10324,6 +10324,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/animated-number.json",
+        "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-review-parts.json",
         "utils"
       ],
       "files": [

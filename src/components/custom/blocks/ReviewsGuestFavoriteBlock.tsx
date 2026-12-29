@@ -1,6 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { AnimatedNumber } from "@/components/custom/blocks/AnimatedNumberBlock";
+import { RatingBars } from "@/components/custom/blocks/StarRatingBlock";
+import { REVIEW_TRAY } from "@/components/custom/ui/review-parts";
 import { cn } from "@/lib/utils";
 
 export type GuestFavoriteIconName =
@@ -207,9 +210,12 @@ function CategoryIcon({ icon }: { icon?: GuestFavoriteIconName | React.ReactNode
   }
 }
 
-function formatScore(score: number | string) {
-  if (typeof score === "number") return score.toFixed(1);
-  return score;
+function ScoreValue({ score }: { score: number | string }) {
+  const numeric = typeof score === "number" ? score : Number.parseFloat(score);
+  if (!Number.isNaN(numeric) && String(score).trim() !== "") {
+    return <AnimatedNumber value={numeric} format={(n) => n.toFixed(1)} duration={0.9} />;
+  }
+  return <>{score}</>;
 }
 
 /**
@@ -225,78 +231,70 @@ export function ReviewsGuestFavorite({
   showLaurel = true,
   className,
 }: ReviewsGuestFavoriteProps) {
-  const [barsReady, setBarsReady] = useState(false);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setBarsReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  const barValues = distribution.map((d) => Math.max(0, Math.min(100, d.percentage)));
 
   return (
     <section
       className={cn(
-        "w-full rounded-2xl bg-background px-4 py-10 text-foreground sm:px-8 sm:py-12",
+        REVIEW_TRAY,
+        "w-full px-5 py-8 text-foreground sm:px-8 sm:py-10 lg:px-10 lg:py-12",
         className,
       )}
     >
       {/* Centered laurel + score hero */}
       <div className="mx-auto flex max-w-md flex-col items-center text-center">
-        <div className="flex items-center justify-center gap-2.5 sm:gap-4">
+        <div className="flex items-center justify-center gap-2 sm:gap-3.5">
           {showLaurel && <LaurelWreath side="left" />}
-          <span className="text-[4.25rem] font-semibold leading-none tracking-[-0.04em] tabular-nums text-foreground sm:text-[5rem]">
-            {rating.toFixed(1)}
+          <span className="text-[3.5rem] font-semibold leading-none tracking-[-0.04em] tabular-nums text-foreground sm:text-[4.5rem] lg:text-[5rem]">
+            <AnimatedNumber value={rating} format={(n) => n.toFixed(1)} duration={1} />
           </span>
           {showLaurel && <LaurelWreath side="right" />}
         </div>
 
-        <h2 className="mt-3 text-lg font-semibold tracking-[-0.015em] text-foreground sm:text-xl">
+        <h2 className="mt-3 text-base font-semibold tracking-[-0.015em] text-foreground sm:text-xl">
           {title}
         </h2>
 
         {subtitle && (
-          <p className="mt-1.5 max-w-[290px] text-sm leading-[1.4] text-muted-foreground">
+          <p className="mt-1.5 max-w-[290px] text-xs leading-[1.4] text-muted-foreground sm:text-sm">
             {subtitle}
           </p>
         )}
       </div>
 
       {/* Bottom 7-column rating breakdown */}
-      <div className="mx-auto mt-10 grid w-full max-w-5xl grid-cols-2 gap-y-7 sm:mt-12 sm:grid-cols-4 lg:grid-cols-7 lg:gap-y-0">
-        {/* Overall rating bars */}
-        <div className="col-span-2 flex flex-col justify-between pr-0 sm:col-span-4 lg:col-span-1 lg:border-r lg:border-border/80 lg:pr-5">
+      <div className="mx-auto mt-8 grid w-full max-w-5xl grid-cols-2 gap-y-6 sm:mt-10 sm:grid-cols-3 lg:mt-12 lg:grid-cols-7 lg:gap-y-0">
+        {/* Overall rating bars from StarRatingBlock RatingSummary */}
+        <div className="col-span-2 flex flex-col justify-between border-b border-border/80 pb-5 sm:col-span-3 sm:pb-6 lg:col-span-1 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-5">
           <span className="mb-2.5 text-xs font-medium text-foreground">
             Overall rating
           </span>
-          <div className="flex flex-col gap-1">
-            {distribution.map(({ level, percentage }) => {
-              const clamped = Math.max(0, Math.min(100, percentage));
-              return (
-                <div key={level} className="flex items-center gap-2">
-                  <span className="w-2.5 text-[11px] font-medium leading-none tabular-nums text-muted-foreground">
-                    {level}
-                  </span>
-                  <div className="h-1 flex-1 overflow-hidden rounded-full bg-muted">
-                    <div
-                      className="h-full rounded-full bg-foreground transition-all duration-700 ease-out"
-                      style={{ width: `${barsReady ? clamped : 0}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          <RatingBars
+            distribution={barValues}
+            showPercentage={false}
+            barClassName="bg-foreground"
+            trackClassName="bg-muted"
+            barHeightClassName="h-1"
+            rowGapClassName="gap-2"
+            className="gap-1"
+          />
         </div>
 
         {/* Category breakdown columns */}
         {categories.map((cat, idx) => {
           const isLast = idx === categories.length - 1;
+          const mobileLeftCol = idx % 2 === 0;
+          const tabletNotEndCol = idx % 3 !== 2;
           return (
             <div
               key={cat.label}
               className={cn(
-                "flex min-h-[92px] flex-col justify-between px-3 sm:min-h-[100px] lg:px-5",
-                "border-r border-border/80 last:border-r-0",
-                isLast && "border-r-0 lg:pr-0",
+                "flex min-h-[84px] flex-col justify-between sm:min-h-[96px] lg:min-h-[100px]",
+                mobileLeftCol ? "border-r border-border/80 pr-4" : "pl-4",
+                tabletNotEndCol ? "sm:border-r sm:border-border/80 sm:px-5 sm:first:pl-0" : "sm:border-r-0 sm:pl-5 sm:pr-0",
+                idx % 3 === 0 && "sm:pl-0",
+                "lg:px-5",
+                isLast ? "lg:border-r-0 lg:pr-0" : "lg:border-r lg:border-border/80",
               )}
             >
               <div>
@@ -304,7 +302,7 @@ export function ReviewsGuestFavorite({
                   {cat.label}
                 </div>
                 <div className="mt-0.5 text-sm font-semibold tabular-nums text-foreground">
-                  {formatScore(cat.score)}
+                  <ScoreValue score={cat.score} />
                 </div>
               </div>
               <div className="mt-auto pt-4">

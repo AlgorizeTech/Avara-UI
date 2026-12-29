@@ -782,9 +782,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Review Section",
         slug: "reviews",
-        badge: "Updated",
-        updatedOn: "2026-12-17",
-        keywords: ["reviews", "testimonials", "inset", "spotlight", "bento", "wall of love", "editorial quote", "arc carousel", "staggered marquee", "portrait testimonial", "rating summary", "social posts", "review filter", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["reviews", "testimonials", "guest favorite", "inset", "spotlight", "bento", "wall of love", "editorial quote", "arc carousel", "staggered marquee", "portrait testimonial", "rating summary", "social posts", "review filter", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
       },
       {
         label: "Sidebar Section",
