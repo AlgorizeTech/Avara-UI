@@ -182,6 +182,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "hover-peek": lazyRetry(() => import("./demos/hover-peek-demo")),
   "image-compare": lazyRetry(() => import("./demos/image-compare-demo")),
   "image-viewer": lazyRetry(() => import("./demos/image-viewer-demo")),
+  "image-viewer-eye": lazyRetry(() => import("./demos/image-viewer-eye-demo")),
   "image-wall": lazyRetry(() => import("./demos/image-wall-demo")),
   "incident-map": lazyRetry(() => import("./demos/incident-map-demo")),
   "infrastructure-topology": lazyRetry(() => import("./demos/infrastructure-topology-demo")),

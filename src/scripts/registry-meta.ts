@@ -2155,6 +2155,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["commerce", "marketing", "layout"],
     docs: "Named exports: ProductDetailsProBentoShowcase and its ProductDetailsProBentoShowcaseProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
   },
+  "image-viewer-eye": {
+    description:
+      "A 1 + 4 mosaic image viewer with a minimal circular eye icon button in the bottom-right corner.",
+    categories: ["media", "commerce", "data-display"],
+    docs: "Named exports: ImageViewerEye and the ImageViewerEyeProps and ImageViewerEyeImage types. Accepts `images` (`{ src, alt? }[]`), `onEyeClick`, `onImageClick`, and `className`.",
+  },
   "image-viewer": {
     description:
       "A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",

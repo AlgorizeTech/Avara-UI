@@ -111,7 +111,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `floating-contact-button`: 2 variants. All live: https://avaraui.com/view/floating-contact-button
 - `star-rating`: 3 variants. All live: https://avaraui.com/view/star-rating
 - `heart-signal`: 2 variants. All live: https://avaraui.com/view/heart-signal
-- `image-viewer`: 5 variants. All live: https://avaraui.com/view/image-viewer
+- `image-viewer`: 6 variants. All live: https://avaraui.com/view/image-viewer
 - `navigation`: 2 variants. All live: https://avaraui.com/view/navigation
 - `input`: 3 variants. All live: https://avaraui.com/view/input
 - `invoice`: 3 variants. All live: https://avaraui.com/view/invoice

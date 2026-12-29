@@ -309,7 +309,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Image Viewer",
         slug: "image-viewer",
-        keywords: ["image", "viewer", "zoom", "magnifier", "gallery", "product", "e-commerce", "lens", "lightbox", "slider"],
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["image", "viewer", "zoom", "magnifier", "gallery", "product", "e-commerce", "lens", "lightbox", "slider", "mosaic eye"],
       },
       {
         label: "Image Wall",

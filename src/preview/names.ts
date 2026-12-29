@@ -177,6 +177,7 @@ export const sandboxNames = [
   "hover-peek",
   "image-compare",
   "image-viewer",
+  "image-viewer-eye",
   "image-wall",
   "incident-map",
   "infrastructure-topology",

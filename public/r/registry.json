@@ -6208,7 +6208,7 @@
       "type": "registry:component",
       "title": "Image Viewer",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
+      "description": "Ask the user to pick one of 6 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
       "categories": [
         "media",
         "commerce",
@@ -6233,6 +6233,34 @@
         }
       ],
       "docs": "Named export: ImageViewer. Accepts `variant` (5 variants: gallery, lens, carousel, mosaic, viewer), `images` (URLs or `{ src, alt }`), `defaultImage`, `enableLightbox`, `zoomLevel` and `lensShape` (circle or square) for the lens variant, `onImageChange`, `className`. The lightbox supports keyboard (Esc, arrows, + - 0), swipe, drag to pan and focus return."
+    },
+    {
+      "name": "image-viewer-eye",
+      "type": "registry:component",
+      "title": "Image Viewer Eye",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 image viewer variants: https://avaraui.com/view/image-viewer. This is the Mosaic with eye button. Skip the question if the user already named one. A 1 + 4 mosaic image viewer with a minimal circular eye icon button in the bottom-right corner.",
+      "categories": [
+        "media",
+        "commerce",
+        "data-display"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-image-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ImageViewerEyeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ImageViewerEyeBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ImageViewerEye and the ImageViewerEyeProps and ImageViewerEyeImage types. Accepts `images` (`{ src, alt? }[]`), `onEyeClick`, `onImageClick`, and `className`."
     },
     {
       "name": "image-wall",
