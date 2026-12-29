@@ -164,25 +164,27 @@ code: extractCode("src/components/custom/blocks/FooterQuantumParticleBeamBlock.t
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/footer-orbique.json
+npx shadcn@latest add https://avaraui.com/r/footer-roamio.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/footer-orbique
+npx shadcn@latest add @avara-ui/footer-roamio
 ```
 
-## Footer Orbique: arched footer
+## Footer Roamio: three-column directory footer
 
-- Pass `columns=FooterColumn[]` to set the link columns; link columns and a start-a-conversation email under an arch, a facts card and the brand name filling the base.
+- Pass `columns=FooterRoamioColumn[]` to set the three-column link directory, along with `legalLinks`, `language`, `currency` and `socialLinks`.
 
 ```tsx
-import { FooterOrbique } from "@/components/custom/blocks/FooterOrbiqueBlock";
+"use client";
 
-export default function FooterOrbiqueExample() {
-  return <FooterOrbique />;
+import { FooterRoamio } from "@/components/custom/blocks/FooterRoamioBlock";
+
+export default function FooterRoamioDemo() {
+  return <FooterRoamio />;
 }
 ```
 
@@ -215,9 +217,9 @@ export default function FooterOrbiqueExample() {
 - `sections` takes `FooterLinkSection[]` and `socialLinks` takes `SocialLink[]`; both have defaults, so a first render needs neither.
 - Some designs read an extra object: `snapshot` (snapshot and modern stack), `wordmarkFooter`, `editorialCta` or `architecturalLiquid`. `wordmark` and `blueprintWordmark` set the giant text.
 
-**Ask before you pick.** This page has 15 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 16 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 15 options as live previews: https://avaraui.com/view/footer
+All 16 options as live previews: https://avaraui.com/view/footer
 
 **When to use it.** The closing section of a page or app. Fifteen designs, each its own install, from a plain centred footer to a blueprint grid with liquid-ink type; each is a different layout, not a restyle.
 
@@ -233,7 +235,7 @@ All 15 options as live previews: https://avaraui.com/view/footer
 - Each design takes its content through its own prop: `sections` for the link columns of simple-centered, quantum-particle-beam, snapshot and modern-stack, `editorialCta` for `editorial-card`, `architecturalLiquid` for `architectural-liquid`, `wordmarkFooter` for `wordmark-glow`, `snapshot` for `snapshot` and `modern-stack`.
 - The template footers (`footer-veloce` and so on) take `columns` as `FooterColumn[]`, not `sections`.
 
-### The 15 variants
+### The 16 variants
 
 1. **Editorial tilted card footer** (`editorial-card`): Grid studio footer with Newsletter, Colophon and Privacy tabs, a live clock, a globe badge and a tilted call-to-action.
    - Live: https://avaraui.com/view/footer/editorial-card
@@ -291,49 +293,56 @@ All 15 options as live previews: https://avaraui.com/view/footer
    - Traits: light, email link, three groups, back to top, its own item `footer-veloce`
    - Install: `npx shadcn@latest add @avara-ui/footer-veloce`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-veloce-light-product-footer
-9. **Mailora footer** (`mailora`): Product footer with a soft inner panel of quick links and badges beside four link columns.
+9. **Roamio directory footer** (`roamio`): Three-column directory footer on a soft surface with legal links, privacy choices pill and locale controls.
+   - Live: https://avaraui.com/view/footer/roamio
+   - Best for: marketplace, travel and booking sites with a clean link directory
+   - Avoid if: you want a giant wordmark or newsletter form inside the footer
+   - Traits: three link columns, privacy choices pill, language and currency controls
+   - Install: `npx shadcn@latest add @avara-ui/footer-roamio`
+   - Docs: https://avaraui.com/docs/nextjs/footer#footer-roamio-three-column-directory-footer
+10. **Mailora footer** (`mailora`): Product footer with a soft inner panel of quick links and badges beside four link columns.
    - Live: https://avaraui.com/view/footer/mailora
    - Best for: software with a deep site map and a changelog; a footer you can swap for another with the same link data
    - Avoid if: the site has only a handful of links; you want to switch designs with a `variant` prop (this is its own item)
    - Traits: inner panel, quick links, badge, four columns, its own item `footer-mailora`
    - Install: `npx shadcn@latest add @avara-ui/footer-mailora`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-mailora-product-footer-with-an-inner-panel
-10. **Animora footer** (`animora`): Studio footer: headline with email field, contact facts, link columns and a drifting wordmark.
+11. **Animora footer** (`animora`): Studio footer: headline with email field, contact facts, link columns and a drifting wordmark.
    - Live: https://avaraui.com/view/footer/animora
    - Best for: studios and agencies that invite contact; a footer you can swap for another with the same link data
    - Avoid if: you want a light page to end light; you want to switch designs with a `variant` prop (this is its own item)
    - Traits: light and dark, email field, marquee, contact facts, its own item `footer-animora`
    - Install: `npx shadcn@latest add @avara-ui/footer-animora`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-animora-studio-footer
-11. **Artora footer** (`artora`): Editorial footer: columns beside a large email, a mono note and a wordmark card.
+12. **Artora footer** (`artora`): Editorial footer: columns beside a large email, a mono note and a wordmark card.
    - Live: https://avaraui.com/view/footer/artora
    - Best for: architecture and design studios; a footer you can swap for another with the same link data
    - Avoid if: you need a newsletter field; you want to switch designs with a `variant` prop (this is its own item)
    - Traits: light and dark, editorial, large email, address and hours, its own item `footer-artora`
    - Install: `npx shadcn@latest add @avara-ui/footer-artora`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-artora-editorial-footer
-12. **Avara footer** (`avara`): Brand-led footer: a huge wordmark rising letter by letter, statement, socials and keywords.
+13. **Avara footer** (`avara`): Brand-led footer: a huge wordmark rising letter by letter, statement, socials and keywords.
    - Live: https://avaraui.com/view/footer/avara
    - Best for: craft, furniture and lifestyle brands; a footer you can swap for another with the same link data
    - Avoid if: you need many link columns; you want to switch designs with a `variant` prop (this is its own item)
    - Traits: light and dark, giant wordmark, statement, keyword list, its own item `footer-avara`
    - Install: `npx shadcn@latest add @avara-ui/footer-avara`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-avara-brand-led-wordmark-footer
-13. **Marvella footer** (`marvella`): Fashion footer: address, socials, three shop columns, one call to action and a drifting name.
+14. **Marvella footer** (`marvella`): Fashion footer: address, socials, three shop columns, one call to action and a drifting name.
    - Live: https://avaraui.com/view/footer/marvella
    - Best for: clothing, jewellery and boutique stores; a footer you can swap for another with the same link data
    - Avoid if: you want a quiet, small footer; you want to switch designs with a `variant` prop (this is its own item)
    - Traits: light and dark, call to action, marquee, shop columns, its own item `footer-marvella`
    - Install: `npx shadcn@latest add @avara-ui/footer-marvella`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-marvella-fashion-footer
-14. **Offgrid footer** (`offgrid`): Community footer: a headline with a pill email field, four columns and a giant rising name.
+15. **Offgrid footer** (`offgrid`): Community footer: a headline with a pill email field, four columns and a giant rising name.
    - Live: https://avaraui.com/view/footer/offgrid
    - Best for: outdoor, apparel and community brands; a footer you can swap for another with the same link data
    - Avoid if: you want no sign-up field; you want to switch designs with a `variant` prop (this is its own item)
    - Traits: light and dark, pill email field, four columns, giant wordmark, its own item `footer-offgrid`
    - Install: `npx shadcn@latest add @avara-ui/footer-offgrid`
    - Docs: https://avaraui.com/docs/nextjs/footer#footer-offgrid-community-footer-with-a-pill-email-field
-15. **Orbique footer** (`orbique`): Arched footer: link columns, a start-a-conversation email, a facts card and a base wordmark.
+16. **Orbique footer** (`orbique`): Arched footer: link columns, a start-a-conversation email, a facts card and a base wordmark.
    - Live: https://avaraui.com/view/footer/orbique
    - Best for: studios, galleries and luxury goods; a footer you can swap for another with the same link data
    - Avoid if: you want a flat, square footer; you want to switch designs with a `variant` prop (this is its own item)
@@ -368,6 +377,22 @@ Every template footer takes `className` and its own copy props (headline, email,
 | `socials` | `FooterSocial[]` | Veloce, Mailora, Animora, Avara, Marvella | Social marks: `&#123; network, href, label? &#125;`, using the same networks as Social Links. |
 | `onSubscribe` | `(email: string) => void` | Animora, Offgrid | Called with the address when the email field is sent. |
 | `wordmark` / `marquee` | `string` | Avara, Offgrid, Orbique / Animora, Marvella | The giant name that rises into place, or the line that drifts across the base. |
+
+### FooterRoamio
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `FooterRoamioColumn[]` | Built-in 3 columns | Three-column link directory (`&#123; title, links &#125;`). |
+| `copyright` | `string` | `"© 2026 Roamio, Inc."` | Copyright text displayed on the bottom-left. |
+| `legalLinks` | `FooterRoamioLink[]` | Privacy, Terms, Your Privacy Choices | Legal links rendered next to `copyright`; set `privacyChoices: true` for the blue pill badge. |
+| `language` | `string` | `"en-US"` | Selected language value matching `languageOptions[].value`. |
+| `languageOptions` | `FooterRoamioLanguageOption[]` | 12 languages | Options rendered inside the "Choose a language and region" `Modal`. |
+| `onLanguageChange` | `(value: string) => void` | - | Callback fired when a language option is selected. |
+| `currency` | `string` | `"USD"` | Selected currency value matching `currencyOptions[].value`. |
+| `currencyOptions` | `FooterRoamioCurrencyOption[]` | 12 currencies | Options rendered inside the "Choose a currency" `Modal`. |
+| `onCurrencyChange` | `(value: string) => void` | - | Callback fired when a currency option is selected. |
+| `socialLinks` | `FooterRoamioSocialLink[]` | Facebook, X, Instagram | Social links rendered on the bottom-right. |
+| `className` | `string` | - | Additional classes merged onto the root `<footer>`. |
 
 ## Works with other components
 

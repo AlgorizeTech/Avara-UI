@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId } from "react";
+import { useId } from "react";
 import { Star } from "lucide-react";
 import { AnimatedNumber } from "@/components/custom/blocks/AnimatedNumberBlock";
 import { cn } from "@/lib/utils";

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { Eye, X } from "lucide-react";
@@ -55,7 +55,12 @@ export function ImageViewerEye({
   className,
 }: ImageViewerEyeProps) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const [boundary, setBoundary] = useState<HTMLElement | null>(null);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -67,10 +72,6 @@ export function ImageViewerEye({
   const ghostRefs = useRef<(HTMLDivElement | null)[]>([]);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const getBoundary = useCallback(() => {
     const card = rootRef.current?.closest<HTMLElement>("[data-overlay-boundary]") ?? null;
     return card?.querySelector<HTMLElement>(":scope > [data-overlay-host]") ?? card;
@@ -80,9 +81,10 @@ export function ImageViewerEye({
     sourceRectsRef.current = sourceRefs.current.map((el) =>
       el ? el.getBoundingClientRect() : null,
     );
+    setBoundary(getBoundary());
     setOpen(true);
     onEyeClick?.();
-  }, [onEyeClick]);
+  }, [getBoundary, onEyeClick]);
 
   const handleClose = useCallback(() => {
     if (prefersReducedMotion() || !sheetRef.current || !backdropRef.current) {
@@ -231,9 +233,10 @@ export function ImageViewerEye({
       });
     });
 
+    const sources = sourceRefs.current;
     return () => {
       ctx.revert();
-      sourceRefs.current.forEach((btn) => {
+      sources.forEach((btn) => {
         if (btn) gsap.set(btn, { opacity: 1 });
       });
     };
@@ -272,7 +275,6 @@ export function ImageViewerEye({
         tileClassName,
       )}
     >
-      {/* eslint-disable-next-line @next/next/img-element */}
       <img
         src={image.src}
         alt={altOf(image, i, n)}
@@ -300,8 +302,6 @@ export function ImageViewerEye({
       <Eye className="size-4" strokeWidth={1.75} aria-hidden="true" />
     </button>
   );
-
-  const boundary = mounted ? getBoundary() : null;
 
   const modal =
     open && mounted
@@ -362,7 +362,6 @@ export function ImageViewerEye({
                         MASONRY_ASPECTS[i % MASONRY_ASPECTS.length],
                       )}
                     >
-                      {/* eslint-disable-next-line @next/next/img-element */}
                       <img
                         src={image.src}
                         alt={altOf(image, i, n)}
@@ -385,7 +384,6 @@ export function ImageViewerEye({
                 aria-hidden="true"
                 className="pointer-events-none absolute z-30 hidden overflow-hidden rounded-xl shadow-lg sm:rounded-2xl"
               >
-                {/* eslint-disable-next-line @next/next/img-element */}
                 <img
                   src={image.src}
                   alt=""

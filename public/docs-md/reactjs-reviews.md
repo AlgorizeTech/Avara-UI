@@ -57,7 +57,7 @@ export default function LogoCarouselDemo() {
 
 **Agent notes**
 
-- Sixteen registry items, one per layout: ask the user which one they want, then install only that item. Import each from its own file in `@/components/custom/blocks/`: `ReviewsInset` (`reviews-inset`), `ReviewsSpotlight` (`reviews-spotlight`), `ReviewsBento` (`reviews-bento`), `ReviewsSummary` (`reviews-summary`), `ReviewsWall` (`reviews-wall`), `ReviewsEditorial` (`reviews-editorial`), `ReviewsCounter` (`reviews-counter`), `ReviewsChamfer` (`reviews-chamfer`), `ReviewsAtelier` (`reviews-atelier`), `ReviewsArc` (`reviews-arc`), `ReviewsStagger` (`reviews-stagger`), `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each named `<Name>Block`.
+- Sixteen registry items, one per layout: ask the user which one they want, then install only that item. Import each from its own file in `@/components/custom/blocks/`: `ReviewsInset` (`reviews-inset`), `ReviewsSpotlight` (`reviews-spotlight`), `ReviewsBento` (`reviews-bento`), `ReviewsSummary` (`reviews-summary`), `ReviewsGuestFavorite` (`reviews-guest-favorite`), `ReviewsWall` (`reviews-wall`), `ReviewsEditorial` (`reviews-editorial`), `ReviewsCounter` (`reviews-counter`), `ReviewsChamfer` (`reviews-chamfer`), `ReviewsAtelier` (`reviews-atelier`), `ReviewsArc` (`reviews-arc`), `ReviewsStagger` (`reviews-stagger`), `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each named `<Name>Block`.
 - `ReviewsBlock` with `variant` still works and forwards to the original five, but it makes `reviews` install all of them. Do not use it in new code.
 - All but `ReviewsWall` take `reviews` as `ReviewItem[]` and show sample reviews without it, so replace them. `ReviewsSpotlight` and `ReviewsBento` read `metric` (an object with `value` and `label`); `ReviewsSummary` reads `title`, `date` (YYYY-MM-DD), `verified` and `helpful`.
 - `autoSlide` is read by `ReviewsSpotlight`, `ReviewsStacked` and `ReviewsLoom`, `autoSlideInterval` by `ReviewsSpotlight` and `ReviewsStacked`, and `marqueeSpeed` by `ReviewsMarquee`, `ReviewsLogoCarousel` and `ReviewsLoom`.
@@ -222,6 +222,18 @@ All 16 options as live previews: https://avaraui.com/view/reviews
 | `reviews` | `ReviewItem[]` | `sample reviews` | First review fills the featured tile, the first other with a `metric` the stat tile, the next four the quote tiles. |
 | `totalReviews` | `number` | `reviews.length` | The count on the rating tile. |
 | `title / subtitle` | `string` | `sample copy` | The heading above the grid. |
+
+### ReviewsGuestFavorite
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `rating` | `number` | `5.0` | Overall rating score displayed inside the laurel wreath with count-up animation. |
+| `title` | `string` | `"Guest favorite"` | Headline displayed below the rating score. |
+| `subtitle` | `string` | `"This home is a guest favorite..."` | Supporting copy below the headline. |
+| `distribution` | `RatingDistributionItem[]` | 5 to 1 bars | Array of `{ level, percentage }` driving the animated 5-to-1 rating bars. |
+| `categories` | `RatingCategoryItem[]` | 6 categories | Array of `{ label, score, icon? }` for the category breakdown columns. |
+| `showLaurel` | `boolean` | `true` | Shows or hides the left and right laurel wreaths around the score. |
+| `className` | `string` | `undefined` | Classes merged onto the outer tray container. |
 
 ### ReviewsSummary
 

@@ -68,9 +68,9 @@ export default function Example() {
 - Positions are `lngLat: [lng, lat]`. `maplibre-gl` is a dependency of every map here.
 - `heat-map` and `coverage-map` need hex colours.
 
-**Ask before you pick.** This page has 8 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 9 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 8 options as live previews: https://avaraui.com/view/map
+All 9 options as live previews: https://avaraui.com/view/map
 
 **When to use it.** Seven separate MapLibre map items, each for one job. Install the one that matches the data.
 
@@ -79,7 +79,7 @@ All 8 options as live previews: https://avaraui.com/view/map
 - Positions are `lngLat: [lng, lat]`.
 - Map layer colours must be hex strings.
 
-### The 8 variants
+### The 9 variants
 
 1. **Store Locator** (`store-locator`): A filterable store list beside a map; list and pins stay in sync.
    - Live: https://avaraui.com/view/map/store-locator
@@ -97,7 +97,15 @@ All 8 options as live previews: https://avaraui.com/view/map
    - Install: `npx shadcn@latest add @avara-ui/property-map`
    - Set these props: `{}`
    - Docs: https://avaraui.com/docs/nextjs/map#property-map
-3. **Route Map** (`route-map`): A route with stops and an ETA card.
+3. **Neighborhood Explorer Map** (`neighborhood-map`): Floating search pill, 6-category picker, scrollable nearby list, place detail card and dotted ETA route.
+   - Live: https://avaraui.com/view/map/neighborhood-map
+   - Best for: hospitality, listing location guides and neighborhood discovery
+   - Avoid if: you only need simple static pins with no search or categories
+   - Traits: search pill, category picker, place detail card, dotted ETA route
+   - Install: `npx shadcn@latest add @avara-ui/neighborhood-map`
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/map#neighborhood-explorer-map
+4. **Route Map** (`route-map`): A route with stops and an ETA card.
    - Live: https://avaraui.com/view/map/route-map
    - Best for: trip, itinerary or delivery route previews
    - Avoid if: you track several vehicles
@@ -105,7 +113,7 @@ All 8 options as live previews: https://avaraui.com/view/map
    - Install: `npx shadcn@latest add @avara-ui/route-map`
    - Set these props: `{}`
    - Docs: https://avaraui.com/docs/nextjs/map#route-map
-4. **Route Map, live** (`route-map-live`): The same route with a courier moving along it and a counting-down ETA.
+5. **Route Map, live** (`route-map-live`): The same route with a courier moving along it and a counting-down ETA.
    - Live: https://avaraui.com/view/map/route-map-live
    - Best for: order or courier tracking pages
    - Avoid if: you need real positions (it only animates the path)
@@ -113,7 +121,7 @@ All 8 options as live previews: https://avaraui.com/view/map
    - Install: `npx shadcn@latest add @avara-ui/route-map`
    - Set these props: `{}`
    - Docs: https://avaraui.com/docs/nextjs/map#route-map-live-courier
-5. **Dispatch Map** (`dispatch-map`): Status-coloured unit chips with a status filter and a unit card.
+6. **Dispatch Map** (`dispatch-map`): Status-coloured unit chips with a status filter and a unit card.
    - Live: https://avaraui.com/view/map/dispatch-map
    - Best for: courier, crew or vehicle overviews
    - Avoid if: you need one trip with stops
@@ -121,7 +129,7 @@ All 8 options as live previews: https://avaraui.com/view/map
    - Install: `npx shadcn@latest add @avara-ui/dispatch-map`
    - Set these props: `{}`
    - Docs: https://avaraui.com/docs/nextjs/map#dispatch-map
-6. **Coverage Map** (`coverage-map`): Service-area polygons with capacity badges and a tile per zone.
+7. **Coverage Map** (`coverage-map`): Service-area polygons with capacity badges and a tile per zone.
    - Live: https://avaraui.com/view/map/coverage-map
    - Best for: delivery or service-area boundaries; regional capacity
    - Avoid if: you only have points
@@ -129,7 +137,7 @@ All 8 options as live previews: https://avaraui.com/view/map
    - Install: `npx shadcn@latest add @avara-ui/coverage-map`
    - Set these props: `{}`
    - Docs: https://avaraui.com/docs/nextjs/map#coverage-map
-7. **Heat Map** (`heat-map`): A density heat layer with time-period tabs and a legend.
+8. **Heat Map** (`heat-map`): A density heat layer with time-period tabs and a legend.
    - Live: https://avaraui.com/view/map/heat-map
    - Best for: demand, pickup or footfall density
    - Avoid if: you need clickable individual events
@@ -137,7 +145,7 @@ All 8 options as live previews: https://avaraui.com/view/map
    - Install: `npx shadcn@latest add @avara-ui/heat-map`
    - Set these props: `{}`
    - Docs: https://avaraui.com/docs/nextjs/map#heat-map
-8. **Incident Map** (`incident-map`): Incidents merge into numbered bubbles, with severity filters.
+9. **Incident Map** (`incident-map`): Incidents merge into numbered bubbles, with severity filters.
    - Live: https://avaraui.com/view/map/incident-map
    - Best for: alert, outage or incident dashboards
    - Avoid if: you want smooth density instead of clicks
@@ -166,6 +174,7 @@ Shared by all seven maps, then the data prop of each.
 | `zones` | `CoverageZone[]` | sample data | `coverage-map`: `id, name, capacity` (0 to 100), `color` (hex), `polygon` (closed ring). |
 | `layers` | `HeatLayer[]` | sample data | `heat-map`: `id, label, points` with `points` as `{ lngLat, intensity }`, intensity 0 to 1. One tab per layer. |
 | `incidents` | `Incident[]` | sample data | `incident-map`: `id, title, severity, time, lngLat`; severity is `critical`, `warning` or `info`. |
+| `anchor`, `address`, `places` | `LngLat`, `string`, `NeighborhoodPlace[]` | sample data | `neighborhood-map`: home pin, address caption, and nearby places with category picker, results list, detail card, and dotted ETA route. |
 | `onSelect` | `(item) => void` | None | Called when a store, listing, zone or incident is picked. |
 
 ## Works with other components

@@ -13,70 +13,34 @@ A composable card container (`Card`, `CardHeader`, `CardContent`, `CardFooter`, 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/stay-card.json
+npx shadcn@latest add https://avaraui.com/r/guest-favorite-card.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/stay-card
+npx shadcn@latest add @avara-ui/guest-favorite-card
 ```
 
-### Stay card
+### Guest favorite card
 
-Standalone listing card (`StayCard`) in two variants (`"compact"` and `"minimal"`) where every field is optional—omitted props render nothing, single images hide slide controls, multiple images enable the carousel, and `badge` shows only when provided.
+A compact horizontal trust banner card with a laurel-framed badge, tagline, animated rating score with stars, and review count.
 
-- `variant="compact" | "minimal"` switches between the detailed compact layout (header rating, subtitle, details, dates, underlined price) and the minimal layout (inline rating beside price).
+- `rating` renders the average rating with count-up animation and fills up to five stars.
 
 ```tsx
-import { StayCard } from "@/components/custom/blocks/StayCardBlock";
+import { GuestFavoriteCard } from "@/components/custom/blocks/GuestFavoriteCardBlock";
 
-const GALLERY = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790150483/photo-1541701494587-cb58502866ab-1790150482281.jpg",
-];
-
-export default function StayCardDemo() {
+export default function GuestFavoriteBannerExample() {
   return (
-    <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-6 p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3 md:p-8">
-      <StayCard
-        variant="minimal"
-        image={GALLERY[1]}
-        badge="Guest favorite"
-        title="Cabin in Nagarkot"
-        price="$92"
-        priceSuffix="for 2 nights"
-        rating={5.0}
-      />
-
-      <StayCard
-        variant="compact"
-        images={[GALLERY[2], GALLERY[3]]}
-        title="Mountain View Loft"
-        subtitle="Quiet terrace overlooking the valley"
-        dates="04-02-2026 – 07-02-2026"
-        price="$135"
-        priceSuffix="for 3 nights"
-        rating={4.9}
-      />
-
-      <StayCard
-        variant="compact"
-        images={GALLERY}
-        badge="Guest favorite"
-        title="Apartment in Lalitpur"
-        subtitle="Brand New Regal Boutique Stay w/ elevator | Ashoka"
-        details="1 bedroom · 2 beds · 1 bath"
-        dates="29-01-2026 – 31-01-2026"
-        price="$92"
-        priceSuffix="for 2 nights"
-        rating={5.0}
-        reviewCount={12}
-      />
-    </div>
+    <GuestFavoriteCard
+      badgeTitle="Travelers' pick"
+      subtitle="Consistently ranked among the highest-rated stays by recent guests"
+      rating={4.97}
+      reviewCount={31}
+      reviewLabel="Reviews"
+    />
   );
 }
 ```
@@ -110,9 +74,9 @@ export default function StayCardDemo() {
 - `ProductCard` shows its Add, Buy Now, Quick View and heart buttons only when you pass `onAddToCart`, `onBuyNow`, `onQuickView` and `onFavoriteToggle`
 - `ProductCard` `variant="compact"` is in the type but renders the same as `"standard"`
 
-**Ask before you pick.** This page has 15 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 16 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 15 options as live previews: https://avaraui.com/view/card
+All 16 options as live previews: https://avaraui.com/view/card
 
 **When to use it.** A card surface and what people build from it: article, shaped and shop cards made from the Card primitives, a ready product card and a two-column project showcase card.
 
@@ -126,7 +90,7 @@ All 15 options as live previews: https://avaraui.com/view/card
 - Three registry items: `card` (the primitives; every look except the two below is composed from them), `product-card` and `project-card`. Install only the one the user picks; the old `card` item also installs the other two because it still re-exports `ProductCard` and `ProjectCard`.
 - The looks that are not `product-card` or `project-card` are example compositions of `Card`, `CardHeader`, `CardContent` and `CardFooter`: the Usage code on the docs page is the starting point.
 
-### The 15 variants
+### The 16 variants
 
 1. **Teaser card** (`teaser`): Image, meta line, title with a corner arrow and a tag beside the date, three to a row.
    - Live: https://avaraui.com/view/card/teaser
@@ -212,21 +176,28 @@ All 15 options as live previews: https://avaraui.com/view/card
    - Traits: conditional carousel, optional badge, graceful empty fields, separate stay-card item
    - Install: `npx shadcn@latest add @avara-ui/stay-card`
    - Docs: https://avaraui.com/docs/nextjs/card#stay-card
-13. **Standard Card** (`standard`): Header, content and footer stacked with the spacing handled for you.
+13. **Promo banner cards** (`promo-banner-card`): Horizontal promo strip cards with left illustration, concise copy and a scenic-secondary pill button.
+   - Live: https://avaraui.com/view/card/promo-banner-card
+   - Best for: featured offers, nearby getaways and curated collection banners
+   - Avoid if: you need vertical image-top cards
+   - Traits: horizontal strip, illustration, scenic-secondary button
+   - Install: `npx shadcn@latest add @avara-ui/promo-banner-card`
+   - Docs: https://avaraui.com/docs/nextjs/card#promo-banner-cards
+14. **Standard Card** (`standard`): Header, content and footer stacked with the spacing handled for you.
    - Live: https://avaraui.com/view/card/standard
    - Best for: any general panel
    - Avoid if: you want a ready-made layout
    - Traits: header, content, footer, bordered tray
    - Install: `npx shadcn@latest add @avara-ui/card`
    - Docs: https://avaraui.com/docs/nextjs/card#standard-card
-14. **Stat grid** (`stats`): Cards with a title lined up against an icon above a figure.
+15. **Stat grid** (`stats`): Cards with a title lined up against an icon above a figure.
    - Live: https://avaraui.com/view/card/stats
    - Best for: dashboard KPI tiles
    - Avoid if: the card holds prose
    - Traits: title and icon row, figure and trend
    - Install: `npx shadcn@latest add @avara-ui/card`
    - Docs: https://avaraui.com/docs/nextjs/card#stat-grid
-15. **Platform grid** (`project`): A full-width two-column card: a preview on the left, specs, tags, actions and a copyable install command on the right.
+16. **Platform grid** (`project`): A full-width two-column card: a preview on the left, specs, tags, actions and a copyable install command on the right.
    - Live: https://avaraui.com/view/card/project
    - Best for: a showcase of one package or project
    - Avoid if: you need a small tile
@@ -307,6 +278,30 @@ All 15 options as live previews: https://avaraui.com/view/card
 | `defaultFavorite` | `boolean` | `false` | Initial uncontrolled favorite state. |
 | `onFavoriteChange` | `(favorite: boolean) => void` | - | Callback fired when the heart button is toggled. |
 | `imageComponent` | `React.ElementType` | `"img"` | Custom image component (e.g. `next/image`). |
+
+### GuestFavoriteCard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `badgeTitle` | `string` | `"Guest favorite"` | Title framed between the left and right laurel branches. |
+| `subtitle` | `string` | `"One of the most loved stays..."` | Supporting tagline beside the laurel badge. |
+| `rating` | `number` | `4.97` | Average rating score with count-up animation and 5-star display. |
+| `reviewCount` | `number` | `31` | Total review count with count-up animation. |
+| `reviewLabel` | `string` | `"Reviews"` | Label displayed under `reviewCount`. |
+| `showLaurel` | `boolean` | `true` | Shows or hides the laurel branches around `badgeTitle`. |
+| `className` | `string` | `undefined` | Classes merged onto the card container. |
+
+### PromoBannerCard & PromoBannerRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `PromoBannerCardProps[]` | Three promo cards | For `PromoBannerRow`: array of banner card configurations rendered in a 3-column strip. |
+| `title` | `string` | required | Headline text inside `PromoBannerCard`. |
+| `subtitle` | `string` | `undefined` | Optional secondary line rendered below `title`. |
+| `actionLabel` | `string` | `"Browse"` | Label for the right-aligned `scenic-secondary` pill button. |
+| `icon` | `"luggage-cart" \| "map-pin" \| "gold-laurel" \| ReactNode` | `undefined` | Built-in tinted icon badge or custom React node on the left. |
+| `onAction` | `() => void` | `undefined` | Optional click handler for the action button. |
+| `className` | `string` | `undefined` | Classes merged onto the card or row container. |
 
 ## Works with other components
 

@@ -13,38 +13,25 @@ Six navbars: an online-store header, a floating pill, a SaaS mega menu, a plain 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/navbar-saas.json
+npx shadcn@latest add https://avaraui.com/r/navbar-roamio.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/navbar-saas
+npx shadcn@latest add @avara-ui/navbar-roamio
 ```
 
-### Navbar SaaS: a glass pill that grows into the bar
+### Navbar Roamio: morphing travel search bar
 
-At the top of the page the frosted glass hugs the centre links. Scroll the page and it grows into a full-width bar.
-
-- Set `scrolled=true` to hold the full-width bar, as below. Leave it out and the bar follows the page's scroll.
+Five illustrated category tabs, a multi-segment Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.
 
 ```tsx
-import { NavbarSaasBlock } from "@/components/custom/blocks/NavbarSaasBlock";
+import { NavbarRoamioBlock } from "@/components/custom/blocks/NavbarRoamioBlock";
 
-export default function SiteHeader() {
-  return <NavbarSaasBlock logoText="Lumen" />;
-}
-```
-
-### Scrolled: the full-width bar
-
-```tsx
-import { NavbarSaasBlock } from "@/components/custom/blocks/NavbarSaasBlock";
-
-// `scrolled` forces the full-width bar; leave it out and the bar follows the page's scroll.
-export default function SiteHeader() {
-  return <NavbarSaasBlock logoText="Lumen" scrolled />;
+export default function TravelHeader() {
+  return <NavbarRoamioBlock brandName="roamio" />;
 }
 ```
 
@@ -74,9 +61,9 @@ export default function SiteHeader() {
 - Imports: `{ NavbarBlock }`, `{ NavbarPillBlock }`, `{ NavbarMegaBlock }`, `{ NavbarSimpleBlock }`, `{ NavbarSimpleGlassBlock }` or `{ NavbarSaasBlock }` from `@/components/custom/blocks/<Name>`. In Next.js pass `linkComponent={Link}` from `next/link`; the blocks never import it.
 - The SaaS bars take `items` as `NavItem[]` (a `href` for a link, `items` for a dropdown); the store takes `categories`, `searchItems` and `cartItems`.
 
-**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 6 options as live previews: https://avaraui.com/view/navbar
+All 7 options as live previews: https://avaraui.com/view/navbar
 
 **When to use it.** A site header in several designs: a store header, a floating pill, a mega-menu bar, a SaaS glass bar and a simple everyday header.
 
@@ -84,7 +71,7 @@ All 6 options as live previews: https://avaraui.com/view/navbar
 
 - Each design is its own item; install only the one the user picks. Both simple headers take `layout`; set it from the index.
 
-### The 6 variants
+### The 7 variants
 
 1. **Store navbar** (`store`): An announcement strip, search, a live cart and product mega menus with promos.
    - Live: https://avaraui.com/view/navbar/store
@@ -129,6 +116,13 @@ All 6 options as live previews: https://avaraui.com/view/navbar
    - Traits: glass pill, grows on scroll, gradient call to action, popover dropdowns
    - Install: `npx shadcn@latest add @avara-ui/navbar-saas`
    - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-saas-a-glass-pill-that-grows-into-the-bar
+7. **Roamio travel search navbar** (`roamio`): Five category tabs, a morphing Where/When/Who search pill with date pickers, modals and a mobile search sheet.
+   - Live: https://avaraui.com/view/navbar/roamio
+   - Best for: a stays, experiences or travel marketplace
+   - Avoid if: you only need plain navigation links
+   - Traits: category tabs, morphing search pill, date range picker, mobile search sheet
+   - Install: `npx shadcn@latest add @avara-ui/navbar-roamio`
+   - Docs: https://avaraui.com/docs/nextjs/navbar#navbar-roamio-morphing-travel-search-bar
 
 ## Props Reference
 
@@ -184,6 +178,19 @@ All 6 options as live previews: https://avaraui.com/view/navbar
 | `sticky` | `boolean` | `true` | Sticks to the top of the page while scrolling. |
 | `children` | `ReactNode` |  | A slot at the right, before the buttons, such as a theme switch. |
 | `signIn`, `cta`, `logoText`, `logo`, `homeHref`, `linkComponent` |  |  | As in Navbar Simple. `cta` is drawn as the gradient pill with an icon chip. |
+
+### NavbarRoamio
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `brandName` / `homeHref` | `string` | `"roamio"` / `"/"` | The brand wordmark beside the pin mark and the link destination of the logo. |
+| `activeTab` / `onTabChange` | `AirbnbTab` / `(tab) => void` | `"all"` | Controls the active category tab (`"all" \| "homes" \| "hotels" \| "experiences" \| "services"`). |
+| `alwaysCompact` | `boolean` | `false` | Keeps the search pill in its compact top-bar form even before scrolling. |
+| `nonSticky` | `boolean` | `false` | Renders the header inline instead of fixed to the top of the viewport. |
+| `hideAllTab` | `boolean` | `false` | Hides the `All` tab from the desktop category switcher. |
+| `hideMobileCategories` / `hideMobileHeader` / `hideMobileBottomNav` | `boolean` | `false` | Toggles the mobile category strip, mobile header, or mobile bottom navigation bar. |
+| `onSearch` | `(query) => void` |  | Called when the user clicks Search with `&#123; tab, location, dateLabel, guests &#125;`. |
+| `linkComponent` | `React.ElementType` | `"a"` | Element used for navigation links (pass `next/link` in Next.js). |
 
 ## Works with other components
 

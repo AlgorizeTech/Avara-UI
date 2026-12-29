@@ -27,6 +27,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Cards & Stacks**
 
+- [Card](https://avaraui.com/docs-md/nextjs-card.md): A composable card container (`Card`, `CardHeader`, `CardContent`, `CardFooter`, `ProductCard`, `ProjectCard`) for content tiles, ecommerce cards, and…
 - [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons and optional looping, plus a three-card looping fan… (Motion build available)
 - [Draggable Card List](https://avaraui.com/docs-md/nextjs-draggable-card-list.md): A list of rows or cards you reorder by dragging, with spring dragging and a keyboard-friendly grip. (Motion build available)
 - [Folder](https://avaraui.com/docs-md/nextjs-folder.md): A tactile folder (`Folder`, `SkeletonCard`) with a 3D frosted-glass pocket, OKLCH color-derived shades, and fanned card previews on hover, tap, or… (Motion build available)
@@ -38,6 +39,10 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 - [Code Block](https://avaraui.com/docs-md/nextjs-code-block.md): A soft, animated code block with a sliding file switcher, line numbers, line highlights and one-click copy.
 - [Split-Flap Display](https://avaraui.com/docs-md/nextjs-split-flap.md): A Solari-style split-flap display with 3D flips, split creases and synthesized click sounds. (Motion build available)
+
+**Charts, Maps & Graphs**
+
+- [Map](https://avaraui.com/docs-md/nextjs-map.md): Seven map blocks on MapLibre, each its own install: a store locator, property search, route tracker, dispatch overview, coverage zones, heat layer…
 
 **Media & Carousels**
 
@@ -65,10 +70,12 @@ runs on GSAP. Prefer Motion? Many of these also have a
 **Marketing Sections**
 
 - [Counter Section](https://avaraui.com/docs-md/nextjs-counter-section.md): Stats sections whose figures roll, blur or count up when scrolled into view: growth cards, feature tiles, impact cards, a divider grid and two kinds…
+- [Review Section](https://avaraui.com/docs-md/nextjs-reviews.md): Sixteen testimonial layouts, from a drifting card marquee to a wall of posts and six editorial quotes from our templates, each its own install.
 - [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, plus a photo-led Crowd variant, built from the library's own pieces. (Motion build available)
 
 **Pages & App Screens**
 
+- [Image Viewer](https://avaraui.com/docs-md/nextjs-image-viewer.md): A photo viewer in the five layouts product and gallery pages actually ship: a main photo with hover zoom and a thumbnail rail, a magnifying lens, a…
 - [Product Details](https://avaraui.com/docs-md/nextjs-product-details.md): Eight e-commerce product page sections, four classic and four Pro. Each is its own install, so you only take the layout you want.
 
 **More Sections**

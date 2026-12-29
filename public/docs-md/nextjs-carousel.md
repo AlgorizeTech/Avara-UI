@@ -110,8 +110,8 @@ export default function StayCarouselDemo() {
   return (
     <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
       <StayCarousel
-        title="Popular homes in Kathmandu"
-        showTitleArrow
+        title="Curated stays for your trip"
+        showTitleArrow={false}
         slideBy={1}
         items={STAYS}
       />

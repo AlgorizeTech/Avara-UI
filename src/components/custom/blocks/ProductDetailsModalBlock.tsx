@@ -348,7 +348,6 @@ export function ProductDetailsModal({
               className="flex flex-col items-center gap-4 rounded-[1.5rem] bg-card p-4 text-center shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60 sm:p-5"
             >
               <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted">
-                {/* eslint-disable-next-line @next/next/img-element */}
                 <img
                   src={room.images[0]?.src}
                   alt={room.title}
@@ -414,7 +413,6 @@ export function ProductDetailsModal({
                         : "border-transparent opacity-75 hover:opacity-100",
                     )}
                   >
-                    {/* eslint-disable-next-line @next/next/img-element */}
                     <img
                       src={room.images[0]?.src}
                       alt={room.title}
@@ -498,7 +496,6 @@ export function ProductDetailsModal({
                         key={`${img.src}-m-${i}`}
                         className="aspect-[16/11] w-full flex-none shrink-0 bg-muted"
                       >
-                        {/* eslint-disable-next-line @next/next/img-element */}
                         <img
                           src={img.src}
                           alt={img.alt ?? activeRoom.title}
