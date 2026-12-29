@@ -181,6 +181,8 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Carousel",
         slug: "carousel",
+        badge: "New",
+        addedOn: "2026-12-29",
         keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel", "image carousel", "thumbnail carousel", "hero carousel", "fan carousel", "fluid glass slider", "glass slider", "image slider"],
       },
       { label: "Cart", slug: "cart" },
@@ -382,7 +384,7 @@ const rawNavigation: NavigationItem[] = [
         slug: "radio-button", badge: "Updated", updatedOn: "2026-12-08",
         keywords: ["radio", "radio button", "radio group", "plan selector", "options", "grid"],
       },
-      { label: "Range Slider", slug: "range-slider", badge: "Updated", updatedOn: "2026-12-10", keywords: ["slider", "range", "price", "filter", "volume", "dual", "thumb"] },
+      { label: "Range Slider", slug: "range-slider", badge: "New", addedOn: "2026-12-29", keywords: ["slider", "range", "price", "filter", "volume", "dual", "thumb"] },
       { label: "Resizable", slug: "resizable", badge: "Updated", updatedOn: "2026-12-08" },
       {
         label: "Ribbon Drift",
@@ -650,8 +652,8 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Footer",
         slug: "footer",
-        badge: "Updated",
-        updatedOn: "2026-12-16",
+        badge: "New",
+        addedOn: "2026-12-29",
         keywords: [
           "footer", "site footer", "marquee footer", "wordmark footer", "newsletter footer",
           "veloce", "mailora", "animora", "artora", "avara", "marvella", "offgrid", "orbique",
@@ -761,7 +763,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Navbar",
-        slug: "navbar", badge: "Updated", updatedOn: "2026-12-20",
+        slug: "navbar", badge: "New", addedOn: "2026-12-29",
         keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "store", "cart", "search", "pill navbar", "floating navbar", "saas", "glass", "scroll", "dropdown", "navigation", "top bar"],
       },
       {
