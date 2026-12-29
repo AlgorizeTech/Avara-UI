@@ -338,7 +338,7 @@ const rawNavigation: NavigationItem[] = [
         addedOn: "2026-12-07",
         keywords: ["mailbox", "mail", "mails", "email", "emails", "e-mail", "inbox", "webmail", "gmail", "outlook", "messages", "message list", "compose", "reply", "folders", "labels", "starred", "archive", "trash", "email client", "mail client", "email dashboard", "support inbox"],
       },
-      { label: "Map", slug: "map", badge: "New", addedOn: "2026-12-07", keywords: ["map", "maps", "store", "locator", "property", "route", "dispatch", "coverage", "heat", "incident", "maplibre"] },
+      { label: "Map", slug: "map", badge: "New", addedOn: "2026-12-29", keywords: ["map", "maps", "store", "locator", "property", "route", "dispatch", "coverage", "heat", "incident", "maplibre"] },
       { label: "Marquee", slug: "marquee" },
       { label: "Masonry Grid", slug: "masonry-grid" },
       { label: "Memories Card", slug: "memories-card" },
