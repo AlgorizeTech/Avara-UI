@@ -130,7 +130,7 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Action Button", slug: "action-buttons", keywords: ["action button", "async button", "waitlist", "hold to confirm", "star button", "follow button", "split button", "add to cart", "payment button", "download button", "slide to confirm"] },
       { label: "Agent Graph", slug: "agent-graph" },
-      { label: "Ai-Chat", slug: "ai-chat" },
+      { label: "Ai-Chat", slug: "ai-chat", badge: "Updated", updatedOn: "2026-12-30" },
       { label: "Alert", slug: "alert" },
       { label: "Animated List", slug: "animated-list" },
       { label: "Animated Number", slug: "animated-number" },
