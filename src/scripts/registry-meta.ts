@@ -1310,7 +1310,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A travel-marketplace navbar with five illustrated category tabs, a morphing Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
     categories: ["navigation", "commerce"],
-    docs: "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items.",
+    docs: "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, color, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items.",
   },
   "ui-roamio-navigation-menu": {
     description:

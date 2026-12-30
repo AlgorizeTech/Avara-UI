@@ -7645,9 +7645,14 @@
           "path": "src/components/custom/blocks/NavbarRoamioBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/NavbarRoamioBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/navbar-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-theme.ts"
         }
       ],
-      "docs": "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items."
+      "docs": "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, color, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items."
     },
     {
       "name": "navbar-saas",

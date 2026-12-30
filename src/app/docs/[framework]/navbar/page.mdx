@@ -56,7 +56,7 @@ export default function SiteHeader() {
 export const usageRoamio = `import { NavbarRoamioBlock } from "@/components/custom/blocks/NavbarRoamioBlock";
 
 export default function TravelHeader() {
-  return <NavbarRoamioBlock brandName="roamio" />;
+  return <NavbarRoamioBlock color="primary" brandName="ROAMIO" />;
 }`;
 
 <ExampleShowcase headingLevel={2}
@@ -225,6 +225,7 @@ export default function TravelHeader() {
 
 <ExampleShowcase
   name="navbar-roamio"
+  colorControl
   columns={1}
   minHeight={810}
   installation={<Installation name="navbar-roamio" usage="below" />}
@@ -232,7 +233,7 @@ export default function TravelHeader() {
     {
       title: "Navbar Roamio: morphing travel search bar",
       subheading: "Five illustrated category tabs, a multi-segment Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
-      props: { brandName: "roamio" },
+      props: { color: "primary", brandName: "ROAMIO" },
       align: "top",
       usage: usageRoamio,
       code: extractCode("src/components/custom/blocks/NavbarRoamioBlock.tsx"),
@@ -438,7 +439,8 @@ export default function TravelHeader() {
       </tr>
     </thead>
     <tbody>
-      <tr><td><code>brandName</code> / <code>homeHref</code></td><td><code>string</code></td><td><code>"roamio"</code> / <code>"/"</code></td><td>The brand wordmark beside the pin mark and the link destination of the logo.</td></tr>
+      <tr><td><code>brandName</code> / <code>homeHref</code></td><td><code>string</code></td><td><code>"ROAMIO"</code> / <code>"/"</code></td><td>The brand wordmark beside the pin mark and the link destination of the logo.</td></tr>
+      <tr><td><code>color</code></td><td><code>string</code></td><td><code>"primary"</code></td><td>Accent colour for the logo mark, search action button, and active mobile nav tab (<code>"primary"</code>, named preset, or hex).</td></tr>
       <tr><td><code>activeTab</code> / <code>onTabChange</code></td><td><code>AirbnbTab</code> / <code>(tab) =&gt; void</code></td><td><code>"all"</code></td><td>Controls the active category tab (<code>"all" | "homes" | "hotels" | "experiences" | "services"</code>).</td></tr>
       <tr><td><code>alwaysCompact</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Keeps the search pill in its compact top-bar form even before scrolling.</td></tr>
       <tr><td><code>nonSticky</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Renders the header inline instead of fixed to the top of the viewport.</td></tr>

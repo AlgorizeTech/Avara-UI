@@ -29,6 +29,7 @@ import {
   UserIcon,
   XIcon,
 } from "@/components/custom/ui/animated-icons";
+import { getThemeStyles } from "./navbar-theme";
 
 export type AirbnbTab = "all" | "homes" | "hotels" | "experiences" | "services";
 type SearchSegment = "where" | "when" | "who" | null;
@@ -36,6 +37,7 @@ type SearchSegment = "where" | "when" | "who" | null;
 export interface NavbarRoamioProps {
   homeHref?: string;
   brandName?: string;
+  color?: "primary" | "indigo" | "rose" | "emerald" | "zinc" | (string & {});
   linkComponent?: React.ElementType;
   activeTab?: AirbnbTab;
   alwaysCompact?: boolean;
@@ -225,13 +227,13 @@ function RoamioMark({ className }: { className?: string }) {
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-8 shrink-0", className)}>
       <path
         d="M16 2.5C10.2 2.5 5.5 7.2 5.5 13c0 7.4 8.7 15.1 9.8 16.1a1 1 0 0 0 1.4 0c1.1-1 9.8-8.7 9.8-16.1 0-5.8-4.7-10.5-10.5-10.5z"
-        className="fill-[#FF385C]"
+        className="fill-current"
       />
       <path
         d="M16 7.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm0 2.4a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z"
         className="fill-white"
       />
-      <circle cx="16" cy="13" r="1.4" className="fill-[#FF385C]" />
+      <circle cx="16" cy="13" r="1.4" className="fill-current" />
     </svg>
   );
 }
@@ -393,7 +395,8 @@ function FlexibleMonthsCarousel({
 
 export function NavbarRoamioBlock({
   homeHref = "/",
-  brandName = "roamio",
+  brandName = "ROAMIO",
+  color = "primary",
   linkComponent: LinkComp = "a",
   activeTab: activeTabProp,
   alwaysCompact = false,
@@ -405,6 +408,7 @@ export function NavbarRoamioBlock({
   onTabChange,
   onSearch,
 }: NavbarRoamioProps) {
+  const { theme, style } = getThemeStyles(color);
   const [innerActiveTab, setInnerActiveTab] = useState<AirbnbTab>("all");
   const activeTab = activeTabProp ?? innerActiveTab;
   const setActiveTab = (next: AirbnbTab) => {
@@ -437,6 +441,7 @@ export function NavbarRoamioBlock({
   const [menuOpen, setMenuOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [langModalOpen, setLangModalOpen] = useState(false);
+  const modalAnchorRef = useRef<HTMLSpanElement>(null);
   const [selectedLang, setSelectedLang] = useState(LANGUAGES[0]);
   const [authInput, setAuthInput] = useState("");
 
@@ -598,6 +603,7 @@ export function NavbarRoamioBlock({
       )}
       <header
         ref={headerRef}
+        style={style}
         className={cn(
           "z-40 w-full border-b border-[#EBEBEB] bg-gradient-to-b from-white via-white to-[#FBFBFB] transition-shadow duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
           nonSticky
@@ -618,8 +624,8 @@ export function NavbarRoamioBlock({
                 className="inline-flex items-center gap-1.5 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#222222]"
                 aria-label={`${brandName} homepage`}
               >
-                <RoamioMark />
-                <span className="hidden text-[22px] font-bold tracking-[-0.04em] text-[#FF385C] lg:inline">
+                <RoamioMark className={theme.text} />
+                <span className={cn("hidden text-[22px] font-bold tracking-[-0.04em] lg:inline", theme.text)}>
                   {brandName}
                 </span>
               </LinkComp>
@@ -872,7 +878,10 @@ export function NavbarRoamioBlock({
                     aria-label="Search"
                     tabIndex={isCompactDesktop ? 0 : -1}
                     onClick={handleSubmitSearch}
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FF385C] text-white transition-transform hover:scale-105"
+                    className={cn(
+                      "grid size-8 shrink-0 place-items-center rounded-full transition-transform hover:scale-105",
+                      theme.bg,
+                    )}
                   >
                     <SearchIcon className="size-3.5" />
                   </button>
@@ -1267,7 +1276,8 @@ export function NavbarRoamioBlock({
                           handleSubmitSearch();
                         }}
                         className={cn(
-                          "flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] text-white transition-all duration-200 hover:brightness-95",
+                          "flex h-12 shrink-0 items-center justify-center gap-2 rounded-full transition-all duration-200",
+                          theme.bg,
                           activeSegment ? "px-5" : "w-12",
                         )}
                       >
@@ -1435,7 +1445,10 @@ export function NavbarRoamioBlock({
 
       {/* MOBILE WISHLISTS & LOG IN VIEWS (< md) */}
       {!mobileSearchOpen && mobileNavTab === "wishlists" && (
-        <div className="roamio-animate-sheet-up fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-12 md:hidden">
+        <div
+          style={style}
+          className="roamio-animate-sheet-up fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-12 md:hidden"
+        >
           <h1 className="text-[32px] font-bold tracking-tight text-[#222222]">Wishlists</h1>
           <h2 className="mt-8 text-xl font-semibold text-[#222222]">
             Log in to view your wishlists
@@ -1446,7 +1459,10 @@ export function NavbarRoamioBlock({
           <button
             type="button"
             onClick={() => setMobileNavTab("login")}
-            className="mt-6 rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+            className={cn(
+              "mt-6 rounded-xl px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-95",
+              theme.bg,
+            )}
           >
             Log in
           </button>
@@ -1454,10 +1470,13 @@ export function NavbarRoamioBlock({
       )}
 
       {!mobileSearchOpen && mobileNavTab === "login" && (
-        <div className="roamio-animate-sheet-up fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-14 md:hidden">
+        <div
+          style={style}
+          className="roamio-animate-sheet-up fixed inset-x-0 bottom-16 top-0 z-40 overflow-y-auto bg-white px-6 pt-14 md:hidden"
+        >
           <div className="mx-auto max-w-[400px]">
             <div className="flex flex-col items-center">
-              <RoamioMark className="size-10" />
+              <RoamioMark className={cn("size-10", theme.text)} />
               <h2 className="mt-4 text-2xl font-semibold tracking-tight text-[#222222]">
                 Log in or sign up
               </h2>
@@ -1479,7 +1498,10 @@ export function NavbarRoamioBlock({
               />
               <button
                 type="submit"
-                className="w-full rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+                className={cn(
+                  "w-full rounded-xl py-3.5 text-sm font-semibold transition-opacity hover:opacity-95",
+                  theme.bg,
+                )}
               >
                 Continue
               </button>
@@ -1536,6 +1558,7 @@ export function NavbarRoamioBlock({
       {!mobileSearchOpen && !hideMobileBottomNav && (
         <nav
           aria-label="Mobile bottom navigation"
+          style={style}
           className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-[#EBEBEB] bg-white/95 px-6 backdrop-blur-md md:hidden"
         >
           <button
@@ -1547,7 +1570,7 @@ export function NavbarRoamioBlock({
             className={cn(
               "flex flex-col items-center gap-1 transition-colors",
               mobileNavTab === "explore"
-                ? "text-[#FF385C]"
+                ? theme.text
                 : "text-[#717171] hover:text-[#222222]",
             )}
           >
@@ -1561,7 +1584,7 @@ export function NavbarRoamioBlock({
             className={cn(
               "flex flex-col items-center gap-1 transition-colors",
               mobileNavTab === "wishlists"
-                ? "text-[#FF385C]"
+                ? theme.text
                 : "text-[#717171] hover:text-[#222222]",
             )}
           >
@@ -1582,7 +1605,7 @@ export function NavbarRoamioBlock({
             className={cn(
               "flex flex-col items-center gap-1 transition-colors",
               mobileNavTab === "login"
-                ? "text-[#FF385C]"
+                ? theme.text
                 : "text-[#717171] hover:text-[#222222]",
             )}
           >
@@ -1600,66 +1623,63 @@ export function NavbarRoamioBlock({
       )}
 
       {/* LOG IN OR SIGN UP MODAL */}
-      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} color={color} />
 
       {/* LANGUAGES & CURRENCY MODAL */}
-      {langModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
-          onClick={() => setLangModalOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            onClick={(e) => e.stopPropagation()}
-            className="roamio-animate-pop-in relative w-full max-w-[440px] rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
+      <span ref={modalAnchorRef} aria-hidden="true" className="pointer-events-none fixed size-0 overflow-hidden opacity-0" />
+      <Modal
+        isOpen={langModalOpen}
+        onClose={() => setLangModalOpen(false)}
+        variant="custom"
+        ariaLabel="Languages and currency"
+        hideCloseButton
+        triggerRef={modalAnchorRef}
+        contentClassName="max-w-[440px] rounded-3xl bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)] ring-0"
+      >
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-[#222222]">Languages &amp; currency</h2>
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={() => setLangModalOpen(false)}
+            className="grid size-8 place-items-center rounded-full text-[#222222] hover:bg-[#F7F7F7]"
           >
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-[#222222]">Languages &amp; currency</h2>
-              <button
-                type="button"
-                aria-label="Close"
-                onClick={() => setLangModalOpen(false)}
-                className="grid size-8 place-items-center rounded-full text-[#222222] hover:bg-[#F7F7F7]"
-              >
-                <XIcon className="size-4" animated={false} />
-              </button>
-            </div>
-            <div className="space-y-1.5">
-              {LANGUAGES.map((item) => {
-                const selected =
-                  selectedLang.language === item.language && selectedLang.region === item.region;
-                return (
-                  <button
-                    key={`${item.language}-${item.region}`}
-                    type="button"
-                    onClick={() => {
-                      setSelectedLang(item);
-                      setLangModalOpen(false);
-                    }}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-colors",
-                      selected
-                        ? "border-[#222222] bg-[#F7F7F7] font-semibold"
-                        : "border-transparent hover:bg-[#F7F7F7]",
-                    )}
-                  >
-                    <div>
-                      <div className="text-[#222222]">{item.language}</div>
-                      <div className="text-xs text-[#717171]">{item.region}</div>
-                    </div>
-                    <span className="text-xs font-medium text-[#717171]">{item.currency}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            <XIcon className="size-4" animated={false} />
+          </button>
         </div>
-      )}
+        <div className="space-y-1.5">
+          {LANGUAGES.map((item) => {
+            const selected =
+              selectedLang.language === item.language && selectedLang.region === item.region;
+            return (
+              <button
+                key={`${item.language}-${item.region}`}
+                type="button"
+                onClick={() => {
+                  setSelectedLang(item);
+                  setLangModalOpen(false);
+                }}
+                className={cn(
+                  "flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm transition-colors",
+                  selected
+                    ? "border-[#222222] bg-[#F7F7F7] font-semibold"
+                    : "border-transparent hover:bg-[#F7F7F7]",
+                )}
+              >
+                <div>
+                  <div className="text-[#222222]">{item.language}</div>
+                  <div className="text-xs text-[#717171]">{item.region}</div>
+                </div>
+                <span className="text-xs font-medium text-[#717171]">{item.currency}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Modal>
 
       {/* FULL-SCREEN MOBILE SEARCH SHEET */}
       {mobileSearchOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[#F7F7F7] md:hidden">
+        <div style={style} className="fixed inset-0 z-50 flex flex-col bg-[#F7F7F7] md:hidden">
           <div className="flex flex-row items-center justify-between gap-2 px-4 pb-2 pt-3">
             <div className="flex min-w-0 flex-1 flex-row flex-nowrap items-center justify-around gap-2 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center sm:gap-6">
               {CATEGORY_TABS.filter((t) => t.id !== "all").map((t) => {
@@ -2128,7 +2148,7 @@ export function NavbarRoamioBlock({
                 <button
                   type="button"
                   onClick={handleSubmitSearch}
-                  className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] px-6 py-2.5 text-sm font-semibold text-white"
+                  className={cn("flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold", theme.bg)}
                 >
                   <SearchIcon className="size-4" animated={false} />
                   <span>Search</span>
@@ -2212,10 +2232,13 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   onComplete?: (contact: string) => void;
+  color?: "primary" | "indigo" | "rose" | "emerald" | "zinc" | (string & {});
 }
 
-export function AuthModal({ isOpen, onClose, onComplete }: AuthModalProps) {
+export function AuthModal({ isOpen, onClose, onComplete, color = "primary" }: AuthModalProps) {
+  const { theme, style } = getThemeStyles(color);
   const [authInput, setAuthInput] = useState("");
+  const anchorRef = useRef<HTMLSpanElement>(null);
 
   const finish = () => {
     onComplete?.(authInput);
@@ -2223,14 +2246,17 @@ export function AuthModal({ isOpen, onClose, onComplete }: AuthModalProps) {
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      variant="custom"
-      ariaLabel="Log in or sign up"
-      hideCloseButton
-      contentClassName="max-w-[440px] rounded-3xl bg-white px-7 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.25)] ring-0"
-    >
+    <>
+      <span ref={anchorRef} aria-hidden="true" className="pointer-events-none fixed size-0 overflow-hidden opacity-0" />
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        variant="custom"
+        ariaLabel="Log in or sign up"
+        hideCloseButton
+        triggerRef={anchorRef}
+        contentClassName="max-w-[440px] rounded-3xl bg-white px-7 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.25)] ring-0"
+      >
       <button
         type="button"
         aria-label="Close"
@@ -2240,34 +2266,39 @@ export function AuthModal({ isOpen, onClose, onComplete }: AuthModalProps) {
         <XIcon className="size-4" animated={false} />
       </button>
 
-      <div className="flex flex-col items-center">
-        <RoamioMark className="size-9" />
-        <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#222222]">
-          Log in or sign up
-        </h2>
-      </div>
+      <div style={style}>
+        <div className="flex flex-col items-center">
+          <RoamioMark className={cn("size-9", theme.text)} />
+          <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#222222]">
+            Log in or sign up
+          </h2>
+        </div>
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          finish();
-        }}
-        className="mt-6 space-y-4"
-      >
-        <input
-          type="text"
-          value={authInput}
-          onChange={(e) => setAuthInput(e.target.value)}
-          placeholder="Phone number or email"
-          className="w-full rounded-xl border border-[#B0B0B0] px-4 py-3.5 text-sm text-[#222222] placeholder:text-[#717171] focus:border-[#222222] focus:outline-none"
-        />
-        <button
-          type="submit"
-          className="w-full rounded-xl bg-gradient-to-r from-[#E61E4D] via-[#E31C5F] to-[#D70466] py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-95"
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            finish();
+          }}
+          className="mt-6 space-y-4"
         >
-          Continue
-        </button>
-      </form>
+          <input
+            type="text"
+            value={authInput}
+            onChange={(e) => setAuthInput(e.target.value)}
+            placeholder="Phone number or email"
+            className="w-full rounded-xl border border-[#B0B0B0] px-4 py-3.5 text-sm text-[#222222] placeholder:text-[#717171] focus:border-[#222222] focus:outline-none"
+          />
+          <button
+            type="submit"
+            className={cn(
+              "w-full rounded-xl py-3.5 text-sm font-semibold transition-opacity hover:opacity-95",
+              theme.bg,
+            )}
+          >
+            Continue
+          </button>
+        </form>
+      </div>
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-[#EBEBEB]" />
@@ -2312,7 +2343,8 @@ export function AuthModal({ isOpen, onClose, onComplete }: AuthModalProps) {
           </svg>
         </button>
       </div>
-    </Modal>
+      </Modal>
+    </>
   );
 }
 
