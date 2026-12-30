@@ -108,25 +108,13 @@ const BADGES: Badge[] = [
 		alt: "Avara UI on Peerlist",
 	},
 	{
-		// No noreferrer here: OpenHunts' snippet omits it, presumably so it can
-		// see the referral.
-		href: "https://openhunts.com",
-		rel: "noopener",
-		title: "OpenHunts Club",
-		src: "https://cdn.openhunts.com/badges/club.webp",
-		alt: "OpenHunts Club Member",
-		width: 486,
-		height: 105,
-	},
-	{
-		// One badge for both themes: it draws its own background. Like the
-		// OpenHunts one, its snippet has no noreferrer.
-		href: "https://verifieddr.com/website/avaraui-com",
-		rel: "noopener",
-		src: "https://verifieddr.com/badge/avaraui-com.svg?metric=dr",
-		alt: "Verified DR - Verified Domain Rating for avaraui.com",
-		width: 220,
-		height: 68,
+		// One badge for both themes.
+		href: "https://www.codehype.ai/product/avara-ui?utm_source=codehype_badge",
+		rel: "noopener noreferrer",
+		src: "https://www.codehype.ai/badges/avara-ui.svg?variant=find-us&v=20",
+		alt: "Featured on CodeHype",
+		width: 180,
+		height: 65,
 	},
 ];
 
