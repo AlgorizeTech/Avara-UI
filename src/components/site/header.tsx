@@ -299,11 +299,11 @@ const Header = () => {
               href={links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto flex items-center justify-center gap-2 size-10 lg:w-auto lg:min-w-10 lg:px-3.5 rounded-full bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-xl border border-border/40 text-foreground/80 hover:text-foreground hover:border-border/70 transition-all text-[12.5px] font-medium"
+              className="pointer-events-auto flex items-center justify-center gap-1.5 lg:gap-2 h-10 min-w-10 px-3 lg:px-3.5 rounded-full bg-black/[0.03] dark:bg-white/[0.04] backdrop-blur-xl border border-border/40 text-foreground/80 hover:text-foreground hover:border-border/70 transition-all text-[12.5px] font-medium"
               aria-label="View project on GitHub"
             >
               <GitHubIcon className="w-4 h-4 fill-current" />
-              <GitHubStarCount className="hidden lg:inline-flex bg-transparent p-0 text-[12px] font-semibold text-foreground" />
+              <GitHubStarCount className="bg-transparent p-0 text-[12px] font-semibold text-foreground" />
             </Link>
             {/* Dynamic System Theme Core Engine Toggle */}
             <ThemeSwitcher
