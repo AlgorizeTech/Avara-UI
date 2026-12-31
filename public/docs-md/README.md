@@ -2,7 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Total files:** 389
+**Total files:** 393
 
 ## Available Files
 
@@ -36,6 +36,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/blocks/profile-reveal-card](/docs-md/nextjs-blocks-profile-reveal-card.md) - Source: `[framework]\blocks\profile-reveal-card\page.mdx`
 - [nextjs/blocks/tactile-wallet](/docs-md/nextjs-blocks-tactile-wallet.md) - Source: `[framework]\blocks\tactile-wallet\page.mdx`
 - [nextjs/blocks/verification-stack](/docs-md/nextjs-blocks-verification-stack.md) - Source: `[framework]\blocks\verification-stack\page.mdx`
+- [nextjs/blog-details](/docs-md/nextjs-blog-details.md) - Source: `[framework]\blog-details\page.mdx`
 - [nextjs/book-appointment](/docs-md/nextjs-book-appointment.md) - Source: `[framework]\book-appointment\page.mdx`
 - [nextjs/book-flip](/docs-md/nextjs-book-flip.md) - Source: `[framework]\book-flip\page.mdx`
 - [nextjs/booking-card](/docs-md/nextjs-booking-card.md) - Source: `[framework]\booking-card\page.mdx`
@@ -55,6 +56,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/collapsible](/docs-md/nextjs-collapsible.md) - Source: `[framework]\collapsible\page.mdx`
 - [nextjs/color-picker](/docs-md/nextjs-color-picker.md) - Source: `[framework]\color-picker\page.mdx`
 - [nextjs/command-palette](/docs-md/nextjs-command-palette.md) - Source: `[framework]\command-palette\page.mdx`
+- [nextjs/comparison-timeline](/docs-md/nextjs-comparison-timeline.md) - Source: `[framework]\comparison-timeline\page.mdx`
 - [nextjs/component-wall](/docs-md/nextjs-component-wall.md) - Source: `[framework]\component-wall\page.mdx`
 - [nextjs/context-menu](/docs-md/nextjs-context-menu.md) - Source: `[framework]\context-menu\page.mdx`
 - [nextjs/conversation-timeline](/docs-md/nextjs-conversation-timeline.md) - Source: `[framework]\conversation-timeline\page.mdx`
@@ -230,6 +232,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/blocks/profile-reveal-card](/docs-md/reactjs-blocks-profile-reveal-card.md) - Source: `[framework]\blocks\profile-reveal-card\page.mdx`
 - [reactjs/blocks/tactile-wallet](/docs-md/reactjs-blocks-tactile-wallet.md) - Source: `[framework]\blocks\tactile-wallet\page.mdx`
 - [reactjs/blocks/verification-stack](/docs-md/reactjs-blocks-verification-stack.md) - Source: `[framework]\blocks\verification-stack\page.mdx`
+- [reactjs/blog-details](/docs-md/reactjs-blog-details.md) - Source: `[framework]\blog-details\page.mdx`
 - [reactjs/book-appointment](/docs-md/reactjs-book-appointment.md) - Source: `[framework]\book-appointment\page.mdx`
 - [reactjs/book-flip](/docs-md/reactjs-book-flip.md) - Source: `[framework]\book-flip\page.mdx`
 - [reactjs/booking-card](/docs-md/reactjs-booking-card.md) - Source: `[framework]\booking-card\page.mdx`
@@ -249,6 +252,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/collapsible](/docs-md/reactjs-collapsible.md) - Source: `[framework]\collapsible\page.mdx`
 - [reactjs/color-picker](/docs-md/reactjs-color-picker.md) - Source: `[framework]\color-picker\page.mdx`
 - [reactjs/command-palette](/docs-md/reactjs-command-palette.md) - Source: `[framework]\command-palette\page.mdx`
+- [reactjs/comparison-timeline](/docs-md/reactjs-comparison-timeline.md) - Source: `[framework]\comparison-timeline\page.mdx`
 - [reactjs/component-wall](/docs-md/reactjs-component-wall.md) - Source: `[framework]\component-wall\page.mdx`
 - [reactjs/context-menu](/docs-md/reactjs-context-menu.md) - Source: `[framework]\context-menu\page.mdx`
 - [reactjs/conversation-timeline](/docs-md/reactjs-conversation-timeline.md) - Source: `[framework]\conversation-timeline\page.mdx`

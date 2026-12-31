@@ -12,6 +12,7 @@ import {
 } from "@/components/custom/blocks/CardBlock";
 import { ProductCard, ProductColorOption } from "@/components/custom/blocks/ProductCardBlock";
 import ProductTiltCard from "./card-examples/product-tilt";
+import StayCardExample from "./card-examples/stay-card";
 import { cn } from "@/lib/utils";
 import {
   ArrowRightIcon as ArrowRight,
@@ -137,7 +138,8 @@ export default function CardDemo({
     | "blog-posts"
     | "quote-tiles"
     | "notched"
-    | "folder";
+    | "folder"
+    | "stay-card";
 }) {
   const [sneakerBg, setSneakerBg] = useState(
     "bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-amber-500/5 dark:from-amber-500/20 dark:to-card border-amber-500/30"
@@ -149,6 +151,7 @@ export default function CardDemo({
   // The 3D product card carries its own stage padding and must not be clipped,
   // so it renders as its usage file does, with nothing around it.
   if (layout === "product-tilt") return <ProductTiltCard />;
+  if (layout === "stay-card") return <StayCardExample />;
 
   const staged = layout in STAGE_MAX_WIDTH;
 

@@ -3,7 +3,7 @@
   "name": "product-details-pro-floating-card",
   "title": "Product Details Pro Floating Card",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-product-details-pro-kit.json",

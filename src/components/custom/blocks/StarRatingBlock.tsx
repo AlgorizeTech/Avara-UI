@@ -410,6 +410,65 @@ export interface RatingSummaryProps {
   className?: string;
 }
 
+export interface RatingBarsProps {
+  /** Counts or shares per star level, highest star first. */
+  distribution: number[];
+  /** Show the percentage label on the right of each bar. Default true. */
+  showPercentage?: boolean;
+  /** Fill color class for each bar. Default "bg-primary". */
+  barClassName?: string;
+  /** Track background class for each bar. */
+  trackClassName?: string;
+  /** Height class for each bar track. Default "h-2". */
+  barHeightClassName?: string;
+  /** Gap between star label and bar. Default "gap-3". */
+  rowGapClassName?: string;
+  className?: string;
+}
+
+/** Animated 5-to-1 horizontal rating distribution bars that fill when scrolled into view. */
+export function RatingBars({
+  distribution,
+  showPercentage = true,
+  barClassName = "bg-primary",
+  trackClassName = WELL,
+  barHeightClassName = "h-2",
+  rowGapClassName = "gap-3",
+  className,
+}: RatingBarsProps) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const seen = useInView(listRef, { amount: 0.3, once: true });
+  const total = distribution.reduce((a, b) => a + b, 0) || 1;
+  const levels = distribution.length;
+
+  return (
+    <ul ref={listRef} className={cn("flex flex-col gap-3", className)} aria-label="Ratings by star">
+      {distribution.map((n, i) => {
+        const stars = levels - i;
+        const share = (n / total) * 100;
+        return (
+          <li key={stars} data-reveal className={cn("flex items-center text-xs", rowGapClassName)}>
+            <span className="w-3 text-right tabular-nums text-muted-foreground">{stars}</span>
+            <span className={cn("flex-1 overflow-hidden rounded-full", barHeightClassName, trackClassName)}>
+              <span
+                className={cn("block h-full origin-left rounded-full", barClassName)}
+                style={{
+                  width: `${share}%`,
+                  transform: seen ? "scaleX(1)" : "scaleX(0)",
+                  transition: `transform 900ms cubic-bezier(0.22, 1, 0.36, 1) ${250 + i * 70}ms`,
+                }}
+              />
+            </span>
+            {showPercentage && (
+              <span className="w-9 text-right tabular-nums text-muted-foreground">{Math.round(share)}%</span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /** The review breakdown: a big score, the stars and a bar per star level that fills as it scrolls in. */
 export function RatingSummary({
   rating,
@@ -420,9 +479,7 @@ export function RatingSummary({
 }: RatingSummaryProps) {
   const root = useRef<HTMLDivElement>(null);
   useBlurReveal(root);
-  const seen = useInView(root, { amount: 0.3, once: true });
   const total = distribution.reduce((a, b) => a + b, 0) || 1;
-  const levels = distribution.length;
 
   return (
     <div ref={root} data-reveal-root className={cn("w-full max-w-md p-6 sm:p-7", TRAY, className)}>
@@ -440,28 +497,7 @@ export function RatingSummary({
           </p>
         </div>
       </div>
-      <ul className="mt-6 flex flex-col gap-3" aria-label="Ratings by star">
-        {distribution.map((n, i) => {
-          const stars = levels - i;
-          const share = (n / total) * 100;
-          return (
-            <li key={stars} data-reveal className="flex items-center gap-3 text-xs">
-              <span className="w-3 text-right tabular-nums text-muted-foreground">{stars}</span>
-              <span className={cn("h-2 flex-1 overflow-hidden rounded-full", WELL)}>
-                <span
-                  className="block h-full origin-left rounded-full bg-primary"
-                  style={{
-                    width: `${share}%`,
-                    transform: seen ? "scaleX(1)" : "scaleX(0)",
-                    transition: `transform 900ms cubic-bezier(0.22, 1, 0.36, 1) ${250 + i * 70}ms`,
-                  }}
-                />
-              </span>
-              <span className="w-9 text-right tabular-nums text-muted-foreground">{Math.round(share)}%</span>
-            </li>
-          );
-        })}
-      </ul>
+      <RatingBars distribution={distribution} className="mt-6" />
     </div>
   );
 }

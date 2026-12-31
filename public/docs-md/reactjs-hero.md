@@ -221,6 +221,39 @@ Cards and faces render opaque in the HTML and only animate once the page is live
 
 A `GlassPanel` that takes part in the reveal: `shape="tile"`, `interactive`, three columns wide and `13rem` tall at `lg`. All `GlassPanel` props apply.
 
+## SaaS Hero
+
+A product hero for a SaaS starter or platform site: a dismissible announcement, a laurel badge, a headline that blurs in word by word with a gradient last line, two pill calls to action, and a stage where provider tiles feed a checklist card through dotted connectors with a dot travelling along each line.
+
+`SaasHero` is built from library pieces: the card is a [Glass Panel](https://avaraui.com/docs/reactjs/glass-panel), the faces are an [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), the count is an [Animated Number](https://avaraui.com/docs/reactjs/animated-number), and the calls to action are one gradient pill, `ui-saas-cta-button`, shared with the [SaaS navbar](https://avaraui.com/docs/reactjs/navbar). Everything is painted from `--primary`, so presets and dark mode recolour it.
+
+### The stage
+
+From `lg` up the stage is a fixed 1028 by 330 drawing that scales with its width, so lines, arrowheads and tiles keep their proportions: three tiles each side, joined to the card by dotted brackets. Below `lg` the same tiles sit in one row under the card. The card is whatever you pass as `children`; `SaasHero.Card` is the launch-checklist card. Under `prefers-reduced-motion` the lines stay and the travelling dots and the count-up stop.
+
+### Props Reference
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `headline` | `string[]` |  | One string per line. The last line takes the gradient when there is more than one. |
+| `description` | `string` |  | The line under the headline. |
+| `announcement` | `{ text, linkLabel?, href? }` |  | A dark bar above the hero that the visitor can dismiss. |
+| `badge` | `{ title, byline, href? }` |  | The laurel mark above the headline. |
+| `primaryCta`, `secondaryCta` | `{ label, href?, onClick? }` |  | A link when there is an `href`, a button otherwise. |
+| `tiles` | `{ left?, right? }` |  | Up to three `{ name, logo }` per side. |
+| `children` | `ReactNode` |  | The card in the middle of the stage. |
+| `linkComponent` | `ElementType` | `"a"` | In Next.js pass `next/link`. |
+
+#### SaasHero.Card
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `badge`, `title`, `description` | `string` |  | The status chip, the card's title and its line of text. |
+| `author` | `{ avatar, name, time }` |  | The row under the text. |
+| `count`, `countLabel` | `number`, `string` | `"steps"` | The figure that counts up beside the chevron. |
+| `prompt` | `ReactNode` |  | The line in the prompt bar. Wrap words in a `text-primary` span to accent them. |
+| `avatars` | `StackAvatar[]` |  | Faces at the end of the prompt bar; three show. |
+
 ## Collage Hero
 
 A hero for a place that is warm and busy — a kindergarten here, but any studio, school or workshop: a badge whose name turns around a mark, a serif headline with two words in colour, hashtag pills, a collage of photographs in five staggered columns, and a footer with a quote and a watch-video trigger.
@@ -327,7 +360,7 @@ A lightweight hero with a pointer-following sun orb, typographic curtain buttons
 
 **Agent notes**
 
-- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `collage-hero`, `bento-cascade-hero`, `solar-snapshot-hero`, `veloce-hero`, `orbique-hero`, `animora-hero`, `artora-hero`, `wordmark-hero`, `marvella-hero` or `hero`. Installing `hero` also installs the Bento Cascade and Solar Snapshot heroes.
+- Ask the user which hero they want, then install only that item: `honeycomb-hero`, `hero-carousel`, `fashion-hero`, `support-hero`, `saas-hero`, `collage-hero`, `bento-cascade-hero`, `solar-snapshot-hero`, `veloce-hero`, `orbique-hero`, `animora-hero`, `artora-hero`, `wordmark-hero`, `marvella-hero` or `hero`. Installing `hero` also installs the Bento Cascade and Solar Snapshot heroes.
 - Import from `@/components/custom/blocks/<Name>Block`, for example `{ HoneycombHero }` from `HoneycombHeroBlock` or `{ HeroBlock }` from `HeroBlock`. Use the Props Reference under each section for the data shape; most heroes need photos you supply.
 - Pass `linkComponent={Link}` from `next/link` in Next.js; the blocks never import it.
 

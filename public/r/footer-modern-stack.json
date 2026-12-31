@@ -3,7 +3,7 @@
   "name": "footer-modern-stack",
   "title": "Footer Modern Stack",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Modern stack footer. Skip the question if the user already named one. A studio footer of multi-coloured cards inspired by a scroll stack, with spring hover physics. Each card takes its own bgColor and textColor. Use it to close a playful brand or creative studio site.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Modern stack footer. Skip the question if the user already named one. A studio footer of multi-coloured cards inspired by a scroll stack, with spring hover physics. Each card takes its own bgColor and textColor. Use it to close a playful brand or creative studio site.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-footer-snapshot-kit.json"

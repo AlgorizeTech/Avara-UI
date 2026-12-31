@@ -8,6 +8,7 @@ import type { PageVariants } from "./types";
  */
 export const card: PageVariants = {
   slug: "card",
+  relatedItems: ["guest-favorite-card"],
   intro:
     "A card surface and what people build from it: article, shaped and shop cards made from the Card primitives, a ready product card and a two-column project showcase card.",
   whenNot: [
@@ -169,6 +170,31 @@ export const card: PageVariants = {
       demo: "card",
       example: "Shop tiles",
       props: { variant: "default", layout: "shop", interactive: true },
+    },
+    {
+      id: "stay-card",
+      group: "Commerce",
+      label: "Stay card",
+      summary: "Standalone listing card with conditional multi-image carousel, optional badge, favorite heart and optional metadata.",
+      bestFor: ["stay, rental and property listing grids"],
+      avoidIf: ["you need colour swatches or an add-to-cart button"],
+      traits: ["conditional carousel", "optional badge", "graceful empty fields", "separate stay-card item"],
+      item: "stay-card",
+      demo: "card",
+      example: "Stay card",
+      props: { layout: "stay-card" },
+    },
+    {
+      id: "promo-banner-card",
+      group: "Building blocks",
+      label: "Promo banner cards",
+      summary: "Horizontal promo strip cards with left illustration, concise copy and a scenic-secondary pill button.",
+      bestFor: ["featured offers, nearby getaways and curated collection banners"],
+      avoidIf: ["you need vertical image-top cards"],
+      traits: ["horizontal strip", "illustration", "scenic-secondary button"],
+      item: "promo-banner-card",
+      demo: "promo-banner-card",
+      example: "Promo banner cards",
     },
     {
       id: "standard",

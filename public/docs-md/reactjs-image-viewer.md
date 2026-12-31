@@ -13,150 +13,28 @@ A photo viewer in the five layouts product and gallery pages actually ship: a ma
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/image-viewer.json
+npx shadcn@latest add https://avaraui.com/r/image-viewer-eye.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/image-viewer
+npx shadcn@latest add @avara-ui/image-viewer-eye
 ```
 
-## Gallery
+## Mosaic eye
 
-The product-page standard: a main photo that zooms under the cursor, with a thumbnail rail.
+One large photo and up to four small ones, with a minimal eye icon button in the bottom-right corner.
 
-- Use `variant="gallery"` for a main photo with hover zoom, arrows, a counter and a thumbnail rail whose ring slides to the active photo.
-
-```tsx
-import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-const images = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg", alt: "Vibrant purple running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg", alt: "Cobalt blue running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
-];
-
-export default function Example() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-        <ImageViewer variant="gallery" images={images} />
-      </div>
-    </div>
-  );
-}
-```
-
-## Lens zoom
-
-A magnifying glass follows the cursor over a dimmed photo, showing the area under it at full size.
-
-- Use `variant="lens"` for a glass that magnifies the photo in place while the rest dims. On touch, tapping opens the lightbox with pinch zoom.
-- Shape `lensShape="square"` for a rounded-square glass instead of the default circle.
-- Tune `zoomLevel={4}` to change the magnification, from 1.5 to 6.
+- Action `onEyeClick` runs when the circular eye button is pressed.
+- Tiles `onImageClick` receives the clicked photo index.
 
 ```tsx
-import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
+import { ImageViewerEye } from "@/components/custom/blocks/ImageViewerEyeBlock";
 
-const images = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg", alt: "Vibrant purple running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg", alt: "Cobalt blue running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
-];
-
-export default function Example() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-        <ImageViewer variant="lens" images={images} />
-      </div>
-    </div>
-  );
-}
-```
-
-## Carousel
-
-Swipe-first slides that snap into place, with dots, as on a mobile product page.
-
-- Use `variant="carousel"` for native scroll-snap swiping, with arrows on hover and dots that stretch to mark the current photo.
-
-```tsx
-import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-const images = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg", alt: "Vibrant purple running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg", alt: "Cobalt blue running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
-];
-
-export default function Example() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-        <ImageViewer variant="carousel" images={images} defaultImage={1} />
-      </div>
-    </div>
-  );
-}
-```
-
-## Mosaic
-
-One large photo and up to four small ones; Show all photos opens the lightbox.
-
-- Use `variant="mosaic"` to show several photos at once, as on a listing page. Any tile opens the lightbox at that photo.
-
-```tsx
-import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-const images = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg", alt: "Vibrant purple running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg", alt: "Cobalt blue running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
-];
-
-export default function Example() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-        <ImageViewer variant="mosaic" images={images} />
-      </div>
-    </div>
-  );
-}
-```
-
-## Zoom viewer
-
-An inline stage you can zoom and pan without leaving the page, over a filmstrip.
-
-- Use `variant="viewer"` for detail inspection: drag to pan, double-click or use the toolbar to zoom, Ctrl+wheel to zoom without hijacking page scroll.
-
-```tsx
-import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-const images = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg", alt: "Vibrant purple running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg", alt: "Cobalt blue running shoe" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
-];
-
-export default function Example() {
-  return (
-    <div className="w-full">
-      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
-        <ImageViewer variant="viewer" images={images} defaultImage={2} />
-      </div>
-    </div>
-  );
+export default function MosaicEyeGallery() {
+  return <ImageViewerEye images={images} />;
 }
 ```
 
@@ -199,9 +77,9 @@ Focus moves into the lightbox and back, Escape closes it, and every control has 
 - `zoomLevel` (1.5 to 6) and `lensShape` apply to `variant="lens"` only. Serve photos large enough to stay sharp at that level.
 - No GSAP or Motion dependency is needed; animation is CSS plus the shared `blurIn` helper.
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/image-viewer
+All 6 options as live previews: https://avaraui.com/view/image-viewer
 
 **When to use it.** A photo viewer for product and gallery pages in five layouts: a hover-zoom gallery with thumbnails, a magnifying lens, a swipe carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox.
 
@@ -213,7 +91,7 @@ All 5 options as live previews: https://avaraui.com/view/image-viewer
 
 - All four are looks of the one `image-viewer` item: install it once and set `variant` from the index.
 
-### The 5 variants
+### The 6 variants
 
 1. **Gallery with thumbnails** (`gallery`): A main photo that zooms under the cursor, with arrows, a counter and a sliding thumbnail rail.
    - Live: https://avaraui.com/view/image-viewer/gallery
@@ -247,7 +125,14 @@ All 5 options as live previews: https://avaraui.com/view/image-viewer
    - Install: `npx shadcn@latest add @avara-ui/image-viewer`
    - Set these props: `{"variant":"mosaic"}`
    - Docs: https://avaraui.com/docs/nextjs/image-viewer#mosaic
-5. **Zoom viewer** (`viewer`): An inline stage you can zoom and pan with drag, double-click, Ctrl+wheel or the toolbar, over a filmstrip.
+5. **Mosaic with eye button** (`mosaic-eye`): One large photo and up to four small ones, with a minimal circular eye icon button and no text.
+   - Live: https://avaraui.com/view/image-viewer/mosaic-eye
+   - Best for: a clean listing or product grid with an icon-only trigger
+   - Avoid if: you have a single photo
+   - Traits: 1 + 4 grid, eye button, icon only
+   - Install: `npx shadcn@latest add @avara-ui/image-viewer-eye`
+   - Docs: https://avaraui.com/docs/nextjs/image-viewer#mosaic-eye
+6. **Zoom viewer** (`viewer`): An inline stage you can zoom and pan with drag, double-click, Ctrl+wheel or the toolbar, over a filmstrip.
    - Live: https://avaraui.com/view/image-viewer/viewer
    - Best for: products or documents where detail matters, such as fabric, jewellery or plans
    - Avoid if: the page should keep scrolling freely over the photo
@@ -268,6 +153,15 @@ All 5 options as live previews: https://avaraui.com/view/image-viewer
 | `lensShape` | `"circle" \| "square"` | `"circle"` | Shape of the `lens` variant's magnifying glass. |
 | `onImageChange` | `(index: number) => void` | `undefined` | Called whenever the shown photo changes. |
 | `className` | `string` | `undefined` | Classes for the root element, which is `max-w-2xl` and centred by default. |
+
+### ImageViewerEye
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `images` | `ImageViewerEyeImage[]` | required | Array of `{ src, alt? }` rendered in the 1 + 3 bento grid and masonry modal. |
+| `onEyeClick` | `() => void` | `undefined` | Optional callback invoked when the circular eye button is pressed. |
+| `onImageClick` | `(index: number) => void` | `undefined` | Optional callback receiving the clicked tile index; defaults to opening the masonry modal. |
+| `className` | `string` | `undefined` | Classes merged onto the outer tray container. |
 
 ## Works with other components
 

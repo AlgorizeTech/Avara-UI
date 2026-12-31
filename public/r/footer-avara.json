@@ -3,7 +3,7 @@
   "name": "footer-avara",
   "title": "Footer Avara",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Avara footer. Skip the question if the user already named one. A brand-led footer: a huge wordmark rising letter by letter, two editorial paragraphs, a soft nav bar, an uppercase statement, social circles and a keyword list. Use it for craft, furniture and lifestyle brands.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Avara footer. Skip the question if the user already named one. A brand-led footer: a huge wordmark rising letter by letter, two editorial paragraphs, a soft nav bar, an uppercase statement, social circles and a keyword list. Use it for craft, furniture and lifestyle brands.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-footer-kit.json",

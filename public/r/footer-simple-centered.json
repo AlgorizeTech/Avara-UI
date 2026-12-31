@@ -3,7 +3,7 @@
   "name": "footer-simple-centered",
   "title": "Footer Simple Centered",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Simple centred footer. Skip the question if the user already named one. A clean, spacious footer: a centred brand logo, a headline, navigation pills, a social row and a legal bar. Use it as the low-key closing section of most sites.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Simple centred footer. Skip the question if the user already named one. A clean, spacious footer: a centred brand logo, a headline, navigation pills, a social row and a legal bar. Use it as the low-key closing section of most sites.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/social-links.json",

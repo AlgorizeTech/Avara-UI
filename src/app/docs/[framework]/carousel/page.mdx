@@ -1040,6 +1040,28 @@ export default function CascadeCarouselDemo() {
   ]}
 />
 
+<ExampleShowcase minHeight={340}
+  name="stay-carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="stay-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Stay card carousel",
+      description: "Horizontal scrollable row of `StayCard` (`variant=\"minimal\"`) cards with a section title, arrow link, and previous/next scroll controls.",
+      propNotes: [
+        {
+          prop: "slideBy",
+          value: "number",
+          effect: "sets how many cards to scroll per arrow click (defaults to `1`).",
+        },
+      ],
+      usage: extractCode("src/preview/demos/stay-carousel-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/StayCarouselBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Carousel
 
 **What it is.** **Shadcn Carousel** is a family of carousels, one install each. Five are interactive sliders: `ImageCarousel` (`image-carousel`), `CarouselHero` (`carousel-hero`), `ThumbnailCarousel` (`thumbnail-carousel`), `RadialCarousel` (`radial-carousel`, with the `FanCarousel` deck) and `FluidGlassSlider` (`fluid-glass-slider`). Six more are standalone: the fanned `ThreeDCarousel` (`carousel-3d`), the `CurvedCarousel` arc (`curved-carousel`), the `SquircleCarousel` (`squircle-carousel`), and three lifted from the hero sections with their copy trimmed to a caption: the `OrbitCarousel` (`orbit-carousel`), `HoneycombCarousel` (`honeycomb-carousel`) and `CascadeCarousel` (`cascade-carousel`).
@@ -1716,6 +1738,95 @@ export default function CascadeCarouselDemo() {
         <td><code>string</code></td>
         <td>-</td>
         <td>Classes for the root surface.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### StayCarousel
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>T[]</code></td>
+        <td>Required</td>
+        <td>Array of listing items (defaults to <code>StayCarouselItem[]</code> rendered via <code>StayCard</code> <code>minimal</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td><code>"Featured stays"</code></td>
+        <td>Section heading shown at the top-left of the carousel.</td>
+      </tr>
+      <tr>
+        <td><code>showTitleArrow</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Shows the circular right-arrow icon beside <code>title</code> when set to <code>true</code>.</td>
+      </tr>
+      <tr>
+        <td><code>onTitleClick</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td>-</td>
+        <td>Click handler fired when the title (and optional arrow icon) is clicked.</td>
+      </tr>
+      <tr>
+        <td><code>titleHref</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Optional link URL for the title; renders the heading as an anchor when provided.</td>
+      </tr>
+      <tr>
+        <td><code>slideBy</code></td>
+        <td><code>number</code></td>
+        <td><code>1</code></td>
+        <td>Number of cards to scroll per previous/next arrow click.</td>
+      </tr>
+      <tr>
+        <td><code>showArrows</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the top-right previous/next scroll buttons.</td>
+      </tr>
+      <tr>
+        <td><code>renderItem</code></td>
+        <td><code>(item: T, index: number) =&gt; ReactNode</code></td>
+        <td>-</td>
+        <td>Optional custom renderer for each item instead of the default <code>StayCard</code>.</td>
+      </tr>
+      <tr>
+        <td><code>rootClassName</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Classes applied to the outer <code>&lt;section&gt;</code> wrapper.</td>
+      </tr>
+      <tr>
+        <td><code>trackClassName</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Classes applied to the horizontal scroll track.</td>
+      </tr>
+      <tr>
+        <td><code>cardClassName</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Extra classes applied to each default card wrapper.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Additional classes merged onto the root <code>&lt;section&gt;</code>.</td>
       </tr>
     </tbody>
   </table>

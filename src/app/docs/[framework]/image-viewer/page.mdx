@@ -3,12 +3,14 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("image-viewer");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Image Viewer
 
 A photo viewer in the five layouts product and gallery pages actually ship: a main photo with hover zoom and a thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic that opens a full-screen lightbox, and an inline zoom-and-pan viewer.
+
+export const eyeDemo = "src/preview/demos/image-viewer-eye-demo.tsx";
 
 export const viewerData = `const images = [
   { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
@@ -88,6 +90,26 @@ export default function Example() {
       props: { variant: "viewer", defaultImage: 2 },
       ground: "stone",
       usage: usage("viewer", 2),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={380} headingLevel={2}
+  name="image-viewer-eye"
+  columns={1}
+  installation={<Installation name="image-viewer-eye" usage="below" />}
+  examples={[
+    {
+      title: "Mosaic eye",
+      description: "One large photo and up to four small ones, with a minimal eye icon button in the bottom-right corner.",
+      propNotes: [
+        { lead: "Action", prop: "onEyeClick", effect: "runs when the circular eye button is pressed." },
+        { lead: "Tiles", prop: "onImageClick", effect: "receives the clicked photo index." }
+      ],
+      props: {},
+      ground: "stone",
+      usage: extractSnippet(eyeDemo, "mosaic-eye"),
+      code: extractCode("src/components/custom/blocks/ImageViewerEyeBlock.tsx"),
     },
   ]}
 />
@@ -202,6 +224,47 @@ export default function Example() {
         <td><code>string</code></td>
         <td><code>undefined</code></td>
         <td>Classes for the root element, which is <code>max-w-2xl</code> and centred by default.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### ImageViewerEye
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>images</code></td>
+        <td><code>ImageViewerEyeImage[]</code></td>
+        <td>required</td>
+        <td>Array of <code>{"{ src, alt? }"}</code> rendered in the 1 + 3 bento grid and masonry modal.</td>
+      </tr>
+      <tr>
+        <td><code>onEyeClick</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional callback invoked when the circular eye button is pressed.</td>
+      </tr>
+      <tr>
+        <td><code>onImageClick</code></td>
+        <td><code>(index: number) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional callback receiving the clicked tile index; defaults to opening the masonry modal.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the outer tray container.</td>
       </tr>
     </tbody>
   </table>

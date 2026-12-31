@@ -3,7 +3,7 @@
   "name": "product-details-pro-split-gallery",
   "title": "Product Details Pro Split Gallery",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-product-details-pro-kit.json",

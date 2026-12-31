@@ -291,7 +291,14 @@
     "standard-card": "Card — Standard Card",
     "boarding-pass": "Card — Boarding pass",
     "e-commerce-product-cards": "Card — E-commerce Product Cards",
-    "platform-grid": "Card — Platform grid"
+    "platform-grid": "Card — Platform grid",
+    "stay-card": "Card — Stay card"
+  },
+  "promo-banner-card": {
+    "promo-banner-cards": "Promo Banner Card — Promo banner cards"
+  },
+  "guest-favorite-card": {
+    "guest-favorite-card": "Guest Favorite Card"
   },
   "card-stack": {
     "swipe-to-discard": "Card Stack — Swipe to Discard",
@@ -335,6 +342,9 @@
   },
   "cascade-carousel": {
     "infinite-photograph-wall": "Cascade Carousel — Infinite photograph wall"
+  },
+  "stay-carousel": {
+    "stay-card-carousel": "Stay Carousel — Stay card carousel"
   },
   "cart": {
     "drawer": "Cart — Drawer",
@@ -692,6 +702,9 @@
   "footer-orbique": {
     "footer-orbique-arched-footer": "Footer Orbique — Footer Orbique: arched footer"
   },
+  "footer-roamio": {
+    "footer-roamio-three-column-directory-footer": "Footer Roamio — Footer Roamio: three-column directory footer"
+  },
   "form": {
     "sign-up": "Form — Sign up",
     "contact": "Form — Contact",
@@ -799,6 +812,9 @@
     "mosaic": "Image Viewer — Mosaic",
     "zoom-viewer": "Image Viewer — Zoom viewer"
   },
+  "image-viewer-eye": {
+    "mosaic-eye": "Image Viewer Eye — Mosaic eye"
+  },
   "image-wall": {
     "a-camera-over-the-wall": "Image Wall — A camera over the wall",
     "a-band-shuffled": "Image Wall — A band, shuffled",
@@ -868,6 +884,9 @@
   },
   "property-map": {
     "property-map": "Property Map"
+  },
+  "neighborhood-map": {
+    "neighborhood-explorer-map": "Neighborhood Map — Neighborhood Explorer Map"
   },
   "route-map": {
     "route-map": "Route Map",
@@ -950,6 +969,9 @@
   "navbar-saas": {
     "navbar-saas-a-glass-pill-that-grows-into-the-bar": "Navbar Saas — Navbar SaaS: a glass pill that grows into the bar",
     "scrolled-the-full-width-bar": "Navbar Saas — Scrolled: the full-width bar"
+  },
+  "navbar-roamio": {
+    "navbar-roamio-morphing-travel-search-bar": "Navbar Roamio — Navbar Roamio: morphing travel search bar"
   },
   "navigation-menu": {
     "with-dropdown-panels": "Navigation Menu — With dropdown panels",
@@ -1068,6 +1090,9 @@
   "product-details-pro-bento-showcase": {
     "bento-editorial-showcase-pro": "Product Details Pro Bento Showcase — Bento Editorial Showcase (Pro)"
   },
+  "product-details-modal": {
+    "room-details-modal": "Product Details Modal — Room Details Modal"
+  },
   "profile-card": {
     "aurora": "Profile Card — Aurora",
     "account-menu": "Profile Card — Account Menu"
@@ -1113,7 +1138,8 @@
     "classic": "Range Slider — Classic",
     "tile": "Range Slider — Tile",
     "flight": "Range Slider — Flight",
-    "circular": "Range Slider — Circular"
+    "circular": "Range Slider — Circular",
+    "histogram-range": "Range Slider — Histogram range"
   },
   "resizable": {
     "inbox": "Resizable — Inbox",
@@ -1150,6 +1176,9 @@
   },
   "reviews-bento": {
     "reviews-bento-mixed-tiles-for-a-landing-page": "Reviews Bento — Reviews Bento: mixed tiles for a landing page"
+  },
+  "reviews-guest-favorite": {
+    "reviews-guest-favorite-laurel-framed-score-with-category-breakdown": "Reviews Guest Favorite — Reviews Guest Favorite: laurel-framed score with category breakdown"
   },
   "reviews-summary": {
     "reviews-summary-ratings-you-can-filter-and-sort": "Reviews Summary — Reviews Summary: ratings you can filter and sort"

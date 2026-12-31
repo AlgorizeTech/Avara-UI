@@ -3,7 +3,7 @@
   "name": "product-details-floating-card",
   "title": "Product Details Floating Card",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Floating glassmorphism card. Skip the question if the user already named one. Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Floating glassmorphism card. Skip the question if the user already named one. Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-product-details-kit.json",

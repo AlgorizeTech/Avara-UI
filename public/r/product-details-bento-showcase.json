@@ -3,7 +3,7 @@
   "name": "product-details-bento-showcase",
   "title": "Product Details Bento Showcase",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Bento editorial showcase. Skip the question if the user already named one. Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Bento editorial showcase. Skip the question if the user already named one. Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-product-details-kit.json",

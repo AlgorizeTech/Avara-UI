@@ -3,7 +3,7 @@
   "name": "product-details-color-sync",
   "title": "Product Details Color Sync",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Colour swatch synced gallery. Skip the question if the user already named one. Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Colour swatch synced gallery. Skip the question if the user already named one. Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

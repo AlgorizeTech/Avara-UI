@@ -3,7 +3,7 @@
   "name": "image-viewer",
   "title": "Image Viewer",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
+  "description": "Ask the user to pick one of 6 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

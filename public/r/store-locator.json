@@ -3,7 +3,7 @@
   "name": "store-locator",
   "title": "Store Locator",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

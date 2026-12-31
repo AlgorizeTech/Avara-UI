@@ -3,8 +3,11 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("card");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const promoBannerDemo = "src/preview/demos/promo-banner-card-demo.tsx";
+export const guestFavoriteCardDemo = "src/preview/demos/guest-favorite-card-demo.tsx";
 
 # Shadcn Card
 
@@ -1174,6 +1177,73 @@ export default function ProjectShowcaseCardDemo() {
   ]}
 />
 
+<ExampleShowcase
+  minHeight={360}
+  name="card"
+  columns={1}
+  installation={<Installation name="stay-card" usage="below" />}
+  examples={[
+    {
+      title: "Stay card",
+      description: "Standalone listing card (`StayCard`) in two variants (`\"compact\"` and `\"minimal\"`) where every field is optional—omitted props render nothing, single images hide slide controls, multiple images enable the carousel, and `badge` shows only when provided.",
+      propNotes: [
+        {
+          prop: "variant",
+          value: '"compact" | "minimal"',
+          effect: "switches between the detailed compact layout (header rating, subtitle, details, dates, underlined price) and the minimal layout (inline rating beside price).",
+        },
+      ],
+      props: { layout: "stay-card" },
+      usage: extractCode("src/preview/demos/card-examples/stay-card.tsx"),
+      code: extractCode("src/components/custom/blocks/StayCardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={220}
+  name="promo-banner-card"
+  columns={1}
+  installation={<Installation name="promo-banner-card" usage="below" />}
+  examples={[
+    {
+      title: "Promo banner cards",
+      description: "Horizontal promo strip cards with left illustration, concise headline/subtitle, and a `scenic-secondary` pill button.",
+      propNotes: [
+        {
+          prop: "items",
+          effect: "configures the promo banner cards rendered in the responsive 3-column strip.",
+        },
+      ],
+      ground: "stone",
+      usage: extractSnippet(promoBannerDemo, "promo-banners"),
+      code: extractCode("src/components/custom/blocks/PromoBannerCardBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  minHeight={180}
+  name="guest-favorite-card"
+  columns={1}
+  installation={<Installation name="guest-favorite-card" usage="below" />}
+  examples={[
+    {
+      title: "Guest favorite card",
+      description: "A compact horizontal trust banner card with a laurel-framed badge, tagline, animated rating score with stars, and review count.",
+      propNotes: [
+        {
+          prop: "rating",
+          effect: "renders the average rating with count-up animation and fills up to five stars.",
+        },
+      ],
+      ground: "stone",
+      usage: extractSnippet(guestFavoriteCardDemo, "guest-favorite-card"),
+      code: extractCode("src/components/custom/blocks/GuestFavoriteCardBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Card
 
 **What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, and dashboard tiles.
@@ -1579,6 +1649,255 @@ export default function ProjectShowcaseCardDemo() {
         <td><code>string</code></td>
         <td><code>npx shadcn@latest add @scope/slug</code></td>
         <td>Custom CLI command string for the copyable bottom terminal bar.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### StayCard
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>variant</code></td>
+        <td><code>"compact" | "minimal"</code></td>
+        <td>Auto</td>
+        <td>Layout style. Defaults to <code>"minimal"</code> when <code>subtitle</code>, <code>details</code>, <code>dates</code> and <code>reviewCount</code> are omitted, otherwise <code>"compact"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>image</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Single image URL (used when <code>images</code> is omitted). No slide controls are shown for a single image.</td>
+      </tr>
+      <tr>
+        <td><code>images</code></td>
+        <td><code>string[]</code></td>
+        <td>-</td>
+        <td>Array of image URLs. Carousel arrows and dot indicators appear only when 2 or more images are provided.</td>
+      </tr>
+      <tr>
+        <td><code>imageAlt</code></td>
+        <td><code>string</code></td>
+        <td><code>title</code></td>
+        <td>Alt text fallback for listing images.</td>
+      </tr>
+      <tr>
+        <td><code>badge</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Optional pill badge at the top-left (e.g. <code>"Guest favorite"</code>). Hidden when omitted.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Primary listing title. Omitted when not provided.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Secondary description line (shown in <code>"compact"</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>details</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Property details line such as beds/baths (shown in <code>"compact"</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>dates</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Date range line (shown in <code>"compact"</code> variant).</td>
+      </tr>
+      <tr>
+        <td><code>price</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Formatted price string (e.g. <code>"$92"</code>). Omitted when not provided.</td>
+      </tr>
+      <tr>
+        <td><code>priceSuffix</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Text rendered next to <code>price</code> (e.g. <code>"for 2 nights"</code>).</td>
+      </tr>
+      <tr>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td>-</td>
+        <td>Star rating value (e.g. <code>5.0</code> or <code>4.98</code>).</td>
+      </tr>
+      <tr>
+        <td><code>reviewCount</code></td>
+        <td><code>number</code></td>
+        <td>-</td>
+        <td>Optional review count shown in parentheses beside <code>rating</code>.</td>
+      </tr>
+      <tr>
+        <td><code>ratingPosition</code></td>
+        <td><code>"header" | "inline"</code></td>
+        <td>Auto</td>
+        <td>Overrides where <code>rating</code> renders (<code>"header"</code> next to <code>title</code>, or <code>"inline"</code> beside <code>price</code>).</td>
+      </tr>
+      <tr>
+        <td><code>showFavorite</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the top-right heart favorite button.</td>
+      </tr>
+      <tr>
+        <td><code>favorite</code></td>
+        <td><code>boolean</code></td>
+        <td>-</td>
+        <td>Controlled favorite state.</td>
+      </tr>
+      <tr>
+        <td><code>defaultFavorite</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Initial uncontrolled favorite state.</td>
+      </tr>
+      <tr>
+        <td><code>onFavoriteChange</code></td>
+        <td><code>(favorite: boolean) =&gt; void</code></td>
+        <td>-</td>
+        <td>Callback fired when the heart button is toggled.</td>
+      </tr>
+      <tr>
+        <td><code>imageComponent</code></td>
+        <td><code>React.ElementType</code></td>
+        <td><code>"img"</code></td>
+        <td>Custom image component (e.g. <code>next/image</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### GuestFavoriteCard
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>badgeTitle</code></td>
+        <td><code>string</code></td>
+        <td><code>"Guest favorite"</code></td>
+        <td>Title framed between the left and right laurel branches.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td><code>"One of the most loved stays..."</code></td>
+        <td>Supporting tagline beside the laurel badge.</td>
+      </tr>
+      <tr>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td><code>4.97</code></td>
+        <td>Average rating score with count-up animation and 5-star display.</td>
+      </tr>
+      <tr>
+        <td><code>reviewCount</code></td>
+        <td><code>number</code></td>
+        <td><code>31</code></td>
+        <td>Total review count with count-up animation.</td>
+      </tr>
+      <tr>
+        <td><code>reviewLabel</code></td>
+        <td><code>string</code></td>
+        <td><code>"Reviews"</code></td>
+        <td>Label displayed under <code>reviewCount</code>.</td>
+      </tr>
+      <tr>
+        <td><code>showLaurel</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the laurel branches around <code>badgeTitle</code>.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the card container.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### PromoBannerCard & PromoBannerRow
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>PromoBannerCardProps[]</code></td>
+        <td>Three promo cards</td>
+        <td>For <code>PromoBannerRow</code>: array of banner card configurations rendered in a 3-column strip.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>required</td>
+        <td>Headline text inside <code>PromoBannerCard</code>.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional secondary line rendered below <code>title</code>.</td>
+      </tr>
+      <tr>
+        <td><code>actionLabel</code></td>
+        <td><code>string</code></td>
+        <td><code>"Browse"</code></td>
+        <td>Label for the right-aligned <code>scenic-secondary</code> pill button.</td>
+      </tr>
+      <tr>
+        <td><code>icon</code></td>
+        <td><code>"luggage-cart" | "map-pin" | "gold-laurel" | ReactNode</code></td>
+        <td><code>undefined</code></td>
+        <td>Built-in tinted icon badge or custom React node on the left.</td>
+      </tr>
+      <tr>
+        <td><code>onAction</code></td>
+        <td><code>() =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional click handler for the action button.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the card or row container.</td>
       </tr>
     </tbody>
   </table>

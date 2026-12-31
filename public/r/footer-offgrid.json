@@ -3,7 +3,7 @@
   "name": "footer-offgrid",
   "title": "Footer Offgrid",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Offgrid footer. Skip the question if the user already named one. An outdoor-brand footer: a community headline with a pill email field, a four-column directory and a giant name that rises letter by letter. Use it for outdoor, apparel and community brands.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Offgrid footer. Skip the question if the user already named one. An outdoor-brand footer: a community headline with a pill email field, a four-column directory and a giant name that rises letter by letter. Use it for outdoor, apparel and community brands.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

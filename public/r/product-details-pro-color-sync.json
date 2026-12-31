@@ -3,7 +3,7 @@
   "name": "product-details-pro-color-sync",
   "title": "Product Details Pro Color Sync",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+  "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-product-details-pro-kit.json",

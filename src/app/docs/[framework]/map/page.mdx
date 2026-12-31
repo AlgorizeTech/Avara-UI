@@ -4,7 +4,9 @@ export const metadata = docsPageMetadata("map");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
+
+export const neighborhoodDemo = "src/preview/demos/neighborhood-map-demo.tsx";
 
 # Shadcn Map
 
@@ -125,6 +127,27 @@ export default function Example() {
       ground: "stone",
       usage: usageProperty0,
       code: extractCode("src/components/custom/blocks/PropertyMapBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="neighborhood-map"
+  columns={1}
+  installation={<Installation name="neighborhood-map" usage="below" />}
+  examples={[
+    {
+      title: "Neighborhood Explorer Map",
+      propNotes: [
+        {
+          prop: "places",
+          effect: "as `{ id, name, subtitle, category, distance, walkMinutes, image, lngLat }[]` shown across the 6 category filters and dotted walking route.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: extractSnippet(neighborhoodDemo, "neighborhood-map"),
+      code: extractCode("src/components/custom/blocks/NeighborhoodMapBlock.tsx"),
     },
   ]}
 />
@@ -316,6 +339,7 @@ Shared by all seven maps, then the data prop of each.
       <tr><td><code>zones</code></td><td><code>CoverageZone[]</code></td><td>sample data</td><td><code>coverage-map</code>: <code>id, name, capacity</code> (0 to 100), <code>color</code> (hex), <code>polygon</code> (closed ring).</td></tr>
       <tr><td><code>layers</code></td><td><code>HeatLayer[]</code></td><td>sample data</td><td><code>heat-map</code>: <code>id, label, points</code> with <code>points</code> as <code>{"{ lngLat, intensity }"}</code>, intensity 0 to 1. One tab per layer.</td></tr>
       <tr><td><code>incidents</code></td><td><code>Incident[]</code></td><td>sample data</td><td><code>incident-map</code>: <code>id, title, severity, time, lngLat</code>; severity is <code>critical</code>, <code>warning</code> or <code>info</code>.</td></tr>
+      <tr><td><code>anchor</code>, <code>address</code>, <code>places</code></td><td><code>LngLat</code>, <code>string</code>, <code>NeighborhoodPlace[]</code></td><td>sample data</td><td><code>neighborhood-map</code>: home pin, address caption, and nearby places with category picker, results list, detail card, and dotted ETA route.</td></tr>
       <tr><td><code>onSelect</code></td><td><code>(item) =&gt; void</code></td><td>None</td><td>Called when a store, listing, zone or incident is picked.</td></tr>
     </tbody>
   </table>

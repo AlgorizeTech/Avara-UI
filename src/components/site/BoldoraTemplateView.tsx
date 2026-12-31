@@ -8,7 +8,7 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
-import { Oswald, Plus_Jakarta_Sans } from "next/font/google";
+import { oswald, plusJakartaSans } from "@/assets/fonts";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,16 +23,6 @@ import {
   TemplatePage,
   type TemplatePreviewTab,
 } from "@/components/site/TemplatePage";
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 const NAV_ITEMS = ["START", "WORK", "PROJECTS", "NOTES", "HELLO"] as const;
 

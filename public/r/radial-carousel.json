@@ -3,7 +3,7 @@
   "name": "radial-carousel",
   "title": "Radial Carousel",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+  "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

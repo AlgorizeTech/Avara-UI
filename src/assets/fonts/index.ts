@@ -1,12 +1,3 @@
-import {
-  Audiowide,
-  DM_Sans,
-  Geist,
-  Geist_Mono,
-  Inter,
-  Plus_Jakarta_Sans,
-  Poppins,
-} from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -17,8 +8,14 @@ import localFont from "next/font/local";
  * family by overriding `--font-sans` on <html> without fighting a class
  * selector on <body>.
  */
-export const dmSans = DM_Sans({
-  subsets: ["latin"],
+export const dmSans = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/dm-sans-variable.woff2",
+      weight: "100 1000",
+      style: "normal",
+    },
+  ],
   variable: "--font-dm-sans",
   display: "swap",
 });
@@ -41,40 +38,100 @@ export const cooper = localFont({
   display: "swap",
 });
 
-export const geistSans = Geist({
+export const geistSans = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/geist-variable.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-export const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
 });
 
-export const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+export const geistMono = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/geist-mono-variable.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-geist-mono",
+});
+
+export const poppins = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/poppins-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/google/poppins-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/google/poppins-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../../../public/fonts/google/poppins-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-poppins",
   display: "swap",
 });
 
-export const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+export const plusJakartaSans = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/plus-jakarta-sans-variable.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-jakarta",
   display: "swap",
 });
 
-export const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+export const inter = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/inter-variable.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-inter",
   display: "swap",
 });
 
-export const audiowide = Audiowide({
-  subsets: ["latin"],
-  weight: "400",
+export const audiowide = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/audiowide-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
   variable: "--font-audiowide",
+  display: "swap",
+});
+
+export const oswald = localFont({
+  src: [
+    {
+      path: "../../../public/fonts/google/oswald-variable.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-oswald",
   display: "swap",
 });
 

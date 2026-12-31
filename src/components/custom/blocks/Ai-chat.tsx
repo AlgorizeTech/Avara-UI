@@ -99,7 +99,7 @@ export type AIChatColor =
 // Calm, soft, premium: surfaces are lit by shadow and tone, never outlined.
 // ==========================================
 /** The one fixed gray: whatever sits inside a card (inputs, replies, chips, the sidebar). */
-const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-white/10";
 const TRAY_SHADOW =
   "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
@@ -174,7 +174,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     primaryText: "text-primary",
     primaryBg: "bg-primary hover:bg-primary/90 text-primary-foreground",
     primaryHover: "hover:text-primary hover:bg-primary/10",
-    lightBg: "bg-primary/10 text-foreground",
+    lightBg: "bg-primary/10 dark:bg-primary/20 text-foreground",
     gradient: "from-primary to-primary/80",
     shadow: "shadow-primary/20",
     ring: "focus-within:ring-2 focus-within:ring-primary/30",
@@ -508,7 +508,7 @@ const SIDEBAR_TONES: Record<"solid" | "minimal" | "glass" | "liquid", SidebarTon
   minimal: {
     ...SOLID_TONE,
     activePill: WELL,
-    footerHover: "hover:bg-[#F7F7F6] dark:hover:bg-background/50",
+    footerHover: "hover:bg-[#F7F7F6] dark:hover:bg-white/10",
     input: `${WELL} text-foreground`,
   },
   glass: {
@@ -1766,7 +1766,7 @@ export default function AIChat({
                   "relative p-1.5 sm:p-2 rounded-full cursor-pointer",
                   PRESS,
                   voice.isListening
-                    ? cn("text-white shadow-md", theme.primaryBg)
+                    ? cn("shadow-md", theme.primaryBg)
                     : isLiquid
                       ? "text-white/80 hover:text-white hover:bg-white/15"
                       : cn("text-muted-foreground hover:text-foreground", WELL_HOVER),
@@ -2413,7 +2413,7 @@ function ComposerMenu({
           highlighted
             ? (highlightClassName ?? (isLiquid ? "bg-white/20 text-white" : cn(theme.lightBg, theme.primaryText)))
             : open
-              ? (isLiquid ? "bg-white/20 text-white" : "bg-[#EFEFED] dark:bg-background/70 text-foreground")
+              ? (isLiquid ? "bg-white/20 text-white" : "bg-[#EFEFED] dark:bg-white/12 text-foreground")
               : (isLiquid ? "text-white/80 hover:bg-white/15 hover:text-white" : cn("text-muted-foreground hover:text-foreground", WELL_HOVER)),
         )}
       >

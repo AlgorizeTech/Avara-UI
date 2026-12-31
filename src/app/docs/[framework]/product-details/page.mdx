@@ -4,7 +4,9 @@ export const metadata = docsPageMetadata("product-details");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
+
+export const modalDemo = "src/preview/demos/product-details-modal-demo.tsx";
 
 # Shadcn Product Details
 
@@ -219,6 +221,27 @@ export default function ${comp}Demo() {
   ]}
 />
 
+<ExampleShowcase minHeight={720} headingLevel={2}
+  name="product-details-modal"
+  columns={1}
+  installation={<Installation name="product-details-modal" usage="below" />}
+  examples={[
+    {
+      title: "Room Details Modal",
+      subheading: "A split quick-view modal combining ImageViewerEye, a room thumbnail switcher, amenities grid and sticky reserve bar.",
+      propNotes: [
+        {
+          prop: "rooms",
+          effect: "configures the room options shown in the left vertical thumbnail switcher.",
+        },
+      ],
+      ground: "stone",
+      usage: extractSnippet(modalDemo, "room-modal"),
+      code: extractCode("src/components/custom/blocks/ProductDetailsModalBlock.tsx"),
+    },
+  ]}
+/>
+
 
 ## About Shadcn Product Details
 
@@ -397,6 +420,25 @@ The four `ProductDetailsPro*` components take every prop above except `onAddToCa
       <tr><td><code>breakdown</code></td><td><code>number[]</code></td><td><code>[88, 9, 2, 1, 0]</code></td><td>Percent of 5, 4, 3, 2 and 1 star reviews, for the rating bars.</td></tr>
       <tr><td><code>bundle</code>, <code>related</code>, <code>questions</code></td><td><code>ProductBundleItem[]</code>, <code>ProductRelated[]</code>, <code>ProductQuestion[]</code></td><td>Sample data</td><td>Split gallery only: the bought together offer, the related row and the Q&amp;A.</td></tr>
       <tr><td><code>onAddToBag</code></td><td><code>(item) =&gt; void</code></td><td>none</td><td>Called with <code>color</code>, <code>size</code>, <code>quantity</code>, <code>paymentMethod</code> and <code>total</code> from either buy button.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### ProductDetailsModal
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>rooms</code></td><td><code>RoomListingOption[]</code></td><td>Three sample rooms</td><td>Array of room objects shown in the 3-card trigger grid and left thumbnail switcher.</td></tr>
+      <tr><td><code>isOpen</code></td><td><code>boolean</code></td><td><code>undefined</code></td><td>Controlled modal open state. When omitted, renders the built-in 3-card trigger grid.</td></tr>
+      <tr><td><code>onClose</code></td><td><code>() =&gt; void</code></td><td><code>undefined</code></td><td>Called when the modal closes via the <code>X</code> button, Escape, or backdrop click.</td></tr>
+      <tr><td><code>onReserve</code></td><td><code>(room: RoomListingOption) =&gt; void</code></td><td><code>undefined</code></td><td>Called with the active room when the <code>Reserve</code> button is pressed.</td></tr>
+      <tr><td><code>defaultRoomIndex</code></td><td><code>number</code></td><td><code>0</code></td><td>Initial active room index when opened.</td></tr>
+      <tr><td><code>hideTrigger</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Hides the built-in trigger cards when controlling the modal externally.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Classes merged onto the root wrapper.</td></tr>
     </tbody>
   </table>
 </div>

@@ -360,7 +360,7 @@ const FOCUS =
 
 // Surfaces and shadows: borderless, separated by tone and a soft shadow.
 /** A recessed well, for the prompt bar, bubbles and controls on a white card. */
-const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-white/10";
 /** A white card lifted off a well. */
 const TRAY_SHADOW =
   "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
@@ -498,9 +498,9 @@ function useAccent(color: WorkspaceColor): { theme: Theme; vars: React.CSSProper
     theme: {
       ...base,
       // The default accent follows the theme's primary token, text included.
-      lightBg: isPrimary ? "bg-primary/10 text-primary" : base.lightBg,
+      lightBg: isPrimary ? "bg-primary/10 dark:bg-primary/20 text-primary" : base.lightBg,
       outline: isPrimary
-        ? "border-primary/40 bg-primary/10 text-primary"
+        ? "border-primary/40 bg-primary/10 dark:bg-primary/20 text-primary"
         : `border-current/40 ${base.lightBg}`,
     },
   };
@@ -812,6 +812,15 @@ function Switch({
   label: string;
   theme: Theme;
 }) {
+  const trackBg = theme.primaryBg
+    .split(" ")
+    .filter((c) => /^(dark:)?bg-/.test(c))
+    .join(" ");
+  const thumbBg = theme.primaryBg
+    .split(" ")
+    .filter((c) => /^(dark:)?text-/.test(c))
+    .map((c) => c.replace("text-", "bg-"))
+    .join(" ");
   return (
     <button
       type="button"
@@ -823,13 +832,13 @@ function Switch({
         "relative h-5 w-9 shrink-0 rounded-full cursor-pointer",
         HOVER_T,
         FOCUS,
-        checked ? theme.primaryBg.split(" ").filter((c) => c.startsWith("bg-")).join(" ") : "bg-foreground/15",
+        checked ? trackBg : "bg-foreground/15",
       )}
     >
       <span
         className={cn(
-          "absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-          checked && "translate-x-4",
+          "absolute left-0.5 top-0.5 size-4 rounded-full shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          checked ? cn("translate-x-4", thumbBg || "bg-primary-foreground") : "bg-white dark:bg-zinc-200",
         )}
       />
     </button>
@@ -2096,7 +2105,7 @@ export default function AIChatWorkspace({
                     "relative flex h-8 min-w-0 max-w-[132px] items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold cursor-pointer sm:max-w-[176px]",
                     PRESS,
                     FOCUS,
-                    tierLook ? tierLook.pill : open ? cn(WELL, "text-foreground") : "text-foreground hover:bg-[#F7F7F6] dark:hover:bg-background/50",
+                    tierLook ? tierLook.pill : open ? cn(WELL, "text-foreground dark:bg-white/12") : "text-foreground hover:bg-[#F7F7F6] dark:hover:bg-white/10",
                   )}
                 >
                   {tierFx > 0 && tierLook && <tierLook.PillFlash key={tierFx} />}
@@ -2134,7 +2143,7 @@ export default function AIChatWorkspace({
               title="Research: plan, read across sources and write a cited report"
               onClick={() => toggleMode("research")}
               className={iconBtn(
-                cn("size-8", modes.research ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-background/50"),
+                cn("size-8", modes.research ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-white/10"),
               )}
             >
               <Atom className="size-4" />
@@ -2146,7 +2155,7 @@ export default function AIChatWorkspace({
               title="Create an image"
               onClick={() => toggleMode("image")}
               className={iconBtn(
-                cn("size-8", modes.image ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-background/50"),
+                cn("size-8", modes.image ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-white/10"),
               )}
             >
               <ImageIcon className="size-4" />
@@ -2158,7 +2167,7 @@ export default function AIChatWorkspace({
               title="Show the reasoning behind the answer"
               onClick={() => toggleMode("reasoning")}
               className={iconBtn(
-                cn("size-8", modes.reasoning ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-background/50"),
+                cn("size-8", modes.reasoning ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-white/10"),
               )}
             >
               <Lightbulb className="size-4" />
@@ -3108,7 +3117,7 @@ export default function AIChatWorkspace({
                     WELL_HOVER,
                     PRESS,
                     FOCUS,
-                    open && "bg-[#EFEFED] dark:bg-background/70",
+                    open && "bg-[#EFEFED] dark:bg-white/12",
                   )}
                 >
                   <Share2 className="size-4" />
@@ -3258,7 +3267,7 @@ export default function AIChatWorkspace({
             "Prompts that already say what good looks like. Pick one and fill in the blanks.",
             <>
               <div ref={tabsRef} {...tabsHover.containerProps} className="relative mb-4 flex flex-wrap gap-1" role="tablist" aria-label="Template categories">
-                <ActivePill rect={tabsRect} className="rounded-full bg-[#EFEFED] shadow-none dark:bg-background/70" />
+                <ActivePill rect={tabsRect} className="rounded-full bg-[#EFEFED] shadow-none dark:bg-white/12" />
                 <span aria-hidden ref={tabsHover.pillRef} className={cn(HOVER_PILL, "rounded-full")} />
                 {categories.map((c) => (
                   <button

@@ -53,6 +53,12 @@ export default function SiteHeader() {
   return <NavbarSaasBlock logoText="Lumen" scrolled />;
 }`;
 
+export const usageRoamio = `import { NavbarRoamioBlock } from "@/components/custom/blocks/NavbarRoamioBlock";
+
+export default function TravelHeader() {
+  return <NavbarRoamioBlock color="primary" brandName="ROAMIO" />;
+}`;
+
 <ExampleShowcase headingLevel={2}
   name="navbar"
   colorControl
@@ -213,6 +219,24 @@ export default function SiteHeader() {
       align: "top",
       usage: usageSaasScrolled,
       code: extractCode("src/components/custom/blocks/NavbarSaasBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase
+  name="navbar-roamio"
+  colorControl
+  columns={1}
+  minHeight={810}
+  installation={<Installation name="navbar-roamio" usage="below" />}
+  examples={[
+    {
+      title: "Navbar Roamio: morphing travel search bar",
+      subheading: "Five illustrated category tabs, a multi-segment Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
+      props: { color: "primary", brandName: "ROAMIO" },
+      align: "top",
+      usage: usageRoamio,
+      code: extractCode("src/components/custom/blocks/NavbarRoamioBlock.tsx"),
     },
   ]}
 />
@@ -398,6 +422,32 @@ export default function SiteHeader() {
       <tr><td><code>sticky</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Sticks to the top of the page while scrolling.</td></tr>
       <tr><td><code>children</code></td><td><code>ReactNode</code></td><td></td><td>A slot at the right, before the buttons, such as a theme switch.</td></tr>
       <tr><td><code>signIn</code>, <code>cta</code>, <code>logoText</code>, <code>logo</code>, <code>homeHref</code>, <code>linkComponent</code></td><td></td><td></td><td>As in Navbar Simple. <code>cta</code> is drawn as the gradient pill with an icon chip.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### NavbarRoamio
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>brandName</code> / <code>homeHref</code></td><td><code>string</code></td><td><code>"ROAMIO"</code> / <code>"/"</code></td><td>The brand wordmark beside the pin mark and the link destination of the logo.</td></tr>
+      <tr><td><code>color</code></td><td><code>string</code></td><td><code>"primary"</code></td><td>Accent colour for the logo mark, search action button, and active mobile nav tab (<code>"primary"</code>, named preset, or hex).</td></tr>
+      <tr><td><code>activeTab</code> / <code>onTabChange</code></td><td><code>AirbnbTab</code> / <code>(tab) =&gt; void</code></td><td><code>"all"</code></td><td>Controls the active category tab (<code>"all" | "homes" | "hotels" | "experiences" | "services"</code>).</td></tr>
+      <tr><td><code>alwaysCompact</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Keeps the search pill in its compact top-bar form even before scrolling.</td></tr>
+      <tr><td><code>nonSticky</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Renders the header inline instead of fixed to the top of the viewport.</td></tr>
+      <tr><td><code>hideAllTab</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Hides the <code>All</code> tab from the desktop category switcher.</td></tr>
+      <tr><td><code>hideMobileCategories</code> / <code>hideMobileHeader</code> / <code>hideMobileBottomNav</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Toggles the mobile category strip, mobile header, or mobile bottom navigation bar.</td></tr>
+      <tr><td><code>onSearch</code></td><td><code>(query) =&gt; void</code></td><td></td><td>Called when the user clicks Search with <code>&#123; tab, location, dateLabel, guests &#125;</code>.</td></tr>
+      <tr><td><code>linkComponent</code></td><td><code>React.ElementType</code></td><td><code>"a"</code></td><td>Element used for navigation links (pass <code>next/link</code> in Next.js).</td></tr>
     </tbody>
   </table>
 </div>

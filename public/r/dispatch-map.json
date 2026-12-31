@@ -3,7 +3,7 @@
   "name": "dispatch-map",
   "title": "Dispatch Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

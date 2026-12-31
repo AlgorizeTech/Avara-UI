@@ -3,7 +3,7 @@
   "name": "footer-wordmark-glow",
   "title": "Footer Wordmark Glow",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Wordmark glow footer. Skip the question if the user already named one. A brand footer with solution columns, direct contact info, a legal row and a giant wordmark that animates in with a staggered spring bounce on scroll. Use it to close a SaaS or product site with a short brand name.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Wordmark glow footer. Skip the question if the user already named one. A brand footer with solution columns, direct contact info, a legal row and a giant wordmark that animates in with a staggered spring bounce on scroll. Use it to close a SaaS or product site with a short brand name.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-footer-brand-kit.json",

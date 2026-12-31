@@ -3,7 +3,7 @@
   "name": "carousel-hero",
   "title": "Carousel Hero",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+  "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-carousel-kit.json"

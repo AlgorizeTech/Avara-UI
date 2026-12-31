@@ -3,7 +3,7 @@
   "name": "footer-artora",
   "title": "Footer Artora",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Artora footer. Skip the question if the user already named one. An editorial footer: link columns beside a large email with an underline, a mono note, then a card with the wordmark, address, hours and a back-to-top button. Use it for architecture, design and creative studios.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Artora footer. Skip the question if the user already named one. An editorial footer: link columns beside a large email with an underline, a mono note, then a card with the wordmark, address, hours and a back-to-top button. Use it for architecture, design and creative studios.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

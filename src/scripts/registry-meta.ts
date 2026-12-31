@@ -97,6 +97,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "NavbarMegaBlock.tsx": "navbar-mega",
   "NavbarSimpleBlock.tsx": "navbar-simple",
   "NavbarSimpleGlassBlock.tsx": "navbar-simple-glass",
+  "NavbarRoamioBlock.tsx": "navbar-roamio",
   "WalletBlock.tsx": "wallet",
   "WalletStackBlock.tsx": "wallet-stack",
   "WalletBalanceBlock.tsx": "wallet-balance",
@@ -811,6 +812,30 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "marketing"],
     docs: "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside.",
   },
+  "guest-favorite-card": {
+    description:
+      "A compact horizontal trust banner card featuring a laurel-framed Guest favorite badge, tagline, animated star rating, and review count.",
+    categories: ["commerce", "marketing", "data-display"],
+    docs: "Named exports: GuestFavoriteCard and the GuestFavoriteCardProps type. Accepts `badgeTitle`, `subtitle`, `rating`, `reviewCount`, `reviewLabel`, `showLaurel`, and `className`.",
+  },
+  "promo-banner-card": {
+    description:
+      "Horizontal promo banner cards with a left illustration, headline/subtitle, and a scenic-secondary pill action button.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: PromoBannerCard, PromoBannerRow, and the PromoBannerCardProps, PromoBannerRowProps and PromoBannerIllustration types. Accepts `items` (for PromoBannerRow) or `title`, `subtitle`, `actionLabel`, `icon`, `onAction`, and `className` (for PromoBannerCard).",
+  },
+  "stay-card": {
+    description:
+      "A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
+    categories: ["data-display", "commerce"],
+    docs: "Named export: StayCard (also default-exported) and StayCardVariant (`\"compact\" | \"minimal\"`). All content props are optional: `variant`, `image` / `images`, `badge`, `title`, `subtitle`, `details`, `dates`, `price`, `priceSuffix`, `rating`, `reviewCount`, `ratingPosition`, `showFavorite`, `favorite`, `defaultFavorite`, `onFavoriteChange`, and `imageComponent`.",
+  },
+  "stay-carousel": {
+    description:
+      "A horizontal scrollable carousel of minimal StayCard listings with a section heading, arrow indicator, and previous/next navigation buttons.",
+    categories: ["media", "commerce"],
+    docs: "Named export: StayCarousel (also default-exported) and StayCarouselItem / StayCarouselProps types. Built on StayCard (`variant=\"minimal\"`). Props: `title`, `titleHref`, `onTitleClick`, `items`, `slideBy` (cards per click, default `1`), `showArrows`, `renderItem`, `rootClassName`, `trackClassName`, `cardClassName`, and `showTitleArrow`.",
+  },
   "date-range-picker": {
     description:
       "A soft, animated start-to-end date picker: a pill field that opens a two-month calendar with a filled range band, gliding end pills and optional quick ranges. Use it for stays, reports and time off.",
@@ -1000,6 +1025,12 @@ export const META: Record<string, ItemMeta> = {
       "A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
     categories: ["forms", "data-display"],
     docs: "Named exports: RangeSlider (straight) and CircularRangeSlider (a full ring whose `children` sit in the middle). Neither draws a heading or readout: render those beside the slider. `value` / `defaultValue` is a number for one thumb or `[from, to]` for two (thumbs never cross); `onValueChange` returns the same shape. `min`, `max`, `step`, `format(value)` (bubble and aria-valuetext), `label` (accessible name only), `marks` (RangeSlider only; values labelled under the track; with 24 steps or fewer the track also shows a tick per step) and `disabled`. Each thumb is a role=slider: arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends.",
+  },
+  "histogram-range-slider": {
+    description:
+      "A standalone price-range histogram slider card with distribution bars, dual circular thumbs, min/max labels, and a dynamic filtered-results action button.",
+    categories: ["forms", "data-display"],
+    docs: "Named export: HistogramRangeSlider (also default-exported). Props: `title`, `subtitle`, `value` / `defaultValue` (`[number, number]`), `min`, `max`, `step`, `histogram` (number[]), `onValueChange`, `formatValue`, `maxPlusSuffix`, `label`, `totalPlaces`, `placeCount`, `formatActionLabel`, `alwaysShowAction`, `onShowResults`, `accentColor`, and `disabled`.",
   },
   "heart-signal": {
     description:
@@ -1274,6 +1305,24 @@ export const META: Record<string, ItemMeta> = {
       "A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
     categories: ["navigation", "marketing"],
     docs: "Named exports: NavbarSaasBlock (also default) and the types NavbarSaasProps, NavItem, NavLeaf and NavAction. Props: items (NavItem; dropdowns open on click), signIn, cta, children (a slot at the right, for a theme switch), logoText or logo, homeHref, sticky, scrolled, linkComponent. `scrolled` forces the bar or pill state; left out, the bar follows the page's scroll. Below md the links move into the drawer menu. Sample items live in navbar-nav-data.tsx, which installs alongside. Composed from the popover, ui-navbar-kit and ui-saas-cta-button items.",
+  },
+  "navbar-roamio": {
+    description:
+      "A travel-marketplace navbar with five illustrated category tabs, a morphing Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
+    categories: ["navigation", "commerce"],
+    docs: "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, color, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items.",
+  },
+  "ui-roamio-navigation-menu": {
+    description:
+      "Controlled morphing navigation menu helper used exclusively by navbar-roamio for the Where / When / Who search pill.",
+    categories: ["navigation", "utilities"],
+    docs: "Not used on its own: navbar-roamio imports it.",
+  },
+  "ui-roamio-date-range-picker": {
+    description:
+      "Inline date-range picker helper with bare, hideHeader and vertical modes used exclusively by navbar-roamio.",
+    categories: ["navigation", "utilities"],
+    docs: "Not used on its own: navbar-roamio imports it.",
   },
   "navbar-nav-data": {
     description:
@@ -1670,6 +1719,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "navigation", "layout"],
     docs: "Named exports: FooterOrbique (also default) and FooterOrbiqueProps. Props: wordmark, invitation, email, columns, hours, address, directEmail, phone, legal, className.",
   },
+  "footer-roamio": {
+    description:
+      "A clean three-column directory footer on a soft surface with a bottom legal row, Your Privacy Choices pill, language/currency selectors, and social links.",
+    categories: ["marketing", "navigation", "layout"],
+    docs: "Named exports: FooterRoamio (also default) and FooterRoamioProps / FooterRoamioColumn / FooterRoamioLink / FooterRoamioSocialLink / FooterRoamioLanguageOption / FooterRoamioCurrencyOption types. Uses Modal from ModalBlock for language/region and currency pickers. Props: columns, copyright, legalLinks, language, languageOptions, onLanguageChange, currency, currencyOptions, onCurrencyChange, socialLinks, className.",
+  },
   "ui-footer-kit": {
     description:
       "The FooterColumn, FooterLink and FooterSocial types, the link list with a sliding hover highlight, the social row, the drifting marquee and the rising wordmark shared by the footer-* items. Installs with them; you rarely add it yourself.",
@@ -2064,6 +2119,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["layout", "marketing"],
     docs: "Named exports: ProfilePageSplit and its props type. Takes the same `profile` (ProfileData), defaultTab, onFollowChange, onMessage, onShare and className as profile-page, and shows a finished sample with no `profile`. The identity column sticks on screens from 1024 px up and stacks above the tabs below that. profile-page-parts.tsx installs alongside. Pulls in tabs, verify-badge, ui-animated-icons and the useHoverPill and useBlurReveal helpers.",
   },
+  "product-details-modal": {
+    description:
+      "A split room and listing quick-view modal built with Modal and ImageViewerEye, featuring a vertical room switcher rail, amenities grid, scrollable description and sticky reserve footer.",
+    categories: ["commerce", "marketing", "layout"],
+    docs: "Named exports: ProductDetailsModal and the ProductDetailsModalProps, RoomListingOption, RoomAmenity and RoomAmenityIconName types. Accepts `rooms`, `isOpen`, `onClose`, `onReserve`, `defaultRoomIndex`, `hideTrigger` and `className`.",
+  },
   "product-details-color-sync": {
     description:
       "Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
@@ -2111,6 +2172,12 @@ export const META: Record<string, ItemMeta> = {
       "Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
     categories: ["commerce", "marketing", "layout"],
     docs: "Named exports: ProductDetailsProBentoShowcase and its ProductDetailsProBentoShowcaseProps type, plus the ProductAddToBag, ProductProColor, ProductSpec, ProductReview, ProductBundleItem, ProductRelated and ProductQuestion types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `soldOutSizes`, `stock`, `specs`, `reviews`, `breakdown`, `onAddToBag` and `className`.  The saving and percentage off are worked out from `price` and `originalPrice`. Pulls in ui-product-details-pro-kit and ui-animated-icons.",
+  },
+  "image-viewer-eye": {
+    description:
+      "A 1 + 4 mosaic image viewer with a minimal circular eye icon button in the bottom-right corner.",
+    categories: ["media", "commerce", "data-display"],
+    docs: "Named exports: ImageViewerEye and the ImageViewerEyeProps and ImageViewerEyeImage types. Accepts `images` (`{ src, alt? }[]`), `onEyeClick`, `onImageClick`, and `className`.",
   },
   "image-viewer": {
     description:
@@ -2929,6 +2996,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["maps", "data-display"],
     docs: "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onItemClick`. The locate button asks the browser for position and falls back to `center`.",
   },
+  "neighborhood-map": {
+    description:
+      "A neighborhood explorer map with a floating search pill, 6-category picker, scrollable nearby places list, place detail card, and a dotted walking/driving ETA route.",
+    categories: ["maps", "data-display"],
+    docs: "Named exports: NeighborhoodMap, DEFAULT_NEIGHBORHOOD_PLACES, and the NeighborhoodMapProps, NeighborhoodPlace, NeighborhoodCategory and NeighborhoodCategoryId types. Accepts `anchor`, `address`, `places`, `placeholder`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, and `className`.",
+  },
   "property-map": {
     description:
       "A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
@@ -3205,6 +3278,12 @@ export const META: Record<string, ItemMeta> = {
       "A bento wall of mixed tiles: a large featured quote, the average rating with faces, a result stat and short quotes. Use it for a landing page proof section.",
     categories: ["marketing", "data-display"],
     docs: "Named exports: ReviewsBento and the ReviewsBentoProps and ReviewItem types. Pass `reviews`, `title`, `subtitle`, `totalReviews` (the count shown on the rating tile when it is larger than reviews.length) and `className`. The first review fills the featured tile, the first other review with a `metric` fills the stat tile, and the next four fill the quote tiles. No animation library.",
+  },
+  "reviews-guest-favorite": {
+    description:
+      "A laurel-framed guest favorite rating showcase with 5-to-1 overall rating distribution bars and a 6-category breakdown row.",
+    categories: ["marketing", "data-display"],
+    docs: "Named exports: ReviewsGuestFavorite and the ReviewsGuestFavoriteProps, RatingDistributionItem, RatingCategoryItem and GuestFavoriteIconName types. Pass `rating`, `title`, `subtitle`, `distribution` (levels 5 down to 1 with percentage), `categories` (label, score and built-in icon key or custom React node), `showLaurel` and `className`. No animation library.",
   },
   "reviews-summary": {
     description:

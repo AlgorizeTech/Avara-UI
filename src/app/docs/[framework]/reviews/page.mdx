@@ -15,6 +15,7 @@ export const insetDemo = "src/preview/demos/reviews-inset-demo.tsx";
 export const spotlightDemo = "src/preview/demos/reviews-spotlight-demo.tsx";
 export const bentoDemo = "src/preview/demos/reviews-bento-demo.tsx";
 export const summaryDemo = "src/preview/demos/reviews-summary-demo.tsx";
+export const guestFavoriteDemo = "src/preview/demos/reviews-guest-favorite-demo.tsx";
 export const wallDemo = "src/preview/demos/reviews-wall-demo.tsx";
 export const editorialDemo = "src/preview/demos/reviews-editorial-demo.tsx";
 export const counterDemo = "src/preview/demos/reviews-counter-demo.tsx";
@@ -278,6 +279,30 @@ export default function TestimonialSwitcherDemo() {
   ]}
 />
 
+<ExampleShowcase minHeight={400} headingLevel={2}
+  name="reviews-guest-favorite"
+  columns={1}
+  colorControl={false}
+  installation={<Installation name="reviews-guest-favorite" usage="below" />}
+  examples={[
+    {
+      title: "Reviews Guest Favorite: laurel-framed score with category breakdown",
+      subheading:
+        "A centered overall score flanked by laurel wreaths, paired with 5-to-1 distribution bars and six category ratings.",
+      propNotes: [
+        {
+          prop: "categories",
+          effect: "sets the six category columns and icons beside the overall rating bars.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: extractSnippet(guestFavoriteDemo, "guest-favorite"),
+      code: extractCode("src/components/custom/blocks/ReviewsGuestFavoriteBlock.tsx"),
+    },
+  ]}
+/>
+
 <ExampleShowcase minHeight={640} headingLevel={2}
   name="reviews-summary"
   columns={1}
@@ -473,7 +498,7 @@ export default function TestimonialSwitcherDemo() {
 
 **Agent notes**
 
-- Sixteen registry items, one per layout: ask the user which one they want, then install only that item. Import each from its own file in `@/components/custom/blocks/`: `ReviewsInset` (`reviews-inset`), `ReviewsSpotlight` (`reviews-spotlight`), `ReviewsBento` (`reviews-bento`), `ReviewsSummary` (`reviews-summary`), `ReviewsWall` (`reviews-wall`), `ReviewsEditorial` (`reviews-editorial`), `ReviewsCounter` (`reviews-counter`), `ReviewsChamfer` (`reviews-chamfer`), `ReviewsAtelier` (`reviews-atelier`), `ReviewsArc` (`reviews-arc`), `ReviewsStagger` (`reviews-stagger`), `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each named `<Name>Block`.
+- Sixteen registry items, one per layout: ask the user which one they want, then install only that item. Import each from its own file in `@/components/custom/blocks/`: `ReviewsInset` (`reviews-inset`), `ReviewsSpotlight` (`reviews-spotlight`), `ReviewsBento` (`reviews-bento`), `ReviewsSummary` (`reviews-summary`), `ReviewsGuestFavorite` (`reviews-guest-favorite`), `ReviewsWall` (`reviews-wall`), `ReviewsEditorial` (`reviews-editorial`), `ReviewsCounter` (`reviews-counter`), `ReviewsChamfer` (`reviews-chamfer`), `ReviewsAtelier` (`reviews-atelier`), `ReviewsArc` (`reviews-arc`), `ReviewsStagger` (`reviews-stagger`), `ReviewsSwitcher` (`reviews-switcher`), `ReviewsLoom` (`reviews-loom`), `ReviewsMarquee` (`reviews-marquee`), `ReviewsStacked` (`reviews-stacked`) or `ReviewsLogoCarousel` (`reviews-logo-carousel`), each named `<Name>Block`.
 - `ReviewsBlock` with `variant` still works and forwards to the original five, but it makes `reviews` install all of them. Do not use it in new code.
 - All but `ReviewsWall` take `reviews` as `ReviewItem[]` and show sample reviews without it, so replace them. `ReviewsSpotlight` and `ReviewsBento` read `metric` (an object with `value` and `label`); `ReviewsSummary` reads `title`, `date` (YYYY-MM-DD), `verified` and `helpful`.
 - `autoSlide` is read by `ReviewsSpotlight`, `ReviewsStacked` and `ReviewsLoom`, `autoSlideInterval` by `ReviewsSpotlight` and `ReviewsStacked`, and `marqueeSpeed` by `ReviewsMarquee`, `ReviewsLogoCarousel` and `ReviewsLoom`.
@@ -629,6 +654,65 @@ export default function TestimonialSwitcherDemo() {
         <td><code>string</code></td>
         <td><code>sample copy</code></td>
         <td>The heading above the grid.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### ReviewsGuestFavorite
+
+<div className="overflow-x-auto my-6">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td><code>5.0</code></td>
+        <td>Overall rating score displayed inside the laurel wreath with count-up animation.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td><code>"Guest favorite"</code></td>
+        <td>Headline displayed below the rating score.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td><code>"This home is a guest favorite..."</code></td>
+        <td>Supporting copy below the headline.</td>
+      </tr>
+      <tr>
+        <td><code>distribution</code></td>
+        <td><code>RatingDistributionItem[]</code></td>
+        <td>5 to 1 bars</td>
+        <td>Array of <code>{"{ level, percentage }"}</code> driving the animated 5-to-1 rating bars.</td>
+      </tr>
+      <tr>
+        <td><code>categories</code></td>
+        <td><code>RatingCategoryItem[]</code></td>
+        <td>6 categories</td>
+        <td>Array of <code>{"{ label, score, icon? }"}</code> for the category breakdown columns.</td>
+      </tr>
+      <tr>
+        <td><code>showLaurel</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Shows or hides the left and right laurel wreaths around the score.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes merged onto the outer tray container.</td>
       </tr>
     </tbody>
   </table>

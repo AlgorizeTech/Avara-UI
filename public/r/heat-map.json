@@ -3,7 +3,7 @@
   "name": "heat-map",
   "title": "Heat Map",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
+  "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-map-kit.json",

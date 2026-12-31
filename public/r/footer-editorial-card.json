@@ -3,7 +3,7 @@
   "name": "footer-editorial-card",
   "title": "Footer Editorial Card",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Editorial tilted card footer. Skip the question if the user already named one. A grid studio footer with Newsletter, Colophon and Privacy Policy tabs, a live clock, a wireframe globe badge and a tilted call-to-action card. Use it to close a studio, agency or portfolio site.",
+  "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Editorial tilted card footer. Skip the question if the user already named one. A grid studio footer with Newsletter, Colophon and Privacy Policy tabs, a live clock, a wireframe globe badge and a tilted call-to-action card. Use it to close a studio, agency or portfolio site.",
   "dependencies": [
     "lucide-react"
   ],

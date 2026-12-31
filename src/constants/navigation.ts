@@ -130,7 +130,7 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Action Button", slug: "action-buttons", keywords: ["action button", "async button", "waitlist", "hold to confirm", "star button", "follow button", "split button", "add to cart", "payment button", "download button", "slide to confirm"] },
       { label: "Agent Graph", slug: "agent-graph" },
-      { label: "Ai-Chat", slug: "ai-chat" },
+      { label: "Ai-Chat", slug: "ai-chat", badge: "Updated", updatedOn: "2026-12-30" },
       { label: "Alert", slug: "alert" },
       { label: "Animated List", slug: "animated-list" },
       { label: "Animated Number", slug: "animated-number" },
@@ -169,7 +169,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Card",
         slug: "card",
-        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched"],
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["card", "product card", "project card", "showcase card", "blog card", "article card", "stat card", "shop tile", "boarding pass", "notched", "promo banner"],
       },
       {
         label: "Card Stack",
@@ -179,6 +181,8 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Carousel",
         slug: "carousel",
+        badge: "New",
+        addedOn: "2026-12-29",
         keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel", "image carousel", "thumbnail carousel", "hero carousel", "fan carousel", "fluid glass slider", "glass slider", "image slider"],
       },
       { label: "Cart", slug: "cart" },
@@ -309,7 +313,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Image Viewer",
         slug: "image-viewer",
-        keywords: ["image", "viewer", "zoom", "magnifier", "gallery", "product", "e-commerce", "lens", "lightbox", "slider"],
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["image", "viewer", "zoom", "magnifier", "gallery", "product", "e-commerce", "lens", "lightbox", "slider", "mosaic eye"],
       },
       {
         label: "Image Wall",
@@ -332,7 +338,7 @@ const rawNavigation: NavigationItem[] = [
         addedOn: "2026-12-07",
         keywords: ["mailbox", "mail", "mails", "email", "emails", "e-mail", "inbox", "webmail", "gmail", "outlook", "messages", "message list", "compose", "reply", "folders", "labels", "starred", "archive", "trash", "email client", "mail client", "email dashboard", "support inbox"],
       },
-      { label: "Map", slug: "map", badge: "New", addedOn: "2026-12-07", keywords: ["map", "maps", "store", "locator", "property", "route", "dispatch", "coverage", "heat", "incident", "maplibre"] },
+      { label: "Map", slug: "map", badge: "New", addedOn: "2026-12-29", keywords: ["map", "maps", "store", "locator", "property", "route", "dispatch", "coverage", "heat", "incident", "maplibre"] },
       { label: "Marquee", slug: "marquee" },
       { label: "Masonry Grid", slug: "masonry-grid" },
       { label: "Memories Card", slug: "memories-card" },
@@ -378,7 +384,7 @@ const rawNavigation: NavigationItem[] = [
         slug: "radio-button", badge: "Updated", updatedOn: "2026-12-08",
         keywords: ["radio", "radio button", "radio group", "plan selector", "options", "grid"],
       },
-      { label: "Range Slider", slug: "range-slider", badge: "Updated", updatedOn: "2026-12-10", keywords: ["slider", "range", "price", "filter", "volume", "dual", "thumb"] },
+      { label: "Range Slider", slug: "range-slider", badge: "New", addedOn: "2026-12-29", keywords: ["slider", "range", "price", "filter", "volume", "dual", "thumb"] },
       { label: "Resizable", slug: "resizable", badge: "Updated", updatedOn: "2026-12-08" },
       {
         label: "Ribbon Drift",
@@ -646,8 +652,8 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Footer",
         slug: "footer",
-        badge: "Updated",
-        updatedOn: "2026-12-16",
+        badge: "New",
+        addedOn: "2026-12-29",
         keywords: [
           "footer", "site footer", "marquee footer", "wordmark footer", "newsletter footer",
           "veloce", "mailora", "animora", "artora", "avara", "marvella", "offgrid", "orbique",
@@ -757,7 +763,7 @@ const rawNavigation: NavigationItem[] = [
       },
       {
         label: "Navbar",
-        slug: "navbar", badge: "Updated", updatedOn: "2026-12-20",
+        slug: "navbar", badge: "New", addedOn: "2026-12-29",
         keywords: ["navbar", "header", "mega menu", "mega nav", "ecommerce", "store", "cart", "search", "pill navbar", "floating navbar", "saas", "glass", "scroll", "dropdown", "navigation", "top bar"],
       },
       {
@@ -770,7 +776,13 @@ const rawNavigation: NavigationItem[] = [
         slug: "pricing", badge: "Updated", updatedOn: "2026-12-20",
         keywords: ["pricing", "plans", "price cards", "pricing table", "pricing slider", "quote builder", "comparison", "typographic", "dot pattern", "scale", "plans pro", "seats", "billing"],
       },
-      { label: "Product Details", slug: "product-details", badge: "Updated", updatedOn: "2026-12-20" },
+      {
+        label: "Product Details",
+        slug: "product-details",
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["product details", "room details", "modal", "quick view", "amenities", "reserve"],
+      },
       {
         label: "Profile Page",
         slug: "profile-page",
@@ -782,9 +794,9 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Review Section",
         slug: "reviews",
-        badge: "Updated",
-        updatedOn: "2026-12-17",
-        keywords: ["reviews", "testimonials", "inset", "spotlight", "bento", "wall of love", "editorial quote", "arc carousel", "staggered marquee", "portrait testimonial", "rating summary", "social posts", "review filter", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
+        badge: "New",
+        addedOn: "2026-12-29",
+        keywords: ["reviews", "testimonials", "guest favorite", "inset", "spotlight", "bento", "wall of love", "editorial quote", "arc carousel", "staggered marquee", "portrait testimonial", "rating summary", "social posts", "review filter", "marquee", "stacked cards", "logo carousel", "envelope", "loom", "testimonial switcher", "video testimonial"],
       },
       {
         label: "Sidebar Section",

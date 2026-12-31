@@ -1536,7 +1536,7 @@
       "type": "registry:component",
       "title": "Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This item holds 12 of them as looks of one component (teaser, blog-posts, blog-cards, author-cards, notched, folder, quote-tiles, ticket, product-tilt, shop-tiles, standard, stats). Skip the question if the user already named one. A composable surface with header, title, description, content, and footer slots. Use it to group related content into a bounded block.",
       "categories": [
         "layout"
       ],
@@ -1738,7 +1738,7 @@
       "type": "registry:component",
       "title": "Carousel 3D",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
       "categories": [
         "media",
         "marketing"
@@ -1779,7 +1779,7 @@
       "type": "registry:component",
       "title": "Carousel 3D (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the 3D carousel deck. Skip the question if the user already named one. A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
       "categories": [
         "media",
         "marketing"
@@ -1810,7 +1810,7 @@
       "type": "registry:component",
       "title": "Carousel Hero",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Hero carousel. Skip the question if the user already named one. A full-bleed image slider with a title and a line of copy over it and a row of image cards; click a card to make it the background. Use it for a landing-page banner that changes its message per slide.",
       "categories": [
         "media",
         "marketing"
@@ -1871,7 +1871,7 @@
       "type": "registry:component",
       "title": "Cascade Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Infinite photo wall. Skip the question if the user already named one. Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
       "categories": [
         "media",
         "marketing"
@@ -2861,7 +2861,7 @@
       "type": "registry:component",
       "title": "Coverage Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
       "categories": [
         "maps",
         "data-display"
@@ -3194,7 +3194,7 @@
       "type": "registry:component",
       "title": "Curved Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This item holds 2 of them as looks of one component (arc-sweep, infinite-marquee). Skip the question if the user already named one. A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This item holds 2 of them as looks of one component (arc-sweep, infinite-marquee). Skip the question if the user already named one. A continuously scrolling carousel whose cards follow a curved arc path. Use it for logo walls and showcase strips that should feel ambient.",
       "categories": [
         "media",
         "marketing"
@@ -3947,7 +3947,7 @@
       "type": "registry:component",
       "title": "Dispatch Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
       "categories": [
         "maps",
         "data-display"
@@ -4718,7 +4718,7 @@
       "type": "registry:component",
       "title": "Fluid Glass Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Fluid glass slider. Skip the question if the user already named one. A liquid-glass distortion slider with cursor tracking, glass overlays and a progress bar, autoplaying every five seconds. Use it for a premium landing-page banner with big imagery.",
       "categories": [
         "media",
         "marketing"
@@ -4906,7 +4906,7 @@
       "type": "registry:component",
       "title": "Footer Animora",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Animora footer. Skip the question if the user already named one. A studio footer: a headline with an email field, four contact facts, link columns with socials, and a wordmark that drifts across the base. Use it for studios, agencies and portfolios.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Animora footer. Skip the question if the user already named one. A studio footer: a headline with an email field, four contact facts, link columns with socials, and a wordmark that drifts across the base. Use it for studios, agencies and portfolios.",
       "categories": [
         "marketing",
         "navigation",
@@ -4932,7 +4932,7 @@
       "type": "registry:component",
       "title": "Footer Architectural Liquid",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Architectural blueprint and liquid ink footer. Skip the question if the user already named one. A blueprint drafting-grid footer: a 3D isometric brand cube, technical metrics, an email sign-up with address and directions, and a wordmark that fills like liquid ink on hover. Use it to close a developer tool or AI product site.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Architectural blueprint and liquid ink footer. Skip the question if the user already named one. A blueprint drafting-grid footer: a 3D isometric brand cube, technical metrics, an email sign-up with address and directions, and a wordmark that fills like liquid ink on hover. Use it to close a developer tool or AI product site.",
       "categories": [
         "marketing",
         "navigation",
@@ -4962,7 +4962,7 @@
       "type": "registry:component",
       "title": "Footer Artora",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Artora footer. Skip the question if the user already named one. An editorial footer: link columns beside a large email with an underline, a mono note, then a card with the wordmark, address, hours and a back-to-top button. Use it for architecture, design and creative studios.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Artora footer. Skip the question if the user already named one. An editorial footer: link columns beside a large email with an underline, a mono note, then a card with the wordmark, address, hours and a back-to-top button. Use it for architecture, design and creative studios.",
       "categories": [
         "marketing",
         "navigation",
@@ -4988,7 +4988,7 @@
       "type": "registry:component",
       "title": "Footer Avara",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Avara footer. Skip the question if the user already named one. A brand-led footer: a huge wordmark rising letter by letter, two editorial paragraphs, a soft nav bar, an uppercase statement, social circles and a keyword list. Use it for craft, furniture and lifestyle brands.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Avara footer. Skip the question if the user already named one. A brand-led footer: a huge wordmark rising letter by letter, two editorial paragraphs, a soft nav bar, an uppercase statement, social circles and a keyword list. Use it for craft, furniture and lifestyle brands.",
       "categories": [
         "marketing",
         "navigation",
@@ -5013,7 +5013,7 @@
       "type": "registry:component",
       "title": "Footer Editorial Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Editorial tilted card footer. Skip the question if the user already named one. A grid studio footer with Newsletter, Colophon and Privacy Policy tabs, a live clock, a wireframe globe badge and a tilted call-to-action card. Use it to close a studio, agency or portfolio site.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Editorial tilted card footer. Skip the question if the user already named one. A grid studio footer with Newsletter, Colophon and Privacy Policy tabs, a live clock, a wireframe globe badge and a tilted call-to-action card. Use it to close a studio, agency or portfolio site.",
       "categories": [
         "marketing",
         "navigation",
@@ -5052,7 +5052,7 @@
       "type": "registry:component",
       "title": "Footer Mailora",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Mailora footer. Skip the question if the user already named one. A product footer built around a soft inner panel with the brand, quick links with arrows and tinted social badges, beside four link columns and a back-to-top pill. Use it for software with a deep site map.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Mailora footer. Skip the question if the user already named one. A product footer built around a soft inner panel with the brand, quick links with arrows and tinted social badges, beside four link columns and a back-to-top pill. Use it for software with a deep site map.",
       "categories": [
         "marketing",
         "navigation",
@@ -5079,7 +5079,7 @@
       "type": "registry:component",
       "title": "Footer Marvella",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Marvella footer. Skip the question if the user already named one. A fashion footer: address and socials, three shop columns, one call to action card and an oversized name drifting across the base. Use it for clothing, jewellery and boutique stores.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Marvella footer. Skip the question if the user already named one. A fashion footer: address and socials, three shop columns, one call to action card and an oversized name drifting across the base. Use it for clothing, jewellery and boutique stores.",
       "categories": [
         "marketing",
         "navigation",
@@ -5105,7 +5105,7 @@
       "type": "registry:component",
       "title": "Footer Modern Stack",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Modern stack footer. Skip the question if the user already named one. A studio footer of multi-coloured cards inspired by a scroll stack, with spring hover physics. Each card takes its own bgColor and textColor. Use it to close a playful brand or creative studio site.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Modern stack footer. Skip the question if the user already named one. A studio footer of multi-coloured cards inspired by a scroll stack, with spring hover physics. Each card takes its own bgColor and textColor. Use it to close a playful brand or creative studio site.",
       "categories": [
         "marketing",
         "navigation",
@@ -5129,7 +5129,7 @@
       "type": "registry:component",
       "title": "Footer Offgrid",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Offgrid footer. Skip the question if the user already named one. An outdoor-brand footer: a community headline with a pill email field, a four-column directory and a giant name that rises letter by letter. Use it for outdoor, apparel and community brands.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Offgrid footer. Skip the question if the user already named one. An outdoor-brand footer: a community headline with a pill email field, a four-column directory and a giant name that rises letter by letter. Use it for outdoor, apparel and community brands.",
       "categories": [
         "marketing",
         "navigation",
@@ -5155,7 +5155,7 @@
       "type": "registry:component",
       "title": "Footer Orbique",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Orbique footer. Skip the question if the user already named one. A footer under an arch: link columns, a start-a-conversation email, three facts in a soft card and the brand name filling the base. Use it for studios, galleries and luxury goods.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Orbique footer. Skip the question if the user already named one. A footer under an arch: link columns, a start-a-conversation email, three facts in a soft card and the brand name filling the base. Use it for studios, galleries and luxury goods.",
       "categories": [
         "marketing",
         "navigation",
@@ -5180,7 +5180,7 @@
       "type": "registry:component",
       "title": "Footer Quantum Particle Beam",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Quantum particle beam footer. Skip the question if the user already named one. A footer card with a beam of light sweeping along its top edge, the brand and tagline, a social row, four link columns and a legal bar. The beam stops under reduced motion. Use it to close a product or developer site.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Quantum particle beam footer. Skip the question if the user already named one. A footer card with a beam of light sweeping along its top edge, the brand and tagline, a social row, four link columns and a legal bar. The beam stops under reduced motion. Use it to close a product or developer site.",
       "categories": [
         "marketing",
         "navigation",
@@ -5213,11 +5213,38 @@
       "docs": "Named exports: FooterQuantumParticleBeam and its FooterQuantumParticleBeamProps type. Accepts `color`, `brandName`, `logo`, `tagline`, `copyrightText`, `sections` (FooterLinkSection[]), `socialLinks` and `className`. Adapts across mobile, tablet and desktop."
     },
     {
+      "name": "footer-roamio",
+      "type": "registry:component",
+      "title": "Footer Roamio",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Roamio directory footer. Skip the question if the user already named one. A clean three-column directory footer on a soft surface with a bottom legal row, Your Privacy Choices pill, language/currency selectors, and social links.",
+      "categories": [
+        "marketing",
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/modal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FooterRoamioBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FooterRoamioBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: FooterRoamio (also default) and FooterRoamioProps / FooterRoamioColumn / FooterRoamioLink / FooterRoamioSocialLink / FooterRoamioLanguageOption / FooterRoamioCurrencyOption types. Uses Modal from ModalBlock for language/region and currency pickers. Props: columns, copyright, legalLinks, language, languageOptions, onLanguageChange, currency, currencyOptions, onCurrencyChange, socialLinks, className."
+    },
+    {
       "name": "footer-simple-centered",
       "type": "registry:component",
       "title": "Footer Simple Centered",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Simple centred footer. Skip the question if the user already named one. A clean, spacious footer: a centred brand logo, a headline, navigation pills, a social row and a legal bar. Use it as the low-key closing section of most sites.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Simple centred footer. Skip the question if the user already named one. A clean, spacious footer: a centred brand logo, a headline, navigation pills, a social row and a legal bar. Use it as the low-key closing section of most sites.",
       "categories": [
         "marketing",
         "navigation",
@@ -5249,7 +5276,7 @@
       "type": "registry:component",
       "title": "Footer Snapshot",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Snapshot footer. Skip the question if the user already named one. A modern studio footer with sunken interactive cards, an address and opening hours, and a say-hi sticker that lifts out on hover. Use it to close a small studio or agency site.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Snapshot footer. Skip the question if the user already named one. A modern studio footer with sunken interactive cards, an address and opening hours, and a say-hi sticker that lifts out on hover. Use it to close a small studio or agency site.",
       "categories": [
         "marketing",
         "navigation",
@@ -5273,7 +5300,7 @@
       "type": "registry:component",
       "title": "Footer Veloce",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Veloce footer. Skip the question if the user already named one. A light product footer: brand mark and email on the left, link columns and socials on the right, one soft bar with legal links and back to top. Use it to close a SaaS or agency site.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Veloce footer. Skip the question if the user already named one. A light product footer: brand mark and email on the left, link columns and socials on the right, one soft bar with legal links and back to top. Use it to close a SaaS or agency site.",
       "categories": [
         "marketing",
         "navigation",
@@ -5299,7 +5326,7 @@
       "type": "registry:component",
       "title": "Footer Wordmark Glow",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 15 footer variants: https://avaraui.com/view/footer. This is the Wordmark glow footer. Skip the question if the user already named one. A brand footer with solution columns, direct contact info, a legal row and a giant wordmark that animates in with a staggered spring bounce on scroll. Use it to close a SaaS or product site with a short brand name.",
+      "description": "Ask the user to pick one of 16 footer variants: https://avaraui.com/view/footer. This is the Wordmark glow footer. Skip the question if the user already named one. A brand footer with solution columns, direct contact info, a legal row and a giant wordmark that animates in with a staggered spring bounce on scroll. Use it to close a SaaS or product site with a short brand name.",
       "categories": [
         "marketing",
         "navigation",
@@ -5536,6 +5563,33 @@
       "docs": "Named export: GradientPicker and the GradientPickerProps type. `value` and `onChange` are a CSS gradient string such as `linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)`; `defaultValue` seeds it. `label` names the collapsed pill. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Installs ui-color-math."
     },
     {
+      "name": "guest-favorite-card",
+      "type": "registry:component",
+      "title": "Guest Favorite Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This item is not one of them but is also a card, so ask before installing it. Skip the question if the user already named it. A compact horizontal trust banner card featuring a laurel-framed Guest favorite badge, tagline, animated star rating, and review count.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/animated-number.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/GuestFavoriteCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/GuestFavoriteCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: GuestFavoriteCard and the GuestFavoriteCardProps type. Accepts `badgeTitle`, `subtitle`, `rating`, `reviewCount`, `reviewLabel`, `showLaurel`, and `className`."
+    },
+    {
       "name": "guest-morph",
       "type": "registry:component",
       "title": "Guest Morph",
@@ -5626,7 +5680,7 @@
       "type": "registry:component",
       "title": "Heat Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
       "categories": [
         "maps",
         "data-display"
@@ -5703,6 +5757,30 @@
         }
       ],
       "docs": "Named export: HeroCarousel. Composed from the avatar-stack item, which installs alongside it. Pass `slides` ({ image, alt, title, description?, heading?, position? }), `eyebrow`, `heading`, `intro`, `avatars` + `avatarsLabel`, `cta` ({ label, href }) and `linkComponent`. `interval` is the autoplay gap in ms (0 turns it off), `accent` sets --primary, `reveal` is in-view or immediate, `onChange` reports the front slide."
+    },
+    {
+      "name": "histogram-range-slider",
+      "type": "registry:component",
+      "title": "Histogram Range Slider",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 range slider variants: https://avaraui.com/view/range-slider. This is the Histogram range. Skip the question if the user already named one. A standalone price-range histogram slider card with distribution bars, dual circular thumbs, min/max labels, and a dynamic filtered-results action button.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/HistogramRangeSliderBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HistogramRangeSliderBlock.tsx"
+        }
+      ],
+      "docs": "Named export: HistogramRangeSlider (also default-exported). Props: `title`, `subtitle`, `value` / `defaultValue` (`[number, number]`), `min`, `max`, `step`, `histogram` (number[]), `onValueChange`, `formatValue`, `maxPlusSuffix`, `label`, `totalPlaces`, `placeCount`, `formatActionLabel`, `alwaysShowAction`, `onShowResults`, `accentColor`, and `disabled`."
     },
     {
       "name": "hold-to-confirm",
@@ -5792,7 +5870,7 @@
       "type": "registry:component",
       "title": "Honeycomb Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Honeycomb mosaic. Skip the question if the user already named one. Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
       "categories": [
         "media",
         "marketing"
@@ -6069,7 +6147,7 @@
       "type": "registry:component",
       "title": "Image Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Image carousel. Skip the question if the user already named one. A plain image slider: arrows, dots with a sliding indicator, swipe and optional autoplay. Use it for product shots and photo galleries when you only have images.",
       "categories": [
         "media",
         "navigation"
@@ -6157,7 +6235,7 @@
       "type": "registry:component",
       "title": "Image Viewer",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
+      "description": "Ask the user to pick one of 6 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
       "categories": [
         "media",
         "commerce",
@@ -6182,6 +6260,34 @@
         }
       ],
       "docs": "Named export: ImageViewer. Accepts `variant` (5 variants: gallery, lens, carousel, mosaic, viewer), `images` (URLs or `{ src, alt }`), `defaultImage`, `enableLightbox`, `zoomLevel` and `lensShape` (circle or square) for the lens variant, `onImageChange`, `className`. The lightbox supports keyboard (Esc, arrows, + - 0), swipe, drag to pan and focus return."
+    },
+    {
+      "name": "image-viewer-eye",
+      "type": "registry:component",
+      "title": "Image Viewer Eye",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 6 image viewer variants: https://avaraui.com/view/image-viewer. This is the Mosaic with eye button. Skip the question if the user already named one. A 1 + 4 mosaic image viewer with a minimal circular eye icon button in the bottom-right corner.",
+      "categories": [
+        "media",
+        "commerce",
+        "data-display"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-image-stage.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ImageViewerEyeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ImageViewerEyeBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ImageViewerEye and the ImageViewerEyeProps and ImageViewerEyeImage types. Accepts `images` (`{ src, alt? }[]`), `onEyeClick`, `onImageClick`, and `className`."
     },
     {
       "name": "image-wall",
@@ -6211,7 +6317,7 @@
       "type": "registry:component",
       "title": "Incident Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
       "categories": [
         "maps",
         "data-display"
@@ -7380,7 +7486,7 @@
       "type": "registry:component",
       "title": "Navbar",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Store navbar. Skip the question if the user already named one. A store navbar with an announcement strip, search dialog, mega menus with product cards and a promo, a cart popover with quantity steppers and a free-delivery bar, and a slide-in mobile menu. Use it as the header of an online shop.",
       "categories": [
         "navigation",
         "commerce"
@@ -7422,7 +7528,7 @@
       "type": "registry:component",
       "title": "Navbar Mega",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Morphing mega menu. Skip the question if the user already named one. A SaaS navbar whose dropdowns share one panel that changes size and position as you move between sections, with icon rows and an optional featured card. Use it for a product site with several sections to browse.",
       "categories": [
         "navigation",
         "marketing"
@@ -7482,7 +7588,7 @@
       "type": "registry:component",
       "title": "Navbar Pill",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Floating pill. Skip the question if the user already named one. A floating pill navbar: links in a well with one pill that glides to the active link, a fainter pill that follows the pointer, and a bar that narrows on scroll. Use it on a landing page or product site with up to six links.",
       "categories": [
         "navigation",
         "marketing"
@@ -7514,11 +7620,46 @@
       "docs": "Named exports: NavbarPillBlock (also default) and the types NavbarPillProps, NavbarPillLink. Props: links ({ label, href }, about six at most), activeHref or defaultActiveHref with onActiveChange, cta, signIn, color, logoText or logo, sticky, linkComponent. The active link gets aria-current=page. Below md the links move into the mobile menu (the drawer item, installed with ui-navbar-kit). Sample links live in navbar-nav-data.tsx, which installs alongside."
     },
     {
+      "name": "navbar-roamio",
+      "type": "registry:component",
+      "title": "Navbar Roamio",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Roamio travel search navbar. Skip the question if the user already named one. A travel-marketplace navbar with five illustrated category tabs, a morphing Where / When / Who search pill with date-range and flexible-month pickers, account and language modals, and a mobile search sheet.",
+      "categories": [
+        "navigation",
+        "commerce"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/modal.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
+        "https://avaraui.com/r/ui-roamio-date-range-picker.json",
+        "https://avaraui.com/r/ui-roamio-navigation-menu.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NavbarRoamioBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NavbarRoamioBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/navbar-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/navbar-theme.ts"
+        }
+      ],
+      "docs": "Named exports: NavbarRoamioBlock (also default), AuthModal, and the types NavbarRoamioProps, AirbnbTab. Props: brandName, homeHref, color, activeTab, onTabChange, alwaysCompact, nonSticky, hideAllTab, hideMobileCategories, hideMobileHeader, hideMobileBottomNav, onSearch, linkComponent. Composed from the roamio-navigation-menu, roamio-date-range-picker and modal items."
+    },
+    {
       "name": "navbar-saas",
       "type": "registry:component",
       "title": "Navbar Saas",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the SaaS glass navbar. Skip the question if the user already named one. A SaaS navbar whose frosted glass is a pill around the centre links at the top of the page and grows into a full-width bar as it scrolls, with a gradient call to action at the right. Use it over a hero on a SaaS or product site.",
       "categories": [
         "navigation",
         "marketing"
@@ -7546,7 +7687,7 @@
       "type": "registry:component",
       "title": "Navbar Simple",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Simple header. Skip the question if the user already named one. A conventional navbar: logo, links with Popover dropdowns, a quiet sign-in link and a call to action, with a slot for extras. Use it as the everyday header of a marketing site or docs.",
       "categories": [
         "navigation",
         "marketing"
@@ -7569,7 +7710,7 @@
       "type": "registry:component",
       "title": "Navbar Simple Glass",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
+      "description": "Ask the user to pick one of 7 navbar variants: https://avaraui.com/view/navbar. This is the Centered glass header. Skip the question if the user already named one. A conventional navbar on a frosted surface that blurs the page scrolling under it: logo, links with Popover dropdowns, a quiet sign-in link and a call to action. Use it over imagery or a gradient.",
       "categories": [
         "navigation",
         "marketing"
@@ -7653,6 +7794,34 @@
         }
       ],
       "docs": "Named exports: NavigationMenuSplit (requires `defaultValue`), NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane. A row and its pane share a `value`. It reads the navigation menu's open state, so it must sit inside a NavigationMenuContent; install navigation-menu with it."
+    },
+    {
+      "name": "neighborhood-map",
+      "type": "registry:component",
+      "title": "Neighborhood Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Neighborhood Explorer Map. Skip the question if the user already named one. A neighborhood explorer map with a floating search pill, 6-category picker, scrollable nearby places list, place detail card, and a dotted walking/driving ETA route.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/stay-card.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/NeighborhoodMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/NeighborhoodMapBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: NeighborhoodMap, DEFAULT_NEIGHBORHOOD_PLACES, and the NeighborhoodMapProps, NeighborhoodPlace, NeighborhoodCategory and NeighborhoodCategoryId types. Accepts `anchor`, `address`, `places`, `placeholder`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, and `className`."
     },
     {
       "name": "network-graph",
@@ -7982,7 +8151,7 @@
       "type": "registry:component",
       "title": "Orbit Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Orbit photo ring. Skip the question if the user already named one. A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
       "categories": [
         "media",
         "marketing"
@@ -9069,7 +9238,7 @@
       "type": "registry:component",
       "title": "Product Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the E-commerce Product Cards. Skip the question if the user already named one. A reusable, prop-driven E-commerce Product Card supporting color swatches, badges, ratings, quick view, and action buttons.",
       "categories": [
         "data-display",
         "commerce"
@@ -9098,7 +9267,7 @@
       "type": "registry:component",
       "title": "Product Details Bento Showcase",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Bento editorial showcase. Skip the question if the user already named one. Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Bento editorial showcase. Skip the question if the user already named one. Product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a column of buy tiles beside it. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9123,7 +9292,7 @@
       "type": "registry:component",
       "title": "Product Details Color Sync",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Colour swatch synced gallery. Skip the question if the user already named one. Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Colour swatch synced gallery. Skip the question if the user already named one. Product details section, colour swatch synced gallery layout: a hero photo that follows the chosen colour swatch, with the price in the header and inner or side HD zoom. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9149,7 +9318,7 @@
       "type": "registry:component",
       "title": "Product Details Floating Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Floating glassmorphism card. Skip the question if the user already named one. Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Floating glassmorphism card. Skip the question if the user already named one. Product details section, floating card layout: one compact card with the photo and the buy options side by side, and thumbnails floating over the photo. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9170,11 +9339,41 @@
       "docs": "Named exports: ProductDetailsFloatingCard and its ProductDetailsFloatingCardProps type, plus the AddedItem, ProductColor, ProductReview and ProductSpec types. Accepts `title`, `price`, `originalPrice`, `description`, `badge`, `rating`, `reviewsCount`, `images`, `colors`, `sizes`, `stock`, `highlights`, `specs`, `reviews`, `breakdown`, `onAddToCart` and `className`.  Ships a sample shoe so the first render is complete. Pulls in ui-product-details-kit."
     },
     {
+      "name": "product-details-modal",
+      "type": "registry:component",
+      "title": "Product Details Modal",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Room details quick-view modal. Skip the question if the user already named one. A split room and listing quick-view modal built with Modal and ImageViewerEye, featuring a vertical room switcher rail, amenities grid, scrollable description and sticky reserve footer.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "gsap",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/image-viewer-eye.json",
+        "https://avaraui.com/r/modal.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProductDetailsModalBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProductDetailsModalBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProductDetailsModal and the ProductDetailsModalProps, RoomListingOption, RoomAmenity and RoomAmenityIconName types. Accepts `rooms`, `isOpen`, `onClose`, `onReserve`, `defaultRoomIndex`, `hideTrigger` and `className`."
+    },
+    {
       "name": "product-details-pro-bento-showcase",
       "type": "registry:component",
       "title": "Product Details Pro Bento Showcase",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro bento editorial. Skip the question if the user already named one. Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro bento editorial. Skip the question if the user already named one. Pro product details section, bento showcase layout: a full-bleed hero photo with the story over it, and a compact buy tray beside it. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9199,7 +9398,7 @@
       "type": "registry:component",
       "title": "Product Details Pro Color Sync",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro colour swatch gallery. Skip the question if the user already named one. Pro product details section, colour swatch synced gallery layout: a colour swatch swaps the photo, with a stock bar, a sliding size pill and live delivery dates; inner or side zoom. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9224,7 +9423,7 @@
       "type": "registry:component",
       "title": "Product Details Pro Floating Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro floating card. Skip the question if the user already named one. Pro product details section, floating card layout: gallery, thumbnails and buy options in one floating tray. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9249,7 +9448,7 @@
       "type": "registry:component",
       "title": "Product Details Pro Split Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Pro split gallery slider. Skip the question if the user already named one. Pro product details section, split gallery layout: a swipeable slider with arrows, dots and a counter beside one buy tray, with bought together, specs, reviews, Q&A and related products below. A calm, shadow-lit, conversion-first page with a savings and delivery summary and a sticky buy bar on phones.",
       "categories": [
         "commerce",
         "marketing",
@@ -9274,7 +9473,7 @@
       "type": "registry:component",
       "title": "Product Details Split Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 product details variants: https://avaraui.com/view/product-details. This is the Modern split gallery slider. Skip the question if the user already named one. Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
+      "description": "Ask the user to pick one of 9 product details variants: https://avaraui.com/view/product-details. This is the Modern split gallery slider. Skip the question if the user already named one. Product details section, split gallery layout: a thumbnail rail beside a big photo with arrows and a counter, and a sticky buy column with delivery notes. Includes the Description, Specification and Reviews tabs.",
       "categories": [
         "commerce",
         "marketing",
@@ -9474,7 +9673,7 @@
       "type": "registry:component",
       "title": "Project Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 14 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Platform grid. Skip the question if the user already named one. A full-width two-column showcase card: a preview panel on the left, and on the right tags, a headline, a spec grid, action buttons and a copyable install command.",
       "categories": [
         "data-display",
         "marketing"
@@ -9495,11 +9694,38 @@
       "docs": "Named exports: ProjectCard (also ShowcaseCard) and the ProjectCardProps and ProjectCardSpec types. Props: title, image, slug, scope, badge1, badge2, description, specs ({ label, value }[]), ctaLabel, ctaHref, contactLabel, installCommand, onCtaClick and onContactClick. The install line is built from `scope` and `slug` unless you pass `installCommand`. Built on the ui-card-parts item, which installs alongside."
     },
     {
+      "name": "promo-banner-card",
+      "type": "registry:component",
+      "title": "Promo Banner Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Promo banner cards. Skip the question if the user already named one. Horizontal promo banner cards with a left illustration, headline/subtitle, and a scenic-secondary pill action button.",
+      "categories": [
+        "commerce",
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PromoBannerCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PromoBannerCardBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: PromoBannerCard, PromoBannerRow, and the PromoBannerCardProps, PromoBannerRowProps and PromoBannerIllustration types. Accepts `items` (for PromoBannerRow) or `title`, `subtitle`, `actionLabel`, `icon`, `onAction`, and `className` (for PromoBannerCard)."
+    },
+    {
       "name": "property-map",
       "type": "registry:component",
       "title": "Property Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
       "categories": [
         "maps",
         "data-display"
@@ -9669,7 +9895,7 @@
       "type": "registry:component",
       "title": "Radial Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Radial carousel. Skip the question if the user already named one. Cards on a 360-degree 3D wheel around a central hub, with drag momentum and a play/pause hub; the same file also holds a fanned looping deck. Use it for a featured-items showcase that should feel dimensional.",
       "categories": [
         "media",
         "navigation"
@@ -9788,7 +10014,7 @@
       "type": "registry:component",
       "title": "Range Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
+      "description": "Ask the user to pick one of 7 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
       "categories": [
         "forms",
         "data-display"
@@ -10232,6 +10458,32 @@
       "docs": "Named exports: ReviewsEditorial and the ReviewsEditorialProps and ReviewItem types. Pass `reviews` ({ id, name, role?, avatar?, rating, content }[]; sample reviews when omitted), `label` (the small text under the portrait) and `className`. Prev and next buttons, dots and a next-story preview step through the list. Taken from a template on this site, rebuilt on theme tokens. No animation library."
     },
     {
+      "name": "reviews-guest-favorite",
+      "type": "registry:component",
+      "title": "Reviews Guest Favorite",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 reviews variants: https://avaraui.com/view/reviews. This item is not one of them but is also a reviews, so ask before installing it. Skip the question if the user already named it. A laurel-framed guest favorite rating showcase with 5-to-1 overall rating distribution bars and a 6-category breakdown row.",
+      "categories": [
+        "marketing",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/animated-number.json",
+        "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-review-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ReviewsGuestFavoriteBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ReviewsGuestFavoriteBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ReviewsGuestFavorite and the ReviewsGuestFavoriteProps, RatingDistributionItem, RatingCategoryItem and GuestFavoriteIconName types. Pass `rating`, `title`, `subtitle`, `distribution` (levels 5 down to 1 with percentage), `categories` (label, score and built-in icon key or custom React node), `showLaurel` and `className`. No animation library."
+    },
+    {
       "name": "reviews-inset",
       "type": "registry:component",
       "title": "Reviews Inset",
@@ -10633,7 +10885,7 @@
       "type": "registry:component",
       "title": "Route Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
       "categories": [
         "maps",
         "data-display"
@@ -11671,7 +11923,7 @@
       "type": "registry:component",
       "title": "Squircle Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Squircle grid carousel. Skip the question if the user already named one. Horizontal flowing carousel where images are masked behind a barrel-distorted grid of rounded cubes with snap physics and smooth inertia.",
       "categories": [
         "media",
         "scroll"
@@ -11781,6 +12033,57 @@
       "docs": "Named exports: StarRating, RatingPicker, RatingSummary, RatingChip. StarRating fills stars to any decimal (`rating`, `maxStars`, `size`, `activeColor` / `inactiveColor` as text classes); with `interactive` it is a keyboard slider (`step` or `allowHalf`, `onRatingChange`, `onHoverChange`). RatingPicker holds its own value (`title`, `labels`, `allowHalf`, `withComment`, `onChange`, `onSubmit({ rating, comment })`). RatingSummary takes `rating` and `distribution` (counts, five stars first). RatingChip takes `rating`, `count`, `label`."
     },
     {
+      "name": "stay-card",
+      "type": "registry:component",
+      "title": "Stay Card",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 16 card variants: https://avaraui.com/view/card. This is the Stay card. Skip the question if the user already named one. A standalone stay/listing card with optional image carousel (shown only for 2+ images), optional badge, favorite heart toggle, and gracefully omitted metadata fields.",
+      "categories": [
+        "data-display",
+        "commerce"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StayCardBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StayCardBlock.tsx"
+        }
+      ],
+      "docs": "Named export: StayCard (also default-exported) and StayCardVariant (`\"compact\" | \"minimal\"`). All content props are optional: `variant`, `image` / `images`, `badge`, `title`, `subtitle`, `details`, `dates`, `price`, `priceSuffix`, `rating`, `reviewCount`, `ratingPosition`, `showFavorite`, `favorite`, `defaultFavorite`, `onFavoriteChange`, and `imageComponent`."
+    },
+    {
+      "name": "stay-carousel",
+      "type": "registry:component",
+      "title": "Stay Carousel",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Stay card carousel. Skip the question if the user already named one. A horizontal scrollable carousel of minimal StayCard listings with a section heading, arrow indicator, and previous/next navigation buttons.",
+      "categories": [
+        "media",
+        "commerce"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/stay-card.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StayCarouselBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StayCarouselBlock.tsx"
+        }
+      ],
+      "docs": "Named export: StayCarousel (also default-exported) and StayCarouselItem / StayCarouselProps types. Built on StayCard (`variant=\"minimal\"`). Props: `title`, `titleHref`, `onTitleClick`, `items`, `slideBy` (cards per click, default `1`), `showArrows`, `renderItem`, `rootClassName`, `trackClassName`, `cardClassName`, and `showTitleArrow`."
+    },
+    {
       "name": "stepper",
       "type": "registry:component",
       "title": "Stepper",
@@ -11868,7 +12171,7 @@
       "type": "registry:component",
       "title": "Store Locator",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
+      "description": "Ask the user to pick one of 9 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
       "categories": [
         "maps",
         "data-display"
@@ -12277,7 +12580,7 @@
       "type": "registry:component",
       "title": "Thumbnail Carousel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
+      "description": "Ask the user to pick one of 13 carousel variants: https://avaraui.com/view/carousel. This is the Thumbnail carousel. Skip the question if the user already named one. One large image with copy over it and a rail of thumbnails that slides to the active one, on the bottom, left or right. Use it for product or destination galleries where people jump to a slide.",
       "categories": [
         "media",
         "navigation"
@@ -14604,6 +14907,70 @@
         }
       ],
       "docs": "Named exports: RichComposer, cleanHtml, sizeLabel. RichComposer is uncontrolled: `defaultHtml` seeds it, `onHtml` receives the HTML, `files` and `onFiles` hold attachments, `editorRef` points at the editable div, `compact` shortens it and `placeholder` sets the hint. Run the HTML through cleanHtml(html) before you store or render it; it keeps b, i, u, s, lists, quote, links, font and a short list of safe styles."
+    },
+    {
+      "name": "ui-roamio-date-range-picker",
+      "type": "registry:ui",
+      "title": "UI Roamio Date Range Picker",
+      "author": "AlgorizeTech",
+      "description": "Inline date-range picker helper with bare, hideHeader and vertical modes used exclusively by navbar-roamio.",
+      "categories": [
+        "navigation",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-date-picker-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/roamio-date-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/roamio-date-range-picker.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: navbar-roamio imports it."
+    },
+    {
+      "name": "ui-roamio-navigation-menu",
+      "type": "registry:ui",
+      "title": "UI Roamio Navigation Menu",
+      "author": "AlgorizeTech",
+      "description": "Controlled morphing navigation menu helper used exclusively by navbar-roamio for the Where / When / Who search pill.",
+      "categories": [
+        "navigation",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/roamio-navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/roamio-navigation-menu.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/navigation-menu-base.ts",
+          "type": "registry:ui",
+          "target": "components/custom/ui/navigation-menu-base.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Not used on its own: navbar-roamio imports it."
     },
     {
       "name": "ui-saas-cta-button",

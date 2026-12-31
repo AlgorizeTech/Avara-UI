@@ -76,6 +76,25 @@ A slider in five skins (pill, classic, dotted, tile and flight) plus a circular 
   ]}
 />
 
+<ExampleShowcase
+  minHeight={340}
+  headingLevel={2}
+  name="range-slider"
+  colorControl
+  columns={1}
+  installation={<Installation name="histogram-range-slider" usage="below" />}
+  examples={[
+    {
+      title: "Histogram range",
+      ground: "stone",
+      description: "Standalone price-range histogram card (`HistogramRangeSlider`) with its own file and install command. Bars inside the selected range highlight in rose, and a filtered-count action button appears when the range is narrowed.",
+      props: { variant: "histogram" },
+      usage: extractCode("src/preview/demos/range-slider-examples/histogram.tsx"),
+      code: extractCode("src/components/custom/blocks/HistogramRangeSliderBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn Range Slider
 
 **What it is.** Two exports, `RangeSlider` (straight) and `CircularRangeSlider` (a dial). Pass a number for a single thumb or `[from, to]` for a range. Neither draws a heading or readout: build that beside them.
