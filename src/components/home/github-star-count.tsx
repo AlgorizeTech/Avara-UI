@@ -114,7 +114,7 @@ export function GitHubStarCount({ className = "inline-flex" }: { className?: str
 				count === undefined && "opacity-0",
 				className,
 			)}>
-			<Star className="size-3 fill-amber-400 text-amber-400" aria-hidden />
+			{/* <Star className="size-3 fill-amber-400 text-amber-400" aria-hidden /> */}
 			{/* Two digits' worth of width while loading, so the pill does not jump. */}
 			<span aria-label={count === undefined ? undefined : `${count} stars`}>{count === undefined ? "00" : formatStars(count)}</span>
 		</span>

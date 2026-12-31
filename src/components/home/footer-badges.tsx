@@ -116,6 +116,15 @@ const BADGES: Badge[] = [
 		width: 180,
 		height: 65,
 	},
+	{
+		// One badge for both themes. No noreferrer: Verified DR's snippet omits it.
+		href: "https://verifieddr.com/website/avaraui-com",
+		rel: "noopener",
+		src: "https://verifieddr.com/badge/avaraui-com.svg?style=ring&metric=dr",
+		alt: "Domain Rating for avaraui.com",
+		width: 56,
+		height: 56,
+	},
 ];
 
 export function FooterBadges({ className }: { className?: string }) {
